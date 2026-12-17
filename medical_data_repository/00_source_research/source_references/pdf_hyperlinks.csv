@@ -1,0 +1,74 @@
+page,anchor_text,uri
+1,DDXPlus,https://github.com/mila-iqia/ddxplus
+1,BODHI-S,https://huggingface.co/datasets/ekacare/BODHI-S
+1,Orphadata,https://sciences.orphadata.com/phenotypes/
+1,MIMIC-IV-ED,https://physionet.org/content/mimic-iv-ed
+1,Phenopacket Store,https://github.com/monarch-initiative/phenopacket-store
+2,Repository,https://github.com/mila-iqia/ddxplus
+2,download,https://figshare.com/articles/dataset/DDXPlus_Dataset/20043374
+2,paper,https://arxiv.org/abs/2205.09148
+2,dataset card,https://huggingface.co/datasets/aai530-group6/ddxplus/blob/main/README.md
+2,description,https://arxiv.org/pdf/2205.03755
+2,Paper,https://arxiv.org/pdf/1901.10623
+3,Repository,https://github.com/lemuria-wchen/imcs21
+3,paper,https://arxiv.org/pdf/2204.08997
+3,reported here,https://arxiv.org/pdf/2603.29373
+3,Repository,https://github.com/UCSD-AI4H/Medical-Dialogue-System
+3,paper,https://arxiv.org/pdf/2004.03329
+3,dataset card,https://huggingface.co/datasets/UCSD26/medical_dialog/blob/main/README.md
+4,reported here,https://arxiv.org/pdf/2603.29373
+4,Repository,https://github.com/abachaa/MTS-Dialog
+4,secondary listing,https://www.sully.ai/blog/doctor-patient-conversation-transcripts-dataset
+5,Code,https://github.com/stellalisy/mediQ
+5,data,https://huggingface.co/datasets/stellalisy/mediQ
+5,paper,https://proceedings.neurips.cc/paper_files/paper/2024/file/32b80425554e081204e5988ab1c97e9a-Paper-Conference.pdf
+5,Repository,https://github.com/samuelschmidgall/agentclinic
+5,paper,https://arxiv.org/html/2405.07960v1
+5,2025 evaluation,https://www.medrxiv.org/content/10.1101/2025.08.21.25333628.full.pdf
+6,Dataset,https://huggingface.co/datasets/ekacare/clinical_note_generation_dataset
+6,2026 paper,https://huggingface.co/papers/2605.13292
+6,Dataset,https://huggingface.co/datasets/ekacare/BODHI-S
+6,all formats,https://github.com/eka-care/BODHI
+7,Annotation file,https://purl.obolibrary.org/obo/hp/hpoa/phenotype.hpoa
+7,2021 paper,https://academic.oup.com/nar/article/49/D1/D1207/6017351
+7,HPO licence,https://hpo.jax.org/license
+7,Paper,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4572507/
+7,Download page,https://sciences.orphadata.com/phenotypes/
+7,HOOM,https://sciences.orphadata.com/hoom/
+7,data description,https://www.orphadata.com/docs/OrphadataScienceDataDescription.pdf
+7,Analysis,https://github.com/dhimmel/hsdn
+7,repository,https://github.com/dhimmel/hsdn
+8,Original page,https://people.dbmi.columbia.edu/~friedma/Projects/DiseaseSymptomKB/
+8,Kaggle copy,https://www.kaggle.com/datasets/wisnuafifuddin/disease-symptom-knowledge-database-by-columbia-edu
+8,itachi9604,https://www.kaggle.com/datasets/itachi9604/disease-symptom-description-dataset
+8,SympScan,https://www.kaggle.com/datasets/behzadhassan/sympscan-symptomps-to-disease
+8,GitHub,https://github.com/itachi9604/Disease-Symptom-dataset
+8,Repository,https://github.com/hetio/hetionet
+8,Harvard Dataverse,https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IXA7BM
+8,paper,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9893183/
+9,PrimeKG-,https://www.biorxiv.org/content/10.64898/2026.07.14.738415v3.full.pdf
+9,Plus,https://www.biorxiv.org/content/10.64898/2026.07.14.738415v3.full.pdf
+9,Mondo,http://obofoundry.org/ontology/mondo.html
+9,Symptom Ontology,https://obofoundry.org/ontology/symp.html
+9,as cited,https://arxiv.org/pdf/2307.05727
+9,API licence,https://icd.who.int/icdapi/docs2/license/
+9,overview,https://en.wikipedia.org/wiki/ICD-11
+9,NRCeS,https://www.nrces.in/faqs
+9,US National Library of Medicine,https://www.nlm.nih.gov/healthit/snomedct/snomed_licensing.html
+9,Data exchange,https://ghdx.healthdata.org/
+10,Full set,https://physionet.org/content/mimic-iv-ed
+10,demo,https://www.physionet.org/content/mimic-iv-ed-demo/2.2/
+10,triage,https://mimic.mit.edu/docs/iv/modules/ed/triage.html
+10,PhysioNet v1.0.2,https://physionet.org/content/mimic-iv-ext-cds/1.0.2/
+10,PhysioNet,https://physionet.org/content/mimic-iv-ext-direct/1.0.0/
+11,PhysioNet index,https://physionet.org/content/?topic=mimic-iv
+11,MIETIC,https://physionet.org/content/mietic/1.0.0/
+11,PhysioNet emergency index,https://physionet.org/content/?topic=emergency
+11,2021 documentation,https://ftp.cdc.gov/pub/health_statistics/nchs/dataset_documentation/nhamcs/doc21-ed-508.Pdf
+11,Repository,https://github.com/google-research-datasets/scin
+11,paper,https://arxiv.org/pdf/2402.18545
+12,Repository,https://github.com/monarch-initiative/phenopacket-store
+12,paper,https://www.sciencedirect.com/science/article/pii/S2666247724001118
+12,Dermatology,https://archive.ics.uci.edu/dataset/33/dermatology
+12,Heart Disease,https://archive.ics.uci.edu/dataset/45/heart-disease
+12,Z-Alizadeh Sani,https://archive.ics.uci.edu/dataset/412/z+alizadeh+sani

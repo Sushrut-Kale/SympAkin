@@ -1,0 +1,952 @@
+=== PAGE 1 ===
+Medical datasets for adaptive symptom 
+assessment
+Dec 18, 2026 · sushu
+Key findings
+No single dataset found supports adaptive questioning on real patients. The workable 
+base is a combination, and calibrated symptom probabilities are still missing.
+• Questioning and ranked differentials: DDXPlus is the strongest option, but its 
+patients are synthetic.
+• Disease–symptom links: BODHI-S covers common conditions with India-based triage 
+levels (non-commercial only). Orphadata gives symptom frequencies for rare 
+diseases.
+• Real patients: MIMIC-IV-ED holds about 425,000 emergency stays from one US 
+hospital, under credentialed access.
+• Explicitly absent symptoms: DDXPlus evidence lists, Orphadata “excluded” 
+annotations and Phenopacket Store case reports are the main leads.
+This list has 46 datasets and resources. It is a screened catalogue, not a full audit of all 25 
+requested fields. Sources were read mostly as search extracts, and files were not 
+downloaded or inspected.
+• Not reported means the source text read did not state it.
+• Not checked means I did not open the material that would state it. Any field missing 
+from a profile is also not checked.
+• IEEE DataPort, Google Dataset Search and WHO surveillance databases were not 
+searched systematically.
+• Licences need to be confirmed on the official page before use. This is research 
+support, not clinical validation or legal advice.
+Diagnosis, questioning and conversation datasets
+DDXPlus is the only profiled set confirmed to pair structured evidence with a ranked 
+differential for every patient. Dataset numbers below match the comparison table.
+1 / 17
+
+=== PAGE 2 ===
+1. DDXPlus
+• Source: Mila researchers and co-authors (Fansi Tchango et al.), NeurIPS 2022. 
+Repository, download, paper. English release added May 2023.
+• Size and content: about 1.3 million patients, 49 pathologies, 110 symptoms, 113 
+antecedents. Fields include age, sex, pathology, evidences, initial evidence and 
+differential diagnosis, plus a severity flag per disease. CSV patient files and a JSON 
+disease file.
+• Example: age 18, with a differential led by bronchitis 0.19, pneumonia 0.18 and URTI 
+0.16.
+• Type and validation: synthetic, generated from a proprietary medical knowledge base 
+and a commercial rule-based system. Not clinical evidence.
+• Access and licence: open, CC BY 4.0 (dataset card, a third-party mirror).
+• Limits: focused on cough, sore throat and breathing complaints. Probabilities reflect 
+the generator, not real prevalence.
+• Compatibility: disease and evidence names need mapping to ICD or SNOMED CT.
+• Why 9/10: built for question selection and differentials; loses a point for synthetic, 
+narrow data.
+2. MZ (Muzhi) and 3. MZ-10
+• Source: Baidu Muzhi online consultations. MZ by Wei et al., 2018; MZ-10 expands it 
+(description). Download links not retrieved.
+• Size: MZ has 4 paediatric diseases and about 710 dialogues. MZ-10 has 10 diseases; 
+record count not checked.
+• Content and type: real online dialogues reduced to structured symptoms; human 
+annotated. MZ-10 annotation was done by medical students. Chinese.
+• Licence, formats, latest update, example: not checked.
+• Limits: very small disease space; website-derived labels may not be confirmed 
+diagnoses.
+• Why 5/10 and 6/10: standard symptom-inquiry benchmarks, but too narrow for 
+general use.
+4. DXY (DX)
+• Source: Xu et al., 2019, from dxy.com consultations. Paper.
+• Size: 527 conversations (423 train, 104 test), 5 diseases, 41 normalised symptoms.
+2 / 17
+
+=== PAGE 3 ===
+• Content and type: real dialogues, self-reports, explicit and implicit symptoms. 
+Disease labels assigned automatically by the website; symptoms labelled by four 
+annotators with medical background.
+• Licence and formats: not checked.
+• Limits: tiny; Chinese; unconfirmed diagnoses.
+• Why 5/10: clean for prototyping question policies only.
+5. IMCS-21
+• Source: Chen et al., 2022. Repository, paper.
+• Size: 4,116 dialogues, 164,731 utterances, 10 paediatric diseases.
+• Content and type: real online consultations with entity, dialogue-act and symptom 
+labels plus medical reports. Symptom-label agreement (kappa) 92.71%. Chinese.
+• Licence: not checked.
+• Limits: paediatric only.
+• Why 7/10: well-annotated questions and symptom status.
+6. MedDG
+• Source: Liu et al., 2022, from the Chunyu Doctor platform. Download link not 
+retrieved.
+• Size: more than 17,000 gastroenterology conversations.
+• Content and type: real online consultations, entities annotated by domain experts. 
+Chinese.
+• Licence: GPLv3 as reported here.
+• Limits: one specialty; confirmed diagnoses not established.
+• Why 6/10: large source of follow-up questions.
+7. MedDialog (EN and CN)
+• Source: UC San Diego AI4H, 2020. Repository, paper.
+• Size: English 257,454 consultations, 514,908 utterances, 96 specialties. Chinese 
+1,145,231 consultations.
+• Content and type: real text from icliniq, healthcaremagic and haodf; unverified for 
+diagnosis.
+• Licence: unknown. The dataset card says copyright belongs to the source websites.
+3 / 17
+
+=== PAGE 4 ===
+• Limits: English averages two utterances per consultation, so there is almost no follow-
+up questioning.
+• Why 3/10: patient wording is useful; rights and depth are poor.
+8. Fareez OSCE interviews
+• Source: Fareez et al., 2022. Download link not retrieved.
+• Size: about 270 simulated interviews, mostly respiratory. Audio and corrected 
+transcripts.
+• Type: role-played by medical participants; simulated.
+• Licence: CC BY 4.0 as reported here.
+• Limits: small; case distribution is artificial.
+• Why 7/10: open, English, real history-taking structure.
+9. MediTOD
+• Source: Saley et al., 2024, built on the Fareez interviews. Download link not retrieved.
+• Size: 22,503 annotated utterances.
+• Content and type: simulated English history-taking dialogues with structured 
+annotations.
+• Licence, formats: not checked.
+• Why 7/10: best-matched annotation for tracking what has been asked and answered.
+10. MTS-Dialog
+• Source: Ben Abacha et al., EACL 2023. Repository.
+• Size and content: 1,701 short dialogue and note-section pairs. CSV.
+• Licence: CC BY 4.0 according to a secondary listing.
+• Limits: snippets rather than full consultations; simulated.
+• Why 5/10: useful history-section language, weak for question sequences.
+11. ACI-Bench and 12. PriMock57
+• Source: Yim et al., 2023 (ACI-Bench); Papadopoulos Korfiatis et al., 2022 (PriMock57). 
+Download links not retrieved.
+• Size: 207 and 57 consultations.
+4 / 17
+
+=== PAGE 5 ===
+• Content and type: role-played doctor–patient conversations with clinical notes; 
+PriMock57 also has audio. Simulated.
+• Licence: openly licensed per secondary listings; exact terms not checked.
+• Limits: built for note generation, not diagnosis.
+• Why 5/10 each: realistic flow, few cases.
+13. MediQ
+• Source: University of Washington and Allen Institute for AI, NeurIPS 2024. Code, data, 
+paper.
+• Content and type: interactive benchmark where a model must ask for information 
+before answering clinical cases. Simulated patient.
+• Size and licence: not checked. The paper notes the patient simulator relies on a paid 
+API.
+• Why 7/10: directly tests question asking; not a source of clinical probabilities.
+14. AgentClinic
+• Source: Schmidgall et al., 2024. Repository, paper.
+• Size: 107 patient agents in the first version; later evaluations use about 214 MedQA 
+cases.
+• Content and type: simulated patient, history, test results and diagnosis. Derived from 
+exam questions and journal cases.
+• Licence: MIT for the repository. Check rights to journal-derived cases separately.
+• Why 6/10: good evaluation set, too small for training.
+15. Semigran 45 vignettes
+• Source: Semigran et al., BMJ 2015. A 2025 evaluation describes them.
+• Size: 45 clinician-style vignettes, 15 each for emergency, non-emergency and self-
+care.
+• Type and licence: authored cases; licence not checked.
+• Limits: evaluation only; widely published, so models may have seen them.
+• Why 6/10: quick triage safety check.
+5 / 17
+
+=== PAGE 6 ===
+16. Eka Care clinical note generation
+• Source: Eka Care. Dataset.
+• Size and content: 156 conversations in English, Hindi and Marathi with structured 
+notes. Parquet.
+• Type: simulated; staff played patients.
+• Licence: MIT tag.
+• Why 6/10: rare Indian-language data, but small.
+17. IndicMedDialog
+• Source: 2026 paper, extending the MDDial corpus. Download link not retrieved.
+• Content and type: multi-turn dialogues in English and nine Indic languages, including 
+Hindi and Marathi. LLM-generated synthetic.
+• Size and licence: not checked.
+• Why 4/10: language coverage without clinical validation.
+Knowledge bases, ontologies and epidemiology
+BODHI-S, Orphadata and HPO are the most useful for disease–symptom relationships. 
+Ontologies supply identifiers, not diagnostic evidence.
+18. BODHI-S condition–symptom graph
+• Source: Eka Care. Dataset, all formats. Paper: not reported.
+• Size: 779 conditions, 4,037 symptom variants (590 root concepts), 39 specialities, 
+13,204 relationships, about 4.55 MB.
+• Content and formats: SNOMED CT IDs, symptom location, onset and duration 
+variants, triage level, age and gender likelihoods. JSONL, CSV, Neo4j, PyTorch 
+Geometric, RDF.
+• Example: chest pain radiating to jaw → present in → acute myocardial infarction.
+• Type and validation: expert curated. The publisher says clinicians validated it and 
+normalised scores against Indian health records; no independent validation found.
+• Access and licence: open, CC BY-NC 4.0 (non-commercial).
+• Limits: no patient records; scores derived from consensus, so check what each value 
+means before treating it as a probability.
+• Why 9/10: broad common conditions, triage, detail and local relevance.
+6 / 17
+
+=== PAGE 7 ===
+19. HPO annotations (rare and genetic disease)
+• Source: Human Phenotype Ontology project. Annotation file, 2021 paper.
+• Size: the 2021 paper reports 7,801 diseases annotated with 108,580 annotations in the 
+group it describes; current totals not checked.
+• Content and formats: disease–phenotype links, some with frequency, onset, sex and 
+excluded findings. OBO, OWL, tab-delimited.
+• Licence: project-specific HPO licence; not checked.
+• Limits: mostly Mendelian diseases; clinical terms, not everyday language.
+• Why 8/10: strong structure and identifiers, narrow disease scope.
+20. HPO text-mined common-disease annotations
+• Source: Groza et al., 2015. Paper.
+• Size: 3,145 common diseases, 132,006 annotations.
+• Type and licence: text-mined from PubMed abstracts; described as freely available. 
+Not clinically validated.
+• Limits: co-mention is not symptom frequency; dated.
+• Why 5/10: useful for gap filling after review.
+21. Orphadata phenotypes and HOOM
+• Source: Orphanet, INSERM. Download page, HOOM, data description.
+• Content: rare disease to HPO term, with frequency bands (obligate, very frequent 
+99–80%, frequent 79–30%, occasional 29–5%, very rare, excluded), diagnostic criteria 
+and pathognomonic signs.
+• Size: disease and symptom totals not checked.
+• Formats and updates: XML and OWL; HOOM released July and December.
+• Type and access: expert curated; open, CC BY 4.0, commercial use allowed with 
+attribution.
+• Limits: rare diseases only; bands are not exact probabilities.
+• Why 9/10: best open source of frequencies and exclusions for rare disease.
+22. Human symptoms–disease network (HSDN)
+• Source: Zhou et al., Nature Communications 2014, DOI 10.1038/ncomms5212. Analysis 
+repository.
+7 / 17
+
+=== PAGE 8 ===
+• Content: MeSH disease–symptom co-occurrence in MEDLINE with TF-IDF scores.
+• Licence: the repository notes the publisher reserves all rights over the supplement.
+• Limits: scores compare only within one disease and are not probabilities.
+• Why 5/10: broad but weak evidence and restrictive reuse.
+23. Columbia disease–symptom knowledge base
+• Source: Columbia DBMI. Original page; Kaggle copy.
+• Size: about 150 diseases; the copy reduces these to 134, with 405 symptoms.
+• Type: derived from clinical text; original page not re-opened.
+• Licence: CC BY-NC-SA 4.0 is the uploader’s label, not confirmed for the original.
+• Limits: old, single-institution, hospital case mix.
+• Why 5/10: historical baseline.
+24. Kaggle Disease Symptom Prediction and 25. SympScan
+• Source: Kaggle uploaders: itachi9604, SympScan.
+• Content: CSV symptom flags or lists, severity weights or descriptions and 
+precautions. SympScan states 96,000+ rows, 200+ symptoms, about 100 diseases.
+• Type and validation: provenance not established; treat as unverified.
+• Licence: itachi9604 shows CC BY-SA 4.0 on Kaggle but GPL-3.0 on GitHub; SympScan 
+shows CC0.
+• Why 2/10 each: suitable for code tests only, never medical evidence.
+26. Hetionet v1.0
+• Source: Himmelstein et al. Repository.
+• Size: 47,031 nodes, 2,250,197 relationships; 137 diseases, 438 symptoms, 3,357 disease–
+symptom edges.
+• Type, licence, formats: integrated from 29 resources; original content CC0 but source 
+licences vary; JSON and other formats.
+• Limits: 2017 release; symptom edges come from literature co-occurrence.
+• Why 5/10: graph structure with few diseases.
+27. PrimeKG
+• Source: Zitnik lab, Harvard, 2022. Harvard Dataverse, paper.
+8 / 17
+
+=== PAGE 9 ===
+• Size: 17,080 diseases, over 4 million relationships; main CSV about 936 MB.
+• Licence: CC0 on Dataverse; source licences may still apply.
+• Limits: precision-medicine focus, not symptom questioning. A 2026 refresh, PrimeKG-
+Plus, is a preprint.
+• Why 6/10: excellent graph backbone, weak symptom evidence.
+28. Mondo, 29. Symptom Ontology and 30. Uberon
+• Content: Mondo harmonises disease IDs (about 28,000 disease classes, monthly 
+releases). Symptom Ontology lists patient-reported symptoms. Uberon covers 
+anatomy.
+• Licences: Mondo CC BY 4.0; Symptom Ontology CC0; Uberon CC BY 3.0 as cited.
+• Formats: OWL and OBO.
+• Why 7/10, 6/10, 5/10: linking layers with no probabilities.
+31. ICD-11
+• Source: WHO. API licence.
+• Size: about 85,000 entities (overview).
+• Licence: CC BY-ND 3.0 IGO, so modified versions cannot be redistributed.
+• Why 7/10: standard diagnosis coding.
+32. SNOMED CT and 33. UMLS with Consumer Health Vocabulary
+• SNOMED CT: India is a member, so use within India is free under an affiliate licence 
+from NRCeS, run by C-DAC.
+• UMLS: free personal licence from the US National Library of Medicine; source 
+vocabularies keep their own restrictions. The Consumer Health Vocabulary maps lay 
+terms; its maintenance status was not checked.
+• Why 8/10 and 6/10: SNOMED CT is the strongest clinical term layer; UMLS helps 
+cross-mapping.
+34. Global Burden of Disease (GBD 2023)
+• Source: IHME. Data exchange.
+• Content: prevalence, incidence and burden by location, age and sex.
+• Type and licence: modelled estimates; free non-commercial user agreement, separate 
+commercial terms.
+9 / 17
+
+=== PAGE 10 ===
+• Limits: population priors, not presentation rates at a clinic.
+• Why 6/10: supplies priors that symptom sets lack.
+Real clinical records, case collections and triage
+Real patient records here come mainly from one Boston hospital, so they test a system 
+more than they represent a population.
+35. MIMIC-IV-ED and 36. MIMIC-IV-ED Demo
+• Source: MIT and Beth Israel Deaconess. Full set, demo. Version 2.2, 2023.
+• Size: about 425,000 emergency stays, 2011–2019; demo covers 100 patients.
+• Columns: triage vital signs, pain, acuity and free-text chief complaint; also diagnoses 
+(ICD), home medications, dispensing and stay details. CSV.
+• Type and validation: real, de-identified records; diagnoses are billing codes assigned 
+after discharge.
+• Access and licence: full set needs PhysioNet credentialing, human-subjects training 
+and a data use agreement. Demo is open under ODbL 1.0.
+• Limits: one US hospital; no question–answer sequence or explicit negatives in 
+structured fields.
+• Why 9/10 and 3/10: best real triage data; the demo is too small for modelling.
+37. MIMIC-IV-Ext referral, triage and diagnosis
+• Source: PhysioNet v1.0.2, October 2025.
+• Content: history of present illness, vital signs and related data for triage, specialist 
+referral and diagnosis; derived from MIMIC-IV.
+• Access: credentialed. Size not checked.
+• Why 8/10: close to the intended task.
+38. MIMIC-IV-Ext DiReCT
+• Source: Wang et al. PhysioNet, January 2025.
+• Size and content: 511 physician-annotated notes with step-by-step reasoning from 
+suspected to final diagnosis.
+• Access: restricted, under PhysioNet terms.
+• Why 7/10: rare supporting-evidence annotation; small.
+10 / 17
+
+=== PAGE 11 ===
+39. MIMIC-IV-Ext abdominal decision making and 40. SDBench
+• Source: listed on the PhysioNet index.
+• Content: abdominal emergency cases for decision making; SDBench adds sequential 
+diagnosis cases (2026).
+• Access: credentialed. Sizes and licences not checked.
+• Why 7/10 each: test stepwise information gathering on real cases.
+41. MIETIC and 42. TriageSim
+• Source: MIETIC, 2025; TriageSim on the PhysioNet emergency index, 2026.
+• Content: MIETIC has 9,629 cases organised by the five-level Emergency Severity 
+Index, with complaints, vitals and history. TriageSim has simulated nurse–patient 
+dialogues grounded in real visits.
+• Type: MIETIC derived from real records; TriageSim simulated. TriageSim size not 
+checked.
+• Access: credentialed or restricted; check each page.
+• Why 8/10 and 6/10: strong for warning-sign screening; dialogues are not real.
+43. NHAMCS emergency department files
+• Source: US CDC, National Center for Health Statistics. 2021 documentation.
+• Content: national sample of US emergency visits with up to five coded reasons for 
+visit, diagnoses, demographics and survey weights. Fixed-width public-use files.
+• Type and access: real abstracted records, free public download; follow CDC data-use 
+conditions.
+• Limits: coarse symptom detail, no conversations, US only. Record counts vary by year 
+and were not checked.
+• Why 7/10: representative complaint-to-diagnosis frequencies without credentialing.
+44. SCIN dermatology
+• Source: Google Research with Stanford physicians. Repository, paper.
+• Size and content: over 10,000 images with self-reported symptoms, history and 
+dermatologist differential labels with confidence.
+• Type and access: real, crowdsourced from consenting US adults; open under the 
+SCIN Data Use License, which bars re-identification.
+11 / 17
+
+=== PAGE 12 ===
+• Limits: no examination-confirmed diagnosis; skewed toward younger and female 
+contributors.
+• Why 6/10: good self-report plus differential, skin only.
+45. Phenopacket Store
+• Source: Monarch Initiative. Repository, paper.
+• Size: 6,668 individuals, 475 diseases in the published version; on average 8.2 present 
+and 11.8 excluded HPO terms per case.
+• Type and licence: real published case reports, curated; BSD-3. JSON (GA4GH 
+Phenopacket).
+• Limits: rare genetic disease; publication bias.
+• Why 8/10: patient-level positive and negative findings, openly.
+46. UCI small clinical tables
+• Source: Dermatology (366 records, 34 features, 6 similar diseases), Heart Disease 
+(303), Z-Alizadeh Sani (303 records, 54 features).
+• Type and licence: real clinical records; CC BY 4.0 shown for the heart sets, confirm for 
+dermatology.
+• Limits: old or single-centre, narrow, tiny.
+• Why 3/10: teaching and method checks only.
+Comparison and best picks
+DDXPlus, BODHI-S, Orphadata and MIMIC-IV-ED rank highest, each for a different job. 
+Scores and High / Medium / Low fit ratings are my judgement of relevance, not measured 
+performance.
+#
+Dataset
+Data type
+Access
+Questioning
+Probability
+Graph
+Score 
+/10
+1
+DDXPlus
+Synthetic
+Open
+High
+Medium
+Medium
+9
+18
+BODHI-S
+Expert curated
+Open, non-
+commercial
+High
+Medium
+High
+9
+21
+Orphadata
+Expert curated
+Open
+Medium
+Medium
+High
+9
+35
+MIMIC-IV-ED
+Real
+Credentialed
+Low
+High
+Low
+9
+12 / 17
+
+=== PAGE 13 ===
+#
+Dataset
+Data type
+Access
+Questioning
+Probability
+Graph
+Score 
+/10
+19
+HPO annotations
+Curated
+Open, own 
+licence
+Medium
+Medium
+High
+8
+32
+SNOMED CT
+Terminology
+Free licence in 
+India
+Low
+Low
+High
+8
+37
+MIMIC-IV-Ext 
+triage and 
+diagnosis
+Real derived
+Credentialed
+Medium
+Medium
+Low
+8
+41
+MIETIC
+Real derived
+Credentialed 
+or restricted
+Low
+Medium
+Low
+8
+45
+Phenopacket 
+Store
+Real case 
+reports
+Open
+Medium
+Medium
+High
+8
+5
+IMCS-21
+Real online
+Not checked
+High
+Low
+Low
+7
+8
+Fareez OSCE
+Simulated
+Open
+Medium
+Low
+Low
+7
+9
+MediTOD
+Simulated
+Not checked
+High
+Low
+Low
+7
+13
+MediQ
+Simulated
+Open 
+repository
+High
+Low
+Low
+7
+28
+Mondo
+Ontology
+Open
+Low
+Low
+High
+7
+31
+ICD-11
+Classification
+Open, no 
+derivatives
+Low
+Low
+Medium
+7
+38
+DiReCT
+Real, 
+annotated
+Restricted
+Medium
+Low
+Medium
+7
+39
+MIMIC abdominal
+Real derived
+Credentialed
+Medium
+Low
+Low
+7
+40
+SDBench
+Real derived
+Credentialed
+Medium
+Low
+Low
+7
+43
+NHAMCS
+Real survey
+Free download
+Low
+High
+Low
+7
+3
+MZ-10
+Real online
+Not checked
+Medium
+Low
+Low
+6
+6
+MedDG
+Real online
+Open, GPLv3
+Medium
+Low
+Low
+6
+14
+AgentClinic
+Simulated
+Open
+Medium
+Low
+Low
+6
+15
+Semigran 
+vignettes
+Authored
+Published
+Low
+Low
+Low
+6
+16
+Eka clinical notes
+Simulated
+Open
+Medium
+Low
+Low
+6
+27
+PrimeKG
+Integrated
+Open
+Low
+Low
+High
+6
+29
+Symptom 
+Ontology
+Ontology
+Open
+Low
+Low
+High
+6
+33
+UMLS with CHV
+Terminology
+Free licence
+Low
+Low
+High
+6
+13 / 17
+
+=== PAGE 14 ===
+#
+Dataset
+Data type
+Access
+Questioning
+Probability
+Graph
+Score 
+/10
+34
+GBD 2023
+Modelled
+Non-
+commercial
+Low
+Medium
+Low
+6
+42
+TriageSim
+Simulated
+Restricted
+Medium
+Low
+Low
+6
+44
+SCIN
+Real 
+crowdsourced
+Open, own 
+licence
+Low
+Medium
+Low
+6
+2
+MZ
+Real online
+Not checked
+Medium
+Low
+Low
+5
+4
+DXY
+Real online
+Not checked
+Medium
+Low
+Low
+5
+10
+MTS-Dialog
+Simulated
+Open
+Low
+Low
+Low
+5
+11
+ACI-Bench
+Simulated
+Open, terms 
+not checked
+Low
+Low
+Low
+5
+12
+PriMock57
+Simulated
+Open, terms 
+not checked
+Low
+Low
+Low
+5
+20
+HPO common 
+disease
+Text-mined
+Open
+Low
+Low
+Medium
+5
+22
+HSDN
+Text-mined
+Rights 
+reserved
+Low
+Low
+Medium
+5
+23
+Columbia DSKB
+Clinical text 
+derived
+Terms unclear
+Low
+Low
+Medium
+5
+26
+Hetionet
+Integrated
+Open, mixed 
+sources
+Low
+Low
+Medium
+5
+30
+Uberon
+Ontology
+Open
+Low
+Low
+Medium
+5
+17
+IndicMedDialog
+Synthetic
+Not checked
+Medium
+Low
+Low
+4
+7
+MedDialog
+Unverified 
+online
+Licence 
+unknown
+Low
+Low
+Low
+3
+36
+MIMIC-IV-ED 
+Demo
+Real
+Open
+Low
+Low
+Low
+3
+46
+UCI tables
+Real, old
+Open
+Low
+Low
+Low
+3
+24
+Kaggle Disease 
+Symptom
+Unverified
+Open
+Low
+Low
+Low
+2
+25
+SympScan
+Unverified
+Open
+Low
+Low
+Low
+2
+14 / 17
+
+=== PAGE 15 ===
+Best picks by intended use
+Use
+Strongest choices
+Main caveat
+Adaptive questioning
+DDXPlus, IMCS-21, MediTOD, 
+MediQ
+Mostly synthetic, simulated or 
+paediatric
+Disease–symptom 
+relationships
+BODHI-S, Orphadata, HPO
+Common and rare coverage 
+come from different sources
+Real patient records
+MIMIC-IV-ED and extensions, 
+NHAMCS
+US only
+Doctor–patient 
+conversations
+IMCS-21 and MedDG (real, 
+Chinese); Fareez and ACI-Bench 
+(English, simulated)
+No strong real English set 
+found
+Symptom probabilities
+DDXPlus (synthetic), Orphadata 
+(rare), MIMIC-IV-ED and 
+NHAMCS (derivable)
+None is calibrated for general 
+primary care
+Negative evidence
+DDXPlus, Orphadata, 
+Phenopacket Store
+“Not recorded” is not the 
+same as “absent”
+Emergency warning 
+signs
+MIETIC, MIMIC-IV-ED, BODHI-S 
+triage levels, Semigran
+Needs clinician review of red 
+flags
+Knowledge graph
+BODHI-S, HPO, Mondo, PrimeKG
+Licences differ
+India and Indian 
+languages
+BODHI-S, Eka notes, 
+IndicMedDialog
+Small, simulated or consensus 
+based
+Combining, duplicates, gaps and access
+Datasets can be joined on standard identifiers, but the joins will lose detail and licences 
+will not merge cleanly.
+Complementary combinations
+Combination
+Join on
+Watch for
+BODHI-S + Symptom 
+Ontology + CHV
+SNOMED CT IDs, 
+symptom synonyms
+BODHI-S symptom variants are 
+finer than ontology terms
+15 / 17
+
+=== PAGE 16 ===
+Combination
+Join on
+Watch for
+Orphadata + HPO + 
+Phenopacket Store
+ORPHAcode, OMIM, HPO 
+IDs
+Disease mappings are many-to-
+many
+Mondo + PrimeKG + ICD-11
+Mondo cross-references
+ICD groups several diseases into 
+one code
+MIMIC-IV-ED + NHAMCS
+ICD codes; chief 
+complaint text
+NHAMCS uses its own reason-
+for-visit codes
+DDXPlus + BODHI-S
+Manual name mapping
+Synthetic and expert values 
+should stay labelled separately
+Duplicates and shared origins
+• MediTOD is built on the Fareez interviews. Compilations of role-played transcripts 
+also re-package ACI-Bench, PriMock57, Fareez and MTS-Dialog.
+• MZ-10 expands MZ. IndicMedDialog extends MDDial with synthetic text.
+• HOOM is Orphadata’s phenotype annotation as an ontology, and overlaps HPO’s rare 
+disease annotations.
+• All MIMIC-IV extensions and SDBench come from the same patients. Splits must be 
+made by patient to avoid leakage.
+• Kaggle copies of the Columbia database are not independent evidence. The 
+itachi9604 Kaggle and GitHub sets are one source.
+• PrimeKG and Hetionet integrate ontologies and databases listed separately here. 
+HSDN and Hetionet both use literature co-occurrence.
+• AgentClinic cases are reused inside newer interactive benchmarks.
+Gaps that remain
+• No open set found has real English or Indian question-and-answer sequences with 
+confirmed diagnoses.
+• No source found gives calibrated symptom probabilities for common diseases in 
+primary care.
+• “Unknown” and uncertain patient answers are rarely verified as a separate state.
+• Severity, duration and progression are unevenly coded.
+16 / 17
+
+=== PAGE 17 ===
+• India-specific prevalence, seasonal patterns such as monsoon-season fevers, and 
+exposure history need separate sources. India’s IDSP surveillance data was not 
+checked.
+• Paediatric, geriatric and pregnancy coverage is patchy.
+• Clinical practice guidelines and validated triage protocols are not covered here as 
+machine-readable data.
+• None of these sources establishes that a combined system is clinically safe.
+Access tiers
+Tier
+Datasets (numbers)
+Open, commercial use generally allowed 
+(check attribution and source terms)
+1, 8, 14, 21, 26, 27, 28, 29, 30, 45, heart sets in 
+46
+Open with a non-commercial, share-alike, 
+no-derivative or project-specific condition
+6, 18, 19, 31, 34, 44
+Free registration or affiliate licence
+32, 33
+Credentialed or restricted
+35, 37, 38, 39, 40, 41, 42
+Unclear, unverified or not checked
+2–5, 7, 9–13, 15–17, 20, 22–25, 36, 43
+Paid
+None identified; commercial use of GBD 
+needs separate terms
+The MIMIC-IV-ED demo (36) is openly downloadable under ODbL. It sits in the last group 
+for reuse because ODbL has share-alike duties. NHAMCS is a free download whose use 
+conditions were not checked.
+17 / 17

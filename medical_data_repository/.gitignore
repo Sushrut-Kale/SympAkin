@@ -1,0 +1,27 @@
+# Secrets and environment
+.env
+*.env
+.kaggle/
+*.pem
+*.key
+
+# Python / venv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Raw / extracted / integrated large or restricted medical datasets
+# Never commit clinical data or large downloaded archives to public git
+02_raw/**
+!02_raw/.gitkeep
+03_extracted/**
+!03_extracted/.gitkeep
+04_standardized/**/*.parquet
+04_standardized/**/*.jsonl
+05_integrated/**
+!05_integrated/.gitkeep
+09_logs/*.log
+11_exports/*.parquet
+11_exports/*.duckdb
+11_exports/*.sqlite

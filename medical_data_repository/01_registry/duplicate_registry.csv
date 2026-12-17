@@ -1,0 +1,50 @@
+dataset_id,canonical_dataset_name,parent_dataset_id,duplicate_group_id,relationship_note
+ddx_es,DDX-ES,ddxplus,NULL,Verify whether DDX-ES is an independent Spanish translation/variant or an alias for English/Spanish DDXPlus.
+symcat_sd_90,SymCAT-SD-90,symcat,NULL,NOT_REPORTED
+symcat_synthetic,SymCAT Synthetic Medical Datasets,symcat,NULL,NOT_REPORTED
+nlice,NLICE,symcat,NULL,NOT_REPORTED
+muzhi,Muzhi (MZ),NULL,DG_MUZHI,NOT_REPORTED
+mz_4,MZ-4,muzhi,DG_MUZHI,NOT_REPORTED
+mz_10,MZ-10,muzhi,DG_MUZHI,NOT_REPORTED
+imcs_21,IMCS-21,muzhi,DG_MUZHI,NOT_REPORTED
+indicmeddialog,IndicMedDialog,mddial,NULL,NOT_REPORTED
+medaiddialog,MedAidDialog,mddial,NULL,NOT_REPORTED
+mediq,MediQ,medqa,NULL,NOT_REPORTED
+agentclinic,AgentClinic,medqa,NULL,NOT_REPORTED
+patientsim,PatientSim,mimic_iv_ed,NULL,NOT_REPORTED
+merlin_ddx,MERLIN-DDx,mimic_iv,NULL,NOT_REPORTED
+semigran_45,Semigran 45 clinical vignettes,NULL,DG_SEMIGRAN,NOT_REPORTED
+columbia_dskb,Columbia Disease-Symptom Knowledge Base,NULL,DG_COLUMBIA_DSKB,NOT_REPORTED
+kaushil268_disease_prediction,Disease Prediction Using Machine Learning by kaushil268,NULL,DG_COLUMBIA_DSKB,NOT_REPORTED
+itachi9604_disease_symptom,Disease Symptom Description Dataset,NULL,DG_ITACHI9604,NOT_REPORTED
+meddialog_en,MedDialog English,NULL,DG_MEDDIALOG,NOT_REPORTED
+meddialog_cn,MedDialog Chinese,NULL,DG_MEDDIALOG,NOT_REPORTED
+mts_dialog,MTS-Dialog,NULL,DG_MTS_DIALOG,NOT_REPORTED
+mts_dialog_clinical_note,MTS-Dialog Clinical Note,mts_dialog,DG_MTS_DIALOG,NOT_REPORTED
+aci_bench,ACI-Bench,NULL,DG_ROLEPLAY_CLINICAL,NOT_REPORTED
+primock57,PriMock57,NULL,DG_ROLEPLAY_CLINICAL,NOT_REPORTED
+fareez_osce,Fareez OSCE interviews,NULL,DG_FAREZ_MEDITOD,NOT_REPORTED
+meditod,MediTOD,fareez_osce,DG_FAREZ_MEDITOD,NOT_REPORTED
+sully_open_clinical,Sully Open Clinical Conversations,NULL,DG_ROLEPLAY_CLINICAL,NOT_REPORTED
+chatdoctor,ChatDoctor,NULL,DG_MEDDIALOG,NOT_REPORTED
+healthcaremagic_100k,HealthCareMagic-100k,chatdoctor,DG_MEDDIALOG,NOT_REPORTED
+icliniq_10k,iCliniq-10k,chatdoctor,DG_MEDDIALOG,NOT_REPORTED
+notechat,NoteChat,pmc_patients,NULL,NOT_REPORTED
+agbonnet_augmented_clinical_notes,Augmented Clinical Notes by AGBonnet,pmc_patients,NULL,NOT_REPORTED
+mimic_iv,MIMIC-IV,NULL,DG_MIMIC_IV,NOT_REPORTED
+mimic_iv_ed,MIMIC-IV-ED,mimic_iv,DG_MIMIC_IV,NOT_REPORTED
+mimic_iv_ed_demo,MIMIC-IV-ED Demo,mimic_iv_ed,DG_MIMIC_IV,NOT_REPORTED
+mimic_iv_note,MIMIC-IV-Note,mimic_iv,DG_MIMIC_IV,NOT_REPORTED
+mimic_iii,MIMIC-III,NULL,DG_MIMIC_III,NOT_REPORTED
+mimic_iii_notes,MIMIC-III clinical notes,mimic_iii,DG_MIMIC_III,NOT_REPORTED
+mimic_iv_ext_cds,MIMIC-IV-Ext Clinical Decision Support,mimic_iv,DG_MIMIC_IV,NOT_REPORTED
+mimic_iv_ext_rtd,"MIMIC-IV-Ext referral, triage and diagnosis",mimic_iv,DG_MIMIC_IV,NOT_REPORTED
+mimic_iv_ext_direct,MIMIC-IV-Ext DiReCT,mimic_iv,DG_MIMIC_IV,NOT_REPORTED
+mimic_iv_ext_abdominal,MIMIC-IV-Ext abdominal decision making,mimic_iv,DG_MIMIC_IV,NOT_REPORTED
+mimic_iv_ed_ext_triagesim,MIMIC-IV-ED-Ext-TriageSim,mimic_iv_ed,DG_TRIAGESIM,NOT_REPORTED
+sdbench,SDBench,mimic_iv,DG_MIMIC_IV,NOT_REPORTED
+mietic,MIETIC,mimic_iv_ed,DG_MIMIC_IV,NOT_REPORTED
+triagesim,TriageSim,mimic_iv_ed_ext_triagesim,DG_TRIAGESIM,NOT_REPORTED
+hoom,HOOM,orphadata_phenotypes,NULL,NOT_REPORTED
+primekg_plus,PrimeKG-Plus,primekg,NULL,Preprint refresh mentioned in PDF p.9.
+semigran_triage,Semigran triage vignettes,semigran_45,DG_SEMIGRAN,NOT_REPORTED

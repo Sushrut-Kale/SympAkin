@@ -1,0 +1,367 @@
+[
+  {
+    "page": 1,
+    "anchor_text": "DDXPlus",
+    "uri": "https://github.com/mila-iqia/ddxplus"
+  },
+  {
+    "page": 1,
+    "anchor_text": "BODHI-S",
+    "uri": "https://huggingface.co/datasets/ekacare/BODHI-S"
+  },
+  {
+    "page": 1,
+    "anchor_text": "Orphadata",
+    "uri": "https://sciences.orphadata.com/phenotypes/"
+  },
+  {
+    "page": 1,
+    "anchor_text": "MIMIC-IV-ED",
+    "uri": "https://physionet.org/content/mimic-iv-ed"
+  },
+  {
+    "page": 1,
+    "anchor_text": "Phenopacket Store",
+    "uri": "https://github.com/monarch-initiative/phenopacket-store"
+  },
+  {
+    "page": 2,
+    "anchor_text": "Repository",
+    "uri": "https://github.com/mila-iqia/ddxplus"
+  },
+  {
+    "page": 2,
+    "anchor_text": "download",
+    "uri": "https://figshare.com/articles/dataset/DDXPlus_Dataset/20043374"
+  },
+  {
+    "page": 2,
+    "anchor_text": "paper",
+    "uri": "https://arxiv.org/abs/2205.09148"
+  },
+  {
+    "page": 2,
+    "anchor_text": "dataset card",
+    "uri": "https://huggingface.co/datasets/aai530-group6/ddxplus/blob/main/README.md"
+  },
+  {
+    "page": 2,
+    "anchor_text": "description",
+    "uri": "https://arxiv.org/pdf/2205.03755"
+  },
+  {
+    "page": 2,
+    "anchor_text": "Paper",
+    "uri": "https://arxiv.org/pdf/1901.10623"
+  },
+  {
+    "page": 3,
+    "anchor_text": "Repository",
+    "uri": "https://github.com/lemuria-wchen/imcs21"
+  },
+  {
+    "page": 3,
+    "anchor_text": "paper",
+    "uri": "https://arxiv.org/pdf/2204.08997"
+  },
+  {
+    "page": 3,
+    "anchor_text": "reported here",
+    "uri": "https://arxiv.org/pdf/2603.29373"
+  },
+  {
+    "page": 3,
+    "anchor_text": "Repository",
+    "uri": "https://github.com/UCSD-AI4H/Medical-Dialogue-System"
+  },
+  {
+    "page": 3,
+    "anchor_text": "paper",
+    "uri": "https://arxiv.org/pdf/2004.03329"
+  },
+  {
+    "page": 3,
+    "anchor_text": "dataset card",
+    "uri": "https://huggingface.co/datasets/UCSD26/medical_dialog/blob/main/README.md"
+  },
+  {
+    "page": 4,
+    "anchor_text": "reported here",
+    "uri": "https://arxiv.org/pdf/2603.29373"
+  },
+  {
+    "page": 4,
+    "anchor_text": "Repository",
+    "uri": "https://github.com/abachaa/MTS-Dialog"
+  },
+  {
+    "page": 4,
+    "anchor_text": "secondary listing",
+    "uri": "https://www.sully.ai/blog/doctor-patient-conversation-transcripts-dataset"
+  },
+  {
+    "page": 5,
+    "anchor_text": "Code",
+    "uri": "https://github.com/stellalisy/mediQ"
+  },
+  {
+    "page": 5,
+    "anchor_text": "data",
+    "uri": "https://huggingface.co/datasets/stellalisy/mediQ"
+  },
+  {
+    "page": 5,
+    "anchor_text": "paper",
+    "uri": "https://proceedings.neurips.cc/paper_files/paper/2024/file/32b80425554e081204e5988ab1c97e9a-Paper-Conference.pdf"
+  },
+  {
+    "page": 5,
+    "anchor_text": "Repository",
+    "uri": "https://github.com/samuelschmidgall/agentclinic"
+  },
+  {
+    "page": 5,
+    "anchor_text": "paper",
+    "uri": "https://arxiv.org/html/2405.07960v1"
+  },
+  {
+    "page": 5,
+    "anchor_text": "2025 evaluation",
+    "uri": "https://www.medrxiv.org/content/10.1101/2025.08.21.25333628.full.pdf"
+  },
+  {
+    "page": 6,
+    "anchor_text": "Dataset",
+    "uri": "https://huggingface.co/datasets/ekacare/clinical_note_generation_dataset"
+  },
+  {
+    "page": 6,
+    "anchor_text": "2026 paper",
+    "uri": "https://huggingface.co/papers/2605.13292"
+  },
+  {
+    "page": 6,
+    "anchor_text": "Dataset",
+    "uri": "https://huggingface.co/datasets/ekacare/BODHI-S"
+  },
+  {
+    "page": 6,
+    "anchor_text": "all formats",
+    "uri": "https://github.com/eka-care/BODHI"
+  },
+  {
+    "page": 7,
+    "anchor_text": "Annotation file",
+    "uri": "https://purl.obolibrary.org/obo/hp/hpoa/phenotype.hpoa"
+  },
+  {
+    "page": 7,
+    "anchor_text": "2021 paper",
+    "uri": "https://academic.oup.com/nar/article/49/D1/D1207/6017351"
+  },
+  {
+    "page": 7,
+    "anchor_text": "HPO licence",
+    "uri": "https://hpo.jax.org/license"
+  },
+  {
+    "page": 7,
+    "anchor_text": "Paper",
+    "uri": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4572507/"
+  },
+  {
+    "page": 7,
+    "anchor_text": "Download page",
+    "uri": "https://sciences.orphadata.com/phenotypes/"
+  },
+  {
+    "page": 7,
+    "anchor_text": "HOOM",
+    "uri": "https://sciences.orphadata.com/hoom/"
+  },
+  {
+    "page": 7,
+    "anchor_text": "data description",
+    "uri": "https://www.orphadata.com/docs/OrphadataScienceDataDescription.pdf"
+  },
+  {
+    "page": 7,
+    "anchor_text": "Analysis",
+    "uri": "https://github.com/dhimmel/hsdn"
+  },
+  {
+    "page": 7,
+    "anchor_text": "repository",
+    "uri": "https://github.com/dhimmel/hsdn"
+  },
+  {
+    "page": 8,
+    "anchor_text": "Original page",
+    "uri": "https://people.dbmi.columbia.edu/~friedma/Projects/DiseaseSymptomKB/"
+  },
+  {
+    "page": 8,
+    "anchor_text": "Kaggle copy",
+    "uri": "https://www.kaggle.com/datasets/wisnuafifuddin/disease-symptom-knowledge-database-by-columbia-edu"
+  },
+  {
+    "page": 8,
+    "anchor_text": "itachi9604",
+    "uri": "https://www.kaggle.com/datasets/itachi9604/disease-symptom-description-dataset"
+  },
+  {
+    "page": 8,
+    "anchor_text": "SympScan",
+    "uri": "https://www.kaggle.com/datasets/behzadhassan/sympscan-symptomps-to-disease"
+  },
+  {
+    "page": 8,
+    "anchor_text": "GitHub",
+    "uri": "https://github.com/itachi9604/Disease-Symptom-dataset"
+  },
+  {
+    "page": 8,
+    "anchor_text": "Repository",
+    "uri": "https://github.com/hetio/hetionet"
+  },
+  {
+    "page": 8,
+    "anchor_text": "Harvard Dataverse",
+    "uri": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IXA7BM"
+  },
+  {
+    "page": 8,
+    "anchor_text": "paper",
+    "uri": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9893183/"
+  },
+  {
+    "page": 9,
+    "anchor_text": "PrimeKG-",
+    "uri": "https://www.biorxiv.org/content/10.64898/2026.07.14.738415v3.full.pdf"
+  },
+  {
+    "page": 9,
+    "anchor_text": "Plus",
+    "uri": "https://www.biorxiv.org/content/10.64898/2026.07.14.738415v3.full.pdf"
+  },
+  {
+    "page": 9,
+    "anchor_text": "Mondo",
+    "uri": "http://obofoundry.org/ontology/mondo.html"
+  },
+  {
+    "page": 9,
+    "anchor_text": "Symptom Ontology",
+    "uri": "https://obofoundry.org/ontology/symp.html"
+  },
+  {
+    "page": 9,
+    "anchor_text": "as cited",
+    "uri": "https://arxiv.org/pdf/2307.05727"
+  },
+  {
+    "page": 9,
+    "anchor_text": "API licence",
+    "uri": "https://icd.who.int/icdapi/docs2/license/"
+  },
+  {
+    "page": 9,
+    "anchor_text": "overview",
+    "uri": "https://en.wikipedia.org/wiki/ICD-11"
+  },
+  {
+    "page": 9,
+    "anchor_text": "NRCeS",
+    "uri": "https://www.nrces.in/faqs"
+  },
+  {
+    "page": 9,
+    "anchor_text": "US National Library of Medicine",
+    "uri": "https://www.nlm.nih.gov/healthit/snomedct/snomed_licensing.html"
+  },
+  {
+    "page": 9,
+    "anchor_text": "Data exchange",
+    "uri": "https://ghdx.healthdata.org/"
+  },
+  {
+    "page": 10,
+    "anchor_text": "Full set",
+    "uri": "https://physionet.org/content/mimic-iv-ed"
+  },
+  {
+    "page": 10,
+    "anchor_text": "demo",
+    "uri": "https://www.physionet.org/content/mimic-iv-ed-demo/2.2/"
+  },
+  {
+    "page": 10,
+    "anchor_text": "triage",
+    "uri": "https://mimic.mit.edu/docs/iv/modules/ed/triage.html"
+  },
+  {
+    "page": 10,
+    "anchor_text": "PhysioNet v1.0.2",
+    "uri": "https://physionet.org/content/mimic-iv-ext-cds/1.0.2/"
+  },
+  {
+    "page": 10,
+    "anchor_text": "PhysioNet",
+    "uri": "https://physionet.org/content/mimic-iv-ext-direct/1.0.0/"
+  },
+  {
+    "page": 11,
+    "anchor_text": "PhysioNet index",
+    "uri": "https://physionet.org/content/?topic=mimic-iv"
+  },
+  {
+    "page": 11,
+    "anchor_text": "MIETIC",
+    "uri": "https://physionet.org/content/mietic/1.0.0/"
+  },
+  {
+    "page": 11,
+    "anchor_text": "PhysioNet emergency index",
+    "uri": "https://physionet.org/content/?topic=emergency"
+  },
+  {
+    "page": 11,
+    "anchor_text": "2021 documentation",
+    "uri": "https://ftp.cdc.gov/pub/health_statistics/nchs/dataset_documentation/nhamcs/doc21-ed-508.Pdf"
+  },
+  {
+    "page": 11,
+    "anchor_text": "Repository",
+    "uri": "https://github.com/google-research-datasets/scin"
+  },
+  {
+    "page": 11,
+    "anchor_text": "paper",
+    "uri": "https://arxiv.org/pdf/2402.18545"
+  },
+  {
+    "page": 12,
+    "anchor_text": "Repository",
+    "uri": "https://github.com/monarch-initiative/phenopacket-store"
+  },
+  {
+    "page": 12,
+    "anchor_text": "paper",
+    "uri": "https://www.sciencedirect.com/science/article/pii/S2666247724001118"
+  },
+  {
+    "page": 12,
+    "anchor_text": "Dermatology",
+    "uri": "https://archive.ics.uci.edu/dataset/33/dermatology"
+  },
+  {
+    "page": 12,
+    "anchor_text": "Heart Disease",
+    "uri": "https://archive.ics.uci.edu/dataset/45/heart-disease"
+  },
+  {
+    "page": 12,
+    "anchor_text": "Z-Alizadeh Sani",
+    "uri": "https://archive.ics.uci.edu/dataset/412/z+alizadeh+sani"
+  }
+]
