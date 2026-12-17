@@ -61,6 +61,14 @@ def safe_extract_tar(tar_path: Path, dest_dir: Path) -> list[Path]:
 
 def safe_extract_gz(gz_path: Path, dest_dir: Path) -> Path:
     out_name = gz_path.name[:-3] if gz_path.name.endswith(".gz") else gz_path.name + ".out"
+    magic = gz_path.read_bytes()[:6]
+    if not magic.startswith(b"\x1f\x8b"):
+        if magic.lstrip().startswith(b"<?xml") and not out_name.endswith(".xml"):
+            out_name += ".xml"
+        target = dest_dir / out_name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(gz_path, target)
+        return target
     target = dest_dir / out_name
     target.parent.mkdir(parents=True, exist_ok=True)
     if not target.exists():

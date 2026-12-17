@@ -1,0 +1,3810 @@
+{
+  "summary": {
+    "VERIFIED_MEDICAL_DATA_PRESENT": 88,
+    "ISSUES_FOUND": 7,
+    "CODE_OR_DOCS_ONLY_NO_MEDICAL_DATA": 1
+  },
+  "datasets": [
+    {
+      "dataset_id": "ddxplus",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 42,
+      "extracted_file_count": 42,
+      "usable_data_file_count": 7,
+      "usable_data_bytes": 846784929,
+      "code_file_count": 15,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "release_conditions.json",
+          "size": 26793,
+          "ext": ".json"
+        },
+        {
+          "file": "release_evidences.json",
+          "size": 198524,
+          "ext": ".json"
+        },
+        {
+          "file": "citations.curation.json",
+          "size": 34,
+          "ext": ".json"
+        },
+        {
+          "file": "citations.json",
+          "size": 21430,
+          "ext": ".json"
+        },
+        {
+          "file": "release_test_patients",
+          "size": 88582473,
+          "ext": "no_ext"
+        },
+        {
+          "file": "release_train_patients",
+          "size": 670584506,
+          "ext": "no_ext"
+        },
+        {
+          "file": "release_validate_patients",
+          "size": 87371169,
+          "ext": "no_ext"
+        }
+      ]
+    },
+    {
+      "dataset_id": "symcat",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 16,
+      "extracted_file_count": 16,
+      "usable_data_file_count": 3,
+      "usable_data_bytes": 15813667,
+      "code_file_count": 11,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "us_states_census_data_15.csv",
+          "size": 33353,
+          "ext": ".csv"
+        },
+        {
+          "file": "symcat-474-symptoms.csv",
+          "size": 3099199,
+          "ext": ".csv"
+        },
+        {
+          "file": "symcat-801-diseases.csv",
+          "size": 12681115,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "symcat_sd_90",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 515,
+      "extracted_file_count": 515,
+      "usable_data_file_count": 57,
+      "usable_data_bytes": 7859655,
+      "code_file_count": 101,
+      "bad_files": [
+        {
+          "file": "03_extracted\\symcat_sd_90\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\dise_sym_num_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\symcat_sd_90\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\goal_dict_original_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\symcat_sd_90\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\test_goal_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": [
+        {
+          "file": "update.txt",
+          "size": 87,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        },
+        {
+          "file": "action_mat_dxy.txt",
+          "size": 20784,
+          "ext": ".txt"
+        },
+        {
+          "file": "dia_acts_dxy.txt",
+          "size": 57,
+          "ext": ".txt"
+        },
+        {
+          "file": "diseases_dxy.txt",
+          "size": 79,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_num_dict_dxy.txt",
+          "size": 2117,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_pro_dxy.txt",
+          "size": 1850,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "nlice",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 57,
+      "extracted_file_count": 57,
+      "usable_data_file_count": 56,
+      "usable_data_bytes": 771651352,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "conditions.json",
+          "size": 169613,
+          "ext": ".json"
+        },
+        {
+          "file": "(Acute) Mastoiditis.csv",
+          "size": 14728929,
+          "ext": ".csv"
+        },
+        {
+          "file": "Acute pancreatitis.csv",
+          "size": 17336383,
+          "ext": ".csv"
+        },
+        {
+          "file": "Acute pyelonefritis.csv",
+          "size": 11940379,
+          "ext": ".csv"
+        },
+        {
+          "file": "Appendicitis.csv",
+          "size": 15582331,
+          "ext": ".csv"
+        },
+        {
+          "file": "Asthma.csv",
+          "size": 10536141,
+          "ext": ".csv"
+        },
+        {
+          "file": "Atrophic gastritis.csv",
+          "size": 14007829,
+          "ext": ".csv"
+        },
+        {
+          "file": "Bacterial (Gastro)enteritis (Salmonella infection most likely).csv",
+          "size": 14977711,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "muzhi",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 515,
+      "extracted_file_count": 515,
+      "usable_data_file_count": 57,
+      "usable_data_bytes": 7859655,
+      "code_file_count": 101,
+      "bad_files": [
+        {
+          "file": "03_extracted\\muzhi\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\dise_sym_num_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\muzhi\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\goal_dict_original_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\muzhi\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\test_goal_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": [
+        {
+          "file": "update.txt",
+          "size": 87,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        },
+        {
+          "file": "action_mat_dxy.txt",
+          "size": 20784,
+          "ext": ".txt"
+        },
+        {
+          "file": "dia_acts_dxy.txt",
+          "size": 57,
+          "ext": ".txt"
+        },
+        {
+          "file": "diseases_dxy.txt",
+          "size": 79,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_num_dict_dxy.txt",
+          "size": 2117,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_pro_dxy.txt",
+          "size": 1850,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mz_4",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 515,
+      "extracted_file_count": 515,
+      "usable_data_file_count": 57,
+      "usable_data_bytes": 7859655,
+      "code_file_count": 101,
+      "bad_files": [
+        {
+          "file": "03_extracted\\mz_4\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\dise_sym_num_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\mz_4\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\goal_dict_original_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\mz_4\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\test_goal_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": [
+        {
+          "file": "update.txt",
+          "size": 87,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        },
+        {
+          "file": "action_mat_dxy.txt",
+          "size": 20784,
+          "ext": ".txt"
+        },
+        {
+          "file": "dia_acts_dxy.txt",
+          "size": 57,
+          "ext": ".txt"
+        },
+        {
+          "file": "diseases_dxy.txt",
+          "size": 79,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_num_dict_dxy.txt",
+          "size": 2117,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_pro_dxy.txt",
+          "size": 1850,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mz_10",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 515,
+      "extracted_file_count": 515,
+      "usable_data_file_count": 57,
+      "usable_data_bytes": 7859655,
+      "code_file_count": 101,
+      "bad_files": [
+        {
+          "file": "03_extracted\\mz_10\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\dise_sym_num_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\mz_10\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\goal_dict_original_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\mz_10\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\test_goal_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": [
+        {
+          "file": "update.txt",
+          "size": 87,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        },
+        {
+          "file": "action_mat_dxy.txt",
+          "size": 20784,
+          "ext": ".txt"
+        },
+        {
+          "file": "dia_acts_dxy.txt",
+          "size": 57,
+          "ext": ".txt"
+        },
+        {
+          "file": "diseases_dxy.txt",
+          "size": 79,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_num_dict_dxy.txt",
+          "size": 2117,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_pro_dxy.txt",
+          "size": 1850,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "dxy",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 515,
+      "extracted_file_count": 515,
+      "usable_data_file_count": 57,
+      "usable_data_bytes": 7859655,
+      "code_file_count": 101,
+      "bad_files": [
+        {
+          "file": "03_extracted\\dxy\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\dise_sym_num_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\dxy\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\goal_dict_original_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\dxy\\github_repo\\OpenMedicalChatBox\\Data\\Fudan-Medical-Dialogue2.0\\synthetic_dataset\\dataset_dxy\\test_goal_dict_dxy.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": [
+        {
+          "file": "update.txt",
+          "size": 87,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        },
+        {
+          "file": "action_mat_dxy.txt",
+          "size": 20784,
+          "ext": ".txt"
+        },
+        {
+          "file": "dia_acts_dxy.txt",
+          "size": 57,
+          "ext": ".txt"
+        },
+        {
+          "file": "diseases_dxy.txt",
+          "size": 79,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_num_dict_dxy.txt",
+          "size": 2117,
+          "ext": ".txt"
+        },
+        {
+          "file": "dise_sym_pro_dxy.txt",
+          "size": 1850,
+          "ext": ".txt"
+        },
+        {
+          "file": "dxy_dialog_data_dialog_v2.txt",
+          "size": 673127,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "imcs_21",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 251,
+      "extracted_file_count": 251,
+      "usable_data_file_count": 30,
+      "usable_data_bytes": 83058012,
+      "code_file_count": 184,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "misc.xml",
+          "size": 195,
+          "ext": ".xml"
+        },
+        {
+          "file": "modules.xml",
+          "size": 271,
+          "ext": ".xml"
+        },
+        {
+          "file": "vcs.xml",
+          "size": 185,
+          "ext": ".xml"
+        },
+        {
+          "file": "dev.json",
+          "size": 15138259,
+          "ext": ".json"
+        },
+        {
+          "file": "symptom_norm.csv",
+          "size": 4177,
+          "ext": ".csv"
+        },
+        {
+          "file": "test.json",
+          "size": 14900333,
+          "ext": ".json"
+        },
+        {
+          "file": "test_input.json",
+          "size": 6158027,
+          "ext": ".json"
+        },
+        {
+          "file": "train.json",
+          "size": 44553527,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mddial",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 11,
+      "extracted_file_count": 11,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 1650022,
+      "code_file_count": 5,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "disease.txt",
+          "size": 169,
+          "ext": ".txt"
+        },
+        {
+          "file": "disease_symptoms.txt",
+          "size": 10407,
+          "ext": ".txt"
+        },
+        {
+          "file": "symptom.txt",
+          "size": 1801,
+          "ext": ".txt"
+        },
+        {
+          "file": "test.json",
+          "size": 284863,
+          "ext": ".json"
+        },
+        {
+          "file": "train.json",
+          "size": 1352782,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mediq",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 20,
+      "extracted_file_count": 20,
+      "usable_data_file_count": 4,
+      "usable_data_bytes": 8401080,
+      "code_file_count": 11,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "medqa_dev_convo.jsonl",
+          "size": 3382911,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "medqa_test_convo.jsonl",
+          "size": 2185456,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "all_craft_md.jsonl",
+          "size": 245619,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "all_dev_good.jsonl",
+          "size": 2587094,
+          "ext": ".jsonl"
+        }
+      ]
+    },
+    {
+      "dataset_id": "agentclinic",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 15,
+      "extracted_file_count": 15,
+      "usable_data_file_count": 4,
+      "usable_data_bytes": 849696,
+      "code_file_count": 4,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "agentclinic_medqa.jsonl",
+          "size": 209988,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "agentclinic_medqa_extended.jsonl",
+          "size": 416503,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "agentclinic_nejm.jsonl",
+          "size": 31744,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "agentclinic_nejm_extended.jsonl",
+          "size": 191461,
+          "ext": ".jsonl"
+        }
+      ]
+    },
+    {
+      "dataset_id": "postzeun_patient_doctor",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 272,
+      "extracted_file_count": 272,
+      "usable_data_file_count": 271,
+      "usable_data_bytes": 2277538,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "CAR0001.txt",
+          "size": 6479,
+          "ext": ".txt"
+        },
+        {
+          "file": "CAR0002.txt",
+          "size": 7029,
+          "ext": ".txt"
+        },
+        {
+          "file": "CAR0003.txt",
+          "size": 8086,
+          "ext": ".txt"
+        },
+        {
+          "file": "CAR0004.txt",
+          "size": 5468,
+          "ext": ".txt"
+        },
+        {
+          "file": "CAR0005.txt",
+          "size": 7544,
+          "ext": ".txt"
+        },
+        {
+          "file": "DER0001.txt",
+          "size": 8614,
+          "ext": ".txt"
+        },
+        {
+          "file": "GAS0001.txt",
+          "size": 5993,
+          "ext": ".txt"
+        },
+        {
+          "file": "GAS0002.txt",
+          "size": 6778,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "open_xddx",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 5,
+      "extracted_file_count": 5,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 258166,
+      "code_file_count": 1,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "Open-XDDx.xlsx",
+          "size": 258166,
+          "ext": ".xlsx"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medcasereasoning",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 15,
+      "extracted_file_count": 15,
+      "usable_data_file_count": 4,
+      "usable_data_bytes": 315619938,
+      "code_file_count": 5,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "medcasereasoning_core.csv",
+          "size": 205157823,
+          "ext": ".csv"
+        },
+        {
+          "file": "test-00000-of-00001.parquet",
+          "size": 7346727,
+          "ext": ".parquet"
+        },
+        {
+          "file": "train-00000-of-00001.parquet",
+          "size": 99332305,
+          "ext": ".parquet"
+        },
+        {
+          "file": "val-00000-of-00001.parquet",
+          "size": 3783083,
+          "ext": ".parquet"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medreason",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 25,
+      "extracted_file_count": 25,
+      "usable_data_file_count": 6,
+      "usable_data_bytes": 119522562,
+      "code_file_count": 11,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "ours_quality_33000.jsonl",
+          "size": 115474386,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "HLE_biomed.jsonl",
+          "size": 144907,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "medbullets_op4.jsonl",
+          "size": 352393,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "medbullets_op5.jsonl",
+          "size": 362235,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "medqa_test.jsonl",
+          "size": 1327058,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "MedXpertQA_test.jsonl",
+          "size": 1861583,
+          "ext": ".jsonl"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medpi_dataset",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 7,
+      "extracted_file_count": 7,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 302222798,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "conversations.csv",
+          "size": 493145,
+          "ext": ".csv"
+        },
+        {
+          "file": "conversations_messages.jsonl",
+          "size": 140501369,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "dimensions.csv",
+          "size": 17623,
+          "ext": ".csv"
+        },
+        {
+          "file": "patients.csv",
+          "size": 36390,
+          "ext": ".csv"
+        },
+        {
+          "file": "scores.csv",
+          "size": 161174271,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "remedi",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 89,
+      "extracted_file_count": 89,
+      "usable_data_file_count": 37,
+      "usable_data_bytes": 72015062,
+      "code_file_count": 30,
+      "bad_files": [
+        {
+          "file": "03_extracted\\remedi\\github_repo\\data\\Intermediate_file\\Entity.txt",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": [
+        {
+          "file": "MIT-license.txt",
+          "size": 1086,
+          "ext": ".txt"
+        },
+        {
+          "file": "deployment.xml",
+          "size": 883,
+          "ext": ".xml"
+        },
+        {
+          "file": "misc.xml",
+          "size": 188,
+          "ext": ".xml"
+        },
+        {
+          "file": "modules.xml",
+          "size": 291,
+          "ext": ".xml"
+        },
+        {
+          "file": "vcs.xml",
+          "size": 185,
+          "ext": ".xml"
+        },
+        {
+          "file": "dev_human_annotation.txt",
+          "size": 925702,
+          "ext": ".txt"
+        },
+        {
+          "file": "dev_natural_perturbation.txt",
+          "size": 1336364,
+          "ext": ".txt"
+        },
+        {
+          "file": "ReMeDi-base.json",
+          "size": 17385176,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "cmb_clin",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 69,
+      "extracted_file_count": 85,
+      "usable_data_file_count": 23,
+      "usable_data_bytes": 469250176,
+      "code_file_count": 31,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "CMB-Clin-qa.json",
+          "size": 259904,
+          "ext": ".json"
+        },
+        {
+          "file": "CMB-Clin-qa.json",
+          "size": 259904,
+          "ext": ".json"
+        },
+        {
+          "file": "CMB-test-choice-hierarchy.json",
+          "size": 1278,
+          "ext": ".json"
+        },
+        {
+          "file": "CMB-test-choice-question-merge.json",
+          "size": 6009783,
+          "ext": ".json"
+        },
+        {
+          "file": "CMB-train-hierarchy.json",
+          "size": 1323,
+          "ext": ".json"
+        },
+        {
+          "file": "CMB-train-merge.json",
+          "size": 148473163,
+          "ext": ".json"
+        },
+        {
+          "file": "CMB-val-hierarchy.json",
+          "size": 1005,
+          "ext": ".json"
+        },
+        {
+          "file": "CMB-val-merge.json",
+          "size": 600626,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medqa_cs",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 15,
+      "extracted_file_count": 15,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 47681998,
+      "code_file_count": 3,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "med-student.json",
+          "size": 13965170,
+          "ext": ".json"
+        },
+        {
+          "file": "med-exam.json",
+          "size": 19744315,
+          "ext": ".json"
+        },
+        {
+          "file": "med-student.json",
+          "size": 13965170,
+          "ext": ".json"
+        },
+        {
+          "file": "exam_croissant.json",
+          "size": 3511,
+          "ext": ".json"
+        },
+        {
+          "file": "student_croissant.json",
+          "size": 3832,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "semigran_45",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 48,
+      "extracted_file_count": 48,
+      "usable_data_file_count": 46,
+      "usable_data_bytes": 341769,
+      "code_file_count": 1,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "nejm45_eval.csv",
+          "size": 42620,
+          "ext": ".csv"
+        },
+        {
+          "file": "NEJM45_AcuteBronchitis.txt",
+          "size": 8814,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcuteBronchitisResolved.txt",
+          "size": 7238,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcuteConjunctivitis.txt",
+          "size": 8733,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcuteLiverFailure.txt",
+          "size": 2248,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcuteOtitisMedia.txt",
+          "size": 5820,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcutePharyngitis.txt",
+          "size": 6620,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcutePharyngitisStrep.txt",
+          "size": 5490,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "columbia_dskb",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 9795729,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "fixed_augmented_dataset_multibiner_num_augmentations_100_cleaned.csv",
+          "size": 9679262,
+          "ext": ".csv"
+        },
+        {
+          "file": "main_cleaned_fix.csv",
+          "size": 116467,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "hsdn",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 6,
+      "extracted_file_count": 6,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 1023576,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "symptoms-DO.tsv",
+          "size": 1023576,
+          "ext": ".tsv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "bodhi_s",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 31,
+      "extracted_file_count": 31,
+      "usable_data_file_count": 27,
+      "usable_data_bytes": 25554509,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "nl_facts.jsonl",
+          "size": 1370405,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "triples.jsonl",
+          "size": 3174110,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "edges_has_prerequisite.csv",
+          "size": 2118,
+          "ext": ".csv"
+        },
+        {
+          "file": "edges_is_influenced_by.csv",
+          "size": 36027,
+          "ext": ".csv"
+        },
+        {
+          "file": "edges_present_in.csv",
+          "size": 625417,
+          "ext": ".csv"
+        },
+        {
+          "file": "edges_related_to.csv",
+          "size": 23159,
+          "ext": ".csv"
+        },
+        {
+          "file": "edges_treated_by.csv",
+          "size": 32156,
+          "ext": ".csv"
+        },
+        {
+          "file": "nodes_condition.csv",
+          "size": 84070,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "bodhi_m",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 31,
+      "extracted_file_count": 31,
+      "usable_data_file_count": 27,
+      "usable_data_bytes": 21878770,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "nl_facts.jsonl",
+          "size": 340181,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "triples.jsonl",
+          "size": 528595,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "edges_has_prerequisite.csv",
+          "size": 2118,
+          "ext": ".csv"
+        },
+        {
+          "file": "edges_is_influenced_by.csv",
+          "size": 36027,
+          "ext": ".csv"
+        },
+        {
+          "file": "edges_present_in.csv",
+          "size": 625417,
+          "ext": ".csv"
+        },
+        {
+          "file": "edges_related_to.csv",
+          "size": 23159,
+          "ext": ".csv"
+        },
+        {
+          "file": "edges_treated_by.csv",
+          "size": 32156,
+          "ext": ".csv"
+        },
+        {
+          "file": "nodes_condition.csv",
+          "size": 84070,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "dhivyeshrk_disease_symptom",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 4,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 381573734,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "Final_Augmented_dataset_Diseases_and_Symptoms.csv",
+          "size": 190786867,
+          "ext": ".csv"
+        },
+        {
+          "file": "Final_Augmented_dataset_Diseases_and_Symptoms.csv",
+          "size": 190786867,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "kaushil268_disease_prediction",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 1394037,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "Testing.csv",
+          "size": 13781,
+          "ext": ".csv"
+        },
+        {
+          "file": "Training.csv",
+          "size": 1380256,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "abhishekgodara_symptoms_to_diseases",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 212527520,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "data.csv",
+          "size": 190785690,
+          "ext": ".csv"
+        },
+        {
+          "file": "final_symptoms_to_disease.csv",
+          "size": 21741830,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "sibamsamanta07_disease_symptom",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 8,
+      "usable_data_file_count": 8,
+      "usable_data_bytes": 1757905,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "description.csv",
+          "size": 4017,
+          "ext": ".csv"
+        },
+        {
+          "file": "diets.csv",
+          "size": 4671,
+          "ext": ".csv"
+        },
+        {
+          "file": "medications.csv",
+          "size": 4643,
+          "ext": ".csv"
+        },
+        {
+          "file": "precautions_df.csv",
+          "size": 3644,
+          "ext": ".csv"
+        },
+        {
+          "file": "Symptom-severity.csv",
+          "size": 2332,
+          "ext": ".csv"
+        },
+        {
+          "file": "symtoms_df.csv",
+          "size": 347918,
+          "ext": ".csv"
+        },
+        {
+          "file": "Training.csv",
+          "size": 1370414,
+          "ext": ".csv"
+        },
+        {
+          "file": "workout_df.csv",
+          "size": 20266,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "symptom2disease",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 4,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 459704,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "Symptom2Disease.csv",
+          "size": 229852,
+          "ext": ".csv"
+        },
+        {
+          "file": "Symptom2Disease.csv",
+          "size": 229852,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "sympscan",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 6,
+      "usable_data_file_count": 6,
+      "usable_data_bytes": 46056946,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "description.csv",
+          "size": 19003,
+          "ext": ".csv"
+        },
+        {
+          "file": "diets.csv",
+          "size": 20660,
+          "ext": ".csv"
+        },
+        {
+          "file": "Diseases_and_Symptoms_dataset.csv",
+          "size": 45968162,
+          "ext": ".csv"
+        },
+        {
+          "file": "medications.csv",
+          "size": 16750,
+          "ext": ".csv"
+        },
+        {
+          "file": "precautions.csv",
+          "size": 11182,
+          "ext": ".csv"
+        },
+        {
+          "file": "workout.csv",
+          "size": 21189,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "itachi9604_disease_symptom",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 3,
+      "extracted_file_count": 6,
+      "usable_data_file_count": 4,
+      "usable_data_bytes": 649047,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "dataset.csv",
+          "size": 632202,
+          "ext": ".csv"
+        },
+        {
+          "file": "Symptom-severity.csv",
+          "size": 2332,
+          "ext": ".csv"
+        },
+        {
+          "file": "symptom_Description.csv",
+          "size": 11025,
+          "ext": ".csv"
+        },
+        {
+          "file": "symptom_precaution.csv",
+          "size": 3488,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "gretelai_symptom_to_diagnosis",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 4,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 213500,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "test.jsonl",
+          "size": 42506,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "train.jsonl",
+          "size": 170994,
+          "ext": ".jsonl"
+        }
+      ]
+    },
+    {
+      "dataset_id": "sajjadhadi_disease_diagnosis",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 4,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 28443487,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "test-00000-of-00001.parquet",
+          "size": 1151308,
+          "ext": ".parquet"
+        },
+        {
+          "file": "train-00000-of-00001.parquet",
+          "size": 27292179,
+          "ext": ".parquet"
+        }
+      ]
+    },
+    {
+      "dataset_id": "bangla_disease_symptom",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 3,
+      "extracted_file_count": 3,
+      "usable_data_file_count": 3,
+      "usable_data_bytes": 639114,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "cleaned_dataset.xlsx",
+          "size": 294479,
+          "ext": ".xlsx"
+        },
+        {
+          "file": "cleaned_dataset_with_english_translation.xlsx",
+          "size": 295307,
+          "ext": ".xlsx"
+        },
+        {
+          "file": "dataset.xlsx",
+          "size": 49328,
+          "ext": ".xlsx"
+        }
+      ]
+    },
+    {
+      "dataset_id": "meddialog_en",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 6,
+      "extracted_file_count": 6,
+      "usable_data_file_count": 3,
+      "usable_data_bytes": 524214,
+      "code_file_count": 1,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "english-dev.json",
+          "size": 57706,
+          "ext": ".json"
+        },
+        {
+          "file": "english-test.json",
+          "size": 52018,
+          "ext": ".json"
+        },
+        {
+          "file": "english-train.json",
+          "size": 414490,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "meddialog_cn",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 3,
+      "extracted_file_count": 3,
+      "usable_data_file_count": 3,
+      "usable_data_bytes": 2082354155,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "chinese-dev.json",
+          "size": 208871784,
+          "ext": ".json"
+        },
+        {
+          "file": "chinese-test.json",
+          "size": 208276068,
+          "ext": ".json"
+        },
+        {
+          "file": "chinese-train.json",
+          "size": 1665206303,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "meddg",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 30,
+      "extracted_file_count": 30,
+      "usable_data_file_count": 19,
+      "usable_data_bytes": 190036283,
+      "code_file_count": 9,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "160_last_topic2num.pk",
+          "size": 2972,
+          "ext": ".pk"
+        },
+        {
+          "file": "dev.pk",
+          "size": 3813650,
+          "ext": ".pk"
+        },
+        {
+          "file": "gen_dev.pk",
+          "size": 8500397,
+          "ext": ".pk"
+        },
+        {
+          "file": "gen_test.pk",
+          "size": 4247233,
+          "ext": ".pk"
+        },
+        {
+          "file": "gen_train.pk",
+          "size": 63954764,
+          "ext": ".pk"
+        },
+        {
+          "file": "moban_dic.pk",
+          "size": 10788873,
+          "ext": ".pk"
+        },
+        {
+          "file": "new_cy_bii.pk",
+          "size": 430756,
+          "ext": ".pk"
+        },
+        {
+          "file": "test.pk",
+          "size": 1891827,
+          "ext": ".pk"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mts_dialog",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 11,
+      "extracted_file_count": 11,
+      "usable_data_file_count": 9,
+      "usable_data_bytes": 8248229,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "MTS-Dialog-Augmented-TrainingSet-1-En-FR-EN-2402-Pairs.csv",
+          "size": 1874120,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-Augmented-TrainingSet-2-EN-ES-EN-2402-Pairs.csv",
+          "size": 1873320,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-Augmented-TrainingSet-3-FR-and-ES-3603-Pairs-final.csv",
+          "size": 2705618,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-Automatic-Summaries-ValidationSet.csv",
+          "size": 332713,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-Manual-Scores4CorrelationStudy.csv",
+          "size": 12969,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-TestSet-1-MEDIQA-Chat-2023.csv",
+          "size": 162806,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-TestSet-2-MEDIQA-Sum-2023.csv",
+          "size": 171558,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-TrainingSet.csv",
+          "size": 1041071,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mts_dialog_clinical_note",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 11,
+      "extracted_file_count": 11,
+      "usable_data_file_count": 9,
+      "usable_data_bytes": 8248229,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "MTS-Dialog-Augmented-TrainingSet-1-En-FR-EN-2402-Pairs.csv",
+          "size": 1874120,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-Augmented-TrainingSet-2-EN-ES-EN-2402-Pairs.csv",
+          "size": 1873320,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-Augmented-TrainingSet-3-FR-and-ES-3603-Pairs-final.csv",
+          "size": 2705618,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-Automatic-Summaries-ValidationSet.csv",
+          "size": 332713,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-Manual-Scores4CorrelationStudy.csv",
+          "size": 12969,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-TestSet-1-MEDIQA-Chat-2023.csv",
+          "size": 162806,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-TestSet-2-MEDIQA-Sum-2023.csv",
+          "size": 171558,
+          "ext": ".csv"
+        },
+        {
+          "file": "MTS-Dialog-TrainingSet.csv",
+          "size": 1041071,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "aci_bench",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 513,
+      "extracted_file_count": 559,
+      "usable_data_file_count": 532,
+      "usable_data_bytes": 83549233,
+      "code_file_count": 21,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "semantic_types.txt",
+          "size": 5596,
+          "ext": ".txt"
+        },
+        {
+          "file": "BioBART_clinicalnlp_taskC_test2_full.json",
+          "size": 33629,
+          "ext": ".json"
+        },
+        {
+          "file": "BioBART_test2_full.json",
+          "size": 33452,
+          "ext": ".json"
+        },
+        {
+          "file": "LED_clinicalnlp_taskC_test2_division_combined.json",
+          "size": 33810,
+          "ext": ".json"
+        },
+        {
+          "file": "LED_pubmed_clinicalnlp_taskB_test1_division_combined.json",
+          "size": 33556,
+          "ext": ".json"
+        },
+        {
+          "file": "LED_pubmed_test1_division_combined.json",
+          "size": 33556,
+          "ext": ".json"
+        },
+        {
+          "file": "LED_test2_division_combined.json",
+          "size": 33810,
+          "ext": ".json"
+        },
+        {
+          "file": "clef_taskC_test3.csv",
+          "size": 4899,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "primock57",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 330,
+      "extracted_file_count": 330,
+      "usable_data_file_count": 201,
+      "usable_data_bytes": 2010295689,
+      "code_file_count": 5,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "day1_consultation01_doctor.wav",
+          "size": 14653484,
+          "ext": ".wav"
+        },
+        {
+          "file": "day1_consultation01_patient.wav",
+          "size": 14651564,
+          "ext": ".wav"
+        },
+        {
+          "file": "day1_consultation02_doctor.wav",
+          "size": 17894444,
+          "ext": ".wav"
+        },
+        {
+          "file": "day1_consultation02_patient.wav",
+          "size": 17894444,
+          "ext": ".wav"
+        },
+        {
+          "file": "day1_consultation03_doctor.wav",
+          "size": 17418284,
+          "ext": ".wav"
+        },
+        {
+          "file": "day1_consultation03_patient.wav",
+          "size": 17418284,
+          "ext": ".wav"
+        },
+        {
+          "file": "day1_consultation04_doctor.wav",
+          "size": 19695404,
+          "ext": ".wav"
+        },
+        {
+          "file": "day1_consultation04_patient.wav",
+          "size": 19693484,
+          "ext": ".wav"
+        }
+      ]
+    },
+    {
+      "dataset_id": "fareez_osce",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 544,
+      "usable_data_file_count": 544,
+      "usable_data_bytes": 1052991027,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "CAR0001.mp3",
+          "size": 3442455,
+          "ext": ".mp3"
+        },
+        {
+          "file": "CAR0002.mp3",
+          "size": 2791143,
+          "ext": ".mp3"
+        },
+        {
+          "file": "CAR0003.mp3",
+          "size": 3721959,
+          "ext": ".mp3"
+        },
+        {
+          "file": "CAR0004.mp3",
+          "size": 2382975,
+          "ext": ".mp3"
+        },
+        {
+          "file": "CAR0005.mp3",
+          "size": 3192723,
+          "ext": ".mp3"
+        },
+        {
+          "file": "DER0001.mp3",
+          "size": 6577377,
+          "ext": ".mp3"
+        },
+        {
+          "file": "GAS0001.mp3",
+          "size": 2987451,
+          "ext": ".mp3"
+        },
+        {
+          "file": "GAS0002.mp3",
+          "size": 3119931,
+          "ext": ".mp3"
+        }
+      ]
+    },
+    {
+      "dataset_id": "meditod",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 86,
+      "extracted_file_count": 86,
+      "usable_data_file_count": 11,
+      "usable_data_bytes": 10837360,
+      "code_file_count": 58,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "dialogs.json",
+          "size": 833830,
+          "ext": ".json"
+        },
+        {
+          "file": "test_ids.json",
+          "size": 7,
+          "ext": ".json"
+        },
+        {
+          "file": "train_ids.json",
+          "size": 7,
+          "ext": ".json"
+        },
+        {
+          "file": "valid_ids.json",
+          "size": 7,
+          "ext": ".json"
+        },
+        {
+          "file": "annotations.json",
+          "size": 4547630,
+          "ext": ".json"
+        },
+        {
+          "file": "dialogs.json",
+          "size": 4600868,
+          "ext": ".json"
+        },
+        {
+          "file": "sample_annotations.json",
+          "size": 17676,
+          "ext": ".json"
+        },
+        {
+          "file": "sample.json",
+          "size": 22035,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "sully_open_clinical",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2044,
+      "extracted_file_count": 2044,
+      "usable_data_file_count": 1673,
+      "usable_data_bytes": 87505174,
+      "code_file_count": 313,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "package-lock.json",
+          "size": 297510,
+          "ext": ".json"
+        },
+        {
+          "file": "manifest.jsonl",
+          "size": 309588,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "mts-dialog.jsonl",
+          "size": 1842275,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "history-and-physical.json",
+          "size": 19385,
+          "ext": ".json"
+        },
+        {
+          "file": "outpatient-soap.json",
+          "size": 14445,
+          "ext": ".json"
+        },
+        {
+          "file": "progress-note.json",
+          "size": 16699,
+          "ext": ".json"
+        },
+        {
+          "file": "behavioral-health-dap.json",
+          "size": 7549,
+          "ext": ".json"
+        },
+        {
+          "file": "cardiology.json",
+          "size": 17252,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "chatdoctor",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 29,
+      "extracted_file_count": 29,
+      "usable_data_file_count": 12,
+      "usable_data_bytes": 27185277,
+      "code_file_count": 9,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "alpaca_data.json",
+          "size": 23034003,
+          "ext": ".json"
+        },
+        {
+          "file": "chatdoctor5k.json",
+          "size": 3076507,
+          "ext": ".json"
+        },
+        {
+          "file": "format_dataset.csv",
+          "size": 894044,
+          "ext": ".csv"
+        },
+        {
+          "file": "disease_symptom.csv",
+          "size": 2604,
+          "ext": ".csv"
+        },
+        {
+          "file": "disease_database_mini.csv",
+          "size": 72570,
+          "ext": ".csv"
+        },
+        {
+          "file": "added_tokens.json",
+          "size": 24,
+          "ext": ".json"
+        },
+        {
+          "file": "config.json",
+          "size": 568,
+          "ext": ".json"
+        },
+        {
+          "file": "generation_config.json",
+          "size": 144,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "healthcaremagic_100k",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 3,
+      "extracted_file_count": 3,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 70518148,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "train-00000-of-00001-5e7cb295b9cff0bf.parquet",
+          "size": 70518148,
+          "ext": ".parquet"
+        }
+      ]
+    },
+    {
+      "dataset_id": "icliniq_10k",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 3,
+      "extracted_file_count": 3,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 9373080,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "train-00000-of-00001-7f15f39e4c3a7ee9.parquet",
+          "size": 9373080,
+          "ext": ".parquet"
+        }
+      ]
+    },
+    {
+      "dataset_id": "genmedgpt",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 3049246,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "GenMedGPT-5k.json",
+          "size": 3049246,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "notechat",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 7,
+      "extracted_file_count": 7,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 901023931,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "gpt-3.5-160k.csv",
+          "size": 739049419,
+          "ext": ".csv"
+        },
+        {
+          "file": "gpt-3.5.csv",
+          "size": 40493628,
+          "ext": ".csv"
+        },
+        {
+          "file": "gpt-4.csv",
+          "size": 40493628,
+          "ext": ".csv"
+        },
+        {
+          "file": "our_revised.csv",
+          "size": 40493628,
+          "ext": ".csv"
+        },
+        {
+          "file": "our_revised_v2.csv",
+          "size": 40493628,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "agbonnet_augmented_clinical_notes",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 7,
+      "extracted_file_count": 7,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 371950865,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "augmented_notes_30K.jsonl",
+          "size": 371946943,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "template_definitions.json",
+          "size": 3922,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "omi_health_soap",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 5,
+      "extracted_file_count": 5,
+      "usable_data_file_count": 3,
+      "usable_data_bytes": 166030920,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "test.json",
+          "size": 3520596,
+          "ext": ".json"
+        },
+        {
+          "file": "train.json",
+          "size": 154201236,
+          "ext": ".json"
+        },
+        {
+          "file": "validation.json",
+          "size": 8309088,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mtsamples",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 4,
+      "usable_data_file_count": 3,
+      "usable_data_bytes": 32281520,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "test_file6 (1).csv",
+          "size": 3116638,
+          "ext": ".csv"
+        },
+        {
+          "file": "train_file6 (1).csv",
+          "size": 12157646,
+          "ext": ".csv"
+        },
+        {
+          "file": "mtsamples.csv",
+          "size": 17007236,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medquad",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 11280,
+      "extracted_file_count": 11283,
+      "usable_data_file_count": 11280,
+      "usable_data_bytes": 50520976,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "readme.txt",
+          "size": 3105,
+          "ext": ".txt"
+        },
+        {
+          "file": "train-00000-of-00001-e36383d177026d53.parquet",
+          "size": 10718159,
+          "ext": ".parquet"
+        },
+        {
+          "file": "0000001.xml",
+          "size": 1666,
+          "ext": ".xml"
+        },
+        {
+          "file": "0000002.xml",
+          "size": 587,
+          "ext": ".xml"
+        },
+        {
+          "file": "0000003.xml",
+          "size": 1112,
+          "ext": ".xml"
+        },
+        {
+          "file": "0000004.xml",
+          "size": 2285,
+          "ext": ".xml"
+        },
+        {
+          "file": "0000005.xml",
+          "size": 1985,
+          "ext": ".xml"
+        },
+        {
+          "file": "0000006.xml",
+          "size": 749,
+          "ext": ".xml"
+        }
+      ]
+    },
+    {
+      "dataset_id": "liveqa_medical",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 4,
+      "usable_data_file_count": 4,
+      "usable_data_bytes": 1009989,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "Readme.txt",
+          "size": 5729,
+          "ext": ".txt"
+        },
+        {
+          "file": "TREC-2017-LiveQA-Medical-qrels-NIST-692.txt",
+          "size": 473793,
+          "ext": ".txt"
+        },
+        {
+          "file": "TREC-2017-LiveQA-Medical-Test-Questions-w-summaries.xml",
+          "size": 269934,
+          "ext": ".xml"
+        },
+        {
+          "file": "TREC-2017-LiveQA-Medical-Test.xml",
+          "size": 260533,
+          "ext": ".xml"
+        }
+      ]
+    },
+    {
+      "dataset_id": "healthsearchqa",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 4,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 149013,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "all.csv",
+          "size": 142285,
+          "ext": ".csv"
+        },
+        {
+          "file": "multimedqa140_subset.csv",
+          "size": 6728,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mimic_iv_ed_demo",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 8,
+      "extracted_file_count": 8,
+      "usable_data_file_count": 6,
+      "usable_data_bytes": 555789,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "diagnosis.csv",
+          "size": 32257,
+          "ext": ".csv"
+        },
+        {
+          "file": "edstays.csv",
+          "size": 21401,
+          "ext": ".csv"
+        },
+        {
+          "file": "medrecon.csv",
+          "size": 350275,
+          "ext": ".csv"
+        },
+        {
+          "file": "pyxis.csv",
+          "size": 75360,
+          "ext": ".csv"
+        },
+        {
+          "file": "triage.csv",
+          "size": 13366,
+          "ext": ".csv"
+        },
+        {
+          "file": "vitalsign.csv",
+          "size": 63130,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "pmc_patients",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 4,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 1382147467,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "PMC-Patients-V2.json",
+          "size": 837264372,
+          "ext": ".json"
+        },
+        {
+          "file": "PMC-Patients.csv",
+          "size": 544883095,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "phenopacket_store",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 12366,
+      "extracted_file_count": 12366,
+      "usable_data_file_count": 12349,
+      "usable_data_bytes": 169018556,
+      "code_file_count": 13,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "matplotlibrc",
+          "size": 32739,
+          "ext": "no_ext"
+        },
+        {
+          "file": "matplotlibrc",
+          "size": 32738,
+          "ext": "no_ext"
+        },
+        {
+          "file": "41467_2023_39645_MOESM4_ESM.xlsx",
+          "size": 18327,
+          "ext": ".xlsx"
+        },
+        {
+          "file": "PMID_37433783_P1.json",
+          "size": 7119,
+          "ext": ".json"
+        },
+        {
+          "file": "PMID_37433783_P10.json",
+          "size": 6896,
+          "ext": ".json"
+        },
+        {
+          "file": "PMID_37433783_P11.json",
+          "size": 6816,
+          "ext": ".json"
+        },
+        {
+          "file": "PMID_37433783_P12.json",
+          "size": 7282,
+          "ext": ".json"
+        },
+        {
+          "file": "PMID_37433783_P13.json",
+          "size": 5684,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "scin",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 9,
+      "extracted_file_count": 9,
+      "usable_data_file_count": 4,
+      "usable_data_bytes": 2195205,
+      "code_file_count": 3,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "scin_app_questions.csv",
+          "size": 2288,
+          "ext": ".csv"
+        },
+        {
+          "file": "scin_cases.csv",
+          "size": 1293926,
+          "ext": ".csv"
+        },
+        {
+          "file": "scin_labels.csv",
+          "size": 895734,
+          "ext": ".csv"
+        },
+        {
+          "file": "scin_label_questions.csv",
+          "size": 3257,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "synthea",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1559,
+      "extracted_file_count": 1559,
+      "usable_data_file_count": 1182,
+      "usable_data_bytes": 125238038,
+      "code_file_count": 335,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "cabg_test_cases.csv",
+          "size": 1396,
+          "ext": ".csv"
+        },
+        {
+          "file": "module_with_bad_distribution.json",
+          "size": 466,
+          "ext": ".json"
+        },
+        {
+          "file": "unweighted_code_map.json",
+          "size": 113,
+          "ext": ".json"
+        },
+        {
+          "file": "weighted_code_map.json",
+          "size": 244,
+          "ext": ".json"
+        },
+        {
+          "file": "sample_complete_patient.json",
+          "size": 848530,
+          "ext": ".json"
+        },
+        {
+          "file": "module_from_the_future.json",
+          "size": 967,
+          "ext": ".json"
+        },
+        {
+          "file": "allergies.json",
+          "size": 1919,
+          "ext": ".json"
+        },
+        {
+          "file": "artificial_heart_device.json",
+          "size": 3279,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "ncbi_disease",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1604,
+      "extracted_file_count": 1604,
+      "usable_data_file_count": 1595,
+      "usable_data_bytes": 6100106,
+      "code_file_count": 4,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "devel.tsv",
+          "size": 225244,
+          "ext": ".tsv"
+        },
+        {
+          "file": "test.tsv",
+          "size": 231101,
+          "ext": ".tsv"
+        },
+        {
+          "file": "train.tsv",
+          "size": 1281994,
+          "ext": ".tsv"
+        },
+        {
+          "file": "8589722.ann",
+          "size": 153,
+          "ext": ".ann"
+        },
+        {
+          "file": "8589722.txt",
+          "size": 761,
+          "ext": ".txt"
+        },
+        {
+          "file": "8589723.ann",
+          "size": 819,
+          "ext": ".ann"
+        },
+        {
+          "file": "8589723.txt",
+          "size": 1519,
+          "ext": ".txt"
+        },
+        {
+          "file": "8595416.ann",
+          "size": 317,
+          "ext": ".ann"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medmentions",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 11,
+      "extracted_file_count": 11,
+      "usable_data_file_count": 7,
+      "usable_data_bytes": 39624707,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "corpus_pubtator.txt",
+          "size": 17012359,
+          "ext": ".txt"
+        },
+        {
+          "file": "corpus_pubtator.txt",
+          "size": 22498009,
+          "ext": ".txt"
+        },
+        {
+          "file": "corpus_pubtator_pmids_all.txt",
+          "size": 43920,
+          "ext": ".txt"
+        },
+        {
+          "file": "corpus_pubtator_pmids_dev.txt",
+          "size": 8780,
+          "ext": ".txt"
+        },
+        {
+          "file": "corpus_pubtator_pmids_test.txt",
+          "size": 8790,
+          "ext": ".txt"
+        },
+        {
+          "file": "corpus_pubtator_pmids_trng.txt",
+          "size": 26350,
+          "ext": ".txt"
+        },
+        {
+          "file": "TypeMentionStats.xlsx",
+          "size": 26499,
+          "ext": ".xlsx"
+        }
+      ]
+    },
+    {
+      "dataset_id": "cadec",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 3751,
+      "usable_data_file_count": 3479,
+      "usable_data_bytes": 1051332,
+      "code_file_count": 0,
+      "bad_files": [
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\CAMBIA.1.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.197.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.243.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.28.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.285.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.299.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.308.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.313.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.383.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        },
+        {
+          "file": "03_extracted\\cadec\\csiro\\CADEC.v1\\AMT-SCT\\LIPITOR.4.ann",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": [
+        {
+          "file": "ARTHROTEC.1.ann",
+          "size": 433,
+          "ext": ".ann"
+        },
+        {
+          "file": "ARTHROTEC.10.ann",
+          "size": 151,
+          "ext": ".ann"
+        },
+        {
+          "file": "ARTHROTEC.100.ann",
+          "size": 241,
+          "ext": ".ann"
+        },
+        {
+          "file": "ARTHROTEC.101.ann",
+          "size": 201,
+          "ext": ".ann"
+        },
+        {
+          "file": "ARTHROTEC.102.ann",
+          "size": 138,
+          "ext": ".ann"
+        },
+        {
+          "file": "ARTHROTEC.103.ann",
+          "size": 289,
+          "ext": ".ann"
+        },
+        {
+          "file": "ARTHROTEC.104.ann",
+          "size": 441,
+          "ext": ".ann"
+        },
+        {
+          "file": "ARTHROTEC.105.ann",
+          "size": 677,
+          "ext": ".ann"
+        }
+      ]
+    },
+    {
+      "dataset_id": "uci_dermatology",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 25964,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "dermatology.data",
+          "size": 25964,
+          "ext": ".data"
+        }
+      ]
+    },
+    {
+      "dataset_id": "uci_heart_disease",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 22,
+      "usable_data_file_count": 10,
+      "usable_data_bytes": 627826,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "cleveland.data",
+          "size": 60669,
+          "ext": ".data"
+        },
+        {
+          "file": "hungarian.data",
+          "size": 62192,
+          "ext": ".data"
+        },
+        {
+          "file": "long-beach-va.data",
+          "size": 39892,
+          "ext": ".data"
+        },
+        {
+          "file": "new.data",
+          "size": 389771,
+          "ext": ".data"
+        },
+        {
+          "file": "processed.cleveland.data",
+          "size": 18461,
+          "ext": ".data"
+        },
+        {
+          "file": "processed.hungarian.data",
+          "size": 10263,
+          "ext": ".data"
+        },
+        {
+          "file": "processed.switzerland.data",
+          "size": 4109,
+          "ext": ".data"
+        },
+        {
+          "file": "processed.va.data",
+          "size": 6737,
+          "ext": ".data"
+        }
+      ]
+    },
+    {
+      "dataset_id": "uci_z_alizadeh_sani",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 123618,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "Z-Alizadeh sani dataset.xlsx",
+          "size": 123618,
+          "ext": ".xlsx"
+        }
+      ]
+    },
+    {
+      "dataset_id": "hpo",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 33037823,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "hp.json",
+          "size": 22079181,
+          "ext": ".json"
+        },
+        {
+          "file": "hp.obo",
+          "size": 10958642,
+          "ext": ".obo"
+        }
+      ]
+    },
+    {
+      "dataset_id": "hpo_phenotype_hpoa",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 57081564,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "genes_to_phenotype.txt",
+          "size": 20763759,
+          "ext": ".txt"
+        },
+        {
+          "file": "phenotype.hpoa",
+          "size": 36317805,
+          "ext": ".hpoa"
+        }
+      ]
+    },
+    {
+      "dataset_id": "orphadata_phenotypes",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 65363993,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "en_product4.xml",
+          "size": 65363993,
+          "ext": ".xml"
+        }
+      ]
+    },
+    {
+      "dataset_id": "ordo",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 52467529,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "ORDO_en_4.9.owl",
+          "size": 52467529,
+          "ext": ".owl"
+        }
+      ]
+    },
+    {
+      "dataset_id": "hoom",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 36934372,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "hoom_orphanet_3.1.owl",
+          "size": 36934372,
+          "ext": ".owl"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mondo",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 161464516,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "mondo.json",
+          "size": 108029318,
+          "ext": ".json"
+        },
+        {
+          "file": "mondo.obo",
+          "size": 53435198,
+          "ext": ".obo"
+        }
+      ]
+    },
+    {
+      "dataset_id": "disease_ontology",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 31800623,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "doid.json",
+          "size": 24450352,
+          "ext": ".json"
+        },
+        {
+          "file": "doid.obo",
+          "size": 7350271,
+          "ext": ".obo"
+        }
+      ]
+    },
+    {
+      "dataset_id": "primekg",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 56,
+      "extracted_file_count": 56,
+      "usable_data_file_count": 13,
+      "usable_data_bytes": 4177476633,
+      "code_file_count": 35,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "disease_features.tab",
+          "size": 112416299,
+          "ext": ".tab"
+        },
+        {
+          "file": "drug_features.tab",
+          "size": 9794797,
+          "ext": ".tab"
+        },
+        {
+          "file": "edges.csv",
+          "size": 386582390,
+          "ext": ".csv"
+        },
+        {
+          "file": "kg.csv",
+          "size": 981751236,
+          "ext": ".csv"
+        },
+        {
+          "file": "kg_giant.csv",
+          "size": 893328974,
+          "ext": ".csv"
+        },
+        {
+          "file": "kg_grouped.csv",
+          "size": 888336264,
+          "ext": ".csv"
+        },
+        {
+          "file": "kg_grouped_diseases.tab",
+          "size": 2710666,
+          "ext": ".tab"
+        },
+        {
+          "file": "kg_grouped_diseases_bert_map.tab",
+          "size": 1334344,
+          "ext": ".tab"
+        }
+      ]
+    },
+    {
+      "dataset_id": "hetionet",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 60,
+      "extracted_file_count": 102,
+      "usable_data_file_count": 19,
+      "usable_data_bytes": 163689045,
+      "code_file_count": 11,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "hetionet-v1.0-nodes.tsv",
+          "size": 2509984,
+          "ext": ".tsv"
+        },
+        {
+          "file": "hetionet-v1.0.json.bz2",
+          "size": 16112094,
+          "ext": ".bz2"
+        },
+        {
+          "file": "definitions.json",
+          "size": 6174,
+          "ext": ".json"
+        },
+        {
+          "file": "styles.json",
+          "size": 943,
+          "ext": ".json"
+        },
+        {
+          "file": "hetionet-v1.0-metagraph.json",
+          "size": 3022,
+          "ext": ".json"
+        },
+        {
+          "file": "hetionet-v1.0.json.bz2",
+          "size": 16112094,
+          "ext": ".bz2"
+        },
+        {
+          "file": "hetionet-v1.0.db.tar.bz2",
+          "size": 57630944,
+          "ext": ".bz2"
+        },
+        {
+          "file": "labels.tsv",
+          "size": 333,
+          "ext": ".tsv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "monarch_initiative",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 6828924275,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "monarch-kg_edges.tsv",
+          "size": 6297251946,
+          "ext": ".tsv"
+        },
+        {
+          "file": "monarch-kg_nodes.tsv",
+          "size": 531672329,
+          "ext": ".tsv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "icd10_cm",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 6,
+      "usable_data_file_count": 4,
+      "usable_data_bytes": 21281020,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "icd10cm-codes-2026.txt",
+          "size": 6413824,
+          "ext": ".txt"
+        },
+        {
+          "file": "icd10cm-codes-addenda-2026.txt",
+          "size": 56039,
+          "ext": ".txt"
+        },
+        {
+          "file": "icd10cm-order-2026.txt",
+          "size": 14694719,
+          "ext": ".txt"
+        },
+        {
+          "file": "icd10cm-order-addenda-2026.txt",
+          "size": 116438,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "symptom_ontology",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 916256,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "symp.json",
+          "size": 684615,
+          "ext": ".json"
+        },
+        {
+          "file": "symp.obo",
+          "size": 231641,
+          "ext": ".obo"
+        }
+      ]
+    },
+    {
+      "dataset_id": "uberon",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 12161460,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "basic.obo",
+          "size": 12161460,
+          "ext": ".obo"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mesh",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 0,
+      "usable_data_bytes": 0,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "CODE_OR_DOCS_ONLY_NO_MEDICAL_DATA",
+      "sample_data_files": []
+    },
+    {
+      "dataset_id": "medgen",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 2125823,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "MedGen_HPO_Mapping.txt",
+          "size": 2125823,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medlineplus_topics",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 30184079,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "mplus_topics_2026-12-17.xml",
+          "size": 30184079,
+          "ext": ".xml"
+        }
+      ]
+    },
+    {
+      "dataset_id": "ctd",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 2,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 937377121,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "CTD_chemicals_diseases.tsv",
+          "size": 930271463,
+          "ext": ".tsv"
+        },
+        {
+          "file": "CTD_diseases.tsv",
+          "size": 7105658,
+          "ext": ".tsv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medqa",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 34,
+      "extracted_file_count": 34,
+      "usable_data_file_count": 6,
+      "usable_data_bytes": 7149676,
+      "code_file_count": 16,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "dev-00000-of-00001.parquet",
+          "size": 719512,
+          "ext": ".parquet"
+        },
+        {
+          "file": "test-00000-of-00001.parquet",
+          "size": 739120,
+          "ext": ".parquet"
+        },
+        {
+          "file": "train-00000-of-00001.parquet",
+          "size": 5679350,
+          "ext": ".parquet"
+        },
+        {
+          "file": ".DS_Store",
+          "size": 10244,
+          "ext": "no_ext"
+        },
+        {
+          "file": "stopwords_zh.json",
+          "size": 725,
+          "ext": ".json"
+        },
+        {
+          "file": "stopwords_zh.json",
+          "size": 725,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medmcqa",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 19,
+      "extracted_file_count": 19,
+      "usable_data_file_count": 4,
+      "usable_data_bytes": 88311490,
+      "code_file_count": 7,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "test-00000-of-00001.parquet",
+          "size": 936358,
+          "ext": ".parquet"
+        },
+        {
+          "file": "train-00000-of-00001.parquet",
+          "size": 85899025,
+          "ext": ".parquet"
+        },
+        {
+          "file": "validation-00000-of-00001.parquet",
+          "size": 1476104,
+          "ext": ".parquet"
+        },
+        {
+          "file": "readme.txt",
+          "size": 3,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "medxpertqa",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 37,
+      "extracted_file_count": 2894,
+      "usable_data_file_count": 13,
+      "usable_data_bytes": 18287330,
+      "code_file_count": 14,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "dev.jsonl",
+          "size": 8254,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "test.jsonl",
+          "size": 2017059,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "dev.jsonl",
+          "size": 13465,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "test.jsonl",
+          "size": 4163223,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "dataset_info.json",
+          "size": 893,
+          "ext": ".json"
+        },
+        {
+          "file": "model_info.json",
+          "size": 860,
+          "ext": ".json"
+        },
+        {
+          "file": "mmlu_medical_input.jsonl",
+          "size": 542313,
+          "ext": ".jsonl"
+        },
+        {
+          "file": "medxpertqa_sampled_mm_input.jsonl",
+          "size": 235126,
+          "ext": ".jsonl"
+        }
+      ]
+    },
+    {
+      "dataset_id": "pubmedqa",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 12,
+      "extracted_file_count": 12,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 303128598,
+      "code_file_count": 3,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "train-00000-of-00001.parquet",
+          "size": 233411194,
+          "ext": ".parquet"
+        },
+        {
+          "file": "train-00000-of-00001.parquet",
+          "size": 1075513,
+          "ext": ".parquet"
+        },
+        {
+          "file": "train-00000-of-00001.parquet",
+          "size": 66010017,
+          "ext": ".parquet"
+        },
+        {
+          "file": "ori_pqal.json",
+          "size": 2619959,
+          "ext": ".json"
+        },
+        {
+          "file": "test_ground_truth.json",
+          "size": 11915,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "ctcae_v5",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 466619,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "ctcae-v5.0.xlsx",
+          "size": 466619,
+          "ext": ".xlsx"
+        }
+      ]
+    },
+    {
+      "dataset_id": "sider",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 14,
+      "extracted_file_count": 14,
+      "usable_data_file_count": 10,
+      "usable_data_bytes": 100644313,
+      "code_file_count": 1,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "meddra_all_indications.tsv",
+          "size": 2584040,
+          "ext": ".tsv"
+        },
+        {
+          "file": "meddra_all_se.tsv",
+          "size": 19486644,
+          "ext": ".tsv"
+        },
+        {
+          "file": "meddra_freq.tsv",
+          "size": 23507946,
+          "ext": ".tsv"
+        },
+        {
+          "file": "indications.tsv",
+          "size": 1852880,
+          "ext": ".tsv"
+        },
+        {
+          "file": "side-effect-terms.tsv",
+          "size": 171205,
+          "ext": ".tsv"
+        },
+        {
+          "file": "side-effects.tsv",
+          "size": 7460642,
+          "ext": ".tsv"
+        },
+        {
+          "file": "meddra_all_indications.tsv",
+          "size": 2584040,
+          "ext": ".tsv"
+        },
+        {
+          "file": "meddra_all_se.tsv",
+          "size": 19486644,
+          "ext": ".tsv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "openfda_drug_labels",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 15,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 603044,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "download.json",
+          "size": 603044,
+          "ext": ".json"
+        }
+      ]
+    },
+    {
+      "dataset_id": "faers",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 18,
+      "usable_data_file_count": 8,
+      "usable_data_bytes": 328423771,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "DEMO26Q3.txt",
+          "size": 59266614,
+          "ext": ".txt"
+        },
+        {
+          "file": "DRUG26Q3.txt",
+          "size": 147250043,
+          "ext": ".txt"
+        },
+        {
+          "file": "INDI26Q3.txt",
+          "size": 50941682,
+          "ext": ".txt"
+        },
+        {
+          "file": "OUTC26Q3.txt",
+          "size": 6333344,
+          "ext": ".txt"
+        },
+        {
+          "file": "REAC26Q3.txt",
+          "size": 51721596,
+          "ext": ".txt"
+        },
+        {
+          "file": "RPSR26Q3.txt",
+          "size": 227740,
+          "ext": ".txt"
+        },
+        {
+          "file": "THER26Q3.txt",
+          "size": 12644818,
+          "ext": ".txt"
+        },
+        {
+          "file": "DELETE26Q3.txt",
+          "size": 37934,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "who_gho",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 415164,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "Indicator",
+          "size": 415164,
+          "ext": "no_ext"
+        }
+      ]
+    },
+    {
+      "dataset_id": "nhamcs",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 38637488,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "ed2021",
+          "size": 38637488,
+          "ext": "no_ext"
+        }
+      ]
+    },
+    {
+      "dataset_id": "synapse_csympdata",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 20745068,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "SYNAPSE_An Expert Annotated Dataset of Patient symptoms and Demographics.csv",
+          "size": 20745068,
+          "ext": ".csv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "semigran_triage",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 48,
+      "extracted_file_count": 48,
+      "usable_data_file_count": 46,
+      "usable_data_bytes": 341769,
+      "code_file_count": 1,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "nejm45_eval.csv",
+          "size": 42620,
+          "ext": ".csv"
+        },
+        {
+          "file": "NEJM45_AcuteBronchitis.txt",
+          "size": 8814,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcuteBronchitisResolved.txt",
+          "size": 7238,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcuteConjunctivitis.txt",
+          "size": 8733,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcuteLiverFailure.txt",
+          "size": 2248,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcuteOtitisMedia.txt",
+          "size": 5820,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcutePharyngitis.txt",
+          "size": 6620,
+          "ext": ".txt"
+        },
+        {
+          "file": "NEJM45_AcutePharyngitisStrep.txt",
+          "size": 5490,
+          "ext": ".txt"
+        }
+      ]
+    }
+  ]
+}
