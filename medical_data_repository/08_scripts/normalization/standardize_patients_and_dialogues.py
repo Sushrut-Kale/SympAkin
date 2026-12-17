@@ -760,10 +760,22 @@ def process_dialogues_and_qa() -> dict[str, int]:
                     continue
                 turns = []
                 for t_i, utt in enumerate(obj.get("dialogue", [])):
-                    sym_dict = utt.get("symptom_norm", {}) or {}
-                    pos = [k for k, v in sym_dict.items() if str(v) in ("1", "True", "true", "pos")]
-                    neg = [k for k, v in sym_dict.items() if str(v) in ("0", "False", "false", "neg")]
-                    unc = [k for k, v in sym_dict.items() if str(v) in ("2", "uncertain", "unk")]
+                    sym_norm = utt.get("symptom_norm")
+                    sym_type = utt.get("symptom_type")
+                    pos, neg, unc = [], [], []
+                    if isinstance(sym_norm, dict):
+                        pos = [k for k, v in sym_norm.items() if str(v) in ("1", "True", "true", "pos")]
+                        neg = [k for k, v in sym_norm.items() if str(v) in ("0", "False", "false", "neg")]
+                        unc = [k for k, v in sym_norm.items() if str(v) in ("2", "uncertain", "unk")]
+                    elif isinstance(sym_norm, list):
+                        types = sym_type if isinstance(sym_type, list) else ["1"] * len(sym_norm)
+                        for sn, st in zip(sym_norm, types):
+                            if str(st) == "1":
+                                pos.append(sn)
+                            elif str(st) == "0":
+                                neg.append(sn)
+                            else:
+                                unc.append(sn)
                     turns.append(
                         {
                             "turn_number": t_i + 1,
@@ -996,17 +1008,21 @@ def main() -> None:
     reg_map = {r["dataset_id"]: r for r in reg_rows}
     mapper = EntityMapper()
 
-    print("1/3 Standardizing DDXPlus ~1.29M patients ...", flush=True)
-    ddx_counts = process_ddxplus_patients(
-        mapper,
-        reg_map["ddxplus"]["license"],
-        reg_map["ddxplus"]["data_origin"],
-    )
-    print("  DDXPlus:", ddx_counts)
+    only_dialogues = "--only-dialogues" in sys.argv
+    if not only_dialogues:
+        print("1/3 Standardizing DDXPlus ~1.29M patients ...", flush=True)
+        ddx_counts = process_ddxplus_patients(
+            mapper,
+            reg_map["ddxplus"]["license"],
+            reg_map["ddxplus"]["data_origin"],
+        )
+        print("  DDXPlus:", ddx_counts)
 
-    print("2/3 Standardizing clinical/patient datasets (MIMIC Demo, SCIN, Phenopackets, SYNAPSE, Semigran, PMC-Patients) ...", flush=True)
-    clin_counts = process_clinical_and_patient_sets(mapper)
-    print("  Clinical:", clin_counts)
+        print("2/3 Standardizing clinical/patient datasets (MIMIC Demo, SCIN, Phenopackets, SYNAPSE, Semigran, PMC-Patients) ...", flush=True)
+        clin_counts = process_clinical_and_patient_sets(mapper)
+        print("  Clinical:", clin_counts)
+    else:
+        print("Skipping 1/3 and 2/3 (--only-dialogues) — preserving existing Parquet outputs.", flush=True)
 
     print("3/3 Standardizing clinical dialogues and QA benchmarks ...", flush=True)
     dlg_counts = process_dialogues_and_qa()

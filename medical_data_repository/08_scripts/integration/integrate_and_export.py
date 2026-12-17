@@ -133,24 +133,28 @@ def split_parquet_by_tier(src_files: list[Path], out_name: str, key_col: str = "
 
 
 def split_dialogues_by_tier() -> dict[str, int]:
-    src = STD_DIR / "dialogues" / "clinical_dialogues.jsonl"
+    srcs = [
+        STD_DIR / "dialogues" / "clinical_dialogues.jsonl",
+        STD_DIR / "dialogues" / "rem_dialogues.jsonl",
+    ]
     counts = {"unrestricted": 0, "research_only": 0, "unverified_quarantine": 0}
-    if not src.exists():
-        return counts
     handles = {}
     for tier in counts:
         p = INT_DIR / tier / "clinical_dialogues.jsonl"
         p.parent.mkdir(parents=True, exist_ok=True)
         handles[tier] = p.open("w", encoding="utf-8")
 
-    with src.open("r", encoding="utf-8") as f:
-        for line in f:
-            if not line.strip():
-                continue
-            obj = json.loads(line)
-            tier = get_tier(obj.get("source_dataset_id", ""))
-            handles[tier].write(line)
-            counts[tier] += 1
+    for src in srcs:
+        if not src.exists():
+            continue
+        with src.open("r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                obj = json.loads(line)
+                tier = get_tier(obj.get("source_dataset_id", ""))
+                handles[tier].write(line)
+                counts[tier] += 1
 
     for h in handles.values():
         h.close()
@@ -179,19 +183,19 @@ def main() -> None:
     )
 
     table_specs = [
-        ("diseases.parquet", [STD_DIR / "medical_terminology/ontology_diseases.parquet", STD_DIR / "diseases/kb_diseases.parquet"]),
-        ("symptoms.parquet", [STD_DIR / "medical_terminology/ontology_symptoms.parquet", STD_DIR / "symptoms/kb_symptoms.parquet"]),
-        ("disease_symptom_relations.parquet", [STD_DIR / "disease_symptom_relations/kb_relations.parquet"]),
-        ("patients.parquet", [STD_DIR / "patients/clinical_patients.parquet", STD_DIR / "patients/ddxplus_patients.parquet"]),
-        ("encounters.parquet", [STD_DIR / "encounters/clinical_encounters.parquet", STD_DIR / "encounters/ddxplus_encounters.parquet"]),
-        ("patient_evidence.parquet", [STD_DIR / "patient_evidence/clinical_evidence.parquet", STD_DIR / "patient_evidence/ddxplus_evidence.parquet"]),
-        ("questions.parquet", [STD_DIR / "questions/ddxplus_questions.parquet", STD_DIR / "questions/clinical_questions.parquet", STD_DIR / "questions/qa_questions.parquet"]),
-        ("question_answers.parquet", [STD_DIR / "answers/qa_answers.parquet"]),
-        ("differential_diagnoses.parquet", [STD_DIR / "differential_diagnoses/clinical_ddx.parquet", STD_DIR / "differential_diagnoses/ddxplus_ddx.parquet"]),
-        ("risk_factors.parquet", [STD_DIR / "risk_factors/kb_risk_factors.parquet"]),
+        ("diseases.parquet", [STD_DIR / "medical_terminology/ontology_diseases.parquet", STD_DIR / "diseases/kb_diseases.parquet", STD_DIR / "diseases/rem_diseases.parquet"]),
+        ("symptoms.parquet", [STD_DIR / "medical_terminology/ontology_symptoms.parquet", STD_DIR / "symptoms/kb_symptoms.parquet", STD_DIR / "symptoms/rem_symptoms.parquet"]),
+        ("disease_symptom_relations.parquet", [STD_DIR / "disease_symptom_relations/kb_relations.parquet", STD_DIR / "disease_symptom_relations/rem_relations.parquet"]),
+        ("patients.parquet", [STD_DIR / "patients/clinical_patients.parquet", STD_DIR / "patients/ddxplus_patients.parquet", STD_DIR / "patients/rem_patients.parquet"]),
+        ("encounters.parquet", [STD_DIR / "encounters/clinical_encounters.parquet", STD_DIR / "encounters/ddxplus_encounters.parquet", STD_DIR / "encounters/rem_encounters.parquet"]),
+        ("patient_evidence.parquet", [STD_DIR / "patient_evidence/clinical_evidence.parquet", STD_DIR / "patient_evidence/ddxplus_evidence.parquet", STD_DIR / "patient_evidence/rem_evidence.parquet"]),
+        ("questions.parquet", [STD_DIR / "questions/ddxplus_questions.parquet", STD_DIR / "questions/clinical_questions.parquet", STD_DIR / "questions/qa_questions.parquet", STD_DIR / "questions/rem_questions.parquet"]),
+        ("question_answers.parquet", [STD_DIR / "answers/qa_answers.parquet", STD_DIR / "answers/rem_answers.parquet"]),
+        ("differential_diagnoses.parquet", [STD_DIR / "differential_diagnoses/clinical_ddx.parquet", STD_DIR / "differential_diagnoses/ddxplus_ddx.parquet", STD_DIR / "differential_diagnoses/rem_ddx.parquet"]),
+        ("risk_factors.parquet", [STD_DIR / "risk_factors/kb_risk_factors.parquet", STD_DIR / "risk_factors/rem_risk_factors.parquet"]),
         ("triage_evidence.parquet", [STD_DIR / "triage/kb_triage.parquet", STD_DIR / "triage/clinical_triage.parquet"]),
         ("disease_prevalence.parquet", [STD_DIR / "prevalence/kb_prevalence.parquet"]),
-        ("medical_entity_mappings.parquet", [STD_DIR / "medical_terminology/ontology_xref_mappings.parquet", STD_DIR / "medical_terminology/kb_entity_mappings.parquet"]),
+        ("medical_entity_mappings.parquet", [STD_DIR / "medical_terminology/ontology_xref_mappings.parquet", STD_DIR / "medical_terminology/kb_entity_mappings.parquet", STD_DIR / "medical_terminology/rem_mappings.parquet"]),
         ("record_provenance.parquet", [STD_DIR / "record_provenance_kb.parquet"]),
         ("anatomy_uberon.parquet", [STD_DIR / "anatomy/anatomy_uberon.parquet"]),
     ]
