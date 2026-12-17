@@ -372,33 +372,45 @@ def process_ddxplus_kb(b: KBBuilder) -> None:
             }
         )
         for s_key in obj.get("symptoms", {}):
-            if s_key in ev_id_map:
-                b.add_relation(
-                    "ddxplus",
-                    dis_id,
-                    ev_id_map[s_key],
-                    "SYMPTOM_OF",
-                    "PRESENT",
-                    f"{cname}::{s_key}",
-                    ev_type="SYNTHETIC_PROBABILISTIC",
-                    val_status="GENERATED_FROM_PROPRIETARY_KB_NOT_CLINICAL",
-                    row_num=idx,
-                    sfile="release_conditions.json",
-                )
+            sym_id = ev_id_map.get(s_key) or b.add_symptom(
+                "ddxplus",
+                s_key.replace("_", " "),
+                s_key,
+                cat="DDXPLUS_INTERNAL_SYMPTOM_KEY",
+                val_status="SYNTHETIC_PROBABILISTIC",
+            )
+            b.add_relation(
+                "ddxplus",
+                dis_id,
+                sym_id,
+                "SYMPTOM_OF",
+                "PRESENT",
+                f"{cname}::{s_key}",
+                ev_type="SYNTHETIC_PROBABILISTIC",
+                val_status="GENERATED_FROM_PROPRIETARY_KB_NOT_CLINICAL",
+                row_num=idx,
+                sfile="release_conditions.json",
+            )
         for a_key in obj.get("antecedents", {}):
-            if a_key in ev_id_map:
-                b.add_relation(
-                    "ddxplus",
-                    dis_id,
-                    ev_id_map[a_key],
-                    "ANTECEDENT_OF",
-                    "PRESENT",
-                    f"{cname}::{a_key}",
-                    ev_type="SYNTHETIC_PROBABILISTIC",
-                    val_status="GENERATED_FROM_PROPRIETARY_KB_NOT_CLINICAL",
-                    row_num=idx,
-                    sfile="release_conditions.json",
-                )
+            sym_id = ev_id_map.get(a_key) or b.add_symptom(
+                "ddxplus",
+                a_key.replace("_", " "),
+                a_key,
+                cat="DDXPLUS_INTERNAL_ANTECEDENT_KEY",
+                val_status="SYNTHETIC_PROBABILISTIC",
+            )
+            b.add_relation(
+                "ddxplus",
+                dis_id,
+                sym_id,
+                "ANTECEDENT_OF",
+                "PRESENT",
+                f"{cname}::{a_key}",
+                ev_type="SYNTHETIC_PROBABILISTIC",
+                val_status="GENERATED_FROM_PROPRIETARY_KB_NOT_CLINICAL",
+                row_num=idx,
+                sfile="release_conditions.json",
+            )
 
 
 def process_bodhi(b: KBBuilder) -> None:
@@ -555,7 +567,7 @@ def process_orphadata(b: KBBuilder) -> None:
     root = tree.getroot()
     row_i = 0
     for dis_el in root.findall(".//Disorder"):
-        orpha_code = clean_text(dis_el.findtext("OrphaCode"))
+        orpha_code = clean_text(dis_el.findtext("OrphaCode")) or clean_text(dis_el.attrib.get("id", "").lstrip(":"))
         name = clean_text(dis_el.findtext("Name"))
         if not orpha_code or not name:
             continue
@@ -568,10 +580,10 @@ def process_orphadata(b: KBBuilder) -> None:
             row_num=row_i,
             sfile="en_product4.xml",
         )
-        for assoc in dis_el.findall(".//HPODisorderAssociation"):
-            hpo_id = clean_text(assoc.findtext("./HPO/HPOId"))
-            hpo_term = clean_text(assoc.findtext("./HPO/HPOTerm"))
-            freq_label = clean_text(assoc.findtext("./HPOFrequency/Name"))
+        for assoc in dis_el.findall(".//HpoDisorderAssociation") + dis_el.findall(".//HPODisorderAssociation"):
+            hpo_id = clean_text(assoc.findtext("./Hpo/HpoId")) or clean_text(assoc.findtext("./HPO/HPOId"))
+            hpo_term = clean_text(assoc.findtext("./Hpo/HpoTerm")) or clean_text(assoc.findtext("./HPO/HPOTerm"))
+            freq_label = clean_text(assoc.findtext("./HpoFrequency/Name")) or clean_text(assoc.findtext("./HPOFrequency/Name"))
             if not hpo_id:
                 continue
             sym_id = b.add_symptom(
