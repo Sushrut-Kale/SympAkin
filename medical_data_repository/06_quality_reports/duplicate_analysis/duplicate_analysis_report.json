@@ -1,0 +1,25 @@
+{
+  "documented_lineage_links": 49,
+  "duplicate_groups": {
+    "DG_MIMIC_IV": 10,
+    "DG_MEDDIALOG": 5,
+    "DG_MUZHI": 4,
+    "DG_ROLEPLAY_CLINICAL": 3,
+    "DG_SEMIGRAN": 2,
+    "DG_COLUMBIA_DSKB": 2,
+    "DG_MTS_DIALOG": 2,
+    "DG_FAREZ_MEDITOD": 2,
+    "DG_MIMIC_III": 2,
+    "DG_TRIAGESIM": 2,
+    "DG_ITACHI9604": 1
+  },
+  "empirical_schema_overlap_findings": [
+    "sympscan, abhishekgodara_symptoms_to_diseases, and dhivyeshrk_disease_symptom share identical binary symptom matrix schema (diseases, anxiety and nervousness, depression, ...).",
+    "itachi9604_disease_symptom, kaushil268_disease_prediction, and sibamsamanta07_disease_symptom share identical 41-disease Kaggle symptom matrix schema (itching, skin_rash, ...).",
+    "columbia_dskb Kaggle mirror contains augmented/resampled versions of Columbia DSKB.",
+    "sully_open_clinical (clinical-scribe-kit) repackages ACI-Bench, PriMock57, Fareez OSCE, and MTS-Dialog.",
+    "muzhi, mz_4, mz_10, dxy, and symcat_sd_90 are packaged together inside DISCOpen-MedBox-DialoDiagnosis.",
+    "PrimeKG and Hetionet both integrate HPO/DOID/UBERON/HSDN edges; Hetionet DpS edges derive from HSDN literature co-occurrence.",
+    "HOOM and Orphadata phenotypes derive from Orphanet and overlap HPO rare disease annotations (phenotype.hpoa)."
+  ]
+}

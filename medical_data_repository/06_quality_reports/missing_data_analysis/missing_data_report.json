@@ -1,0 +1,22 @@
+{
+  "patient_evidence_presence_status_counts": {
+    "PRESENT": 26080783,
+    "ABSENT": 147213
+  },
+  "registry_unacquired_or_restricted_counts": {
+    "DUPLICATE_ALIAS": 1,
+    "NOT_A_DOWNLOADABLE_DATASET": 2,
+    "SOURCE_UNAVAILABLE": 6,
+    "CREDENTIALING_REQUIRED": 21,
+    "METADATA_ONLY": 3,
+    "AUTHENTICATION_REQUIRED": 5,
+    "MANUAL_ACTION_REQUIRED": 8,
+    "LICENSE_ACCEPTANCE_REQUIRED": 5
+  },
+  "remaining_data_gaps": [
+    "No unrestricted real clinical English/Indian multi-turn doctor-patient consultation dataset with confirmed diagnoses.",
+    "Calibrated primary-care P(symptom|disease) and P(disease) priors remain limited (MIMIC-IV/eICU/HiRID/MIETIC require PhysioNet credentialing).",
+    "Pasted text(1).txt, Pasted text (2).txt, Pasted text (3).txt were not attached in workspace.",
+    "Gated HuggingFace datasets (DiseaseMatcher, Eka Care Clinical Notes) require HF_TOKEN and card acceptance."
+  ]
+}

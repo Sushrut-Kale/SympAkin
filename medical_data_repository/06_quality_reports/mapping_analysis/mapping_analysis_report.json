@@ -1,0 +1,17 @@
+{
+  "total_entity_mappings": 54213,
+  "by_status": {
+    "VERIFIED": 45196,
+    "UNRESOLVED": 9017
+  },
+  "by_entity_type": {
+    "symptom": 28400,
+    "disease": 25813
+  },
+  "by_method": {
+    "EXACT_OR_SYNONYM_MATCH": 24032,
+    "EXISTING_HPO_ID": 21142,
+    "UNRESOLVED": 9017,
+    "EXISTING_ICD10_CODE": 22
+  }
+}
