@@ -1,0 +1,482 @@
+{
+  "ddxplus": {
+    "files": 42,
+    "bytes": 852991672,
+    "rows": 278
+  },
+  "symcat": {
+    "files": 16,
+    "bytes": 16035612,
+    "rows": 28990
+  },
+  "symcat_sd_90": {
+    "files": 515,
+    "bytes": 31853714,
+    "rows": 4116
+  },
+  "nlice": {
+    "files": 57,
+    "bytes": 771660058,
+    "rows": 2014068
+  },
+  "muzhi": {
+    "files": 515,
+    "bytes": 31853714,
+    "rows": 4116
+  },
+  "mz_4": {
+    "files": 515,
+    "bytes": 31853714,
+    "rows": 4116
+  },
+  "mz_10": {
+    "files": 515,
+    "bytes": 31853714,
+    "rows": 4116
+  },
+  "dxy": {
+    "files": 515,
+    "bytes": 31853714,
+    "rows": 4116
+  },
+  "imcs_21": {
+    "files": 251,
+    "bytes": 96024310,
+    "rows": 5258
+  },
+  "mddial": {
+    "files": 11,
+    "bytes": 1992402,
+    "rows": 2114
+  },
+  "mediq": {
+    "files": 27,
+    "bytes": 8530187,
+    "rows": 3959
+  },
+  "agentclinic": {
+    "files": 15,
+    "bytes": 9482090,
+    "rows": 457
+  },
+  "postzeun_patient_doctor": {
+    "files": 547,
+    "bytes": 2336112,
+    "rows": 2
+  },
+  "open_xddx": {
+    "files": 5,
+    "bytes": 11724121,
+    "rows": 570
+  },
+  "medcasereasoning": {
+    "files": 25,
+    "bytes": 425955173,
+    "rows": 199455
+  },
+  "medreason": {
+    "files": 31,
+    "bytes": 123573370,
+    "rows": 36125
+  },
+  "medpi_dataset": {
+    "files": 17,
+    "bytes": 302231309,
+    "rows": 419157
+  },
+  "remedi": {
+    "files": 89,
+    "bytes": 80364254,
+    "rows": 6339
+  },
+  "cmb_clin": {
+    "files": 109,
+    "bytes": 473453499,
+    "rows": 854075
+  },
+  "medqa_cs": {
+    "files": 21,
+    "bytes": 47754116,
+    "rows": 5027
+  },
+  "semigran_45": {
+    "files": 48,
+    "bytes": 371822,
+    "rows": 0
+  },
+  "columbia_dskb": {
+    "files": 2,
+    "bytes": 9795729,
+    "rows": 11837
+  },
+  "hsdn": {
+    "files": 6,
+    "bytes": 3037524,
+    "rows": 10465
+  },
+  "bodhi_s": {
+    "files": 38,
+    "bytes": 25598106,
+    "rows": 86044
+  },
+  "bodhi_m": {
+    "files": 38,
+    "bytes": 21922086,
+    "rows": 66768
+  },
+  "dhivyeshrk_disease_symptom": {
+    "files": 10,
+    "bytes": 381577265,
+    "rows": 493892
+  },
+  "kaushil268_disease_prediction": {
+    "files": 2,
+    "bytes": 1394037,
+    "rows": 4962
+  },
+  "abhishekgodara_symptoms_to_diseases": {
+    "files": 2,
+    "bytes": 212527520,
+    "rows": 439660
+  },
+  "sibamsamanta07_disease_symptom": {
+    "files": 8,
+    "bytes": 1757905,
+    "rows": 10547
+  },
+  "symptom2disease": {
+    "files": 10,
+    "bytes": 463078,
+    "rows": 2402
+  },
+  "sympscan": {
+    "files": 6,
+    "bytes": 46056946,
+    "rows": 96588
+  },
+  "itachi9604_disease_symptom": {
+    "files": 6,
+    "bytes": 685143,
+    "rows": 5135
+  },
+  "gretelai_symptom_to_diagnosis": {
+    "files": 11,
+    "bytes": 219284,
+    "rows": 1067
+  },
+  "sajjadhadi_disease_diagnosis": {
+    "files": 11,
+    "bytes": 28448889,
+    "rows": 493892
+  },
+  "bangla_disease_symptom": {
+    "files": 3,
+    "bytes": 639114,
+    "rows": 2271
+  },
+  "meddialog_en": {
+    "files": 12,
+    "bytes": 553496,
+    "rows": 605
+  },
+  "meddialog_cn": {
+    "files": 3,
+    "bytes": 2082354155,
+    "rows": 0
+  },
+  "meddg": {
+    "files": 30,
+    "bytes": 190156364,
+    "rows": 16
+  },
+  "mts_dialog": {
+    "files": 11,
+    "bytes": 8269786,
+    "rows": 60432
+  },
+  "mts_dialog_clinical_note": {
+    "files": 11,
+    "bytes": 8269786,
+    "rows": 60432
+  },
+  "aci_bench": {
+    "files": 559,
+    "bytes": 83789874,
+    "rows": 38415
+  },
+  "primock57": {
+    "files": 330,
+    "bytes": 2012059371,
+    "rows": 71884
+  },
+  "fareez_osce": {
+    "files": 544,
+    "bytes": 1052991027,
+    "rows": 0
+  },
+  "meditod": {
+    "files": 86,
+    "bytes": 12930768,
+    "rows": 588
+  },
+  "sully_open_clinical": {
+    "files": 2044,
+    "bytes": 88951067,
+    "rows": 194
+  },
+  "chatdoctor": {
+    "files": 29,
+    "bytes": 28342421,
+    "rows": 58413
+  },
+  "healthcaremagic_100k": {
+    "files": 9,
+    "bytes": 70522117,
+    "rows": 112167
+  },
+  "icliniq_10k": {
+    "files": 9,
+    "bytes": 9377083,
+    "rows": 7323
+  },
+  "genmedgpt": {
+    "files": 7,
+    "bytes": 3052173,
+    "rows": 5454
+  },
+  "notechat": {
+    "files": 17,
+    "bytes": 901029654,
+    "rows": 9001980
+  },
+  "agbonnet_augmented_clinical_notes": {
+    "files": 17,
+    "bytes": 374230774,
+    "rows": 30012
+  },
+  "omi_health_soap": {
+    "files": 13,
+    "bytes": 166037151,
+    "rows": 2
+  },
+  "mtsamples": {
+    "files": 10,
+    "bytes": 32284995,
+    "rows": 10029
+  },
+  "medquad": {
+    "files": 11289,
+    "bytes": 50543665,
+    "rows": 0
+  },
+  "liveqa_medical": {
+    "files": 4,
+    "bytes": 1009989,
+    "rows": 0
+  },
+  "healthsearchqa": {
+    "files": 11,
+    "bytes": 153705,
+    "rows": 4578
+  },
+  "mimic_iv_ed_demo": {
+    "files": 8,
+    "bytes": 582181,
+    "rows": 5873
+  },
+  "pmc_patients": {
+    "files": 11,
+    "bytes": 1382154954,
+    "rows": 167036
+  },
+  "phenopacket_store": {
+    "files": 12366,
+    "bytes": 170024132,
+    "rows": 169
+  },
+  "scin": {
+    "files": 9,
+    "bytes": 2399952,
+    "rows": 10206
+  },
+  "synthea": {
+    "files": 1559,
+    "bytes": 128944961,
+    "rows": 6431
+  },
+  "ncbi_disease": {
+    "files": 1604,
+    "bytes": 24392151,
+    "rows": 191844
+  },
+  "medmentions": {
+    "files": 11,
+    "bytes": 39637438,
+    "rows": 137
+  },
+  "cadec": {
+    "files": 3751,
+    "bytes": 1053387,
+    "rows": 0
+  },
+  "uci_dermatology": {
+    "files": 2,
+    "bytes": 30616,
+    "rows": 0
+  },
+  "uci_heart_disease": {
+    "files": 22,
+    "bytes": 673802,
+    "rows": 0
+  },
+  "uci_z_alizadeh_sani": {
+    "files": 1,
+    "bytes": 123618,
+    "rows": 303
+  },
+  "hpo": {
+    "files": 2,
+    "bytes": 33037823,
+    "rows": 1
+  },
+  "hpo_phenotype_hpoa": {
+    "files": 2,
+    "bytes": 57081564,
+    "rows": 0
+  },
+  "orphadata_phenotypes": {
+    "files": 1,
+    "bytes": 65363993,
+    "rows": 0
+  },
+  "ordo": {
+    "files": 1,
+    "bytes": 52467529,
+    "rows": 0
+  },
+  "hoom": {
+    "files": 1,
+    "bytes": 36934372,
+    "rows": 0
+  },
+  "mondo": {
+    "files": 2,
+    "bytes": 161464516,
+    "rows": 1
+  },
+  "disease_ontology": {
+    "files": 2,
+    "bytes": 31800623,
+    "rows": 1
+  },
+  "primekg": {
+    "files": 56,
+    "bytes": 4194163028,
+    "rows": 40695382
+  },
+  "hetionet": {
+    "files": 102,
+    "bytes": 426071448,
+    "rows": 99193
+  },
+  "monarch_initiative": {
+    "files": 2,
+    "bytes": 6828924275,
+    "rows": 19322693
+  },
+  "icd10_cm": {
+    "files": 6,
+    "bytes": 21510265,
+    "rows": 0
+  },
+  "symptom_ontology": {
+    "files": 2,
+    "bytes": 916256,
+    "rows": 1
+  },
+  "uberon": {
+    "files": 1,
+    "bytes": 12161460,
+    "rows": 0
+  },
+  "mesh": {
+    "files": 1,
+    "bytes": 0,
+    "rows": 0
+  },
+  "medgen": {
+    "files": 2,
+    "bytes": 15730607,
+    "rows": 0
+  },
+  "medlineplus_topics": {
+    "files": 1,
+    "bytes": 30184079,
+    "rows": 0
+  },
+  "ctd": {
+    "files": 2,
+    "bytes": 937377121,
+    "rows": 9974494
+  },
+  "medqa": {
+    "files": 42,
+    "bytes": 7247430,
+    "rows": 12727
+  },
+  "medmcqa": {
+    "files": 27,
+    "bytes": 89095930,
+    "rows": 193157
+  },
+  "medxpertqa": {
+    "files": 2904,
+    "bytes": 547914414,
+    "rows": 15906
+  },
+  "pubmedqa": {
+    "files": 20,
+    "bytes": 303144782,
+    "rows": 275020
+  },
+  "ctcae_v5": {
+    "files": 1,
+    "bytes": 466619,
+    "rows": 837
+  },
+  "sider": {
+    "files": 14,
+    "bytes": 100668799,
+    "rows": 1440551
+  },
+  "openfda_drug_labels": {
+    "files": 1,
+    "bytes": 603044,
+    "rows": 2
+  },
+  "faers": {
+    "files": 18,
+    "bytes": 330842949,
+    "rows": 0
+  },
+  "who_gho": {
+    "files": 1,
+    "bytes": 415164,
+    "rows": 0
+  },
+  "nhamcs": {
+    "files": 1,
+    "bytes": 38637488,
+    "rows": 0
+  },
+  "synapse_csympdata": {
+    "files": 1,
+    "bytes": 20745068,
+    "rows": 130637
+  },
+  "semigran_triage": {
+    "files": 48,
+    "bytes": 371822,
+    "rows": 0
+  }
+}

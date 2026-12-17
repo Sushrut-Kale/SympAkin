@@ -1,0 +1,372 @@
+{
+  "dataset_id": "cmb_clin",
+  "canonical_name": "CMB-Clin",
+  "license": "apache-2.0",
+  "data_origin": "CLINICIAN_AUTHORED",
+  "total_extracted_files": 109,
+  "total_extracted_bytes": 473453499,
+  "file_extension_counts": {
+    "no_ext": 10,
+    "svg": 2,
+    "png": 7,
+    "md": 4,
+    "yaml": 2,
+    "json": 24,
+    "py": 24,
+    "sh": 3,
+    "txt": 1,
+    "pyc": 10,
+    "tag": 1,
+    "metadata": 21
+  },
+  "profiled_data_files": [
+    {
+      "file": "CMB-Clin-qa.json",
+      "size_bytes": 261255,
+      "format": "json",
+      "rows": 74,
+      "columns": [
+        "QA_pairs",
+        "description",
+        "id",
+        "title"
+      ]
+    },
+    {
+      "file": "CMB-test-choice-hierarchy.json",
+      "size_bytes": 1328,
+      "format": "json",
+      "rows": 7,
+      "top_keys": [
+        "\u603b\u9898\u91cf",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814"
+      ]
+    },
+    {
+      "file": "CMB-test-choice-question-merge.json",
+      "size_bytes": 6177826,
+      "format": "json",
+      "rows": 11200,
+      "columns": [
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "id",
+        "option",
+        "question",
+        "question_type"
+      ]
+    },
+    {
+      "file": "CMB-train-hierarchy.json",
+      "size_bytes": 1373,
+      "format": "json",
+      "rows": 7,
+      "top_keys": [
+        "\u603b\u9898\u91cf",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814"
+      ]
+    },
+    {
+      "file": "CMB-train-merge.json",
+      "size_bytes": 148473163,
+      "format": "json",
+      "rows": 269359,
+      "columns": [
+        "answer",
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "option",
+        "question",
+        "question_type"
+      ]
+    },
+    {
+      "file": "CMB-val-hierarchy.json",
+      "size_bytes": 1046,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5"
+      ]
+    },
+    {
+      "file": "CMB-val-merge.json",
+      "size_bytes": 605108,
+      "format": "json",
+      "rows": 280,
+      "columns": [
+        "answer",
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "explanation",
+        "option",
+        "question",
+        "question_type"
+      ]
+    },
+    {
+      "file": "CMB-test-choice-answer.json",
+      "size_bytes": 2601052,
+      "format": "json",
+      "rows": 11200,
+      "columns": [
+        "answer",
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "id",
+        "question_type"
+      ]
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 133,
+      "format": "txt"
+    },
+    {
+      "file": "935fbc09edf1303d89872b21265ff597f426ac0d.json",
+      "size_bytes": 3433,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "CMB-Clin-qa.json",
+      "size_bytes": 259904,
+      "format": "json",
+      "rows": 74,
+      "columns": [
+        "QA_pairs",
+        "description",
+        "id",
+        "title"
+      ]
+    },
+    {
+      "file": "CMB-Clin-qa.json",
+      "size_bytes": 259904,
+      "format": "json",
+      "rows": 74,
+      "columns": [
+        "QA_pairs",
+        "description",
+        "id",
+        "title"
+      ]
+    },
+    {
+      "file": "CMB-Clin-qa.json",
+      "size_bytes": 261255,
+      "format": "json",
+      "rows": 74,
+      "columns": [
+        "QA_pairs",
+        "description",
+        "id",
+        "title"
+      ]
+    },
+    {
+      "file": "CMB-test-choice-hierarchy.json",
+      "size_bytes": 1328,
+      "format": "json",
+      "rows": 7,
+      "top_keys": [
+        "\u603b\u9898\u91cf",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814"
+      ]
+    },
+    {
+      "file": "CMB-test-choice-question-merge.json",
+      "size_bytes": 6177826,
+      "format": "json",
+      "rows": 11200,
+      "columns": [
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "id",
+        "option",
+        "question",
+        "question_type"
+      ]
+    },
+    {
+      "file": "CMB-train-hierarchy.json",
+      "size_bytes": 1373,
+      "format": "json",
+      "rows": 7,
+      "top_keys": [
+        "\u603b\u9898\u91cf",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814"
+      ]
+    },
+    {
+      "file": "CMB-train-merge.json",
+      "size_bytes": 148473163,
+      "format": "json",
+      "rows": 269359,
+      "columns": [
+        "answer",
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "option",
+        "question",
+        "question_type"
+      ]
+    },
+    {
+      "file": "CMB-val-hierarchy.json",
+      "size_bytes": 1046,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5"
+      ]
+    },
+    {
+      "file": "CMB-val-merge.json",
+      "size_bytes": 605048,
+      "format": "json",
+      "rows": 280,
+      "columns": [
+        "answer",
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "explanation",
+        "option",
+        "question",
+        "question_type"
+      ]
+    },
+    {
+      "file": "CMB-test-choice-hierarchy.json",
+      "size_bytes": 1278,
+      "format": "json",
+      "rows": 7,
+      "top_keys": [
+        "\u603b\u9898\u91cf",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814"
+      ]
+    },
+    {
+      "file": "CMB-test-choice-question-merge.json",
+      "size_bytes": 6009783,
+      "format": "json",
+      "rows": 11200,
+      "columns": [
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "id",
+        "option",
+        "question",
+        "question_type"
+      ]
+    },
+    {
+      "file": "CMB-train-hierarchy.json",
+      "size_bytes": 1323,
+      "format": "json",
+      "rows": 7,
+      "top_keys": [
+        "\u603b\u9898\u91cf",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814"
+      ]
+    },
+    {
+      "file": "CMB-train-merge.json",
+      "size_bytes": 148473163,
+      "format": "json",
+      "rows": 269359,
+      "columns": [
+        "answer",
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "option",
+        "question",
+        "question_type"
+      ]
+    },
+    {
+      "file": "CMB-val-hierarchy.json",
+      "size_bytes": 1005,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "\u4e13\u4e1a\u77e5\u8bc6\u8003\u8bd5",
+        "\u533b\u5b66\u8003\u7814",
+        "\u533b\u5e08\u8003\u8bd5",
+        "\u533b\u6280\u8003\u8bd5",
+        "\u62a4\u7406\u8003\u8bd5",
+        "\u836f\u5e08\u8003\u8bd5"
+      ]
+    },
+    {
+      "file": "CMB-val-merge.json",
+      "size_bytes": 600626,
+      "format": "json",
+      "rows": 280,
+      "columns": [
+        "answer",
+        "exam_class",
+        "exam_subject",
+        "exam_type",
+        "explanation",
+        "option",
+        "question",
+        "question_type"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 854075
+}

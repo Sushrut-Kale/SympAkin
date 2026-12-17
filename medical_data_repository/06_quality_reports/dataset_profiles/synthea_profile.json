@@ -1,0 +1,560 @@
+{
+  "dataset_id": "synthea",
+  "canonical_name": "Synthea",
+  "license": "Apache-2.0",
+  "data_origin": "SYNTHETIC_PROBABILISTIC",
+  "total_extracted_files": 1559,
+  "total_extracted_bytes": 128944961,
+  "file_extension_counts": {
+    "yml": 14,
+    "no_ext": 8,
+    "toml": 1,
+    "gradle": 2,
+    "md": 3,
+    "yaml": 5,
+    "xml": 6,
+    "sh": 1,
+    "jar": 2,
+    "properties": 4,
+    "bat": 2,
+    "java": 307,
+    "js": 4,
+    "csv": 138,
+    "json": 1036,
+    "tsv": 1,
+    "ftl": 24,
+    "txt": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "checkstyle.xml",
+      "size_bytes": 12818,
+      "format": "xml"
+    },
+    {
+      "file": "birthweights.csv",
+      "size_bytes": 28930,
+      "format": "csv",
+      "rows": 124,
+      "columns": [
+        "hispanic_mother",
+        "baby_sex",
+        "lmp_gestational_age",
+        "weight",
+        "sum",
+        "100",
+        "200",
+        "300",
+        "400",
+        "500",
+        "600",
+        "700",
+        "800",
+        "900",
+        "1000",
+        "1100",
+        "1200",
+        "1300",
+        "1400",
+        "1500",
+        "1600",
+        "1700",
+        "1800",
+        "1900",
+        "2000",
+        "2100",
+        "2200",
+        "2300",
+        "2400",
+        "2500",
+        "2600",
+        "2700",
+        "2800",
+        "2900",
+        "3000",
+        "3100",
+        "3200",
+        "3300",
+        "3400",
+        "3500",
+        "3600",
+        "3700",
+        "3800",
+        "3900",
+        "4000",
+        "4100",
+        "4200",
+        "4300",
+        "4400",
+        "4500",
+        "4600",
+        "4700",
+        "4800",
+        "4900",
+        "5000",
+        "5100",
+        "5200",
+        "5300",
+        "5400",
+        "5500",
+        "5600",
+        "5700",
+        "5800",
+        "5900",
+        "6000",
+        "6100",
+        "6200",
+        "6300",
+        "6400",
+        "6500",
+        "6600",
+        "6700",
+        "6800",
+        "6900",
+        "7000",
+        "7100",
+        "7200",
+        "7300",
+        "7400",
+        "7500",
+        "7600",
+        "7700",
+        "7800",
+        "7900",
+        "8000",
+        "8100",
+        "8200"
+      ],
+      "num_columns": 87,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "bmi_correlations.json",
+      "size_bytes": 1135,
+      "format": "json",
+      "rows": 18,
+      "top_keys": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "file": "cdc_growth_charts.json",
+      "size_bytes": 570847,
+      "format": "json",
+      "rows": 4,
+      "top_keys": [
+        "height",
+        "weight",
+        "bmi",
+        "head"
+      ]
+    },
+    {
+      "file": "cdc_wtleninf.csv",
+      "size_bytes": 18240,
+      "format": "csv",
+      "rows": 120,
+      "columns": [
+        "Sex",
+        "Length",
+        "L",
+        "M",
+        "S",
+        "P3",
+        "P5",
+        "P10",
+        "P25",
+        "P50",
+        "P75",
+        "P90",
+        "P95",
+        "P97"
+      ],
+      "num_columns": 14,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "devices.csv",
+      "size_bytes": 327,
+      "format": "csv",
+      "rows": 6,
+      "columns": [
+        "CODE",
+        "MIN",
+        "MODE",
+        "MAX",
+        "COMMENTS"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "devices_adjustments.csv",
+      "size_bytes": 599,
+      "format": "csv",
+      "rows": 53,
+      "columns": [
+        "STATE",
+        "ADJ_FACTOR"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "dialysis_adjustments.csv",
+      "size_bytes": 599,
+      "format": "csv",
+      "rows": 53,
+      "columns": [
+        "STATE",
+        "ADJ_FACTOR"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "encounters.csv",
+      "size_bytes": 668,
+      "format": "csv",
+      "rows": 9,
+      "columns": [
+        "CODE",
+        "MIN",
+        "MODE",
+        "MAX",
+        "COMMENTS"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "encounters_adjustments.csv",
+      "size_bytes": 9460,
+      "format": "csv",
+      "rows": 477,
+      "columns": [
+        "STATE",
+        "ENCOUNTER",
+        "ADJ_FACTOR"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "immunizations.csv",
+      "size_bytes": 28,
+      "format": "csv",
+      "rows": 0,
+      "columns": [
+        "CODE",
+        "MIN",
+        "MODE",
+        "MAX",
+        "COMMENTS"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "labs_adjustments.csv",
+      "size_bytes": 599,
+      "format": "csv",
+      "rows": 53,
+      "columns": [
+        "STATE",
+        "ADJ_FACTOR"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "medications.csv",
+      "size_bytes": 21099,
+      "format": "csv",
+      "rows": 189,
+      "columns": [
+        "CODE",
+        "MIN",
+        "MODE",
+        "MAX",
+        "COMMENTS"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "medications_adjustments.csv",
+      "size_bytes": 599,
+      "format": "csv",
+      "rows": 53,
+      "columns": [
+        "STATE",
+        "ADJ_FACTOR"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "pde_oop_thresholds.csv",
+      "size_bytes": 157,
+      "format": "csv",
+      "rows": 13,
+      "columns": [
+        "YEAR",
+        "THRESHOLD"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "procedures.csv",
+      "size_bytes": 209910,
+      "format": "csv",
+      "rows": 3079,
+      "columns": [
+        "CODE",
+        "MIN",
+        "MODE",
+        "MAX",
+        "COMMENTS"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "procedures_adjustments.csv",
+      "size_bytes": 599,
+      "format": "csv",
+      "rows": 53,
+      "columns": [
+        "STATE",
+        "ADJ_FACTOR"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "supplies.csv",
+      "size_bytes": 171,
+      "format": "csv",
+      "rows": 2,
+      "columns": [
+        "CODE",
+        "MIN",
+        "MODE",
+        "MAX",
+        "COMMENTS"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "supplies_adjustments.csv",
+      "size_bytes": 599,
+      "format": "csv",
+      "rows": 53,
+      "columns": [
+        "STATE",
+        "ADJ_FACTOR"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "covid_first_shot_percentage_by_age.json",
+      "size_bytes": 233,
+      "format": "json",
+      "rows": 8,
+      "top_keys": [
+        "Ages_12-15_yrs",
+        "Ages_16-17_yrs",
+        "Ages_18-29_yrs",
+        "Ages_30-39_yrs",
+        "Ages_40-49_yrs",
+        "Ages_50-64_yrs",
+        "Ages_65-74_yrs",
+        "Ages_75+_yrs"
+      ]
+    },
+    {
+      "file": "beneficiary_bb2_ccw.csv",
+      "size_bytes": 6918,
+      "format": "csv",
+      "rows": 210,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 25
+      }
+    },
+    {
+      "file": "bfd_field_values.tsv",
+      "size_bytes": 48033,
+      "format": "tsv",
+      "rows": 629,
+      "columns": [
+        "Line",
+        "Field",
+        "BENEFICIARY",
+        "BENEFICIARY_HISTORY",
+        "INPATIENT",
+        "OUTPATIENT",
+        "CARRIER",
+        "PDE",
+        "DME",
+        "HHA",
+        "HOSPICE",
+        "SNF",
+        "Optional",
+        "Comment"
+      ],
+      "num_columns": 14,
+      "null_counts_sample": {
+        "BENEFICIARY": 457,
+        "BENEFICIARY_HISTORY": 611,
+        "INPATIENT": 365,
+        "OUTPATIENT": 416,
+        "CARRIER": 536,
+        "PDE": 590,
+        "DME": 542,
+        "HHA": 506,
+        "HOSPICE": 505,
+        "SNF": 411,
+        "Comment": 608
+      }
+    },
+    {
+      "file": "carrier_bb2_ccw.csv",
+      "size_bytes": 3569,
+      "format": "csv",
+      "rows": 100,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 4
+      }
+    },
+    {
+      "file": "dme_bb2_ccw.csv",
+      "size_bytes": 3208,
+      "format": "csv",
+      "rows": 91,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 4
+      }
+    },
+    {
+      "file": "hha_bb2_ccw.csv",
+      "size_bytes": 3779,
+      "format": "csv",
+      "rows": 132,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 44
+      }
+    },
+    {
+      "file": "hospice_bb2_ccw.csv",
+      "size_bytes": 3721,
+      "format": "csv",
+      "rows": 130,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 44
+      }
+    },
+    {
+      "file": "inpatient_bb2_ccw.csv",
+      "size_bytes": 8072,
+      "format": "csv",
+      "rows": 267,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 70
+      }
+    },
+    {
+      "file": "outpatient_bb2_ccw.csv",
+      "size_bytes": 6775,
+      "format": "csv",
+      "rows": 234,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 72
+      }
+    },
+    {
+      "file": "pde_bb2_ccw.csv",
+      "size_bytes": 1148,
+      "format": "csv",
+      "rows": 41,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 5
+      }
+    },
+    {
+      "file": "snf_bb2_ccw.csv",
+      "size_bytes": 6709,
+      "format": "csv",
+      "rows": 230,
+      "columns": [
+        "BB2",
+        "CCW"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "CCW": 70
+      }
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 6431
+}

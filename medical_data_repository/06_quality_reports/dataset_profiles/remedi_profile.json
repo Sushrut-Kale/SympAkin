@@ -1,0 +1,336 @@
+{
+  "dataset_id": "remedi",
+  "canonical_name": "ReMeDi",
+  "license": "NOT_REPORTED",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 89,
+  "total_extracted_bytes": 80364254,
+  "file_extension_counts": {
+    "no_ext": 4,
+    "xml": 9,
+    "iml": 2,
+    "json": 15,
+    "log": 1,
+    "html": 1,
+    "js": 14,
+    "css": 1,
+    "map": 5,
+    "woff2": 1,
+    "woff": 1,
+    "ttf": 1,
+    "svg": 2,
+    "pdf": 1,
+    "py": 12,
+    "txt": 14,
+    "sh": 4,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "deployment.xml",
+      "size_bytes": 883,
+      "format": "xml"
+    },
+    {
+      "file": "profiles_settings.xml",
+      "size_bytes": 179,
+      "format": "xml"
+    },
+    {
+      "file": "misc.xml",
+      "size_bytes": 188,
+      "format": "xml"
+    },
+    {
+      "file": "modules.xml",
+      "size_bytes": 291,
+      "format": "xml"
+    },
+    {
+      "file": "vcs.xml",
+      "size_bytes": 185,
+      "format": "xml"
+    },
+    {
+      "file": "encodings.xml",
+      "size_bytes": 138,
+      "format": "xml"
+    },
+    {
+      "file": "misc.xml",
+      "size_bytes": 200,
+      "format": "xml"
+    },
+    {
+      "file": "modules.xml",
+      "size_bytes": 267,
+      "format": "xml"
+    },
+    {
+      "file": "workspace.xml",
+      "size_bytes": 5050,
+      "format": "xml"
+    },
+    {
+      "file": "000001.session.json",
+      "size_bytes": 25631,
+      "format": "json",
+      "rows": 7,
+      "top_keys": [
+        "question_description",
+        "question_answer",
+        "time",
+        "page_url",
+        "disease_grad",
+        "topic",
+        "dialogues"
+      ]
+    },
+    {
+      "file": "bert_config.json",
+      "size_bytes": 649,
+      "format": "json",
+      "rows": 21,
+      "top_keys": [
+        "architectures",
+        "attention_probs_dropout_prob",
+        "directionality",
+        "hidden_act",
+        "hidden_dropout_prob",
+        "hidden_size",
+        "initializer_range",
+        "intermediate_size",
+        "layer_norm_eps",
+        "max_position_embeddings",
+        "model_type",
+        "num_attention_heads",
+        "num_hidden_layers",
+        "pad_token_id",
+        "pooler_fc_size",
+        "pooler_num_attention_heads",
+        "pooler_num_fc_layers",
+        "pooler_size_per_head",
+        "pooler_type",
+        "type_vocab_size"
+      ]
+    },
+    {
+      "file": "model_config_dialogue_pretrained.json",
+      "size_bytes": 184,
+      "format": "json",
+      "rows": 8,
+      "top_keys": [
+        "initializer_range",
+        "layer_norm_epsilon",
+        "n_ctx",
+        "n_embd",
+        "n_head",
+        "n_layer",
+        "n_positions",
+        "vocab_size"
+      ]
+    },
+    {
+      "file": "model_config_dialogue_small.json",
+      "size_bytes": 182,
+      "format": "json",
+      "rows": 8,
+      "top_keys": [
+        "initializer_range",
+        "layer_norm_epsilon",
+        "n_ctx",
+        "n_embd",
+        "n_head",
+        "n_layer",
+        "n_positions",
+        "vocab_size"
+      ]
+    },
+    {
+      "file": "multilingual_config.json",
+      "size_bytes": 184,
+      "format": "json",
+      "rows": 8,
+      "top_keys": [
+        "initializer_range",
+        "layer_norm_epsilon",
+        "n_ctx",
+        "n_embd",
+        "n_head",
+        "n_layer",
+        "n_positions",
+        "vocab_size"
+      ]
+    },
+    {
+      "file": "vocab.txt",
+      "size_bytes": 76144,
+      "format": "txt"
+    },
+    {
+      "file": "dev_human_annotation.txt",
+      "size_bytes": 925702,
+      "format": "txt"
+    },
+    {
+      "file": "dev_natural_perturbation.txt",
+      "size_bytes": 1336364,
+      "format": "txt"
+    },
+    {
+      "file": "ch_tokens.txt",
+      "size_bytes": 13342,
+      "format": "txt"
+    },
+    {
+      "file": "check_item_match.json",
+      "size_bytes": 43232,
+      "format": "json",
+      "rows": 737,
+      "top_keys": [
+        "\u80c3\u80a0\u955c\u68c0\u67e5",
+        "\u7167\u5149",
+        "\u5fc3\u810f\u9020\u5f71",
+        "\u5c3f\u529b\u52a8\u529b\u5b66",
+        "\u7eaf\u97f3\u6d4b\u542c",
+        "\u6027\u6fc0\u7d20",
+        "NTC",
+        "\u534a\u8180\u80f1\u6c28\u9178",
+        "\u901a\u6cea\u9053",
+        "\u6ca1\u6709\u505a\u8fc7\u52a8\u6001",
+        "\u9f3b\u7aa6\u708e",
+        "\u5206\u6ccc\u7269\u68c0\u67e5",
+        "\u505a\u8fc7\u7535\u6d4b\u542c\u3001\u58f0\u5bfc\u6297\u68c0\u67e5",
+        "\u652f\u6c14\u7ba1\u6fc0\u53d1\u5b9e\u9a8c",
+        "\u6838\u78c1\u5171\u632f\u548c\u8111\u90e8CT",
+        "\u67e5\u79bb\u5b50",
+        "\u6392\u7167\u7247",
+        "\u592b\u59bb\u53cc\u65b9\u5916\u5468\u8840\u67d3\u8272\u4f53\u68c0\u67e5",
+        "\u624b\u7535\u7b52\u770b\u5916\u8033\u9053\u773c",
+        "c.s"
+      ]
+    },
+    {
+      "file": "check_item_new.txt",
+      "size_bytes": 6675,
+      "format": "txt"
+    },
+    {
+      "file": "disease_match.json",
+      "size_bytes": 54331,
+      "format": "json",
+      "rows": 898,
+      "top_keys": [
+        "\u6162\u6027\u9f3b\u708e",
+        "\u54b3\u7684\u6bd4\u8f83\u4e25\u91cd",
+        "\u9648\u65e7\u6027\u626d\u4f24",
+        "\u9f9f\u5934\u654f\u611f",
+        "\u80a9\u8180\u7b4b\u819c\u708e",
+        "\u9aa8\u5934\u6216\u8005\u4ec0\u4e48\u8f6f\u7ec4\u7ec7\u53d7\u4f24",
+        "\u7740\u51c9\u6216\u8005\u5403\u8fdb\u7a7a\u6c14\u4e86\u3002",
+        "\u80a0\u80c3\u708e",
+        "\u9ad8\u8840\u538b\u7cd6\u5c3f\u75c5",
+        "\u62c9\u7eff\u8272\u7c91\u7c91",
+        "\u80c3\u708e\u3001\u9f3b\u708e",
+        "\u5403\u963f\u666e\u5511\u4ed11\u7247\u623f\u98a4",
+        "\u75c5\u6bd2\u611f\u67d3\u53d1\u70e7",
+        "\u5c3f\u9053\u611f\u67d3",
+        "\u611f\u5192\u53d1\u70ed\u53d7\u51c9",
+        "\u4e0d\u4fbf\u79d8",
+        "\u4f4e\u5ea6\u6570\u7684\u8fd1\u89c6\u4e0d\u9057\u4f20",
+        "\u54bd\u5589\u90e8\u808c\u8089\u62c9\u4f24",
+        "\u9f3b\u7532\u80a5\u5927",
+        "\u5fc3\u810f\u795e\u7ecf\u5b98\u80fd\u75c7"
+      ]
+    },
+    {
+      "file": "disease_new.txt",
+      "size_bytes": 36105,
+      "format": "txt"
+    },
+    {
+      "file": "Entity.txt",
+      "size_bytes": 0,
+      "format": "txt"
+    },
+    {
+      "file": "knowledge.json",
+      "size_bytes": 12310889,
+      "format": "json",
+      "rows": 4,
+      "top_keys": [
+        "disease",
+        "medicine",
+        "check_item",
+        "symptom"
+      ]
+    },
+    {
+      "file": "medicine_match.json",
+      "size_bytes": 115578,
+      "format": "json",
+      "rows": 1534,
+      "top_keys": [
+        "\u5185\u8212\u62ff\uff0c\u96f7\u8bfa\u8003\u7279",
+        "\u65e0",
+        "\u975e\u5e03\u53f8\u4ed6",
+        "\u7c7b\u98ce\u6e7f\u5173\u8282\u708e",
+        "\u7532\u6c28\u8776\u5464\u7247\uff0c\u4f9d\u6258\u8003\u6614\u7247\uff0c\u7f9f\u6c2f\u55b9\u7247\uff0c\u6cfc\u5c3c\u677e\u7247",
+        "\u516d\u5473\u5730\u9ec4\u4e38",
+        "\u897f\u836f",
+        "\u6625\u836f\u7c7b",
+        "\u80a0\u9053\u529f\u80fd\u7d0a\u4e71",
+        "\u9a6c\u6765\u9178\u66f2\u7f8e\u5e03\u4e01\u7247",
+        "\u8865\u94c1",
+        "\u8865\u9499",
+        "\u5eb7\u742a\u58f9\u4f70\u6db2\u4f53\u9499",
+        "\u78b3\u9178\u9499\uff0c\u4fdd\u5065\u54c1\u9499",
+        "\u4e73\u9499",
+        "\u785d\u544b\u592a\u5c14\u9634\u9053\u6ce1\u817e\u7247",
+        "\u5987\u708e\u6d01\uff0c\u6d01\u5c14\u9634",
+        "\u5987\u53ef\u9756\u80f6\u56ca",
+        "\u5934\u5b62",
+        "\u7f13\u89e3\u773c\u775b\u75d2\uff0c\u6389\u76ae"
+      ]
+    },
+    {
+      "file": "medicine_new.txt",
+      "size_bytes": 75413,
+      "format": "txt"
+    },
+    {
+      "file": "symptom_new.txt",
+      "size_bytes": 14644,
+      "format": "txt"
+    },
+    {
+      "file": "Total_data_normalization.json",
+      "size_bytes": 18868967,
+      "format": "json",
+      "rows": 1557,
+      "columns": [
+        "basic_information",
+        "diagnosis_result",
+        "dialogue",
+        "information",
+        "user_goal"
+      ]
+    },
+    {
+      "file": "ReMeDi-base.json",
+      "size_bytes": 17385176,
+      "format": "json",
+      "rows": 1557,
+      "columns": [
+        "dialogue",
+        "information"
+      ]
+    },
+    {
+      "file": "test_human_annotation.txt",
+      "size_bytes": 7039053,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 6339
+}

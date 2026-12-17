@@ -1,0 +1,118 @@
+{
+  "dataset_id": "medreason",
+  "canonical_name": "MedReason",
+  "license": "apache-2.0",
+  "data_origin": "LLM_GENERATED",
+  "total_extracted_files": 31,
+  "total_extracted_bytes": 123573370,
+  "file_extension_counts": {
+    "no_ext": 3,
+    "png": 4,
+    "yml": 2,
+    "yaml": 1,
+    "jsonl": 6,
+    "md": 2,
+    "py": 8,
+    "tag": 1,
+    "metadata": 3,
+    "json": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "HLE_biomed.jsonl",
+      "size_bytes": 144907,
+      "format": "jsonl",
+      "rows": 103,
+      "columns": [
+        "answer",
+        "answer_idx",
+        "idx",
+        "options",
+        "question"
+      ],
+      "num_columns": 5
+    },
+    {
+      "file": "medbullets_op4.jsonl",
+      "size_bytes": 352393,
+      "format": "jsonl",
+      "rows": 308,
+      "columns": [
+        "answer",
+        "answer_idx",
+        "options",
+        "question"
+      ],
+      "num_columns": 4
+    },
+    {
+      "file": "medbullets_op5.jsonl",
+      "size_bytes": 362235,
+      "format": "jsonl",
+      "rows": 308,
+      "columns": [
+        "answer",
+        "answer_idx",
+        "options",
+        "question"
+      ],
+      "num_columns": 4
+    },
+    {
+      "file": "medqa_test.jsonl",
+      "size_bytes": 1327058,
+      "format": "jsonl",
+      "rows": 1273,
+      "columns": [
+        "answer",
+        "answer_idx",
+        "meta_info",
+        "options",
+        "question"
+      ],
+      "num_columns": 5
+    },
+    {
+      "file": "MedXpertQA_test.jsonl",
+      "size_bytes": 1861583,
+      "format": "jsonl",
+      "rows": 1449,
+      "columns": [
+        "body_system",
+        "id",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 7
+    },
+    {
+      "file": "7fc0ddb80653c839be359ac4496ec6ee00bdd52f.json",
+      "size_bytes": 565,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "ours_quality_33000.jsonl",
+      "size_bytes": 115474386,
+      "format": "jsonl",
+      "rows": 32682,
+      "columns": [
+        "answer",
+        "dataset_name",
+        "id_in_dataset",
+        "options",
+        "question",
+        "reasoning"
+      ],
+      "num_columns": 6
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 36125
+}

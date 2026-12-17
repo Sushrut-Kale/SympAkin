@@ -1,0 +1,56 @@
+{
+  "dataset_id": "healthsearchqa",
+  "canonical_name": "HealthSearchQA",
+  "license": "unknown",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 11,
+  "total_extracted_bytes": 153705,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 4,
+    "json": 1,
+    "csv": 2,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "29d76dcddbfc8a2eed47fee5db24d31d731b2167.json",
+      "size_bytes": 463,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "all.csv",
+      "size_bytes": 142285,
+      "format": "csv",
+      "rows": 4436,
+      "columns": [
+        "id",
+        "question"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "id": 1263,
+        "question": 1263
+      }
+    },
+    {
+      "file": "multimedqa140_subset.csv",
+      "size_bytes": 6728,
+      "format": "csv",
+      "rows": 140,
+      "columns": [
+        "id",
+        "question"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 4578
+}

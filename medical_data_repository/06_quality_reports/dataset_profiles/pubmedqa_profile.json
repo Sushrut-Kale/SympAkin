@@ -1,0 +1,127 @@
+{
+  "dataset_id": "pubmedqa",
+  "canonical_name": "PubMedQA",
+  "license": "mit",
+  "data_origin": "LITERATURE_MINED",
+  "total_extracted_files": 20,
+  "total_extracted_bytes": 303144782,
+  "file_extension_counts": {
+    "json": 3,
+    "py": 3,
+    "no_ext": 3,
+    "md": 2,
+    "tag": 1,
+    "metadata": 5,
+    "parquet": 3
+  },
+  "profiled_data_files": [
+    {
+      "file": "ori_pqal.json",
+      "size_bytes": 2619959,
+      "format": "json",
+      "rows": 1000,
+      "top_keys": [
+        "21645374",
+        "16418930",
+        "9488747",
+        "17208539",
+        "10808977",
+        "23831910",
+        "26037986",
+        "26852225",
+        "17113061",
+        "10966337",
+        "25432938",
+        "18847643",
+        "18239988",
+        "25957366",
+        "24866606",
+        "26578404",
+        "11729377",
+        "17096624",
+        "22694248",
+        "22990761"
+      ]
+    },
+    {
+      "file": "test_ground_truth.json",
+      "size_bytes": 11915,
+      "format": "json",
+      "rows": 500,
+      "top_keys": [
+        "12377809",
+        "26163474",
+        "19100463",
+        "18537964",
+        "12913878",
+        "12765819",
+        "25475395",
+        "19130332",
+        "9427037",
+        "24481006",
+        "8165771",
+        "22680064",
+        "22540518",
+        "20629769",
+        "21726930",
+        "21481154",
+        "22902073",
+        "26370095",
+        "18041059",
+        "15041506"
+      ]
+    },
+    {
+      "file": "9001f2853fb87cab8d220904e0de81ac6973b318.json",
+      "size_bytes": 1246,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "train-00000-of-00001.parquet",
+      "size_bytes": 233411194,
+      "format": "parquet",
+      "rows": 211269,
+      "columns": [
+        "pubid",
+        "question",
+        "context",
+        "long_answer",
+        "final_decision"
+      ],
+      "num_columns": 5
+    },
+    {
+      "file": "train-00000-of-00001.parquet",
+      "size_bytes": 1075513,
+      "format": "parquet",
+      "rows": 1000,
+      "columns": [
+        "pubid",
+        "question",
+        "context",
+        "long_answer",
+        "final_decision"
+      ],
+      "num_columns": 5
+    },
+    {
+      "file": "train-00000-of-00001.parquet",
+      "size_bytes": 66010017,
+      "format": "parquet",
+      "rows": 61249,
+      "columns": [
+        "pubid",
+        "question",
+        "context",
+        "long_answer"
+      ],
+      "num_columns": 4
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 275020
+}

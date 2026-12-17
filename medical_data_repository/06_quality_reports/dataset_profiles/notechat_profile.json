@@ -1,0 +1,89 @@
+{
+  "dataset_id": "notechat",
+  "canonical_name": "NoteChat",
+  "license": "NOT_REPORTED",
+  "data_origin": "LLM_GENERATED",
+  "total_extracted_files": 17,
+  "total_extracted_bytes": 901029654,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 7,
+    "json": 1,
+    "csv": 5,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "88760cc68ef570f74726107b543a27d8d3c5cbe6.json",
+      "size_bytes": 1773,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "gpt-3.5-160k.csv",
+      "size_bytes": 739049419,
+      "format": "csv",
+      "rows": 8106534,
+      "columns": [
+        "data",
+        "conversation"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "gpt-3.5.csv",
+      "size_bytes": 40493628,
+      "format": "csv",
+      "rows": 223861,
+      "columns": [
+        "data",
+        "conversation"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "gpt-4.csv",
+      "size_bytes": 40493628,
+      "format": "csv",
+      "rows": 223861,
+      "columns": [
+        "data",
+        "conversation"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "our_revised.csv",
+      "size_bytes": 40493628,
+      "format": "csv",
+      "rows": 223861,
+      "columns": [
+        "data",
+        "conversation"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "our_revised_v2.csv",
+      "size_bytes": 40493628,
+      "format": "csv",
+      "rows": 223861,
+      "columns": [
+        "data",
+        "conversation"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 9001980
+}

@@ -1,0 +1,172 @@
+{
+  "dataset_id": "medquad",
+  "canonical_name": "MedQuAD",
+  "license": "CUSTOM_LICENSE_FILE (LICENSE.txt)",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 11289,
+  "total_extracted_bytes": 50543665,
+  "file_extension_counts": {
+    "xml": 11274,
+    "txt": 4,
+    "csv": 2,
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 3,
+    "json": 1,
+    "parquet": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "0000001.xml",
+      "size_bytes": 1666,
+      "format": "xml"
+    },
+    {
+      "file": "0000002.xml",
+      "size_bytes": 587,
+      "format": "xml"
+    },
+    {
+      "file": "0000003.xml",
+      "size_bytes": 1112,
+      "format": "xml"
+    },
+    {
+      "file": "0000004.xml",
+      "size_bytes": 2285,
+      "format": "xml"
+    },
+    {
+      "file": "0000005.xml",
+      "size_bytes": 1985,
+      "format": "xml"
+    },
+    {
+      "file": "0000006.xml",
+      "size_bytes": 749,
+      "format": "xml"
+    },
+    {
+      "file": "0000007.xml",
+      "size_bytes": 1999,
+      "format": "xml"
+    },
+    {
+      "file": "0000008.xml",
+      "size_bytes": 715,
+      "format": "xml"
+    },
+    {
+      "file": "0000009.xml",
+      "size_bytes": 775,
+      "format": "xml"
+    },
+    {
+      "file": "0000010.xml",
+      "size_bytes": 1371,
+      "format": "xml"
+    },
+    {
+      "file": "0000011.xml",
+      "size_bytes": 766,
+      "format": "xml"
+    },
+    {
+      "file": "0000012.xml",
+      "size_bytes": 712,
+      "format": "xml"
+    },
+    {
+      "file": "0000013.xml",
+      "size_bytes": 553,
+      "format": "xml"
+    },
+    {
+      "file": "0000014.xml",
+      "size_bytes": 1568,
+      "format": "xml"
+    },
+    {
+      "file": "0000015.xml",
+      "size_bytes": 781,
+      "format": "xml"
+    },
+    {
+      "file": "0000016.xml",
+      "size_bytes": 1736,
+      "format": "xml"
+    },
+    {
+      "file": "0000017.xml",
+      "size_bytes": 1884,
+      "format": "xml"
+    },
+    {
+      "file": "0000018.xml",
+      "size_bytes": 678,
+      "format": "xml"
+    },
+    {
+      "file": "0000019.xml",
+      "size_bytes": 1447,
+      "format": "xml"
+    },
+    {
+      "file": "0000020.xml",
+      "size_bytes": 617,
+      "format": "xml"
+    },
+    {
+      "file": "0000021.xml",
+      "size_bytes": 648,
+      "format": "xml"
+    },
+    {
+      "file": "0000022.xml",
+      "size_bytes": 634,
+      "format": "xml"
+    },
+    {
+      "file": "0000023.xml",
+      "size_bytes": 726,
+      "format": "xml"
+    },
+    {
+      "file": "0000024.xml",
+      "size_bytes": 1048,
+      "format": "xml"
+    },
+    {
+      "file": "0000025.xml",
+      "size_bytes": 718,
+      "format": "xml"
+    },
+    {
+      "file": "0000026.xml",
+      "size_bytes": 720,
+      "format": "xml"
+    },
+    {
+      "file": "0000027.xml",
+      "size_bytes": 2082,
+      "format": "xml"
+    },
+    {
+      "file": "0000028.xml",
+      "size_bytes": 1402,
+      "format": "xml"
+    },
+    {
+      "file": "0000029.xml",
+      "size_bytes": 1411,
+      "format": "xml"
+    },
+    {
+      "file": "0000030.xml",
+      "size_bytes": 938,
+      "format": "xml"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

@@ -1,0 +1,13 @@
+{
+  "dataset_id": "who_gho",
+  "canonical_name": "WHO Global Health Observatory",
+  "license": "NOT_REPORTED",
+  "data_origin": "AGGREGATED_CLINICAL_STATISTICS",
+  "total_extracted_files": 1,
+  "total_extracted_bytes": 415164,
+  "file_extension_counts": {
+    "no_ext": 1
+  },
+  "profiled_data_files": [],
+  "observed_total_rows_in_profiled_files": 0
+}

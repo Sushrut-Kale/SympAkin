@@ -1,0 +1,95 @@
+{
+  "dataset_id": "meddg",
+  "canonical_name": "MedDG",
+  "license": "GPLv3",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 30,
+  "total_extracted_bytes": 190156364,
+  "file_extension_counts": {
+    "pk": 9,
+    "txt": 4,
+    "no_ext": 1,
+    "json": 6,
+    "py": 9,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "dev.txt",
+      "size_bytes": 7550033,
+      "format": "txt"
+    },
+    {
+      "file": "test.txt",
+      "size_bytes": 3776816,
+      "format": "txt"
+    },
+    {
+      "file": "train.txt",
+      "size_bytes": 56597111,
+      "format": "txt"
+    },
+    {
+      "file": "hred.json",
+      "size_bytes": 1484,
+      "format": "json",
+      "profile_error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "file": "seq22seqattn.json",
+      "size_bytes": 1419,
+      "format": "json",
+      "profile_error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "file": "bert_pcl.json",
+      "size_bytes": 1769,
+      "format": "json",
+      "profile_error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "file": "bert_wmm.json",
+      "size_bytes": 1801,
+      "format": "json",
+      "profile_error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "file": "cnn_baseline.json",
+      "size_bytes": 1047,
+      "format": "json",
+      "rows": 8,
+      "top_keys": [
+        "dataset_reader",
+        "train_data_path",
+        "validation_data_path",
+        "test_data_path",
+        "evaluate_on_test",
+        "model",
+        "iterator",
+        "trainer"
+      ]
+    },
+    {
+      "file": "lstm_baseline.json",
+      "size_bytes": 1067,
+      "format": "json",
+      "rows": 8,
+      "top_keys": [
+        "dataset_reader",
+        "train_data_path",
+        "validation_data_path",
+        "test_data_path",
+        "evaluate_on_test",
+        "model",
+        "iterator",
+        "trainer"
+      ]
+    },
+    {
+      "file": "readme.txt",
+      "size_bytes": 108,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 16
+}

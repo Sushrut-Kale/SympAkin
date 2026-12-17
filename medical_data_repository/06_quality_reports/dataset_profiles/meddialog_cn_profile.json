@@ -1,0 +1,29 @@
+{
+  "dataset_id": "meddialog_cn",
+  "canonical_name": "MedDialog Chinese",
+  "license": "Unknown; copyright belongs to source websites",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 3,
+  "total_extracted_bytes": 2082354155,
+  "file_extension_counts": {
+    "json": 3
+  },
+  "profiled_data_files": [
+    {
+      "file": "chinese-dev.json",
+      "size_bytes": 208871784,
+      "format": "json"
+    },
+    {
+      "file": "chinese-test.json",
+      "size_bytes": 208276068,
+      "format": "json"
+    },
+    {
+      "file": "chinese-train.json",
+      "size_bytes": 1665206303,
+      "format": "json"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

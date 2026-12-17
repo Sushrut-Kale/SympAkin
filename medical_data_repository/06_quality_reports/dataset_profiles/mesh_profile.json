@@ -1,0 +1,13 @@
+{
+  "dataset_id": "mesh",
+  "canonical_name": "MeSH",
+  "license": "NOT_REPORTED",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 1,
+  "total_extracted_bytes": 0,
+  "file_extension_counts": {
+    "no_ext": 1
+  },
+  "profiled_data_files": [],
+  "observed_total_rows_in_profiled_files": 0
+}

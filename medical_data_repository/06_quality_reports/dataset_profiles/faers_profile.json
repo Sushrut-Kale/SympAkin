@@ -1,0 +1,55 @@
+{
+  "dataset_id": "faers",
+  "canonical_name": "FDA Adverse Event Reporting System (FAERS)",
+  "license": "NOT_REPORTED",
+  "data_origin": "REAL_CLINICAL",
+  "total_extracted_files": 18,
+  "total_extracted_bytes": 330842949,
+  "file_extension_counts": {
+    "pdf": 10,
+    "txt": 8
+  },
+  "profiled_data_files": [
+    {
+      "file": "DEMO26Q3.txt",
+      "size_bytes": 59266614,
+      "format": "txt"
+    },
+    {
+      "file": "DRUG26Q3.txt",
+      "size_bytes": 147250043,
+      "format": "txt"
+    },
+    {
+      "file": "INDI26Q3.txt",
+      "size_bytes": 50941682,
+      "format": "txt"
+    },
+    {
+      "file": "OUTC26Q3.txt",
+      "size_bytes": 6333344,
+      "format": "txt"
+    },
+    {
+      "file": "REAC26Q3.txt",
+      "size_bytes": 51721596,
+      "format": "txt"
+    },
+    {
+      "file": "RPSR26Q3.txt",
+      "size_bytes": 227740,
+      "format": "txt"
+    },
+    {
+      "file": "THER26Q3.txt",
+      "size_bytes": 12644818,
+      "format": "txt"
+    },
+    {
+      "file": "DELETE26Q3.txt",
+      "size_bytes": 37934,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

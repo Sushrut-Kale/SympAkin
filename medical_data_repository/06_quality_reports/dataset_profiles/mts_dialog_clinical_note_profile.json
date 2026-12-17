@@ -1,0 +1,149 @@
+{
+  "dataset_id": "mts_dialog_clinical_note",
+  "canonical_name": "MTS-Dialog Clinical Note",
+  "license": "CUSTOM_LICENSE_FILE (LICENSE.txt)",
+  "data_origin": "SIMULATED_PATIENT",
+  "total_extracted_files": 11,
+  "total_extracted_bytes": 8269786,
+  "file_extension_counts": {
+    "csv": 9,
+    "txt": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "MTS-Dialog-Augmented-TrainingSet-1-En-FR-EN-2402-Pairs.csv",
+      "size_bytes": 1874120,
+      "format": "csv",
+      "rows": 13408,
+      "columns": [
+        "ID",
+        "section_header",
+        "section_text",
+        "dialogue"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "MTS-Dialog-Augmented-TrainingSet-2-EN-ES-EN-2402-Pairs.csv",
+      "size_bytes": 1873320,
+      "format": "csv",
+      "rows": 12716,
+      "columns": [
+        "ID",
+        "section_header",
+        "section_text",
+        "dialogue"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "MTS-Dialog-Augmented-TrainingSet-3-FR-and-ES-3603-Pairs-final.csv",
+      "size_bytes": 2705618,
+      "format": "csv",
+      "rows": 14668,
+      "columns": [
+        "ID",
+        "section_header",
+        "section_text",
+        "dialogue"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "MTS-Dialog-Automatic-Summaries-ValidationSet.csv",
+      "size_bytes": 332713,
+      "format": "csv",
+      "rows": 3256,
+      "columns": [
+        "ID",
+        "Dialogue",
+        "Reference Summary",
+        "Automatic Summary"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "MTS-Dialog-Manual-Scores4CorrelationStudy.csv",
+      "size_bytes": 12969,
+      "format": "csv",
+      "rows": 400,
+      "columns": [
+        "FactualPrecision",
+        "FactualRecall",
+        "FactualF1",
+        "HallucinationRate",
+        "OmissionRate",
+        "Edit Distance (Correction)"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "LICENSE.txt",
+      "size_bytes": 16494,
+      "format": "txt"
+    },
+    {
+      "file": "MTS-Dialog-TestSet-1-MEDIQA-Chat-2023.csv",
+      "size_bytes": 162806,
+      "format": "csv",
+      "rows": 1737,
+      "columns": [
+        "ID",
+        "section_header",
+        "section_text",
+        "dialogue"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "MTS-Dialog-TestSet-2-MEDIQA-Sum-2023.csv",
+      "size_bytes": 171558,
+      "format": "csv",
+      "rows": 1977,
+      "columns": [
+        "ID",
+        "section_header",
+        "section_text",
+        "dialogue"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "MTS-Dialog-TrainingSet.csv",
+      "size_bytes": 1041071,
+      "format": "csv",
+      "rows": 11456,
+      "columns": [
+        "ID",
+        "section_header",
+        "section_text",
+        "dialogue"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "MTS-Dialog-ValidationSet.csv",
+      "size_bytes": 74054,
+      "format": "csv",
+      "rows": 814,
+      "columns": [
+        "ID",
+        "section_header",
+        "section_text",
+        "dialogue"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 60432
+}

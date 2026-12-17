@@ -1,0 +1,77 @@
+{
+  "dataset_id": "mtsamples",
+  "canonical_name": "MTSamples",
+  "license": "NOT_REPORTED",
+  "data_origin": "REAL_CLINICAL",
+  "total_extracted_files": 10,
+  "total_extracted_bytes": 32284995,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 3,
+    "json": 1,
+    "csv": 3
+  },
+  "profiled_data_files": [
+    {
+      "file": "48fceadb2eec817cf0c7e8a3dc8889fb35d8f8bd.json",
+      "size_bytes": 570,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "test_file6 (1).csv",
+      "size_bytes": 3116638,
+      "format": "csv",
+      "rows": 1000,
+      "columns": [
+        "transcription",
+        "medical_specialty",
+        "sentiment"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {
+        "transcription": 7
+      }
+    },
+    {
+      "file": "train_file6 (1).csv",
+      "size_bytes": 12157646,
+      "format": "csv",
+      "rows": 3999,
+      "columns": [
+        "transcription",
+        "medical_specialty",
+        "sentiment"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {
+        "transcription": 26
+      }
+    },
+    {
+      "file": "mtsamples.csv",
+      "size_bytes": 17007236,
+      "format": "csv",
+      "rows": 5028,
+      "columns": [
+        "Unnamed: 0",
+        "description",
+        "medical_specialty",
+        "sample_name",
+        "transcription",
+        "keywords"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {
+        "transcription": 33,
+        "keywords": 1068
+      }
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 10029
+}

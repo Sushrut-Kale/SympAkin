@@ -1,0 +1,117 @@
+{
+  "dataset_id": "medcasereasoning",
+  "canonical_name": "MedCaseReasoning",
+  "license": "mit",
+  "data_origin": "LITERATURE_MINED",
+  "total_extracted_files": 25,
+  "total_extracted_bytes": 425955173,
+  "file_extension_counts": {
+    "py": 5,
+    "md": 2,
+    "txt": 1,
+    "pdf": 1,
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 7,
+    "json": 1,
+    "parquet": 3,
+    "csv": 1,
+    "pqt": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "requirements.txt",
+      "size_bytes": 534,
+      "format": "txt"
+    },
+    {
+      "file": "469a5365bc534b5b2b9cfbc52b2ef2a10f43a339.json",
+      "size_bytes": 1848,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "test-00000-of-00001.parquet",
+      "size_bytes": 7346727,
+      "format": "parquet",
+      "rows": 897,
+      "columns": [
+        "Unnamed: 0",
+        "pmcid",
+        "title",
+        "journal",
+        "article_link",
+        "publication_date",
+        "text",
+        "case_prompt",
+        "diagnostic_reasoning",
+        "final_diagnosis"
+      ],
+      "num_columns": 10
+    },
+    {
+      "file": "train-00000-of-00001.parquet",
+      "size_bytes": 99332305,
+      "format": "parquet",
+      "rows": 13092,
+      "columns": [
+        "Unnamed: 0",
+        "pmcid",
+        "title",
+        "journal",
+        "article_link",
+        "publication_date",
+        "text",
+        "case_prompt",
+        "diagnostic_reasoning",
+        "final_diagnosis"
+      ],
+      "num_columns": 10
+    },
+    {
+      "file": "val-00000-of-00001.parquet",
+      "size_bytes": 3783083,
+      "format": "parquet",
+      "rows": 500,
+      "columns": [
+        "Unnamed: 0",
+        "pmcid",
+        "title",
+        "journal",
+        "article_link",
+        "publication_date",
+        "text",
+        "case_prompt",
+        "diagnostic_reasoning",
+        "final_diagnosis"
+      ],
+      "num_columns": 10
+    },
+    {
+      "file": "medcasereasoning_core.csv",
+      "size_bytes": 205157823,
+      "format": "csv",
+      "rows": 184964,
+      "columns": [
+        "Unnamed: 0",
+        "pmcid",
+        "title",
+        "journal",
+        "article_link",
+        "publication_date",
+        "text",
+        "case_prompt",
+        "diagnostic_reasoning",
+        "final_diagnosis",
+        "split"
+      ],
+      "num_columns": 11,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 199455
+}

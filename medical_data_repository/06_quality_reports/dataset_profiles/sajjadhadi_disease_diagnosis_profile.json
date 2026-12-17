@@ -1,0 +1,51 @@
+{
+  "dataset_id": "sajjadhadi_disease_diagnosis",
+  "canonical_name": "sajjadhadi/disease-diagnosis-dataset",
+  "license": "apache-2.0",
+  "data_origin": "UNKNOWN",
+  "total_extracted_files": 11,
+  "total_extracted_bytes": 28448889,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 4,
+    "json": 1,
+    "parquet": 2,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "d6112cea985c4219069791c7c20010d81e945698.json",
+      "size_bytes": 893,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "test-00000-of-00001.parquet",
+      "size_bytes": 1151308,
+      "format": "parquet",
+      "rows": 24695,
+      "columns": [
+        "diagnosis",
+        "text"
+      ],
+      "num_columns": 2
+    },
+    {
+      "file": "train-00000-of-00001.parquet",
+      "size_bytes": 27292179,
+      "format": "parquet",
+      "rows": 469195,
+      "columns": [
+        "diagnosis",
+        "text"
+      ],
+      "num_columns": 2
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 493892
+}

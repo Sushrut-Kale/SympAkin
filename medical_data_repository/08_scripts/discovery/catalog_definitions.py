@@ -1049,14 +1049,15 @@ CATALOG_ENTRIES: list[dict[str, object]] = [
         "Sully Open Clinical Conversations",
         "C_CLINICAL_DIALOGUES",
         inst="Sully.ai",
-        url="https://www.sully.ai/blog/doctor-patient-conversation-transcripts-dataset",
+        repo="GitHub (clinical-scribe-kit)",
+        url="https://github.com/aniquethaplawala/clinical-scribe-kit",
         origin="DERIVED",
         langs="en",
         dup_group="DG_ROLEPLAY_CLINICAL",
         pdf_ref="p.4, p.16",
         checklist_cat="Category C",
         raw_subdir="clinical_dialogues",
-        direct_urls=["https://www.sully.ai/blog/doctor-patient-conversation-transcripts-dataset"],
+        gh_repo="aniquethaplawala/clinical-scribe-kit",
     ),
     _entry(
         "chatdoctor",
@@ -1890,7 +1891,12 @@ CATALOG_ENTRIES: list[dict[str, object]] = [
         pdf_lic="CC0 (source licenses vary)",
         checklist_cat="Category E",
         raw_subdir="knowledge_graphs",
-        gh_repo="hetio/hetionet",
+        direct_urls=[
+            "https://media.githubusercontent.com/media/hetio/hetionet/main/hetnet/json/hetionet-v1.0.json.bz2",
+            "https://media.githubusercontent.com/media/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-edges.sif.gz",
+            "https://raw.githubusercontent.com/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-nodes.tsv",
+            "https://raw.githubusercontent.com/hetio/hetionet/main/LICENSE.md",
+        ],
     ),
     _entry(
         "spoke",
@@ -1912,7 +1918,7 @@ CATALOG_ENTRIES: list[dict[str, object]] = [
         origin="DERIVED",
         checklist_cat="Category E",
         raw_subdir="knowledge_graphs",
-        direct_urls=["https://data.monarchinitiative.org/monarch-kg/latest/tsv/all_nodes.tsv.gz"],
+        direct_urls=["https://data.monarchinitiative.org/monarch-kg/latest/monarch-kg.tar.gz"],
     ),
     _entry(
         "disgenet",
@@ -2036,7 +2042,7 @@ CATALOG_ENTRIES: list[dict[str, object]] = [
         origin="CLINICIAN_CURATED_KNOWLEDGE",
         checklist_cat="Category E",
         raw_subdir="ontologies",
-        direct_urls=["https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2025.gz"],
+        direct_urls=["https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz"],
     ),
     _entry(
         "medgen",
@@ -2151,7 +2157,7 @@ CATALOG_ENTRIES: list[dict[str, object]] = [
         origin="CLINICIAN_CURATED_KNOWLEDGE",
         checklist_cat="Category G",
         raw_subdir="adverse_events",
-        direct_urls=["https://ctep.cancer.gov/protocoldevelopment/electronic_applications/docs/CTCAE_v5_Quick_Reference_8.5x11.pdf", "https://evs.nci.nih.gov/ftp1/CTCAE/CTCAE_5.0/CTCAE_v5.0.xlsx"],
+        direct_urls=["https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v5.0.xlsx"],
     ),
     _entry(
         "pro_ctcae",

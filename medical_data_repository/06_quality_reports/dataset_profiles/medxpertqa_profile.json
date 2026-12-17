@@ -1,0 +1,234 @@
+{
+  "dataset_id": "medxpertqa",
+  "canonical_name": "MedXpertQA",
+  "license": "mit",
+  "data_origin": "CLINICIAN_AUTHORED",
+  "total_extracted_files": 2904,
+  "total_extracted_bytes": 547914414,
+  "file_extension_counts": {
+    "json": 3,
+    "py": 6,
+    "jsonl": 11,
+    "ipynb": 3,
+    "txt": 1,
+    "sh": 5,
+    "png": 165,
+    "no_ext": 3,
+    "md": 2,
+    "tag": 1,
+    "metadata": 7,
+    "jpeg": 2689,
+    "jpg": 8
+  },
+  "profiled_data_files": [
+    {
+      "file": "dataset_info.json",
+      "size_bytes": 893,
+      "format": "json",
+      "rows": 5,
+      "top_keys": [
+        "medqa",
+        "medmcqa",
+        "mmlu_medical",
+        "medxpertqa",
+        "medxpertqa_sampled"
+      ]
+    },
+    {
+      "file": "model_info.json",
+      "size_bytes": 860,
+      "format": "json",
+      "rows": 1,
+      "top_keys": [
+        "API_MODEL"
+      ]
+    },
+    {
+      "file": "medmcqa_input.jsonl",
+      "size_bytes": 2606108,
+      "format": "jsonl",
+      "rows": 4183,
+      "columns": [
+        "id",
+        "label",
+        "label_rationale",
+        "question",
+        "subject_name",
+        "topic_name"
+      ],
+      "num_columns": 6
+    },
+    {
+      "file": "medqa_input.jsonl",
+      "size_bytes": 1206068,
+      "format": "jsonl",
+      "rows": 1273,
+      "columns": [
+        "id",
+        "label",
+        "question"
+      ],
+      "num_columns": 3
+    },
+    {
+      "file": "medxpertqa_mm_input.jsonl",
+      "size_bytes": 2298691,
+      "format": "jsonl",
+      "rows": 2000,
+      "columns": [
+        "body_system",
+        "id",
+        "images",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 8
+    },
+    {
+      "file": "medxpertqa_text_input.jsonl",
+      "size_bytes": 4734073,
+      "format": "jsonl",
+      "rows": 2450,
+      "columns": [
+        "body_system",
+        "id",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 7
+    },
+    {
+      "file": "medxpertqa_sampled_mm_input.jsonl",
+      "size_bytes": 235126,
+      "format": "jsonl",
+      "rows": 199,
+      "columns": [
+        "body_system",
+        "id",
+        "images",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 8
+    },
+    {
+      "file": "medxpertqa_sampled_text_input.jsonl",
+      "size_bytes": 461197,
+      "format": "jsonl",
+      "rows": 244,
+      "columns": [
+        "body_system",
+        "id",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 7
+    },
+    {
+      "file": "mmlu_medical_input.jsonl",
+      "size_bytes": 542313,
+      "format": "jsonl",
+      "rows": 1089,
+      "columns": [
+        "label",
+        "question",
+        "subject"
+      ],
+      "num_columns": 3
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 29,
+      "format": "txt"
+    },
+    {
+      "file": "7e7c465a68eb2b866926bfa59c8c9d17a8daba65.json",
+      "size_bytes": 976,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "dev.jsonl",
+      "size_bytes": 8254,
+      "format": "jsonl",
+      "rows": 5,
+      "columns": [
+        "body_system",
+        "id",
+        "images",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 8
+    },
+    {
+      "file": "test.jsonl",
+      "size_bytes": 2017059,
+      "format": "jsonl",
+      "rows": 2000,
+      "columns": [
+        "body_system",
+        "id",
+        "images",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 8
+    },
+    {
+      "file": "dev.jsonl",
+      "size_bytes": 13465,
+      "format": "jsonl",
+      "rows": 5,
+      "columns": [
+        "body_system",
+        "id",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 7
+    },
+    {
+      "file": "test.jsonl",
+      "size_bytes": 4163223,
+      "format": "jsonl",
+      "rows": 2450,
+      "columns": [
+        "body_system",
+        "id",
+        "label",
+        "medical_task",
+        "options",
+        "question",
+        "question_type"
+      ],
+      "num_columns": 7
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 15906
+}

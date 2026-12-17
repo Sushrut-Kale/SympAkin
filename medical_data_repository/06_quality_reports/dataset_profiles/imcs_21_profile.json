@@ -1,0 +1,277 @@
+{
+  "dataset_id": "imcs_21",
+  "canonical_name": "IMCS-21",
+  "license": "NOT_CHECKED",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 251,
+  "total_extracted_bytes": 96024310,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "iml": 1,
+    "xml": 5,
+    "json": 4,
+    "csv": 1,
+    "png": 1,
+    "md": 15,
+    "npz": 3,
+    "py": 176,
+    "txt": 27,
+    "pkl": 1,
+    "p": 5,
+    "pickle": 1,
+    "sh": 5,
+    "laptop-i5i6v4gh": 1,
+    "yaml": 3
+  },
+  "profiled_data_files": [
+    {
+      "file": "profiles_settings.xml",
+      "size_bytes": 179,
+      "format": "xml"
+    },
+    {
+      "file": "Project_Default.xml",
+      "size_bytes": 898,
+      "format": "xml"
+    },
+    {
+      "file": "misc.xml",
+      "size_bytes": 195,
+      "format": "xml"
+    },
+    {
+      "file": "modules.xml",
+      "size_bytes": 271,
+      "format": "xml"
+    },
+    {
+      "file": "vcs.xml",
+      "size_bytes": 185,
+      "format": "xml"
+    },
+    {
+      "file": "dev.json",
+      "size_bytes": 15138259,
+      "format": "json",
+      "rows": 833,
+      "top_keys": [
+        "10301581",
+        "10190259",
+        "10482466",
+        "10400458",
+        "10078571",
+        "10242446",
+        "10028211",
+        "10652929",
+        "10348228",
+        "10224684",
+        "10709974",
+        "10311813",
+        "10877458",
+        "10288543",
+        "10446357",
+        "10691361",
+        "10294549",
+        "10053788",
+        "10144895",
+        "10229365"
+      ]
+    },
+    {
+      "file": "symptom_norm.csv",
+      "size_bytes": 4177,
+      "format": "csv",
+      "rows": 331,
+      "columns": [
+        "norm"
+      ],
+      "num_columns": 1,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test.json",
+      "size_bytes": 14900333,
+      "format": "json",
+      "rows": 811,
+      "top_keys": [
+        "10035922",
+        "10708561",
+        "10831293",
+        "10343611",
+        "10033729",
+        "10279536",
+        "10831387",
+        "10689699",
+        "10332933",
+        "10400522",
+        "10215045",
+        "10318592",
+        "10318379",
+        "10659670",
+        "10711293",
+        "10656806",
+        "10020232",
+        "10330793",
+        "10603375",
+        "10184970"
+      ]
+    },
+    {
+      "file": "test_input.json",
+      "size_bytes": 6158027,
+      "format": "json",
+      "rows": 811,
+      "top_keys": [
+        "10035922",
+        "10708561",
+        "10831293",
+        "10343611",
+        "10033729",
+        "10279536",
+        "10831387",
+        "10689699",
+        "10332933",
+        "10400522",
+        "10215045",
+        "10318592",
+        "10318379",
+        "10659670",
+        "10711293",
+        "10656806",
+        "10020232",
+        "10330793",
+        "10603375",
+        "10184970"
+      ]
+    },
+    {
+      "file": "train.json",
+      "size_bytes": 44553527,
+      "format": "json",
+      "rows": 2472,
+      "top_keys": [
+        "10626355",
+        "10742613",
+        "10045298",
+        "10874215",
+        "10357807",
+        "10463060",
+        "10784285",
+        "10506667",
+        "10657138",
+        "10378718",
+        "10837201",
+        "10653868",
+        "10715395",
+        "10138679",
+        "10818265",
+        "10645089",
+        "10217258",
+        "10732489",
+        "10853849",
+        "10810362"
+      ]
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 53,
+      "format": "txt"
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 29,
+      "format": "txt"
+    },
+    {
+      "file": "action_mat_dxy.txt",
+      "size_bytes": 20784,
+      "format": "txt"
+    },
+    {
+      "file": "dia_acts_dxy.txt",
+      "size_bytes": 57,
+      "format": "txt"
+    },
+    {
+      "file": "dise_sym_num_dict_dxy.txt",
+      "size_bytes": 2117,
+      "format": "txt"
+    },
+    {
+      "file": "dise_sym_pro_dxy.txt",
+      "size_bytes": 1850,
+      "format": "txt"
+    },
+    {
+      "file": "diseases_dxy.txt",
+      "size_bytes": 79,
+      "format": "txt"
+    },
+    {
+      "file": "dxy_dialog_data_dialog_v2.txt",
+      "size_bytes": 673127,
+      "format": "txt"
+    },
+    {
+      "file": "goal_dict_original_dxy.txt",
+      "size_bytes": 248368,
+      "format": "txt"
+    },
+    {
+      "file": "req_dise_sym_dict_dxy.txt",
+      "size_bytes": 698,
+      "format": "txt"
+    },
+    {
+      "file": "slot_set_dxy.txt",
+      "size_bytes": 511,
+      "format": "txt"
+    },
+    {
+      "file": "sym_dise_pro_dxy.txt",
+      "size_bytes": 1886,
+      "format": "txt"
+    },
+    {
+      "file": "sym_prio_dxy.txt",
+      "size_bytes": 370,
+      "format": "txt"
+    },
+    {
+      "file": "symptoms_dxy.txt",
+      "size_bytes": 425,
+      "format": "txt"
+    },
+    {
+      "file": "test_goal_dict_dxy.txt",
+      "size_bytes": 24471,
+      "format": "txt"
+    },
+    {
+      "file": "train_goal_dict_dxy.txt",
+      "size_bytes": 99698,
+      "format": "txt"
+    },
+    {
+      "file": "all_norm_symptoms.txt",
+      "size_bytes": 427,
+      "format": "txt"
+    },
+    {
+      "file": "norm_symptom_list.txt",
+      "size_bytes": 3751,
+      "format": "txt"
+    },
+    {
+      "file": "dxy_dialog_data_dialog_v2.txt",
+      "size_bytes": 673127,
+      "format": "txt"
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 50,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 5258
+}

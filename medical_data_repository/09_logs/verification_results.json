@@ -35,82 +35,6 @@
       }
     }
   },
-  "mediq": {
-    "dataset_id": "mediq",
-    "checks": {
-      "hf": {
-        "ok": true,
-        "source": "huggingface",
-        "repo_id": "stellalisy/mediQ",
-        "gated": false,
-        "license": "cc-by-4.0",
-        "last_modified": "2025-07-18 23:18:51+00:00",
-        "file_count": 4,
-        "total_bytes": 5570936,
-        "files": [
-          {
-            "filename": ".gitattributes",
-            "size": 2419
-          },
-          {
-            "filename": "README.md",
-            "size": 150
-          },
-          {
-            "filename": "medqa_dev_convo.jsonl",
-            "size": 3382911
-          },
-          {
-            "filename": "medqa_test_convo.jsonl",
-            "size": 2185456
-          }
-        ]
-      },
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "stellalisy/mediQ",
-        "url": "https://github.com/stellalisy/mediQ",
-        "license": "CUSTOM_LICENSE_FILE (LICENSE)"
-      }
-    }
-  },
-  "symcat": {
-    "dataset_id": "symcat",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "teliov/symcat-to-synthea",
-        "url": "https://github.com/teliov/symcat-to-synthea",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "imcs_21": {
-    "dataset_id": "imcs_21",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "lemuria-wchen/imcs21",
-        "url": "https://github.com/lemuria-wchen/imcs21",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "mddial": {
-    "dataset_id": "mddial",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "srijamacherla24/MDDial",
-        "url": "https://github.com/srijamacherla24/MDDial",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
   "symcat_synthetic": {
     "dataset_id": "symcat_synthetic",
     "checks": {
@@ -123,9 +47,81 @@
       }
     }
   },
+  "dxy": {
+    "dataset_id": "dxy",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
+  "mz_10": {
+    "dataset_id": "mz_10",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
+  "mz_4": {
+    "dataset_id": "mz_4",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
+  "symcat_sd_90": {
+    "dataset_id": "symcat_sd_90",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
   "mtdiag": {
     "dataset_id": "mtdiag",
     "checks": {}
+  },
+  "muzhi": {
+    "dataset_id": "muzhi",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
+  "nlice": {
+    "dataset_id": "nlice",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "guozhuoran918/NLICE",
+        "url": "https://github.com/guozhuoran918/NLICE",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
   },
   "postzeun_patient_doctor": {
     "dataset_id": "postzeun_patient_doctor",
@@ -344,122 +340,6 @@
       }
     }
   },
-  "patientsim": {
-    "dataset_id": "patientsim",
-    "checks": {
-      "github": {
-        "ok": false,
-        "source": "github",
-        "repo": "kyung1223/PatientSim",
-        "status": 404
-      }
-    }
-  },
-  "mz_10": {
-    "dataset_id": "mz_10",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "dxy": {
-    "dataset_id": "dxy",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "muzhi": {
-    "dataset_id": "muzhi",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "symcat_sd_90": {
-    "dataset_id": "symcat_sd_90",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "mz_4": {
-    "dataset_id": "mz_4",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "url": "https://github.com/Guardianzc/DISCOpen-MedBox-DialoDiagnosis",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "nlice": {
-    "dataset_id": "nlice",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "guozhuoran918/NLICE",
-        "url": "https://github.com/guozhuoran918/NLICE",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "semigran_45": {
-    "dataset_id": "semigran_45",
-    "checks": {}
-  },
-  "diseasematcher": {
-    "dataset_id": "diseasematcher",
-    "checks": {
-      "hf": {
-        "ok": true,
-        "source": "huggingface",
-        "repo_id": "PardisSzah/DiseaseMatcher",
-        "gated": true,
-        "license": "apache-2.0",
-        "last_modified": "2024-09-22 16:10:27+00:00",
-        "file_count": 3,
-        "total_bytes": 3126090,
-        "files": [
-          {
-            "filename": ".gitattributes",
-            "size": 2419
-          },
-          {
-            "filename": "README.md",
-            "size": 2858
-          },
-          {
-            "filename": "data/train-00000-of-00001.parquet",
-            "size": 3120813
-          }
-        ]
-      }
-    }
-  },
   "medpi_dataset": {
     "dataset_id": "medpi_dataset",
     "checks": {
@@ -502,6 +382,135 @@
             "size": 161174271
           }
         ]
+      }
+    }
+  },
+  "mediq": {
+    "dataset_id": "mediq",
+    "checks": {
+      "hf": {
+        "ok": true,
+        "source": "huggingface",
+        "repo_id": "stellalisy/mediQ",
+        "gated": false,
+        "license": "cc-by-4.0",
+        "last_modified": "2025-07-18 23:18:51+00:00",
+        "file_count": 4,
+        "total_bytes": 5570936,
+        "files": [
+          {
+            "filename": ".gitattributes",
+            "size": 2419
+          },
+          {
+            "filename": "README.md",
+            "size": 150
+          },
+          {
+            "filename": "medqa_dev_convo.jsonl",
+            "size": 3382911
+          },
+          {
+            "filename": "medqa_test_convo.jsonl",
+            "size": 2185456
+          }
+        ]
+      },
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "stellalisy/mediQ",
+        "url": "https://github.com/stellalisy/mediQ",
+        "license": "CUSTOM_LICENSE_FILE (LICENSE)"
+      }
+    }
+  },
+  "diseasematcher": {
+    "dataset_id": "diseasematcher",
+    "checks": {
+      "hf": {
+        "ok": true,
+        "source": "huggingface",
+        "repo_id": "PardisSzah/DiseaseMatcher",
+        "gated": true,
+        "license": "apache-2.0",
+        "last_modified": "2024-09-22 16:10:27+00:00",
+        "file_count": 3,
+        "total_bytes": 3126090,
+        "files": [
+          {
+            "filename": ".gitattributes",
+            "size": 2419
+          },
+          {
+            "filename": "README.md",
+            "size": 2858
+          },
+          {
+            "filename": "data/train-00000-of-00001.parquet",
+            "size": 3120813
+          }
+        ]
+      }
+    }
+  },
+  "merlin_ddx": {
+    "dataset_id": "merlin_ddx",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "datexis/merlin",
+        "url": "https://github.com/datexis/merlin",
+        "license": "MIT"
+      }
+    }
+  },
+  "agentclinic": {
+    "dataset_id": "agentclinic",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "samuelschmidgall/agentclinic",
+        "url": "https://github.com/samuelschmidgall/agentclinic",
+        "license": "MIT"
+      }
+    }
+  },
+  "symcat": {
+    "dataset_id": "symcat",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "teliov/symcat-to-synthea",
+        "url": "https://github.com/teliov/symcat-to-synthea",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
+  "imcs_21": {
+    "dataset_id": "imcs_21",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "lemuria-wchen/imcs21",
+        "url": "https://github.com/lemuria-wchen/imcs21",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
+  "mddial": {
+    "dataset_id": "mddial",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "srijamacherla24/MDDial",
+        "url": "https://github.com/srijamacherla24/MDDial",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
       }
     }
   },
@@ -603,30 +612,6 @@
         "repo": "mila-iqia/ddxplus",
         "url": "https://github.com/mila-iqia/ddxplus",
         "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "merlin_ddx": {
-    "dataset_id": "merlin_ddx",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "datexis/merlin",
-        "url": "https://github.com/datexis/merlin",
-        "license": "MIT"
-      }
-    }
-  },
-  "agentclinic": {
-    "dataset_id": "agentclinic",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "samuelschmidgall/agentclinic",
-        "url": "https://github.com/samuelschmidgall/agentclinic",
-        "license": "MIT"
       }
     }
   },
@@ -738,6 +723,30 @@
       }
     }
   },
+  "patientsim": {
+    "dataset_id": "patientsim",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "dek924/PatientSim",
+        "url": "https://github.com/dek924/PatientSim",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
+  "open_xddx": {
+    "dataset_id": "open_xddx",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "betterzhou/Dual-Inf",
+        "url": "https://github.com/betterzhou/Dual-Inf",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
   "medqa_cs": {
     "dataset_id": "medqa_cs",
     "checks": {
@@ -771,6 +780,94 @@
         "repo": "bio-nlp/MedQA-CS",
         "url": "https://github.com/bio-nlp/MedQA-CS",
         "license": "CUSTOM_LICENSE_FILE (LICENSE.md)"
+      }
+    }
+  },
+  "medcasereasoning": {
+    "dataset_id": "medcasereasoning",
+    "checks": {
+      "hf": {
+        "ok": true,
+        "source": "huggingface",
+        "repo_id": "zou-lab/MedCaseReasoning",
+        "gated": false,
+        "license": "mit",
+        "last_modified": "2025-06-02 20:30:47+00:00",
+        "file_count": 7,
+        "total_bytes": 425711208,
+        "files": [
+          {
+            "filename": ".gitattributes",
+            "size": 2585
+          },
+          {
+            "filename": "README.md",
+            "size": 897
+          },
+          {
+            "filename": "data/test-00000-of-00001.parquet",
+            "size": 7346727
+          },
+          {
+            "filename": "data/train-00000-of-00001.parquet",
+            "size": 99332305
+          },
+          {
+            "filename": "data/val-00000-of-00001.parquet",
+            "size": 3783083
+          },
+          {
+            "filename": "medcasereasoning_core.csv",
+            "size": 205157823
+          },
+          {
+            "filename": "medcasereasoning_core.pqt",
+            "size": 110087788
+          }
+        ]
+      },
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "kevinwu23/Stanford-MedCaseReasoning",
+        "url": "https://github.com/kevinwu23/Stanford-MedCaseReasoning",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
+    }
+  },
+  "medreason": {
+    "dataset_id": "medreason",
+    "checks": {
+      "hf": {
+        "ok": true,
+        "source": "huggingface",
+        "repo_id": "UCSC-VLAA/MedReason",
+        "gated": false,
+        "license": "apache-2.0",
+        "last_modified": "2025-05-27 20:39:33+00:00",
+        "file_count": 3,
+        "total_bytes": 115479392,
+        "files": [
+          {
+            "filename": ".gitattributes",
+            "size": 2522
+          },
+          {
+            "filename": "README.md",
+            "size": 2484
+          },
+          {
+            "filename": "ours_quality_33000.jsonl",
+            "size": 115474386
+          }
+        ]
+      },
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "UCSC-VLAA/MedReason",
+        "url": "https://github.com/UCSC-VLAA/MedReason",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
       }
     }
   },
@@ -854,141 +951,6 @@
       }
     }
   },
-  "kaushil268_disease_prediction": {
-    "dataset_id": "kaushil268_disease_prediction",
-    "checks": {
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "kaushil268/disease-prediction-using-machine-learning",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
-      }
-    }
-  },
-  "open_xddx": {
-    "dataset_id": "open_xddx",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "betterzhou/Dual-Inf",
-        "url": "https://github.com/betterzhou/Dual-Inf",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "abhishekgodara_symptoms_to_diseases": {
-    "dataset_id": "abhishekgodara_symptoms_to_diseases",
-    "checks": {
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "abhishekgodara/symptoms-to-diseases",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
-      }
-    }
-  },
-  "dhivyeshrk_disease_symptom": {
-    "dataset_id": "dhivyeshrk_disease_symptom",
-    "checks": {
-      "hf": {
-        "ok": true,
-        "source": "huggingface",
-        "repo_id": "dhivyeshrk/Disease-Symptom-Extensive-Clean",
-        "gated": false,
-        "license": "mit",
-        "last_modified": "2024-01-06 10:15:26+00:00",
-        "file_count": 3,
-        "total_bytes": 190789281,
-        "files": [
-          {
-            "filename": ".gitattributes",
-            "size": 2393
-          },
-          {
-            "filename": "Final_Augmented_dataset_Diseases_and_Symptoms.csv",
-            "size": 190786867
-          },
-          {
-            "filename": "README.md",
-            "size": 21
-          }
-        ]
-      },
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "dhivyeshrk/diseases-and-symptoms-dataset",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
-      }
-    }
-  },
-  "bangla_disease_symptom": {
-    "dataset_id": "bangla_disease_symptom",
-    "checks": {}
-  },
-  "medcasereasoning": {
-    "dataset_id": "medcasereasoning",
-    "checks": {
-      "hf": {
-        "ok": true,
-        "source": "huggingface",
-        "repo_id": "zou-lab/MedCaseReasoning",
-        "gated": false,
-        "license": "mit",
-        "last_modified": "2025-06-02 20:30:47+00:00",
-        "file_count": 7,
-        "total_bytes": 425711208,
-        "files": [
-          {
-            "filename": ".gitattributes",
-            "size": 2585
-          },
-          {
-            "filename": "README.md",
-            "size": 897
-          },
-          {
-            "filename": "data/test-00000-of-00001.parquet",
-            "size": 7346727
-          },
-          {
-            "filename": "data/train-00000-of-00001.parquet",
-            "size": 99332305
-          },
-          {
-            "filename": "data/val-00000-of-00001.parquet",
-            "size": 3783083
-          },
-          {
-            "filename": "medcasereasoning_core.csv",
-            "size": 205157823
-          },
-          {
-            "filename": "medcasereasoning_core.pqt",
-            "size": 110087788
-          }
-        ]
-      },
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "kevinwu23/Stanford-MedCaseReasoning",
-        "url": "https://github.com/kevinwu23/Stanford-MedCaseReasoning",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "open_access_medical_kb": {
-    "dataset_id": "open_access_medical_kb",
-    "checks": {}
-  },
   "remedi": {
     "dataset_id": "remedi",
     "checks": {
@@ -1034,42 +996,6 @@
       }
     }
   },
-  "medreason": {
-    "dataset_id": "medreason",
-    "checks": {
-      "hf": {
-        "ok": true,
-        "source": "huggingface",
-        "repo_id": "UCSC-VLAA/MedReason",
-        "gated": false,
-        "license": "apache-2.0",
-        "last_modified": "2025-05-27 20:39:33+00:00",
-        "file_count": 3,
-        "total_bytes": 115479392,
-        "files": [
-          {
-            "filename": ".gitattributes",
-            "size": 2522
-          },
-          {
-            "filename": "README.md",
-            "size": 2484
-          },
-          {
-            "filename": "ours_quality_33000.jsonl",
-            "size": 115474386
-          }
-        ]
-      },
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "UCSC-VLAA/MedReason",
-        "url": "https://github.com/UCSC-VLAA/MedReason",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
   "sajjadhadi_disease_diagnosis": {
     "dataset_id": "sajjadhadi_disease_diagnosis",
     "checks": {
@@ -1103,18 +1029,21 @@
       }
     }
   },
-  "sibamsamanta07_disease_symptom": {
-    "dataset_id": "sibamsamanta07_disease_symptom",
+  "semigran_45": {
+    "dataset_id": "semigran_45",
     "checks": {
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "sibamsamanta07/disease-symptom-prediction-and-treatment-dataset",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "healtheja/carerouteai-data",
+        "url": "https://github.com/healtheja/carerouteai-data",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
       }
     }
+  },
+  "open_access_medical_kb": {
+    "dataset_id": "open_access_medical_kb",
+    "checks": {}
   },
   "hsdn": {
     "dataset_id": "hsdn",
@@ -1125,62 +1054,6 @@
         "repo": "dhimmel/hsdn",
         "url": "https://github.com/dhimmel/hsdn",
         "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "columbia_dskb": {
-    "dataset_id": "columbia_dskb",
-    "checks": {
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "wisnuafifuddin/disease-symptom-knowledge-database-by-columbia-edu",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
-      },
-      "direct_urls": [
-        {
-          "ok": false,
-          "url": "https://people.dbmi.columbia.edu/~friedma/Projects/DiseaseSymptomKB/",
-          "error": "HTTPSConnectionPool(host='people.dbmi.columbia.edu', port=443): Max retries exceeded with url: /~friedma/Projects/DiseaseSymptomKB/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_V"
-        }
-      ]
-    }
-  },
-  "fareez_osce": {
-    "dataset_id": "fareez_osce",
-    "checks": {}
-  },
-  "sympscan": {
-    "dataset_id": "sympscan",
-    "checks": {
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "behzadhassan/sympscan-symptomps-to-disease",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
-      }
-    }
-  },
-  "symptom2disease": {
-    "dataset_id": "symptom2disease",
-    "checks": {
-      "github": {
-        "ok": false,
-        "source": "github",
-        "repo": "siddharth1240/Symptom2Disease",
-        "status": 404
-      },
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "niyarrbarman/symptom2disease",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
       }
     }
   },
@@ -1254,6 +1127,175 @@
       }
     }
   },
+  "bangla_disease_symptom": {
+    "dataset_id": "bangla_disease_symptom",
+    "checks": {
+      "mendeley": {
+        "ok": true,
+        "source": "mendeley",
+        "id": "rjgjh8hgrt",
+        "doi": "10.17632/rjgjh8hgrt.6",
+        "license": "CC BY 4.0",
+        "license_url": "http://creativecommons.org/licenses/by/4.0",
+        "total_bytes": 639114,
+        "files": [
+          {
+            "name": "cleaned_dataset_with_english_translation.xlsx",
+            "size": 295307,
+            "sha256": "4be0189026c6695938b992e9fb4c3ac969f3f28a696ac60578b7aae08f8e8f46",
+            "download_url": "https://data.mendeley.com/public-files/datasets/rjgjh8hgrt/files/582e6715-f913-41ee-835d-0db002e43b38/file_downloaded"
+          },
+          {
+            "name": "cleaned_dataset.xlsx",
+            "size": 294479,
+            "sha256": "9e46ba71c0b1a3870db3e9a93c4f408706d3df79769a2edd666891d637628d8a",
+            "download_url": "https://data.mendeley.com/public-files/datasets/rjgjh8hgrt/files/59567ec3-45a3-4d06-b6a1-c744328abe4e/file_downloaded"
+          },
+          {
+            "name": "dataset.xlsx",
+            "size": 49328,
+            "sha256": "e7df1db77c4046cfe0245379ae690cb4f60a15f0cff534e23b70be04728feb29",
+            "download_url": "https://data.mendeley.com/public-files/datasets/rjgjh8hgrt/files/76a0863f-e65c-49a9-be8b-69ebeff528e7/file_downloaded"
+          }
+        ]
+      }
+    }
+  },
+  "mts_dialog": {
+    "dataset_id": "mts_dialog",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "abachaa/MTS-Dialog",
+        "url": "https://github.com/abachaa/MTS-Dialog",
+        "license": "CUSTOM_LICENSE_FILE (LICENSE.txt)"
+      }
+    }
+  },
+  "mts_dialog_clinical_note": {
+    "dataset_id": "mts_dialog_clinical_note",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "abachaa/MTS-Dialog",
+        "url": "https://github.com/abachaa/MTS-Dialog",
+        "license": "CUSTOM_LICENSE_FILE (LICENSE.txt)"
+      }
+    }
+  },
+  "abhishekgodara_symptoms_to_diseases": {
+    "dataset_id": "abhishekgodara_symptoms_to_diseases",
+    "checks": {
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle",
+        "slug": "abhishekgodara/symptoms-to-diseases",
+        "status": 200,
+        "content_type": "application/zip",
+        "content_length": 3927259,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/abhishekgodara/symptoms-to-diseases",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/8386281/13711361/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204901Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=4ce5e1b6864876abac507e7b4887f1e60834c4aefdea8ebd22c15bab1a90680299e5d2bb85797b1343d33e8174303cd47526a48f9d7ce74170e324af28cd015187cb87dfbd36c86cb0d18ddad3142cd536926ed7f4d53b4edbbc337ed694c395226a4a8c0c73281f83fbf80d05dfb9b9983544c712ea2a47da50c1ad8f415c8b43e9c431e8d7a183a144060e1f6cf48c678320c7835b0e4dbefcabd12a4759d7666a65d7f4a008b0204cc79ceb93fa03cdfd867341baf1acaccede5431883a85cb0276212786a907f879f6a075c4cdb68914a41cb96f4f59e204d52268ac504acc3523111992ffca42da4f63a38a74138edeb776989097ca2694233ec3982b8e"
+      }
+    }
+  },
+  "dhivyeshrk_disease_symptom": {
+    "dataset_id": "dhivyeshrk_disease_symptom",
+    "checks": {
+      "hf": {
+        "ok": true,
+        "source": "huggingface",
+        "repo_id": "dhivyeshrk/Disease-Symptom-Extensive-Clean",
+        "gated": false,
+        "license": "mit",
+        "last_modified": "2024-01-06 10:15:26+00:00",
+        "file_count": 3,
+        "total_bytes": 190789281,
+        "files": [
+          {
+            "filename": ".gitattributes",
+            "size": 2393
+          },
+          {
+            "filename": "Final_Augmented_dataset_Diseases_and_Symptoms.csv",
+            "size": 190786867
+          },
+          {
+            "filename": "README.md",
+            "size": 21
+          }
+        ]
+      },
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle",
+        "slug": "dhivyeshrk/diseases-and-symptoms-dataset",
+        "status": 200,
+        "content_type": "application/zip",
+        "content_length": 2942107,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/dhivyeshrk/diseases-and-symptoms-dataset",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/3720943/6446106/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204901Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=2d9f7d0a6c92d8531c86a89275d36fcc04b7f38721373afd44c2bf2938acbcb40392e77b079a8a0b81427cbe0d648538f38bfcbd8bdf87f15fbcd4d6e75810d6af39aef6651ec5af4c6ef655d8e29115a65fc9f8f0a6eedd02b358f290f62e8b0b12060532026e5f2022ae615f0a20d4e46ac17c346374170b8ea3caaa18a56d4af53ff44f3b5bbcb925de6fa0813cab539882d530e2b7cd5e7cae6cbec305eb85e8eb51dcde8a5ec8a7ba7d36c60b57f0a345d3c738128e0030fda3134435d08c8912126930053f2d366adbd943e8d28bf6da5f0525c3da0a0d923f738e6d6665821b8fb1636175b222650ba1815fd04f88481add2bef47f165dc7cfedd3693"
+      }
+    }
+  },
+  "meddg": {
+    "dataset_id": "meddg",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "lwgkzl/MedDG",
+        "url": "https://github.com/lwgkzl/MedDG",
+        "license": "GPL-3.0"
+      }
+    }
+  },
+  "sibamsamanta07_disease_symptom": {
+    "dataset_id": "sibamsamanta07_disease_symptom",
+    "checks": {
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle",
+        "slug": "sibamsamanta07/disease-symptom-prediction-and-treatment-dataset",
+        "status": 200,
+        "content_type": "application/zip",
+        "content_length": 61254,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/sibamsamanta07/disease-symptom-prediction-and-treatment-dataset",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/12062884/19739667/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204901Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=820d74fb64ecb71dac437a1efa8dbc9de4df3c7d8658d994ef109dc0c87af841c9b8e71ca9dd728ad1c3acd6e59e3853f54af96de96546a6119cfbbe90b0fe868b1b672bc57f336535735b5508d1f48e955b54228606301d450b8bf3a41f216aeec0b5a77f4f3e1a0db8004d7fbaf35ed69e076c94fa2fad231262dc399fccacf2b700e8ff4140afde5b969734f0509a52c8f5efc7abe9b1da310846dc610d27087130877ad664edda04ee81c130f29fc1290b8b6078e13ed210fb81d57a92384b4bf4ed78656f345d36a12f2ad9b16b6f98100b6453d9198ca459fe2b7a08f27f2de96543136aa1e6fff7b6e93d9a7a9548f9b1f998a6fe56e747902929fc37"
+      }
+    }
+  },
+  "kaushil268_disease_prediction": {
+    "dataset_id": "kaushil268_disease_prediction",
+    "checks": {
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle",
+        "slug": "kaushil268/disease-prediction-using-machine-learning",
+        "status": 200,
+        "content_type": "application/zip",
+        "content_length": 30490,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/kaushil268/disease-prediction-using-machine-learning",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/654897/1157702/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204901Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=a334495fb25ab16b87b541dfce23ccb077b39f4132773c41a3da8444f6d8ad56c8b61da99f8ee83eacb05caa9579dc17930e61680dffd068ec535fef60bafa8993d0e5d328f891f3d6ac370ec3bb5ba45f0c95eff8f92be12bb4a295e1da171f32f05b82958dbce85b7e96df7b42993be9948518d41390680e2db1abf26044473ec613aa3ec70daeae6fe6b8f3186acc5ecc9ca884cb22ac81f7992a3eec97e67e9bbc04d27914f27781e9193d38c81fff3619d9f3e837ac97469df992a5c9fe2ff4a981eb800581a30004d9b86357598fb7bf2ae9b7c9b282430e0c35488b4539c3272dcab7b4361687496fc7b9d006b07d38179f2b26b9a9e0a4c4c7a26505"
+      }
+    }
+  },
+  "sympscan": {
+    "dataset_id": "sympscan",
+    "checks": {
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle",
+        "slug": "behzadhassan/sympscan-symptomps-to-disease",
+        "status": 200,
+        "content_type": "application/zip",
+        "content_length": 1134489,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/behzadhassan/sympscan-symptomps-to-disease",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/7484046/11905428/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204901Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=a49d58f311c615f66ae2ef0892f596bfaa7c88aaaf2ba2c14e5f51f03b9e40fe7b7fc788a78eea40b4f45b98ce22f7f10b25ca436cfc9b1595dd144940801c286807f92d8ca5914a0a6d481f84d7e9f1411f610dcde351cfb8cfdf89262c3f8861b1189962e4d6fca6ece7c56b4982068c76a4ac580e2efc0c5f6c17e49d23ce33179e67c776725190d155c32a5fa15c6e72a951b0f32a8ad8a2c50f0377d39150fd9253280879029dd72a610aa9d9ed35ea3f82c5963b93bc49753f99e28a4f618cd80657afe5876d9c2e969bf0f4964bb82433c1b95bd496bcc67d963cc308e5b121b846b7299d27e23b7783a98a5ba34f06b34b5543354b21103ddda909eb"
+      }
+    }
+  },
   "healthcaremagic_100k": {
     "dataset_id": "healthcaremagic_100k",
     "checks": {
@@ -1309,6 +1351,45 @@
             "size": 9373080
           }
         ]
+      }
+    }
+  },
+  "symptom2disease": {
+    "dataset_id": "symptom2disease",
+    "checks": {
+      "hf": {
+        "ok": true,
+        "source": "huggingface",
+        "repo_id": "NeuronZero/Symptom2Disease",
+        "gated": false,
+        "license": "apache-2.0",
+        "last_modified": "2025-01-29 11:34:38+00:00",
+        "file_count": 3,
+        "total_bytes": 232361,
+        "files": [
+          {
+            "filename": ".gitattributes",
+            "size": 2461
+          },
+          {
+            "filename": "README.md",
+            "size": 48
+          },
+          {
+            "filename": "Symptom2Disease.csv",
+            "size": 229852
+          }
+        ]
+      },
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle",
+        "slug": "niyarrbarman/symptom2disease",
+        "status": 200,
+        "content_type": "application/zip",
+        "content_length": 44689,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/niyarrbarman/symptom2disease",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/3087304/5312008/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204901Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=a63d71323e6f292201dd8a1cf1f3b7110f06853bed6b40c6c29497b7e062a4a5888e50c56f166d0220d593591c51ef4424598ed08adbf3872a6e3f677ccc801611045b0d0d6ebe14adb3a1ba9d40d20d59ea64f30b1052f267866527f43db6057736e9c48f4b649c47e75844e872433252cee3844385eb43dec3acb736f4515e1e7f6c25619398d037be3247c9e017380c57e5f29c7d522e79446bc96d5fe8543e7e43be85a5c9f1af73c21657d71bae80397ff4e3de9715387b3942774bbeacc9c686f479c4f28a00844f03ef7d528d9d77b11c3c0d1917340c6befa0358c7e13946939a149b927292a880e0b5a44318ff45bce5e777cf63af1da1a7975b70d"
       }
     }
   },
@@ -1385,17 +1466,13 @@
   "sully_open_clinical": {
     "dataset_id": "sully_open_clinical",
     "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://www.sully.ai/blog/doctor-patient-conversation-transcripts-dataset",
-          "final_url": "https://www.sully.ai/blog/doctor-patient-conversation-transcripts-dataset",
-          "status": 200,
-          "content_length": 696911,
-          "content_type": "text/html",
-          "last_modified": "Thu, 17 Dec 2026 13:51:12 GMT"
-        }
-      ]
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "aniquethaplawala/clinical-scribe-kit",
+        "url": "https://github.com/aniquethaplawala/clinical-scribe-kit",
+        "license": "MIT"
+      }
     }
   },
   "agbonnet_augmented_clinical_notes": {
@@ -1480,6 +1557,54 @@
       }
     }
   },
+  "disnet": {
+    "dataset_id": "disnet",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://disnet.ctb.upm.es/",
+        "final_url": "https://disnet.ctb.upm.es/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html;charset=UTF-8",
+        "last_modified": ""
+      }
+    }
+  },
+  "chatdoctor": {
+    "dataset_id": "chatdoctor",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "Kent0n-Li/ChatDoctor",
+        "url": "https://github.com/Kent0n-Li/ChatDoctor",
+        "license": "Apache-2.0"
+      }
+    }
+  },
+  "itachi9604_disease_symptom": {
+    "dataset_id": "itachi9604_disease_symptom",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "itachi9604/Disease-Symptom-dataset",
+        "url": "https://github.com/itachi9604/Disease-Symptom-dataset",
+        "license": "GPL-3.0"
+      },
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle",
+        "slug": "itachi9604/disease-symptom-description-dataset",
+        "status": 200,
+        "content_type": "application/zip",
+        "content_length": 30775,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/itachi9604/disease-symptom-description-dataset",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/672162/1182853/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204902Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=9e28641a7d22733f27e3423341b91438c33cacf8eb6bed08f987f5267a39c0a163ca52fdfb2d130a669f46fb286af66979753ed1a682f53b12ee4a33102f7c18029020114e62bbec5afb88e73df0e0bd6e073ab92ac4be21fdccde759e9c9831ca1279e3ee075dbb68294048251a7aed8ef54a8b7616744a4e8f62fe0455bcff6bb02c61e79de00fdea9bf01d0d852c65b579ac1f8f33e4d5255916dd9f73f4e5b99350e5e3273e36948a6defe268ee8535896998980a92e7bc162df21015f6002f8be1c23a24ff04f2220405044e8227f01174bc93dfb8d48c393ba13bfbf28dffc9635de1bd1f2ec7ca344164b02d24411dc5e0d83243585a879f10b3eaa4c"
+      }
+    }
+  },
   "omi_health_soap": {
     "dataset_id": "omi_health_soap",
     "checks": {
@@ -1517,68 +1642,6 @@
       }
     }
   },
-  "chatdoctor": {
-    "dataset_id": "chatdoctor",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "Kent0n-Li/ChatDoctor",
-        "url": "https://github.com/Kent0n-Li/ChatDoctor",
-        "license": "Apache-2.0"
-      }
-    }
-  },
-  "disnet": {
-    "dataset_id": "disnet",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://disnet.ctb.upm.es/",
-        "final_url": "https://disnet.ctb.upm.es/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html;charset=UTF-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "primock57": {
-    "dataset_id": "primock57",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "babylonhealth/primock57",
-        "url": "https://github.com/babylonhealth/primock57",
-        "license": "CC BY 4.0"
-      }
-    }
-  },
-  "mts_dialog_clinical_note": {
-    "dataset_id": "mts_dialog_clinical_note",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "abachaa/MTS-Dialog",
-        "url": "https://github.com/abachaa/MTS-Dialog",
-        "license": "CUSTOM_LICENSE_FILE (LICENSE.txt)"
-      }
-    }
-  },
-  "mts_dialog": {
-    "dataset_id": "mts_dialog",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "abachaa/MTS-Dialog",
-        "url": "https://github.com/abachaa/MTS-Dialog",
-        "license": "CUSTOM_LICENSE_FILE (LICENSE.txt)"
-      }
-    }
-  },
   "healthsearchqa": {
     "dataset_id": "healthsearchqa",
     "checks": {
@@ -1612,48 +1675,51 @@
       }
     }
   },
-  "mtsamples": {
-    "dataset_id": "mtsamples",
-    "checks": {
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "tboyle10/medicaltranscriptions",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
-      }
-    }
-  },
-  "meddg": {
-    "dataset_id": "meddg",
+  "primock57": {
+    "dataset_id": "primock57",
     "checks": {
       "github": {
         "ok": true,
         "source": "github",
-        "repo": "lwgkzl/MedDG",
-        "url": "https://github.com/lwgkzl/MedDG",
-        "license": "GPL-3.0"
+        "repo": "babylonhealth/primock57",
+        "url": "https://github.com/babylonhealth/primock57",
+        "license": "CC BY 4.0"
       }
     }
   },
-  "itachi9604_disease_symptom": {
-    "dataset_id": "itachi9604_disease_symptom",
+  "fareez_osce": {
+    "dataset_id": "fareez_osce",
+    "checks": {
+      "figshare": {
+        "ok": true,
+        "source": "figshare",
+        "id": "16550013",
+        "title": "Collection of simulated medical exams",
+        "doi": "10.6084/m9.figshare.16550013.v1",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "published_date": "2022-06-08T09:57:16Z",
+        "total_bytes": 1034153474,
+        "files": [
+          {
+            "name": "Data.zip",
+            "size": 1034153474,
+            "download_url": "https://ndownloader.figshare.com/files/30598530",
+            "md5": "9c79f2050dbdaf13fb1c2c5d38587d60"
+          }
+        ]
+      }
+    }
+  },
+  "meditod": {
+    "dataset_id": "meditod",
     "checks": {
       "github": {
         "ok": true,
         "source": "github",
-        "repo": "itachi9604/Disease-Symptom-dataset",
-        "url": "https://github.com/itachi9604/Disease-Symptom-dataset",
-        "license": "GPL-3.0"
-      },
-      "kaggle": {
-        "ok": false,
-        "source": "kaggle",
-        "slug": "itachi9604/disease-symptom-description-dataset",
-        "page_status": 404,
-        "direct_download_status": 404,
-        "direct_location": ""
+        "repo": "dair-iitd/MediTOD",
+        "url": "https://github.com/dair-iitd/MediTOD",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
       }
     }
   },
@@ -1688,44 +1754,26 @@
       }
     }
   },
-  "meditod": {
-    "dataset_id": "meditod",
+  "columbia_dskb": {
+    "dataset_id": "columbia_dskb",
     "checks": {
-      "github": {
+      "kaggle": {
         "ok": true,
-        "source": "github",
-        "repo": "dair-iitd/MediTOD",
-        "url": "https://github.com/dair-iitd/MediTOD",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "mimic_iv_ed": {
-    "dataset_id": "mimic_iv_ed",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://physionet.org/content/mimic-iv-ed/2.2/",
-        "final_url": "https://physionet.org/content/mimic-iv-ed/2.2/",
+        "source": "kaggle",
+        "slug": "wisnuafifuddin/disease-symptom-knowledge-database-by-columbia-edu",
         "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "mimic_iv": {
-    "dataset_id": "mimic_iv",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://physionet.org/content/mimiciv/",
-        "final_url": "https://physionet.org/content/mimiciv/3.1/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
+        "content_type": "application/zip",
+        "content_length": 204050,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/wisnuafifuddin/disease-symptom-knowledge-database-by-columbia-edu",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/5999575/9791094/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204900Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=3a7b575cbf38020585417f6319ef6d435580e8baa14a8bd41bb0035a6d354ed9bb83cb96737752176c4c2ef57d7e264f404e5f322d59ca4b9f9d9a06c589dd5280e0f992eda112be9798457f79331fb5f6d0df6aa1722869dd88ba1aed43bda8f217741bb964d4b884eb0b2a7deccfda0bb850e0fca657194ae6f16af2ac003ed55ca20e6dd1a7ad42ad5c29af9120ffea758b38f6a79ba547a4da9e60614f3e6ca2b4d2d26728b092e543ee028b9c44ab909b70d57ee2d0834251d81b1eb99c10a1136b7f57011aa059689f5c840534f3a17708ac82869be82e4307b84491f6ccb93d5a553609296669803764567a55393e3891bc4b17dff1da6414e516caa2"
+      },
+      "direct_urls": [
+        {
+          "ok": false,
+          "url": "https://people.dbmi.columbia.edu/~friedma/Projects/DiseaseSymptomKB/",
+          "error": "HTTPSConnectionPool(host='people.dbmi.columbia.edu', port=443): Max retries exceeded with url: /~friedma/Projects/DiseaseSymptomKB/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_V"
+        }
+      ]
     }
   },
   "liveqa_medical": {
@@ -1737,52 +1785,6 @@
         "repo": "abachaa/LiveQA_MedicalTask_TREC2017",
         "url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017",
         "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "mimic_iv_note": {
-    "dataset_id": "mimic_iv_note",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://physionet.org/content/mimic-iv-note/",
-        "final_url": "https://physionet.org/content/mimic-iv-note/2.2/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "mimic_iii": {
-    "dataset_id": "mimic_iii",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://physionet.org/content/mimiciii/",
-        "final_url": "https://physionet.org/content/mimiciii/1.4/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "llm_emergency_triage_bench": {
-    "dataset_id": "llm_emergency_triage_bench",
-    "checks": {}
-  },
-  "mimic_iv_ed_demo": {
-    "dataset_id": "mimic_iv_ed_demo",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://www.physionet.org/content/mimic-iv-ed-demo/2.2/",
-        "final_url": "https://www.physionet.org/content/mimic-iv-ed-demo/2.2/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
       }
     }
   },
@@ -1822,6 +1824,105 @@
       }
     }
   },
+  "mtsamples": {
+    "dataset_id": "mtsamples",
+    "checks": {
+      "hf": {
+        "ok": true,
+        "source": "huggingface",
+        "repo_id": "bhargavi909/mt_Samples",
+        "gated": false,
+        "license": "NOT_DECLARED_ON_HF_CARD",
+        "last_modified": "2024-01-22 04:19:53+00:00",
+        "file_count": 3,
+        "total_bytes": 15276657,
+        "files": [
+          {
+            "filename": ".gitattributes",
+            "size": 2373
+          },
+          {
+            "filename": "test_file6 (1).csv",
+            "size": 3116638
+          },
+          {
+            "filename": "train_file6 (1).csv",
+            "size": 12157646
+          }
+        ]
+      },
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle",
+        "slug": "tboyle10/medicaltranscriptions",
+        "status": 200,
+        "content_type": "application/zip",
+        "content_length": 5083317,
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/tboyle10/medicaltranscriptions",
+        "final_url": "https://storage.googleapis.com:443/kaggle-data-sets/64826/127612/bundle/archive.zip?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gcp-kaggle-com%40kaggle-161607.iam.gserviceaccount.com%2F20261217%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261217T204904Z&X-Goog-Expires=259200&X-Goog-SignedHeaders=host&X-Goog-Signature=47d9b7d33d6e68c0b7bfb399a9ddbfe8b699a68fb8298b5ee5f62091edbf94b11e6fdfd97f8336d7905dfa5de65d5b3b23b8cf532fea439d5d30598fd8e75e9522cb1b072bb63d78821addfde9fd353f8d641faf90c12694db4421015bb874fdd9d139d9dcf189cadc682a69a48449164e03183c725de52e126d10fb1ea19349ac1963b1f363707f8f6bf0dfff3ef56088fa26c10e74528a12760ec6a1f22349026759a88c141c566555ee254d16d039005637a8b9f7133189452f78c9b31426dd177459ad9babe7dbef7e1d4e03e45cbd3a152ebf1b7db5f0a2e5905aa5c13b69cac96a080b3693edaa25ce0b23d4b0acbb8782d7a498ace1666a20db89c1a1"
+      }
+    }
+  },
+  "mimic_iv_ed": {
+    "dataset_id": "mimic_iv_ed",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://physionet.org/content/mimic-iv-ed/2.2/",
+        "final_url": "https://physionet.org/content/mimic-iv-ed/2.2/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
+      }
+    }
+  },
+  "mimic_iv_note": {
+    "dataset_id": "mimic_iv_note",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://physionet.org/content/mimic-iv-note/",
+        "final_url": "https://physionet.org/content/mimic-iv-note/2.2/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
+      }
+    }
+  },
+  "mietic": {
+    "dataset_id": "mietic",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://physionet.org/content/mietic/1.0.0/",
+        "final_url": "https://physionet.org/content/mietic/1.0.0/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
+      }
+    }
+  },
+  "llm_emergency_triage_bench": {
+    "dataset_id": "llm_emergency_triage_bench",
+    "checks": {}
+  },
+  "mimic_iii": {
+    "dataset_id": "mimic_iii",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://physionet.org/content/mimiciii/",
+        "final_url": "https://physionet.org/content/mimiciii/1.4/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
+      }
+    }
+  },
   "mimic_iv_ext_cds": {
     "dataset_id": "mimic_iv_ext_cds",
     "checks": {
@@ -1829,34 +1930,6 @@
         "ok": true,
         "url": "https://physionet.org/content/mimic-iv-ext-cds/1.0.2/",
         "final_url": "https://physionet.org/content/mimic-iv-ext-cds/1.0.2/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "mimic_iv_ext_rtd": {
-    "dataset_id": "mimic_iv_ext_rtd",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://physionet.org/content/mimic-iv-ext-cds/1.0.2/",
-        "final_url": "https://physionet.org/content/mimic-iv-ext-cds/1.0.2/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "mimic_iv_ed_ext_triagesim": {
-    "dataset_id": "mimic_iv_ed_ext_triagesim",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://physionet.org/content/mimic-iv-ed-ext-triagesim/",
-        "final_url": "https://physionet.org/content/mimic-iv-ed-ext-triagesim/1.0.0/",
         "status": 200,
         "content_length": null,
         "content_type": "text/html; charset=utf-8",
@@ -1878,13 +1951,13 @@
       }
     }
   },
-  "mimic_iv_ext_abdominal": {
-    "dataset_id": "mimic_iv_ext_abdominal",
+  "mimic_iv_ext_rtd": {
+    "dataset_id": "mimic_iv_ext_rtd",
     "checks": {
       "landing_url": {
         "ok": true,
-        "url": "https://physionet.org/content/mimic-iv-ext-cdm/1.0/",
-        "final_url": "https://physionet.org/content/mimic-iv-ext-cdm/1.0/",
+        "url": "https://physionet.org/content/mimic-iv-ext-cds/1.0.2/",
+        "final_url": "https://physionet.org/content/mimic-iv-ext-cds/1.0.2/",
         "status": 200,
         "content_length": null,
         "content_type": "text/html; charset=utf-8",
@@ -1892,27 +1965,13 @@
       }
     }
   },
-  "sdbench": {
-    "dataset_id": "sdbench",
+  "mimic_iv": {
+    "dataset_id": "mimic_iv",
     "checks": {
       "landing_url": {
         "ok": true,
-        "url": "https://physionet.org/content/mimic-iv-ext-sdbench/",
-        "final_url": "https://physionet.org/content/mimic-iv-ext-sdbench/1.0.0/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "mimic_iv_ext_direct": {
-    "dataset_id": "mimic_iv_ext_direct",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://physionet.org/content/mimic-iv-ext-direct/1.0.0/",
-        "final_url": "https://physionet.org/content/mimic-iv-ext-direct/1.0.0/",
+        "url": "https://physionet.org/content/mimiciv/",
+        "final_url": "https://physionet.org/content/mimiciv/3.1/",
         "status": 200,
         "content_length": null,
         "content_type": "text/html; charset=utf-8",
@@ -1934,17 +1993,122 @@
       }
     }
   },
-  "amsterdamumcdb": {
-    "dataset_id": "amsterdamumcdb",
+  "hirid": {
+    "dataset_id": "hirid",
     "checks": {
       "landing_url": {
-        "ok": false,
-        "url": "https://amsterdammedicaldatascience.nl/amsterdamumcdb/",
-        "final_url": "https://amsterdammedicaldatascience.nl/amsterdamumcdb/",
-        "status": 404,
-        "content_length": 883,
+        "ok": true,
+        "url": "https://physionet.org/content/hirid/1.1.1/",
+        "final_url": "https://physionet.org/content/hirid/1.1.1/",
+        "status": 200,
+        "content_length": null,
         "content_type": "text/html; charset=utf-8",
         "last_modified": ""
+      }
+    }
+  },
+  "mimic_iii_notes": {
+    "dataset_id": "mimic_iii_notes",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://physionet.org/content/mimiciii/",
+        "final_url": "https://physionet.org/content/mimiciii/1.4/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
+      }
+    }
+  },
+  "mimic_iv_ed_demo": {
+    "dataset_id": "mimic_iv_ed_demo",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/LICENSE.txt",
+          "final_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/LICENSE.txt",
+          "status": 200,
+          "content_length": 25815,
+          "content_type": "text/plain; charset=utf-8",
+          "last_modified": "Tue, 07 Feb 2023 21:16:53 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/SHA256SUMS.txt",
+          "final_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/SHA256SUMS.txt",
+          "status": 200,
+          "content_length": 577,
+          "content_type": "text/plain; charset=utf-8",
+          "last_modified": "Thu, 09 Feb 2023 01:43:23 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/diagnosis.csv.gz",
+          "final_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/diagnosis.csv.gz",
+          "status": 200,
+          "content_length": 8992,
+          "content_type": "application/gzip",
+          "last_modified": "Wed, 18 Jan 2023 21:49:12 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/edstays.csv.gz",
+          "final_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/edstays.csv.gz",
+          "status": 200,
+          "content_length": 6258,
+          "content_type": "application/gzip",
+          "last_modified": "Wed, 18 Jan 2023 21:49:12 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/medrecon.csv.gz",
+          "final_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/medrecon.csv.gz",
+          "status": 200,
+          "content_length": 39662,
+          "content_type": "application/gzip",
+          "last_modified": "Wed, 18 Jan 2023 21:49:12 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/pyxis.csv.gz",
+          "final_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/pyxis.csv.gz",
+          "status": 200,
+          "content_length": 12430,
+          "content_type": "application/gzip",
+          "last_modified": "Wed, 18 Jan 2023 21:49:12 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/triage.csv.gz",
+          "final_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/triage.csv.gz",
+          "status": 200,
+          "content_length": 5489,
+          "content_type": "application/gzip",
+          "last_modified": "Wed, 18 Jan 2023 21:49:12 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/vitalsign.csv.gz",
+          "final_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/vitalsign.csv.gz",
+          "status": 200,
+          "content_length": 15307,
+          "content_type": "application/gzip",
+          "last_modified": "Wed, 18 Jan 2023 21:49:12 GMT"
+        }
+      ]
+    }
+  },
+  "phenopacket_store": {
+    "dataset_id": "phenopacket_store",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "monarch-initiative/phenopacket-store",
+        "url": "https://github.com/monarch-initiative/phenopacket-store",
+        "license": "BSD-3-Clause"
       }
     }
   },
@@ -1993,37 +2157,13 @@
       }
     }
   },
-  "phenopacket_store": {
-    "dataset_id": "phenopacket_store",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "monarch-initiative/phenopacket-store",
-        "url": "https://github.com/monarch-initiative/phenopacket-store",
-        "license": "BSD-3-Clause"
-      }
-    }
-  },
-  "scin": {
-    "dataset_id": "scin",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "google-research-datasets/scin",
-        "url": "https://github.com/google-research-datasets/scin",
-        "license": "CUSTOM_LICENSE_FILE (LICENSE)"
-      }
-    }
-  },
-  "mietic": {
-    "dataset_id": "mietic",
+  "mimic_iv_ext_abdominal": {
+    "dataset_id": "mimic_iv_ext_abdominal",
     "checks": {
       "landing_url": {
         "ok": true,
-        "url": "https://physionet.org/content/mietic/1.0.0/",
-        "final_url": "https://physionet.org/content/mietic/1.0.0/",
+        "url": "https://physionet.org/content/mimic-iv-ext-cdm/1.0/",
+        "final_url": "https://physionet.org/content/mimic-iv-ext-cdm/1.0/",
         "status": 200,
         "content_length": null,
         "content_type": "text/html; charset=utf-8",
@@ -2031,13 +2171,41 @@
       }
     }
   },
-  "hirid": {
-    "dataset_id": "hirid",
+  "amsterdamumcdb": {
+    "dataset_id": "amsterdamumcdb",
+    "checks": {
+      "landing_url": {
+        "ok": false,
+        "url": "https://amsterdammedicaldatascience.nl/amsterdamumcdb/",
+        "final_url": "https://amsterdammedicaldatascience.nl/amsterdamumcdb/",
+        "status": 404,
+        "content_length": 883,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
+      }
+    }
+  },
+  "mimic_iv_ed_ext_triagesim": {
+    "dataset_id": "mimic_iv_ed_ext_triagesim",
     "checks": {
       "landing_url": {
         "ok": true,
-        "url": "https://physionet.org/content/hirid/1.1.1/",
-        "final_url": "https://physionet.org/content/hirid/1.1.1/",
+        "url": "https://physionet.org/content/mimic-iv-ed-ext-triagesim/",
+        "final_url": "https://physionet.org/content/mimic-iv-ed-ext-triagesim/1.0.0/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
+      }
+    }
+  },
+  "sdbench": {
+    "dataset_id": "sdbench",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://physionet.org/content/mimic-iv-ext-sdbench/",
+        "final_url": "https://physionet.org/content/mimic-iv-ext-sdbench/1.0.0/",
         "status": 200,
         "content_length": null,
         "content_type": "text/html; charset=utf-8",
@@ -2059,52 +2227,6 @@
       }
     }
   },
-  "mimic_iii_notes": {
-    "dataset_id": "mimic_iii_notes",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://physionet.org/content/mimiciii/",
-        "final_url": "https://physionet.org/content/mimiciii/1.4/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "hpo_text_mined_common": {
-    "dataset_id": "hpo_text_mined_common",
-    "checks": {}
-  },
-  "n2c2": {
-    "dataset_id": "n2c2",
-    "checks": {
-      "landing_url": {
-        "ok": false,
-        "url": "https://portal.dbmi.hms.harvard.edu/projects/n2c2-nlp/",
-        "final_url": "https://portal.dbmi.hms.harvard.edu/projects/n2c2-nlp/",
-        "status": 403,
-        "content_length": 118,
-        "content_type": "text/html",
-        "last_modified": ""
-      }
-    }
-  },
-  "i2b2": {
-    "dataset_id": "i2b2",
-    "checks": {
-      "landing_url": {
-        "ok": false,
-        "url": "https://portal.dbmi.hms.harvard.edu/projects/n2c2-nlp/",
-        "final_url": "https://portal.dbmi.hms.harvard.edu/projects/n2c2-nlp/",
-        "status": 403,
-        "content_length": 118,
-        "content_type": "text/html",
-        "last_modified": ""
-      }
-    }
-  },
   "synthea": {
     "dataset_id": "synthea",
     "checks": {
@@ -2120,31 +2242,65 @@
   "cadec": {
     "dataset_id": "cadec",
     "checks": {
-      "landing_url": {
+      "csiro": {
         "ok": true,
-        "url": "https://data.csiro.au/collection/csiro:10948",
-        "final_url": "https://data.csiro.au/collection/csiro:10948",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html",
-        "last_modified": "Mon, 14 Dec 2026 23:59:47 GMT"
+        "source": "csiro",
+        "id": "10948",
+        "license": "CSIRO Data Licence",
+        "license_url": "https://data.csiro.au/dap/ws/v2/licences/1061",
+        "total_bytes": 1310888,
+        "files": [
+          {
+            "name": "CADEC.v1.zip",
+            "size": 1310888,
+            "download_url": "https://s3.data.csiro.au/dapprd/000010948v001/data/CADEC.v1.zip?response-content-disposition=attachment%3B%20filename%3D%22CADEC.v1.zip%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261217T194347Z&X-Amz-SignedHeaders=host&X-Amz-Expires=172800&X-Amz-Credential=T411A4UX997LEMPGLGX7%2F20261217%2FCDC%2Fs3%2Faws4_request&X-Amz-Signature=891bc8fab67dcb245879c6178e046214bd7ec85559f00ee799b11c586a8e49a4"
+          }
+        ]
       }
     }
   },
-  "uci_heart_disease": {
-    "dataset_id": "uci_heart_disease",
+  "hpo_text_mined_common": {
+    "dataset_id": "hpo_text_mined_common",
+    "checks": {}
+  },
+  "i2b2": {
+    "dataset_id": "i2b2",
     "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
-          "final_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
-          "status": 200,
-          "content_length": null,
-          "content_type": "",
-          "last_modified": ""
-        }
-      ]
+      "landing_url": {
+        "ok": false,
+        "url": "https://portal.dbmi.hms.harvard.edu/projects/n2c2-nlp/",
+        "final_url": "https://portal.dbmi.hms.harvard.edu/projects/n2c2-nlp/",
+        "status": 403,
+        "content_length": 118,
+        "content_type": "text/html",
+        "last_modified": ""
+      }
+    }
+  },
+  "n2c2": {
+    "dataset_id": "n2c2",
+    "checks": {
+      "landing_url": {
+        "ok": false,
+        "url": "https://portal.dbmi.hms.harvard.edu/projects/n2c2-nlp/",
+        "final_url": "https://portal.dbmi.hms.harvard.edu/projects/n2c2-nlp/",
+        "status": 403,
+        "content_length": 118,
+        "content_type": "text/html",
+        "last_modified": ""
+      }
+    }
+  },
+  "medmentions": {
+    "dataset_id": "medmentions",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "chanzuckerberg/MedMentions",
+        "url": "https://github.com/chanzuckerberg/MedMentions",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
+      }
     }
   },
   "uci_dermatology": {
@@ -2179,20 +2335,136 @@
       ]
     }
   },
-  "primekg_plus": {
-    "dataset_id": "primekg_plus",
-    "checks": {}
+  "uci_heart_disease": {
+    "dataset_id": "uci_heart_disease",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+          "final_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+          "status": 200,
+          "content_length": null,
+          "content_type": "",
+          "last_modified": ""
+        }
+      ]
+    }
   },
-  "medmentions": {
-    "dataset_id": "medmentions",
+  "scin": {
+    "dataset_id": "scin",
     "checks": {
       "github": {
         "ok": true,
         "source": "github",
-        "repo": "chanzuckerberg/MedMentions",
-        "url": "https://github.com/chanzuckerberg/MedMentions",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
+        "repo": "google-research-datasets/scin",
+        "url": "https://github.com/google-research-datasets/scin",
+        "license": "CUSTOM_LICENSE_FILE (LICENSE)"
+      },
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://storage.googleapis.com/dx-scin-public-data/dataset/scin_cases.csv",
+          "final_url": "https://storage.googleapis.com/dx-scin-public-data/dataset/scin_cases.csv",
+          "status": 200,
+          "content_length": 1293926,
+          "content_type": "text/csv",
+          "last_modified": "Tue, 05 Mar 2024 05:32:33 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://storage.googleapis.com/dx-scin-public-data/dataset/scin_labels.csv",
+          "final_url": "https://storage.googleapis.com/dx-scin-public-data/dataset/scin_labels.csv",
+          "status": 200,
+          "content_length": 895734,
+          "content_type": "application/octet-stream",
+          "last_modified": "Tue, 05 Mar 2024 04:45:40 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://storage.googleapis.com/dx-scin-public-data/dataset/scin_app_questions.csv",
+          "final_url": "https://storage.googleapis.com/dx-scin-public-data/dataset/scin_app_questions.csv",
+          "status": 200,
+          "content_length": 2288,
+          "content_type": "text/csv",
+          "last_modified": "Tue, 05 Mar 2024 03:30:39 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://storage.googleapis.com/dx-scin-public-data/dataset/scin_label_questions.csv",
+          "final_url": "https://storage.googleapis.com/dx-scin-public-data/dataset/scin_label_questions.csv",
+          "status": 200,
+          "content_length": 3257,
+          "content_type": "text/csv",
+          "last_modified": "Tue, 05 Mar 2024 03:30:57 GMT"
+        }
+      ]
+    }
+  },
+  "primekg_plus": {
+    "dataset_id": "primekg_plus",
+    "checks": {}
+  },
+  "mimic_iv_ext_direct": {
+    "dataset_id": "mimic_iv_ext_direct",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://physionet.org/content/mimic-iv-ext-direct/1.0.0/",
+        "final_url": "https://physionet.org/content/mimic-iv-ext-direct/1.0.0/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
       }
+    }
+  },
+  "ordo": {
+    "dataset_id": "ordo",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://www.orphadata.com/data/ontologies/ordo/last_version/ORDO_en_4.9.owl",
+          "final_url": "https://www.orphadata.com/data/ontologies/ordo/last_version/ORDO_en_4.9.owl",
+          "status": 200,
+          "content_length": 52467529,
+          "content_type": "",
+          "last_modified": "Fri, 26 Jun 2026 14:36:04 GMT"
+        }
+      ]
+    }
+  },
+  "orphadata_phenotypes": {
+    "dataset_id": "orphadata_phenotypes",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://www.orphadata.com/data/xml/en_product4.xml",
+          "final_url": "https://www.orphadata.com/data/xml/en_product4.xml",
+          "status": 200,
+          "content_length": 3530884,
+          "content_type": "application/xml",
+          "last_modified": "Mon, 14 Dec 2026 07:30:59 GMT"
+        }
+      ]
+    }
+  },
+  "hoom": {
+    "dataset_id": "hoom",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://www.orphadata.com/data/ontologies/hoom/hoom_orphanet_3.1.zip",
+          "final_url": "https://www.orphadata.com/data/ontologies/hoom/hoom_orphanet_3.1.zip",
+          "status": 200,
+          "content_length": 1292446,
+          "content_type": "application/zip",
+          "last_modified": "Thu, 17 Dec 2026 10:40:54 GMT"
+        }
+      ]
     }
   },
   "omim": {
@@ -2209,50 +2481,107 @@
       }
     }
   },
-  "orphadata_phenotypes": {
-    "dataset_id": "orphadata_phenotypes",
+  "hpo": {
+    "dataset_id": "hpo",
     "checks": {
       "direct_urls": [
         {
           "ok": true,
-          "url": "https://www.orphadata.com/data/xml/en_product4.xml",
-          "final_url": "https://www.orphadata.com/data/xml/en_product4.xml",
+          "url": "https://purl.obolibrary.org/obo/hp.obo",
+          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/41063438/3ad75a44-27db-4901-a591-7f3588f8647b?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T21%3A26%3A20Z&rscd=attachment%3B+filename%3Dhp.obo&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T20%3A26%3A16Z&ske=2026-12-17T21%3A26%3A20Z&sks=b&skv=2018-11-09&sig=IasRMEl3ox6sbFLNKbkF3DUoddE%2ByceQXecUP3eoH60%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzU0MjI2NywibmJmIjoxNzk3NTQwNDY3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.SaSew9SNxe7rRdVOCrqOswpZ0AqKj9LY82k5x4ytVkQ&response-content-disposition=attachment%3B%20filename%3Dhp.obo&response-content-type=application%2Foctet-stream",
           "status": 200,
-          "content_length": null,
-          "content_type": "application/xml",
-          "last_modified": "Mon, 14 Dec 2026 07:30:59 GMT"
-        }
-      ]
-    }
-  },
-  "ordo": {
-    "dataset_id": "ordo",
-    "checks": {
-      "direct_urls": [
+          "content_length": 10958642,
+          "content_type": "application/octet-stream",
+          "last_modified": "Wed, 09 Dec 2026 16:43:35 GMT"
+        },
         {
-          "ok": false,
-          "url": "https://www.orphadata.com/data/ORDO/ordo_orphanet.owl",
-          "final_url": "https://www.orphadata.com/data/ORDO/ordo_orphanet.owl",
-          "status": 404,
-          "content_length": null,
-          "content_type": "text/html; charset=UTF-8",
-          "last_modified": ""
+          "ok": true,
+          "url": "https://purl.obolibrary.org/obo/hp.json",
+          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/41063438/36f55397-0d10-4ca3-b1ae-13a59edee4cc?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T21%3A26%3A47Z&rscd=attachment%3B+filename%3Dhp.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T20%3A26%3A43Z&ske=2026-12-17T21%3A26%3A47Z&sks=b&skv=2018-11-09&sig=iZzfDnZ5DGqTIIbCY8AjSBEKt6rEqewB8X71F89k%2B1g%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzU0MjM1NSwibmJmIjoxNzk3NTQwNTU1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.l2_hg5Bq0_11O_Wm6tuHNzAG6DH-fLVwpRPBK2nTGiI&response-content-disposition=attachment%3B%20filename%3Dhp.json&response-content-type=application%2Foctet-stream",
+          "status": 200,
+          "content_length": 22079181,
+          "content_type": "application/octet-stream",
+          "last_modified": "Wed, 09 Dec 2026 16:45:37 GMT"
         }
       ]
     }
   },
-  "spoke": {
-    "dataset_id": "spoke",
+  "chv": {
+    "dataset_id": "chv",
     "checks": {
       "landing_url": {
         "ok": false,
-        "url": "https://spoke.ucsf.edu/",
-        "final_url": "https://spoke.ucsf.edu/",
-        "status": 403,
-        "content_length": null,
-        "content_type": "text/html; charset=UTF-8",
-        "last_modified": ""
+        "url": "https://consumerhealthvocab.chpc.utah.edu/",
+        "error": "HTTPSConnectionPool(host='consumerhealthvocab.chpc.utah.edu', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='consumerhealthvocab.chpc.utah.edu', port"
       }
+    }
+  },
+  "hpo_phenotype_hpoa": {
+    "dataset_id": "hpo_phenotype_hpoa",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://purl.obolibrary.org/obo/hp/hpoa/phenotype.hpoa",
+          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/41063438/41d394ec-bcaa-4681-88e2-2d6bc063dc9d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T21%3A31%3A54Z&rscd=attachment%3B+filename%3Dphenotype.hpoa&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T20%3A31%3A15Z&ske=2026-12-17T21%3A31%3A54Z&sks=b&skv=2018-11-09&sig=gqYfhgsu5M%2BIWyt4ZfRXIYdtrlaas9hnKwK6jWwM6Hc%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzU0MjI2OSwibmJmIjoxNzk3NTQwNDY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.505mcNxAZI5nYCIJZSetCWrl_sojPYaFpVFsRbl_058&response-content-disposition=attachment%3B%20filename%3Dphenotype.hpoa&response-content-type=application%2Foctet-stream",
+          "status": 200,
+          "content_length": 36317805,
+          "content_type": "application/octet-stream",
+          "last_modified": "Wed, 09 Dec 2026 17:07:57 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://purl.obolibrary.org/obo/hp/hpoa/genes_to_phenotype.txt",
+          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/41063438/02eccb9b-f1b5-43bd-bcba-83a456eb343e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T21%3A31%3A11Z&rscd=attachment%3B+filename%3Dgenes_to_phenotype.txt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T20%3A30%3A48Z&ske=2026-12-17T21%3A31%3A11Z&sks=b&skv=2018-11-09&sig=1vwvoitOybllDwntYH8NbPRJS3V%2Frz3K5R%2Bis2DYKhs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzU0MjM1NiwibmJmIjoxNzk3NTQwNTU2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.uMqi5_qDXeFHZZf90VeY8R0GN6j0d9k9ueGVEchDj7k&response-content-disposition=attachment%3B%20filename%3Dgenes_to_phenotype.txt&response-content-type=application%2Foctet-stream",
+          "status": 200,
+          "content_length": 20763759,
+          "content_type": "application/octet-stream",
+          "last_modified": "Wed, 09 Dec 2026 17:07:26 GMT"
+        }
+      ]
+    }
+  },
+  "hetionet": {
+    "dataset_id": "hetionet",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://media.githubusercontent.com/media/hetio/hetionet/main/hetnet/json/hetionet-v1.0.json.bz2",
+          "final_url": "https://media.githubusercontent.com/media/hetio/hetionet/main/hetnet/json/hetionet-v1.0.json.bz2",
+          "status": 200,
+          "content_length": 16112094,
+          "content_type": "application/octet-stream",
+          "last_modified": "Thu, 17 Dec 2026 20:45:41 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://media.githubusercontent.com/media/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-edges.sif.gz",
+          "final_url": "https://media.githubusercontent.com/media/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-edges.sif.gz",
+          "status": 200,
+          "content_length": 12401407,
+          "content_type": "application/octet-stream",
+          "last_modified": "Thu, 17 Dec 2026 20:45:42 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://raw.githubusercontent.com/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-nodes.tsv",
+          "final_url": "https://raw.githubusercontent.com/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-nodes.tsv",
+          "status": 200,
+          "content_length": 427128,
+          "content_type": "text/plain; charset=utf-8",
+          "last_modified": ""
+        },
+        {
+          "ok": false,
+          "url": "https://raw.githubusercontent.com/hetio/hetionet/main/LICENSE.md",
+          "final_url": "https://raw.githubusercontent.com/hetio/hetionet/main/LICENSE.md",
+          "status": 404,
+          "content_length": 14,
+          "content_type": "text/plain; charset=utf-8",
+          "last_modified": ""
+        }
+      ]
     }
   },
   "monarch_initiative": {
@@ -2260,13 +2589,13 @@
     "checks": {
       "direct_urls": [
         {
-          "ok": false,
-          "url": "https://data.monarchinitiative.org/monarch-kg/latest/tsv/all_nodes.tsv.gz",
-          "final_url": "https://data.monarchinitiative.org/monarch-kg/latest/tsv/all_nodes.tsv.gz",
-          "status": 404,
-          "content_length": 162,
-          "content_type": "text/html",
-          "last_modified": "Fri, 11 Mar 2022 18:29:01 GMT"
+          "ok": true,
+          "url": "https://data.monarchinitiative.org/monarch-kg/latest/monarch-kg.tar.gz",
+          "final_url": "https://data.monarchinitiative.org/monarch-kg/latest/monarch-kg.tar.gz",
+          "status": 200,
+          "content_length": 375437353,
+          "content_type": "application/x-tar",
+          "last_modified": "Fri, 04 Dec 2026 18:50:06 GMT"
         }
       ]
     }
@@ -2372,42 +2701,6 @@
       }
     }
   },
-  "chv": {
-    "dataset_id": "chv",
-    "checks": {
-      "landing_url": {
-        "ok": false,
-        "url": "https://consumerhealthvocab.chpc.utah.edu/",
-        "error": "HTTPSConnectionPool(host='consumerhealthvocab.chpc.utah.edu', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='consumerhealthvocab.chpc.utah.edu', port"
-      }
-    }
-  },
-  "hetionet": {
-    "dataset_id": "hetionet",
-    "checks": {
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "hetio/hetionet",
-        "url": "https://github.com/hetio/hetionet",
-        "license": "NOT_DECLARED_OR_UNCHECKED"
-      }
-    }
-  },
-  "hoom": {
-    "dataset_id": "hoom",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://sciences.orphadata.com/hoom/",
-        "final_url": "https://sciences.orphadata.com/hoom/",
-        "status": 200,
-        "content_length": 25568,
-        "content_type": "text/html; charset=UTF-8",
-        "last_modified": ""
-      }
-    }
-  },
   "snomed_ct": {
     "dataset_id": "snomed_ct",
     "checks": {
@@ -2436,18 +2729,34 @@
       }
     }
   },
-  "disgenet": {
-    "dataset_id": "disgenet",
+  "spoke": {
+    "dataset_id": "spoke",
     "checks": {
       "landing_url": {
-        "ok": true,
-        "url": "https://www.disgenet.org/",
-        "final_url": "https://disgenet.com:443/",
-        "status": 200,
+        "ok": false,
+        "url": "https://spoke.ucsf.edu/",
+        "final_url": "https://spoke.ucsf.edu/",
+        "status": 403,
         "content_length": null,
-        "content_type": "text/html",
-        "last_modified": "Thu, 10 Dec 2026 11:25:36 GMT"
+        "content_type": "text/html; charset=UTF-8",
+        "last_modified": ""
       }
+    }
+  },
+  "icd10_cm": {
+    "dataset_id": "icd10_cm",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2026/icd10cm-Code%20Descriptions-2026.zip",
+          "final_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2026/icd10cm-Code%20Descriptions-2026.zip",
+          "status": 200,
+          "content_length": 2198159,
+          "content_type": "application/x-zip-compressed",
+          "last_modified": "Thu, 12 Jun 2025 16:21:03 GMT"
+        }
+      ]
     }
   },
   "icd11": {
@@ -2464,118 +2773,46 @@
       }
     }
   },
-  "hpo_phenotype_hpoa": {
-    "dataset_id": "hpo_phenotype_hpoa",
+  "disgenet": {
+    "dataset_id": "disgenet",
     "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://purl.obolibrary.org/obo/hp/hpoa/phenotype.hpoa",
-          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/41063438/41d394ec-bcaa-4681-88e2-2d6bc063dc9d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T20%3A36%3A35Z&rscd=attachment%3B+filename%3Dphenotype.hpoa&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T19%3A35%3A56Z&ske=2026-12-17T20%3A36%3A35Z&sks=b&skv=2018-11-09&sig=1%2B9gi43%2FL7TCUXkqYv6VTT6MNpg8UTwvgOCVbzbYc3M%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzUzODI1OSwibmJmIjoxNzk3NTM2NDU5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.xSDA7o76MYqrjk8SJu2r0BamMsVEN38x6IILw0yKXEA&response-content-disposition=attachment%3B%20filename%3Dphenotype.hpoa&response-content-type=application%2Foctet-stream",
-          "status": 200,
-          "content_length": 36317805,
-          "content_type": "application/octet-stream",
-          "last_modified": "Wed, 09 Dec 2026 17:07:57 GMT"
-        },
-        {
-          "ok": true,
-          "url": "https://purl.obolibrary.org/obo/hp/hpoa/genes_to_phenotype.txt",
-          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/41063438/02eccb9b-f1b5-43bd-bcba-83a456eb343e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T20%3A37%3A09Z&rscd=attachment%3B+filename%3Dgenes_to_phenotype.txt&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T19%3A36%3A35Z&ske=2026-12-17T20%3A37%3A09Z&sks=b&skv=2018-11-09&sig=eMHCrwk32qwyyyYw6UFE2hSpty8DfzxzuTdao%2FRSen8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzUzODI2MSwibmJmIjoxNzk3NTM2NDYxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.NfsN30h1SHpEdtZMS8cyi_L2cLSpaLI32f4qPLPWv6k&response-content-disposition=attachment%3B%20filename%3Dgenes_to_phenotype.txt&response-content-type=application%2Foctet-stream",
-          "status": 200,
-          "content_length": 20763759,
-          "content_type": "application/octet-stream",
-          "last_modified": "Wed, 09 Dec 2026 17:07:26 GMT"
-        }
-      ]
+      "landing_url": {
+        "ok": true,
+        "url": "https://www.disgenet.org/",
+        "final_url": "https://disgenet.com:443/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html",
+        "last_modified": "Thu, 10 Dec 2026 11:25:36 GMT"
+      }
     }
   },
-  "mondo": {
-    "dataset_id": "mondo",
+  "umls": {
+    "dataset_id": "umls",
     "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://purl.obolibrary.org/obo/mondo.obo",
-          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/104242311/d108738d-0fc6-444c-9778-a8c13bbf825c?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T20%3A37%3A00Z&rscd=attachment%3B+filename%3Dmondo.obo&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T19%3A36%3A29Z&ske=2026-12-17T20%3A37%3A00Z&sks=b&skv=2018-11-09&sig=fK52bJ3%2Fkt0TLSHXEDhCbntGotAUIY0GILCORzbt6RM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzUzODI2MCwibmJmIjoxNzk3NTM2NDYwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.YUt2JCgUs4VEmNyMjoqrkEDcnmITyM-As9fBX2V28dQ&response-content-disposition=attachment%3B%20filename%3Dmondo.obo&response-content-type=application%2Foctet-stream",
-          "status": 200,
-          "content_length": 53435198,
-          "content_type": "application/octet-stream",
-          "last_modified": "Tue, 01 Dec 2026 21:05:27 GMT"
-        },
-        {
-          "ok": true,
-          "url": "https://purl.obolibrary.org/obo/mondo.json",
-          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/104242311/23c75c30-1db0-4403-a026-ac4a2a1d74df?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T20%3A34%3A13Z&rscd=attachment%3B+filename%3Dmondo.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T19%3A34%3A11Z&ske=2026-12-17T20%3A34%3A13Z&sks=b&skv=2018-11-09&sig=4DaNrXiXylpJnp%2FrlJwVgEUoaw4zzS8iVUNhZykhzM0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzU0MDA2MiwibmJmIjoxNzk3NTM2NDYyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.aljQ1OE6sDgTjANbxnqsuG-HNKQT-Azp48IqeL9AByc&response-content-disposition=attachment%3B%20filename%3Dmondo.json&response-content-type=application%2Foctet-stream",
-          "status": 200,
-          "content_length": 108029318,
-          "content_type": "application/octet-stream",
-          "last_modified": "Tue, 01 Dec 2026 21:05:33 GMT"
-        }
-      ]
+      "landing_url": {
+        "ok": true,
+        "url": "https://www.nlm.nih.gov/research/umls/",
+        "final_url": "https://www.nlm.nih.gov/research/umls/index.html",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html",
+        "last_modified": "Wed, 07 Oct 2026 12:49:06 GMT"
+      }
     }
   },
-  "symptom_ontology": {
-    "dataset_id": "symptom_ontology",
+  "mesh": {
+    "dataset_id": "mesh",
     "checks": {
       "direct_urls": [
         {
           "ok": true,
-          "url": "https://purl.obolibrary.org/obo/symp.obo",
-          "final_url": "https://raw.githubusercontent.com/DiseaseOntology/SymptomOntology/main/src/ontology/symp.obo",
+          "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+          "final_url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
           "status": 200,
-          "content_length": 49505,
-          "content_type": "text/plain; charset=utf-8",
-          "last_modified": ""
-        },
-        {
-          "ok": true,
-          "url": "https://purl.obolibrary.org/obo/symp.json",
-          "final_url": "https://raw.githubusercontent.com/DiseaseOntology/SymptomOntology/main/src/ontology/symp.json",
-          "status": 200,
-          "content_length": 60392,
-          "content_type": "text/plain; charset=utf-8",
-          "last_modified": ""
-        }
-      ]
-    }
-  },
-  "hpo": {
-    "dataset_id": "hpo",
-    "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://purl.obolibrary.org/obo/hp.obo",
-          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/41063438/3ad75a44-27db-4901-a591-7f3588f8647b?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T20%3A33%3A20Z&rscd=attachment%3B+filename%3Dhp.obo&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T19%3A32%3A23Z&ske=2026-12-17T20%3A33%3A20Z&sks=b&skv=2018-11-09&sig=aH2Nlsgkiag8ISXjKPSjhAvW%2FUu3EyAW9v1BqG4aJXE%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzUzODI1OSwibmJmIjoxNzk3NTM2NDU5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.xSDA7o76MYqrjk8SJu2r0BamMsVEN38x6IILw0yKXEA&response-content-disposition=attachment%3B%20filename%3Dhp.obo&response-content-type=application%2Foctet-stream",
-          "status": 200,
-          "content_length": 10958642,
-          "content_type": "application/octet-stream",
-          "last_modified": "Wed, 09 Dec 2026 16:43:35 GMT"
-        },
-        {
-          "ok": true,
-          "url": "https://purl.obolibrary.org/obo/hp.json",
-          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/41063438/36f55397-0d10-4ca3-b1ae-13a59edee4cc?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T20%3A36%3A41Z&rscd=attachment%3B+filename%3Dhp.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T19%3A36%3A00Z&ske=2026-12-17T20%3A36%3A41Z&sks=b&skv=2018-11-09&sig=kcjK3L2Oe5UMraTZwTUNG9mH7Nr7y6ABwTI4Ph782qI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzUzODI2MSwibmJmIjoxNzk3NTM2NDYxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.NfsN30h1SHpEdtZMS8cyi_L2cLSpaLI32f4qPLPWv6k&response-content-disposition=attachment%3B%20filename%3Dhp.json&response-content-type=application%2Foctet-stream",
-          "status": 200,
-          "content_length": 22079181,
-          "content_type": "application/octet-stream",
-          "last_modified": "Wed, 09 Dec 2026 16:45:37 GMT"
-        }
-      ]
-    }
-  },
-  "icd10_cm": {
-    "dataset_id": "icd10_cm",
-    "checks": {
-      "direct_urls": [
-        {
-          "ok": false,
-          "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2025/icd10cm-Code%20Descriptions-2025.zip",
-          "final_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2025/icd10cm-Code%20Descriptions-2025.zip",
-          "status": 404,
-          "content_length": 1245,
-          "content_type": "text/html",
-          "last_modified": ""
+          "content_length": 16812612,
+          "content_type": "",
+          "last_modified": "Wed, 12 Aug 2026 18:33:47 GMT"
         }
       ]
     }
@@ -2603,50 +2840,6 @@
           "last_modified": ""
         }
       ]
-    }
-  },
-  "medlineplus_genetics": {
-    "dataset_id": "medlineplus_genetics",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://medlineplus.gov/genetics/",
-        "final_url": "https://medlineplus.gov/genetics/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html",
-        "last_modified": "Thu, 17 Dec 2026 05:15:20 GMT"
-      }
-    }
-  },
-  "medlineplus_topics": {
-    "dataset_id": "medlineplus_topics",
-    "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://medlineplus.gov/xml/mplus_topics_2026-12-16.xml",
-          "final_url": "https://medlineplus.gov/xml/mplus_topics_2026-12-16.xml",
-          "status": 200,
-          "content_length": 30200313,
-          "content_type": "text/xml",
-          "last_modified": "Wed, 16 Dec 2026 07:34:31 GMT"
-        }
-      ]
-    }
-  },
-  "umls": {
-    "dataset_id": "umls",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://www.nlm.nih.gov/research/umls/",
-        "final_url": "https://www.nlm.nih.gov/research/umls/index.html",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html",
-        "last_modified": "Wed, 07 Oct 2026 12:49:06 GMT"
-      }
     }
   },
   "ncbi_disease": {
@@ -2714,18 +2907,32 @@
       ]
     }
   },
-  "uberon": {
-    "dataset_id": "uberon",
+  "medlineplus_genetics": {
+    "dataset_id": "medlineplus_genetics",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://medlineplus.gov/genetics/",
+        "final_url": "https://medlineplus.gov/genetics/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html",
+        "last_modified": "Thu, 17 Dec 2026 05:15:20 GMT"
+      }
+    }
+  },
+  "medlineplus_topics": {
+    "dataset_id": "medlineplus_topics",
     "checks": {
       "direct_urls": [
         {
           "ok": true,
-          "url": "https://purl.obolibrary.org/obo/uberon/basic.obo",
-          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/564599/79728535-54e9-4ddd-8f12-c0ea8ef763d1?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T20%3A36%3A15Z&rscd=attachment%3B+filename%3Duberon-basic.obo&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T19%3A36%3A12Z&ske=2026-12-17T20%3A36%3A15Z&sks=b&skv=2018-11-09&sig=ivPHqLfYuAyAg59HdVw%2FnlEsMYoMyzvTXFeVpgC8J1M%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzUzODI2MiwibmJmIjoxNzk3NTM2NDYyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.jxeFpyrq_o8pasf9ilD-_fCVqToKairY7QpZjevgdsg&response-content-disposition=attachment%3B%20filename%3Duberon-basic.obo&response-content-type=application%2Foctet-stream",
+          "url": "https://medlineplus.gov/xml/mplus_topics_2026-12-17.xml",
+          "final_url": "https://medlineplus.gov/xml/mplus_topics_2026-12-17.xml",
           "status": 200,
-          "content_length": 12161460,
-          "content_type": "application/octet-stream",
-          "last_modified": "Thu, 05 Nov 2026 16:31:59 GMT"
+          "content_length": 30184079,
+          "content_type": "text/xml",
+          "last_modified": "Thu, 17 Dec 2026 07:34:25 GMT"
         }
       ]
     }
@@ -2799,6 +3006,192 @@
       }
     }
   },
+  "mondo": {
+    "dataset_id": "mondo",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://purl.obolibrary.org/obo/mondo.obo",
+          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/104242311/d108738d-0fc6-444c-9778-a8c13bbf825c?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T21%3A36%3A31Z&rscd=attachment%3B+filename%3Dmondo.obo&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T20%3A36%3A00Z&ske=2026-12-17T21%3A36%3A31Z&sks=b&skv=2018-11-09&sig=vQHFZ8Sk3spCRUQyET1FutwuoHuzX5fJbM1IeLFfblo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzU0MjI3MSwibmJmIjoxNzk3NTQwNDcxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.u435veEXS9udJRm_c-81kGqfuDl_Qq2gVRPeiKkbK5I&response-content-disposition=attachment%3B%20filename%3Dmondo.obo&response-content-type=application%2Foctet-stream",
+          "status": 200,
+          "content_length": 53435198,
+          "content_type": "application/octet-stream",
+          "last_modified": "Tue, 01 Dec 2026 21:05:27 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://purl.obolibrary.org/obo/mondo.json",
+          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/104242311/23c75c30-1db0-4403-a026-ac4a2a1d74df?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T21%3A27%3A23Z&rscd=attachment%3B+filename%3Dmondo.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T20%3A26%3A38Z&ske=2026-12-17T21%3A27%3A23Z&sks=b&skv=2018-11-09&sig=ruGCBUr52sBee5NZ5Paq%2FofM4icKGj%2F%2FzKDMT46QJN0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzU0NDE2MSwibmJmIjoxNzk3NTQwNTYxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.0DFi0BoKKEMlQbkT1A4N3RWWOWkOcAmbQ2WYz29B2d4&response-content-disposition=attachment%3B%20filename%3Dmondo.json&response-content-type=application%2Foctet-stream",
+          "status": 200,
+          "content_length": 108029318,
+          "content_type": "application/octet-stream",
+          "last_modified": "Tue, 01 Dec 2026 21:05:33 GMT"
+        }
+      ]
+    }
+  },
+  "uberon": {
+    "dataset_id": "uberon",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://purl.obolibrary.org/obo/uberon/basic.obo",
+          "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/564599/79728535-54e9-4ddd-8f12-c0ea8ef763d1?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T21%3A31%3A26Z&rscd=attachment%3B+filename%3Duberon-basic.obo&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T20%3A31%3A08Z&ske=2026-12-17T21%3A31%3A26Z&sks=b&skv=2018-11-09&sig=hAv5ZcFwN%2BODOjY1Yr%2FTa02ICJ3tDLwXr0I1Is2gW8w%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzU0MjI4OSwibmJmIjoxNzk3NTQwNDg5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.kehCshgxD-V8P4ZVsll0q-q-mYMhsFOfIibBvbRjRW0&response-content-disposition=attachment%3B%20filename%3Duberon-basic.obo&response-content-type=application%2Foctet-stream",
+          "status": 200,
+          "content_length": 12161460,
+          "content_type": "application/octet-stream",
+          "last_modified": "Thu, 05 Nov 2026 16:31:59 GMT"
+        }
+      ]
+    }
+  },
+  "ctcae_v5": {
+    "dataset_id": "ctcae_v5",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v5.0.xlsx",
+          "final_url": "https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v5.0.xlsx",
+          "status": 200,
+          "content_length": 20,
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "last_modified": "Thu, 12 Feb 2026 19:22:24 GMT"
+        }
+      ]
+    }
+  },
+  "medqa": {
+    "dataset_id": "medqa",
+    "checks": {
+      "hf": {
+        "ok": true,
+        "source": "huggingface",
+        "repo_id": "openlifescienceai/medqa",
+        "gated": false,
+        "license": "NOT_DECLARED_ON_HF_CARD",
+        "last_modified": "2024-04-01 23:55:07+00:00",
+        "file_count": 5,
+        "total_bytes": 7141147,
+        "files": [
+          {
+            "filename": ".gitattributes",
+            "size": 2307
+          },
+          {
+            "filename": "README.md",
+            "size": 858
+          },
+          {
+            "filename": "data/dev-00000-of-00001.parquet",
+            "size": 719512
+          },
+          {
+            "filename": "data/test-00000-of-00001.parquet",
+            "size": 739120
+          },
+          {
+            "filename": "data/train-00000-of-00001.parquet",
+            "size": 5679350
+          }
+        ]
+      },
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "jind11/MedQA",
+        "url": "https://github.com/jind11/MedQA",
+        "license": "MIT"
+      }
+    }
+  },
+  "pro_ctcae": {
+    "dataset_id": "pro_ctcae",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://healthcaredelivery.cancer.gov/pro-ctcae/",
+        "final_url": "https://healthcaredelivery.cancer.gov/pro-ctcae/",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=UTF-8",
+        "last_modified": "Fri, 26 Jun 2026 14:34:27 GMT"
+      }
+    }
+  },
+  "drugbank": {
+    "dataset_id": "drugbank",
+    "checks": {
+      "landing_url": {
+        "ok": true,
+        "url": "https://go.drugbank.com/releases/latest",
+        "final_url": "https://go.drugbank.com/releases/latest",
+        "status": 200,
+        "content_length": null,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": ""
+      }
+    }
+  },
+  "openfda_drug_labels": {
+    "dataset_id": "openfda_drug_labels",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://api.fda.gov/download.json",
+          "final_url": "https://api.fda.gov/download.json",
+          "status": 200,
+          "content_length": 32346,
+          "content_type": "application/json; charset=utf-8",
+          "last_modified": ""
+        }
+      ]
+    }
+  },
+  "ctd": {
+    "dataset_id": "ctd",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://ctdbase.org/reports/CTD_diseases.tsv.gz",
+          "final_url": "https://ctdbase.org/reports/CTD_diseases.tsv.gz",
+          "status": 200,
+          "content_length": 1785354,
+          "content_type": "application/octet-stream",
+          "last_modified": "Tue, 24 Nov 2026 18:01:50 GMT"
+        },
+        {
+          "ok": true,
+          "url": "https://ctdbase.org/reports/CTD_chemicals_diseases.tsv.gz",
+          "final_url": "https://ctdbase.org/reports/CTD_chemicals_diseases.tsv.gz",
+          "status": 200,
+          "content_length": 163915431,
+          "content_type": "application/octet-stream",
+          "last_modified": "Tue, 24 Nov 2026 18:17:04 GMT"
+        }
+      ]
+    }
+  },
+  "faers": {
+    "dataset_id": "faers",
+    "checks": {
+      "direct_urls": [
+        {
+          "ok": true,
+          "url": "https://fis.fda.gov/content/Exports/faers_ascii_2026q3.zip",
+          "final_url": "https://fis.fda.gov/content/Exports/faers_ascii_2026q3.zip",
+          "status": 200,
+          "content_length": 0,
+          "content_type": "application/zip",
+          "last_modified": "Wed, 28 Oct 2026 20:28:53 GMT"
+        }
+      ]
+    }
+  },
   "medxpertqa": {
     "dataset_id": "medxpertqa",
     "checks": {
@@ -2851,91 +3244,42 @@
       }
     }
   },
-  "mesh": {
-    "dataset_id": "mesh",
+  "symptom_ontology": {
+    "dataset_id": "symptom_ontology",
     "checks": {
       "direct_urls": [
         {
           "ok": true,
-          "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2025.gz",
-          "final_url": "https://www.nlm.nih.gov/admin/bad_url.html",
+          "url": "https://purl.obolibrary.org/obo/symp.obo",
+          "final_url": "https://raw.githubusercontent.com/DiseaseOntology/SymptomOntology/main/src/ontology/symp.obo",
           "status": 200,
-          "content_length": null,
-          "content_type": "text/html",
-          "last_modified": "Tue, 29 Jul 2025 12:04:12 GMT"
+          "content_length": 49505,
+          "content_type": "text/plain; charset=utf-8",
+          "last_modified": ""
+        },
+        {
+          "ok": true,
+          "url": "https://purl.obolibrary.org/obo/symp.json",
+          "final_url": "https://raw.githubusercontent.com/DiseaseOntology/SymptomOntology/main/src/ontology/symp.json",
+          "status": 200,
+          "content_length": 60392,
+          "content_type": "text/plain; charset=utf-8",
+          "last_modified": ""
         }
       ]
     }
   },
-  "medqa": {
-    "dataset_id": "medqa",
-    "checks": {
-      "hf": {
-        "ok": true,
-        "source": "huggingface",
-        "repo_id": "openlifescienceai/medqa",
-        "gated": false,
-        "license": "NOT_DECLARED_ON_HF_CARD",
-        "last_modified": "2024-04-01 23:55:07+00:00",
-        "file_count": 5,
-        "total_bytes": 7141147,
-        "files": [
-          {
-            "filename": ".gitattributes",
-            "size": 2307
-          },
-          {
-            "filename": "README.md",
-            "size": 858
-          },
-          {
-            "filename": "data/dev-00000-of-00001.parquet",
-            "size": 719512
-          },
-          {
-            "filename": "data/test-00000-of-00001.parquet",
-            "size": 739120
-          },
-          {
-            "filename": "data/train-00000-of-00001.parquet",
-            "size": 5679350
-          }
-        ]
-      },
-      "github": {
-        "ok": true,
-        "source": "github",
-        "repo": "jind11/MedQA",
-        "url": "https://github.com/jind11/MedQA",
-        "license": "MIT"
-      }
-    }
-  },
-  "drugbank": {
-    "dataset_id": "drugbank",
+  "gbd_2023": {
+    "dataset_id": "gbd_2023",
     "checks": {
       "landing_url": {
         "ok": true,
-        "url": "https://go.drugbank.com/releases/latest",
-        "final_url": "https://go.drugbank.com/releases/latest",
+        "url": "https://ghdx.healthdata.org/",
+        "final_url": "https://ghdx.healthdata.org/",
         "status": 200,
         "content_length": null,
         "content_type": "text/html; charset=utf-8",
-        "last_modified": ""
-      }
-    }
-  },
-  "pro_ctcae": {
-    "dataset_id": "pro_ctcae",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://healthcaredelivery.cancer.gov/pro-ctcae/",
-        "final_url": "https://healthcaredelivery.cancer.gov/pro-ctcae/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=UTF-8",
-        "last_modified": "Fri, 26 Jun 2026 14:34:27 GMT"
+        "last_modified": "Thu, 17 Dec 2026 17:22:00 GMT"
       }
     }
   },
@@ -2983,61 +3327,6 @@
       }
     }
   },
-  "openfda_drug_labels": {
-    "dataset_id": "openfda_drug_labels",
-    "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://api.fda.gov/download.json",
-          "final_url": "https://api.fda.gov/download.json",
-          "status": 200,
-          "content_length": 32346,
-          "content_type": "application/json; charset=utf-8",
-          "last_modified": ""
-        }
-      ]
-    }
-  },
-  "cdc_wonder": {
-    "dataset_id": "cdc_wonder",
-    "checks": {
-      "landing_url": {
-        "ok": false,
-        "url": "https://wonder.cdc.gov/",
-        "final_url": "https://wonder.cdc.gov/",
-        "status": 403,
-        "content_length": 366,
-        "content_type": "text/html",
-        "last_modified": ""
-      }
-    }
-  },
-  "ctd": {
-    "dataset_id": "ctd",
-    "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://ctdbase.org/reports/CTD_diseases.tsv.gz",
-          "final_url": "https://ctdbase.org/reports/CTD_diseases.tsv.gz",
-          "status": 200,
-          "content_length": 1785354,
-          "content_type": "application/octet-stream",
-          "last_modified": "Tue, 24 Nov 2026 18:01:50 GMT"
-        },
-        {
-          "ok": true,
-          "url": "https://ctdbase.org/reports/CTD_chemicals_diseases.tsv.gz",
-          "final_url": "https://ctdbase.org/reports/CTD_chemicals_diseases.tsv.gz",
-          "status": 200,
-          "content_length": 163915431,
-          "content_type": "application/octet-stream",
-          "last_modified": "Tue, 24 Nov 2026 18:17:04 GMT"
-        }
-      ]
-    }
-  },
   "who_gho": {
     "dataset_id": "who_gho",
     "checks": {
@@ -3054,24 +3343,6 @@
       ]
     }
   },
-  "semigran_triage": {
-    "dataset_id": "semigran_triage",
-    "checks": {}
-  },
-  "faers": {
-    "dataset_id": "faers",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html",
-        "final_url": "https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html",
-        "status": 200,
-        "content_length": 0,
-        "content_type": "text/html;charset=utf-8",
-        "last_modified": "Wed, 28 Oct 2026 20:36:06 GMT"
-      }
-    }
-  },
   "nhanes": {
     "dataset_id": "nhanes",
     "checks": {
@@ -3083,20 +3354,6 @@
         "content_length": 20,
         "content_type": "text/html; charset=utf-8",
         "last_modified": ""
-      }
-    }
-  },
-  "gbd_2023": {
-    "dataset_id": "gbd_2023",
-    "checks": {
-      "landing_url": {
-        "ok": true,
-        "url": "https://ghdx.healthdata.org/",
-        "final_url": "https://ghdx.healthdata.org/",
-        "status": 200,
-        "content_length": null,
-        "content_type": "text/html; charset=utf-8",
-        "last_modified": "Thu, 17 Dec 2026 18:41:21 GMT"
       }
     }
   },
@@ -3114,16 +3371,16 @@
       }
     }
   },
-  "dhs": {
-    "dataset_id": "dhs",
+  "cdc_wonder": {
+    "dataset_id": "cdc_wonder",
     "checks": {
       "landing_url": {
-        "ok": true,
-        "url": "https://dhsprogram.com/data/available-datasets.cfm",
-        "final_url": "https://dhsprogram.com/data/available-datasets.cfm",
-        "status": 200,
-        "content_length": 0,
-        "content_type": "text/html;charset=UTF-8",
+        "ok": false,
+        "url": "https://wonder.cdc.gov/",
+        "final_url": "https://wonder.cdc.gov/",
+        "status": 403,
+        "content_length": 366,
+        "content_type": "text/html",
         "last_modified": ""
       }
     }
@@ -3144,17 +3401,29 @@
       ]
     }
   },
-  "synapse_csympdata": {
-    "dataset_id": "synapse_csympdata",
+  "dhs": {
+    "dataset_id": "dhs",
     "checks": {
       "landing_url": {
         "ok": true,
-        "url": "https://figshare.com/search?q=SYNAPSE+triage+symptoms",
-        "final_url": "https://figshare.com/search?q=SYNAPSE+triage+symptoms",
-        "status": 202,
+        "url": "https://dhsprogram.com/data/available-datasets.cfm",
+        "final_url": "https://dhsprogram.com/data/available-datasets.cfm",
+        "status": 200,
         "content_length": 0,
-        "content_type": "text/html; charset=UTF-8",
+        "content_type": "text/html;charset=UTF-8",
         "last_modified": ""
+      }
+    }
+  },
+  "semigran_triage": {
+    "dataset_id": "semigran_triage",
+    "checks": {
+      "github": {
+        "ok": true,
+        "source": "github",
+        "repo": "healtheja/carerouteai-data",
+        "url": "https://github.com/healtheja/carerouteai-data",
+        "license": "NOT_DECLARED_OR_UNCHECKED"
       }
     }
   },
@@ -3172,17 +3441,27 @@
       }
     }
   },
-  "namcs": {
-    "dataset_id": "namcs",
+  "synapse_csympdata": {
+    "dataset_id": "synapse_csympdata",
     "checks": {
-      "landing_url": {
+      "figshare": {
         "ok": true,
-        "url": "https://www.cdc.gov/nchs/ahcd/datasets_documentation_related.htm",
-        "final_url": "https://www.cdc.gov/nchs/namcs/documentation/",
-        "status": 200,
-        "content_length": 10602,
-        "content_type": "text/html",
-        "last_modified": ""
+        "source": "figshare",
+        "id": "28547042",
+        "title": "SYNAPSE: An Expert-Annotated Dataset of Symptoms and Demographics for Triage Recommendations",
+        "doi": "10.6084/m9.figshare.28547042.v4",
+        "license": null,
+        "license_url": null,
+        "published_date": "2025-09-05T11:03:54Z",
+        "total_bytes": 20745068,
+        "files": [
+          {
+            "name": "SYNAPSE_An Expert Annotated Dataset of Patient symptoms and Demographics.csv",
+            "size": 20745068,
+            "download_url": "https://ndownloader.figshare.com/files/57688621",
+            "md5": "9e72151a8c820ff245292bf19fe04a43"
+          }
+        ]
       }
     }
   },
@@ -3227,29 +3506,18 @@
       ]
     }
   },
-  "ctcae_v5": {
-    "dataset_id": "ctcae_v5",
+  "namcs": {
+    "dataset_id": "namcs",
     "checks": {
-      "direct_urls": [
-        {
-          "ok": true,
-          "url": "https://ctep.cancer.gov/protocoldevelopment/electronic_applications/docs/CTCAE_v5_Quick_Reference_8.5x11.pdf",
-          "final_url": "https://dctd.cancer.gov/research/ctep-trials/trial-development",
-          "status": 200,
-          "content_length": 16583,
-          "content_type": "text/html; charset=utf-8",
-          "last_modified": "Wed, 16 Dec 2026 02:21:06 GMT"
-        },
-        {
-          "ok": true,
-          "url": "https://evs.nci.nih.gov/ftp1/CTCAE/CTCAE_5.0/CTCAE_v5.0.xlsx",
-          "final_url": "https://evs.nci.nih.gov/ftp1/CTCAE/CTCAE_5.0/CTCAE_v5.0.xlsx",
-          "status": 200,
-          "content_length": 2873,
-          "content_type": "text/html",
-          "last_modified": "Thu, 03 Sep 2026 20:18:55 GMT"
-        }
-      ]
+      "landing_url": {
+        "ok": true,
+        "url": "https://www.cdc.gov/nchs/ahcd/datasets_documentation_related.htm",
+        "final_url": "https://www.cdc.gov/nchs/namcs/documentation/",
+        "status": 200,
+        "content_length": 10602,
+        "content_type": "text/html",
+        "last_modified": ""
+      }
     }
   }
 }

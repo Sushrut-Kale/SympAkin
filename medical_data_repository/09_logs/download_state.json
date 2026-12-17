@@ -1,0 +1,738 @@
+{
+  "meddialog_en": {
+    "dataset_id": "meddialog_en",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\meddialog_en",
+    "total_bytes": 552630,
+    "file_count": 6,
+    "manifest_sha256": "26dbddfc76e18f1f57badda402ab2b4cdcd722dbc259f14f469e607c35a2ca2d",
+    "errors": []
+  },
+  "kaushil268_disease_prediction": {
+    "dataset_id": "kaushil268_disease_prediction",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\kaushil268_disease_prediction",
+    "total_bytes": 30490,
+    "file_count": 1,
+    "manifest_sha256": "4c02a01bf154d36e0db2ba8b4da95f15f5f0fe7d9b9333ba70beddc497a3f7ee",
+    "errors": []
+  },
+  "itachi9604_disease_symptom": {
+    "dataset_id": "itachi9604_disease_symptom",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\itachi9604_disease_symptom",
+    "total_bytes": 66871,
+    "file_count": 3,
+    "manifest_sha256": "35d34e35dc0e8217268063e9be71928252f99b86b8a8b459e847d1b62240d186",
+    "errors": []
+  },
+  "sibamsamanta07_disease_symptom": {
+    "dataset_id": "sibamsamanta07_disease_symptom",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\sibamsamanta07_disease_symptom",
+    "total_bytes": 61254,
+    "file_count": 1,
+    "manifest_sha256": "d362fd9511b9b2152d52b027d2975b564387e4dd9dcd1937fbc98dee624ba6f5",
+    "errors": []
+  },
+  "symptom_ontology": {
+    "dataset_id": "symptom_ontology",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\symptom_ontology",
+    "total_bytes": 916256,
+    "file_count": 2,
+    "manifest_sha256": "d663460254a7f94f70a993d29378596b087b12887ef29ef93bcfc89a8800597d",
+    "errors": []
+  },
+  "mimic_iv_ed_demo": {
+    "dataset_id": "mimic_iv_ed_demo",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\mimic_iv_ed_demo",
+    "total_bytes": 114530,
+    "file_count": 8,
+    "manifest_sha256": "71595685b85d2108eb6ea7d56527df935439a6c323e1941f5227bf95a504a18f",
+    "errors": []
+  },
+  "healthsearchqa": {
+    "dataset_id": "healthsearchqa",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\healthsearchqa",
+    "total_bytes": 152630,
+    "file_count": 4,
+    "manifest_sha256": "0ab7341e4753fe78c4d40cbe6d39b3e191d3f6360e5db1aedb2e148a8fd5aa9b",
+    "errors": []
+  },
+  "columbia_dskb": {
+    "dataset_id": "columbia_dskb",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\columbia_dskb",
+    "total_bytes": 204050,
+    "file_count": 1,
+    "manifest_sha256": "3a044aa0422082ffd328da90c7772221bf02d9570b19b72d05a2244fa23538f6",
+    "errors": []
+  },
+  "gretelai_symptom_to_diagnosis": {
+    "dataset_id": "gretelai_symptom_to_diagnosis",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\gretelai_symptom_to_diagnosis",
+    "total_bytes": 218220,
+    "file_count": 4,
+    "manifest_sha256": "c9cd927b17b198f1547f2c09b277f0d8e2ef73a328ce2b059218d2e570cd269c",
+    "errors": []
+  },
+  "symptom2disease": {
+    "dataset_id": "symptom2disease",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\symptom2disease",
+    "total_bytes": 277050,
+    "file_count": 4,
+    "manifest_sha256": "7d9937f3635db4f0c548b4c3331d97974eedf68209e177eb22f923f978dca419",
+    "errors": []
+  },
+  "ncbi_disease": {
+    "dataset_id": "ncbi_disease",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\ncbi_disease",
+    "total_bytes": 23421017,
+    "file_count": 1604,
+    "manifest_sha256": "a22eebdb9b3f0d359755e6eb15d15245db77c6587ab225ec0fe864976b9fd60d",
+    "errors": []
+  },
+  "bangla_disease_symptom": {
+    "dataset_id": "bangla_disease_symptom",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\bangla_disease_symptom",
+    "total_bytes": 639114,
+    "file_count": 3,
+    "manifest_sha256": "ad7cacfad18d14482f55c6254623ff5f7aacf52731564a861774927951f987d6",
+    "errors": []
+  },
+  "bodhi_m": {
+    "dataset_id": "bodhi_m",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\bodhi_m",
+    "total_bytes": 21921004,
+    "file_count": 31,
+    "manifest_sha256": "fd8f2db2162a2659eaf24368508f7d6f5b6a2242f38e960d51baac5ca427d951",
+    "errors": []
+  },
+  "symcat": {
+    "dataset_id": "symcat",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\symcat",
+    "total_bytes": 16035612,
+    "file_count": 17,
+    "manifest_sha256": "10357fe82a419778acbd0603f5818ec59004b2d9247bffd804e8153b7421e927",
+    "errors": []
+  },
+  "symcat_sd_90": {
+    "dataset_id": "symcat_sd_90",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\symcat_sd_90",
+    "total_bytes": 31869224,
+    "file_count": 588,
+    "manifest_sha256": "7e119ad48601bfebda74381b3cbdec17304aba33f5c1fbd117ee0c125f14e728",
+    "errors": []
+  },
+  "symcat_synthetic": {
+    "dataset_id": "symcat_synthetic",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\symcat_synthetic",
+    "total_bytes": 119829,
+    "file_count": 52,
+    "manifest_sha256": "07ac43111ada08a889609f466bd0faa2ad3e071106e7b10d7b5bf51fb7c02d2a",
+    "errors": []
+  },
+  "nlice": {
+    "dataset_id": "nlice",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\nlice",
+    "total_bytes": 771660058,
+    "file_count": 57,
+    "manifest_sha256": "025867a9902242d8f05431b3006bb299a791a9a68d8e3eb5b562ebf32a7727b4",
+    "errors": []
+  },
+  "muzhi": {
+    "dataset_id": "muzhi",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\muzhi",
+    "total_bytes": 31869224,
+    "file_count": 588,
+    "manifest_sha256": "65ce27d2a42b85caf52105356266a1947db3f37186c7efd43a3d383ef6af5fe5",
+    "errors": []
+  },
+  "imcs_21": {
+    "dataset_id": "imcs_21",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\imcs_21",
+    "total_bytes": 96032112,
+    "file_count": 276,
+    "manifest_sha256": "b1ec386ff13bc8caca81af28366e5369f6e9edd7f66c119e8c66cedbf3d7b00b",
+    "errors": []
+  },
+  "mddial": {
+    "dataset_id": "mddial",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\mddial",
+    "total_bytes": 1992402,
+    "file_count": 11,
+    "manifest_sha256": "3331cbdcc5f34e70e6d03a1b44203184b606c95a67af1a8d531747ebbd5c1e7a",
+    "errors": []
+  },
+  "agentclinic": {
+    "dataset_id": "agentclinic",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\agentclinic",
+    "total_bytes": 9482090,
+    "file_count": 15,
+    "manifest_sha256": "14bac3c0f0d9267eec7a2bd1470ac494032a9d13afde6a0dd8735371f6d54e5b",
+    "errors": []
+  },
+  "open_xddx": {
+    "dataset_id": "open_xddx",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\open_xddx",
+    "total_bytes": 11724121,
+    "file_count": 5,
+    "manifest_sha256": "4951e3df0a0c3be227ef92c4addf4d1fe69f522ea871b28b40cb0086508bfa16",
+    "errors": []
+  },
+  "remedi": {
+    "dataset_id": "remedi",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\remedi",
+    "total_bytes": 80364254,
+    "file_count": 89,
+    "manifest_sha256": "b7e0299e44a49598b29e94ef98a1eb37d3c14602744bc88837dbf998804a8f87",
+    "errors": []
+  },
+  "semigran_45": {
+    "dataset_id": "semigran_45",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\semigran_45",
+    "total_bytes": 371822,
+    "file_count": 48,
+    "manifest_sha256": "bcd5a3fde17da12c846d0f66a37a94d8959b2865c92a69a2214561fcdba36ca2",
+    "errors": []
+  },
+  "hsdn": {
+    "dataset_id": "hsdn",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\hsdn",
+    "total_bytes": 3037524,
+    "file_count": 6,
+    "manifest_sha256": "ef3fd6419cdcbf22d60ea84a2e63d4b0e62036fa01ec6c1548121a0a90e0e0c6",
+    "errors": []
+  },
+  "meddg": {
+    "dataset_id": "meddg",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\meddg",
+    "total_bytes": 190156364,
+    "file_count": 30,
+    "manifest_sha256": "1ec6059e3577b07a55663ac185ed38a88b348ee10db4897c745529b626f562b5",
+    "errors": []
+  },
+  "mts_dialog": {
+    "dataset_id": "mts_dialog",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\mts_dialog",
+    "total_bytes": 8269786,
+    "file_count": 11,
+    "manifest_sha256": "2051493f63fa07514a40f905a257d4e0afc0ae31c8836d52aafc900c0c8ab77d",
+    "errors": []
+  },
+  "primock57": {
+    "dataset_id": "primock57",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\primock57",
+    "total_bytes": 2012059371,
+    "file_count": 330,
+    "manifest_sha256": "367e7cd58a93480898a06efd857f24c6f8d25f1b583218ecc8d5e65fb9c76fd5",
+    "errors": []
+  },
+  "meditod": {
+    "dataset_id": "meditod",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\meditod",
+    "total_bytes": 12930768,
+    "file_count": 86,
+    "manifest_sha256": "b2f4c82b2cd8915bcfd47a9ef5f17e1c99562659f8a164928863a0b4d7c6d7a2",
+    "errors": []
+  },
+  "chatdoctor": {
+    "dataset_id": "chatdoctor",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\chatdoctor",
+    "total_bytes": 28342421,
+    "file_count": 29,
+    "manifest_sha256": "756e174b7d5bd1519a3838b64787170efbdc75ce375dd99509d548fe6bd99942",
+    "errors": []
+  },
+  "liveqa_medical": {
+    "dataset_id": "liveqa_medical",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\liveqa_medical",
+    "total_bytes": 1009989,
+    "file_count": 4,
+    "manifest_sha256": "3a1e0c924dafcb9a77b51307e96e53a5697d4c6a9f5276060281ba1e5f336e43",
+    "errors": []
+  },
+  "phenopacket_store": {
+    "dataset_id": "phenopacket_store",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\phenopacket_store",
+    "total_bytes": 170024132,
+    "file_count": 12366,
+    "manifest_sha256": "5266a19829d57fbf72ec86859a4417f29ccd0613f5c43c0cb7f36875a900be86",
+    "errors": []
+  },
+  "synthea": {
+    "dataset_id": "synthea",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\synthea",
+    "total_bytes": 128944961,
+    "file_count": 1559,
+    "manifest_sha256": "06cd1f0602d1405782457e0ca15f5368a49d4480f1837f7570e16e79132f82fd",
+    "errors": []
+  },
+  "medmentions": {
+    "dataset_id": "medmentions",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\medmentions",
+    "total_bytes": 12153883,
+    "file_count": 11,
+    "manifest_sha256": "7295e5096845224911545d7857d3fd23d671eb046402fa3d77b91fc52b0077ab",
+    "errors": []
+  },
+  "uci_dermatology": {
+    "dataset_id": "uci_dermatology",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\uci_dermatology",
+    "total_bytes": 6119,
+    "file_count": 1,
+    "manifest_sha256": "6d52b97059cd97cc15b6dfa56f8b7e885f775d8a4d4f1935574e190c009aab20",
+    "errors": []
+  },
+  "uci_heart_disease": {
+    "dataset_id": "uci_heart_disease",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\uci_heart_disease",
+    "total_bytes": 128894,
+    "file_count": 1,
+    "manifest_sha256": "41e0348dffd44494770bb49e2126b07c95b6eea460aa6e8664711f9833d764fc",
+    "errors": []
+  },
+  "uci_z_alizadeh_sani": {
+    "dataset_id": "uci_z_alizadeh_sani",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\uci_z_alizadeh_sani",
+    "total_bytes": 123772,
+    "file_count": 1,
+    "manifest_sha256": "cd1493e04ac576040757ddfef880d87464d9dde1f0c513385f3eb3d2bbe3b57b",
+    "errors": []
+  },
+  "faers": {
+    "dataset_id": "faers",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adverse_events\\faers",
+    "total_bytes": 62624514,
+    "file_count": 1,
+    "manifest_sha256": "24943f38754d599e49f284ef3a59c4eba61c35bc2ac426237dbfd9f6e39f3498",
+    "errors": []
+  },
+  "who_gho": {
+    "dataset_id": "who_gho",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\epidemiology\\who_gho",
+    "total_bytes": 415164,
+    "file_count": 1,
+    "manifest_sha256": "f91a62557b26c2ed6bce649aede8c4a1ec2f6f8a7d493f974cdc6a5d446b177d",
+    "errors": []
+  },
+  "sympscan": {
+    "dataset_id": "sympscan",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\sympscan",
+    "total_bytes": 1134489,
+    "file_count": 1,
+    "manifest_sha256": "f8a6ae08c7d9753c4947d5c4f7ad3e7a436d957852891da7fe57d4dbd361edcf",
+    "errors": []
+  },
+  "hoom": {
+    "dataset_id": "hoom",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\hoom",
+    "total_bytes": 1292446,
+    "file_count": 1,
+    "manifest_sha256": "4000eb97948e95522ed2e9f87e6a3509c12d14522c4fce0eb135854e3fcbebd8",
+    "errors": []
+  },
+  "cadec": {
+    "dataset_id": "cadec",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\cadec",
+    "total_bytes": 1310888,
+    "file_count": 1,
+    "manifest_sha256": "f171f9bcc05ef595ecf0b4d7034a561e4805420262abd370bf3eec662b042843",
+    "errors": []
+  },
+  "aci_bench": {
+    "dataset_id": "aci_bench",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\aci_bench",
+    "total_bytes": 80697227,
+    "file_count": 513,
+    "manifest_sha256": "8b51597c14b7b7668b36dd080a07980db0a9a32555489eee8e0f92c7ef15d3f5",
+    "errors": []
+  },
+  "nhamcs": {
+    "dataset_id": "nhamcs",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\epidemiology\\nhamcs",
+    "total_bytes": 1662073,
+    "file_count": 1,
+    "manifest_sha256": "3d3a3de15ccd5083d49047d93a1d2da1d2560be9d792bd3c3d10d817a14f6639",
+    "errors": []
+  },
+  "scin": {
+    "dataset_id": "scin",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\scin",
+    "total_bytes": 2399952,
+    "file_count": 9,
+    "manifest_sha256": "c9ca4cc6dfde429dd7b0569180cf238ecd6969ebbd71893028ca6047f98088dc",
+    "errors": []
+  },
+  "icd10_cm": {
+    "dataset_id": "icd10_cm",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\icd10_cm",
+    "total_bytes": 2198159,
+    "file_count": 1,
+    "manifest_sha256": "3c276f67c461e6ca244b5bd1b7f3d8f479d0deb68781545b71c738226961cfd1",
+    "errors": []
+  },
+  "postzeun_patient_doctor": {
+    "dataset_id": "postzeun_patient_doctor",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\postzeun_patient_doctor",
+    "total_bytes": 2279845,
+    "file_count": 272,
+    "manifest_sha256": "fc77546f6bb78397f0099703218dac65fcfd83dabb57fe2d82e7ab1853f926f3",
+    "errors": []
+  },
+  "genmedgpt": {
+    "dataset_id": "genmedgpt",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\genmedgpt",
+    "total_bytes": 3051511,
+    "file_count": 2,
+    "manifest_sha256": "094fab387869c70819797538a4b678fd3275a7fe8521376f4fe107d009f24de3",
+    "errors": []
+  },
+  "disease_ontology": {
+    "dataset_id": "disease_ontology",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\disease_ontology",
+    "total_bytes": 31800623,
+    "file_count": 2,
+    "manifest_sha256": "ae4e8afac5a5540189ca6128f81c450829debd4e5210c3b3dd9058b6513d9edf",
+    "errors": []
+  },
+  "orphadata_phenotypes": {
+    "dataset_id": "orphadata_phenotypes",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\orphadata_phenotypes",
+    "total_bytes": 65363993,
+    "file_count": 1,
+    "manifest_sha256": "003b639c8bdcd0876ddd8e21fdb02c19c93610b17b27d6004c84461cac15d2b9",
+    "errors": []
+  },
+  "medgen": {
+    "dataset_id": "medgen",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\medgen",
+    "total_bytes": 3546804,
+    "file_count": 2,
+    "manifest_sha256": "c7e9744eac45eb81f1cc8cbece8b95e0edd283082769b954a62781ec9a3d9275",
+    "errors": []
+  },
+  "abhishekgodara_symptoms_to_diseases": {
+    "dataset_id": "abhishekgodara_symptoms_to_diseases",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\abhishekgodara_symptoms_to_diseases",
+    "total_bytes": 3927259,
+    "file_count": 1,
+    "manifest_sha256": "aa31a1259dcda197fdfc127bc7b68cef3ec6fe093f233dc36d1a2f238dbfbff4",
+    "errors": []
+  },
+  "bodhi_s": {
+    "dataset_id": "bodhi_s",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\bodhi_s",
+    "total_bytes": 25597021,
+    "file_count": 31,
+    "manifest_sha256": "f76728da5457d914d495100a27c4adc8055792baec752a8a03df079618c6048d",
+    "errors": []
+  },
+  "sider": {
+    "dataset_id": "sider",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adverse_events\\sider",
+    "total_bytes": 19080149,
+    "file_count": 14,
+    "manifest_sha256": "8558319b706f7d00b58c8aec863455c972caaae7f03ec73a6dd9f1d7c9297d82",
+    "errors": []
+  },
+  "mediq": {
+    "dataset_id": "mediq",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\mediq",
+    "total_bytes": 8529097,
+    "file_count": 20,
+    "manifest_sha256": "b25f17b6c72d909c0d2c1f1c61ddc633f60df303eb98cc380d6165c1cfc12c69",
+    "errors": []
+  },
+  "medqa": {
+    "dataset_id": "medqa",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\medical_qa\\medqa",
+    "total_bytes": 7245774,
+    "file_count": 39,
+    "manifest_sha256": "cf94a09980a873ade955b69a03834c35e42e368386183268eed2a40fbac2ceac",
+    "errors": []
+  },
+  "icliniq_10k": {
+    "dataset_id": "icliniq_10k",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\icliniq_10k",
+    "total_bytes": 9375968,
+    "file_count": 3,
+    "manifest_sha256": "c8096c5b588dc8fc717ae6387fc84e66a805137307708213e38fc19cede370bb",
+    "errors": []
+  },
+  "medquad": {
+    "dataset_id": "medquad",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\medquad",
+    "total_bytes": 47906328,
+    "file_count": 11280,
+    "manifest_sha256": "fb6e5c350fd6573921f5c5276f0445a7b7d05ed081744d657b7b30e31ee535f7",
+    "errors": []
+  },
+  "medqa_cs": {
+    "dataset_id": "medqa_cs",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\medqa_cs",
+    "total_bytes": 47753033,
+    "file_count": 15,
+    "manifest_sha256": "4316ce1b5e57541156e705db948eabf74ebd423b5801decf0d3b01fcf95a2b89",
+    "errors": []
+  },
+  "mtsamples": {
+    "dataset_id": "mtsamples",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\mtsamples",
+    "total_bytes": 20359974,
+    "file_count": 4,
+    "manifest_sha256": "745fece89b3298f1b539a53940ff5693a60ea5e829fa8306c501d42fe90e1826",
+    "errors": []
+  },
+  "synapse_csympdata": {
+    "dataset_id": "synapse_csympdata",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\triage\\synapse_csympdata",
+    "total_bytes": 20745068,
+    "file_count": 1,
+    "manifest_sha256": "ad186e888d824d9a2875e0bd202563058633b0b7bc063be67f415502c215c1b1",
+    "errors": []
+  },
+  "sajjadhadi_disease_diagnosis": {
+    "dataset_id": "sajjadhadi_disease_diagnosis",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\sajjadhadi_disease_diagnosis",
+    "total_bytes": 28447336,
+    "file_count": 4,
+    "manifest_sha256": "796d8cf08aa4d8fd23a12fe7c1af8321b9d963f6984fe3f21ab66b17184be94c",
+    "errors": []
+  },
+  "medlineplus_topics": {
+    "dataset_id": "medlineplus_topics",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\medlineplus_topics",
+    "total_bytes": 30184079,
+    "file_count": 1,
+    "manifest_sha256": "6bf3779a347c6a0f94f2c9fa3ed0bdb4ca825ea8bc097787c8ea270abf139de1",
+    "errors": []
+  },
+  "ordo": {
+    "dataset_id": "ordo",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\ordo",
+    "total_bytes": 52467529,
+    "file_count": 1,
+    "manifest_sha256": "427f4320aa7abfbe8765c949f76818fd02a9bc8b0da61f9b316d96e613fb2652",
+    "errors": []
+  },
+  "healthcaremagic_100k": {
+    "dataset_id": "healthcaremagic_100k",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\healthcaremagic_100k",
+    "total_bytes": 70520997,
+    "file_count": 3,
+    "manifest_sha256": "4b7d4958315e4bf91197c5aa52205f945a4d3b4b5dc1cab6a9d3986ae5f1e516",
+    "errors": []
+  },
+  "medmcqa": {
+    "dataset_id": "medmcqa",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\medical_qa\\medmcqa",
+    "total_bytes": 89093924,
+    "file_count": 19,
+    "manifest_sha256": "3277026fc0a891e49c6adfa90c3ced590dcdfde547abe4f224adc998274c675d",
+    "errors": []
+  },
+  "medreason": {
+    "dataset_id": "medreason",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\medreason",
+    "total_bytes": 123572307,
+    "file_count": 26,
+    "manifest_sha256": "f1d3a193265ee051c0c87cf14a599569e9c2e4fd68fe11d76fe2ae6260dc0e17",
+    "errors": []
+  },
+  "ctd": {
+    "dataset_id": "ctd",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\knowledge_graphs\\ctd",
+    "total_bytes": 165700785,
+    "file_count": 2,
+    "manifest_sha256": "ab90529b3fd3cc24893e310a3769a15726136b7b50a19e1ba4e6eaf4f5830ff2",
+    "errors": []
+  },
+  "omi_health_soap": {
+    "dataset_id": "omi_health_soap",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\omi_health_soap",
+    "total_bytes": 166035648,
+    "file_count": 5,
+    "manifest_sha256": "79967e20531f6ebb21bd93afb6c1510328ea8f0e20ae6208b0cadadc0cebfdb2",
+    "errors": []
+  },
+  "cmb_clin": {
+    "dataset_id": "cmb_clin",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\cmb_clin",
+    "total_bytes": 223220807,
+    "file_count": 72,
+    "manifest_sha256": "5e3c404c887a52e7b3b3a12222662d4604e0abea5d5f24e32a6b510342c982ef",
+    "errors": []
+  },
+  "dhivyeshrk_disease_symptom": {
+    "dataset_id": "dhivyeshrk_disease_symptom",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\disease_symptom\\dhivyeshrk_disease_symptom",
+    "total_bytes": 193731388,
+    "file_count": 4,
+    "manifest_sha256": "b6317f52a644677ff30855d8d5409f7777a9a2da5d8e7ca8685731521db0924c",
+    "errors": []
+  },
+  "pubmedqa": {
+    "dataset_id": "pubmedqa",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\medical_qa\\pubmedqa",
+    "total_bytes": 303142749,
+    "file_count": 12,
+    "manifest_sha256": "1d195ca9cf686dfa12de1a3aa28f2bd7ad3a52069cf22a64aea3f2640c4dabe3",
+    "errors": []
+  },
+  "medpi_dataset": {
+    "dataset_id": "medpi_dataset",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\medpi_dataset",
+    "total_bytes": 302228496,
+    "file_count": 7,
+    "manifest_sha256": "179d2ac77ae31e4975108f14f09146d6dc419ca16f732b8de286675659cf578e",
+    "errors": []
+  },
+  "agbonnet_augmented_clinical_notes": {
+    "dataset_id": "agbonnet_augmented_clinical_notes",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\agbonnet_augmented_clinical_notes",
+    "total_bytes": 374228609,
+    "file_count": 7,
+    "manifest_sha256": "a6a11227df698932632a50e4609b79459a9975d2d2fddac5847a47dc38be6f83",
+    "errors": []
+  },
+  "monarch_initiative": {
+    "dataset_id": "monarch_initiative",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\knowledge_graphs\\monarch_initiative",
+    "total_bytes": 375437353,
+    "file_count": 1,
+    "manifest_sha256": "9aabccee23eff00f4c35479417d8312d619ba15e129e9d6cc04090d98e4050da",
+    "errors": []
+  },
+  "medcasereasoning": {
+    "dataset_id": "medcasereasoning",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\medcasereasoning",
+    "total_bytes": 425952285,
+    "file_count": 15,
+    "manifest_sha256": "a208e0f8bb898786b3c86ce8fffd97b6f926fbe2c796876aeb10138f6957e62d",
+    "errors": []
+  },
+  "medxpertqa": {
+    "dataset_id": "medxpertqa",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\medical_qa\\medxpertqa",
+    "total_bytes": 540449683,
+    "file_count": 39,
+    "manifest_sha256": "164202c341b4f2c7a5415fd9268757e07243365e5d7ce54d7acf9e8b80c93468",
+    "errors": []
+  },
+  "ddxplus": {
+    "dataset_id": "ddxplus",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adaptive_questioning\\ddxplus",
+    "total_bytes": 185069550,
+    "file_count": 42,
+    "manifest_sha256": "156f7863cc1ae8e1da8a67857b0d76bc52ab2e5a56c35c18cb6d2867cb25612f",
+    "errors": []
+  },
+  "notechat": {
+    "dataset_id": "notechat",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\notechat",
+    "total_bytes": 901026839,
+    "file_count": 7,
+    "manifest_sha256": "a6c337a73f3dc9038b52c6748543202e295c56eae41ba0e49cc2b1e66b95eb8a",
+    "errors": []
+  },
+  "fareez_osce": {
+    "dataset_id": "fareez_osce",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\fareez_osce",
+    "total_bytes": 1034153474,
+    "file_count": 1,
+    "manifest_sha256": "f485907babcd402fd9b54dcb86458d040a7952aad164adc7d9b83d4ea9b256ab",
+    "errors": []
+  },
+  "pmc_patients": {
+    "dataset_id": "pmc_patients",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_records\\pmc_patients",
+    "total_bytes": 1382153425,
+    "file_count": 4,
+    "manifest_sha256": "0b2deeb134aead3c3169b0ec06c595d1982ad5b89466a72a8a0c7b0783cf52e5",
+    "errors": []
+  },
+  "openfda_drug_labels": {
+    "dataset_id": "openfda_drug_labels",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adverse_events\\openfda_drug_labels",
+    "total_bytes": 1883657910,
+    "file_count": 15,
+    "manifest_sha256": "08b210c06986ec7c33df21585ab2d88d4ccbd1aa773f8eed88bfe39938cbd109",
+    "errors": []
+  },
+  "ctcae_v5": {
+    "dataset_id": "ctcae_v5",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adverse_events\\ctcae_v5",
+    "total_bytes": 466619,
+    "file_count": 1,
+    "manifest_sha256": "5515f05a38681d3810c3e3980c85c6e0a9cbb5b6536f11f55fc17378037547d0",
+    "errors": []
+  },
+  "sully_open_clinical": {
+    "dataset_id": "sully_open_clinical",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\sully_open_clinical",
+    "total_bytes": 88951067,
+    "file_count": 2044,
+    "manifest_sha256": "e8538998d196d25ccd2da8526b289cd066db848f1370598c9e5c995fc2a84e28",
+    "errors": []
+  },
+  "uberon": {
+    "dataset_id": "uberon",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\uberon",
+    "total_bytes": 12161460,
+    "file_count": 1,
+    "manifest_sha256": "cc8a75ff5098cc69201f4f0b17e3f95b9d51b1b2ffcafad09f29247d43865572",
+    "errors": []
+  },
+  "mesh": {
+    "dataset_id": "mesh",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\mesh",
+    "total_bytes": 312952703,
+    "file_count": 1,
+    "manifest_sha256": "78782a221c76cc4e714499662fea1bd4b009dfbc4d140bf00559a281ba97549d",
+    "errors": []
+  },
+  "hetionet": {
+    "dataset_id": "hetionet",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\knowledge_graphs\\hetionet",
+    "total_bytes": 31023485,
+    "file_count": 3,
+    "manifest_sha256": "ccffcf6fee5078cb051a6a064687a8989d63e9a50267b0b13a0864088b145a3e",
+    "errors": []
+  },
+  "hpo": {
+    "dataset_id": "hpo",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\hpo",
+    "total_bytes": 33037823,
+    "file_count": 2,
+    "manifest_sha256": "88034f790437ccbd8614f413c339eaf5188967c8a566063caa656efafcc383b6",
+    "errors": []
+  },
+  "hpo_phenotype_hpoa": {
+    "dataset_id": "hpo_phenotype_hpoa",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\hpo_phenotype_hpoa",
+    "total_bytes": 57081564,
+    "file_count": 2,
+    "manifest_sha256": "b519b96c477ba23a6662e22f20d87f4807e04429a8fec7ada1a10d8e09113885",
+    "errors": []
+  },
+  "mondo": {
+    "dataset_id": "mondo",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\mondo",
+    "total_bytes": 161464516,
+    "file_count": 2,
+    "manifest_sha256": "43d08e44681f1cb5f9a9cbbdd7cb3109aac961cd6e9db5aa6966417ef824cdf8",
+    "errors": []
+  },
+  "primekg": {
+    "dataset_id": "primekg",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\knowledge_graphs\\primekg",
+    "total_bytes": 4194163028,
+    "file_count": 56,
+    "manifest_sha256": "8a280f1abbd31c74135ce989a438d8be71e15d5fd76d36f8ee0344560fa10304",
+    "errors": []
+  },
+  "meddialog_cn": {
+    "dataset_id": "meddialog_cn",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\clinical_dialogues\\meddialog_cn",
+    "total_bytes": 2082354155,
+    "file_count": 3,
+    "manifest_sha256": "1e75ba732d9345846344e85f7143a0f2dcd087c8db58a429d20e6b5ae48207e1",
+    "errors": []
+  }
+}

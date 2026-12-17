@@ -1,0 +1,59 @@
+{
+  "dataset_id": "meddialog_en",
+  "canonical_name": "MedDialog English",
+  "license": "Unknown; copyright belongs to source websites",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 12,
+  "total_extracted_bytes": 553496,
+  "file_extension_counts": {
+    "json": 4,
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 3,
+    "py": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "english-dev.json",
+      "size_bytes": 57706,
+      "format": "json",
+      "rows": 60,
+      "columns": [
+        "description",
+        "utterances"
+      ]
+    },
+    {
+      "file": "english-test.json",
+      "size_bytes": 52018,
+      "format": "json",
+      "rows": 61,
+      "columns": [
+        "description",
+        "utterances"
+      ]
+    },
+    {
+      "file": "english-train.json",
+      "size_bytes": 414490,
+      "format": "json",
+      "rows": 482,
+      "columns": [
+        "description",
+        "utterances"
+      ]
+    },
+    {
+      "file": "1c598b66d82a3ba91e1cd1214e91d0888b1474d8.json",
+      "size_bytes": 358,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 605
+}

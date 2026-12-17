@@ -1,0 +1,25 @@
+{
+  "dataset_id": "hpo_phenotype_hpoa",
+  "canonical_name": "HPO phenotype.hpoa annotations",
+  "license": "HPO licence",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 2,
+  "total_extracted_bytes": 57081564,
+  "file_extension_counts": {
+    "txt": 1,
+    "hpoa": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "genes_to_phenotype.txt",
+      "size_bytes": 20763759,
+      "format": "txt"
+    },
+    {
+      "file": "phenotype.hpoa",
+      "size_bytes": 36317805,
+      "format": "hpoa"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

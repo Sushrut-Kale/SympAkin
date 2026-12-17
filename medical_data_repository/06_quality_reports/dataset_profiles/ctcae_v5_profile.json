@@ -1,0 +1,34 @@
+{
+  "dataset_id": "ctcae_v5",
+  "canonical_name": "CTCAE v5.0",
+  "license": "NOT_REPORTED",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 1,
+  "total_extracted_bytes": 466619,
+  "file_extension_counts": {
+    "xlsx": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "ctcae-v5.0.xlsx",
+      "size_bytes": 466619,
+      "format": "xlsx",
+      "rows": 837,
+      "columns": [
+        "MedDRA v20.1 Code",
+        "MedDRA v20.1 SOC",
+        "CTCAE Term/MedDRA LLT v20.1",
+        "Grade 1 \u00a0\u00a0",
+        "Grade 2 \u00a0\u00a0",
+        "Grade 3 \u00a0\u00a0",
+        "Grade 4 \u00a0\u00a0",
+        "Grade 5 \u00a0\u00a0",
+        "Definition",
+        "Navigational Note",
+        "CTCAE v5.0 Change"
+      ],
+      "num_columns": 11
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 837
+}

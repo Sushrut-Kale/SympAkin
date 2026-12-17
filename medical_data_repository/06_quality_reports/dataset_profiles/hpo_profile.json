@@ -1,0 +1,29 @@
+{
+  "dataset_id": "hpo",
+  "canonical_name": "Human Phenotype Ontology (HPO)",
+  "license": "HPO licence",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 2,
+  "total_extracted_bytes": 33037823,
+  "file_extension_counts": {
+    "json": 1,
+    "obo": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "hp.json",
+      "size_bytes": 22079181,
+      "format": "json",
+      "rows": 1,
+      "top_keys": [
+        "graphs"
+      ]
+    },
+    {
+      "file": "hp.obo",
+      "size_bytes": 10958642,
+      "format": "obo"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 1
+}

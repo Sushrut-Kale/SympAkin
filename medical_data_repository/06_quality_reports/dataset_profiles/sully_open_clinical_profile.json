@@ -1,0 +1,436 @@
+{
+  "dataset_id": "sully_open_clinical",
+  "canonical_name": "Sully Open Clinical Conversations",
+  "license": "MIT",
+  "data_origin": "DERIVED",
+  "total_extracted_files": 2044,
+  "total_extracted_bytes": 88951067,
+  "file_extension_counts": {
+    "no_ext": 3,
+    "example": 1,
+    "md": 291,
+    "tsx": 28,
+    "ts": 32,
+    "css": 1,
+    "svg": 1,
+    "png": 3,
+    "mjs": 1,
+    "json": 1117,
+    "js": 1,
+    "bib": 1,
+    "txt": 536,
+    "mp3": 20,
+    "jsonl": 2,
+    "py": 6
+  },
+  "profiled_data_files": [
+    {
+      "file": "package-lock.json",
+      "size_bytes": 297510,
+      "format": "json",
+      "rows": 5,
+      "top_keys": [
+        "name",
+        "version",
+        "lockfileVersion",
+        "requires",
+        "packages"
+      ]
+    },
+    {
+      "file": "package.json",
+      "size_bytes": 663,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "name",
+        "version",
+        "private",
+        "scripts",
+        "dependencies",
+        "devDependencies"
+      ]
+    },
+    {
+      "file": "tsconfig.json",
+      "size_bytes": 700,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "compilerOptions",
+        "include",
+        "exclude"
+      ]
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 600,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 11872,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 7475,
+      "format": "txt"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 591,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 13133,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 6456,
+      "format": "txt"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 595,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 10194,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 5949,
+      "format": "txt"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 580,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 14519,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 7082,
+      "format": "txt"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 567,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 5895,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 2866,
+      "format": "txt"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 578,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 10858,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 6309,
+      "format": "txt"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 584,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 8255,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 5074,
+      "format": "txt"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 603,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 10746,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 6957,
+      "format": "txt"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 544,
+      "format": "json",
+      "rows": 17,
+      "top_keys": [
+        "encounterId",
+        "source",
+        "sourceUrl",
+        "license",
+        "citation",
+        "originalId",
+        "split",
+        "collectionMode",
+        "chiefComplaint",
+        "secondaryComplaints",
+        "patient",
+        "turns",
+        "wordCount",
+        "hasReferenceNote",
+        "audioInRepo",
+        "hasAudio",
+        "simulated"
+      ]
+    },
+    {
+      "file": "transcript.json",
+      "size_bytes": 9273,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "encounterId",
+        "speakers",
+        "turns"
+      ]
+    },
+    {
+      "file": "transcript.txt",
+      "size_bytes": 4420,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 194
+}

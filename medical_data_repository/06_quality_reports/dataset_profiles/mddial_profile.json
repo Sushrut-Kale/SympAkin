@@ -1,0 +1,89 @@
+{
+  "dataset_id": "mddial",
+  "canonical_name": "MDDial",
+  "license": "NOT_REPORTED",
+  "data_origin": "SYNTHETIC_PROBABILISTIC",
+  "total_extracted_files": 11,
+  "total_extracted_bytes": 1992402,
+  "file_extension_counts": {
+    "txt": 3,
+    "json": 2,
+    "py": 4,
+    "md": 1,
+    "ipynb": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "disease.txt",
+      "size_bytes": 169,
+      "format": "txt"
+    },
+    {
+      "file": "disease_symptoms.txt",
+      "size_bytes": 10407,
+      "format": "txt"
+    },
+    {
+      "file": "symptom.txt",
+      "size_bytes": 1801,
+      "format": "txt"
+    },
+    {
+      "file": "test.json",
+      "size_bytes": 284863,
+      "format": "json",
+      "rows": 235,
+      "top_keys": [
+        "Dialog 1",
+        "Dialog 2",
+        "Dialog 3",
+        "Dialog 4",
+        "Dialog 5",
+        "Dialog 6",
+        "Dialog 7",
+        "Dialog 8",
+        "Dialog 9",
+        "Dialog 10",
+        "Dialog 11",
+        "Dialog 12",
+        "Dialog 13",
+        "Dialog 14",
+        "Dialog 15",
+        "Dialog 16",
+        "Dialog 17",
+        "Dialog 18",
+        "Dialog 19",
+        "Dialog 20"
+      ]
+    },
+    {
+      "file": "train.json",
+      "size_bytes": 1352782,
+      "format": "json",
+      "rows": 1879,
+      "top_keys": [
+        "Dialog 1",
+        "Dialog 2",
+        "Dialog 3",
+        "Dialog 4",
+        "Dialog 5",
+        "Dialog 6",
+        "Dialog 7",
+        "Dialog 8",
+        "Dialog 9",
+        "Dialog 10",
+        "Dialog 11",
+        "Dialog 12",
+        "Dialog 13",
+        "Dialog 14",
+        "Dialog 15",
+        "Dialog 16",
+        "Dialog 17",
+        "Dialog 18",
+        "Dialog 19",
+        "Dialog 20"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 2114
+}

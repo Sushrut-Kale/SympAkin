@@ -1,0 +1,41 @@
+{
+  "dataset_id": "healthcaremagic_100k",
+  "canonical_name": "HealthCareMagic-100k",
+  "license": "NOT_REPORTED",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 9,
+  "total_extracted_bytes": 70522117,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 3,
+    "json": 1,
+    "parquet": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "505443eac4e99ccedeffbb6f640061223d1d4bb3.json",
+      "size_bytes": 588,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "train-00000-of-00001-5e7cb295b9cff0bf.parquet",
+      "size_bytes": 70518148,
+      "format": "parquet",
+      "rows": 112165,
+      "columns": [
+        "instruction",
+        "input",
+        "output"
+      ],
+      "num_columns": 3
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 112167
+}

@@ -1,0 +1,37 @@
+{
+  "dataset_id": "hsdn",
+  "canonical_name": "Human Symptoms Disease Network (HSDN)",
+  "license": "Publisher reserves all rights over supplement",
+  "data_origin": "LITERATURE_MINED",
+  "total_extracted_files": 6,
+  "total_extracted_bytes": 3037524,
+  "file_extension_counts": {
+    "no_ext": 1,
+    "tsv": 1,
+    "png": 1,
+    "html": 1,
+    "rmd": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "symptoms-DO.tsv",
+      "size_bytes": 1023576,
+      "format": "tsv",
+      "rows": 10465,
+      "columns": [
+        "symptom_name",
+        "disease_name",
+        "cooccurs",
+        "tfidf_score",
+        "disease_id",
+        "symptom_id",
+        "doid_code",
+        "doid_name"
+      ],
+      "num_columns": 8,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 10465
+}

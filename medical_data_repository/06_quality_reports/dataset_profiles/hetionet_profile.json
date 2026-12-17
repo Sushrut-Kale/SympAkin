@@ -1,0 +1,185 @@
+{
+  "dataset_id": "hetionet",
+  "canonical_name": "Hetionet",
+  "license": "CC0 (source licenses vary)",
+  "data_origin": "DERIVED",
+  "total_extracted_files": 102,
+  "total_extracted_bytes": 426071448,
+  "file_extension_counts": {
+    "sif": 2,
+    "tsv": 7,
+    "bz2": 8,
+    "no_ext": 7,
+    "cff": 1,
+    "json": 3,
+    "pdf": 1,
+    "xlsx": 1,
+    "md": 9,
+    "npz": 44,
+    "sh": 10,
+    "jar": 1,
+    "conf": 1,
+    "html": 2,
+    "grass": 2,
+    "adoc": 1,
+    "dump": 1,
+    "ipynb": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "hetionet-v1.0-nodes.tsv",
+      "size_bytes": 2509984,
+      "format": "tsv",
+      "rows": 47031,
+      "columns": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "definitions.json",
+      "size_bytes": 6174,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "metanodes",
+        "metaedges",
+        "properties"
+      ]
+    },
+    {
+      "file": "degrees.xlsx",
+      "size_bytes": 2259667,
+      "format": "xlsx",
+      "rows": 5000,
+      "columns": [
+        "node_id",
+        "node_name",
+        "Side Effect - causes - Compound"
+      ],
+      "num_columns": 3
+    },
+    {
+      "file": "metaedge-styles.tsv",
+      "size_bytes": 5436,
+      "format": "tsv",
+      "rows": 44,
+      "columns": [
+        "metaedge",
+        "unicode_metaedge",
+        "standard_metaedge",
+        "abbreviation",
+        "standard_abbreviation",
+        "source",
+        "target",
+        "inverted"
+      ],
+      "num_columns": 8,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "metaedges.tsv",
+      "size_bytes": 1385,
+      "format": "tsv",
+      "rows": 24,
+      "columns": [
+        "metaedge",
+        "abbreviation",
+        "edges",
+        "source_nodes",
+        "target_nodes",
+        "unbiased"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "metanodes.tsv",
+      "size_bytes": 335,
+      "format": "tsv",
+      "rows": 11,
+      "columns": [
+        "metanode",
+        "abbreviation",
+        "metaedges",
+        "nodes",
+        "unconnected_nodes"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "styles.json",
+      "size_bytes": 943,
+      "format": "json",
+      "rows": 11,
+      "top_keys": [
+        "Gene",
+        "Compound",
+        "Anatomy",
+        "Disease",
+        "Symptom",
+        "Side Effect",
+        "Biological Process",
+        "Cellular Component",
+        "Molecular Function",
+        "Pathway",
+        "Pharmacologic Class"
+      ]
+    },
+    {
+      "file": "hetionet-v1.0-metagraph.json",
+      "size_bytes": 3022,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "metanode_kinds",
+        "metaedge_tuples",
+        "kind_to_abbrev"
+      ]
+    },
+    {
+      "file": "labels.tsv",
+      "size_bytes": 333,
+      "format": "tsv",
+      "rows": 11,
+      "columns": [
+        "metanode",
+        "abbreviation",
+        "label"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "types.tsv",
+      "size_bytes": 1275,
+      "format": "tsv",
+      "rows": 24,
+      "columns": [
+        "metaedge",
+        "rel_type",
+        "direction"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "hetionet-v1.0-nodes.tsv",
+      "size_bytes": 2509984,
+      "format": "tsv",
+      "rows": 47031,
+      "columns": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 99193
+}

@@ -1,0 +1,62 @@
+{
+  "dataset_id": "agbonnet_augmented_clinical_notes",
+  "canonical_name": "Augmented Clinical Notes by AGBonnet",
+  "license": "mit",
+  "data_origin": "DERIVED",
+  "total_extracted_files": 17,
+  "total_extracted_bytes": 374230774,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 7,
+    "json": 2,
+    "jsonl": 1,
+    "pdf": 3,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "c1cb55e3fb2a08bef749c0de59500ef97ca582b6.json",
+      "size_bytes": 1195,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "augmented_notes_30K.jsonl",
+      "size_bytes": 371946943,
+      "format": "jsonl",
+      "rows": 30000,
+      "columns": [
+        "conversation",
+        "full_note",
+        "idx",
+        "note",
+        "summary"
+      ],
+      "num_columns": 5
+    },
+    {
+      "file": "template_definitions.json",
+      "size_bytes": 3922,
+      "format": "json",
+      "rows": 10,
+      "top_keys": [
+        "visit motivation",
+        "admission",
+        "patient information",
+        "patient medical history",
+        "surgeries",
+        "symptoms",
+        "medical examinations",
+        "diagnosis tests",
+        "treatments",
+        "discharge"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 30012
+}

@@ -1,0 +1,36 @@
+{
+  "dataset_id": "ctd",
+  "canonical_name": "Comparative Toxicogenomics Database (CTD)",
+  "license": "NOT_REPORTED",
+  "data_origin": "LITERATURE_MINED",
+  "total_extracted_files": 2,
+  "total_extracted_bytes": 937377121,
+  "file_extension_counts": {
+    "tsv": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "CTD_chemicals_diseases.tsv",
+      "size_bytes": 930271463,
+      "format": "tsv",
+      "rows": 9961143,
+      "columns": [
+        "# The Comparative Toxicogenomics Database (CTD) - http://ctdbase.org/"
+      ],
+      "num_columns": 1,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "CTD_diseases.tsv",
+      "size_bytes": 7105658,
+      "format": "tsv",
+      "rows": 13351,
+      "columns": [
+        "# The Comparative Toxicogenomics Database (CTD) - http://ctdbase.org/"
+      ],
+      "num_columns": 1,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 9974494
+}

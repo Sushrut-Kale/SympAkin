@@ -1,0 +1,32 @@
+{
+  "dataset_id": "open_xddx",
+  "canonical_name": "Open-XDDx",
+  "license": "NOT_REPORTED",
+  "data_origin": "DERIVED",
+  "total_extracted_files": 5,
+  "total_extracted_bytes": 11724121,
+  "file_extension_counts": {
+    "py": 1,
+    "jpg": 2,
+    "xlsx": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "Open-XDDx.xlsx",
+      "size_bytes": 258166,
+      "format": "xlsx",
+      "rows": 570,
+      "columns": [
+        "Index",
+        "patient_info",
+        "disease_num",
+        "rationale_num",
+        "interpretation",
+        "specialty"
+      ],
+      "num_columns": 6
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 570
+}

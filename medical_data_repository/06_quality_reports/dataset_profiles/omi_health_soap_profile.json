@@ -1,0 +1,46 @@
+{
+  "dataset_id": "omi_health_soap",
+  "canonical_name": "omi-health/medical-dialogue-to-soap-summary",
+  "license": "NOT_REPORTED",
+  "data_origin": "LLM_GENERATED",
+  "total_extracted_files": 13,
+  "total_extracted_bytes": 166037151,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 5,
+    "json": 4,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "9d5d62558de21193e9ba4a7500f42edfe94027c3.json",
+      "size_bytes": 763,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "test.json",
+      "size_bytes": 3520596,
+      "format": "json",
+      "profile_error": "Extra data: line 2 column 1 (char 15588)"
+    },
+    {
+      "file": "train.json",
+      "size_bytes": 154201236,
+      "format": "json",
+      "profile_error": "Extra data: line 2 column 1 (char 15726)"
+    },
+    {
+      "file": "validation.json",
+      "size_bytes": 8309088,
+      "format": "json",
+      "profile_error": "Extra data: line 2 column 1 (char 15699)"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 2
+}

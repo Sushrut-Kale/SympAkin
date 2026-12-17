@@ -1,0 +1,38 @@
+{
+  "dataset_id": "genmedgpt",
+  "canonical_name": "GenMedGPT",
+  "license": "NOT_REPORTED",
+  "data_origin": "LLM_GENERATED",
+  "total_extracted_files": 7,
+  "total_extracted_bytes": 3052173,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 2,
+    "json": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "0ba5a7de7dd265dec00607972956cd7574a28f9f.json",
+      "size_bytes": 259,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "GenMedGPT-5k.json",
+      "size_bytes": 3049246,
+      "format": "json",
+      "rows": 5452,
+      "columns": [
+        "input",
+        "instruction",
+        "output"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 5454
+}

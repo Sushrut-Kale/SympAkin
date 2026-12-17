@@ -1,0 +1,19 @@
+{
+  "dataset_id": "medlineplus_topics",
+  "canonical_name": "MedlinePlus Health Topics",
+  "license": "NOT_REPORTED",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 1,
+  "total_extracted_bytes": 30184079,
+  "file_extension_counts": {
+    "xml": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "mplus_topics_2026-12-17.xml",
+      "size_bytes": 30184079,
+      "format": "xml"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

@@ -1,0 +1,79 @@
+{
+  "dataset_id": "agentclinic",
+  "canonical_name": "AgentClinic",
+  "license": "MIT (code); check journal cases separately",
+  "data_origin": "SIMULATED_PATIENT",
+  "total_extracted_files": 15,
+  "total_extracted_bytes": 9482090,
+  "file_extension_counts": {
+    "no_ext": 1,
+    "py": 4,
+    "jsonl": 4,
+    "txt": 2,
+    "pdf": 1,
+    "png": 2,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "agentclinic_medqa.jsonl",
+      "size_bytes": 209988,
+      "format": "jsonl",
+      "rows": 107,
+      "columns": [
+        "OSCE_Examination"
+      ],
+      "num_columns": 1
+    },
+    {
+      "file": "agentclinic_medqa_extended.jsonl",
+      "size_bytes": 416503,
+      "format": "jsonl",
+      "rows": 215,
+      "columns": [
+        "OSCE_Examination"
+      ],
+      "num_columns": 1
+    },
+    {
+      "file": "agentclinic_nejm.jsonl",
+      "size_bytes": 31744,
+      "format": "jsonl",
+      "rows": 15,
+      "columns": [
+        "answers",
+        "image_url",
+        "patient_info",
+        "physical_exams",
+        "question"
+      ],
+      "num_columns": 5
+    },
+    {
+      "file": "agentclinic_nejm_extended.jsonl",
+      "size_bytes": 191461,
+      "format": "jsonl",
+      "rows": 120,
+      "columns": [
+        "answers",
+        "image_url",
+        "patient_info",
+        "physical_exams",
+        "question",
+        "type"
+      ],
+      "num_columns": 6
+    },
+    {
+      "file": "LICENSE.txt",
+      "size_bytes": 1095,
+      "format": "txt"
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 99,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 457
+}

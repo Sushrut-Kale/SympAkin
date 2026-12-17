@@ -1,0 +1,42 @@
+{
+  "dataset_id": "icliniq_10k",
+  "canonical_name": "iCliniq-10k",
+  "license": "NOT_REPORTED",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 9,
+  "total_extracted_bytes": 9377083,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 3,
+    "json": 1,
+    "parquet": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "f2220c8483eb01c0e962ee37b5d32f4879fb0b74.json",
+      "size_bytes": 586,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "train-00000-of-00001-7f15f39e4c3a7ee9.parquet",
+      "size_bytes": 9373080,
+      "format": "parquet",
+      "rows": 7321,
+      "columns": [
+        "input",
+        "answer_icliniq",
+        "answer_chatgpt",
+        "answer_chatdoctor"
+      ],
+      "num_columns": 4
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 7323
+}

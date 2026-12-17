@@ -1,0 +1,101 @@
+{
+  "dataset_id": "ddxplus",
+  "canonical_name": "DDXPlus",
+  "license": "CC BY 4.0",
+  "data_origin": "SYNTHETIC_PROBABILISTIC",
+  "total_extracted_files": 42,
+  "total_extracted_bytes": 852991672,
+  "file_extension_counts": {
+    "md": 4,
+    "json": 4,
+    "no_ext": 4,
+    "yml": 1,
+    "cff": 1,
+    "py": 14,
+    "pdf": 1,
+    "svg": 2,
+    "html": 7,
+    "png": 4
+  },
+  "profiled_data_files": [
+    {
+      "file": "release_conditions.json",
+      "size_bytes": 26793,
+      "format": "json",
+      "rows": 49,
+      "top_keys": [
+        "Pneumothorax spontan\u00e9",
+        "C\u00e9phal\u00e9e en grappe",
+        "Syndrome de Boerhaave",
+        "Fracture de c\u00f4te spontan\u00e9e",
+        "RGO",
+        "VIH (Primo-infection)",
+        "An\u00e9mie",
+        "Pharyngite virale",
+        "Hernie inguinale",
+        "Myasth\u00e9nie grave",
+        "Coqueluche",
+        "Anaphylaxie",
+        "\u00c9piglottite",
+        "Syndrome de Guillain-Barr\u00e9",
+        "Laryngite aigue",
+        "Laryngo-trach\u00e9o-bronchite (Croup)",
+        "TSVP",
+        "Fibrillation auriculaire/Flutter auriculaire",
+        "Bronchiectasies",
+        "Rhinite allergique"
+      ]
+    },
+    {
+      "file": "release_evidences.json",
+      "size_bytes": 198524,
+      "format": "json",
+      "rows": 223,
+      "top_keys": [
+        "E_91",
+        "E_55",
+        "E_53",
+        "E_57",
+        "E_54",
+        "E_59",
+        "E_56",
+        "E_58",
+        "E_159",
+        "E_133",
+        "E_129",
+        "E_130",
+        "E_134",
+        "E_132",
+        "E_136",
+        "E_135",
+        "E_131",
+        "E_154",
+        "E_155",
+        "E_210"
+      ]
+    },
+    {
+      "file": "citations.curation.json",
+      "size_bytes": 34,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "pin",
+        "hide"
+      ]
+    },
+    {
+      "file": "citations.json",
+      "size_bytes": 21430,
+      "format": "json",
+      "rows": 4,
+      "top_keys": [
+        "updated",
+        "source",
+        "totalCitations",
+        "papers"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 278
+}

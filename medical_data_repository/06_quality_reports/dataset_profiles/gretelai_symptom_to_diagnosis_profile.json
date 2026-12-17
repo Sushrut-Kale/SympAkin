@@ -1,0 +1,51 @@
+{
+  "dataset_id": "gretelai_symptom_to_diagnosis",
+  "canonical_name": "gretelai/symptom_to_diagnosis",
+  "license": "apache-2.0",
+  "data_origin": "SYNTHETIC_PROBABILISTIC",
+  "total_extracted_files": 11,
+  "total_extracted_bytes": 219284,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 4,
+    "json": 1,
+    "md": 1,
+    "jsonl": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "722cfb0e11f8ae37339c7f573b5e10429b94df49.json",
+      "size_bytes": 454,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "test.jsonl",
+      "size_bytes": 42506,
+      "format": "jsonl",
+      "rows": 212,
+      "columns": [
+        "input_text",
+        "output_text"
+      ],
+      "num_columns": 2
+    },
+    {
+      "file": "train.jsonl",
+      "size_bytes": 170994,
+      "format": "jsonl",
+      "rows": 853,
+      "columns": [
+        "input_text",
+        "output_text"
+      ],
+      "num_columns": 2
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 1067
+}

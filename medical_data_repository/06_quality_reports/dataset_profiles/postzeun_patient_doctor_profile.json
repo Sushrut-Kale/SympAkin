@@ -1,0 +1,173 @@
+{
+  "dataset_id": "postzeun_patient_doctor",
+  "canonical_name": "Postzeun/Patient-Doctor",
+  "license": "NOT_REPORTED",
+  "data_origin": "LLM_GENERATED",
+  "total_extracted_files": 547,
+  "total_extracted_bytes": 2336112,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 272,
+    "json": 1,
+    "txt": 271
+  },
+  "profiled_data_files": [
+    {
+      "file": "9b42fa79e8e30a9e70410feca743e47dcf7f75ff.json",
+      "size_bytes": 27837,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "CAR0001.txt",
+      "size_bytes": 6479,
+      "format": "txt"
+    },
+    {
+      "file": "CAR0002.txt",
+      "size_bytes": 7029,
+      "format": "txt"
+    },
+    {
+      "file": "CAR0003.txt",
+      "size_bytes": 8086,
+      "format": "txt"
+    },
+    {
+      "file": "CAR0004.txt",
+      "size_bytes": 5468,
+      "format": "txt"
+    },
+    {
+      "file": "CAR0005.txt",
+      "size_bytes": 7544,
+      "format": "txt"
+    },
+    {
+      "file": "DER0001.txt",
+      "size_bytes": 8614,
+      "format": "txt"
+    },
+    {
+      "file": "GAS0001.txt",
+      "size_bytes": 5993,
+      "format": "txt"
+    },
+    {
+      "file": "GAS0002.txt",
+      "size_bytes": 6778,
+      "format": "txt"
+    },
+    {
+      "file": "GAS0003.txt",
+      "size_bytes": 6904,
+      "format": "txt"
+    },
+    {
+      "file": "GAS0004.txt",
+      "size_bytes": 7176,
+      "format": "txt"
+    },
+    {
+      "file": "GAS0005.txt",
+      "size_bytes": 9650,
+      "format": "txt"
+    },
+    {
+      "file": "GAS0007.txt",
+      "size_bytes": 5719,
+      "format": "txt"
+    },
+    {
+      "file": "GEN0001.txt",
+      "size_bytes": 6929,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0001.txt",
+      "size_bytes": 7027,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0003.txt",
+      "size_bytes": 11215,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0004.txt",
+      "size_bytes": 6734,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0005.txt",
+      "size_bytes": 9384,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0006.txt",
+      "size_bytes": 11092,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0007.txt",
+      "size_bytes": 8505,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0008.txt",
+      "size_bytes": 8999,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0009.txt",
+      "size_bytes": 9899,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0010.txt",
+      "size_bytes": 9525,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0011.txt",
+      "size_bytes": 9027,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0012.txt",
+      "size_bytes": 10134,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0013.txt",
+      "size_bytes": 10417,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0014.txt",
+      "size_bytes": 10201,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0015.txt",
+      "size_bytes": 9890,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0016.txt",
+      "size_bytes": 12920,
+      "format": "txt"
+    },
+    {
+      "file": "MSK0017.txt",
+      "size_bytes": 11005,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 2
+}

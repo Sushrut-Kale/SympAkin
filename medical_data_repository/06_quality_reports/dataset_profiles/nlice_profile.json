@@ -1,0 +1,595 @@
+{
+  "dataset_id": "nlice",
+  "canonical_name": "NLICE",
+  "license": "NOT_REPORTED",
+  "data_origin": "SYNTHETIC_PROBABILISTIC",
+  "total_extracted_files": 57,
+  "total_extracted_bytes": 771660058,
+  "file_extension_counts": {
+    "json": 1,
+    "md": 1,
+    "csv": 55
+  },
+  "profiled_data_files": [
+    {
+      "file": "conditions.json",
+      "size_bytes": 169613,
+      "format": "json",
+      "rows": 55,
+      "top_keys": [
+        "viral respiratory infection (COVID-19 most likely)",
+        "viral respiratory infection (Influenza most likely)",
+        "Pneumonia (Pneumococcal most likely)",
+        "Pneumonia (Adenovirus most likely)",
+        "COPD",
+        "Asthma",
+        "Pneumothorax",
+        "Pulmonary edema (among young)",
+        "Pulmonary edema (among old)",
+        "Pulmonary edema (among oldest)",
+        "Bacterial (Gastro)enteritis (Salmonella infection most likely)",
+        "Bacterial (Gastro)enteritis (Yersinia infection most likely)",
+        "Viral (Gastro)enteritis (Norovirus infection most likely)",
+        "Giardiasis",
+        "Appendicitis",
+        "Functional constipation",
+        "Acute pancreatitis",
+        "IBS (Constipation type)",
+        "Atrophic gastritis",
+        "Gout"
+      ]
+    },
+    {
+      "file": "(Acute) Mastoiditis.csv",
+      "size_bytes": 14728929,
+      "format": "csv",
+      "rows": 68778,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Acute pancreatitis.csv",
+      "size_bytes": 17336383,
+      "format": "csv",
+      "rows": 68348,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Acute pyelonefritis.csv",
+      "size_bytes": 11940379,
+      "format": "csv",
+      "rows": 70699,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Appendicitis.csv",
+      "size_bytes": 15582331,
+      "format": "csv",
+      "rows": 68451,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Asthma.csv",
+      "size_bytes": 10536141,
+      "format": "csv",
+      "rows": 69367,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Atrophic gastritis.csv",
+      "size_bytes": 14007829,
+      "format": "csv",
+      "rows": 69112,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Bacterial (Gastro)enteritis (Salmonella infection most likely).csv",
+      "size_bytes": 14977711,
+      "format": "csv",
+      "rows": 69197,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Bacterial (Gastro)enteritis (Yersinia infection most likely).csv",
+      "size_bytes": 14391175,
+      "format": "csv",
+      "rows": 68732,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Bacterial meningitis.csv",
+      "size_bytes": 14290226,
+      "format": "csv",
+      "rows": 68441,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Bladder cancer.csv",
+      "size_bytes": 10740109,
+      "format": "csv",
+      "rows": 67149,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Breast cancer.csv",
+      "size_bytes": 12298675,
+      "format": "csv",
+      "rows": 70735,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Carpal tunnel syndrome.csv",
+      "size_bytes": 17984269,
+      "format": "csv",
+      "rows": 68708,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Cauda equina (Radicular Syndrome).csv",
+      "size_bytes": 17735495,
+      "format": "csv",
+      "rows": 68877,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Colon cancer.csv",
+      "size_bytes": 14355980,
+      "format": "csv",
+      "rows": 68953,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "COPD.csv",
+      "size_bytes": 11148359,
+      "format": "csv",
+      "rows": 73190,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Female cystitis.csv",
+      "size_bytes": 12999837,
+      "format": "csv",
+      "rows": 68775,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Functional constipation.csv",
+      "size_bytes": 12654149,
+      "format": "csv",
+      "rows": 69728,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Genital herpes (F).csv",
+      "size_bytes": 24866804,
+      "format": "csv",
+      "rows": 68924,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Genital herpes (M).csv",
+      "size_bytes": 18014464,
+      "format": "csv",
+      "rows": 68586,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Giardiasis.csv",
+      "size_bytes": 14265259,
+      "format": "csv",
+      "rows": 68884,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Gonorrhea (F).csv",
+      "size_bytes": 14389191,
+      "format": "csv",
+      "rows": 68575,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Gout.csv",
+      "size_bytes": 22565792,
+      "format": "csv",
+      "rows": 74217,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Hernia Nuclei Pulposi (Radicular syndrome).csv",
+      "size_bytes": 19323263,
+      "format": "csv",
+      "rows": 69092,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "IBS (Constipation type).csv",
+      "size_bytes": 15429646,
+      "format": "csv",
+      "rows": 70171,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Iron deficiency anaemia.csv",
+      "size_bytes": 17843287,
+      "format": "csv",
+      "rows": 70351,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Lower urinary tract infection.csv",
+      "size_bytes": 12243687,
+      "format": "csv",
+      "rows": 70999,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Lumbago (Muscle strain).csv",
+      "size_bytes": 16156374,
+      "format": "csv",
+      "rows": 68467,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Lumbar spinal stenosis (Radicular syndrome).csv",
+      "size_bytes": 22608131,
+      "format": "csv",
+      "rows": 69560,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Lung cancer (NSCLC).csv",
+      "size_bytes": 13604531,
+      "format": "csv",
+      "rows": 68947,
+      "columns": [
+        "PATIENT",
+        "GENDER",
+        "RACE",
+        "ETHNICITY",
+        "AGE_BEGIN",
+        "AGE_END",
+        "PATHOLOGY",
+        "NUM_SYMPTOMS",
+        "SYMPTOMS"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 2014068
+}

@@ -1,0 +1,110 @@
+{
+  "dataset_id": "medpi_dataset",
+  "canonical_name": "MedPI-Dataset",
+  "license": "cc-by-sa-4.0",
+  "data_origin": "SIMULATED_PATIENT",
+  "total_extracted_files": 17,
+  "total_extracted_bytes": 302231309,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 7,
+    "json": 1,
+    "csv": 4,
+    "jsonl": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "9f65eb0b798378b74de4b57b469300c25fff1736.json",
+      "size_bytes": 1770,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "conversations.csv",
+      "size_bytes": 493145,
+      "format": "csv",
+      "rows": 7097,
+      "columns": [
+        "id",
+        "model",
+        "patient_id",
+        "total_messages",
+        "completed",
+        "total_dimensions",
+        "successful_scores",
+        "failed_scores"
+      ],
+      "num_columns": 8,
+      "null_counts_sample": {
+        "completed": 19
+      }
+    },
+    {
+      "file": "conversations_messages.jsonl",
+      "size_bytes": 140501369,
+      "format": "jsonl",
+      "rows": 7097,
+      "columns": [
+        "conversation_id",
+        "messages"
+      ],
+      "num_columns": 2
+    },
+    {
+      "file": "dimensions.csv",
+      "size_bytes": 17623,
+      "format": "csv",
+      "rows": 105,
+      "columns": [
+        "id",
+        "name",
+        "category",
+        "encounter_objective",
+        "description"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "patients.csv",
+      "size_bytes": 36390,
+      "format": "csv",
+      "rows": 366,
+      "columns": [
+        "id",
+        "encounter_reason",
+        "medical_speciality",
+        "encounter_objective",
+        "gender",
+        "age",
+        "race_ethnicity",
+        "education",
+        "occupation",
+        "socioeconomic_category"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "scores.csv",
+      "size_bytes": 161174271,
+      "format": "csv",
+      "rows": 404490,
+      "columns": [
+        "conversation_id",
+        "dimension_id",
+        "score",
+        "rationale"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 419157
+}

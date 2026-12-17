@@ -1,0 +1,21 @@
+{
+  "dataset_id": "uci_heart_disease",
+  "canonical_name": "UCI Heart Disease",
+  "license": "CC BY 4.0",
+  "data_origin": "REAL_CLINICAL",
+  "total_extracted_files": 22,
+  "total_extracted_bytes": 673802,
+  "file_extension_counts": {
+    "no_ext": 5,
+    "mod": 1,
+    "data": 10,
+    "cost": 1,
+    "delay": 1,
+    "expense": 1,
+    "group": 1,
+    "readme": 1,
+    "names": 1
+  },
+  "profiled_data_files": [],
+  "observed_total_rows_in_profiled_files": 0
+}

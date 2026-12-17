@@ -1,0 +1,91 @@
+{
+  "dataset_id": "medqa",
+  "canonical_name": "MedQA",
+  "license": "MIT",
+  "data_origin": "CLINICIAN_AUTHORED",
+  "total_extracted_files": 42,
+  "total_extracted_bytes": 7247430,
+  "file_extension_counts": {
+    "no_ext": 8,
+    "pyc": 3,
+    "py": 15,
+    "json": 3,
+    "md": 3,
+    "txt": 1,
+    "tag": 1,
+    "metadata": 5,
+    "parquet": 3
+  },
+  "profiled_data_files": [
+    {
+      "file": "stopwords_zh.json",
+      "size_bytes": 725,
+      "format": "json",
+      "rows": 1,
+      "top_keys": [
+        "words"
+      ]
+    },
+    {
+      "file": "stopwords_zh.json",
+      "size_bytes": 725,
+      "format": "json",
+      "rows": 1,
+      "top_keys": [
+        "words"
+      ]
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 69,
+      "format": "txt"
+    },
+    {
+      "file": "153e61cdd129eb79d3c27f82cdf3bc5e018c11b0.json",
+      "size_bytes": 1206,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "dev-00000-of-00001.parquet",
+      "size_bytes": 719512,
+      "format": "parquet",
+      "rows": 1272,
+      "columns": [
+        "id",
+        "data",
+        "subject_name"
+      ],
+      "num_columns": 3
+    },
+    {
+      "file": "test-00000-of-00001.parquet",
+      "size_bytes": 739120,
+      "format": "parquet",
+      "rows": 1273,
+      "columns": [
+        "id",
+        "data",
+        "subject_name"
+      ],
+      "num_columns": 3
+    },
+    {
+      "file": "train-00000-of-00001.parquet",
+      "size_bytes": 5679350,
+      "format": "parquet",
+      "rows": 10178,
+      "columns": [
+        "id",
+        "data",
+        "subject_name"
+      ],
+      "num_columns": 3
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 12727
+}

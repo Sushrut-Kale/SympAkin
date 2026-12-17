@@ -1,0 +1,576 @@
+{
+  "dataset_id": "aci_bench",
+  "canonical_name": "ACI-Bench",
+  "license": "Openly licensed per secondary listings",
+  "data_origin": "SIMULATED_PATIENT",
+  "total_extracted_files": 559,
+  "total_extracted_bytes": 83789874,
+  "file_extension_counts": {
+    "csv": 220,
+    "txt": 3,
+    "sh": 3,
+    "py": 12,
+    "ipynb": 5,
+    "json": 310,
+    "no_ext": 1,
+    "pyc": 3,
+    "md": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "clef_taskC_test3.csv",
+      "size_bytes": 381908,
+      "format": "csv",
+      "rows": 4434,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "clef_taskC_test3_metadata.csv",
+      "size_bytes": 3438,
+      "format": "csv",
+      "rows": 40,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {
+        "doctor_name": 36,
+        "patient_gender": 1,
+        "patient_age": 8,
+        "patient_familyname": 11,
+        "2nd_complaints": 11
+      }
+    },
+    {
+      "file": "clinicalnlp_taskB_test1.csv",
+      "size_bytes": 349998,
+      "format": "csv",
+      "rows": 4047,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "clinicalnlp_taskB_test1_metadata.csv",
+      "size_bytes": 3195,
+      "format": "csv",
+      "rows": 40,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {
+        "doctor_name": 34,
+        "patient_age": 5,
+        "patient_firstname": 5,
+        "patient_familyname": 5,
+        "2nd_complaints": 14
+      }
+    },
+    {
+      "file": "clinicalnlp_taskC_test2.csv",
+      "size_bytes": 385979,
+      "format": "csv",
+      "rows": 4231,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "clinicalnlp_taskC_test2_metadata.csv",
+      "size_bytes": 3423,
+      "format": "csv",
+      "rows": 40,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {
+        "doctor_name": 39,
+        "patient_age": 5,
+        "patient_firstname": 1,
+        "patient_familyname": 10,
+        "2nd_complaints": 14
+      }
+    },
+    {
+      "file": "train.csv",
+      "size_bytes": 611240,
+      "format": "csv",
+      "rows": 7137,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "train_metadata.csv",
+      "size_bytes": 5443,
+      "format": "csv",
+      "rows": 67,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {
+        "doctor_name": 60,
+        "patient_gender": 2,
+        "patient_age": 13,
+        "patient_firstname": 8,
+        "patient_familyname": 20,
+        "2nd_complaints": 24
+      }
+    },
+    {
+      "file": "valid.csv",
+      "size_bytes": 177400,
+      "format": "csv",
+      "rows": 2080,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "valid_metadata.csv",
+      "size_bytes": 1783,
+      "format": "csv",
+      "rows": 20,
+      "columns": [
+        "dataset",
+        "encounter_id",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {
+        "doctor_name": 17,
+        "patient_gender": 1,
+        "patient_age": 4,
+        "patient_firstname": 1,
+        "patient_familyname": 6,
+        "2nd_complaints": 6
+      }
+    },
+    {
+      "file": "README.txt",
+      "size_bytes": 925,
+      "format": "txt"
+    },
+    {
+      "file": "test1_aci_asr.csv",
+      "size_bytes": 195519,
+      "format": "csv",
+      "rows": 2101,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test1_aci_asr_metadata.csv",
+      "size_bytes": 1404,
+      "format": "csv",
+      "rows": 22,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 20,
+        "patient_age": 5,
+        "patient_firstname": 2,
+        "patient_familyname": 5,
+        "2nd_complaints": 13
+      }
+    },
+    {
+      "file": "test1_aci_asrcorr.csv",
+      "size_bytes": 195520,
+      "format": "csv",
+      "rows": 2101,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test1_aci_asrcorr_metadata.csv",
+      "size_bytes": 1404,
+      "format": "csv",
+      "rows": 22,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 20,
+        "patient_age": 5,
+        "patient_firstname": 2,
+        "patient_familyname": 5,
+        "2nd_complaints": 13
+      }
+    },
+    {
+      "file": "test1_virtscribe_asr.csv",
+      "size_bytes": 73878,
+      "format": "csv",
+      "rows": 461,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test1_virtscribe_asr_metadata.csv",
+      "size_bytes": 736,
+      "format": "csv",
+      "rows": 8,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 4
+      }
+    },
+    {
+      "file": "test1_virtscribe_humantrans.csv",
+      "size_bytes": 76369,
+      "format": "csv",
+      "rows": 901,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test1_virtscribe_humantrans_metadata.csv",
+      "size_bytes": 736,
+      "format": "csv",
+      "rows": 8,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 4
+      }
+    },
+    {
+      "file": "test2_aci_asr.csv",
+      "size_bytes": 213724,
+      "format": "csv",
+      "rows": 2198,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test2_aci_asr_metadata.csv",
+      "size_bytes": 1524,
+      "format": "csv",
+      "rows": 22,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 22,
+        "patient_age": 5,
+        "patient_familyname": 9,
+        "2nd_complaints": 14
+      }
+    },
+    {
+      "file": "test2_aci_asrcorr.csv",
+      "size_bytes": 213709,
+      "format": "csv",
+      "rows": 2198,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test2_aci_asrcorr_metadata.csv",
+      "size_bytes": 1524,
+      "format": "csv",
+      "rows": 22,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 22,
+        "patient_age": 5,
+        "patient_familyname": 9,
+        "2nd_complaints": 14
+      }
+    },
+    {
+      "file": "test2_virtscribe_asr.csv",
+      "size_bytes": 90195,
+      "format": "csv",
+      "rows": 427,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test2_virtscribe_asr_metadata.csv",
+      "size_bytes": 771,
+      "format": "csv",
+      "rows": 8,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 7
+      }
+    },
+    {
+      "file": "test2_virtscribe_humantrans.csv",
+      "size_bytes": 93943,
+      "format": "csv",
+      "rows": 1000,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test2_virtscribe_humantrans_metadata.csv",
+      "size_bytes": 771,
+      "format": "csv",
+      "rows": 8,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 7
+      }
+    },
+    {
+      "file": "test3_aci_asr.csv",
+      "size_bytes": 214950,
+      "format": "csv",
+      "rows": 2375,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "test3_aci_asr_metadata.csv",
+      "size_bytes": 1502,
+      "format": "csv",
+      "rows": 22,
+      "columns": [
+        "dataset",
+        "id",
+        "doctor_name",
+        "patient_gender",
+        "patient_age",
+        "patient_firstname",
+        "patient_familyname",
+        "cc",
+        "2nd_complaints"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "doctor_name": 22,
+        "patient_gender": 1,
+        "patient_age": 8,
+        "patient_familyname": 11,
+        "2nd_complaints": 11
+      }
+    },
+    {
+      "file": "test3_aci_asrcorr.csv",
+      "size_bytes": 214944,
+      "format": "csv",
+      "rows": 2375,
+      "columns": [
+        "dataset",
+        "id",
+        "dialogue",
+        "note"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 38415
+}

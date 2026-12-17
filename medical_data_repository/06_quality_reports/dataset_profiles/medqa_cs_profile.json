@@ -1,0 +1,122 @@
+{
+  "dataset_id": "medqa_cs",
+  "canonical_name": "MedQA-CS",
+  "license": "cc-by-nc-4.0",
+  "data_origin": "SIMULATED_PATIENT",
+  "total_extracted_files": 21,
+  "total_extracted_bytes": 47754116,
+  "file_extension_counts": {
+    "no_ext": 3,
+    "json": 6,
+    "md": 4,
+    "py": 3,
+    "txt": 1,
+    "tag": 1,
+    "metadata": 3
+  },
+  "profiled_data_files": [
+    {
+      "file": "med-exam.json",
+      "size_bytes": 19744315,
+      "format": "json",
+      "rows": 1667,
+      "columns": [
+        "case_id",
+        "conversation_turn_id",
+        "input",
+        "output",
+        "prompt",
+        "section",
+        "unique_id"
+      ]
+    },
+    {
+      "file": "med-student.json",
+      "size_bytes": 13965170,
+      "format": "json",
+      "rows": 1667,
+      "columns": [
+        "case_id",
+        "conversation_turn_id",
+        "ground_truth_output",
+        "input",
+        "output",
+        "prompt",
+        "section",
+        "unique_id"
+      ]
+    },
+    {
+      "file": "exam_croissant.json",
+      "size_bytes": 3511,
+      "format": "json",
+      "rows": 12,
+      "top_keys": [
+        "@context",
+        "@type",
+        "distribution",
+        "recordSet",
+        "conformsTo",
+        "name",
+        "description",
+        "alternateName",
+        "creator",
+        "keywords",
+        "license",
+        "url"
+      ]
+    },
+    {
+      "file": "student_croissant.json",
+      "size_bytes": 3832,
+      "format": "json",
+      "rows": 12,
+      "top_keys": [
+        "@context",
+        "@type",
+        "distribution",
+        "recordSet",
+        "conformsTo",
+        "name",
+        "description",
+        "alternateName",
+        "creator",
+        "keywords",
+        "license",
+        "url"
+      ]
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 1660,
+      "format": "txt"
+    },
+    {
+      "file": "aee9bbaed30509805d16dd1b676afa4aa638a845.json",
+      "size_bytes": 553,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "med-student.json",
+      "size_bytes": 13965170,
+      "format": "json",
+      "rows": 1667,
+      "columns": [
+        "case_id",
+        "conversation_turn_id",
+        "ground_truth_output",
+        "input",
+        "output",
+        "prompt",
+        "section",
+        "unique_id"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 5027
+}

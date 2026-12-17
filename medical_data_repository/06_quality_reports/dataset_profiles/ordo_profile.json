@@ -1,0 +1,19 @@
+{
+  "dataset_id": "ordo",
+  "canonical_name": "Orphanet Rare Disease Ontology (ORDO)",
+  "license": "NOT_REPORTED",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 1,
+  "total_extracted_bytes": 52467529,
+  "file_extension_counts": {
+    "owl": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "ORDO_en_4.9.owl",
+      "size_bytes": 52467529,
+      "format": "owl"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

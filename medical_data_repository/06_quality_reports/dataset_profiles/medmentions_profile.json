@@ -1,0 +1,70 @@
+{
+  "dataset_id": "medmentions",
+  "canonical_name": "MedMentions",
+  "license": "NOT_REPORTED",
+  "data_origin": "LITERATURE_MINED",
+  "total_extracted_files": 11,
+  "total_extracted_bytes": 39637438,
+  "file_extension_counts": {
+    "no_ext": 1,
+    "txt": 6,
+    "md": 3,
+    "xlsx": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "corpus_pubtator.txt",
+      "size_bytes": 22498009,
+      "format": "txt"
+    },
+    {
+      "file": "corpus_pubtator_pmids_all.txt",
+      "size_bytes": 43920,
+      "format": "txt"
+    },
+    {
+      "file": "corpus_pubtator_pmids_dev.txt",
+      "size_bytes": 8780,
+      "format": "txt"
+    },
+    {
+      "file": "corpus_pubtator_pmids_test.txt",
+      "size_bytes": 8790,
+      "format": "txt"
+    },
+    {
+      "file": "corpus_pubtator_pmids_trng.txt",
+      "size_bytes": 26350,
+      "format": "txt"
+    },
+    {
+      "file": "TypeMentionStats.xlsx",
+      "size_bytes": 26499,
+      "format": "xlsx",
+      "rows": 137,
+      "columns": [
+        "Nbr Semantic Types",
+        "Unnamed: 1",
+        128,
+        "Unnamed: 3",
+        "Unnamed: 4",
+        "Unnamed: 5",
+        "Unnamed: 6",
+        "Unnamed: 7",
+        "Unnamed: 8",
+        "Unnamed: 9",
+        "Unnamed: 10",
+        "Unnamed: 11",
+        "Unnamed: 12",
+        "Unnamed: 13"
+      ],
+      "num_columns": 14
+    },
+    {
+      "file": "corpus_pubtator.txt",
+      "size_bytes": 17012359,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 137
+}

@@ -1,0 +1,189 @@
+{
+  "dataset_id": "symcat_sd_90",
+  "canonical_name": "SymCAT-SD-90",
+  "license": "NOT_REPORTED",
+  "data_origin": "SYNTHETIC_PROBABILISTIC",
+  "total_extracted_files": 515,
+  "total_extracted_bytes": 31853714,
+  "file_extension_counts": {
+    "no_ext": 3,
+    "py": 99,
+    "p": 105,
+    "txt": 58,
+    "json": 2,
+    "png": 1,
+    "md": 3,
+    "pyc": 235,
+    "pickle": 1,
+    "sh": 2,
+    "pdf": 5,
+    "laptop-i5i6v4gh": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "action_mat_dxy.txt",
+      "size_bytes": 20784,
+      "format": "txt"
+    },
+    {
+      "file": "dia_acts_dxy.txt",
+      "size_bytes": 57,
+      "format": "txt"
+    },
+    {
+      "file": "dise_sym_num_dict_dxy.txt",
+      "size_bytes": 2117,
+      "format": "txt"
+    },
+    {
+      "file": "dise_sym_pro_dxy.txt",
+      "size_bytes": 1850,
+      "format": "txt"
+    },
+    {
+      "file": "diseases_dxy.txt",
+      "size_bytes": 79,
+      "format": "txt"
+    },
+    {
+      "file": "dxy_dialog_data_dialog_v2.txt",
+      "size_bytes": 673127,
+      "format": "txt"
+    },
+    {
+      "file": "goal_dict_original_dxy.txt",
+      "size_bytes": 248368,
+      "format": "txt"
+    },
+    {
+      "file": "req_dise_sym_dict_dxy.txt",
+      "size_bytes": 698,
+      "format": "txt"
+    },
+    {
+      "file": "slot_set_dxy.txt",
+      "size_bytes": 511,
+      "format": "txt"
+    },
+    {
+      "file": "sym_dise_pro_dxy.txt",
+      "size_bytes": 1886,
+      "format": "txt"
+    },
+    {
+      "file": "sym_prio_dxy.txt",
+      "size_bytes": 370,
+      "format": "txt"
+    },
+    {
+      "file": "symptoms_dxy.txt",
+      "size_bytes": 425,
+      "format": "txt"
+    },
+    {
+      "file": "test_goal_dict_dxy.txt",
+      "size_bytes": 24471,
+      "format": "txt"
+    },
+    {
+      "file": "train_goal_dict_dxy.txt",
+      "size_bytes": 99698,
+      "format": "txt"
+    },
+    {
+      "file": "action_mat_dxy.txt",
+      "size_bytes": 1153834,
+      "format": "txt"
+    },
+    {
+      "file": "dia_acts_dxy.txt",
+      "size_bytes": 57,
+      "format": "txt"
+    },
+    {
+      "file": "dise_sym_num_dict_dxy.txt",
+      "size_bytes": 0,
+      "format": "txt"
+    },
+    {
+      "file": "dise_sym_pro_dxy.txt",
+      "size_bytes": 215550,
+      "format": "txt"
+    },
+    {
+      "file": "diseases_dxy.txt",
+      "size_bytes": 1747,
+      "format": "txt"
+    },
+    {
+      "file": "goal_dict_original_dxy.txt",
+      "size_bytes": 0,
+      "format": "txt"
+    },
+    {
+      "file": "slot_set_dxy.txt",
+      "size_bytes": 6719,
+      "format": "txt"
+    },
+    {
+      "file": "sym_dise_pro_dxy.txt",
+      "size_bytes": 215726,
+      "format": "txt"
+    },
+    {
+      "file": "sym_prio_dxy.txt",
+      "size_bytes": 2395,
+      "format": "txt"
+    },
+    {
+      "file": "symptoms_dxy.txt",
+      "size_bytes": 4961,
+      "format": "txt"
+    },
+    {
+      "file": "test_goal_dict_dxy.txt",
+      "size_bytes": 0,
+      "format": "txt"
+    },
+    {
+      "file": "README.txt",
+      "size_bytes": 1487,
+      "format": "txt"
+    },
+    {
+      "file": "test_set.json",
+      "size_bytes": 253112,
+      "format": "json",
+      "rows": 811,
+      "columns": [
+        "exp_sxs",
+        "imp_sxs",
+        "label",
+        "pid"
+      ]
+    },
+    {
+      "file": "train_set.json",
+      "size_bytes": 1032325,
+      "format": "json",
+      "rows": 3305,
+      "columns": [
+        "exp_sxs",
+        "imp_sxs",
+        "label",
+        "pid"
+      ]
+    },
+    {
+      "file": "action_mat_dxy.txt",
+      "size_bytes": 353034,
+      "format": "txt"
+    },
+    {
+      "file": "dia_acts_dxy.txt",
+      "size_bytes": 57,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 4116
+}

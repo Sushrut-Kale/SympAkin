@@ -1,0 +1,105 @@
+{
+  "dataset_id": "medmcqa",
+  "canonical_name": "MedMCQA",
+  "license": "apache-2.0",
+  "data_origin": "CLINICIAN_AUTHORED",
+  "total_extracted_files": 27,
+  "total_extracted_bytes": 89095930,
+  "file_extension_counts": {
+    "no_ext": 3,
+    "py": 5,
+    "png": 1,
+    "pdf": 1,
+    "txt": 2,
+    "md": 3,
+    "ipynb": 1,
+    "sh": 1,
+    "tag": 1,
+    "metadata": 5,
+    "json": 1,
+    "parquet": 3
+  },
+  "profiled_data_files": [
+    {
+      "file": "readme.txt",
+      "size_bytes": 3,
+      "format": "txt"
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 109,
+      "format": "txt"
+    },
+    {
+      "file": "91c6572c454088bf71b679ad90aa8dffcd0d5868.json",
+      "size_bytes": 1219,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "test-00000-of-00001.parquet",
+      "size_bytes": 936358,
+      "format": "parquet",
+      "rows": 6150,
+      "columns": [
+        "id",
+        "question",
+        "opa",
+        "opb",
+        "opc",
+        "opd",
+        "cop",
+        "choice_type",
+        "exp",
+        "subject_name",
+        "topic_name"
+      ],
+      "num_columns": 11
+    },
+    {
+      "file": "train-00000-of-00001.parquet",
+      "size_bytes": 85899025,
+      "format": "parquet",
+      "rows": 182822,
+      "columns": [
+        "id",
+        "question",
+        "opa",
+        "opb",
+        "opc",
+        "opd",
+        "cop",
+        "choice_type",
+        "exp",
+        "subject_name",
+        "topic_name"
+      ],
+      "num_columns": 11
+    },
+    {
+      "file": "validation-00000-of-00001.parquet",
+      "size_bytes": 1476104,
+      "format": "parquet",
+      "rows": 4183,
+      "columns": [
+        "id",
+        "question",
+        "opa",
+        "opb",
+        "opc",
+        "opd",
+        "cop",
+        "choice_type",
+        "exp",
+        "subject_name",
+        "topic_name"
+      ],
+      "num_columns": 11
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 193157
+}

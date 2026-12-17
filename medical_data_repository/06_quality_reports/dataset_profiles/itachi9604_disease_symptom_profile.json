@@ -1,0 +1,101 @@
+{
+  "dataset_id": "itachi9604_disease_symptom",
+  "canonical_name": "Disease Symptom Description Dataset",
+  "license": "CC BY-SA 4.0 on Kaggle; GPL-3.0 on GitHub",
+  "data_origin": "UNKNOWN",
+  "total_extracted_files": 6,
+  "total_extracted_bytes": 685143,
+  "file_extension_counts": {
+    "no_ext": 1,
+    "md": 1,
+    "csv": 4
+  },
+  "profiled_data_files": [
+    {
+      "file": "dataset.csv",
+      "size_bytes": 632202,
+      "format": "csv",
+      "rows": 4920,
+      "columns": [
+        "Disease",
+        "Symptom_1",
+        "Symptom_2",
+        "Symptom_3",
+        "Symptom_4",
+        "Symptom_5",
+        "Symptom_6",
+        "Symptom_7",
+        "Symptom_8",
+        "Symptom_9",
+        "Symptom_10",
+        "Symptom_11",
+        "Symptom_12",
+        "Symptom_13",
+        "Symptom_14",
+        "Symptom_15",
+        "Symptom_16",
+        "Symptom_17"
+      ],
+      "num_columns": 18,
+      "null_counts_sample": {
+        "Symptom_4": 348,
+        "Symptom_5": 1206,
+        "Symptom_6": 1986,
+        "Symptom_7": 2652,
+        "Symptom_8": 2976,
+        "Symptom_9": 3228,
+        "Symptom_10": 3408,
+        "Symptom_11": 3726,
+        "Symptom_12": 4176,
+        "Symptom_13": 4416,
+        "Symptom_14": 4614,
+        "Symptom_15": 4680,
+        "Symptom_16": 4728,
+        "Symptom_17": 4848
+      }
+    },
+    {
+      "file": "Symptom-severity.csv",
+      "size_bytes": 2332,
+      "format": "csv",
+      "rows": 133,
+      "columns": [
+        "Symptom",
+        "weight"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "symptom_Description.csv",
+      "size_bytes": 11025,
+      "format": "csv",
+      "rows": 41,
+      "columns": [
+        "Disease",
+        "Description"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "symptom_precaution.csv",
+      "size_bytes": 3488,
+      "format": "csv",
+      "rows": 41,
+      "columns": [
+        "Disease",
+        "Precaution_1",
+        "Precaution_2",
+        "Precaution_3",
+        "Precaution_4"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {
+        "Precaution_3": 1,
+        "Precaution_4": 1
+      }
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 5135
+}

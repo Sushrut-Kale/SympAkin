@@ -1,0 +1,30 @@
+{
+  "dataset_id": "synapse_csympdata",
+  "canonical_name": "SYNAPSE / CSympData",
+  "license": "NOT_REPORTED",
+  "data_origin": "CLINICIAN_AUTHORED",
+  "total_extracted_files": 1,
+  "total_extracted_bytes": 20745068,
+  "file_extension_counts": {
+    "csv": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "SYNAPSE_An Expert Annotated Dataset of Patient symptoms and Demographics.csv",
+      "size_bytes": 20745068,
+      "format": "csv",
+      "rows": 130637,
+      "columns": [
+        "Symptoms",
+        "Gender",
+        "Age",
+        "Duration",
+        "Severity",
+        "Final Recommendation"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 130637
+}

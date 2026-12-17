@@ -1,0 +1,105 @@
+{
+  "dataset_id": "mediq",
+  "canonical_name": "MediQ",
+  "license": "cc-by-4.0",
+  "data_origin": "SIMULATED_PATIENT",
+  "total_extracted_files": 27,
+  "total_extracted_bytes": 8530187,
+  "file_extension_counts": {
+    "no_ext": 4,
+    "jsonl": 4,
+    "yml": 1,
+    "md": 2,
+    "py": 10,
+    "tag": 1,
+    "metadata": 4,
+    "json": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "all_craft_md.jsonl",
+      "size_bytes": 245619,
+      "format": "jsonl",
+      "rows": 140,
+      "columns": [
+        "answer",
+        "answer_idx",
+        "context",
+        "facts",
+        "id",
+        "options",
+        "patient",
+        "question"
+      ],
+      "num_columns": 8
+    },
+    {
+      "file": "all_dev_good.jsonl",
+      "size_bytes": 2587094,
+      "format": "jsonl",
+      "rows": 1272,
+      "columns": [
+        "answer",
+        "answer_idx",
+        "context",
+        "context_len",
+        "explanation",
+        "facts",
+        "id",
+        "options",
+        "patient",
+        "question"
+      ],
+      "num_columns": 10
+    },
+    {
+      "file": "601b49a01d44d44afabf8893d47a8bb5ab0f1735.json",
+      "size_bytes": 478,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "medqa_dev_convo.jsonl",
+      "size_bytes": 3382911,
+      "format": "jsonl",
+      "rows": 1272,
+      "columns": [
+        "answer",
+        "answer_idx",
+        "atomic_facts",
+        "context",
+        "context_len",
+        "explanation",
+        "facts_old",
+        "id",
+        "options",
+        "patient",
+        "question"
+      ],
+      "num_columns": 11
+    },
+    {
+      "file": "medqa_test_convo.jsonl",
+      "size_bytes": 2185456,
+      "format": "jsonl",
+      "rows": 1273,
+      "columns": [
+        "answer",
+        "answer_idx",
+        "atomic_facts",
+        "context",
+        "context_len",
+        "explanation",
+        "id",
+        "options",
+        "question"
+      ],
+      "num_columns": 9
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 3959
+}

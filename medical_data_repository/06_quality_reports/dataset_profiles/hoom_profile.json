@@ -1,0 +1,19 @@
+{
+  "dataset_id": "hoom",
+  "canonical_name": "HOOM",
+  "license": "CC BY 4.0",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 1,
+  "total_extracted_bytes": 36934372,
+  "file_extension_counts": {
+    "owl": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "hoom_orphanet_3.1.owl",
+      "size_bytes": 36934372,
+      "format": "owl"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

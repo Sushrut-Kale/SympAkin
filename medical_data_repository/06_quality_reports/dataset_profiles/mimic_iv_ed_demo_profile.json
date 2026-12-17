@@ -1,0 +1,163 @@
+{
+  "dataset_id": "mimic_iv_ed_demo",
+  "canonical_name": "MIMIC-IV-ED Demo",
+  "license": "ODbL 1.0",
+  "data_origin": "REAL_CLINICAL",
+  "total_extracted_files": 8,
+  "total_extracted_bytes": 582181,
+  "file_extension_counts": {
+    "csv": 6,
+    "txt": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "diagnosis.csv",
+      "size_bytes": 32257,
+      "format": "csv",
+      "rows": 545,
+      "columns": [
+        "subject_id",
+        "stay_id",
+        "seq_num",
+        "icd_code",
+        "icd_version",
+        "icd_title"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "edstays.csv",
+      "size_bytes": 21401,
+      "format": "csv",
+      "rows": 222,
+      "columns": [
+        "subject_id",
+        "hadm_id",
+        "stay_id",
+        "intime",
+        "outtime",
+        "gender",
+        "race",
+        "arrival_transport",
+        "disposition"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "hadm_id": 50
+      }
+    },
+    {
+      "file": "LICENSE.txt",
+      "size_bytes": 25815,
+      "format": "txt"
+    },
+    {
+      "file": "medrecon.csv",
+      "size_bytes": 350275,
+      "format": "csv",
+      "rows": 2764,
+      "columns": [
+        "subject_id",
+        "stay_id",
+        "charttime",
+        "name",
+        "gsn",
+        "ndc",
+        "etc_rn",
+        "etccode",
+        "etcdescription"
+      ],
+      "num_columns": 9,
+      "null_counts_sample": {
+        "etccode": 4,
+        "etcdescription": 4
+      }
+    },
+    {
+      "file": "pyxis.csv",
+      "size_bytes": 75360,
+      "format": "csv",
+      "rows": 1082,
+      "columns": [
+        "subject_id",
+        "stay_id",
+        "charttime",
+        "med_rn",
+        "name",
+        "gsn_rn",
+        "gsn"
+      ],
+      "num_columns": 7,
+      "null_counts_sample": {
+        "gsn": 32
+      }
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "size_bytes": 577,
+      "format": "txt"
+    },
+    {
+      "file": "triage.csv",
+      "size_bytes": 13366,
+      "format": "csv",
+      "rows": 222,
+      "columns": [
+        "subject_id",
+        "stay_id",
+        "temperature",
+        "heartrate",
+        "resprate",
+        "o2sat",
+        "sbp",
+        "dbp",
+        "pain",
+        "acuity",
+        "chiefcomplaint"
+      ],
+      "num_columns": 11,
+      "null_counts_sample": {
+        "temperature": 26,
+        "heartrate": 24,
+        "resprate": 23,
+        "o2sat": 24,
+        "sbp": 23,
+        "dbp": 23,
+        "pain": 21,
+        "acuity": 15
+      }
+    },
+    {
+      "file": "vitalsign.csv",
+      "size_bytes": 63130,
+      "format": "csv",
+      "rows": 1038,
+      "columns": [
+        "subject_id",
+        "stay_id",
+        "charttime",
+        "temperature",
+        "heartrate",
+        "resprate",
+        "o2sat",
+        "sbp",
+        "dbp",
+        "rhythm",
+        "pain"
+      ],
+      "num_columns": 11,
+      "null_counts_sample": {
+        "temperature": 459,
+        "heartrate": 30,
+        "resprate": 48,
+        "o2sat": 67,
+        "sbp": 40,
+        "dbp": 40,
+        "rhythm": 1005,
+        "pain": 302
+      }
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 5873
+}

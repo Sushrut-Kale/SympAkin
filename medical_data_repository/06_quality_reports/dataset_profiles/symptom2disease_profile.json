@@ -1,0 +1,55 @@
+{
+  "dataset_id": "symptom2disease",
+  "canonical_name": "Symptom2Disease",
+  "license": "apache-2.0",
+  "data_origin": "UNKNOWN",
+  "total_extracted_files": 10,
+  "total_extracted_bytes": 463078,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 3,
+    "json": 1,
+    "md": 1,
+    "csv": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "dfad7ade7c0c192c08ae84e01d1c10d7dafe680b.json",
+      "size_bytes": 358,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "Symptom2Disease.csv",
+      "size_bytes": 229852,
+      "format": "csv",
+      "rows": 1200,
+      "columns": [
+        "Unnamed: 0",
+        "label",
+        "text"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "Symptom2Disease.csv",
+      "size_bytes": 229852,
+      "format": "csv",
+      "rows": 1200,
+      "columns": [
+        "Unnamed: 0",
+        "label",
+        "text"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 2402
+}

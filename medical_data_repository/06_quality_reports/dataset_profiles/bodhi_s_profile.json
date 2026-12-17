@@ -1,0 +1,395 @@
+{
+  "dataset_id": "bodhi_s",
+  "canonical_name": "BODHI-S",
+  "license": "CC BY-NC 4.0",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 38,
+  "total_extracted_bytes": 25598106,
+  "file_extension_counts": {
+    "csv": 15,
+    "jsonl": 6,
+    "cypher": 2,
+    "pt": 2,
+    "ttl": 2,
+    "no_ext": 3,
+    "md": 2,
+    "tag": 1,
+    "metadata": 4,
+    "json": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "edges_child_of.csv",
+      "size_bytes": 142829,
+      "format": "csv",
+      "rows": 1768,
+      "columns": [
+        "child_snomed_id",
+        "child_name",
+        "child_level",
+        "parent_snomed_id",
+        "parent_name",
+        "parent_level"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {
+        "child_name": 20,
+        "parent_name": 78
+      }
+    },
+    {
+      "file": "edges_impacts.csv",
+      "size_bytes": 16187,
+      "format": "csv",
+      "rows": 808,
+      "columns": [
+        "loinc_id",
+        "concept_snomed_id"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "edges_monitored_by.csv",
+      "size_bytes": 3697,
+      "format": "csv",
+      "rows": 82,
+      "columns": [
+        "concept_snomed_id",
+        "loinc_id",
+        "vital_expiry_value",
+        "category_threshold",
+        "polarity",
+        "exclusivity"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "edges_treated_by.csv",
+      "size_bytes": 46298,
+      "format": "csv",
+      "rows": 908,
+      "columns": [
+        "concept_snomed_id",
+        "drug_hash",
+        "exclusivity",
+        "exclusivity_male",
+        "exclusivity_female",
+        "form_exclusivity"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {
+        "exclusivity": 69,
+        "exclusivity_male": 871,
+        "exclusivity_female": 865,
+        "form_exclusivity": 884
+      }
+    },
+    {
+      "file": "nodes_concept.csv",
+      "size_bytes": 501776,
+      "format": "csv",
+      "rows": 2471,
+      "columns": [
+        "snomed_id",
+        "name",
+        "display_name",
+        "synonyms",
+        "level_concept",
+        "type_concept",
+        "type_information",
+        "active"
+      ],
+      "num_columns": 8,
+      "null_counts_sample": {
+        "name": 35,
+        "synonyms": 35,
+        "level_concept": 265,
+        "type_information": 1,
+        "active": 2471
+      }
+    },
+    {
+      "file": "nodes_drug.csv",
+      "size_bytes": 58172,
+      "format": "csv",
+      "rows": 1186,
+      "columns": [
+        "hash",
+        "name",
+        "therapeutic_class"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {
+        "therapeutic_class": 1186
+      }
+    },
+    {
+      "file": "nodes_lab_investigation.csv",
+      "size_bytes": 60180,
+      "format": "csv",
+      "rows": 812,
+      "columns": [
+        "loinc_id",
+        "name",
+        "display_name",
+        "system_map",
+        "timespan_problem",
+        "impact_problem"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {
+        "name": 751,
+        "system_map": 4,
+        "impact_problem": 1
+      }
+    },
+    {
+      "file": "nl_facts.jsonl",
+      "size_bytes": 343747,
+      "format": "jsonl",
+      "rows": 3566,
+      "columns": [
+        "text"
+      ],
+      "num_columns": 1
+    },
+    {
+      "file": "triples.jsonl",
+      "size_bytes": 532161,
+      "format": "jsonl",
+      "rows": 3566,
+      "columns": [
+        "head",
+        "head_type",
+        "properties",
+        "relation",
+        "tail",
+        "tail_type"
+      ],
+      "num_columns": 6
+    },
+    {
+      "file": "edges_has_prerequisite.csv",
+      "size_bytes": 2118,
+      "format": "csv",
+      "rows": 53,
+      "columns": [
+        "condition_snomed_id_src",
+        "condition_snomed_id_dst",
+        "relation_strength",
+        "relation_polarity"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "edges_is_influenced_by.csv",
+      "size_bytes": 36027,
+      "format": "csv",
+      "rows": 1020,
+      "columns": [
+        "condition_snomed_id_src",
+        "condition_snomed_id_dst",
+        "relation_strength",
+        "relation_polarity"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "edges_present_in.csv",
+      "size_bytes": 625417,
+      "format": "csv",
+      "rows": 10352,
+      "columns": [
+        "symptom_uuid",
+        "condition_snomed_id",
+        "likelihood_symptom_given_condition",
+        "likelihood_condition_given_symptom",
+        "strong_predictor"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {
+        "strong_predictor": 4196
+      }
+    },
+    {
+      "file": "edges_related_to.csv",
+      "size_bytes": 23159,
+      "format": "csv",
+      "rows": 221,
+      "columns": [
+        "src_type",
+        "src_id",
+        "dst_type",
+        "dst_id",
+        "relation_strength",
+        "relation_polarity",
+        "relation_type"
+      ],
+      "num_columns": 7,
+      "null_counts_sample": {
+        "relation_strength": 221,
+        "relation_polarity": 221
+      }
+    },
+    {
+      "file": "edges_treated_by.csv",
+      "size_bytes": 32156,
+      "format": "csv",
+      "rows": 1558,
+      "columns": [
+        "condition_snomed_id",
+        "speciality_id",
+        "weight"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "nodes_condition.csv",
+      "size_bytes": 84070,
+      "format": "csv",
+      "rows": 779,
+      "columns": [
+        "snomed_id",
+        "name",
+        "concept_type",
+        "type_condition",
+        "triage_level",
+        "overall_likelihood",
+        "likelihood_male",
+        "likelihood_female",
+        "likelihood_age_0_1",
+        "likelihood_age_1_5",
+        "likelihood_age_6_12",
+        "likelihood_age_13_18",
+        "likelihood_age_19_30",
+        "likelihood_age_30_45",
+        "likelihood_age_45_60",
+        "likelihood_age_60_plus"
+      ],
+      "num_columns": 16,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "nodes_speciality.csv",
+      "size_bytes": 763,
+      "format": "csv",
+      "rows": 39,
+      "columns": [
+        "id",
+        "name"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "nodes_symptom.csv",
+      "size_bytes": 594297,
+      "format": "csv",
+      "rows": 4037,
+      "columns": [
+        "uuid",
+        "snomed_id",
+        "root_snomed_id",
+        "root_snomed_name",
+        "name",
+        "triage_level",
+        "relevance_male",
+        "relevance_female",
+        "relation1_type",
+        "child1_name",
+        "grouping1_selection_type",
+        "relation2_type",
+        "child2_name",
+        "grouping2_selection_type",
+        "relation3_type",
+        "child3_name",
+        "grouping3_selection_type"
+      ],
+      "num_columns": 17,
+      "null_counts_sample": {
+        "snomed_id": 3447,
+        "root_snomed_id": 1,
+        "root_snomed_name": 1,
+        "name": 1,
+        "triage_level": 1,
+        "relevance_male": 4037,
+        "relevance_female": 4037,
+        "relation1_type": 591,
+        "child1_name": 591,
+        "grouping1_selection_type": 591,
+        "relation2_type": 3837,
+        "child2_name": 3837,
+        "grouping2_selection_type": 4037,
+        "relation3_type": 4010,
+        "child3_name": 4010,
+        "grouping3_selection_type": 4037
+      }
+    },
+    {
+      "file": "nl_facts.jsonl",
+      "size_bytes": 1383609,
+      "format": "jsonl",
+      "rows": 13204,
+      "columns": [
+        "text"
+      ],
+      "num_columns": 1
+    },
+    {
+      "file": "triples.jsonl",
+      "size_bytes": 3186921,
+      "format": "jsonl",
+      "rows": 13204,
+      "columns": [
+        "head",
+        "head_type",
+        "properties",
+        "relation",
+        "tail",
+        "tail_type"
+      ],
+      "num_columns": 6
+    },
+    {
+      "file": "011051962d5a3a025db7420b1f029f2c84078d69.json",
+      "size_bytes": 473,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "nl_facts.jsonl",
+      "size_bytes": 1370405,
+      "format": "jsonl",
+      "rows": 13204,
+      "columns": [
+        "text"
+      ],
+      "num_columns": 1
+    },
+    {
+      "file": "triples.jsonl",
+      "size_bytes": 3174110,
+      "format": "jsonl",
+      "rows": 13204,
+      "columns": [
+        "head",
+        "head_type",
+        "properties",
+        "relation",
+        "tail",
+        "tail_type"
+      ],
+      "num_columns": 6
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 86044
+}

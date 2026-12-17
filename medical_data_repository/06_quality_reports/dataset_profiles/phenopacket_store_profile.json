@@ -1,0 +1,441 @@
+{
+  "dataset_id": "phenopacket_store",
+  "canonical_name": "Phenopacket Store",
+  "license": "BSD-3",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 12366,
+  "total_extracted_bytes": 170024132,
+  "file_extension_counts": {
+    "yml": 3,
+    "no_ext": 4,
+    "ipynb": 5,
+    "xlsx": 3,
+    "md": 6,
+    "png": 1,
+    "txt": 1,
+    "json": 12343
+  },
+  "profiled_data_files": [
+    {
+      "file": "template.xlsx",
+      "size_bytes": 9167,
+      "format": "xlsx",
+      "rows": 1,
+      "columns": [
+        "PMID",
+        "title",
+        "individual_id",
+        "comment",
+        "disease_id",
+        "disease_label",
+        "transcript",
+        "allele_1",
+        "allele_2",
+        "variant.comment",
+        "age_of_onset",
+        "age_at_last_encounter",
+        "sex",
+        "HPO"
+      ],
+      "num_columns": 14
+    },
+    {
+      "file": "grossfield2004_supplement.txt",
+      "size_bytes": 33373,
+      "format": "txt"
+    },
+    {
+      "file": "PMID_15266616_100.json",
+      "size_bytes": 11400,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_101.json",
+      "size_bytes": 11152,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_102.json",
+      "size_bytes": 11328,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_103.json",
+      "size_bytes": 11103,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_104.json",
+      "size_bytes": 11345,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_105.json",
+      "size_bytes": 10928,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_106.json",
+      "size_bytes": 11202,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_107.json",
+      "size_bytes": 11302,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_108.json",
+      "size_bytes": 11126,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_110.json",
+      "size_bytes": 11228,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_112.json",
+      "size_bytes": 11224,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_113.json",
+      "size_bytes": 10916,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_114.json",
+      "size_bytes": 10996,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_116.json",
+      "size_bytes": 11051,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_117.json",
+      "size_bytes": 11103,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_118.json",
+      "size_bytes": 11203,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_119.json",
+      "size_bytes": 11178,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_120.json",
+      "size_bytes": 11151,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_122.json",
+      "size_bytes": 11151,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_126.json",
+      "size_bytes": 11328,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_127.json",
+      "size_bytes": 11278,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_128.json",
+      "size_bytes": 11295,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_129.json",
+      "size_bytes": 11226,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_130.json",
+      "size_bytes": 11353,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_131.json",
+      "size_bytes": 11453,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_136.json",
+      "size_bytes": 11403,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_137.json",
+      "size_bytes": 11003,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    },
+    {
+      "file": "PMID_15266616_138.json",
+      "size_bytes": 11028,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "id",
+        "subject",
+        "phenotypicFeatures",
+        "interpretations",
+        "diseases",
+        "metaData"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 169
+}

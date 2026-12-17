@@ -1,0 +1,167 @@
+{
+  "dataset_id": "semigran_triage",
+  "canonical_name": "Semigran triage vignettes",
+  "license": "NOT_REPORTED",
+  "data_origin": "CLINICIAN_AUTHORED",
+  "total_extracted_files": 48,
+  "total_extracted_bytes": 371822,
+  "file_extension_counts": {
+    "txt": 45,
+    "py": 1,
+    "csv": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "NEJM45_AcuteBronchitis.txt",
+      "size_bytes": 8814,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AcuteBronchitisResolved.txt",
+      "size_bytes": 7238,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AcuteConjunctivitis.txt",
+      "size_bytes": 8733,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AcuteLiverFailure.txt",
+      "size_bytes": 2248,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AcuteOtitisMedia.txt",
+      "size_bytes": 5820,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AcutePharyngitis.txt",
+      "size_bytes": 6620,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AcutePharyngitisStrep.txt",
+      "size_bytes": 5490,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AcutePharyngitisViral.txt",
+      "size_bytes": 7677,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AcuteSinusitis.txt",
+      "size_bytes": 8266,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AllergicRhinitis.txt",
+      "size_bytes": 7947,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_Appendicitis.txt",
+      "size_bytes": 3199,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_AsthmaExacerbation.txt",
+      "size_bytes": 4698,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_BackPain.txt",
+      "size_bytes": 9034,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_BackPainWithFootDrop.txt",
+      "size_bytes": 8166,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_BeeSting.txt",
+      "size_bytes": 5463,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_CandidalYeastInfection.txt",
+      "size_bytes": 7700,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_CankerSore.txt",
+      "size_bytes": 10330,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_Cellulitis.txt",
+      "size_bytes": 8204,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_Constipation.txt",
+      "size_bytes": 6346,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_COPDExacerbationMild.txt",
+      "size_bytes": 7914,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_COPDExacerbationSevere.txt",
+      "size_bytes": 5508,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_DeepVeinThrombosis.txt",
+      "size_bytes": 7386,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_Eczema.txt",
+      "size_bytes": 7247,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_HeartAttack.txt",
+      "size_bytes": 1732,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_HemolyticUremicSyndrome.txt",
+      "size_bytes": 7748,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_Influenza.txt",
+      "size_bytes": 8491,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_KidneyStones.txt",
+      "size_bytes": 6881,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_Malaria.txt",
+      "size_bytes": 6944,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_Meningitis.txt",
+      "size_bytes": 3059,
+      "format": "txt"
+    },
+    {
+      "file": "NEJM45_Mononucleosis.txt",
+      "size_bytes": 7100,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

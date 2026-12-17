@@ -1,0 +1,195 @@
+{
+  "dataset_id": "sider",
+  "canonical_name": "SIDER",
+  "license": "CUSTOM_LICENSE_FILE (LICENSE.md)",
+  "data_origin": "LITERATURE_MINED",
+  "total_extracted_files": 14,
+  "total_extracted_bytes": 100668799,
+  "file_extension_counts": {
+    "tsv": 9,
+    "no_ext": 1,
+    "txt": 1,
+    "md": 2,
+    "ipynb": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "meddra_all_indications.tsv",
+      "size_bytes": 2584040,
+      "format": "tsv",
+      "rows": 30834,
+      "columns": [
+        "CID100000085",
+        "C0015544",
+        "text_mention",
+        "Failure to Thrive",
+        "LLT",
+        "C0015544.1",
+        "Failure to thrive"
+      ],
+      "num_columns": 7,
+      "null_counts_sample": {
+        "LLT": 4,
+        "C0015544.1": 4
+      }
+    },
+    {
+      "file": "meddra_all_se.tsv",
+      "size_bytes": 19486644,
+      "format": "tsv",
+      "rows": 309848,
+      "columns": [
+        "CID100000085",
+        "CID000010917",
+        "C0000729",
+        "LLT",
+        "C0000729.1",
+        "Abdominal cramps"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {
+        "LLT": 14,
+        "C0000729.1": 14
+      }
+    },
+    {
+      "file": "meddra_freq.tsv",
+      "size_bytes": 23507946,
+      "format": "tsv",
+      "rows": 291631,
+      "columns": [
+        "CID100000085",
+        "CID000010917",
+        "C0000737",
+        "Unnamed: 3",
+        "21%",
+        "0.21",
+        "0.21.1",
+        "LLT",
+        "C0000737.1",
+        "Abdominal pain"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {
+        "Unnamed: 3": 4158,
+        "LLT": 4,
+        "C0000737.1": 4
+      }
+    },
+    {
+      "file": "indications.tsv",
+      "size_bytes": 1852880,
+      "format": "tsv",
+      "rows": 16528,
+      "columns": [
+        "drugbank_id",
+        "drugbank_name",
+        "pubchem_id",
+        "stitch_id_flat",
+        "umls_cui_from_label",
+        "method",
+        "concept_name",
+        "meddra_type",
+        "umls_cui_from_meddra",
+        "meddra_name"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "side-effect-terms.tsv",
+      "size_bytes": 171205,
+      "format": "tsv",
+      "rows": 5734,
+      "columns": [
+        "umls_cui_from_meddra",
+        "side_effect_name"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "side-effects.tsv",
+      "size_bytes": 7460642,
+      "format": "tsv",
+      "rows": 153663,
+      "columns": [
+        "drugbank_id",
+        "drugbank_name",
+        "umls_cui_from_meddra",
+        "side_effect_name"
+      ],
+      "num_columns": 4,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "meddra_all_indications.tsv",
+      "size_bytes": 2584040,
+      "format": "tsv",
+      "rows": 30834,
+      "columns": [
+        "CID100000085",
+        "C0015544",
+        "text_mention",
+        "Failure to Thrive",
+        "LLT",
+        "C0015544.1",
+        "Failure to thrive"
+      ],
+      "num_columns": 7,
+      "null_counts_sample": {
+        "LLT": 4,
+        "C0015544.1": 4
+      }
+    },
+    {
+      "file": "meddra_all_se.tsv",
+      "size_bytes": 19486644,
+      "format": "tsv",
+      "rows": 309848,
+      "columns": [
+        "CID100000085",
+        "CID000010917",
+        "C0000729",
+        "LLT",
+        "C0000729.1",
+        "Abdominal cramps"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {
+        "LLT": 14,
+        "C0000729.1": 14
+      }
+    },
+    {
+      "file": "meddra_freq.tsv",
+      "size_bytes": 23507946,
+      "format": "tsv",
+      "rows": 291631,
+      "columns": [
+        "CID100000085",
+        "CID000010917",
+        "C0000737",
+        "Unnamed: 3",
+        "21%",
+        "0.21",
+        "0.21.1",
+        "LLT",
+        "C0000737.1",
+        "Abdominal pain"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {
+        "Unnamed: 3": 4158,
+        "LLT": 4,
+        "C0000737.1": 4
+      }
+    },
+    {
+      "file": "README.txt",
+      "size_bytes": 2326,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 1440551
+}

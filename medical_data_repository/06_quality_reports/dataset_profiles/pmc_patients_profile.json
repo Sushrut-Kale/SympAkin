@@ -1,0 +1,54 @@
+{
+  "dataset_id": "pmc_patients",
+  "canonical_name": "PMC-Patients",
+  "license": "cc-by-nc-sa-4.0",
+  "data_origin": "LITERATURE_MINED",
+  "total_extracted_files": 11,
+  "total_extracted_bytes": 1382154954,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "tag": 1,
+    "metadata": 4,
+    "json": 2,
+    "csv": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "28d8836518f86d4f1e6358ea8ec09977023e5766.json",
+      "size_bytes": 870,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "format_version",
+        "files"
+      ]
+    },
+    {
+      "file": "PMC-Patients-V2.json",
+      "size_bytes": 837264372,
+      "format": "json"
+    },
+    {
+      "file": "PMC-Patients.csv",
+      "size_bytes": 544883095,
+      "format": "csv",
+      "rows": 167034,
+      "columns": [
+        "patient_id",
+        "patient_uid",
+        "PMID",
+        "file_path",
+        "title",
+        "patient",
+        "age",
+        "gender",
+        "relevant_articles",
+        "similar_patients"
+      ],
+      "num_columns": 10,
+      "null_counts_sample": {}
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 167036
+}

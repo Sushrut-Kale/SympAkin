@@ -1,0 +1,35 @@
+{
+  "dataset_id": "liveqa_medical",
+  "canonical_name": "LiveQA Medical",
+  "license": "NOT_REPORTED",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 4,
+  "total_extracted_bytes": 1009989,
+  "file_extension_counts": {
+    "txt": 2,
+    "xml": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "Readme.txt",
+      "size_bytes": 5729,
+      "format": "txt"
+    },
+    {
+      "file": "TREC-2017-LiveQA-Medical-qrels-NIST-692.txt",
+      "size_bytes": 473793,
+      "format": "txt"
+    },
+    {
+      "file": "TREC-2017-LiveQA-Medical-Test-Questions-w-summaries.xml",
+      "size_bytes": 269934,
+      "format": "xml"
+    },
+    {
+      "file": "TREC-2017-LiveQA-Medical-Test.xml",
+      "size_bytes": 260533,
+      "format": "xml"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_id": "openfda_drug_labels",
+  "canonical_name": "openFDA drug labels",
+  "license": "NOT_REPORTED",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 1,
+  "total_extracted_bytes": 603044,
+  "file_extension_counts": {
+    "json": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "download.json",
+      "size_bytes": 603044,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "meta",
+        "results"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 2
+}

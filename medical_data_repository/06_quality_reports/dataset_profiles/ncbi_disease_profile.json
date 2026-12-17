@@ -1,0 +1,195 @@
+{
+  "dataset_id": "ncbi_disease",
+  "canonical_name": "NCBI Disease Corpus",
+  "license": "unknown",
+  "data_origin": "LITERATURE_MINED",
+  "total_extracted_files": 1604,
+  "total_extracted_bytes": 24392151,
+  "file_extension_counts": {
+    "txt": 799,
+    "tsv": 3,
+    "crfsuite": 3,
+    "no_ext": 1,
+    "md": 1,
+    "ann": 793,
+    "py": 4
+  },
+  "profiled_data_files": [
+    {
+      "file": "NCBIdevelopset_corpus.txt",
+      "size_bytes": 178373,
+      "format": "txt"
+    },
+    {
+      "file": "NCBItestset_corpus.txt",
+      "size_bytes": 189219,
+      "format": "txt"
+    },
+    {
+      "file": "NCBItrainset_corpus.txt",
+      "size_bytes": 1045965,
+      "format": "txt"
+    },
+    {
+      "file": "devel.tsv",
+      "size_bytes": 225244,
+      "format": "tsv",
+      "rows": 24891,
+      "columns": [
+        "BRCA1",
+        "O"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "BRCA1": 2
+      }
+    },
+    {
+      "file": "test.tsv",
+      "size_bytes": 231101,
+      "format": "tsv",
+      "rows": 25436,
+      "columns": [
+        "Clustering",
+        "O"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "train.tsv",
+      "size_bytes": 1281994,
+      "format": "tsv",
+      "rows": 141517,
+      "columns": [
+        "Identification",
+        "O"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {
+        "Identification": 1
+      }
+    },
+    {
+      "file": "NCBIdevelopset_corpus.txt",
+      "size_bytes": 179460,
+      "format": "txt"
+    },
+    {
+      "file": "NCBItestset_corpus.txt",
+      "size_bytes": 190478,
+      "format": "txt"
+    },
+    {
+      "file": "NCBItrainset_corpus.txt",
+      "size_bytes": 1052891,
+      "format": "txt"
+    },
+    {
+      "file": "8589722.txt",
+      "size_bytes": 761,
+      "format": "txt"
+    },
+    {
+      "file": "8589723.txt",
+      "size_bytes": 1519,
+      "format": "txt"
+    },
+    {
+      "file": "8595416.txt",
+      "size_bytes": 1372,
+      "format": "txt"
+    },
+    {
+      "file": "8605116.txt",
+      "size_bytes": 955,
+      "format": "txt"
+    },
+    {
+      "file": "8621452.txt",
+      "size_bytes": 1184,
+      "format": "txt"
+    },
+    {
+      "file": "8622978.txt",
+      "size_bytes": 1442,
+      "format": "txt"
+    },
+    {
+      "file": "8625410.txt",
+      "size_bytes": 1061,
+      "format": "txt"
+    },
+    {
+      "file": "8636252.txt",
+      "size_bytes": 1587,
+      "format": "txt"
+    },
+    {
+      "file": "8637912.txt",
+      "size_bytes": 1762,
+      "format": "txt"
+    },
+    {
+      "file": "8640236.txt",
+      "size_bytes": 1516,
+      "format": "txt"
+    },
+    {
+      "file": "8644702.txt",
+      "size_bytes": 1907,
+      "format": "txt"
+    },
+    {
+      "file": "8644703.txt",
+      "size_bytes": 931,
+      "format": "txt"
+    },
+    {
+      "file": "8649785.txt",
+      "size_bytes": 969,
+      "format": "txt"
+    },
+    {
+      "file": "8651278.txt",
+      "size_bytes": 1413,
+      "format": "txt"
+    },
+    {
+      "file": "8659522.txt",
+      "size_bytes": 1906,
+      "format": "txt"
+    },
+    {
+      "file": "8659549.txt",
+      "size_bytes": 1813,
+      "format": "txt"
+    },
+    {
+      "file": "8661102.txt",
+      "size_bytes": 684,
+      "format": "txt"
+    },
+    {
+      "file": "8666397.txt",
+      "size_bytes": 1253,
+      "format": "txt"
+    },
+    {
+      "file": "8670333.txt",
+      "size_bytes": 1296,
+      "format": "txt"
+    },
+    {
+      "file": "8673131.txt",
+      "size_bytes": 978,
+      "format": "txt"
+    },
+    {
+      "file": "8673132.txt",
+      "size_bytes": 880,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 191844
+}

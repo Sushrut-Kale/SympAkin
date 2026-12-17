@@ -1,0 +1,14 @@
+{
+  "dataset_id": "uci_dermatology",
+  "canonical_name": "UCI Dermatology",
+  "license": "Confirm for dermatology",
+  "data_origin": "REAL_CLINICAL",
+  "total_extracted_files": 2,
+  "total_extracted_bytes": 30616,
+  "file_extension_counts": {
+    "data": 1,
+    "names": 1
+  },
+  "profiled_data_files": [],
+  "observed_total_rows_in_profiled_files": 0
+}

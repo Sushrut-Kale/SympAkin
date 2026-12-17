@@ -1,0 +1,147 @@
+{
+  "dataset_id": "meditod",
+  "canonical_name": "MediTOD",
+  "license": "NOT_CHECKED",
+  "data_origin": "SIMULATED_PATIENT",
+  "total_extracted_files": 86,
+  "total_extracted_bytes": 12930768,
+  "file_extension_counts": {
+    "no_ext": 1,
+    "json": 11,
+    "md": 7,
+    "css": 5,
+    "map": 1,
+    "html": 1,
+    "js": 26,
+    "pdf": 1,
+    "py": 20,
+    "yml": 12,
+    "perl": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "dialogs.json",
+      "size_bytes": 833830,
+      "format": "json",
+      "rows": 3,
+      "top_keys": [
+        "115",
+        "317",
+        "407"
+      ]
+    },
+    {
+      "file": "fine-processed-dev.json",
+      "size_bytes": 200742,
+      "format": "json",
+      "rows": 1
+    },
+    {
+      "file": "fine-processed-test.json",
+      "size_bytes": 414085,
+      "format": "json",
+      "rows": 1
+    },
+    {
+      "file": "fine-processed-train.json",
+      "size_bytes": 200473,
+      "format": "json",
+      "rows": 1
+    },
+    {
+      "file": "test_ids.json",
+      "size_bytes": 7,
+      "format": "json",
+      "rows": 1
+    },
+    {
+      "file": "train_ids.json",
+      "size_bytes": 7,
+      "format": "json",
+      "rows": 1
+    },
+    {
+      "file": "valid_ids.json",
+      "size_bytes": 7,
+      "format": "json",
+      "rows": 1
+    },
+    {
+      "file": "sample_annotations.json",
+      "size_bytes": 17676,
+      "format": "json",
+      "rows": 115,
+      "columns": [
+        "intent",
+        "uid"
+      ]
+    },
+    {
+      "file": "sample.json",
+      "size_bytes": 22035,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "dlg_id",
+        "utterances"
+      ]
+    },
+    {
+      "file": "annotations.json",
+      "size_bytes": 4547630,
+      "format": "json",
+      "rows": 231,
+      "top_keys": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120"
+      ]
+    },
+    {
+      "file": "dialogs.json",
+      "size_bytes": 4600868,
+      "format": "json",
+      "rows": 231,
+      "top_keys": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 588
+}

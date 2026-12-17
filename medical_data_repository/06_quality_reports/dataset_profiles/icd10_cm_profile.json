@@ -1,0 +1,35 @@
+{
+  "dataset_id": "icd10_cm",
+  "canonical_name": "ICD-10-CM",
+  "license": "NOT_REPORTED",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 6,
+  "total_extracted_bytes": 21510265,
+  "file_extension_counts": {
+    "txt": 4,
+    "pdf": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "icd10cm-codes-2026.txt",
+      "size_bytes": 6413824,
+      "format": "txt"
+    },
+    {
+      "file": "icd10cm-codes-addenda-2026.txt",
+      "size_bytes": 56039,
+      "format": "txt"
+    },
+    {
+      "file": "icd10cm-order-2026.txt",
+      "size_bytes": 14694719,
+      "format": "txt"
+    },
+    {
+      "file": "icd10cm-order-addenda-2026.txt",
+      "size_bytes": 116438,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 0
+}

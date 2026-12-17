@@ -1,0 +1,199 @@
+{
+  "dataset_id": "chatdoctor",
+  "canonical_name": "ChatDoctor",
+  "license": "Apache-2.0",
+  "data_origin": "REAL_ONLINE_CONSULTATION",
+  "total_extracted_files": 29,
+  "total_extracted_bytes": 28342421,
+  "file_extension_counts": {
+    "json": 9,
+    "py": 9,
+    "csv": 3,
+    "png": 3,
+    "no_ext": 1,
+    "model": 1,
+    "bin": 1,
+    "md": 1,
+    "txt": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "alpaca_data.json",
+      "size_bytes": 23034003,
+      "format": "json",
+      "rows": 52002,
+      "columns": [
+        "input",
+        "instruction",
+        "output"
+      ]
+    },
+    {
+      "file": "disease_symptom.csv",
+      "size_bytes": 2604,
+      "format": "csv",
+      "rows": 12,
+      "columns": [
+        "disease",
+        "Symptom"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "disease_database_mini.csv",
+      "size_bytes": 72570,
+      "format": "csv",
+      "rows": 100,
+      "columns": [
+        "idx",
+        "disease",
+        "Symptom",
+        "Medical Tests",
+        "Medications"
+      ],
+      "num_columns": 5,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "chatdoctor5k.json",
+      "size_bytes": 3076507,
+      "format": "json",
+      "rows": 5452,
+      "columns": [
+        "input",
+        "instruction",
+        "output"
+      ]
+    },
+    {
+      "file": "format_dataset.csv",
+      "size_bytes": 894044,
+      "format": "csv",
+      "rows": 796,
+      "columns": [
+        "idx",
+        "disease",
+        "Symptom",
+        "reason",
+        "TestsAndProcedures",
+        "commonMedications"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "added_tokens.json",
+      "size_bytes": 24,
+      "format": "json",
+      "rows": 1,
+      "top_keys": [
+        "[PAD]"
+      ]
+    },
+    {
+      "file": "config.json",
+      "size_bytes": 568,
+      "format": "json",
+      "rows": 19,
+      "top_keys": [
+        "_name_or_path",
+        "architectures",
+        "bos_token_id",
+        "eos_token_id",
+        "hidden_act",
+        "hidden_size",
+        "initializer_range",
+        "intermediate_size",
+        "max_sequence_length",
+        "model_type",
+        "num_attention_heads",
+        "num_hidden_layers",
+        "pad_token_id",
+        "rms_norm_eps",
+        "tie_word_embeddings",
+        "torch_dtype",
+        "transformers_version",
+        "use_cache",
+        "vocab_size"
+      ]
+    },
+    {
+      "file": "generation_config.json",
+      "size_bytes": 144,
+      "format": "json",
+      "rows": 5,
+      "top_keys": [
+        "_from_model_config",
+        "bos_token_id",
+        "eos_token_id",
+        "pad_token_id",
+        "transformers_version"
+      ]
+    },
+    {
+      "file": "pytorch_model.bin.index.json",
+      "size_bytes": 27118,
+      "format": "json",
+      "rows": 2,
+      "top_keys": [
+        "metadata",
+        "weight_map"
+      ]
+    },
+    {
+      "file": "special_tokens_map.json",
+      "size_bytes": 102,
+      "format": "json",
+      "rows": 4,
+      "top_keys": [
+        "bos_token",
+        "eos_token",
+        "pad_token",
+        "unk_token"
+      ]
+    },
+    {
+      "file": "tokenizer_config.json",
+      "size_bytes": 237,
+      "format": "json",
+      "rows": 7,
+      "top_keys": [
+        "bos_token",
+        "eos_token",
+        "model_max_length",
+        "padding_side",
+        "special_tokens_map_file",
+        "tokenizer_class",
+        "unk_token"
+      ]
+    },
+    {
+      "file": "trainer_state.json",
+      "size_bytes": 77356,
+      "format": "json",
+      "rows": 13,
+      "top_keys": [
+        "best_metric",
+        "best_model_checkpoint",
+        "epoch",
+        "global_step",
+        "is_hyper_param_search",
+        "is_local_process_zero",
+        "is_world_process_zero",
+        "log_history",
+        "max_steps",
+        "num_train_epochs",
+        "total_flos",
+        "trial_name",
+        "trial_params"
+      ]
+    },
+    {
+      "file": "requirements.txt",
+      "size_bytes": 182,
+      "format": "txt"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 58413
+}
