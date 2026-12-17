@@ -1,0 +1,7 @@
+# Data Limitations & Clinical Disclaimers
+
+1. **Synthetic vs. Real Clinical Separation:** DDXPlus (~1.29M patients), NLICE, SymCAT, NoteChat, GenMedGPT, and Omi-Health are synthetic/LLM-generated and must never be treated as real epidemiological prevalence or calibrated real-world diagnostic priors.
+2. **Single-Institution Bias:** MIMIC-IV-ED Demo reflects 100 patients from a single US academic hospital (BIDMC) and is suitable only for pipeline testing, not modeling.
+3. **Unverified Kaggle/Online Sets:** Kaggle disease-symptom tables (`itachi9604`, `sympscan`, `kaushil268`, `dhivyeshrk`, `abhishekgodara`, `sibamsamanta07`) and scraped consultation corpora (`MedDialog`, `HealthCareMagic`, `iCliniq`) are quarantined in `05_integrated/unverified_quarantine/`.
+4. **SCIN Imaging Exclusion:** For SCIN dermatology, the 4 structured tabular CSVs (`scin_cases.csv`, `scin_labels.csv`, `scin_app_questions.csv`, `scin_label_questions.csv`) were acquired while raw PNG skin images were omitted as out-of-scope for tabular symptom research.
+5. **Primary-Care Calibration Gap:** No openly accessible dataset supplies calibrated general primary-care `P(symptom | disease)` across Indian or global outpatient settings.
