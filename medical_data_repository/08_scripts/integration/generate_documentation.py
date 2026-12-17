@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,6 +12,8 @@ from typing import Any
 
 import pandas as pd
 import pyarrow.parquet as pq
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 REPO_ROOT = Path(r"S:\SympAkin\medical_data_repository")
 REG_DIR = REPO_ROOT / "01_registry"
@@ -89,9 +92,64 @@ def main() -> None:
 
     total_std_records = sum(sum_tiers(k) for k in int_sum.keys())
 
-    # Test results (read pytest report if exists)
-    pytest_json = Q_DIR / "schema_validation" / "pytest_results.json"
-    test_summary = json.loads(pytest_json.read_text(encoding="utf-8")) if pytest_json.exists() else {"status": "PENDING_RUN"}
+    # Test results (read FINAL_REPOSITORY_SUMMARY.json pytest info + pytest_output.txt)
+    repo_sum_p = EXP_DIR / "FINAL_REPOSITORY_SUMMARY.json"
+    if repo_sum_p.exists():
+        rs = json.loads(repo_sum_p.read_text(encoding="utf-8"))
+        test_summary = rs.get("pytest", {"status": "UNKNOWN"})
+    elif pytest_json.exists():
+        test_summary = json.loads(pytest_json.read_text(encoding="utf-8"))
+    else:
+        test_summary = {"status": "PENDING_RUN"}
+
+    # Dataset-by-dataset coverage matrix CSV (all 147 sources)
+    std_counts_by_ds: Counter = Counter()
+    for tier in ("unrestricted", "research_only", "unverified_quarantine"):
+        for pf in sorted((INT_DIR / tier).glob("*.parquet")):
+            cols = pq.ParquetFile(pf).schema_arrow.names
+            if "source_dataset_id" in cols:
+                df_cnt = pd.read_parquet(pf, columns=["source_dataset_id"])["source_dataset_id"].value_counts().to_dict()
+                for k, v in df_cnt.items():
+                    std_counts_by_ds[str(k)] += int(v)
+        dp_j = INT_DIR / tier / "clinical_dialogues.jsonl"
+        if dp_j.exists():
+            with dp_j.open("r", encoding="utf-8") as dfh:
+                for ln in dfh:
+                    if ln.strip():
+                        did = json.loads(ln).get("source_dataset_id")
+                        if did:
+                            std_counts_by_ds[str(did)] += 1
+
+    from integration.integrate_and_export import get_tier
+    cov_rows = []
+    for r in reg_rows:
+        did = r["dataset_id"]
+        ps = profiles_sum.get(did, {})
+        dl_st = r["download_status"]
+        if dl_st == "CREDENTIALING_REQUIRED":
+            tier_lbl = "restricted"
+        elif dl_st != "DOWNLOADED_AND_VERIFIED":
+            tier_lbl = "unacquired"
+        else:
+            tier_lbl = get_tier(did)
+        cov_rows.append({
+            "dataset_id": did,
+            "canonical_name": r["canonical_dataset_name"],
+            "category": r["category"],
+            "download_status": dl_st,
+            "downloaded_bytes": r["downloaded_size_bytes"],
+            "extracted_files": ps.get("files", 0),
+            "extracted_bytes": ps.get("bytes", 0),
+            "original_profiled_rows": ps.get("rows", 0),
+            "standardized_and_integrated_rows": std_counts_by_ds.get(did, 0),
+            "integration_tier": tier_lbl,
+            "processing_status": r["processing_status"],
+        })
+    cov_csv_p = Q_DIR / "dataset_profiles" / "dataset_coverage_matrix.csv"
+    with cov_csv_p.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(cov_rows[0].keys()))
+        w.writeheader()
+        w.writerows(cov_rows)
 
     report_metrics = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

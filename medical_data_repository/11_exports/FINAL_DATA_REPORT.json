@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:08:11Z",
+  "generated_at": "2026-12-17T22:09:16Z",
   "total_dataset_mentions_discovered": 203,
   "total_unique_canonical_sources": 147,
   "total_duplicate_aliases": 1,
@@ -122,6 +122,7 @@
     }
   },
   "test_results": {
-    "status": "PENDING_RUN"
+    "exit_code": 0,
+    "passed": true
   }
 }
