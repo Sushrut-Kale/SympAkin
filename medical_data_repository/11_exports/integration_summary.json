@@ -6,12 +6,12 @@
       "unverified_quarantine": 768
     },
     "symptoms.parquet": {
-      "unrestricted": 1955,
+      "unrestricted": 10956,
       "research_only": 46074,
       "unverified_quarantine": 1265
     },
     "disease_symptom_relations.parquet": {
-      "unrestricted": 0,
+      "unrestricted": 117805,
       "research_only": 886403,
       "unverified_quarantine": 7128
     },
@@ -61,13 +61,13 @@
       "unverified_quarantine": 0
     },
     "medical_entity_mappings.parquet": {
-      "unrestricted": 170523,
+      "unrestricted": 179524,
       "research_only": 46833,
       "unverified_quarantine": 1910
     },
     "record_provenance.parquet": {
-      "unrestricted": 5470,
-      "research_only": 252389,
+      "unrestricted": 6358,
+      "research_only": 251531,
       "unverified_quarantine": 91
     },
     "anatomy_uberon.parquet": {

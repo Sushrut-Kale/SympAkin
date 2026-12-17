@@ -1,5 +1,5 @@
 {
-  "total_files": 114,
+  "total_files": 116,
   "files": [
     {
       "path": "04_standardized\\anatomy\\anatomy_uberon.parquet",
@@ -496,10 +496,10 @@
     },
     {
       "path": "04_standardized\\disease_symptom_relations\\kb_relations.parquet",
-      "size_bytes": 21322629,
-      "sha256": "ab583f84323e6a8bbab903f170dc585c1bc2f78163314b436a3e382dba7e883c",
+      "size_bytes": 24554062,
+      "sha256": "57ab3ea1eefea7b9ec583943c6f75cd68f685534a4784df250f9f2f3b53cbfe6",
       "format": "parquet",
-      "row_count": 623829,
+      "row_count": 741634,
       "schema": [
         {
           "name": "relation_id",
@@ -1291,10 +1291,10 @@
     },
     {
       "path": "04_standardized\\medical_terminology\\kb_entity_mappings.parquet",
-      "size_bytes": 3359926,
-      "sha256": "5fdcc9ddd00ac727387cd6db323e64aa1061fbcc774ca4519b0110ac15b84a61",
+      "size_bytes": 3998622,
+      "sha256": "7d27e6e7e0caf7b95d529d66b3069529dbef8c219c7959728291f625bc898f3f",
       "format": "parquet",
-      "row_count": 54213,
+      "row_count": 63214,
       "schema": [
         {
           "name": "mapping_id",
@@ -2758,10 +2758,10 @@
     },
     {
       "path": "04_standardized\\record_provenance_kb.parquet",
-      "size_bytes": 15113149,
-      "sha256": "bed87ba06b6fd368e5cf78ce6e3f8ab6998c2a44f0414bf62efffabbb1e1d16b",
+      "size_bytes": 15126945,
+      "sha256": "f0128e0bbaf3f0f936e33e761136041ff8fc248aef1b7344049a8e08d79049cb",
       "format": "parquet",
-      "row_count": 257950,
+      "row_count": 257980,
       "schema": [
         {
           "name": "canonical_record_id",
@@ -2941,10 +2941,10 @@
     },
     {
       "path": "04_standardized\\symptoms\\kb_symptoms.parquet",
-      "size_bytes": 1339389,
-      "sha256": "740db4beee9c1332a3c443427bfd164d09131be17296952a58041aff61d1276e",
+      "size_bytes": 1481754,
+      "sha256": "81b116d54561e5ff5df13d07dbaf954a0e66650df40e3d69e811668e98039cd5",
       "format": "parquet",
-      "row_count": 28400,
+      "row_count": 37401,
       "schema": [
         {
           "name": "symptom_id",
@@ -3313,8 +3313,8 @@
     },
     {
       "path": "05_integrated\\research_only\\disease_symptom_relations.parquet",
-      "size_bytes": 29171790,
-      "sha256": "34ca5498db2da022552e33cd3603feae5c4019cfc21fd2cdf9c69a3e72712b02",
+      "size_bytes": 29250822,
+      "sha256": "1606e3985140c442fb20d016c7af76af952c7fad883cfc7ac3d40907119040bc",
       "format": "parquet",
       "row_count": 886403,
       "schema": [
@@ -4004,10 +4004,10 @@
     },
     {
       "path": "05_integrated\\research_only\\record_provenance.parquet",
-      "size_bytes": 15479701,
-      "sha256": "a72f042dd02b40b73ca75792fba049e7d28186d22fccbe918f209de44e1beb40",
+      "size_bytes": 15429954,
+      "sha256": "d3e5277148d745b5951999dbb3e37086511a9983fa2b7fec9304307b298f0ff9",
       "format": "parquet",
-      "row_count": 252389,
+      "row_count": 251531,
       "schema": [
         {
           "name": "canonical_record_id",
@@ -4345,10 +4345,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\disease_symptom_relations.parquet",
-      "size_bytes": 28633596,
-      "sha256": "07f31dc68d8200e776a4c175102f00a5b7a738951cf9249c97d01b73b8b20796",
+      "size_bytes": 32061353,
+      "sha256": "628c42e915b3231288558ad9327fe1ed9e844dac334471a46353bd6cc2e04e92",
       "format": "parquet",
-      "row_count": 886403,
+      "row_count": 1004208,
       "schema": [
         {
           "name": "relation_id",
@@ -4907,10 +4907,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\record_provenance.parquet",
-      "size_bytes": 15552765,
-      "sha256": "a234d64b992b0be0b4c91ab4a1cc03a0f6178a2b941debbbb0b30c1ad84747cc",
+      "size_bytes": 15577358,
+      "sha256": "ef539494d9b05cf6f4987b18a2d2b2e1e193b83ebaafcf5a5fbea47fe9062c25",
       "format": "parquet",
-      "row_count": 257859,
+      "row_count": 257889,
       "schema": [
         {
           "name": "canonical_record_id",
@@ -5029,10 +5029,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\symptoms.parquet",
-      "size_bytes": 3685660,
-      "sha256": "ab5c406c09a7424c005ebcac818077121f8cd3f9d64a5c57493a522bf050beac",
+      "size_bytes": 4187854,
+      "sha256": "629ca295b1393bb9c27a8e4c17c58748d02a5b08db7bd4516ee7d483b11ea8ae",
       "format": "parquet",
-      "row_count": 48029,
+      "row_count": 57030,
       "schema": [
         {
           "name": "symptom_id",
@@ -5362,6 +5362,143 @@
       ]
     },
     {
+      "path": "05_integrated\\unrestricted\\disease_symptom_relations.parquet",
+      "size_bytes": 3537532,
+      "sha256": "47d73a2ce0bd6f96faf148d251bc7379c651b1e1e828dddbdfa5fd866f983761",
+      "format": "parquet",
+      "row_count": 117805,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "path": "05_integrated\\unrestricted\\diseases.parquet",
       "size_bytes": 5953629,
       "sha256": "c621f55ea9a2234f989fc42bac151ada7d34466135a459afca611d7fbbc02838",
@@ -5569,10 +5706,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\medical_entity_mappings.parquet",
-      "size_bytes": 6327054,
-      "sha256": "ed352f782691a3f9eb552a0656f8f6efe00f5da1da70568e1dc87c64646e4c8c",
+      "size_bytes": 6964230,
+      "sha256": "5ba9595d217eee2f6212acd1f6075328a77372723e5c2a8305108824ec431eef",
       "format": "parquet",
-      "row_count": 170523,
+      "row_count": 179524,
       "schema": [
         {
           "name": "mapping_id",
@@ -5994,10 +6131,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\record_provenance.parquet",
-      "size_bytes": 289021,
-      "sha256": "48c77c605f365b68fb04e8b5b8883bb051a76ae70f373c2361fceaffc1bc9465",
+      "size_bytes": 363573,
+      "sha256": "74ed94806de6b542fc0562dbb8a509dbe213a2a4459fe51752835959a23b749a",
       "format": "parquet",
-      "row_count": 5470,
+      "row_count": 6358,
       "schema": [
         {
           "name": "canonical_record_id",
@@ -6116,10 +6253,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\symptoms.parquet",
-      "size_bytes": 194937,
-      "sha256": "82bb0a2696fb2658ec783060c710932746370b4108269243ee6ef2af057a201e",
+      "size_bytes": 695670,
+      "sha256": "8829d72f9e540fd84c07f12af653e4b59534055ba94430a41808f984afc81147",
       "format": "parquet",
-      "row_count": 1955,
+      "row_count": 10956,
       "schema": [
         {
           "name": "symptom_id",
@@ -6269,8 +6406,8 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\disease_symptom_relations.parquet",
-      "size_bytes": 311290,
-      "sha256": "eaa5cc2b609b983b1d198d56d55eebec51a21365307ec74a38a4e1e3794efb06",
+      "size_bytes": 311292,
+      "sha256": "e6b40deff39778e46f9285082d0992c4f088685a0e1f2711204d5bed5d694e56",
       "format": "parquet",
       "row_count": 7128,
       "schema": [
@@ -7038,7 +7175,7 @@
     {
       "path": "05_integrated\\unverified_quarantine\\record_provenance.parquet",
       "size_bytes": 15841,
-      "sha256": "2ac8592f977613a5cadfa7a68df1cb08a728b8150e0a77fd9643ff1705b14872",
+      "sha256": "a20e5454ce8423929fee25b9930a0b1004920f10ad2742f1a7fe0fe316102aa7",
       "format": "parquet",
       "row_count": 91,
       "schema": [
@@ -7214,7 +7351,7 @@
     {
       "path": "07_documentation\\DATA_QUALITY_REPORT.md",
       "size_bytes": 629,
-      "sha256": "495a8fb3a1a21c3679bf20e95bac0867ed13cb6fad81d4acbd8fe3dae0bbaf5a",
+      "sha256": "1e412bde4e18f119969dfcc9f820b150422dace3d45b72f99a77a0f1340912c8",
       "format": "md"
     },
     {
@@ -7231,8 +7368,8 @@
     },
     {
       "path": "07_documentation\\DISEASE_SYMPTOM_COVERAGE_REPORT.md",
-      "size_bytes": 954,
-      "sha256": "008f6f6b5fb672bbcc018f417bb433ec55fbbd4949d53f11325e5386dc40ef95",
+      "size_bytes": 958,
+      "sha256": "88f1b24c0663e6a4417b6a212b8b2c7dee2e7dc835451c64ac0e651640a4eb90",
       "format": "md"
     },
     {
@@ -7243,14 +7380,14 @@
     },
     {
       "path": "07_documentation\\FINAL_DATA_REPORT.md",
-      "size_bytes": 4052,
-      "sha256": "3c25b52856dcb70852f0efef9d01d253201dc254a69521e4cf4f9a34e843d09c",
+      "size_bytes": 4061,
+      "sha256": "f9fcd7d578d7ac595f0645ed4a5d19173511cb83dbf099a226003f8077e0b787",
       "format": "md"
     },
     {
       "path": "07_documentation\\FINAL_REPOSITORY_SUMMARY.md",
-      "size_bytes": 951,
-      "sha256": "1b48bf5b15afaea4991364c6dbf26c31a10d37fa9c81ae60bbd1aebc87c8623c",
+      "size_bytes": 952,
+      "sha256": "3862fac33148b004a0ff325b178732312a56119f99cf6c2e0b04cf6a8b3c9522",
       "format": "md"
     },
     {
@@ -7267,14 +7404,14 @@
     },
     {
       "path": "07_documentation\\MEDICAL_MAPPING_AUDIT.md",
-      "size_bytes": 1346,
-      "sha256": "16ca6c3831352513a0a1301b11bda20f9efb6a35f4a7c4c5e4c8ed07bd919da7",
+      "size_bytes": 1411,
+      "sha256": "b9f3f23fb429851b5fa6767ea7212f4df44d6e3da5dd92b46a600ba81c57d854",
       "format": "md"
     },
     {
       "path": "07_documentation\\PROBABILITY_AVAILABILITY_REPORT.md",
-      "size_bytes": 977,
-      "sha256": "1ee19874e4c68943e09163c620a34a59c72d9b2d87dcb18959a6f52cdb1dd256",
+      "size_bytes": 1063,
+      "sha256": "8372138aa40593b5fcf727fbe860359d1dfb8cdf181f7c6b0cd98a842a83d830",
       "format": "md"
     },
     {
@@ -7285,33 +7422,39 @@
     },
     {
       "path": "07_documentation\\STANDARDIZATION_COVERAGE_REPORT.md",
-      "size_bytes": 2708,
-      "sha256": "c5c6aa8104c5d22deb0ff5ce1c703ab0dd595725ed183d177a6088d2827459f5",
+      "size_bytes": 2709,
+      "sha256": "ad339513ab6fdb405806e57056186e20d809fc60ac829863c815b8ac2c46bbd7",
       "format": "md"
     },
     {
       "path": "11_exports\\FINAL_DATA_REPORT.json",
-      "size_bytes": 3976,
-      "sha256": "17c56110d0966093727f4613f76b552db8e888f58eaefcdff3b1e369aa6c2470",
+      "size_bytes": 3984,
+      "sha256": "54f15718eb04b9edc21c5ee6311dd9f06f23620f16d0be35f58c03049ebbcf14",
       "format": "json"
     },
     {
       "path": "11_exports\\FINAL_REPOSITORY_SUMMARY.json",
-      "size_bytes": 11198,
-      "sha256": "e56e3ecc4abc07b83da43931ff3bd84398fa196ab3956435546ed7703fcffa7b",
+      "size_bytes": 11582,
+      "sha256": "c48eb73fe7491e4352a89424c5668c54f9146894e03ca4d905e998b3e66d4f86",
       "format": "json"
     },
     {
       "path": "11_exports\\integration_summary.json",
-      "size_bytes": 2389,
-      "sha256": "105d0f07180144fd4db8a506e815569c78a26f7e49c0986748bcff720cd55d6a",
+      "size_bytes": 2395,
+      "sha256": "6ef53cada1e8e9386a0dfb1708466ad42297d1dba17517218ba7ffb4b53f8041",
       "format": "json"
     },
     {
       "path": "11_exports\\medical_research_kb.duckdb",
       "size_bytes": 274432,
-      "sha256": "39bf76f5c6cfee1f08cb51db6f9823e85318a71753b400b10412d26ba1c4408e",
+      "sha256": "b9f8477d1638514e40ccbb67fa64f0b22fa11b6b236b0aafe12e0f361a64fa6f",
       "format": "duckdb"
+    },
+    {
+      "path": "11_exports\\output_files_inventory.json",
+      "size_bytes": 172111,
+      "sha256": "dd6010337e02b8216d3c5f609834eb510222ed8d067c359b0924956d6a1d7448",
+      "format": "json"
     }
   ]
 }

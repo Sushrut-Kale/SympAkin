@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:02:46Z",
+  "generated_at": "2026-12-17T22:08:10Z",
   "classification": "RESEARCH DATA READY WITH DOCUMENTED LIMITATIONS",
   "completeness": {
     "total_source_mentions": 203,
@@ -101,8 +101,8 @@
     ],
     "core_table_row_counts": {
       "diseases.parquet": 72755,
-      "symptoms.parquet": 48029,
-      "disease_symptom_relations.parquet": 886403,
+      "symptoms.parquet": 57030,
+      "disease_symptom_relations.parquet": 1004208,
       "questions.parquet": 282556,
       "patient_evidence.parquet": 25838317,
       "question_answers.parquet": 182728,
@@ -110,23 +110,23 @@
       "risk_factors.parquet": 263233,
       "triage_evidence.parquet": 131672,
       "prevalence.parquet": 3099,
-      "record_provenance.parquet": 257859
+      "record_provenance.parquet": 257889
     }
   },
   "medical_knowledge_coverage_core": {
     "total_unique_diseases_in_core_catalog": 50973,
-    "diseases_with_ge_1_symptom": 14967,
-    "diseases_with_ge_5_symptoms": 12468,
-    "diseases_with_ge_10_symptoms": 10062,
+    "diseases_with_ge_1_symptom": 15674,
+    "diseases_with_ge_5_symptoms": 13154,
+    "diseases_with_ge_10_symptoms": 10676,
     "diseases_with_usable_conditional_probability": 5747,
-    "total_unique_symptoms_in_core_catalog": 25963,
-    "symptoms_linked_to_ge_1_disease": 14973,
-    "total_core_relations": 886403,
+    "total_unique_symptoms_in_core_catalog": 26182,
+    "symptoms_linked_to_ge_1_disease": 15209,
+    "total_core_relations": 1004208,
     "relations_with_conditional_probability": 107178,
-    "relations_with_empirical_frequency_or_bounds": 118165,
+    "relations_with_empirical_frequency_or_bounds": 234453,
     "relations_literature_derived": 14344,
-    "relations_synthetic": 0,
-    "relations_clinician_or_clinical": 300304,
+    "relations_synthetic": 888,
+    "relations_clinician_or_clinical": 417221,
     "diseases_with_demographics": 1257,
     "diseases_with_risk_factors": 12830,
     "diseases_with_triage_info": 918,
@@ -159,25 +159,25 @@
   },
   "patient_and_dialogue_audit": {
     "patients_by_data_origin": {
+      "SIMULATED_PATIENT": 322,
       "CLINICIAN_CURATED_KNOWLEDGE": 11457,
       "DERIVED": 570,
-      "SIMULATED_PATIENT": 322,
       "SYNTHETIC_PROBABILISTIC": 1402579,
       "REAL_CLINICAL": 8830,
-      "LITERATURE_MINED": 167034,
       "CROWDSOURCED": 5033,
-      "CLINICIAN_AUTHORED": 130637
+      "CLINICIAN_AUTHORED": 130637,
+      "LITERATURE_MINED": 167034
     },
     "patients_by_diagnosis_status": {
-      "DIFFERENTIAL_DIAGNOSIS_BENCHMARK": 570,
-      "CLINICAL_UCI_LABEL": 3609,
       "CURATED_CASE_REPORT_DIAGNOSIS": 11457,
       "BENCHMARK_GROUND_TRUTH": 322,
+      "DIFFERENTIAL_DIAGNOSIS_BENCHMARK": 570,
+      "CLINICAL_UCI_LABEL": 3609,
       "SYNTHETIC_GROUND_TRUTH": 1402579,
       "TELE_DERMATOLOGIST_DIFFERENTIAL": 5033,
+      "TRIAGE_RECOMMENDATION_ONLY": 130637,
       "CASE_REPORT_TEXT": 167034,
       "DISCHARGE_BILLING_ICD": 222,
-      "TRIAGE_RECOMMENDATION_ONLY": 130637,
       "MEDICAL_SPECIALTY_LABEL": 4999
     },
     "patients_with_demographics": 1716960,
@@ -193,20 +193,12 @@
     "total_qa_answer_rows": 261524
   },
   "probability_audit": {
-    "research_only::GRAPH_EDGE_BINARY": {
-      "rows": 306377,
+    "unrestricted::FREQUENCY_BAND": {
+      "rows": 116917,
       "with_numeric_p_s_given_d": 0
     },
-    "research_only::HPO_FREQUENCY_TERM": {
-      "rows": 182774,
-      "with_numeric_p_s_given_d": 0
-    },
-    "research_only::CONSENSUS_LIKELIHOOD_CATEGORY": {
-      "rows": 10352,
-      "with_numeric_p_s_given_d": 0
-    },
-    "research_only::KG_EDGE_CURATED": {
-      "rows": 268735,
+    "unrestricted::NONE": {
+      "rows": 888,
       "with_numeric_p_s_given_d": 0
     },
     "research_only::LITERATURE_COOCCURRENCE_TFIDF": {
@@ -217,25 +209,41 @@
       "rows": 107178,
       "with_numeric_p_s_given_d": 107178
     },
-    "research_only::DATASET_RECORD_FREQUENCY_NOT_POPULATION_PROBABILITY": {
-      "rows": 522,
+    "research_only::KG_EDGE_CURATED": {
+      "rows": 268735,
       "with_numeric_p_s_given_d": 0
     },
-    "unverified_quarantine::SYNTHETIC_OR_KAGGLE_SAMPLE_PROPORTION": {
-      "rows": 5256,
+    "research_only::HPO_FREQUENCY_TERM": {
+      "rows": 182774,
+      "with_numeric_p_s_given_d": 0
+    },
+    "research_only::GRAPH_EDGE_BINARY": {
+      "rows": 306377,
+      "with_numeric_p_s_given_d": 0
+    },
+    "research_only::CONSENSUS_LIKELIHOOD_CATEGORY": {
+      "rows": 10352,
+      "with_numeric_p_s_given_d": 0
+    },
+    "research_only::DATASET_RECORD_FREQUENCY_NOT_POPULATION_PROBABILITY": {
+      "rows": 522,
       "with_numeric_p_s_given_d": 0
     },
     "unverified_quarantine::UNVERIFIED_BINARY_LIST": {
       "rows": 321,
       "with_numeric_p_s_given_d": 0
     },
-    "unverified_quarantine::UNVERIFIED_BINARY_MATRIX": {
-      "rows": 967,
+    "unverified_quarantine::SYNTHETIC_OR_KAGGLE_SAMPLE_PROPORTION": {
+      "rows": 5256,
       "with_numeric_p_s_given_d": 0
     },
     "unverified_quarantine::P_SYMPTOM_GIVEN_DISEASE": {
       "rows": 584,
       "with_numeric_p_s_given_d": 584
+    },
+    "unverified_quarantine::UNVERIFIED_BINARY_MATRIX": {
+      "rows": 967,
+      "with_numeric_p_s_given_d": 0
     }
   },
   "mapping_audit": {
@@ -243,23 +251,9 @@
       {
         "tier": "unrestricted",
         "entity_type": "symptom",
-        "method": "OFFICIAL_NCBI_MEDGEN_CROSSWALK",
+        "method": "EXACT_OR_SYNONYM_MATCH",
         "status": "VERIFIED",
-        "count": 20481
-      },
-      {
-        "tier": "unrestricted",
-        "entity_type": "symptom",
-        "method": "UNRESOLVED",
-        "status": "UNRESOLVED",
-        "count": 721
-      },
-      {
-        "tier": "unrestricted",
-        "entity_type": "disease",
-        "method": "EXISTING_ICD10_CODE",
-        "status": "VERIFIED",
-        "count": 22
+        "count": 349
       },
       {
         "tier": "unrestricted",
@@ -271,13 +265,6 @@
       {
         "tier": "unrestricted",
         "entity_type": "disease",
-        "method": "UNRESOLVED",
-        "status": "UNRESOLVED",
-        "count": 683
-      },
-      {
-        "tier": "unrestricted",
-        "entity_type": "disease",
         "method": "ONTOLOGY_XREF",
         "status": "VERIFIED",
         "count": 144572
@@ -285,23 +272,37 @@
       {
         "tier": "unrestricted",
         "entity_type": "symptom",
-        "method": "EXACT_OR_SYNONYM_MATCH",
-        "status": "VERIFIED",
-        "count": 339
-      },
-      {
-        "tier": "research_only",
-        "entity_type": "symptom",
-        "method": "EXACT_OR_SYNONYM_MATCH",
-        "status": "VERIFIED",
-        "count": 742
-      },
-      {
-        "tier": "research_only",
-        "entity_type": "symptom",
         "method": "EXISTING_HPO_ID",
         "status": "VERIFIED",
-        "count": 21142
+        "count": 8778
+      },
+      {
+        "tier": "unrestricted",
+        "entity_type": "symptom",
+        "method": "OFFICIAL_NCBI_MEDGEN_CROSSWALK",
+        "status": "VERIFIED",
+        "count": 20481
+      },
+      {
+        "tier": "unrestricted",
+        "entity_type": "disease",
+        "method": "UNRESOLVED",
+        "status": "UNRESOLVED",
+        "count": 683
+      },
+      {
+        "tier": "unrestricted",
+        "entity_type": "symptom",
+        "method": "UNRESOLVED",
+        "status": "UNRESOLVED",
+        "count": 934
+      },
+      {
+        "tier": "unrestricted",
+        "entity_type": "disease",
+        "method": "EXISTING_ICD10_CODE",
+        "status": "VERIFIED",
+        "count": 22
       },
       {
         "tier": "research_only",
@@ -309,6 +310,20 @@
         "method": "EXACT_OR_SYNONYM_MATCH",
         "status": "VERIFIED",
         "count": 18352
+      },
+      {
+        "tier": "research_only",
+        "entity_type": "symptom",
+        "method": "UNRESOLVED",
+        "status": "UNRESOLVED",
+        "count": 4191
+      },
+      {
+        "tier": "research_only",
+        "entity_type": "symptom",
+        "method": "EXACT_OR_SYNONYM_MATCH",
+        "status": "VERIFIED",
+        "count": 742
       },
       {
         "tier": "research_only",
@@ -320,16 +335,9 @@
       {
         "tier": "research_only",
         "entity_type": "symptom",
-        "method": "UNRESOLVED",
-        "status": "UNRESOLVED",
-        "count": 4191
-      },
-      {
-        "tier": "unverified_quarantine",
-        "entity_type": "disease",
-        "method": "EXACT_OR_SYNONYM_MATCH",
+        "method": "EXISTING_HPO_ID",
         "status": "VERIFIED",
-        "count": 412
+        "count": 21142
       },
       {
         "tier": "unverified_quarantine",
@@ -340,27 +348,34 @@
       },
       {
         "tier": "unverified_quarantine",
-        "entity_type": "disease",
-        "method": "UNRESOLVED",
-        "status": "UNRESOLVED",
-        "count": 233
-      },
-      {
-        "tier": "unverified_quarantine",
         "entity_type": "symptom",
         "method": "UNRESOLVED",
         "status": "UNRESOLVED",
         "count": 783
+      },
+      {
+        "tier": "unverified_quarantine",
+        "entity_type": "disease",
+        "method": "EXACT_OR_SYNONYM_MATCH",
+        "status": "VERIFIED",
+        "count": 412
+      },
+      {
+        "tier": "unverified_quarantine",
+        "entity_type": "disease",
+        "method": "UNRESOLVED",
+        "status": "UNRESOLVED",
+        "count": 233
       }
     ],
-    "disease_symptom_exact_name_collisions_requiring_disambiguation": 2176
+    "disease_symptom_exact_name_collisions_requiring_disambiguation": 2180
   },
   "storage": {
     "02_raw_bytes": 24597659590,
     "03_extracted_bytes": 27703093724,
-    "04_standardized_bytes": 3428085656,
-    "05_integrated_bytes": 4343814677,
-    "total_repo_bytes": 60075002216
+    "04_standardized_bytes": 3432111946,
+    "05_integrated_bytes": 4352548501,
+    "total_repo_bytes": 60088098657
   },
   "pytest": {
     "exit_code": 0,

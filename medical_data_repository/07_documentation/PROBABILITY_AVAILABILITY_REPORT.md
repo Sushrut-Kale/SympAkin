@@ -11,6 +11,8 @@ No graph weights, TF-IDF scores, severity weights, or synthetic record counts we
 | `research_only::HPO_FREQUENCY_TERM` | 182,774 | 0 |
 | `research_only::KG_EDGE_CURATED` | 268,735 | 0 |
 | `research_only::LITERATURE_COOCCURRENCE_TFIDF` | 10,465 | 0 |
+| `unrestricted::FREQUENCY_BAND` | 116,917 | 0 |
+| `unrestricted::NONE` | 888 | 0 |
 | `unverified_quarantine::P_SYMPTOM_GIVEN_DISEASE` | 584 | 584 |
 | `unverified_quarantine::SYNTHETIC_OR_KAGGLE_SAMPLE_PROPORTION` | 5,256 | 0 |
 | `unverified_quarantine::UNVERIFIED_BINARY_LIST` | 321 | 0 |

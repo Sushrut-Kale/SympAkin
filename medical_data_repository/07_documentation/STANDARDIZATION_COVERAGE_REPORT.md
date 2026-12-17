@@ -7,10 +7,10 @@
 ## Per-Dataset Standardized Record Counts
 | dataset_id | Standardized Rows |
 |---|---:|
-| `ddxplus` | 40,010,742 |
+| `ddxplus` | 40,012,964 |
 | `meddialog_cn` | 681,504 |
 | `nlice` | 609,679 |
-| `hpo_phenotype_hpoa` | 576,144 |
+| `hpo_phenotype_hpoa` | 575,286 |
 | `synapse_csympdata` | 391,911 |
 | `primekg` | 335,366 |
 | `pmc_patients` | 334,068 |
@@ -20,6 +20,7 @@
 | `sider` | 153,663 |
 | `pubmedqa` | 152,000 |
 | `sajjadhadi_disease_diagnosis` | 149,390 |
+| `orphadata_phenotypes` | 147,556 |
 | `healthcaremagic_100k` | 112,165 |
 | `medmcqa` | 104,653 |
 | `faers` | 100,000 |
@@ -36,7 +37,6 @@
 | `meddg` | 17,864 |
 | `uberon` | 15,047 |
 | `ctd` | 13,323 |
-| `orphadata_phenotypes` | 13,083 |
 | `hsdn` | 11,454 |
 | `mts_dialog` | 10,108 |
 | `mtsamples` | 9,998 |

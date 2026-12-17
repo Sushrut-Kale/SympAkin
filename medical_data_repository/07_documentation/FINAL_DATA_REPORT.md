@@ -1,6 +1,6 @@
 # Final Data Acquisition, Verification, Standardization, and Integration Report
 
-**Generated:** 2026-12-17T22:02:47Z
+**Generated:** 2026-12-17T22:08:11Z
 
 > [!IMPORTANT]
 > This repository is built strictly for research into adaptive symptom assessment, sequential medical questioning, and differential diagnosis. It is **not** clinically validated and must **not** be used for autonomous medical diagnosis.
@@ -23,10 +23,10 @@
 | Total downloaded bytes | 20,065,962,080 (18.69 GiB) |
 | Total extracted bytes | 27,390,140,384 (25.51 GiB) |
 | Total original profiled records | 87,327,110 |
-| Total standardized/integrated records | 44,966,770 |
+| Total standardized/integrated records | 45,102,607 |
 | Total unique normalized diseases | 51,310 |
-| Total unique normalized symptoms | 26,746 |
-| Total disease-symptom relationships | 893,531 |
+| Total unique normalized symptoms | 26,965 |
+| Total disease-symptom relationships | 1,011,336 |
 | Total patient records | 1,726,462 |
 | Total clinical encounters | 1,726,462 |
 | Total medical questions | 364,564 |
@@ -36,11 +36,11 @@
 | Total explicit positive patient evidence | 26,080,783 |
 | Total explicit negative patient evidence | 147,213 |
 | Total unknown/uncertain patient evidence | 0 |
-| Total KB explicit excluded (negative) relations | 3,845 |
+| Total KB explicit excluded (negative) relations | 4,583 |
 | Total triage records | 131,672 |
 | Total risk factor / adverse event records | 263,233 |
 | Total prevalence / indicator records | 3,099 |
-| Total ontology mappings attempted | 54,213 |
+| Total ontology mappings attempted | 63,214 |
 | Total quarantined records (unverified tier) | 1,633,973 |
 
 ## 2. Integrated Output Distribution by Licensing Tier
@@ -48,8 +48,8 @@
 | Table | Unrestricted | Research-Only | Unverified Quarantine |
 |---|---:|---:|---:|
 | `diseases.parquet` | 36,238 | 36,517 | 768 |
-| `symptoms.parquet` | 1,955 | 46,074 | 1,265 |
-| `disease_symptom_relations.parquet` | 0 | 886,403 | 7,128 |
+| `symptoms.parquet` | 10,956 | 46,074 | 1,265 |
+| `disease_symptom_relations.parquet` | 117,805 | 886,403 | 7,128 |
 | `patients.parquet` | 1,308,171 | 303,292 | 114,999 |
 | `encounters.parquet` | 1,308,171 | 303,292 | 114,999 |
 | `patient_evidence.parquet` | 25,812,805 | 25,512 | 389,679 |
@@ -59,8 +59,8 @@
 | `risk_factors.parquet` | 100,000 | 163,233 | 0 |
 | `triage_evidence.parquet` | 49 | 131,623 | 0 |
 | `disease_prevalence.parquet` | 3,099 | 0 | 0 |
-| `medical_entity_mappings.parquet` | 170,523 | 46,833 | 1,910 |
-| `record_provenance.parquet` | 5,470 | 252,389 | 91 |
+| `medical_entity_mappings.parquet` | 179,524 | 46,833 | 1,910 |
+| `record_provenance.parquet` | 6,358 | 251,531 | 91 |
 | `anatomy_uberon.parquet` | 15,047 | 0 | 0 |
 | `clinical_dialogues.jsonl` | 13,664 | 24,351 | 842,330 |
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:02:47Z",
+  "generated_at": "2026-12-17T22:08:11Z",
   "total_dataset_mentions_discovered": 203,
   "total_unique_canonical_sources": 147,
   "total_duplicate_aliases": 1,
@@ -14,10 +14,10 @@
   "total_downloaded_bytes": 20065962080,
   "total_extracted_bytes": 27390140384,
   "total_original_profiled_records": 87327110,
-  "total_standardized_records": 44966770,
+  "total_standardized_records": 45102607,
   "total_unique_normalized_diseases": 51310,
-  "total_unique_normalized_symptoms": 26746,
-  "total_disease_symptom_relationships": 893531,
+  "total_unique_normalized_symptoms": 26965,
+  "total_disease_symptom_relationships": 1011336,
   "total_patient_records": 1726462,
   "total_clinical_encounters": 1726462,
   "total_medical_questions": 364564,
@@ -27,15 +27,15 @@
   "total_explicit_positive_patient_evidence": 26080783,
   "total_explicit_negative_patient_evidence": 147213,
   "total_unknown_or_uncertain_patient_evidence": 0,
-  "total_kb_positive_relations": 889686,
-  "total_kb_explicit_excluded_relations": 3845,
+  "total_kb_positive_relations": 1006753,
+  "total_kb_explicit_excluded_relations": 4583,
   "total_triage_records": 131672,
   "total_risk_factor_records": 263233,
   "total_prevalence_records": 3099,
-  "total_ontology_mappings": 54213,
+  "total_ontology_mappings": 63214,
   "mapping_breakdown": {
-    "VERIFIED": 45196,
-    "UNRESOLVED": 9017
+    "VERIFIED": 53984,
+    "UNRESOLVED": 9230
   },
   "total_documented_duplicate_lineage_rows": 49,
   "total_quarantined_records": 1633973,
@@ -46,12 +46,12 @@
       "unverified_quarantine": 768
     },
     "symptoms.parquet": {
-      "unrestricted": 1955,
+      "unrestricted": 10956,
       "research_only": 46074,
       "unverified_quarantine": 1265
     },
     "disease_symptom_relations.parquet": {
-      "unrestricted": 0,
+      "unrestricted": 117805,
       "research_only": 886403,
       "unverified_quarantine": 7128
     },
@@ -101,13 +101,13 @@
       "unverified_quarantine": 0
     },
     "medical_entity_mappings.parquet": {
-      "unrestricted": 170523,
+      "unrestricted": 179524,
       "research_only": 46833,
       "unverified_quarantine": 1910
     },
     "record_provenance.parquet": {
-      "unrestricted": 5470,
-      "research_only": 252389,
+      "unrestricted": 6358,
+      "research_only": 251531,
       "unverified_quarantine": 91
     },
     "anatomy_uberon.parquet": {

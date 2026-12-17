@@ -1,17 +1,17 @@
 {
-  "total_entity_mappings": 54213,
+  "total_entity_mappings": 63214,
   "by_status": {
-    "VERIFIED": 45196,
-    "UNRESOLVED": 9017
+    "VERIFIED": 53984,
+    "UNRESOLVED": 9230
   },
   "by_entity_type": {
-    "symptom": 28400,
+    "symptom": 37401,
     "disease": 25813
   },
   "by_method": {
-    "EXACT_OR_SYNONYM_MATCH": 24032,
-    "EXISTING_HPO_ID": 21142,
-    "UNRESOLVED": 9017,
+    "EXISTING_HPO_ID": 29920,
+    "EXACT_OR_SYNONYM_MATCH": 24042,
+    "UNRESOLVED": 9230,
     "EXISTING_ICD10_CODE": 22
   }
 }
