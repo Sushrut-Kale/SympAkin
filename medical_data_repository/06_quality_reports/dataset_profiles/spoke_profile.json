@@ -1,0 +1,41 @@
+{
+  "dataset_id": "spoke",
+  "canonical_name": "SPOKE",
+  "license": "NOT_REPORTED",
+  "data_origin": "DERIVED",
+  "total_extracted_files": 2,
+  "total_extracted_bytes": 36092,
+  "file_extension_counts": {
+    "json": 2
+  },
+  "profiled_data_files": [
+    {
+      "file": "swagger_v1.json",
+      "size_bytes": 25661,
+      "format": "json",
+      "rows": 6,
+      "top_keys": [
+        "openapi",
+        "info",
+        "externalDocs",
+        "servers",
+        "paths",
+        "components"
+      ]
+    },
+    {
+      "file": "types.json",
+      "size_bytes": 10431,
+      "format": "json",
+      "rows": 5,
+      "top_keys": [
+        "queries",
+        "nodes",
+        "edges",
+        "node_cutoffs",
+        "edge_cutoffs"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 11
+}

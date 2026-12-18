@@ -1,0 +1,118 @@
+{
+  "dataset_id": "chv",
+  "canonical_name": "Consumer Health Vocabulary (CHV)",
+  "license": "OAC CHV / MIT code (check NLM CHV terms)",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 18,
+  "total_extracted_bytes": 20276826,
+  "file_extension_counts": {
+    "no_ext": 2,
+    "yml": 1,
+    "tsv": 4,
+    "pdf": 1,
+    "rtf": 1,
+    "js": 4,
+    "coffee": 3,
+    "json": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "CHV_concepts_terms_flatfile_20110204.tsv",
+      "size_bytes": 19832697,
+      "format": "tsv",
+      "rows": 158518,
+      "columns": [
+        "C0000097",
+        "1-Methyl-4-Phenyl-1,2,3,6-Tetrahydropyridine (MPTP)",
+        "1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine",
+        "1-Methyl-4-Phenyl-1,2,3,6-Tetrahydropyridine (MPTP).1",
+        "Unnamed: 4",
+        "yes",
+        "no",
+        "no.1",
+        "-1",
+        "-1.1",
+        "0.3264",
+        "0.3264.1",
+        "0.3264.2",
+        "0000000001",
+        "0000000501"
+      ],
+      "num_columns": 15,
+      "null_counts_sample": {
+        "Unnamed: 4": 4705
+      }
+    },
+    {
+      "file": "incorrect_mappings_flat_file_2006-Aug-15.tsv",
+      "size_bytes": 239216,
+      "format": "tsv",
+      "rows": 4943,
+      "columns": [
+        "CUI",
+        "UMLS_PREF",
+        "INCORRECT"
+      ],
+      "num_columns": 3,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "ngrams_flat_file_2005-Dec-19.tsv",
+      "size_bytes": 27730,
+      "format": "tsv",
+      "rows": 710,
+      "columns": [
+        "N-GRAM",
+        "META",
+        "MOD",
+        "DISPARAGED",
+        "MISSPELLED",
+        "COMMENT"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {
+        "META": 690,
+        "MOD": 682,
+        "DISPARAGED": 664,
+        "MISSPELLED": 636,
+        "COMMENT": 638
+      }
+    },
+    {
+      "file": "stop_concepts_flat_file_2005-Dec-19.tsv",
+      "size_bytes": 73341,
+      "format": "tsv",
+      "rows": 2107,
+      "columns": [
+        "CUI",
+        "UMLS_NAME"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "package.json",
+      "size_bytes": 1136,
+      "format": "json",
+      "rows": 14,
+      "top_keys": [
+        "name",
+        "version",
+        "description",
+        "main",
+        "directories",
+        "scripts",
+        "bin",
+        "repository",
+        "keywords",
+        "author",
+        "license",
+        "bugs",
+        "devDependencies",
+        "dependencies"
+      ]
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 166292
+}

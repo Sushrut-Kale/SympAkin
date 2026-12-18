@@ -13,9 +13,9 @@ REG_PATH = REPO_ROOT / "01_registry" / "master_dataset_registry.csv"
 OUT_JSON = REPO_ROOT / "06_quality_reports" / "schema_validation" / "physical_file_audit.json"
 
 DATA_EXTS = {
-    ".csv", ".tsv", ".parquet", ".json", ".jsonl", ".xlsx", ".xls",
-    ".obo", ".owl", ".xml", ".hpoa", ".pkl", ".pickle", ".pk",
-    ".txt", ".dat", ".tab", ".arff", ".data", ".conll", ".ann",
+    ".csv", ".tsv", ".parquet", ".json", ".jsonl", ".xlsx", ".xls", ".xpt",
+    ".obo", ".owl", ".xml", ".hpoa", ".pkl", ".pickle", ".pk", ".sif",
+    ".txt", ".dat", ".tab", ".arff", ".data", ".conll", ".ann", ".pdf",
     ".ttl", ".cypher", ".pt", ".wav", ".mp3", ".zip", ".gz", ".bz2", ".tar", ".tgz",
 }
 NON_DATA_NAMES = {
@@ -73,7 +73,7 @@ def audit_one(row: dict[str, str]) -> dict[str, Any]:
         # DDXPlus extracted files have no extension (release_train_patients etc.)
         is_data_ext = ext in DATA_EXTS or (ext == "" and sz > 10_000)
         if is_data_ext:
-            flag = inspect_file_head(p) if ext not in (".zip", ".gz", ".bz2", ".tar", ".tgz", ".parquet", ".xlsx", ".xls", ".wav", ".pt", ".pkl", ".pk", ".pickle") else "OK"
+            flag = inspect_file_head(p) if ext not in (".zip", ".gz", ".bz2", ".tar", ".tgz", ".parquet", ".xlsx", ".xls", ".xpt", ".pdf", ".wav", ".pt", ".pkl", ".pk", ".pickle") else "OK"
             if flag != "OK":
                 bad_files.append({"file": str(p.relative_to(REPO_ROOT)), "issue": flag, "size": sz})
             elif sz == 0:

@@ -401,7 +401,7 @@
   },
   "mesh": {
     "files": 1,
-    "bytes": 0,
+    "bytes": 312952703,
     "rows": 0
   },
   "medgen": {
@@ -477,6 +477,41 @@
   "semigran_triage": {
     "files": 48,
     "bytes": 371822,
+    "rows": 0
+  },
+  "spoke": {
+    "files": 2,
+    "bytes": 36092,
+    "rows": 11
+  },
+  "chv": {
+    "files": 18,
+    "bytes": 20276826,
+    "rows": 166292
+  },
+  "icd10": {
+    "files": 6,
+    "bytes": 30349368,
+    "rows": 96330
+  },
+  "medlineplus_genetics": {
+    "files": 1,
+    "bytes": 8072413,
+    "rows": 0
+  },
+  "pro_ctcae": {
+    "files": 1,
+    "bytes": 167682,
+    "rows": 0
+  },
+  "nhanes": {
+    "files": 2,
+    "bytes": 5876160,
+    "rows": 0
+  },
+  "namcs": {
+    "files": 1,
+    "bytes": 20996250,
     "rows": 0
   }
 }

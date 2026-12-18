@@ -1,0 +1,58 @@
+{
+  "dataset_id": "icd10",
+  "canonical_name": "ICD-10",
+  "license": "WHO ICD-10 (derived CSV mirror; WHO terms apply)",
+  "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+  "total_extracted_files": 6,
+  "total_extracted_bytes": 30349368,
+  "file_extension_counts": {
+    "csv": 3,
+    "txt": 1,
+    "rb": 1,
+    "md": 1
+  },
+  "profiled_data_files": [
+    {
+      "file": "categories.csv",
+      "size_bytes": 1545684,
+      "format": "csv",
+      "rows": 24627,
+      "columns": [
+        "A00",
+        "Cholera"
+      ],
+      "num_columns": 2,
+      "null_counts_sample": {}
+    },
+    {
+      "file": "codes.csv",
+      "size_bytes": 14723847,
+      "format": "csv",
+      "rows": 71703,
+      "columns": [
+        "A00",
+        "0",
+        "A000",
+        "Cholera due to Vibrio cholerae 01, biovar cholerae",
+        "Cholera due to Vibrio cholerae 01, biovar cholerae.1",
+        "Cholera"
+      ],
+      "num_columns": 6,
+      "null_counts_sample": {
+        "0": 682
+      }
+    },
+    {
+      "file": "codes.txt",
+      "size_bytes": 14076464,
+      "format": "txt"
+    },
+    {
+      "file": "yourcodeshere.csv",
+      "size_bytes": 0,
+      "format": "csv",
+      "profile_error": "No columns to parse from file"
+    }
+  ],
+  "observed_total_rows_in_profiled_files": 96330
+}

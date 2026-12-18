@@ -734,5 +734,53 @@
     "file_count": 3,
     "manifest_sha256": "1e75ba732d9345846344e85f7143a0f2dcd087c8db58a429d20e6b5ae48207e1",
     "errors": []
+  },
+  "medlineplus_genetics": {
+    "dataset_id": "medlineplus_genetics",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\medlineplus_genetics",
+    "total_bytes": 8072413,
+    "file_count": 1,
+    "manifest_sha256": "525add765c1a4f1aa1eb394c434a53c8796802067ef8bfcee592c887f5561280",
+    "errors": []
+  },
+  "chv": {
+    "dataset_id": "chv",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\chv",
+    "total_bytes": 20276826,
+    "file_count": 18,
+    "manifest_sha256": "930428b44d0f4639cbfe5b0f4aaad9619c652ef2905951c853695049e34e266d",
+    "errors": []
+  },
+  "icd10": {
+    "dataset_id": "icd10",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\ontologies\\icd10",
+    "total_bytes": 30349368,
+    "file_count": 6,
+    "manifest_sha256": "9f3d03cacffdd3901b9da0a628b4b74d98558a67e63c58df9590c92c62ddf2ff",
+    "errors": []
+  },
+  "namcs": {
+    "dataset_id": "namcs",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\epidemiology\\namcs",
+    "total_bytes": 842438,
+    "file_count": 1,
+    "manifest_sha256": "e743a274808c96db3658718005c243fab3cc963b03b308faa2e219d11c8a453c",
+    "errors": []
+  },
+  "nhanes": {
+    "dataset_id": "nhanes",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\epidemiology\\nhanes",
+    "total_bytes": 5876160,
+    "file_count": 2,
+    "manifest_sha256": "3e8a4aa16fd1b3a1bc5eda983076a2c4e75c1e5c474e7834905daaeb523effbe",
+    "errors": []
+  },
+  "pro_ctcae": {
+    "dataset_id": "pro_ctcae",
+    "local_path": "S:\\SympAkin\\medical_data_repository\\02_raw\\adverse_events\\pro_ctcae",
+    "total_bytes": 167682,
+    "file_count": 1,
+    "manifest_sha256": "d52e1f6b52b7fc41607b0c830cd9e6c24e9a57d1df99f918753109bce6f074a0",
+    "errors": []
   }
 }
