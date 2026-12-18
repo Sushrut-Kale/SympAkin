@@ -73,6 +73,14 @@ def main() -> None:
             "credential_requirements": "NONE",
             "research_use_status": "ALLOWED",
         },
+        "diseasematcher": {
+            "access_type": "REGISTRATION_REQUIRED",
+            "credential_requirements": "HF_TOKEN_OR_GATED_ACCESS",
+        },
+        "eka_care_clinical_notes": {
+            "access_type": "REGISTRATION_REQUIRED",
+            "credential_requirements": "HF_TOKEN_OR_GATED_ACCESS",
+        },
     }
 
     summary_path = PROFILES_DIR / "_all_profiles_summary.json"

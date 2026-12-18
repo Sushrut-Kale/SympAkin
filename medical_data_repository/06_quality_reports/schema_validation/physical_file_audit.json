@@ -1,8 +1,7 @@
 {
   "summary": {
-    "VERIFIED_MEDICAL_DATA_PRESENT": 88,
-    "ISSUES_FOUND": 7,
-    "CODE_OR_DOCS_ONLY_NO_MEDICAL_DATA": 1
+    "VERIFIED_MEDICAL_DATA_PRESENT": 94,
+    "ISSUES_FOUND": 9
   },
   "datasets": [
     {
@@ -10,8 +9,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 42,
       "extracted_file_count": 42,
-      "usable_data_file_count": 7,
-      "usable_data_bytes": 846784929,
+      "usable_data_file_count": 8,
+      "usable_data_bytes": 847499112,
       "code_file_count": 15,
       "bad_files": [],
       "zip_errors": [],
@@ -27,6 +26,11 @@
           "file": "release_evidences.json",
           "size": 198524,
           "ext": ".json"
+        },
+        {
+          "file": "Dialogue01_Dataset.pdf",
+          "size": 714183,
+          "ext": ".pdf"
         },
         {
           "file": "citations.curation.json",
@@ -90,8 +94,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 515,
       "extracted_file_count": 515,
-      "usable_data_file_count": 57,
-      "usable_data_bytes": 7859655,
+      "usable_data_file_count": 62,
+      "usable_data_bytes": 11907609,
       "code_file_count": 101,
       "bad_files": [
         {
@@ -125,33 +129,33 @@
           "ext": ".txt"
         },
         {
+          "file": "Context-Aware Symptom Checking for Disease Diagnosis Using Hierarchical Reinforcement Learning.pdf",
+          "size": 682746,
+          "ext": ".pdf"
+        },
+        {
+          "file": "End-to-End Knowledge-Routed Relational Dialogue System for Automatic Diagnosis.pdf",
+          "size": 464679,
+          "ext": ".pdf"
+        },
+        {
+          "file": "NIPS-2018-REFUEL Exploring Sparse Features in Deep Reinforcement Learning for Fast Disease Diagnosis.pdf",
+          "size": 1599058,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Task-oriented dialogue system for automatic diagnosis.pdf",
+          "size": 701364,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Xia \u7b49\u3002 - 2020 - Generative Adversarial Regularized Mutual Informat.pdf",
+          "size": 600107,
+          "ext": ".pdf"
+        },
+        {
           "file": "action_mat_dxy.txt",
           "size": 20784,
-          "ext": ".txt"
-        },
-        {
-          "file": "dia_acts_dxy.txt",
-          "size": 57,
-          "ext": ".txt"
-        },
-        {
-          "file": "diseases_dxy.txt",
-          "size": 79,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_num_dict_dxy.txt",
-          "size": 2117,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_pro_dxy.txt",
-          "size": 1850,
-          "ext": ".txt"
-        },
-        {
-          "file": "dxy_dialog_data_dialog_v2.txt",
-          "size": 673127,
           "ext": ".txt"
         }
       ]
@@ -216,8 +220,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 515,
       "extracted_file_count": 515,
-      "usable_data_file_count": 57,
-      "usable_data_bytes": 7859655,
+      "usable_data_file_count": 62,
+      "usable_data_bytes": 11907609,
       "code_file_count": 101,
       "bad_files": [
         {
@@ -251,33 +255,33 @@
           "ext": ".txt"
         },
         {
+          "file": "Context-Aware Symptom Checking for Disease Diagnosis Using Hierarchical Reinforcement Learning.pdf",
+          "size": 682746,
+          "ext": ".pdf"
+        },
+        {
+          "file": "End-to-End Knowledge-Routed Relational Dialogue System for Automatic Diagnosis.pdf",
+          "size": 464679,
+          "ext": ".pdf"
+        },
+        {
+          "file": "NIPS-2018-REFUEL Exploring Sparse Features in Deep Reinforcement Learning for Fast Disease Diagnosis.pdf",
+          "size": 1599058,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Task-oriented dialogue system for automatic diagnosis.pdf",
+          "size": 701364,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Xia \u7b49\u3002 - 2020 - Generative Adversarial Regularized Mutual Informat.pdf",
+          "size": 600107,
+          "ext": ".pdf"
+        },
+        {
           "file": "action_mat_dxy.txt",
           "size": 20784,
-          "ext": ".txt"
-        },
-        {
-          "file": "dia_acts_dxy.txt",
-          "size": 57,
-          "ext": ".txt"
-        },
-        {
-          "file": "diseases_dxy.txt",
-          "size": 79,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_num_dict_dxy.txt",
-          "size": 2117,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_pro_dxy.txt",
-          "size": 1850,
-          "ext": ".txt"
-        },
-        {
-          "file": "dxy_dialog_data_dialog_v2.txt",
-          "size": 673127,
           "ext": ".txt"
         }
       ]
@@ -287,8 +291,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 515,
       "extracted_file_count": 515,
-      "usable_data_file_count": 57,
-      "usable_data_bytes": 7859655,
+      "usable_data_file_count": 62,
+      "usable_data_bytes": 11907609,
       "code_file_count": 101,
       "bad_files": [
         {
@@ -322,33 +326,33 @@
           "ext": ".txt"
         },
         {
+          "file": "Context-Aware Symptom Checking for Disease Diagnosis Using Hierarchical Reinforcement Learning.pdf",
+          "size": 682746,
+          "ext": ".pdf"
+        },
+        {
+          "file": "End-to-End Knowledge-Routed Relational Dialogue System for Automatic Diagnosis.pdf",
+          "size": 464679,
+          "ext": ".pdf"
+        },
+        {
+          "file": "NIPS-2018-REFUEL Exploring Sparse Features in Deep Reinforcement Learning for Fast Disease Diagnosis.pdf",
+          "size": 1599058,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Task-oriented dialogue system for automatic diagnosis.pdf",
+          "size": 701364,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Xia \u7b49\u3002 - 2020 - Generative Adversarial Regularized Mutual Informat.pdf",
+          "size": 600107,
+          "ext": ".pdf"
+        },
+        {
           "file": "action_mat_dxy.txt",
           "size": 20784,
-          "ext": ".txt"
-        },
-        {
-          "file": "dia_acts_dxy.txt",
-          "size": 57,
-          "ext": ".txt"
-        },
-        {
-          "file": "diseases_dxy.txt",
-          "size": 79,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_num_dict_dxy.txt",
-          "size": 2117,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_pro_dxy.txt",
-          "size": 1850,
-          "ext": ".txt"
-        },
-        {
-          "file": "dxy_dialog_data_dialog_v2.txt",
-          "size": 673127,
           "ext": ".txt"
         }
       ]
@@ -358,8 +362,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 515,
       "extracted_file_count": 515,
-      "usable_data_file_count": 57,
-      "usable_data_bytes": 7859655,
+      "usable_data_file_count": 62,
+      "usable_data_bytes": 11907609,
       "code_file_count": 101,
       "bad_files": [
         {
@@ -393,33 +397,33 @@
           "ext": ".txt"
         },
         {
+          "file": "Context-Aware Symptom Checking for Disease Diagnosis Using Hierarchical Reinforcement Learning.pdf",
+          "size": 682746,
+          "ext": ".pdf"
+        },
+        {
+          "file": "End-to-End Knowledge-Routed Relational Dialogue System for Automatic Diagnosis.pdf",
+          "size": 464679,
+          "ext": ".pdf"
+        },
+        {
+          "file": "NIPS-2018-REFUEL Exploring Sparse Features in Deep Reinforcement Learning for Fast Disease Diagnosis.pdf",
+          "size": 1599058,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Task-oriented dialogue system for automatic diagnosis.pdf",
+          "size": 701364,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Xia \u7b49\u3002 - 2020 - Generative Adversarial Regularized Mutual Informat.pdf",
+          "size": 600107,
+          "ext": ".pdf"
+        },
+        {
           "file": "action_mat_dxy.txt",
           "size": 20784,
-          "ext": ".txt"
-        },
-        {
-          "file": "dia_acts_dxy.txt",
-          "size": 57,
-          "ext": ".txt"
-        },
-        {
-          "file": "diseases_dxy.txt",
-          "size": 79,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_num_dict_dxy.txt",
-          "size": 2117,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_pro_dxy.txt",
-          "size": 1850,
-          "ext": ".txt"
-        },
-        {
-          "file": "dxy_dialog_data_dialog_v2.txt",
-          "size": 673127,
           "ext": ".txt"
         }
       ]
@@ -429,8 +433,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 515,
       "extracted_file_count": 515,
-      "usable_data_file_count": 57,
-      "usable_data_bytes": 7859655,
+      "usable_data_file_count": 62,
+      "usable_data_bytes": 11907609,
       "code_file_count": 101,
       "bad_files": [
         {
@@ -464,33 +468,33 @@
           "ext": ".txt"
         },
         {
+          "file": "Context-Aware Symptom Checking for Disease Diagnosis Using Hierarchical Reinforcement Learning.pdf",
+          "size": 682746,
+          "ext": ".pdf"
+        },
+        {
+          "file": "End-to-End Knowledge-Routed Relational Dialogue System for Automatic Diagnosis.pdf",
+          "size": 464679,
+          "ext": ".pdf"
+        },
+        {
+          "file": "NIPS-2018-REFUEL Exploring Sparse Features in Deep Reinforcement Learning for Fast Disease Diagnosis.pdf",
+          "size": 1599058,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Task-oriented dialogue system for automatic diagnosis.pdf",
+          "size": 701364,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Xia \u7b49\u3002 - 2020 - Generative Adversarial Regularized Mutual Informat.pdf",
+          "size": 600107,
+          "ext": ".pdf"
+        },
+        {
           "file": "action_mat_dxy.txt",
           "size": 20784,
-          "ext": ".txt"
-        },
-        {
-          "file": "dia_acts_dxy.txt",
-          "size": 57,
-          "ext": ".txt"
-        },
-        {
-          "file": "diseases_dxy.txt",
-          "size": 79,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_num_dict_dxy.txt",
-          "size": 2117,
-          "ext": ".txt"
-        },
-        {
-          "file": "dise_sym_pro_dxy.txt",
-          "size": 1850,
-          "ext": ".txt"
-        },
-        {
-          "file": "dxy_dialog_data_dialog_v2.txt",
-          "size": 673127,
           "ext": ".txt"
         }
       ]
@@ -630,8 +634,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 15,
       "extracted_file_count": 15,
-      "usable_data_file_count": 4,
-      "usable_data_bytes": 849696,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 8576361,
       "code_file_count": 4,
       "bad_files": [],
       "zip_errors": [],
@@ -657,6 +661,11 @@
           "file": "agentclinic_nejm_extended.jsonl",
           "size": 191461,
           "ext": ".jsonl"
+        },
+        {
+          "file": "AgentClinicPaper.pdf",
+          "size": 7726665,
+          "ext": ".pdf"
         }
       ]
     },
@@ -740,14 +749,19 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 15,
       "extracted_file_count": 15,
-      "usable_data_file_count": 4,
-      "usable_data_bytes": 315619938,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 315836941,
       "code_file_count": 5,
       "bad_files": [],
       "zip_errors": [],
       "part_files": [],
       "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
       "sample_data_files": [
+        {
+          "file": "Supplemental_Material.pdf",
+          "size": 217003,
+          "ext": ".pdf"
+        },
         {
           "file": "medcasereasoning_core.csv",
           "size": 205157823,
@@ -860,8 +874,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 89,
       "extracted_file_count": 89,
-      "usable_data_file_count": 37,
-      "usable_data_bytes": 72015062,
+      "usable_data_file_count": 38,
+      "usable_data_bytes": 72643907,
       "code_file_count": 30,
       "bad_files": [
         {
@@ -900,6 +914,11 @@
           "ext": ".xml"
         },
         {
+          "file": "MDS_annotation_guide.pdf",
+          "size": 628845,
+          "ext": ".pdf"
+        },
+        {
           "file": "dev_human_annotation.txt",
           "size": 925702,
           "ext": ".txt"
@@ -908,11 +927,6 @@
           "file": "dev_natural_perturbation.txt",
           "size": 1336364,
           "ext": ".txt"
-        },
-        {
-          "file": "ReMeDi-base.json",
-          "size": 17385176,
-          "ext": ".json"
         }
       ]
     },
@@ -1931,8 +1945,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 86,
       "extracted_file_count": 86,
-      "usable_data_file_count": 11,
-      "usable_data_bytes": 10837360,
+      "usable_data_file_count": 12,
+      "usable_data_bytes": 11100067,
       "code_file_count": 58,
       "bad_files": [],
       "zip_errors": [],
@@ -1960,6 +1974,11 @@
           "ext": ".json"
         },
         {
+          "file": "Medical Annotation Instruction.pdf",
+          "size": 262707,
+          "ext": ".pdf"
+        },
+        {
           "file": "annotations.json",
           "size": 4547630,
           "ext": ".json"
@@ -1972,11 +1991,6 @@
         {
           "file": "sample_annotations.json",
           "size": 17676,
-          "ext": ".json"
-        },
-        {
-          "file": "sample.json",
-          "size": 22035,
           "ext": ".json"
         }
       ]
@@ -2196,8 +2210,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 7,
       "extracted_file_count": 7,
-      "usable_data_file_count": 2,
-      "usable_data_bytes": 371950865,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 374218437,
       "code_file_count": 0,
       "bad_files": [],
       "zip_errors": [],
@@ -2208,6 +2222,21 @@
           "file": "augmented_notes_30K.jsonl",
           "size": 371946943,
           "ext": ".jsonl"
+        },
+        {
+          "file": "data_pipeline.pdf",
+          "size": 199478,
+          "ext": ".pdf"
+        },
+        {
+          "file": "report.pdf",
+          "size": 2003748,
+          "ext": ".pdf"
+        },
+        {
+          "file": "template.pdf",
+          "size": 64346,
+          "ext": ".pdf"
         },
         {
           "file": "template_definitions.json",
@@ -3077,8 +3106,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 56,
       "extracted_file_count": 56,
-      "usable_data_file_count": 13,
-      "usable_data_bytes": 4177476633,
+      "usable_data_file_count": 14,
+      "usable_data_bytes": 4192426736,
       "code_file_count": 35,
       "bad_files": [],
       "zip_errors": [],
@@ -3132,14 +3161,19 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 60,
       "extracted_file_count": 102,
-      "usable_data_file_count": 19,
-      "usable_data_bytes": 163689045,
+      "usable_data_file_count": 22,
+      "usable_data_bytes": 346227292,
       "code_file_count": 11,
       "bad_files": [],
       "zip_errors": [],
       "part_files": [],
       "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
       "sample_data_files": [
+        {
+          "file": "hetionet-v1.0-edges.sif",
+          "size": 91228255,
+          "ext": ".sif"
+        },
         {
           "file": "hetionet-v1.0-nodes.tsv",
           "size": 2509984,
@@ -3174,11 +3208,31 @@
           "file": "hetionet-v1.0.db.tar.bz2",
           "size": 57630944,
           "ext": ".bz2"
+        }
+      ]
+    },
+    {
+      "dataset_id": "spoke",
+      "registry_status": "PARTIALLY_DOWNLOADED",
+      "raw_file_count": 2,
+      "extracted_file_count": 0,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 36092,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "swagger_v1.json",
+          "size": 25661,
+          "ext": ".json"
         },
         {
-          "file": "labels.tsv",
-          "size": 333,
-          "ext": ".tsv"
+          "file": "types.json",
+          "size": 10431,
+          "ext": ".json"
         }
       ]
     },
@@ -3208,12 +3262,88 @@
       ]
     },
     {
+      "dataset_id": "chv",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 18,
+      "extracted_file_count": 18,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 20200555,
+      "code_file_count": 5,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "CHV_concepts_terms_flatfile_20110204.tsv",
+          "size": 19832697,
+          "ext": ".tsv"
+        },
+        {
+          "file": "incorrect_mappings_flat_file_2006-Aug-15.tsv",
+          "size": 239216,
+          "ext": ".tsv"
+        },
+        {
+          "file": "ngrams_flat_file_2005-Dec-19.tsv",
+          "size": 27730,
+          "ext": ".tsv"
+        },
+        {
+          "file": "ReadMe.pdf",
+          "size": 27571,
+          "ext": ".pdf"
+        },
+        {
+          "file": "stop_concepts_flat_file_2005-Dec-19.tsv",
+          "size": 73341,
+          "ext": ".tsv"
+        }
+      ]
+    },
+    {
+      "dataset_id": "icd10",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 6,
+      "extracted_file_count": 6,
+      "usable_data_file_count": 3,
+      "usable_data_bytes": 30345995,
+      "code_file_count": 0,
+      "bad_files": [
+        {
+          "file": "03_extracted\\icd10\\github_repo\\yourcodeshere.csv",
+          "issue": "EMPTY_FILE",
+          "size": 0
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": [
+        {
+          "file": "categories.csv",
+          "size": 1545684,
+          "ext": ".csv"
+        },
+        {
+          "file": "codes.csv",
+          "size": 14723847,
+          "ext": ".csv"
+        },
+        {
+          "file": "codes.txt",
+          "size": 14076464,
+          "ext": ".txt"
+        }
+      ]
+    },
+    {
       "dataset_id": "icd10_cm",
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 1,
       "extracted_file_count": 6,
-      "usable_data_file_count": 4,
-      "usable_data_bytes": 21281020,
+      "usable_data_file_count": 6,
+      "usable_data_bytes": 21510265,
       "code_file_count": 0,
       "bad_files": [],
       "zip_errors": [],
@@ -3239,6 +3369,16 @@
           "file": "icd10cm-order-addenda-2026.txt",
           "size": 116438,
           "ext": ".txt"
+        },
+        {
+          "file": "icd10cmCodesFile.pdf",
+          "size": 114844,
+          "ext": ".pdf"
+        },
+        {
+          "file": "icd10OrderFiles.pdf",
+          "size": 114401,
+          "ext": ".pdf"
         }
       ]
     },
@@ -3292,14 +3432,20 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 1,
       "extracted_file_count": 1,
-      "usable_data_file_count": 0,
-      "usable_data_bytes": 0,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 312952703,
       "code_file_count": 0,
       "bad_files": [],
       "zip_errors": [],
       "part_files": [],
-      "verdict": "CODE_OR_DOCS_ONLY_NO_MEDICAL_DATA",
-      "sample_data_files": []
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "desc2026.xml",
+          "size": 312952703,
+          "ext": ".xml"
+        }
+      ]
     },
     {
       "dataset_id": "medgen",
@@ -3340,6 +3486,26 @@
           "ext": ".xml"
         }
       ]
+    },
+    {
+      "dataset_id": "medlineplus_genetics",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 0,
+      "usable_data_bytes": 0,
+      "code_file_count": 0,
+      "bad_files": [
+        {
+          "file": "03_extracted\\medlineplus_genetics\\direct\\ghr-summaries.xml",
+          "issue": "HTML_ERROR_PAGE",
+          "size": 8072413
+        }
+      ],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "ISSUES_FOUND",
+      "sample_data_files": []
     },
     {
       "dataset_id": "ctd",
@@ -3416,8 +3582,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 19,
       "extracted_file_count": 19,
-      "usable_data_file_count": 4,
-      "usable_data_bytes": 88311490,
+      "usable_data_file_count": 5,
+      "usable_data_bytes": 88983659,
       "code_file_count": 7,
       "bad_files": [],
       "zip_errors": [],
@@ -3438,6 +3604,11 @@
           "file": "validation-00000-of-00001.parquet",
           "size": 1476104,
           "ext": ".parquet"
+        },
+        {
+          "file": "Medmcqa_poster.pdf",
+          "size": 672169,
+          "ext": ".pdf"
         },
         {
           "file": "readme.txt",
@@ -3562,6 +3733,26 @@
       ]
     },
     {
+      "dataset_id": "pro_ctcae",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 1,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 167682,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "item-library.pdf",
+          "size": 167682,
+          "ext": ".pdf"
+        }
+      ]
+    },
+    {
       "dataset_id": "sider",
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 14,
@@ -3641,8 +3832,8 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 1,
       "extracted_file_count": 18,
-      "usable_data_file_count": 8,
-      "usable_data_bytes": 328423771,
+      "usable_data_file_count": 18,
+      "usable_data_bytes": 330842949,
       "code_file_count": 0,
       "bad_files": [],
       "zip_errors": [],
@@ -3650,9 +3841,34 @@
       "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
       "sample_data_files": [
         {
+          "file": "FAQs.pdf",
+          "size": 270721,
+          "ext": ".pdf"
+        },
+        {
+          "file": "Readme.pdf",
+          "size": 131553,
+          "ext": ".pdf"
+        },
+        {
+          "file": "ASC_NTS.pdf",
+          "size": 341968,
+          "ext": ".pdf"
+        },
+        {
+          "file": "DEMO26Q3.pdf",
+          "size": 197690,
+          "ext": ".pdf"
+        },
+        {
           "file": "DEMO26Q3.txt",
           "size": 59266614,
           "ext": ".txt"
+        },
+        {
+          "file": "DRUG26Q3.pdf",
+          "size": 918053,
+          "ext": ".pdf"
         },
         {
           "file": "DRUG26Q3.txt",
@@ -3660,34 +3876,9 @@
           "ext": ".txt"
         },
         {
-          "file": "INDI26Q3.txt",
-          "size": 50941682,
-          "ext": ".txt"
-        },
-        {
-          "file": "OUTC26Q3.txt",
-          "size": 6333344,
-          "ext": ".txt"
-        },
-        {
-          "file": "REAC26Q3.txt",
-          "size": 51721596,
-          "ext": ".txt"
-        },
-        {
-          "file": "RPSR26Q3.txt",
-          "size": 227740,
-          "ext": ".txt"
-        },
-        {
-          "file": "THER26Q3.txt",
-          "size": 12644818,
-          "ext": ".txt"
-        },
-        {
-          "file": "DELETE26Q3.txt",
-          "size": 37934,
-          "ext": ".txt"
+          "file": "INDI26Q3.pdf",
+          "size": 116459,
+          "ext": ".pdf"
         }
       ]
     },
@@ -3712,9 +3903,54 @@
       ]
     },
     {
+      "dataset_id": "nhanes",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 3,
+      "extracted_file_count": 2,
+      "usable_data_file_count": 2,
+      "usable_data_bytes": 5876160,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "DEMO_L.XPT",
+          "size": 2582160,
+          "ext": ".xpt"
+        },
+        {
+          "file": "MCQ_L.XPT",
+          "size": 3294000,
+          "ext": ".xpt"
+        }
+      ]
+    },
+    {
+      "dataset_id": "namcs",
+      "registry_status": "DOWNLOADED_AND_VERIFIED",
+      "raw_file_count": 4,
+      "extracted_file_count": 1,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 20996250,
+      "code_file_count": 0,
+      "bad_files": [],
+      "zip_errors": [],
+      "part_files": [],
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "namcs2019",
+          "size": 20996250,
+          "ext": "no_ext"
+        }
+      ]
+    },
+    {
       "dataset_id": "nhamcs",
       "registry_status": "DOWNLOADED_AND_VERIFIED",
-      "raw_file_count": 1,
+      "raw_file_count": 2,
       "extracted_file_count": 1,
       "usable_data_file_count": 1,
       "usable_data_bytes": 38637488,

@@ -35,6 +35,8 @@ def inspect_file_head(p: Path) -> str:
     if b"618 jwt:expired" in raw:
         return "JWT_EXPIRED_ERROR"
     low = raw.lower()
+    if p.suffix.lower() == ".xml" and low.lstrip().startswith(b"<?xml"):
+        return "OK"
     if (b"<html" in low or b"<!doctype html" in low) and p.suffix.lower() not in (".html", ".htm"):
         return "HTML_ERROR_PAGE"
     return "OK"
