@@ -1,0 +1,305 @@
+{
+  "phase": "SYMPAKIN V4.0-A",
+  "generated_at": "2026-12-24T14:10:33Z",
+  "snapshot_id": "SYMPAKIN_NLP_DATA_V4_0_A",
+  "classification": "NLP DATASETS READY WITH DOCUMENTED LIMITATIONS",
+  "source_registry": {
+    "total_sources_inspected": 147,
+    "physically_available_count": 103,
+    "nlp_compatible_sources_count": 51,
+    "accepted_for_nlp_training_count": 51,
+    "restricted_or_quarantined_or_rejected_count": 96,
+    "suitability_counts": {
+      "SYNTHETIC_TRAINING": 1,
+      "QUESTION_TEMPLATE_SOURCE": 12,
+      "UNSUITABLE": 40,
+      "QUARANTINED": 25,
+      "WEAKLY_SUPERVISED": 9,
+      "UNLABELED_CLINICAL_TEXT": 10,
+      "EVALUATION_ONLY": 9,
+      "RESTRICTED": 31,
+      "TERMINOLOGY_ONLY": 27,
+      "GOLD_SUPERVISED": 2,
+      "HUMAN_ANNOTATED": 3
+    },
+    "training_permission_counts": {
+      "PERMITTED_TERM_AND_QUESTION_MAPPING_ONLY_TEST_VAL_LOCKED": 1,
+      "UNAVAILABLE_NOT_DOWNLOADED": 13,
+      "NOT_SUITABLE_OR_NON_TEXT": 27,
+      "QUARANTINED_EXCLUDED_FROM_TRAINING": 25,
+      "PERMITTED_RESEARCH_ONLY": 7,
+      "PERMITTED_EVALUATION_OR_AUXILIARY_QA_ONLY": 9,
+      "RESTRICTED_ACCESS_DENIED": 31,
+      "PERMITTED_UNRESTRICTED": 8,
+      "PERMITTED_AUXILIARY_CONTEXT": 5,
+      "PERMITTED_RESEARCH_TRAINING": 3,
+      "PERMITTED_RESEARCH_OR_UNRESTRICTED": 18
+    }
+  },
+  "gold_ner": {
+    "total_gold_documents": 5185,
+    "by_source": {
+      "medmentions": 4392,
+      "ncbi_disease": 793
+    },
+    "by_split": {
+      "train": 3018,
+      "evaluation": 979,
+      "validation": 978,
+      "calibration": 210
+    },
+    "total_gold_entity_spans": 86524,
+    "entity_counts_by_label": {
+      "DISEASE": 31517,
+      "CLINICAL_SIGN": 15675,
+      "MEDICATION": 11366,
+      "ANATOMY": 9694,
+      "MEDICAL_PROCEDURE": 15512,
+      "SYMPTOM": 1886,
+      "CLINICAL_MEASUREMENT": 874
+    },
+    "span_alignment_mismatches_skipped": 1,
+    "excluded_medmentions_non_clinical_spans": 292908,
+    "cadec_limitation_note": "CADEC.v1 excluded from full-text sentence NER because AskAPatient prose .txt files are absent locally; preserved in terminology & semantic pairs."
+  },
+  "terminology": {
+    "terminology_version": "4.0.0-a",
+    "counts": {
+      "symptom_lexicon": 57526,
+      "disease_lexicon": 182734,
+      "anatomy_lexicon": 15047,
+      "consumer_health_terms": 167653,
+      "cadec_extracted_spans": 9111,
+      "chv_terms": 158515,
+      "medical_abbreviations": 1098,
+      "ambiguous_terms": 18529
+    },
+    "sources": [
+      "hpo",
+      "hpo_phenotype_hpoa",
+      "symptom_ontology",
+      "mondo",
+      "disease_ontology",
+      "uberon",
+      "orphadata_phenotypes",
+      "primekg",
+      "hetionet",
+      "ctcae_v5",
+      "icd10",
+      "mesh",
+      "ctd",
+      "chv",
+      "cadec",
+      "ddxplus",
+      "medmentions"
+    ]
+  },
+  "semantic_pairs": {
+    "positive_pairs": 36316,
+    "hard_negative_pairs": 1651,
+    "negative_pairs": 25000,
+    "ambiguous_pairs": 5005,
+    "positive_split_counts": {
+      "train": 27192,
+      "calibration": 1757,
+      "validation": 3630,
+      "evaluation": 3737
+    },
+    "hard_negative_split_counts": {
+      "train": 1204,
+      "calibration": 80,
+      "validation": 182,
+      "evaluation": 185
+    },
+    "zero_contradicting_negatives_verified": true
+  },
+  "dialogues_and_questions": {
+    "permitted_conversations_exported": 40468,
+    "permitted_turns_exported": 925267,
+    "rejected_empty_or_corrupt_turns": 9202,
+    "duplicate_turns_flagged": 415294,
+    "privacy_quarantined_conversations": 197,
+    "pii_detections_redacted": {
+      "PERSON_NAME_CUE": 8920,
+      "MRN": 197,
+      "URL": 9
+    },
+    "conversations_by_tier": {
+      "unrestricted": 13477,
+      "research_only": 26991
+    },
+    "conversations_by_language": {
+      "en": 16120,
+      "zh": 24348
+    },
+    "turns_by_language": {
+      "en": 312864,
+      "zh": 611687,
+      "mixed": 716
+    },
+    "turns_by_speaker_role": {
+      "DOCTOR": 377202,
+      "PATIENT": 379589,
+      "OTHER": 168476
+    },
+    "patient_facing_questions_total": 33509,
+    "patient_facing_questions_by_language": {
+      "en": 11216,
+      "zh": 22284,
+      "mixed": 9
+    },
+    "patient_facing_questions_by_subtype": {
+      "BINARY": 31789,
+      "MULTI_SELECT": 2,
+      "ANATOMICAL": 327,
+      "CATEGORICAL": 14,
+      "SEVERITY": 53,
+      "FREQUENCY": 125,
+      "DURATION": 774,
+      "SAFETY": 421,
+      "CLARIFICATION": 4
+    },
+    "patient_facing_question_duplicates_flagged": 126,
+    "ddxplus_mapped_evidence_questions": 223
+  },
+  "weak_supervision": {
+    "lf_version": "1.0.0",
+    "lf_vs_medmentions_gold_sample": {
+      "docs_checked": 300,
+      "exact_span_tp": 593,
+      "exact_span_fp": 3038,
+      "exact_span_fn": 1150,
+      "precision": 0.1633,
+      "recall": 0.3402,
+      "f1": 0.2207
+    },
+    "ner_weak_records": 8222,
+    "lf_abstention_zero_entity_patient_turns": 12428,
+    "lf_negation_uncertainty_conflicts": 160,
+    "schema_validation_errors": 0,
+    "clinical_context_records": 3028,
+    "clinical_attribute_records": 890,
+    "dialogue_context_records": 13654,
+    "answer_understanding_records": 15000,
+    "weak_entity_label_counts": {
+      "SYMPTOM": 13008,
+      "DISEASE": 336
+    },
+    "assertion_counts": {
+      "UNCERTAIN": 1430,
+      "ABSENT": 1784,
+      "PRESENT": 10145,
+      "UNKNOWN": 13
+    },
+    "temporality_counts": {
+      "CURRENT": 12946,
+      "HISTORICAL": 413,
+      "HYPOTHETICAL": 13
+    },
+    "experiencer_counts": {
+      "PATIENT": 12583,
+      "FAMILY_MEMBER": 712,
+      "OTHER_PERSON": 77
+    },
+    "attribute_counts": {
+      "DURATION": 74,
+      "LATERALITY": 674,
+      "SEVERITY": 164,
+      "FREQUENCY": 130,
+      "TRIGGER": 20,
+      "ONSET": 42,
+      "RELIEVING_FACTOR": 6,
+      "MEASUREMENT_VALUE": 1,
+      "MEASUREMENT_UNIT": 1
+    },
+    "weak_ner_splits": {
+      "evaluation": 1008,
+      "train": 6387,
+      "calibration": 329,
+      "validation": 498
+    }
+  },
+  "frozen_manifest": {
+    "total_frozen_files": 117,
+    "total_size_mb": 366.11,
+    "nlp_workspace_disk_mb": 366.38,
+    "export_summary": {
+      "ner_gold": {
+        "train": 3018,
+        "calibration": 210,
+        "validation": 978,
+        "evaluation": 979
+      },
+      "ner_weak": {
+        "train": 6387,
+        "calibration": 329,
+        "validation": 498,
+        "evaluation": 1008
+      },
+      "entity_linking": {
+        "train": 50251,
+        "calibration": 3449,
+        "validation": 16718,
+        "evaluation": 16106
+      },
+      "semantic_matching": {
+        "train": 47058,
+        "calibration": 3090,
+        "validation": 6328,
+        "evaluation": 6491
+      },
+      "negation": {
+        "train": 1097,
+        "calibration": 40,
+        "validation": 104,
+        "evaluation": 188
+      },
+      "assertion": {
+        "train": 2313,
+        "calibration": 97,
+        "validation": 223,
+        "evaluation": 375
+      },
+      "experiencer": {
+        "train": 394,
+        "calibration": 22,
+        "validation": 33,
+        "evaluation": 51
+      },
+      "temporality": {
+        "train": 234,
+        "calibration": 10,
+        "validation": 27,
+        "evaluation": 45
+      },
+      "adversarial_challenge_units": 20,
+      "clinical_attributes": {
+        "train": 701,
+        "calibration": 35,
+        "validation": 57,
+        "evaluation": 91
+      },
+      "dialogue_understanding": {
+        "train": 23751,
+        "calibration": 1403,
+        "validation": 873,
+        "evaluation": 2627
+      },
+      "question_understanding_en": {
+        "train": 8386,
+        "calibration": 532,
+        "validation": 1169,
+        "evaluation": 1129
+      }
+    }
+  },
+  "tests": {
+    "pytest_nlp_ml_backend_passed": 31,
+    "failed": 0,
+    "skipped": 0
+  },
+  "v3_1_reference": {
+    "classification": "V3.1 RESEARCH BACKEND VERIFIED WITH DOCUMENTED LIMITATIONS",
+    "preserved": true
+  }
+}

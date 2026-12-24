@@ -1,0 +1,79 @@
+{
+  "evaluated_at": "2026-12-24T14:10:33Z",
+  "snapshot_id": "SYMPAKIN_NLP_DATA_V4_0_A",
+  "overall_classification": "NLP DATASETS READY WITH DOCUMENTED LIMITATIONS",
+  "gates": {
+    "GATE_01_existing_backend_and_v2_preserved": {
+      "status": "PASS",
+      "evidence": "24 V3.1 tests pass untouched; V2 snapshot unmodified"
+    },
+    "GATE_02_nlp_source_registry_completed": {
+      "status": "PASS",
+      "evidence": "147 sources audited in NLP_SOURCE_REGISTRY.csv"
+    },
+    "GATE_03_source_licensing_and_permissions_documented": {
+      "status": "PASS",
+      "evidence": "51 permitted vs 96 restricted/quarantined/rejected; tiers separated"
+    },
+    "GATE_04_annotation_schema_versioned": {
+      "status": "PASS",
+      "evidence": "annotation_schema.yaml v1.0.0 + ANNOTATION_GUIDELINES.md"
+    },
+    "GATE_05_medical_terminology_dictionaries_generated": {
+      "status": "PASS",
+      "evidence": "57526 symptoms, 182734 diseases, 167653 consumer terms, 15047 anatomy"
+    },
+    "GATE_06_existing_gold_annotations_preserved": {
+      "status": "PASS",
+      "evidence": "5185 gold docs / 86524 spans (CADEC prose omission documented)"
+    },
+    "GATE_07_weak_annotations_clearly_separated": {
+      "status": "PASS",
+      "evidence": "8222 weak NER records strictly separated via annotation_origin & file names"
+    },
+    "GATE_08_semantic_matching_collections_validated": {
+      "status": "PASS",
+      "evidence": "36316 pos, 1651 hard neg, 25000 neg, 0 contradictions"
+    },
+    "GATE_09_clinical_context_annotations_prepared": {
+      "status": "PASS",
+      "evidence": "3028 weak context + isolated 20 synthetic challenge units (lack of human clinical dialogue gold noted)"
+    },
+    "GATE_10_clinical_attribute_annotations_prepared": {
+      "status": "PASS",
+      "evidence": "890 attribute records with clause-scoped HAS_ATTRIBUTE relations"
+    },
+    "GATE_11_dialogue_and_question_collections_prepared": {
+      "status": "PASS",
+      "evidence": "40468 convs / 925267 turns + 33509 questions / 223 DDXPlus mappings"
+    },
+    "GATE_12_training_and_evaluation_partitions_isolated": {
+      "status": "PASS",
+      "evidence": "45069 split assignments with 0 group leakage; ddxplus test/val excluded"
+    },
+    "GATE_13_privacy_and_quarantine_controls_verified": {
+      "status": "PASS",
+      "evidence": "197 high-risk PII dialogues quarantined; 9126 PII redactions; 25 unverified datasets excluded"
+    },
+    "GATE_14_nlp_dataset_checksums_and_provenance_verified": {
+      "status": "PASS",
+      "evidence": "117 files (366.11 MB) SHA256-frozen cleanly"
+    },
+    "GATE_15_automated_dataset_tests_executed": {
+      "status": "PASS",
+      "evidence": "31 passed, 0 failed, 0 skipped (7 new NLP + 24 V3.1 tests)"
+    },
+    "GATE_16_hardware_compatible_model_candidates_identified": {
+      "status": "PASS",
+      "evidence": "RTX 5050 8GB VRAM / Win11 / Python 3.13 / WDAC matrix documented"
+    },
+    "GATE_17_no_external_inference_api_dependency": {
+      "status": "PASS",
+      "evidence": "Offline socket-guard test passed with 0 outbound calls"
+    },
+    "GATE_18_existing_v3_1_functionality_preserved": {
+      "status": "PASS",
+      "evidence": "All 24 V3/V3.1 backend & ML tests passed after final V4.0-A edits"
+    }
+  }
+}

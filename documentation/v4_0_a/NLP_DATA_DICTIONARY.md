@@ -1,0 +1,7 @@
+# NLP DATA DICTIONARY
+
+1. **`ner_gold.jsonl` / `ner_weak.jsonl`:** `record_id`, `source_dataset`, `source_version`, `source_record_id`, `conversation_id`, `patient_group_id`, `language`, `text`, `entities[{entity_id, start, end, text, label, canonical_id, assertion, temporality, experiencer}]`, `tokens`, `bio_tags`, `bioes_tags`, `annotation_origin`, `review_status`, `license_tier`, `split`.
+2. **`symptom_lexicon.parquet` / `disease_lexicon.parquet` / `anatomy_lexicon.parquet` / `consumer_health_terms.parquet` / `medical_abbreviations.parquet` / `ambiguous_terms.parquet`:** Canonical IDs, preferred/consumer surface strings, cross-ontology IDs (`HPO`, `MONDO`, `ICD10`, `MedDRA`, `SNOMED`), source IDs, and `license_tier`.
+3. **`positive_pairs.parquet` / `hard_negative_pairs.parquet` / `negative_pairs.parquet`:** `pair_id`, `text_a`, `text_b`, `label` (`1`/`0`), `pair_type`, `canonical_concept_id` or `confusion_reason`, `source_dataset`, `license_tier`, `split`.
+4. **`conversations.parquet` / `dialogue_turns.parquet`:** Turn-ordered dialogue store separating `PATIENT` vs `DOCTOR` (`raw_text`, PII-masked `cleaned_text`, `text_sha256`, `is_duplicate_text`, `pii_redacted`, `language`, `license_tier`, `split`).
+5. **`patient_question_bank.parquet` & `ddxplus_question_mapping.parquet`:** Question texts, subtypes (`BINARY`, `DURATION`, `SEVERITY`, `SAFETY`, `ANATOMICAL`, `FREQUENCY`, etc.), prerequisites, and `223` DDXPlus evidence schemas.

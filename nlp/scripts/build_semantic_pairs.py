@@ -91,12 +91,15 @@ def main() -> None:
     pos_rows: list[dict[str, Any]] = []
     seen_pos: set[tuple[str, str]] = set()
     valid_syn_set: set[tuple[str, str]] = set()
+    protected_hneg = {frozenset((a.lower(), b.lower())) for a, b, _, _ in CURATED_HARD_NEGATIVES}
 
     def add_pos(t1: str, t2: str, cid: str, src: str, origin: str, tier: str) -> None:
         a, b = t1.strip(), t2.strip()
         if not a or not b or len(a) < 3 or len(b) < 3 or len(a) > 90 or len(b) > 90:
             return
         k = (a.lower(), b.lower())
+        if frozenset(k) in protected_hneg:
+            return
         if k[0] == k[1] or k in seen_pos or (k[1], k[0]) in seen_pos:
             return
         seen_pos.add(k)

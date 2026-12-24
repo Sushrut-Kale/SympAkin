@@ -235,7 +235,7 @@ def main() -> None:
                     attr_dist[attr["label"]] += 1
                 split_dist[split] += 1
 
-                f_ner.write(json.dumps({k: v for k, v in rec.items() if k not in ("attributes", "context_cues")}, ensure_ascii=False) + "\n")
+                f_ner.write(json.dumps({k: v for k, v in rec.items() if k not in ("attributes", "relations", "context_cues")}, ensure_ascii=False) + "\n")
                 weak_cnt += 1
 
                 if any(ent["assertion"] != "PRESENT" or ent["temporality"] != "CURRENT" or ent["experiencer"] != "PATIENT" for ent in rec["entities"]):

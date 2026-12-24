@@ -1,10 +1,10 @@
 {
-  "positive_pairs": 36317,
-  "hard_negative_pairs": 1650,
+  "positive_pairs": 36316,
+  "hard_negative_pairs": 1651,
   "negative_pairs": 25000,
   "ambiguous_pairs": 5005,
   "positive_split_counts": {
-    "train": 27193,
+    "train": 27192,
     "calibration": 1757,
     "validation": 3630,
     "evaluation": 3737
@@ -13,7 +13,7 @@
     "train": 1204,
     "calibration": 80,
     "validation": 182,
-    "evaluation": 184
+    "evaluation": 185
   },
   "zero_contradicting_negatives_verified": true
 }

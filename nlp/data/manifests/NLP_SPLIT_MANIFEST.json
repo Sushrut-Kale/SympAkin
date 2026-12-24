@@ -1,6 +1,6 @@
 {
   "snapshot_version": "SYMPAKIN_NLP_DATA_V4_0_A",
-  "generated_at": "2026-12-24T14:08:41Z",
+  "generated_at": "2026-12-24T14:09:27Z",
   "target_ratios": {
     "train": 0.75,
     "calibration": 0.05,
@@ -33,10 +33,10 @@
       "evaluation": 16106
     },
     "semantic_matching": {
-      "train": 47059,
+      "train": 47058,
       "calibration": 3090,
       "validation": 6328,
-      "evaluation": 6490
+      "evaluation": 6491
     },
     "negation": {
       "train": 1097,
