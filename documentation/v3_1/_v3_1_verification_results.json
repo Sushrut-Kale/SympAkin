@@ -1034,46 +1034,46 @@
     "thread_pool_workers": 8,
     "total_requests": 160,
     "unexpected_non_200_count": 0,
-    "cold_startup_ms": 15.88,
-    "wall_seconds": 3.379,
-    "throughput_rps": 47.35,
-    "overall_p50_ms": 33.916,
-    "overall_p95_ms": 654.529,
-    "overall_p99_ms": 1904.289,
+    "cold_startup_ms": 16.86,
+    "wall_seconds": 3.62,
+    "throughput_rps": 44.2,
+    "overall_p50_ms": 46.607,
+    "overall_p95_ms": 921.644,
+    "overall_p99_ms": 1993.475,
     "per_endpoint_latency": {
       "start": {
         "count": 20,
-        "p50_ms": 38.354,
-        "p95_ms": 165.168,
-        "p99_ms": 197.735
+        "p50_ms": 72.054,
+        "p95_ms": 250.56,
+        "p99_ms": 353.184
       },
       "answer": {
         "count": 80,
-        "p50_ms": 33.398,
-        "p95_ms": 73.616,
-        "p99_ms": 98.415
+        "p50_ms": 43.338,
+        "p95_ms": 123.815,
+        "p99_ms": 141.534
       },
       "differential": {
         "count": 20,
-        "p50_ms": 555.678,
-        "p95_ms": 1911.251,
-        "p99_ms": 1943.551
+        "p50_ms": 499.813,
+        "p95_ms": 2015.9,
+        "p99_ms": 2188.888
       },
       "explanation": {
         "count": 20,
-        "p50_ms": 23.128,
-        "p95_ms": 51.312,
-        "p99_ms": 73.12
+        "p50_ms": 25.77,
+        "p95_ms": 69.156,
+        "p99_ms": 69.867
       },
       "finish": {
         "count": 20,
-        "p50_ms": 14.806,
-        "p95_ms": 49.546,
-        "p99_ms": 67.182
+        "p50_ms": 16.729,
+        "p95_ms": 65.257,
+        "p99_ms": 74.426
       }
     },
-    "rss_before_mb": 110.0,
-    "rss_after_mb": 159.06,
+    "rss_before_mb": 110.56,
+    "rss_after_mb": 160.48,
     "sqlite_integrity_ok_post_concurrency": true
   },
   "offline_socket_isolation": {

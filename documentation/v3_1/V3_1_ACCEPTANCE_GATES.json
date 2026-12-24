@@ -1,5 +1,5 @@
 {
-  "evaluated_at": "2026-12-24T13:57:08Z",
+  "evaluated_at": "2026-12-24T13:57:52Z",
   "overall_classification": "V3.1 RESEARCH BACKEND VERIFIED WITH DOCUMENTED LIMITATIONS",
   "gates": {
     "GATE_01_dataset_manifest_integrity": {
@@ -52,7 +52,7 @@
     },
     "GATE_13_performance_and_memory": {
       "status": "PASS_WITH_DOCUMENTED_LIMITATION",
-      "evidence": "answer p95=73.616ms; cold DuckDB differential p95=1911.251ms; RSS=159.06MB"
+      "evidence": "answer p95=123.815ms; cold DuckDB differential p95=2015.9ms; RSS=160.48MB"
     },
     "GATE_14_offline_independence": {
       "status": "PASS",
