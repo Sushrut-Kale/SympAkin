@@ -30,6 +30,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         try:
             yield
         finally:
+            if hasattr(app.state, "assessment_service"):
+                app.state.assessment_service.shutdown()
             logger.info("SympAkin V3 backend shutting down gracefully.")
 
     app = FastAPI(

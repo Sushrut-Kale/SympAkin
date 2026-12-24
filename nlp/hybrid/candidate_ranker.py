@@ -119,22 +119,32 @@ def rank_candidates(
             source_rel = 0.40  # CHV secondary lay terms
 
         rrf = sum(1.0 / (25.0 + rk) for rk in c.channel_ranks.values())
-        dense_part = 0.34 * c.dense_cosine if has_dense else 0.0
-        bm_w = 0.24 if has_dense else 0.42
-        fz_w = 0.14 if has_dense else 0.24
-
-        raw_score = (
-            (0.40 if c.exact_canonical else 0.0)
-            + (0.35 if c.exact_alias else 0.0)
-            + (0.15 if c.abbreviation_hit else 0.0)
-            + bm_w * c.bm25_score
-            + fz_w * c.fuzz_score
-            + 0.08 * c.char_jaccard
-            + dense_part
-            + 0.18 * min(1.0, rrf * 8.0)
-            + 0.07 * type_match
-            + 0.08 * source_rel
-        )
+        if has_dense:
+            # Fine-tuned BGE semantic encoder leads on unseen synonymy; exact & curated ontology break ties
+            raw_score = (
+                (0.55 if c.exact_canonical else 0.0)
+                + (0.48 if c.exact_alias else 0.0)
+                + (0.28 if c.abbreviation_hit else 0.0)
+                + 0.64 * c.dense_cosine
+                + 0.12 * c.bm25_score
+                + 0.08 * c.fuzz_score
+                + 0.04 * c.char_jaccard
+                + 0.10 * min(1.0, rrf * 8.0)
+                + 0.05 * type_match
+                + 0.06 * source_rel
+            )
+        else:
+            raw_score = (
+                (0.55 if c.exact_canonical else 0.0)
+                + (0.48 if c.exact_alias else 0.0)
+                + (0.30 if c.abbreviation_hit else 0.0)
+                + 0.44 * c.bm25_score
+                + 0.26 * c.fuzz_score
+                + 0.10 * c.char_jaccard
+                + 0.14 * min(1.0, rrf * 8.0)
+                + 0.06 * type_match
+                + 0.08 * source_rel
+            )
 
         # Penalize cross-laterality, cross-anatomy, and hard-negative mismatches regardless of high cosine!
         penalty = 0.0

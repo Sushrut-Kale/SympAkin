@@ -185,3 +185,58 @@ class ErrorResponse(BaseModel):
     correlation_id: str
     error_code: str
     message: str
+
+
+class NLPExtractRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    text: str = Field(min_length=1, max_length=4096)
+    active_question: dict[str, Any] | None = None
+
+
+class StartNLAssessmentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    age: float | None = Field(default=None, ge=0.0, le=120.0)
+    sex: Literal["M", "F", "OTHER", "UNKNOWN"] | None = None
+    chief_complaint_text: str = Field(min_length=1, max_length=4096)
+    max_questions: int | None = Field(default=None, ge=1, le=30)
+    include_kg_context: bool = True
+
+
+class SubmitNLAnswerRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    user_text: str = Field(min_length=1, max_length=4096)
+    preview_only: bool = False
+    expected_revision: int | None = Field(default=None, ge=1)
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
+
+
+class ClarifyObservationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    clarification_id: str = Field(min_length=1, max_length=128)
+    presence_status: PresenceStatusLiteral = "PRESENT"
+    evidence_id: str | None = Field(default=None, max_length=64)
+    selected_concept_id: str | None = Field(default=None, max_length=128)
+    value: str | float | int | None = None
+    expected_revision: int | None = Field(default=None, ge=1)
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
+
+
+class EvidenceConfirmItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    evidence_id: str = Field(min_length=1, max_length=64)
+    presence_status: PresenceStatusLiteral
+    value: str | float | int | None = None
+    is_correction: bool = False
+
+
+class ConfirmEvidenceBatchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    items: list[EvidenceConfirmItem] = Field(min_length=1, max_length=25)
+    expected_revision: int | None = Field(default=None, ge=1)
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)

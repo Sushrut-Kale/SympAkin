@@ -6,13 +6,18 @@ from fastapi import APIRouter, Depends, Header, Request
 
 from backend.app.core.exceptions import SessionOwnershipError
 from backend.app.schemas.assessment import (
+    ClarifyObservationRequest,
+    ConfirmEvidenceBatchRequest,
     DifferentialResponse,
     FinishAssessmentResponse,
+    NLPExtractRequest,
     SessionStateResponse,
     StartAssessmentRequest,
     StartAssessmentResponse,
+    StartNLAssessmentRequest,
     SubmitAnswerRequest,
     SubmitAnswerResponse,
+    SubmitNLAnswerRequest,
 )
 from backend.app.security.auth_and_limits import verify_admin_key
 from backend.app.services.assessment_service import AssessmentService
@@ -159,3 +164,77 @@ def assessment_delete(
     svc: AssessmentService = Depends(get_service),
 ):
     return svc.delete_session(session_id, token)
+
+
+@router.get("/api/v1/nlp/status")
+def nlp_status(svc: AssessmentService = Depends(get_service)):
+    return svc.get_nlp_status()
+
+
+@router.post("/api/v1/nlp/extract")
+def nlp_extract_preview(req: NLPExtractRequest, svc: AssessmentService = Depends(get_service)):
+    return svc.extract_nlp_preview(req.text, active_question=req.active_question)
+
+
+@router.post("/api/v1/assessment/start-nl")
+def assessment_start_nl(req: StartNLAssessmentRequest, svc: AssessmentService = Depends(get_service)):
+    return svc.start_assessment_nl(
+        age=req.age,
+        sex=req.sex,
+        chief_complaint_text=req.chief_complaint_text,
+        max_questions=req.max_questions,
+        include_kg_context=req.include_kg_context,
+    )
+
+
+@router.post("/api/v1/assessment/{session_id}/answer-nl")
+def assessment_answer_nl(
+    session_id: str,
+    req: SubmitNLAnswerRequest,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.submit_answer_nl(
+        session_id=session_id,
+        session_token=token,
+        user_text=req.user_text,
+        preview_only=req.preview_only,
+        expected_revision=req.expected_revision,
+        idempotency_key=req.idempotency_key,
+    )
+
+
+@router.post("/api/v1/assessment/{session_id}/clarify")
+def assessment_clarify(
+    session_id: str,
+    req: ClarifyObservationRequest,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.clarify_observation(
+        session_id=session_id,
+        session_token=token,
+        clarification_id=req.clarification_id,
+        presence_status=req.presence_status,
+        evidence_id=req.evidence_id,
+        selected_concept_id=req.selected_concept_id,
+        value=req.value,
+        expected_revision=req.expected_revision,
+        idempotency_key=req.idempotency_key,
+    )
+
+
+@router.post("/api/v1/assessment/{session_id}/evidence-confirm")
+def assessment_evidence_confirm(
+    session_id: str,
+    req: ConfirmEvidenceBatchRequest,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.confirm_evidence_batch(
+        session_id=session_id,
+        session_token=token,
+        items=[it.model_dump() for it in req.items],
+        expected_revision=req.expected_revision,
+        idempotency_key=req.idempotency_key,
+    )

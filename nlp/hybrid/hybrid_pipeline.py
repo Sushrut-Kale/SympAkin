@@ -1,6 +1,7 @@
 """Complete V4.0-D Offline Hybrid Medical NLP Pipeline Orchestrator."""
 from __future__ import annotations
 
+import hashlib
 import threading
 import time
 from dataclasses import asdict
@@ -27,7 +28,7 @@ from nlp.hybrid.license_policy import RuntimeProfilePolicy, get_runtime_policy
 from nlp.hybrid.multichannel_retriever import MultiChannelConceptRetriever
 from nlp.integration.evidence_mapper import CANONICAL_TO_DDXPLUS, SURFACE_TO_DDXPLUS, map_observation_to_backend
 from nlp.integration.evidence_validator import validate_for_inference
-from nlp.preprocessing.cleaning_and_privacy import detect_language, safe_text_hash
+from nlp.preprocessing.cleaning_and_privacy import detect_language
 from nlp.preprocessing.normalizer import normalize_clinical_input
 from nlp.safety.language_safety_bridge import MedicalLanguageSafetyBridge
 from nlp.worker.worker_client import LocalNLPWorkerClient, WorkerUnavailableError
@@ -408,7 +409,7 @@ class HybridMedicalNLPPipeline:
             "runtime_state": runtime_state,
             "license_profile": self.policy.profile_name,
             "language": lang,
-            "input_sha256": safe_text_hash(norm.original_text),
+            "input_sha256": hashlib.sha256(norm.original_text.encode("utf-8")).hexdigest()[:16],
             "normalized_text": norm.normalized_text,
             "extracted_entities": [obs.to_v31_contract_observation() for obs in observations],
             "decision_routing": routing_summary,

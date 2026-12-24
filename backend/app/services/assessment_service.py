@@ -43,6 +43,9 @@ from backend.app.schemas.assessment import (  # noqa: E402
 from backend.app.sessions.repository import SessionRepository  # noqa: E402
 from backend.app.terminology.resolver import TerminologyResolver  # noqa: E402
 from ml.model_registry.registry import ModelCompatibilityError, load_verified_bayesian_artifact  # noqa: E402
+from nlp.hybrid.hybrid_pipeline import HybridMedicalNLPPipeline  # noqa: E402
+from nlp.integration.evidence_mapper import CANONICAL_TO_DDXPLUS  # noqa: E402
+from nlp.worker.worker_client import LocalNLPWorkerClient, WorkerUnavailableError  # noqa: E402
 
 
 RESEARCH_DISCLAIMER = (
@@ -54,7 +57,12 @@ RESEARCH_DISCLAIMER = (
 class AssessmentService:
     """Stateful orchestrator enforcing state machine, safety, privacy, and leakage boundaries."""
 
-    def __init__(self, settings: Settings, safety_screener: SafetyScreener | None = None) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        safety_screener: SafetyScreener | None = None,
+        nlp_pipeline: HybridMedicalNLPPipeline | None = None,
+    ) -> None:
         self.settings = settings
         try:
             arrays, manifest = load_verified_bayesian_artifact(
@@ -93,6 +101,35 @@ class AssessmentService:
             db_path=settings.session_db_path,
             ttl_seconds=settings.session_ttl_seconds,
         )
+        self._owns_worker = False
+        if nlp_pipeline is not None:
+            self.nlp_pipeline = nlp_pipeline
+        else:
+            worker_client = None
+            if settings.nlp_worker_url:
+                worker_client = LocalNLPWorkerClient(
+                    base_url=settings.nlp_worker_url,
+                    token=settings.nlp_worker_token,
+                    license_profile=settings.nlp_license_profile,
+                )
+            elif settings.nlp_auto_spawn_worker and settings.nlp_license_profile == "research_only":
+                try:
+                    worker_client = LocalNLPWorkerClient(
+                        license_profile=settings.nlp_license_profile,
+                        auto_spawn=True,
+                    )
+                    self._owns_worker = True
+                except WorkerUnavailableError:
+                    worker_client = None
+            self.nlp_pipeline = HybridMedicalNLPPipeline(
+                license_profile=settings.nlp_license_profile,
+                worker_client=worker_client,
+                allow_fallback_to_rules=True,
+            )
+
+    def shutdown(self) -> None:
+        if self._owns_worker and getattr(self.nlp_pipeline, "worker_client", None) is not None:
+            self.nlp_pipeline.worker_client.shutdown()
 
     def _assert_transition(self, cur: AssessmentState, target: AssessmentState) -> None:
         if target not in ALLOWED_TRANSITIONS[cur]:
@@ -523,3 +560,434 @@ class AssessmentService:
     def delete_session(self, session_id: str, session_token: str) -> dict[str, str]:
         self.sessions.delete_session(session_id, session_token)
         return {"session_id": session_id, "status": "DELETED"}
+
+    # --- V4.0-D Natural-Language Assessment Endpoints Backing Methods ---
+
+    def get_nlp_status(self) -> dict[str, Any]:
+        return self.nlp_pipeline.runtime_status()
+
+    def extract_nlp_preview(self, text: str, active_question: dict[str, Any] | None = None) -> dict[str, Any]:
+        return self.nlp_pipeline.analyze(text, active_question=active_question)
+
+    def _validate_ddxplus_observation(self, eid: str, pst_upper: str, value: Any) -> None:
+        if eid not in self.evidence_questions:
+            raise ValidationInputError(f"Unknown DDXPlus evidence_id '{eid}'.")
+        if pst_upper not in ("PRESENT", "ABSENT", "UNKNOWN", "UNCERTAIN", "NOT_ASKED", "NOT_APPLICABLE"):
+            raise ValidationInputError(f"Invalid presence_status '{pst_upper}'.")
+        if pst_upper == "PRESENT" and value is not None:
+            em = self.evidence_questions[eid]
+            dtype = str(em.get("data_type", "B")).upper()
+            poss = [str(x) for x in (em.get("possible_values") or [])]
+            if dtype in ("C", "M") and poss and str(value) not in poss:
+                raise ValidationInputError(
+                    f"Invalid value '{value}' for {dtype}-type evidence '{eid}'. Permitted values: {poss}"
+                )
+
+    def start_assessment_nl(
+        self,
+        age: float | None,
+        sex: str | None,
+        chief_complaint_text: str,
+        max_questions: int | None = None,
+        include_kg_context: bool = True,
+    ) -> dict[str, Any]:
+        try:
+            self.safety.verify_available()
+        except SafetySubsystemError as exc:
+            raise SafetySubsystemUnavailableError(str(exc)) from exc
+
+        nlp_out = self.nlp_pipeline.analyze(chief_complaint_text)
+        observed_answers: dict[str, dict[str, Any]] = {}
+        mapped_initial: list[dict[str, Any]] = []
+
+        for upd in nlp_out.get("accepted_evidence", []):
+            eid = upd["evidence_id"]
+            pst = upd["presence_status"]
+            val = upd.get("value")
+            self._validate_ddxplus_observation(eid, pst, val)
+            observed_answers[eid] = {"presence_status": pst, "value": val}
+            mapped_initial.append({"evidence_id": eid, "presence_status": pst, "value": val, "source": "hybrid_nlp"})
+
+        # Fallback to terminology resolver if zero accepted_evidence and high-confidence lexical match exists
+        top_conf = 1.0 if observed_answers else 0.0
+        if not observed_answers and not nlp_out.get("clarification_requests"):
+            matches = self.terminology.resolve_ddxplus_evidence(chief_complaint_text, top_k=3)
+            if matches and float(matches[0]["confidence"]) >= 0.65:
+                top_conf = float(matches[0]["confidence"])
+                observed_answers[matches[0]["evidence_id"]] = {"presence_status": "PRESENT", "value": None}
+                mapped_initial.extend(matches[:1])
+
+        lp = self._initial_log_posterior(age, sex, observed_answers)
+        probs = apply_temperature_scaling_log_probs(lp, self.temperature)
+        entropy_bits = shannon_entropy_bits(probs)
+
+        try:
+            safety_res = self.safety.screen(
+                free_text_inputs=[chief_complaint_text],
+                observed_answers=observed_answers,
+                posterior_probs=probs,
+                mapped_initial_confidence=top_conf,
+            )
+        except SafetySubsystemError as exc:
+            raise SafetySubsystemUnavailableError(str(exc)) from exc
+
+        nlp_safety = nlp_out.get("safety_screen") or {}
+        if nlp_safety.get("escalation_required") and not safety_res.escalation_required:
+            safety_res.escalation_required = True
+            safety_res.status = "ESCALATION_REQUIRED"
+
+        max_q = max_questions or self.settings.default_max_questions
+        stopping_reason = None
+        abstained = False
+        next_q = None
+        q_history: list[dict[str, Any]] = []
+
+        cur_state = AssessmentState.CREATED
+        self._assert_transition(cur_state, AssessmentState.SAFETY_SCREENING)
+        if safety_res.escalation_required:
+            target_state = AssessmentState.ESCALATION_REQUIRED
+            stopping_reason = "EMERGENCY_ESCALATION_TRIGGERED"
+        elif safety_res.status == "UNSUPPORTED_PRESENTATION":
+            target_state = AssessmentState.UNSUPPORTED_PRESENTATION
+            stopping_reason = "UNSUPPORTED_PRESENTATION"
+            abstained = True
+        else:
+            eligible = filter_eligible_evidences(self.base_evidences, self.evidence_questions, observed_answers, age, sex)
+            qscore = select_next_question_eig(probs, eligible, self.base_ev_to_idx, self.p_base_given_d, self.evidence_questions)
+            next_q = self._format_question(qscore)
+            if next_q is None:
+                target_state = AssessmentState.INSUFFICIENT_EVIDENCE
+                stopping_reason = "ELIGIBLE_QUESTIONS_EXHAUSTED"
+                abstained = True
+            else:
+                target_state = AssessmentState.QUESTION_PENDING
+                q_history.append({"step": 1, "evidence_id": next_q["evidence_id"], "eig_bits": next_q["expected_information_gain_bits"], "reason": next_q["reason"]})
+        self._assert_transition(AssessmentState.SAFETY_SCREENING, target_state)
+
+        pending_clars = list(nlp_out.get("clarification_requests") or [])
+        payload = {
+            "age": age,
+            "sex": sex,
+            "chief_complaint": chief_complaint_text,
+            "free_texts": [chief_complaint_text],
+            "include_kg_context": include_kg_context,
+            "max_questions": max_q,
+            "mapped_initial_evidence": mapped_initial,
+            "observed_answers": observed_answers,
+            "log_posterior": lp.tolist(),
+            "questions_asked": 0,
+            "pending_question": next_q,
+            "question_history": q_history,
+            "stopping_reason": stopping_reason,
+            "abstained": abstained,
+            "safety_screen": asdict(safety_res),
+            "pending_clarifications": pending_clars,
+            "asked_clarification_keys": [],
+        }
+
+        sid, token, meta = self.sessions.create_session(
+            model_version=f"{self.manifest['model_id']}:{self.manifest['model_version']}",
+            dataset_version=self.manifest["training_dataset_version"],
+            state=target_state.value,
+            payload=payload,
+        )
+        return {
+            "session_id": sid,
+            "session_token": token,
+            "state": target_state,
+            "revision": meta["revision"],
+            "model_version": f"{self.manifest['model_id']}:{self.manifest['model_version']}",
+            "dataset_version": self.manifest["training_dataset_version"],
+            "mapped_initial_evidence": mapped_initial,
+            "safety_screen": asdict(safety_res),
+            "next_question": next_q,
+            "shannon_entropy_bits": round(entropy_bits, 4),
+            "nlp_preview": nlp_out,
+            "clarification_requests": pending_clars,
+            "research_disclaimer": RESEARCH_DISCLAIMER,
+        }
+
+    def _apply_atomic_nl_updates(
+        self,
+        session_id: str,
+        sess: dict[str, Any],
+        updates: list[tuple[str, str, Any, bool]],
+        free_text_note: str | None,
+        new_clarifications: list[dict[str, Any]],
+        asked_clar_keys_add: list[str],
+        clear_clar_id: str | None,
+        increment_q: int,
+        req_hash: str,
+        idempotency_key: str | None,
+        extra_response: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Validate ALL observations upfront & commit entire state update in ONE atomic SQLite write."""
+        cur_state = AssessmentState(sess["state"])
+        rev = sess["revision"]
+        payload = json.loads(json.dumps(sess["payload"]))  # deep copy so aborted update never mutates memory!
+        observed = payload["observed_answers"]
+
+        for eid, pst, val, _ in updates:
+            self._validate_ddxplus_observation(eid, pst, val)
+
+        self._assert_transition(cur_state, AssessmentState.PROCESSING_ANSWER)
+        for eid, pst, val, _ in updates:
+            observed[eid] = {"presence_status": pst, "value": val}
+
+        if free_text_note:
+            payload["free_texts"].append(free_text_note)
+
+        # Full exact log-posterior recompute guarantees consistency across corrections + multi-evidence turns
+        lp = self._initial_log_posterior(payload["age"], payload["sex"], observed)
+        probs = apply_temperature_scaling_log_probs(lp, self.temperature)
+        entropy_bits = shannon_entropy_bits(probs)
+        q_asked = int(payload["questions_asked"]) + increment_q
+
+        try:
+            safety_res = self.safety.screen(
+                free_text_inputs=payload["free_texts"],
+                observed_answers=observed,
+                posterior_probs=probs,
+                mapped_initial_confidence=1.0,
+                min_likelihood_ratio_support=float(np.max(lp)),
+            )
+        except SafetySubsystemError as exc:
+            raise SafetySubsystemUnavailableError(str(exc)) from exc
+
+        eligible = filter_eligible_evidences(self.base_evidences, self.evidence_questions, observed, payload["age"], payload["sex"])
+        cand_q = select_next_question_eig(probs, eligible, self.base_ev_to_idx, self.p_base_given_d, self.evidence_questions)
+        stop_dec = evaluate_stopping_criteria(
+            posterior_probs=probs,
+            questions_asked=q_asked,
+            max_questions=int(payload["max_questions"]),
+            best_eig=cand_q.expected_information_gain if cand_q else None,
+            min_eig_threshold=self.settings.min_eig_threshold,
+            abstain_confidence_threshold=self.settings.confidence_abstention_threshold,
+            abstain_entropy_threshold=self.settings.entropy_abstention_threshold,
+            safety_escalation_triggered=safety_res.escalation_required,
+        )
+
+        self._assert_transition(AssessmentState.PROCESSING_ANSWER, AssessmentState.SAFETY_SCREENING)
+        next_q = None
+        if stop_dec.should_stop:
+            target_state = AssessmentState.ESCALATION_REQUIRED if safety_res.escalation_required else (
+                AssessmentState.INSUFFICIENT_EVIDENCE if stop_dec.abstain else AssessmentState.ASSESSMENT_COMPLETE
+            )
+            stopping_reason = stop_dec.reason
+        else:
+            target_state = AssessmentState.QUESTION_PENDING
+            stopping_reason = None
+            next_q = self._format_question(cand_q)
+            if next_q:
+                payload["question_history"].append(
+                    {"step": q_asked + 1, "evidence_id": next_q["evidence_id"], "eig_bits": next_q["expected_information_gain_bits"], "reason": next_q["reason"]}
+                )
+        self._assert_transition(AssessmentState.SAFETY_SCREENING, target_state)
+
+        existing_clars = [c for c in (payload.get("pending_clarifications") or []) if c.get("clarification_id") != clear_clar_id]
+        existing_clars.extend(new_clarifications)
+        asked_set = list(dict.fromkeys(list(payload.get("asked_clarification_keys") or []) + asked_clar_keys_add))
+
+        payload["log_posterior"] = lp.tolist()
+        payload["questions_asked"] = q_asked
+        payload["pending_question"] = next_q
+        payload["stopping_reason"] = stopping_reason
+        payload["abstained"] = stop_dec.abstain
+        payload["safety_screen"] = asdict(safety_res)
+        payload["pending_clarifications"] = existing_clars
+        payload["asked_clarification_keys"] = asked_set
+
+        resp = {
+            "session_id": session_id,
+            "state": target_state,
+            "revision": rev + 1,
+            "questions_asked": q_asked,
+            "shannon_entropy_bits": round(entropy_bits, 4),
+            "safety_screen": asdict(safety_res),
+            "next_question": next_q,
+            "stopping_reason": stopping_reason,
+            "clarification_requests": existing_clars,
+            "idempotent_replay": False,
+            **(extra_response or {}),
+        }
+        upd = self.sessions.atomic_update(
+            session_id=session_id,
+            expected_revision=rev,
+            new_state=target_state.value,
+            new_payload=payload,
+            idempotency_key=idempotency_key,
+            idempotent_response={**resp, "state": target_state.value},
+            request_hash=req_hash,
+        )
+        resp["revision"] = upd["revision"]
+        return resp
+
+    def submit_answer_nl(
+        self,
+        session_id: str,
+        session_token: str,
+        user_text: str,
+        preview_only: bool = False,
+        expected_revision: int | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict[str, Any]:
+        sess = self.sessions.get_session(session_id, session_token)
+        req_hash = hashlib.sha256(
+            json.dumps({"user_text": user_text, "preview_only": bool(preview_only)}, sort_keys=True).encode("utf-8")
+        ).hexdigest()
+        if idempotency_key and not preview_only:
+            cached = self.sessions.check_idempotency(session_id, idempotency_key, request_hash=req_hash)
+            if cached is not None:
+                cached["idempotent_replay"] = True
+                return cached
+
+        cur_state = AssessmentState(sess["state"])
+        if cur_state in TERMINAL_STATES and not preview_only:
+            raise InvalidStateTransitionError(cur_state.value, AssessmentState.PROCESSING_ANSWER.value)
+        if expected_revision is not None and expected_revision != sess["revision"]:
+            from backend.app.core.exceptions import OptimisticConcurrencyError
+            raise OptimisticConcurrencyError(expected_revision)
+
+        payload = sess["payload"]
+        pending_q = payload.get("pending_question")
+        asked_keys = set(payload.get("asked_clarification_keys") or [])
+        nlp_out = self.nlp_pipeline.analyze(user_text, active_question=pending_q, asked_clarifications=asked_keys)
+
+        ans_p = nlp_out.get("answer_parse") or {}
+        proposed: list[tuple[str, str, Any, bool]] = []
+        seen_eids: set[str] = set()
+        if pending_q and ans_p.get("presence_status"):
+            peid = pending_q["evidence_id"]
+            proposed.append((peid, ans_p["presence_status"], ans_p.get("value"), bool(ans_p.get("is_correction", False))))
+            seen_eids.add(peid)
+
+        for upd in nlp_out.get("accepted_evidence", []):
+            eid = upd["evidence_id"]
+            if eid not in seen_eids:
+                proposed.append((eid, upd["presence_status"], upd.get("value"), bool(ans_p.get("is_correction", False))))
+                seen_eids.add(eid)
+
+        if preview_only:
+            return {
+                "session_id": session_id,
+                "preview_only": True,
+                "revision": sess["revision"],
+                "proposed_updates": [{"evidence_id": e, "presence_status": s, "value": v, "is_correction": c} for e, s, v, c in proposed],
+                "nlp_preview": nlp_out,
+            }
+
+        inc_q = 1 if (pending_q and any(e == pending_q["evidence_id"] for e, _, _, _ in proposed)) else 0
+        new_clars = list(nlp_out.get("clarification_requests") or [])
+        return self._apply_atomic_nl_updates(
+            session_id=session_id,
+            sess=sess,
+            updates=proposed,
+            free_text_note=user_text,
+            new_clarifications=new_clars,
+            asked_clar_keys_add=[f"{c['reason']}:{c['trigger_text'].lower()}" for c in new_clars],
+            clear_clar_id=None,
+            increment_q=inc_q,
+            req_hash=req_hash,
+            idempotency_key=idempotency_key,
+            extra_response={"nlp_preview": nlp_out, "committed_count": len(proposed)},
+        )
+
+    def clarify_observation(
+        self,
+        session_id: str,
+        session_token: str,
+        clarification_id: str,
+        presence_status: str = "PRESENT",
+        evidence_id: str | None = None,
+        selected_concept_id: str | None = None,
+        value: Any = None,
+        expected_revision: int | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict[str, Any]:
+        sess = self.sessions.get_session(session_id, session_token)
+        req_hash = hashlib.sha256(
+            json.dumps({"clarification_id": clarification_id, "presence_status": presence_status, "evidence_id": evidence_id, "selected_concept_id": selected_concept_id, "value": value}, sort_keys=True, default=str).encode("utf-8")
+        ).hexdigest()
+        if idempotency_key:
+            cached = self.sessions.check_idempotency(session_id, idempotency_key, request_hash=req_hash)
+            if cached is not None:
+                cached["idempotent_replay"] = True
+                return cached
+        cur_state = AssessmentState(sess["state"])
+        if cur_state in TERMINAL_STATES:
+            raise InvalidStateTransitionError(cur_state.value, AssessmentState.PROCESSING_ANSWER.value)
+        if expected_revision is not None and expected_revision != sess["revision"]:
+            from backend.app.core.exceptions import OptimisticConcurrencyError
+            raise OptimisticConcurrencyError(expected_revision)
+
+        payload = sess["payload"]
+        matching = [c for c in (payload.get("pending_clarifications") or []) if c.get("clarification_id") == clarification_id]
+        if not matching:
+            raise ValidationInputError(f"Clarification '{clarification_id}' does not exist or already resolved in this session.")
+
+        target_clar = matching[0]
+        asked_key = f"{target_clar.get('reason','')}:{target_clar.get('trigger_text','').lower()}"
+
+        resolved_eid = evidence_id
+        resolved_val = value
+        if resolved_eid is None and selected_concept_id and selected_concept_id in CANONICAL_TO_DDXPLUS:
+            resolved_eid, def_val = CANONICAL_TO_DDXPLUS[selected_concept_id]
+            resolved_val = resolved_val or def_val
+
+        updates: list[tuple[str, str, Any, bool]] = []
+        if resolved_eid:
+            updates.append((resolved_eid.strip(), presence_status.upper(), resolved_val, False))
+
+        return self._apply_atomic_nl_updates(
+            session_id=session_id,
+            sess=sess,
+            updates=updates,
+            free_text_note=None,
+            new_clarifications=[],
+            asked_clar_keys_add=[asked_key],
+            clear_clar_id=clarification_id,
+            increment_q=0,
+            req_hash=req_hash,
+            idempotency_key=idempotency_key,
+            extra_response={"resolved_clarification_id": clarification_id, "resolved_evidence_id": resolved_eid},
+        )
+
+    def confirm_evidence_batch(
+        self,
+        session_id: str,
+        session_token: str,
+        items: list[dict[str, Any]],
+        expected_revision: int | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict[str, Any]:
+        sess = self.sessions.get_session(session_id, session_token)
+        req_hash = hashlib.sha256(json.dumps(items, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+        if idempotency_key:
+            cached = self.sessions.check_idempotency(session_id, idempotency_key, request_hash=req_hash)
+            if cached is not None:
+                cached["idempotent_replay"] = True
+                return cached
+        cur_state = AssessmentState(sess["state"])
+        if cur_state in TERMINAL_STATES:
+            raise InvalidStateTransitionError(cur_state.value, AssessmentState.PROCESSING_ANSWER.value)
+        if expected_revision is not None and expected_revision != sess["revision"]:
+            from backend.app.core.exceptions import OptimisticConcurrencyError
+            raise OptimisticConcurrencyError(expected_revision)
+
+        updates = [
+            (str(it["evidence_id"]).strip(), str(it["presence_status"]).upper(), it.get("value"), bool(it.get("is_correction", False)))
+            for it in items
+        ]
+        return self._apply_atomic_nl_updates(
+            session_id=session_id,
+            sess=sess,
+            updates=updates,
+            free_text_note=None,
+            new_clarifications=[],
+            asked_clar_keys_add=[],
+            clear_clar_id=None,
+            increment_q=0,
+            req_hash=req_hash,
+            idempotency_key=idempotency_key,
+            extra_response={"confirmed_items_count": len(updates)},
+        )

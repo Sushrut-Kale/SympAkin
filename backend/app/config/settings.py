@@ -26,6 +26,10 @@ class Settings:
     rate_limit_per_minute: int
     allowed_origins: tuple[str, ...]
     admin_key: str | None
+    nlp_license_profile: str = "research_only"
+    nlp_worker_url: str | None = None
+    nlp_worker_token: str | None = None
+    nlp_auto_spawn_worker: bool = False
 
 
 def load_settings(config_path: Path | None = None) -> Settings:
@@ -54,4 +58,8 @@ def load_settings(config_path: Path | None = None) -> Settings:
         rate_limit_per_minute=int(os.environ.get("SYMPAKIN_RATE_LIMIT_PER_MIN", b_cfg.get("rate_limit_per_minute", 120))),
         allowed_origins=origins,
         admin_key=os.environ.get("SYMPAKIN_ADMIN_KEY") or None,
+        nlp_license_profile=os.environ.get("SYMPAKIN_NLP_LICENSE_PROFILE", "research_only"),
+        nlp_worker_url=os.environ.get("SYMPAKIN_NLP_WORKER_URL") or None,
+        nlp_worker_token=os.environ.get("SYMPAKIN_NLP_WORKER_TOKEN") or None,
+        nlp_auto_spawn_worker=os.environ.get("SYMPAKIN_NLP_AUTO_SPAWN", "0") == "1",
     )

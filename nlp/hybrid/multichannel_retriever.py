@@ -251,20 +251,24 @@ class MultiChannelConceptRetriever:
         if query_vec is not None and self.vectors is not None and len(self.vectors) > 0:
             qv = query_vec.astype(np.float32).reshape(-1)
             sims = self.vectors @ qv
-            k_dense = min(max(budget * 2, 100), len(sims))
+            k_dense = min(max(budget * 3, 150), len(sims))
             top_idx = np.argpartition(-sims, k_dense - 1)[:k_dense]
             top_idx = top_idx[np.argsort(-sims[top_idx])]
             for r_i, idx in enumerate(top_idx, start=1):
                 sc = float(sims[idx])
-                if sc < 0.25 and r_i > 15:
+                if sc < 0.25 and r_i > 25:
                     continue
                 mc = _ensure(int(idx))
-                mc.dense_cosine = max(mc.dense_cosine, round(sc, 5))
+                if sc > mc.dense_cosine:
+                    mc.dense_cosine = round(sc, 5)
+                    # Keep the best semantically matched surface alias for downstream check & explainability
+                    c_hit = self.concepts[int(idx)]
+                    if not mc.exact_canonical and not mc.exact_alias:
+                        mc.surface_text = c_hit["surface_text"]
                 mc.channels.add("dense_semantic")
                 mc.channel_ranks.setdefault("dense", r_i)
 
         # Compute Channel 6: Char n-gram Jaccard & RapidFuzz similarity on all pooled candidates
-        # Also run entity_type soft preference without prematurely discarding valid cross-type synonyms
         for mc in cand_by_cid.values():
             target_str = mc.surface_text if len(mc.surface_text) <= len(mc.canonical_name) + 20 else mc.canonical_name
             fz = max(fuzz.token_sort_ratio(q_low, mc.surface_text.lower()), fuzz.token_sort_ratio(q_low, mc.canonical_name.lower())) / 100.0
@@ -273,14 +277,18 @@ class MultiChannelConceptRetriever:
             mc.fuzz_score = round(fz, 4)
             mc.char_jaccard = round(jacc, 4)
 
-        # Return sorted candidate list truncated to budget (ordered provisionally by best raw signal / RRF)
+        # Return balanced multi-channel union up to budget so lexical noise never evicts top dense hits
         pooled = list(cand_by_cid.values())
-        pooled.sort(
-            key=lambda c: (
-                int(c.exact_canonical),
-                int(c.exact_alias),
-                sum(1.0 / (30.0 + rk) for rk in c.channel_ranks.values()) + 0.5 * c.dense_cosine + 0.35 * c.bm25_score,
-            ),
-            reverse=True,
-        )
-        return pooled[:budget]
+        exact_list = [c for c in pooled if c.exact_canonical or c.exact_alias or c.abbreviation_hit]
+        dense_sorted = sorted(pooled, key=lambda c: c.dense_cosine, reverse=True)
+        bm25_sorted = sorted(pooled, key=lambda c: (c.bm25_score + 0.5 * c.fuzz_score), reverse=True)
+        merged: list[MultiChannelCandidate] = []
+        seen_cid: set[str] = set()
+        for seq in (exact_list, dense_sorted[:max(budget // 2, 25)], bm25_sorted[:max(budget // 2, 25)], pooled):
+            for item in seq:
+                if item.concept_id not in seen_cid:
+                    seen_cid.add(item.concept_id)
+                    merged.append(item)
+                    if len(merged) >= budget:
+                        return merged
+        return merged
