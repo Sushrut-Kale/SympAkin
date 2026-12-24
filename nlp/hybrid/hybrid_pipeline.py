@@ -261,7 +261,6 @@ class HybridMedicalNLPPipeline:
 
             shadow_ass = nn_ass_list[idx] if (nn_ass_list and idx < len(nn_ass_list)) else None
             ctx_res = resolve_hybrid_context(norm.normalized_text, sp.norm_start, sp.norm_end, sp.norm_text, shadow_assertion=shadow_ass)
-            attrs = attach_clinical_attributes(norm.normalized_text, sp.norm_start, sp.norm_end, sp.norm_text)
 
             top_c = ranked.top_candidate
             can_id = top_c["concept_id"] if top_c else (sp.rule_span.candidates[0].canonical_id if (sp.rule_span and sp.rule_span.candidates) else None)
@@ -282,7 +281,7 @@ class HybridMedicalNLPPipeline:
                 assertion=ctx_res["assertion"],
                 temporality=ctx_res["temporality"],
                 experiencer=ctx_res["experiencer"],
-                attributes=attrs,
+                attributes={},
                 extraction_method=sp.detection_method,
                 heuristic_confidence=round(min(sp.entity_detection_confidence, ranked.ranking_confidence if top_c else 0.70), 4),
                 score_type="HYBRID_SEPARATE_CONFIDENCES_NOT_PROBABILITY",
@@ -308,13 +307,12 @@ class HybridMedicalNLPPipeline:
 
             evidence_supported = bool(obs.backend_evidence_id is not None)
             map_conf = 0.95 if evidence_supported else 0.0
-            attr_conf = 0.90 if attrs else 1.0
             confs = SeparateConfidences(
                 entity_detection=sp.entity_detection_confidence,
                 entity_type=sp.entity_type_confidence,
                 canonical_linking=ranked.ranking_confidence,
                 assertion=float(ctx_res["assertion_confidence"]),
-                attribute=attr_conf,
+                attribute=0.90,
                 dialogue=1.0,
                 evidence_mapping=map_conf,
             )
@@ -345,10 +343,21 @@ class HybridMedicalNLPPipeline:
                 "linking_channels": top_c["channels"] if top_c else [],
                 "alternative_concepts": [{"concept_id": c["concept_id"], "name": c["canonical_name"], "score": c["hybrid_score"]} for c in ranked.candidates[1:4]],
                 "context_interpretation": {"assertion": ctx_res["assertion"], "temporality": ctx_res["temporality"], "experiencer": ctx_res["experiencer"], "policy": ctx_res["decision_policy"]},
-                "extracted_attributes": attrs,
+                "extracted_attributes": obs.attributes,
                 "backend_evidence_id": obs.backend_evidence_id,
                 "decision_state": route_state,
             })
+
+        # Clause-scoped deterministic attribute attachment using normalized bounds
+        norm_shadow = []
+        for obs, sp in zip(observations, hybrid_spans):
+            os_, oe_ = obs.start, obs.end
+            obs.start, obs.end = sp.norm_start, sp.norm_end
+            norm_shadow.append((obs, os_, oe_))
+        attach_clinical_attributes(norm.normalized_text, [x[0] for x in norm_shadow])
+        for i, (obs, os_, oe_) in enumerate(norm_shadow):
+            obs.start, obs.end = os_, oe_
+            explainability_trace[i]["extracted_attributes"] = obs.attributes
 
         # 6. Pre-inference Validation & Accepted/Blocked/Unsupported Partitioning
         val_rep = validate_for_inference(
