@@ -1,0 +1,2063 @@
+{
+  "dataset_version": "V2_FROZEN_2026_12_24",
+  "schema_version": "2.0.0",
+  "frozen_at": "2026-12-24T13:19:19Z",
+  "immutable": true,
+  "repository_root": "S:\\SympAkin\\medical_data_repository",
+  "totals": {
+    "registered_sources": 147,
+    "source_mentions": 203,
+    "downloaded_and_verified": 102,
+    "partially_downloaded": 1,
+    "restricted_or_blocked": 44,
+    "standardized_datasets_contributing_rows": 97,
+    "total_integrated_records": 47673054,
+    "total_provenance_records": 47673054,
+    "research_ready_core_total": 84595620,
+    "total_repository_gib": 64.45,
+    "patient_facing_questions": 33509,
+    "disease_eligibility_profiled": 153348,
+    "disease_eligibility_tiers": {
+      "TIER B": 13652,
+      "TIER A": 5281,
+      "TIER C": 132316,
+      "TIER D": 2099
+    },
+    "inventory_file_count": 191
+  },
+  "update_procedure": "The frozen V2_FROZEN_2026_12_24 snapshot is read-only for all V3 training, calibration, and evaluation runs. Future dataset additions must increment DATASET_VERSION (e.g. V2_1_...), run full V2 standardization/provenance/pytest gates, and write a new snapshot manifest without overwriting existing model training checkpoints or manifests.",
+  "duplicate_lineage_entries": 54,
+  "checksum_verified_files": [
+    {
+      "path": "medical_data_repository/01_registry/download_manifest.json",
+      "size_bytes": 60776,
+      "sha256": "4d748c4599fbbef8728320ce3f79961e26d844ef7b808ac25046bc97c1416484"
+    },
+    {
+      "path": "medical_data_repository/01_registry/duplicate_registry.csv",
+      "size_bytes": 4291,
+      "sha256": "07479932c987a639c3e9219ef632ad99321f5460dd1e75f817758aaea5d3b783"
+    },
+    {
+      "path": "medical_data_repository/01_registry/license_registry.csv",
+      "size_bytes": 16563,
+      "sha256": "1ccf36b54ca1f4faaca051eebd2c050c2902bb202000601a172784fafb52a5f9"
+    },
+    {
+      "path": "medical_data_repository/01_registry/master_dataset_registry.csv",
+      "size_bytes": 130562,
+      "sha256": "bd52edbfdfd058c2e4130ce6c7306ad2f0611bbaf68ec92e899eb9e38fee3d71"
+    },
+    {
+      "path": "medical_data_repository/01_registry/restricted_access_registry.csv",
+      "size_bytes": 10698,
+      "sha256": "9a2389f53d4191d9c59450907676efef325e6e50162970fbb3a1da69681ba07d"
+    },
+    {
+      "path": "medical_data_repository/01_registry/source_mentions.csv",
+      "size_bytes": 39753,
+      "sha256": "350f11c91262dacb884ee263dd0ff3a0a61bcf88297fa8eaed058faf481946fa"
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/differential_diagnoses.parquet",
+      "size_bytes": 275884100,
+      "sha256": "73b77223b34de206e181ca85437ed74edb0d2991bfc4b083188c93a4780fed74",
+      "num_rows": 11872802,
+      "num_columns": 16
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/disease_research_eligibility.parquet",
+      "size_bytes": 3331413,
+      "sha256": "06370b346681c75c1a155a82c0af036c2e379fa77b96f24bec9431bf4117f8b0",
+      "num_rows": 153348,
+      "num_columns": 20
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/disease_symptom_relations.parquet",
+      "size_bytes": 35541260,
+      "sha256": "1296bb40242d017660ab6a874bccfedf0402aa842da75adc24a05a65280e61fb",
+      "num_rows": 1125314,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/diseases.parquet",
+      "size_bytes": 15852493,
+      "sha256": "97afa97bfb8ac4317e742cfc8fdaed825085a6fcbb13f2c7de17ac976cfd3db4",
+      "num_rows": 182734,
+      "num_columns": 22
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/patient_evidence.parquet",
+      "size_bytes": 335687169,
+      "sha256": "656f034e9039a46700a5830c7547073bfd4871163df8fc0bbcc11b18f388b00d",
+      "num_rows": 26016578,
+      "num_columns": 22
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/prevalence.parquet",
+      "size_bytes": 179518,
+      "sha256": "1e35f2faf0917a814054f6fe906c724a39e63f6491de51b56ac9eec7179dea7d",
+      "num_rows": 3099,
+      "num_columns": 16
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/question_answers.parquet",
+      "size_bytes": 37692416,
+      "sha256": "6651f2a81e2da8f335f3f1fddf48a27c730d80fd75100e45adbb37f4bc079f57",
+      "num_rows": 190969,
+      "num_columns": 17
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/questions.parquet",
+      "size_bytes": 237330870,
+      "sha256": "20bbdffd0f54ac274f1a4802069250460a15bbb15c158adff8d046d710fa1a0e",
+      "num_rows": 283102,
+      "num_columns": 18
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/record_provenance.parquet",
+      "size_bytes": 1510987205,
+      "sha256": "3b4fc52e67e5e2737d65ad9737798676819615440bd606b3a88344e1699be5a2",
+      "num_rows": 44267405,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/risk_factors.parquet",
+      "size_bytes": 13543661,
+      "sha256": "28ed9cf2a3613b910f542f82fb9bcdc78f42d42c83a47f1cec9914ab743581c2",
+      "num_rows": 300531,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/symptoms.parquet",
+      "size_bytes": 4247848,
+      "sha256": "22c2431466d9c7105267f4f8e102e303c794192f9de1b3855b2dd984be8ca6b1",
+      "num_rows": 57526,
+      "num_columns": 19
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_ready_core/triage_evidence.parquet",
+      "size_bytes": 3714410,
+      "sha256": "95f45a9df4c1cd9fdc54363a98aea38258aeee3fbe7242fabaf9bae33112d6b9",
+      "num_rows": 142212,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/adaptive_questioning_research/adaptive_questioning_bank_summary.json",
+      "size_bytes": 1787,
+      "sha256": "3ad67c26ff3c7dafb3548ab8cf0b56e82334a915fa2ad5202882244a7bc0d476"
+    },
+    {
+      "path": "medical_data_repository/05_integrated/adaptive_questioning_research/excluded_non_patient_facing_questions.parquet",
+      "size_bytes": 46072866,
+      "sha256": "66e6bbefa33ec2a641b8e7f16439ed1ae1d9adec86a23eb64fb5b695d397f311",
+      "num_rows": 371651,
+      "num_columns": 9
+    },
+    {
+      "path": "medical_data_repository/05_integrated/adaptive_questioning_research/patient_facing_questions_all_research.parquet",
+      "size_bytes": 2883376,
+      "sha256": "1e0dd8cc9d9ae028745e2280af32be89b256903e9bf78694ceb0bfdb779f2a60",
+      "num_rows": 33509,
+      "num_columns": 15
+    },
+    {
+      "path": "medical_data_repository/05_integrated/adaptive_questioning_research/patient_facing_questions_research_only.parquet",
+      "size_bytes": 1943951,
+      "sha256": "f97ece3c056ee8e980af5088262a0b17371b960a580c6c9f4ab4eb29c542c7d0",
+      "num_rows": 22825,
+      "num_columns": 15
+    },
+    {
+      "path": "medical_data_repository/05_integrated/adaptive_questioning_research/patient_facing_questions_unrestricted.parquet",
+      "size_bytes": 995073,
+      "sha256": "026dc1ad869c389846fb4b6cb9bedf316a60495a08540af86f2996749b2d15d5",
+      "num_rows": 10684,
+      "num_columns": 15
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/01_adaptive_symptom_questioning/excluded_non_patient_facing_questions.parquet",
+      "size_bytes": 46072866,
+      "sha256": "66e6bbefa33ec2a641b8e7f16439ed1ae1d9adec86a23eb64fb5b695d397f311",
+      "num_rows": 371651,
+      "num_columns": 9
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/01_adaptive_symptom_questioning/mddial_answers_research_only.parquet",
+      "size_bytes": 362200,
+      "sha256": "1313a1cc57b11938014e4e6efb811562ee60cc9ba122749f0f21d7e4fc903a49",
+      "num_rows": 8241,
+      "num_columns": 17
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/01_adaptive_symptom_questioning/patient_facing_questions_research_only.parquet",
+      "size_bytes": 1943951,
+      "sha256": "f97ece3c056ee8e980af5088262a0b17371b960a580c6c9f4ab4eb29c542c7d0",
+      "num_rows": 22825,
+      "num_columns": 15
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/01_adaptive_symptom_questioning/patient_facing_questions_unrestricted.parquet",
+      "size_bytes": 995073,
+      "sha256": "026dc1ad869c389846fb4b6cb9bedf316a60495a08540af86f2996749b2d15d5",
+      "num_rows": 10684,
+      "num_columns": 15
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/02_probabilistic_ddx/bodhi_clinical_consensus_likelihoods_research_only.parquet",
+      "size_bytes": 438473,
+      "sha256": "33000ad50db69c0bfc2d098448d23fcd5efd151309e5c2f1a8840370e2ce6839",
+      "num_rows": 10352,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/02_probabilistic_ddx/ddxplus_synthetic_conditional_probs_unrestricted.parquet",
+      "size_bytes": 50572,
+      "sha256": "f2475ce3086bffcbb1384e4b8e7d734b1b37f0890b0365ddeaa1c4fe8b30dc20",
+      "num_rows": 888,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/02_probabilistic_ddx/dxy_mz4_online_consult_probs_quarantine.parquet",
+      "size_bytes": 60463,
+      "sha256": "7e4decb1c342979ad8342dc7d89a37d9af9b1d11464bb4b274299d3db9dfb7fc",
+      "num_rows": 1198,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/02_probabilistic_ddx/hpo_rare_disease_frequency_bounds_research_only.parquet",
+      "size_bytes": 10269174,
+      "sha256": "68bebc08c9506453532b154eedea0d33115722f74db964910c928826e55650ba",
+      "num_rows": 289952,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/02_probabilistic_ddx/orphadata_hpo_frequency_bounds_unrestricted.parquet",
+      "size_bytes": 6697452,
+      "sha256": "4c810ddad35629afa439ca5bc3d9714b01ad450c7ac8a54a95e70cd6bcd9b0ba",
+      "num_rows": 238023,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/03_disease_symptom_association/clinician_curated_research_only.parquet",
+      "size_bytes": 10678523,
+      "sha256": "57c25f755e3051fc6a3c46802d42397ba0dd6cdacc0fc0ab26fdc0e076df17a0",
+      "num_rows": 300304,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/03_disease_symptom_association/clinician_curated_unrestricted.parquet",
+      "size_bytes": 6697452,
+      "sha256": "4c810ddad35629afa439ca5bc3d9714b01ad450c7ac8a54a95e70cd6bcd9b0ba",
+      "num_rows": 238023,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/03_disease_symptom_association/derived_kg_research_only.parquet",
+      "size_bytes": 16969872,
+      "sha256": "110687a0326390c5a97d2cc447e3f2dd95af6501201803145c54442ca3a5ec61",
+      "num_rows": 571755,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/03_disease_symptom_association/literature_mined_research_only.parquet",
+      "size_bytes": 496836,
+      "sha256": "50cd9d3d2cddf53d7a824a0400f66fcc5213aaf94154cc1f6f5a9b330e1f544d",
+      "num_rows": 14344,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/03_disease_symptom_association/synthetic_or_unverified_quarantine.parquet",
+      "size_bytes": 460486,
+      "sha256": "8ce36d6641df3435d047cac5e15f4991f4e98f5551361af7a30dc1a7777ce773",
+      "num_rows": 10938,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/04_medical_terminology_normalization/research_only_diseases.parquet",
+      "size_bytes": 7610522,
+      "sha256": "3f36fdd1146e0a2b61bd0e9287d5fd069de768bb639c3d45af87e2ced640a5cf",
+      "num_rows": 124501,
+      "num_columns": 22
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/04_medical_terminology_normalization/research_only_medical_entity_mappings.parquet",
+      "size_bytes": 18735719,
+      "sha256": "155a5b4652f1f54e67cd578142b7faea1874578d2703dcfa7629dfb496610d49",
+      "num_rows": 356205,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/04_medical_terminology_normalization/research_only_symptoms.parquet",
+      "size_bytes": 3973984,
+      "sha256": "2c656293298518dda22d7d91db35db358abd4b43b8c43ed50f8084e108b00c46",
+      "num_rows": 46074,
+      "num_columns": 19
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/04_medical_terminology_normalization/unrestricted_anatomy_uberon.parquet",
+      "size_bytes": 1756862,
+      "sha256": "9b4217ef2dadcb48e1dcf506e2aa10fdc1f6c5f98900977f4476e1fc8dc384f5",
+      "num_rows": 15047,
+      "num_columns": 5
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/04_medical_terminology_normalization/unrestricted_diseases.parquet",
+      "size_bytes": 8880488,
+      "sha256": "a7bd92f45da0f59c40a524e9dfcafc4d625c3caa00bd77d6d343420b41b5e185",
+      "num_rows": 58233,
+      "num_columns": 22
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/04_medical_terminology_normalization/unrestricted_medical_entity_mappings.parquet",
+      "size_bytes": 17662810,
+      "sha256": "dbaa8633df39ec9c5a4bf5ca378b115d10ecdda6fee72eceb4660a5bcb43a74c",
+      "num_rows": 379274,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/04_medical_terminology_normalization/unrestricted_symptoms.parquet",
+      "size_bytes": 761982,
+      "sha256": "569b792676a5352c0e4af85ed865f8e7a032d098b80600c2df37fdb40f1da681",
+      "num_rows": 11452,
+      "num_columns": 19
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/06_medical_knowledge_graph/kg_relations_research_only.parquet",
+      "size_bytes": 17390485,
+      "sha256": "0b90a345cd74ec137e42410d648b41e2c1facc35f5413ebe05a66683956edb1a",
+      "num_rows": 585577,
+      "num_columns": 32
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/06_medical_knowledge_graph/research_only_risk_factors.parquet",
+      "size_bytes": 3413016,
+      "sha256": "51f70b6830f718508d2eee27e596a804cbdcf456cde95839b0a141aa898d6475",
+      "num_rows": 163233,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/06_medical_knowledge_graph/unrestricted_risk_factors.parquet",
+      "size_bytes": 10326436,
+      "sha256": "34680ff0005f10910b3ac2365a70892797baf8cb93429321fb367c216e5d8713",
+      "num_rows": 137298,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/07_triage_research/clinician_authored_semigran45_unrestricted.parquet",
+      "size_bytes": 15343,
+      "sha256": "dcf7a6bd566086c713562feda6e36cfd4e0af320d08267e9e1d1b79497687a97",
+      "num_rows": 45,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/07_triage_research/clinician_curated_kb_ddxplus_unrestricted.parquet",
+      "size_bytes": 11317,
+      "sha256": "0d046e799bd522e033751d0aa5e576cb3565b514ef0ddd556032b3af3305d5e9",
+      "num_rows": 49,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/07_triage_research/real_clinical_ed_mimic_demo_research_only.parquet",
+      "size_bytes": 23453,
+      "sha256": "56578928003d732e11c004882dd141e0bac8882c74ac8e4a8304ba6cd2f42f9b",
+      "num_rows": 207,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/07_triage_research/real_clinical_ed_nhamcs_unrestricted.parquet",
+      "size_bytes": 375343,
+      "sha256": "93a890bd2d18112420ea5f899880038be9b0b5dec1862385e3e23136460ea5f1",
+      "num_rows": 10495,
+      "num_columns": 13
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/08_independent_evaluation_benchmarks/ddxplus_heldout_test_patients_unrestricted.parquet",
+      "size_bytes": 3023476,
+      "sha256": "a0faf91c6fd91543a10d3b30429090936d3013d6dda9016db8c0b41fdda15dc8",
+      "num_rows": 134529,
+      "num_columns": 25
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/08_independent_evaluation_benchmarks/mddial_heldout_test_research_only.parquet",
+      "size_bytes": 28154,
+      "sha256": "848eecb6020992a138672db689494be24643725fb1dbffcf9888de7dba819c6c",
+      "num_rows": 235,
+      "num_columns": 25
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/08_independent_evaluation_benchmarks/mimic_iv_ed_demo_eval_research_only.parquet",
+      "size_bytes": 35861,
+      "sha256": "824d992eab77b26b0f2bff135ae51f567a01e2f73fb0f852d9c7baa06dfe2ffe",
+      "num_rows": 222,
+      "num_columns": 25
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/08_independent_evaluation_benchmarks/mz10_heldout_test_quarantine.parquet",
+      "size_bytes": 51191,
+      "sha256": "89b6aed46e2fcefb1d6dd0be5b4ebc289a1fa2dfb433c0a26d582dbb90463a06",
+      "num_rows": 811,
+      "num_columns": 25
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/08_independent_evaluation_benchmarks/phenopacket_store_clinical_eval_unrestricted.parquet",
+      "size_bytes": 388169,
+      "sha256": "84241ce270ed69508a67c6d90eebefd9367383d346852c6ebaf9eabbed784bda",
+      "num_rows": 11457,
+      "num_columns": 25
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/08_independent_evaluation_benchmarks/scin_dermatology_eval_research_only.parquet",
+      "size_bytes": 300308,
+      "sha256": "a1c5fe5e07ff174e60cebb3c5ec528f9b2080381d903cf32be20deac6b38ffdc",
+      "num_rows": 5033,
+      "num_columns": 25
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/08_independent_evaluation_benchmarks/semigran_45_vignettes_eval_unrestricted.parquet",
+      "size_bytes": 20952,
+      "sha256": "1bb0cf51350828210a6bf7ef3b86214d624d3bedadac796c7a1856f9276d1b4b",
+      "num_rows": 45,
+      "num_columns": 25
+    },
+    {
+      "path": "medical_data_repository/05_integrated/research_collections/research_collections_manifest.json",
+      "size_bytes": 2891,
+      "sha256": "1746762d6fa80a40bd04057d14d9f4554b4e0745228365f9c3c6968433e65cc7"
+    },
+    {
+      "path": "configs/v3_config.yaml",
+      "size_bytes": 983,
+      "sha256": "edd62d458bf463820dd30d3bfef9537086c7ce31c61ca5e55087a17d04981e43"
+    },
+    {
+      "path": "medical_data_repository/11_exports/FINAL_REPOSITORY_SUMMARY_V2.json",
+      "size_bytes": 10959,
+      "sha256": "0e3303bd3f16a9d189ad486cbd8d2bafbdae645287380755f491b8ac3acb1a81"
+    },
+    {
+      "path": "medical_data_repository/11_exports/medical_research_kb.duckdb",
+      "size_bytes": 274432,
+      "sha256": "c33795fd1b802fe8439821e34a160e4e76a16e2284993a3b2e757b8601e98f94"
+    }
+  ],
+  "source_manifest": [
+    {
+      "dataset_id": "ddxplus",
+      "name": "DDXPlus",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SYNTHETIC_PROBABILISTIC",
+      "license": "CC BY 4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "156f7863cc1ae8e1da8a67857b0d76bc52ab2e5a56c35c18cb6d2867cb25612f"
+    },
+    {
+      "dataset_id": "ddx_es",
+      "name": "DDX-ES",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DUPLICATE_ALIAS",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "symcat",
+      "name": "SymCAT",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "10357fe82a419778acbd0603f5818ec59004b2d9247bffd804e8153b7421e927"
+    },
+    {
+      "dataset_id": "symcat_sd_90",
+      "name": "SymCAT-SD-90",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SYNTHETIC_PROBABILISTIC",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "65ce27d2a42b85caf52105356266a1947db3f37186c7efd43a3d383ef6af5fe5"
+    },
+    {
+      "dataset_id": "symcat_synthetic",
+      "name": "SymCAT Synthetic Medical Datasets",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "NOT_A_DOWNLOADABLE_DATASET",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SYNTHETIC_PROBABILISTIC",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "07ac43111ada08a889609f466bd0faa2ad3e071106e7b10d7b5bf51fb7c02d2a"
+    },
+    {
+      "dataset_id": "nlice",
+      "name": "NLICE",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SYNTHETIC_PROBABILISTIC",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "025867a9902242d8f05431b3006bb299a791a9a68d8e3eb5b562ebf32a7727b4"
+    },
+    {
+      "dataset_id": "muzhi",
+      "name": "Muzhi (MZ)",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_CHECKED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "65ce27d2a42b85caf52105356266a1947db3f37186c7efd43a3d383ef6af5fe5"
+    },
+    {
+      "dataset_id": "mz_4",
+      "name": "MZ-4",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "65ce27d2a42b85caf52105356266a1947db3f37186c7efd43a3d383ef6af5fe5"
+    },
+    {
+      "dataset_id": "mz_10",
+      "name": "MZ-10",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_CHECKED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "65ce27d2a42b85caf52105356266a1947db3f37186c7efd43a3d383ef6af5fe5"
+    },
+    {
+      "dataset_id": "dxy",
+      "name": "Dxy (DX)",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_CHECKED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "65ce27d2a42b85caf52105356266a1947db3f37186c7efd43a3d383ef6af5fe5"
+    },
+    {
+      "dataset_id": "imcs_21",
+      "name": "IMCS-21",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_CHECKED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "b1ec386ff13bc8caca81af28366e5369f6e9edd7f66c119e8c66cedbf3d7b00b"
+    },
+    {
+      "dataset_id": "mddial",
+      "name": "MDDial",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SYNTHETIC_PROBABILISTIC",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "3331cbdcc5f34e70e6d03a1b44203184b606c95a67af1a8d531747ebbd5c1e7a"
+    },
+    {
+      "dataset_id": "indicmeddialog",
+      "name": "IndicMedDialog",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "SOURCE_UNAVAILABLE",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LLM_GENERATED",
+      "license": "NOT_CHECKED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "medaiddialog",
+      "name": "MedAidDialog",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "SOURCE_UNAVAILABLE",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LLM_GENERATED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mediq",
+      "name": "MediQ",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "cc-by-4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "b25f17b6c72d909c0d2c1f1c61ddc633f60df303eb98cc380d6165c1cfc12c69"
+    },
+    {
+      "dataset_id": "agentclinic",
+      "name": "AgentClinic",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "MIT (code); check journal cases separately",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "14bac3c0f0d9267eec7a2bd1470ac494032a9d13afde6a0dd8735371f6d54e5b"
+    },
+    {
+      "dataset_id": "patientsim",
+      "name": "PatientSim",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "postzeun_patient_doctor",
+      "name": "Postzeun/Patient-Doctor",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LLM_GENERATED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "fc77546f6bb78397f0099703218dac65fcfd83dabb57fe2d82e7ab1853f926f3"
+    },
+    {
+      "dataset_id": "merlin_ddx",
+      "name": "MERLIN-DDx",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "DERIVED",
+      "license": "MIT",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mtdiag",
+      "name": "MTDiag",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "METADATA_ONLY",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "open_xddx",
+      "name": "Open-XDDx",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "4951e3df0a0c3be227ef92c4addf4d1fe69f522ea871b28b40cb0086508bfa16"
+    },
+    {
+      "dataset_id": "medcasereasoning",
+      "name": "MedCaseReasoning",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "mit",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "a208e0f8bb898786b3c86ce8fffd97b6f926fbe2c796876aeb10138f6957e62d"
+    },
+    {
+      "dataset_id": "medreason",
+      "name": "MedReason",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LLM_GENERATED",
+      "license": "apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "f1d3a193265ee051c0c87cf14a599569e9c2e4fd68fe11d76fe2ae6260dc0e17"
+    },
+    {
+      "dataset_id": "medpi_dataset",
+      "name": "MedPI-Dataset",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "cc-by-sa-4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "179d2ac77ae31e4975108f14f09146d6dc419ca16f732b8de286675659cf578e"
+    },
+    {
+      "dataset_id": "diseasematcher",
+      "name": "DiseaseMatcher",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "AUTHENTICATION_REQUIRED",
+      "access_type": "REGISTRATION_REQUIRED",
+      "data_origin": "SYNTHETIC_PROBABILISTIC",
+      "license": "apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "remedi",
+      "name": "ReMeDi",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "b7e0299e44a49598b29e94ef98a1eb37d3c14602744bc88837dbf998804a8f87"
+    },
+    {
+      "dataset_id": "cmb_clin",
+      "name": "CMB-Clin",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_AUTHORED",
+      "license": "apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "5e3c404c887a52e7b3b3a12222662d4604e0abea5d5f24e32a6b510342c982ef"
+    },
+    {
+      "dataset_id": "medqa_cs",
+      "name": "MedQA-CS",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "cc-by-nc-4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "4316ce1b5e57541156e705db948eabf74ebd423b5801decf0d3b01fcf95a2b89"
+    },
+    {
+      "dataset_id": "semigran_45",
+      "name": "Semigran 45 clinical vignettes",
+      "category": "A_ADAPTIVE_QUESTIONING_DDX",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_AUTHORED",
+      "license": "NOT_CHECKED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "bcd5a3fde17da12c846d0f66a37a94d8959b2865c92a69a2214561fcdba36ca2"
+    },
+    {
+      "dataset_id": "columbia_dskb",
+      "name": "Columbia Disease-Symptom Knowledge Base",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "Terms unclear (Kaggle copy claims CC BY-NC-SA 4.0)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "3a044aa0422082ffd328da90c7772221bf02d9570b19b72d05a2244fa23538f6"
+    },
+    {
+      "dataset_id": "hsdn",
+      "name": "Human Symptoms Disease Network (HSDN)",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "Publisher reserves all rights over supplement",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "ef3fd6419cdcbf22d60ea84a2e63d4b0e62036fa01ec6c1548121a0a90e0e0c6"
+    },
+    {
+      "dataset_id": "bodhi_s",
+      "name": "BODHI-S",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "CC BY-NC 4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "f76728da5457d914d495100a27c4adc8055792baec752a8a03df079618c6048d"
+    },
+    {
+      "dataset_id": "bodhi_m",
+      "name": "BODHI-M",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "cc-by-nc-4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "fd8f2db2162a2659eaf24368508f7d6f5b6a2242f38e960d51baac5ca427d951"
+    },
+    {
+      "dataset_id": "dhivyeshrk_disease_symptom",
+      "name": "Disease-Symptom Dataset by dhivyeshrk",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "mit",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "b6317f52a644677ff30855d8d5409f7777a9a2da5d8e7ca8685731521db0924c"
+    },
+    {
+      "dataset_id": "kaushil268_disease_prediction",
+      "name": "Disease Prediction Using Machine Learning by kaushil268",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "4c02a01bf154d36e0db2ba8b4da95f15f5f0fe7d9b9333ba70beddc497a3f7ee"
+    },
+    {
+      "dataset_id": "abhishekgodara_symptoms_to_diseases",
+      "name": "Symptoms to Diseases by abhishekgodara",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "aa31a1259dcda197fdfc127bc7b68cef3ec6fe093f233dc36d1a2f238dbfbff4"
+    },
+    {
+      "dataset_id": "sibamsamanta07_disease_symptom",
+      "name": "Disease Symptom Prediction and Treatment Dataset by sibamsamanta07",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "d362fd9511b9b2152d52b027d2975b564387e4dd9dcd1937fbc98dee624ba6f5"
+    },
+    {
+      "dataset_id": "symptom2disease",
+      "name": "Symptom2Disease",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "7d9937f3635db4f0c548b4c3331d97974eedf68209e177eb22f923f978dca419"
+    },
+    {
+      "dataset_id": "sympscan",
+      "name": "SympScan",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "CC0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "f8a6ae08c7d9753c4947d5c4f7ad3e7a436d957852891da7fe57d4dbd361edcf"
+    },
+    {
+      "dataset_id": "itachi9604_disease_symptom",
+      "name": "Disease Symptom Description Dataset",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "CC BY-SA 4.0 on Kaggle; GPL-3.0 on GitHub",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "35d34e35dc0e8217268063e9be71928252f99b86b8a8b459e847d1b62240d186"
+    },
+    {
+      "dataset_id": "gretelai_symptom_to_diagnosis",
+      "name": "gretelai/symptom_to_diagnosis",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SYNTHETIC_PROBABILISTIC",
+      "license": "apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "c9cd927b17b198f1547f2c09b277f0d8e2ef73a328ce2b059218d2e570cd269c"
+    },
+    {
+      "dataset_id": "sajjadhadi_disease_diagnosis",
+      "name": "sajjadhadi/disease-diagnosis-dataset",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "796d8cf08aa4d8fd23a12fe7c1af8321b9d963f6984fe3f21ab66b17184be94c"
+    },
+    {
+      "dataset_id": "bangla_disease_symptom",
+      "name": "Structured Bangla Disease-Symptom Dataset",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "CC BY 4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "ad7cacfad18d14482f55c6254623ff5f7aacf52731564a861774927951f987d6"
+    },
+    {
+      "dataset_id": "disnet",
+      "name": "DISNET",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "MANUAL_ACTION_REQUIRED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "open_access_medical_kb",
+      "name": "Open Access Medical Knowledge Base",
+      "category": "B_DISEASE_SYMPTOM",
+      "download_status": "METADATA_ONLY",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "UNKNOWN",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "meddialog_en",
+      "name": "MedDialog English",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "Unknown; copyright belongs to source websites",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "26dbddfc76e18f1f57badda402ab2b4cdcd722dbc259f14f469e607c35a2ca2d"
+    },
+    {
+      "dataset_id": "meddialog_cn",
+      "name": "MedDialog Chinese",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "Unknown; copyright belongs to source websites",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "1e75ba732d9345846344e85f7143a0f2dcd087c8db58a429d20e6b5ae48207e1"
+    },
+    {
+      "dataset_id": "meddg",
+      "name": "MedDG",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "GPLv3",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "1ec6059e3577b07a55663ac185ed38a88b348ee10db4897c745529b626f562b5"
+    },
+    {
+      "dataset_id": "mts_dialog",
+      "name": "MTS-Dialog",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "CC BY 4.0 (secondary listing)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "2051493f63fa07514a40f905a257d4e0afc0ae31c8836d52aafc900c0c8ab77d"
+    },
+    {
+      "dataset_id": "mts_dialog_clinical_note",
+      "name": "MTS-Dialog Clinical Note",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "CUSTOM_LICENSE_FILE (LICENSE.txt)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "2051493f63fa07514a40f905a257d4e0afc0ae31c8836d52aafc900c0c8ab77d"
+    },
+    {
+      "dataset_id": "aci_bench",
+      "name": "ACI-Bench",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "Openly licensed per secondary listings",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "8b51597c14b7b7668b36dd080a07980db0a9a32555489eee8e0f92c7ef15d3f5"
+    },
+    {
+      "dataset_id": "primock57",
+      "name": "PriMock57",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "Openly licensed per secondary listings",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "367e7cd58a93480898a06efd857f24c6f8d25f1b583218ecc8d5e65fb9c76fd5"
+    },
+    {
+      "dataset_id": "fareez_osce",
+      "name": "Fareez OSCE interviews",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "CC0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "f485907babcd402fd9b54dcb86458d040a7952aad164adc7d9b83d4ea9b256ab"
+    },
+    {
+      "dataset_id": "meditod",
+      "name": "MediTOD",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "NOT_CHECKED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "b2f4c82b2cd8915bcfd47a9ef5f17e1c99562659f8a164928863a0b4d7c6d7a2"
+    },
+    {
+      "dataset_id": "sully_open_clinical",
+      "name": "Sully Open Clinical Conversations",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "MIT",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "e8538998d196d25ccd2da8526b289cd066db848f1370598c9e5c995fc2a84e28"
+    },
+    {
+      "dataset_id": "chatdoctor",
+      "name": "ChatDoctor",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "Apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "756e174b7d5bd1519a3838b64787170efbdc75ce375dd99509d548fe6bd99942"
+    },
+    {
+      "dataset_id": "healthcaremagic_100k",
+      "name": "HealthCareMagic-100k",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "4b7d4958315e4bf91197c5aa52205f945a4d3b4b5dc1cab6a9d3986ae5f1e516"
+    },
+    {
+      "dataset_id": "icliniq_10k",
+      "name": "iCliniq-10k",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "c8096c5b588dc8fc717ae6387fc84e66a805137307708213e38fc19cede370bb"
+    },
+    {
+      "dataset_id": "genmedgpt",
+      "name": "GenMedGPT",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LLM_GENERATED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "094fab387869c70819797538a4b678fd3275a7fe8521376f4fe107d009f24de3"
+    },
+    {
+      "dataset_id": "notechat",
+      "name": "NoteChat",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LLM_GENERATED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "a6c337a73f3dc9038b52c6748543202e295c56eae41ba0e49cc2b1e66b95eb8a"
+    },
+    {
+      "dataset_id": "agbonnet_augmented_clinical_notes",
+      "name": "Augmented Clinical Notes by AGBonnet",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "mit",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "a6a11227df698932632a50e4609b79459a9975d2d2fddac5847a47dc38be6f83"
+    },
+    {
+      "dataset_id": "eka_care_clinical_notes",
+      "name": "Eka Care Clinical Note Generation Dataset",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "AUTHENTICATION_REQUIRED",
+      "access_type": "REGISTRATION_REQUIRED",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "MIT tag",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "omi_health_soap",
+      "name": "omi-health/medical-dialogue-to-soap-summary",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LLM_GENERATED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "79967e20531f6ebb21bd93afb6c1510328ea8f0e20ae6208b0cadadc0cebfdb2"
+    },
+    {
+      "dataset_id": "mtsamples",
+      "name": "MTSamples",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "745fece89b3298f1b539a53940ff5693a60ea5e829fa8306c501d42fe90e1826"
+    },
+    {
+      "dataset_id": "medquad",
+      "name": "MedQuAD",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "CUSTOM_LICENSE_FILE (LICENSE.txt)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "fb6e5c350fd6573921f5c5276f0445a7b7d05ed081744d657b7b30e31ee535f7"
+    },
+    {
+      "dataset_id": "liveqa_medical",
+      "name": "LiveQA Medical",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "3a1e0c924dafcb9a77b51307e96e53a5697d4c6a9f5276060281ba1e5f336e43"
+    },
+    {
+      "dataset_id": "healthsearchqa",
+      "name": "HealthSearchQA",
+      "category": "C_CLINICAL_DIALOGUES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "unknown",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "0ab7341e4753fe78c4d40cbe6d39b3e191d3f6360e5db1aedb2e148a8fd5aa9b"
+    },
+    {
+      "dataset_id": "mimic_iv",
+      "name": "MIMIC-IV",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iv_ed",
+      "name": "MIMIC-IV-ED",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "PhysioNet Credentialed Health Data License",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iv_ed_demo",
+      "name": "MIMIC-IV-ED Demo",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "ODbL 1.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "71595685b85d2108eb6ea7d56527df935439a6c323e1941f5227bf95a504a18f"
+    },
+    {
+      "dataset_id": "mimic_iv_note",
+      "name": "MIMIC-IV-Note",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iii",
+      "name": "MIMIC-III",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iii_notes",
+      "name": "MIMIC-III clinical notes",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iv_ext_cds",
+      "name": "MIMIC-IV-Ext Clinical Decision Support",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iv_ext_rtd",
+      "name": "MIMIC-IV-Ext referral, triage and diagnosis",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iv_ext_direct",
+      "name": "MIMIC-IV-Ext DiReCT",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iv_ext_abdominal",
+      "name": "MIMIC-IV-Ext abdominal decision making",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mimic_iv_ed_ext_triagesim",
+      "name": "MIMIC-IV-ED-Ext-TriageSim",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "sdbench",
+      "name": "SDBench",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mietic",
+      "name": "MIETIC",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "triagesim",
+      "name": "TriageSim",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "SIMULATED_PATIENT",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "llm_emergency_triage_bench",
+      "name": "LLM-Assisted Emergency Triage Benchmark",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "METADATA_ONLY",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "eicu_crd",
+      "name": "eICU Collaborative Research Database",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "hirid",
+      "name": "HiRID",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "amsterdamumcdb",
+      "name": "AmsterdamUMCdb",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "pmc_patients",
+      "name": "PMC-Patients",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "cc-by-nc-sa-4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "0b2deeb134aead3c3169b0ec06c595d1982ad5b89466a72a8a0c7b0783cf52e5"
+    },
+    {
+      "dataset_id": "phenopacket_store",
+      "name": "Phenopacket Store",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "BSD-3",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "5266a19829d57fbf72ec86859a4417f29ccd0613f5c43c0cb7f36875a900be86"
+    },
+    {
+      "dataset_id": "scin",
+      "name": "SCIN dermatology dataset",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CROWDSOURCED",
+      "license": "SCIN Data Use License",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "c9ca4cc6dfde429dd7b0569180cf238ecd6969ebbd71893028ca6047f98088dc"
+    },
+    {
+      "dataset_id": "synthea",
+      "name": "Synthea",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "SYNTHETIC_PROBABILISTIC",
+      "license": "Apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "06cd1f0602d1405782457e0ca15f5368a49d4480f1837f7570e16e79132f82fd"
+    },
+    {
+      "dataset_id": "n2c2",
+      "name": "n2c2 shared-task corpora",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "i2b2",
+      "name": "i2b2 shared-task corpora",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "share_clef_ehealth",
+      "name": "ShARe / CLEF eHealth corpora",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "CREDENTIALING_REQUIRED",
+      "access_type": "CREDENTIALED",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "ncbi_disease",
+      "name": "NCBI Disease Corpus",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "unknown",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "a22eebdb9b3f0d359755e6eb15d15245db77c6587ab225ec0fe864976b9fd60d"
+    },
+    {
+      "dataset_id": "medmentions",
+      "name": "MedMentions",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "7295e5096845224911545d7857d3fd23d671eb046402fa3d77b91fc52b0077ab"
+    },
+    {
+      "dataset_id": "cadec",
+      "name": "CADEC",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_ONLINE_CONSULTATION",
+      "license": "CSIRO Data Licence",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "f171f9bcc05ef595ecf0b4d7034a561e4805420262abd370bf3eec662b042843"
+    },
+    {
+      "dataset_id": "uci_dermatology",
+      "name": "UCI Dermatology",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "Confirm for dermatology",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "6d52b97059cd97cc15b6dfa56f8b7e885f775d8a4d4f1935574e190c009aab20"
+    },
+    {
+      "dataset_id": "uci_heart_disease",
+      "name": "UCI Heart Disease",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "CC BY 4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "41e0348dffd44494770bb49e2126b07c95b6eea460aa6e8664711f9833d764fc"
+    },
+    {
+      "dataset_id": "uci_z_alizadeh_sani",
+      "name": "UCI Z-Alizadeh Sani",
+      "category": "D_REAL_CLINICAL_PATIENT",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "CC BY 4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "cd1493e04ac576040757ddfef880d87464d9dde1f0c513385f3eb3d2bbe3b57b"
+    },
+    {
+      "dataset_id": "hpo",
+      "name": "Human Phenotype Ontology (HPO)",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "HPO licence",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "88034f790437ccbd8614f413c339eaf5188967c8a566063caa656efafcc383b6"
+    },
+    {
+      "dataset_id": "hpo_phenotype_hpoa",
+      "name": "HPO phenotype.hpoa annotations",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "HPO licence",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "b519b96c477ba23a6662e22f20d87f4807e04429a8fec7ada1a10d8e09113885"
+    },
+    {
+      "dataset_id": "hpo_text_mined_common",
+      "name": "HPO text-mined common-disease annotations",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "MANUAL_ACTION_REQUIRED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "Freely available",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "orphadata_phenotypes",
+      "name": "Orphadata",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "CC BY 4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "003b639c8bdcd0876ddd8e21fdb02c19c93610b17b27d6004c84461cac15d2b9"
+    },
+    {
+      "dataset_id": "ordo",
+      "name": "Orphanet Rare Disease Ontology (ORDO)",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "427f4320aa7abfbe8765c949f76818fd02a9bc8b0da61f9b316d96e613fb2652"
+    },
+    {
+      "dataset_id": "hoom",
+      "name": "HOOM",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "CC BY 4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "4000eb97948e95522ed2e9f87e6a3509c12d14522c4fce0eb135854e3fcbebd8"
+    },
+    {
+      "dataset_id": "omim",
+      "name": "OMIM",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "LICENSE_ACCEPTANCE_REQUIRED",
+      "access_type": "LICENSE_REQUIRED",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "mondo",
+      "name": "MONDO",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "CC BY 4.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "43d08e44681f1cb5f9a9cbbdd7cb3109aac961cd6e9db5aa6966417ef824cdf8"
+    },
+    {
+      "dataset_id": "disease_ontology",
+      "name": "Disease Ontology",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "ae4e8afac5a5540189ca6128f81c450829debd4e5210c3b3dd9058b6513d9edf"
+    },
+    {
+      "dataset_id": "primekg",
+      "name": "PrimeKG",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "CC0 1.0",
+      "dataset_version": "2.1",
+      "sha256": "8a280f1abbd31c74135ce989a438d8be71e15d5fd76d36f8ee0344560fa10304"
+    },
+    {
+      "dataset_id": "primekg_plus",
+      "name": "PrimeKG-Plus",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "NOT_A_DOWNLOADABLE_DATASET",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "hetionet",
+      "name": "Hetionet",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "CC0 (source licenses vary)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "ccffcf6fee5078cb051a6a064687a8989d63e9a50267b0b13a0864088b145a3e"
+    },
+    {
+      "dataset_id": "spoke",
+      "name": "SPOKE",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "PARTIALLY_DOWNLOADED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "monarch_initiative",
+      "name": "MONARCH Initiative",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "9aabccee23eff00f4c35479417d8312d619ba15e129e9d6cc04090d98e4050da"
+    },
+    {
+      "dataset_id": "disgenet",
+      "name": "DisGeNET",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "AUTHENTICATION_REQUIRED",
+      "access_type": "REGISTRATION_REQUIRED",
+      "data_origin": "DERIVED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "umls",
+      "name": "UMLS Metathesaurus",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "LICENSE_ACCEPTANCE_REQUIRED",
+      "access_type": "LICENSE_REQUIRED",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "Free personal licence from US NLM",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "chv",
+      "name": "Consumer Health Vocabulary (CHV)",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "OAC CHV / MIT code (check NLM CHV terms)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "930428b44d0f4639cbfe5b0f4aaad9619c652ef2905951c853695049e34e266d"
+    },
+    {
+      "dataset_id": "snomed_ct",
+      "name": "SNOMED CT",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "LICENSE_ACCEPTANCE_REQUIRED",
+      "access_type": "LICENSE_REQUIRED",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "Free affiliate licence in India (NRCeS)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "icd10",
+      "name": "ICD-10",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "WHO ICD-10 (derived CSV mirror; WHO terms apply)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "9f3d03cacffdd3901b9da0a628b4b74d98558a67e63c58df9590c92c62ddf2ff"
+    },
+    {
+      "dataset_id": "icd10_cm",
+      "name": "ICD-10-CM",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "3c276f67c461e6ca244b5bd1b7f3d8f479d0deb68781545b71c738226961cfd1"
+    },
+    {
+      "dataset_id": "icd11",
+      "name": "ICD-11",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "SOURCE_UNAVAILABLE",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "CC BY-ND 3.0 IGO",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "symptom_ontology",
+      "name": "Symptom Ontology",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "CC0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "d663460254a7f94f70a993d29378596b087b12887ef29ef93bcfc89a8800597d"
+    },
+    {
+      "dataset_id": "uberon",
+      "name": "UBERON",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "CC BY 3.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "cc8a75ff5098cc69201f4f0b17e3f95b9d51b1b2ffcafad09f29247d43865572"
+    },
+    {
+      "dataset_id": "mesh",
+      "name": "MeSH",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "78782a221c76cc4e714499662fea1bd4b009dfbc4d140bf00559a281ba97549d"
+    },
+    {
+      "dataset_id": "medgen",
+      "name": "MedGen",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "c7e9744eac45eb81f1cc8cbece8b95e0edd283082769b954a62781ec9a3d9275"
+    },
+    {
+      "dataset_id": "medlineplus_topics",
+      "name": "MedlinePlus Health Topics",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "6bf3779a347c6a0f94f2c9fa3ed0bdb4ca825ea8bc097787c8ea270abf139de1"
+    },
+    {
+      "dataset_id": "medlineplus_genetics",
+      "name": "MedlinePlus Genetics",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "Public Domain (US NLM)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "525add765c1a4f1aa1eb394c434a53c8796802067ef8bfcee592c887f5561280"
+    },
+    {
+      "dataset_id": "ctd",
+      "name": "Comparative Toxicogenomics Database (CTD)",
+      "category": "E_KNOWLEDGE_GRAPHS_ONTOLOGIES",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "ab90529b3fd3cc24893e310a3769a15726136b7b50a19e1ba4e6eaf4f5830ff2"
+    },
+    {
+      "dataset_id": "medqa",
+      "name": "MedQA",
+      "category": "F_CLINICAL_REASONING_QA",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_AUTHORED",
+      "license": "MIT",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "cf94a09980a873ade955b69a03834c35e42e368386183268eed2a40fbac2ceac"
+    },
+    {
+      "dataset_id": "medmcqa",
+      "name": "MedMCQA",
+      "category": "F_CLINICAL_REASONING_QA",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_AUTHORED",
+      "license": "apache-2.0",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "3277026fc0a891e49c6adfa90c3ced590dcdfde547abe4f224adc998274c675d"
+    },
+    {
+      "dataset_id": "medxpertqa",
+      "name": "MedXpertQA",
+      "category": "F_CLINICAL_REASONING_QA",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_AUTHORED",
+      "license": "mit",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "164202c341b4f2c7a5415fd9268757e07243365e5d7ce54d7acf9e8b80c93468"
+    },
+    {
+      "dataset_id": "pubmedqa",
+      "name": "PubMedQA",
+      "category": "F_CLINICAL_REASONING_QA",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "mit",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "1d195ca9cf686dfa12de1a3aa28f2bd7ad3a52069cf22a64aea3f2640c4dabe3"
+    },
+    {
+      "dataset_id": "ctcae_v5",
+      "name": "CTCAE v5.0",
+      "category": "G_SEVERITY_ADVERSE_EVENTS",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "5515f05a38681d3810c3e3980c85c6e0a9cbb5b6536f11f55fc17378037547d0"
+    },
+    {
+      "dataset_id": "pro_ctcae",
+      "name": "PRO-CTCAE",
+      "category": "G_SEVERITY_ADVERSE_EVENTS",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "Public Domain (US NCI)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "d52e1f6b52b7fc41607b0c830cd9e6c24e9a57d1df99f918753109bce6f074a0"
+    },
+    {
+      "dataset_id": "sider",
+      "name": "SIDER",
+      "category": "G_SEVERITY_ADVERSE_EVENTS",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "LITERATURE_MINED",
+      "license": "CUSTOM_LICENSE_FILE (LICENSE.md)",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "8558319b706f7d00b58c8aec863455c972caaae7f03ec73a6dd9f1d7c9297d82"
+    },
+    {
+      "dataset_id": "openfda_drug_labels",
+      "name": "openFDA drug labels",
+      "category": "G_SEVERITY_ADVERSE_EVENTS",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "08b210c06986ec7c33df21585ab2d88d4ccbd1aa773f8eed88bfe39938cbd109"
+    },
+    {
+      "dataset_id": "faers",
+      "name": "FDA Adverse Event Reporting System (FAERS)",
+      "category": "G_SEVERITY_ADVERSE_EVENTS",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "24943f38754d599e49f284ef3a59c4eba61c35bc2ac426237dbfd9f6e39f3498"
+    },
+    {
+      "dataset_id": "drugbank",
+      "name": "DrugBank",
+      "category": "G_SEVERITY_ADVERSE_EVENTS",
+      "download_status": "LICENSE_ACCEPTANCE_REQUIRED",
+      "access_type": "LICENSE_REQUIRED",
+      "data_origin": "CLINICIAN_CURATED_KNOWLEDGE",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "who_gho",
+      "name": "WHO Global Health Observatory",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "AGGREGATED_CLINICAL_STATISTICS",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "f91a62557b26c2ed6bce649aede8c4a1ec2f6f8a7d493f974cdc6a5d446b177d"
+    },
+    {
+      "dataset_id": "gbd_2023",
+      "name": "Global Burden of Disease (GBD 2023)",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "LICENSE_ACCEPTANCE_REQUIRED",
+      "access_type": "LICENSE_REQUIRED",
+      "data_origin": "AGGREGATED_CLINICAL_STATISTICS",
+      "license": "Free non-commercial user agreement; separate commercial terms",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "cdc_wonder",
+      "name": "CDC WONDER",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "SOURCE_UNAVAILABLE",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "AGGREGATED_CLINICAL_STATISTICS",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "nhanes",
+      "name": "NHANES",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "US CDC Public-Use Data",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "3e8a4aa16fd1b3a1bc5eda983076a2c4e75c1e5c474e7834905daaeb523effbe"
+    },
+    {
+      "dataset_id": "namcs",
+      "name": "NAMCS",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "US CDC Public-Use Data",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "e743a274808c96db3658718005c243fab3cc963b03b308faa2e219d11c8a453c"
+    },
+    {
+      "dataset_id": "nhamcs",
+      "name": "NHAMCS",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "REAL_CLINICAL",
+      "license": "Free public download; CDC data-use conditions",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "3d3a3de15ccd5083d49047d93a1d2da1d2560be9d792bd3c3d10d817a14f6639"
+    },
+    {
+      "dataset_id": "nfhs_india",
+      "name": "NFHS India",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "AUTHENTICATION_REQUIRED",
+      "access_type": "REGISTRATION_REQUIRED",
+      "data_origin": "AGGREGATED_CLINICAL_STATISTICS",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "dhs",
+      "name": "DHS datasets",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "AUTHENTICATION_REQUIRED",
+      "access_type": "REGISTRATION_REQUIRED",
+      "data_origin": "AGGREGATED_CLINICAL_STATISTICS",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "idsp_india",
+      "name": "India IDSP Surveillance Data",
+      "category": "H_EPIDEMIOLOGY_PREVALENCE",
+      "download_status": "MANUAL_ACTION_REQUIRED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "AGGREGATED_CLINICAL_STATISTICS",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "NULL"
+    },
+    {
+      "dataset_id": "synapse_csympdata",
+      "name": "SYNAPSE / CSympData",
+      "category": "I_TRIAGE_EMERGENCY",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_AUTHORED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "ad186e888d824d9a2875e0bd202563058633b0b7bc063be67f415502c215c1b1"
+    },
+    {
+      "dataset_id": "semigran_triage",
+      "name": "Semigran triage vignettes",
+      "category": "I_TRIAGE_EMERGENCY",
+      "download_status": "DOWNLOADED_AND_VERIFIED",
+      "access_type": "PUBLIC_OPEN",
+      "data_origin": "CLINICIAN_AUTHORED",
+      "license": "NOT_REPORTED",
+      "dataset_version": "NOT_REPORTED",
+      "sha256": "bcd5a3fde17da12c846d0f66a37a94d8959b2865c92a69a2214561fcdba36ca2"
+    }
+  ]
+}

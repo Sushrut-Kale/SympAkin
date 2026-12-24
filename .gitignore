@@ -1,0 +1,25 @@
+# Secrets and environment
+.env
+*.env
+.kaggle/
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Large medical data & runtime session artifacts (never commit raw clinical/patient files or artifacts)
+medical_data_repository/02_raw/
+medical_data_repository/03_extracted/
+medical_data_repository/04_standardized/
+medical_data_repository/05_integrated/
+medical_data_repository/11_exports/*.duckdb
+artifacts/models/
+artifacts/sessions/
+artifacts/cache/
+artifacts/benchmarks/*.parquet

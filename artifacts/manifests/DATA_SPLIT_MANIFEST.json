@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-24T13:20:07Z",
+  "snapshot_version": "V2_FROZEN_2026_12_24",
+  "primary_controlled_benchmark": {
+    "dataset": "ddxplus",
+    "official_splits": {
+      "test": {
+        "rows": 134529,
+        "unique_patients": 134529,
+        "pathologies": 49
+      },
+      "train": {
+        "rows": 1025602,
+        "unique_patients": 1025602,
+        "pathologies": 49
+      },
+      "validate": {
+        "rows": 132448,
+        "unique_patients": 132448,
+        "pathologies": 49
+      }
+    },
+    "train_internal_subsplit": {
+      "train_fit": 923032,
+      "calibration": 102570
+    },
+    "cross_split_patient_id_overlap": 0,
+    "test_locked": true
+  },
+  "external_independent_evaluation_benchmarks": {
+    "ddxplus_heldout_test_patients_unrestricted.parquet": 134529,
+    "mddial_heldout_test_research_only.parquet": 235,
+    "mimic_iv_ed_demo_eval_research_only.parquet": 222,
+    "mz10_heldout_test_quarantine.parquet": 811,
+    "phenopacket_store_clinical_eval_unrestricted.parquet": 11457,
+    "scin_dermatology_eval_research_only.parquet": 5033,
+    "semigran_45_vignettes_eval_unrestricted.parquet": 45
+  },
+  "quarantine_leak_in_permitted_tiers": {
+    "unrestricted": [],
+    "research_only": []
+  }
+}
