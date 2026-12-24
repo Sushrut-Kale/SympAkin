@@ -158,6 +158,8 @@ def expected_information_gain_multivalue(
     p_values_given_disease: Sequence[np.ndarray],
 ) -> float:
     """Compute Exact EIG = H(D) - sum_a P(a|E) H(D|E, a) for a multi-value categorical question."""
+    if not p_values_given_disease:
+        return 0.0
     p_d = np.asarray(posterior_probs, dtype=np.float64)
     p_d = p_d / float(np.sum(p_d))
     h_curr = shannon_entropy_bits(p_d)

@@ -279,3 +279,74 @@ def test_brute_force_eig_and_explainer_branches() -> None:
     assert len(exp["supporting_evidence"]) == 1
     assert len(exp["contradictory_evidence"]) == 1
     assert len(exp["unknown_or_uncertain_evidence"]) == 1
+
+
+def test_model_registry_save_load_and_mismatch_guards(tmp_path: Path) -> None:
+    from ml.model_registry.registry import ModelCompatibilityError, load_verified_bayesian_artifact, save_bayesian_artifact
+
+    out_dir = tmp_path / "dummy_model"
+    arrays = {"log_prior": np.log(np.array([0.5, 0.5]))}
+    manifest = {
+        "model_id": "test_m",
+        "model_version": "3.1.0",
+        "algorithm_name": "bayesian",
+        "training_dataset_version": "V2_FROZEN_2026_12_24",
+        "training_split_hash": "abc",
+        "feature_schema_version": "2.0.0",
+        "preprocessing_version": "1.0.0",
+        "calibration_version": "temp_1.0",
+        "training_configuration": {},
+        "random_seed": 42,
+        "dependency_versions": {},
+        "evaluation_metrics": {},
+        "applicable_licenses": ["CC BY 4.0"],
+        "known_limitations": [],
+    }
+    save_bayesian_artifact(out_dir, arrays, dict(manifest))
+    loaded_arr, loaded_man = load_verified_bayesian_artifact(out_dir, "V2_FROZEN_2026_12_24", "2.0.0")
+    assert np.allclose(loaded_arr["log_prior"], arrays["log_prior"])
+    assert loaded_man["model_version"] == "3.1.0"
+
+    # Dataset & schema mismatch guards
+    with pytest.raises(ModelCompatibilityError):
+        load_verified_bayesian_artifact(out_dir, expected_dataset_version="WRONG_V")
+    with pytest.raises(ModelCompatibilityError):
+        load_verified_bayesian_artifact(out_dir, expected_schema_version="9.9.9")
+
+    # Incomplete manifest fails validation on save
+    bad_man = {k: v for k, v in manifest.items() if k != "random_seed"}
+    with pytest.raises(ValueError):
+        save_bayesian_artifact(tmp_path / "bad_save", arrays, bad_man)
+
+    # Missing manifest on load
+    with pytest.raises(ModelCompatibilityError):
+        load_verified_bayesian_artifact(tmp_path / "missing_dir")
+
+
+def test_sqlite_fault_and_math_edge_guards(tmp_path: Path) -> None:
+    from backend.app.questioning.eig_policy import evaluate_stopping_criteria, filter_eligible_evidences, select_next_question_eig
+    from backend.app.sessions.repository import SessionRepository
+
+    # Corrupt SQLite header triggers RepositoryUnavailableError (not unhandled crash)
+    bad_db = tmp_path / "corrupt.db"
+    bad_db.write_bytes(b"NOT_A_VALID_SQLITE_HEADER" * 20)
+    with pytest.raises(RepositoryUnavailableError):
+        SessionRepository(bad_db)
+
+    # Age & prerequisite eligibility branches + low-EIG stop branch
+    ev_meta = {
+        "E_PED": {"question_en": "Are you under 18 / in pediatric age (< 16)?", "data_type": "B"},
+        "E_55": {"question_en": "Pain location?", "data_type": "M", "possible_values": ["V_101"]},
+        "E_91": {"question_en": "Fever?", "data_type": "B"},
+    }
+    elig_adult = filter_eligible_evidences(["E_PED", "E_55", "E_91"], ev_meta, {"E_53": False}, age=35.0, sex="F")
+    assert "E_55" not in elig_adult  # pain location skipped when E_53 absent
+    assert select_next_question_eig(np.array([0.5, 0.5]), [], {"E_91": 0}, np.array([[0.5, 0.5]]), ev_meta) is None
+
+    low_eig_stop = evaluate_stopping_criteria(np.array([0.99, 0.01]), questions_asked=3, max_questions=20, best_eig=0.001, min_eig_threshold=0.015)
+    assert low_eig_stop.should_stop and not low_eig_stop.abstain
+
+    # Edge value validation in math_engine
+    with pytest.raises(ValueError):
+        apply_temperature_scaling_log_probs(np.array([0.0, 0.0]), temperature=0.0)
+    assert expected_information_gain_multivalue(np.array([0.5, 0.5]), []) == 0.0

@@ -33,6 +33,15 @@ class StoppingDecision:
     top_probability: float
 
 
+PAIN_SUBQUESTIONS: frozenset[str] = frozenset({"E_54", "E_55", "E_56", "E_57", "E_58", "E_59"})
+
+
+def _is_explicitly_absent(ans: Any) -> bool:
+    if ans is False:
+        return True
+    return isinstance(ans, dict) and str(ans.get("presence_status", "")).upper() == "ABSENT"
+
+
 def filter_eligible_evidences(
     all_evidence_ids: list[str],
     evidence_meta: dict[str, dict[str, Any]],
@@ -41,11 +50,14 @@ def filter_eligible_evidences(
     sex: str | None,
     support_types: tuple[str, ...] = ("B", "C", "M"),
 ) -> list[str]:
-    """Filter questions that have not been asked, match answer format, and satisfy demographic prerequisites."""
+    """Filter questions that have not been asked, match answer format, and satisfy demographic & prerequisite guards."""
     eligible: list[str] = []
     sex_u = (sex or "").strip().upper()
+    pain_explicitly_absent = _is_explicitly_absent(observed_answers.get("E_53"))
     for eid in all_evidence_ids:
         if eid in observed_answers:
+            continue
+        if pain_explicitly_absent and eid in PAIN_SUBQUESTIONS:
             continue
         em = evidence_meta.get(eid)
         if not em:
