@@ -1,75 +1,5 @@
 {
   "integrated_tables": {
-    "diseases.parquet": {
-      "unrestricted": 58233,
-      "research_only": 124501,
-      "unverified_quarantine": 777
-    },
-    "symptoms.parquet": {
-      "unrestricted": 11452,
-      "research_only": 46074,
-      "unverified_quarantine": 1498
-    },
-    "disease_symptom_relations.parquet": {
-      "unrestricted": 238911,
-      "research_only": 886403,
-      "unverified_quarantine": 10938
-    },
-    "patients.parquet": {
-      "unrestricted": 1344417,
-      "research_only": 305171,
-      "unverified_quarantine": 313916
-    },
-    "encounters.parquet": {
-      "unrestricted": 1344417,
-      "research_only": 305171,
-      "unverified_quarantine": 313916
-    },
-    "patient_evidence.parquet": {
-      "unrestricted": 25984885,
-      "research_only": 30996,
-      "unverified_quarantine": 1519798
-    },
-    "questions.parquet": {
-      "unrestricted": 282669,
-      "research_only": 430,
-      "unverified_quarantine": 89329
-    },
-    "question_answers.parquet": {
-      "unrestricted": 182728,
-      "research_only": 7320,
-      "unverified_quarantine": 86117
-    },
-    "differential_diagnoses.parquet": {
-      "unrestricted": 11864708,
-      "research_only": 8094,
-      "unverified_quarantine": 0
-    },
-    "risk_factors.parquet": {
-      "unrestricted": 137298,
-      "research_only": 163233,
-      "unverified_quarantine": 0
-    },
-    "triage_evidence.parquet": {
-      "unrestricted": 10589,
-      "research_only": 131623,
-      "unverified_quarantine": 0
-    },
-    "disease_prevalence.parquet": {
-      "unrestricted": 3099,
-      "research_only": 0,
-      "unverified_quarantine": 0
-    },
-    "medical_entity_mappings.parquet": {
-      "unrestricted": 379274,
-      "research_only": 356205,
-      "unverified_quarantine": 1910
-    },
-    "record_provenance.parquet": {
-      "unrestricted": 6358,
-      "research_only": 251531,
-      "unverified_quarantine": 91
-    },
     "anatomy_uberon.parquet": {
       "unrestricted": 15047,
       "research_only": 0,
@@ -77,8 +7,78 @@
     },
     "clinical_dialogues.jsonl": {
       "unrestricted": 13664,
-      "research_only": 28467,
+      "research_only": 28702,
       "unverified_quarantine": 1067450
+    },
+    "differential_diagnoses.parquet": {
+      "unrestricted": 11864708,
+      "research_only": 8094,
+      "unverified_quarantine": 0
+    },
+    "disease_prevalence.parquet": {
+      "unrestricted": 3099,
+      "research_only": 0,
+      "unverified_quarantine": 0
+    },
+    "disease_symptom_relations.parquet": {
+      "unrestricted": 238911,
+      "research_only": 886403,
+      "unverified_quarantine": 10938
+    },
+    "diseases.parquet": {
+      "unrestricted": 58233,
+      "research_only": 124501,
+      "unverified_quarantine": 777
+    },
+    "encounters.parquet": {
+      "unrestricted": 1344417,
+      "research_only": 305406,
+      "unverified_quarantine": 313916
+    },
+    "medical_entity_mappings.parquet": {
+      "unrestricted": 379274,
+      "research_only": 356205,
+      "unverified_quarantine": 1910
+    },
+    "patient_evidence.parquet": {
+      "unrestricted": 25984885,
+      "research_only": 31693,
+      "unverified_quarantine": 1519798
+    },
+    "patients.parquet": {
+      "unrestricted": 1344417,
+      "research_only": 305406,
+      "unverified_quarantine": 313916
+    },
+    "question_answers.parquet": {
+      "unrestricted": 182728,
+      "research_only": 8241,
+      "unverified_quarantine": 86117
+    },
+    "questions.parquet": {
+      "unrestricted": 282669,
+      "research_only": 433,
+      "unverified_quarantine": 89329
+    },
+    "record_provenance.parquet": {
+      "unrestricted": 41871391,
+      "research_only": 2396014,
+      "unverified_quarantine": 3405649
+    },
+    "risk_factors.parquet": {
+      "unrestricted": 137298,
+      "research_only": 163233,
+      "unverified_quarantine": 0
+    },
+    "symptoms.parquet": {
+      "unrestricted": 11452,
+      "research_only": 46074,
+      "unverified_quarantine": 1498
+    },
+    "triage_evidence.parquet": {
+      "unrestricted": 10589,
+      "research_only": 131623,
+      "unverified_quarantine": 0
     }
   },
   "duckdb_export": "S:\\SympAkin\\medical_data_repository\\11_exports\\medical_research_kb.duckdb",

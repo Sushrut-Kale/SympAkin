@@ -1,6 +1,6 @@
 # Final Data Acquisition, Verification, Standardization, and Integration Report
 
-**Generated:** 2026-12-17T22:09:16Z
+**Generated:** 2026-12-24T13:07:30Z
 
 > [!IMPORTANT]
 > This repository is built strictly for research into adaptive symptom assessment, sequential medical questioning, and differential diagnosis. It is **not** clinically validated and must **not** be used for autonomous medical diagnosis.
@@ -13,56 +13,56 @@
 | Total unique canonical sources | 147 |
 | Total duplicate aliases | 1 |
 | Total verified datasets | 147 |
-| Total successfully downloaded & verified datasets | 96 |
-| Total partially downloaded datasets | 0 |
+| Total successfully downloaded & verified datasets | 102 |
+| Total partially downloaded datasets | 1 |
 | Total credentialed / auth / license-gated datasets | 31 |
-| Total unavailable sources | 6 |
-| Total datasets requiring manual action | 8 |
+| Total unavailable sources | 4 |
+| Total datasets requiring manual action | 3 |
 | Total metadata-only / non-downloadable tools | 5 |
-| Total datasets extracted & profiled | 96 |
-| Total downloaded bytes | 20,065,962,080 (18.69 GiB) |
-| Total extracted bytes | 27,390,140,384 (25.51 GiB) |
-| Total original profiled records | 87,327,110 |
-| Total standardized/integrated records | 45,102,607 |
-| Total unique normalized diseases | 51,310 |
-| Total unique normalized symptoms | 26,965 |
-| Total disease-symptom relationships | 1,011,336 |
-| Total patient records | 1,726,462 |
-| Total clinical encounters | 1,726,462 |
-| Total medical questions | 364,564 |
-| Total question-answer records | 261,524 |
-| Total consultation dialogues | 880,345 |
+| Total datasets extracted & profiled | 103 |
+| Total downloaded bytes | 20,131,559,775 (18.75 GiB) |
+| Total extracted bytes | 27,788,867,878 (25.88 GiB) |
+| Total original profiled records | 87,589,743 |
+| Total standardized/integrated records | 47,673,054 |
+| Total unique normalized diseases | 153,591 |
+| Total unique normalized symptoms | 27,419 |
+| Total disease-symptom relationships | 1,136,252 |
+| Total patient records | 1,963,739 |
+| Total clinical encounters | 1,963,739 |
+| Total medical questions | 372,431 |
+| Total question-answer records | 277,086 |
+| Total consultation dialogues | 1,109,816 |
 | Total differential diagnosis records | 11,872,802 |
-| Total explicit positive patient evidence | 26,080,783 |
-| Total explicit negative patient evidence | 147,213 |
-| Total unknown/uncertain patient evidence | 0 |
-| Total KB explicit excluded (negative) relations | 4,583 |
-| Total triage records | 131,672 |
-| Total risk factor / adverse event records | 263,233 |
+| Total explicit positive patient evidence | 27,264,219 |
+| Total explicit negative patient evidence | 264,071 |
+| Total unknown/uncertain patient evidence | 8,086 |
+| Total KB explicit excluded (negative) relations | 5,332 |
+| Total triage records | 142,212 |
+| Total risk factor / adverse event records | 300,531 |
 | Total prevalence / indicator records | 3,099 |
-| Total ontology mappings attempted | 63,214 |
-| Total quarantined records (unverified tier) | 1,633,973 |
+| Total ontology mappings attempted | 737,389 |
+| Total quarantined records (unverified tier) | 3,405,649 |
 
 ## 2. Integrated Output Distribution by Licensing Tier
 
 | Table | Unrestricted | Research-Only | Unverified Quarantine |
 |---|---:|---:|---:|
-| `diseases.parquet` | 36,238 | 36,517 | 768 |
-| `symptoms.parquet` | 10,956 | 46,074 | 1,265 |
-| `disease_symptom_relations.parquet` | 117,805 | 886,403 | 7,128 |
-| `patients.parquet` | 1,308,171 | 303,292 | 114,999 |
-| `encounters.parquet` | 1,308,171 | 303,292 | 114,999 |
-| `patient_evidence.parquet` | 25,812,805 | 25,512 | 389,679 |
-| `questions.parquet` | 282,545 | 11 | 82,008 |
-| `question_answers.parquet` | 182,728 | 0 | 78,796 |
-| `differential_diagnoses.parquet` | 11,864,708 | 8,094 | 0 |
-| `risk_factors.parquet` | 100,000 | 163,233 | 0 |
-| `triage_evidence.parquet` | 49 | 131,623 | 0 |
-| `disease_prevalence.parquet` | 3,099 | 0 | 0 |
-| `medical_entity_mappings.parquet` | 179,524 | 46,833 | 1,910 |
-| `record_provenance.parquet` | 6,358 | 251,531 | 91 |
 | `anatomy_uberon.parquet` | 15,047 | 0 | 0 |
-| `clinical_dialogues.jsonl` | 13,664 | 24,351 | 842,330 |
+| `clinical_dialogues.jsonl` | 13,664 | 28,702 | 1,067,450 |
+| `differential_diagnoses.parquet` | 11,864,708 | 8,094 | 0 |
+| `disease_prevalence.parquet` | 3,099 | 0 | 0 |
+| `disease_symptom_relations.parquet` | 238,911 | 886,403 | 10,938 |
+| `diseases.parquet` | 58,233 | 124,501 | 777 |
+| `encounters.parquet` | 1,344,417 | 305,406 | 313,916 |
+| `medical_entity_mappings.parquet` | 379,274 | 356,205 | 1,910 |
+| `patient_evidence.parquet` | 25,984,885 | 31,693 | 1,519,798 |
+| `patients.parquet` | 1,344,417 | 305,406 | 313,916 |
+| `question_answers.parquet` | 182,728 | 8,241 | 86,117 |
+| `questions.parquet` | 282,669 | 433 | 89,329 |
+| `record_provenance.parquet` | 41,871,391 | 2,396,014 | 3,405,649 |
+| `risk_factors.parquet` | 137,298 | 163,233 | 0 |
+| `symptoms.parquet` | 11,452 | 46,074 | 1,498 |
+| `triage_evidence.parquet` | 10,589 | 131,623 | 0 |
 
 ## 3. Remaining Data Gaps & Blockers
 

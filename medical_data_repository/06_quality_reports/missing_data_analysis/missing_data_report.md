@@ -2,8 +2,10 @@
 
 ## Patient Evidence `presence_status` Distribution
 `{
-  "PRESENT": 26080783,
-  "ABSENT": 147213
+  "PRESENT": 27264219,
+  "ABSENT": 264071,
+  "UNKNOWN": 221,
+  "UNCERTAIN": 7865
 }`
 
 ## Remaining Gaps

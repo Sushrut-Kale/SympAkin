@@ -10,12 +10,12 @@ A reproducible, source-verified, license-bounded medical data engineering reposi
 - `02_raw/` — Immutable raw downloaded files + SHA256/MD5 acquisition manifests
 - `03_extracted/` — Safely extracted archives
 - `04_standardized/` — Canonical Parquet/JSONL tables across 14 medical schemas
-- `05_integrated/` — Strictly segregated by license tier: `unrestricted/`, `research_only/`, `restricted/`, `unverified_quarantine/`
-- `06_quality_reports/` — Per-dataset profiles, mapping, duplicate, missing-data, and schema validation reports
-- `07_documentation/` — Data dictionary, catalog, lineage, license, limitations, access instructions, and `FINAL_DATA_REPORT.md`
-- `08_scripts/` — Modular Python scripts for discovery, acquisition, extraction, normalization, validation, and integration
-- `10_tests/` — Automated `pytest` verification suite
-- `11_exports/` — Unified queryable DuckDB database (`medical_research_kb.duckdb`) and machine-readable `FINAL_DATA_REPORT.json`
+- `05_integrated/` — Strictly segregated by license tier (`unrestricted/`, `research_only/`, `restricted/`, `unverified_quarantine/`), `research_ready_core/`, `adaptive_questioning_research/`, and 8 `research_collections/`
+- `06_quality_reports/` — Per-dataset profiles, mapping, duplicate, missing-data, negative-evidence, eligibility, and schema validation reports
+- `07_documentation/` — Data dictionary, catalog, lineage, license, limitations, access instructions, `FINAL_DATA_REPORT.md`, and all 10 V2 readiness reports
+- `08_scripts/` — Modular Python scripts for discovery, acquisition, extraction, normalization (V1 + V2 adapters), validation, and integration
+- `10_tests/` — Automated 20-test `pytest` verification suite
+- `11_exports/` — Unified queryable DuckDB database (`medical_research_kb.duckdb`), `FINAL_DATA_REPORT.json`, `FINAL_REPOSITORY_SUMMARY_V2.json`, and `output_files_inventory.json`
 
 ## Quickstart & Reproducibility
 ```powershell

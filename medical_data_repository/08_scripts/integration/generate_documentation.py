@@ -53,8 +53,29 @@ def main() -> None:
     profiles_sum = json.loads(profiles_sum_path.read_text(encoding="utf-8")) if profiles_sum_path.exists() else {}
     map_stats = json.loads((Q_DIR / "mapping_analysis" / "mapping_analysis_report.json").read_text(encoding="utf-8"))
     dup_stats = json.loads((Q_DIR / "duplicate_analysis" / "duplicate_analysis_report.json").read_text(encoding="utf-8"))
+    neg_p = Q_DIR / "schema_validation" / "negative_evidence_audit.json"
+    if neg_p.exists():
+        neg_audit = json.loads(neg_p.read_text(encoding="utf-8"))
+        pres_counts = neg_audit.get("patient_evidence_totals_by_presence_status", {})
+    else:
+        miss_stats = json.loads((Q_DIR / "missing_data_analysis" / "missing_data_report.json").read_text(encoding="utf-8"))
+        pres_counts = miss_stats.get("patient_evidence_presence_status_counts", {})
     miss_stats = json.loads((Q_DIR / "missing_data_analysis" / "missing_data_report.json").read_text(encoding="utf-8"))
-    int_sum = json.loads((EXP_DIR / "integration_summary.json").read_text(encoding="utf-8"))["integrated_tables"]
+
+    # Compute live integrated table counts directly from disk so patches (e.g. mddial test, full provenance) are reflected
+    v2_sum_p = EXP_DIR / "FINAL_REPOSITORY_SUMMARY_V2.json"
+    if v2_sum_p.exists():
+        v2_sum = json.loads(v2_sum_p.read_text(encoding="utf-8"))
+        tiers_dict = v2_sum.get("integrated_tier_row_counts", {})
+        all_t = set()
+        for tmap in tiers_dict.values():
+            all_t.update(tmap.keys())
+        int_sum = {
+            tname: {tr: tiers_dict.get(tr, {}).get(tname, 0) for tr in ("unrestricted", "research_only", "unverified_quarantine")}
+            for tname in sorted(all_t)
+        }
+    else:
+        int_sum = json.loads((EXP_DIR / "integration_summary.json").read_text(encoding="utf-8"))["integrated_tables"]
 
     status_counts = Counter(r["download_status"] for r in reg_rows)
     total_dl_bytes = sum(int(r["downloaded_size_bytes"]) for r in reg_rows if str(r["downloaded_size_bytes"]).isdigit())
@@ -75,7 +96,6 @@ def main() -> None:
         if sp.exists():
             uniq_symptoms.update(pd.read_parquet(sp, columns=["symptom_id"])["symptom_id"].dropna().unique())
 
-    pres_counts = miss_stats.get("patient_evidence_presence_status_counts", {})
     pos_ev = pres_counts.get("PRESENT", 0)
     neg_ev = pres_counts.get("ABSENT", 0)
     unk_ev = pres_counts.get("UNKNOWN", 0) + pres_counts.get("UNCERTAIN", 0) + pres_counts.get("NOT_ASKED", 0)
@@ -90,22 +110,26 @@ def main() -> None:
             rel_pos += int(vc.get("PRESENT", 0))
             rel_neg += int(vc.get("ABSENT", 0))
 
-    total_std_records = sum(sum_tiers(k) for k in int_sum.keys())
+    total_std_records = sum(sum_tiers(k) for k in int_sum.keys() if k != "record_provenance.parquet")
 
-    # Test results (read FINAL_REPOSITORY_SUMMARY.json pytest info + pytest_output.txt)
+    # Test results (read pytest V2 output first, fallback V1 summary)
+    pytest_v2_txt = Q_DIR / "schema_validation" / "pytest_v2_output.txt"
     repo_sum_p = EXP_DIR / "FINAL_REPOSITORY_SUMMARY.json"
-    if repo_sum_p.exists():
+    if pytest_v2_txt.exists():
+        txt_lines = [l.strip() for l in pytest_v2_txt.read_text(encoding="utf-8").splitlines() if "passed" in l or "failed" in l]
+        test_summary = {"status": "PASSED" if "failed" not in (txt_lines[-1] if txt_lines else "") else "FAILED", "summary_line": txt_lines[-1] if txt_lines else "UNKNOWN"}
+    elif repo_sum_p.exists():
         rs = json.loads(repo_sum_p.read_text(encoding="utf-8"))
         test_summary = rs.get("pytest", {"status": "UNKNOWN"})
-    elif pytest_json.exists():
-        test_summary = json.loads(pytest_json.read_text(encoding="utf-8"))
     else:
         test_summary = {"status": "PENDING_RUN"}
 
-    # Dataset-by-dataset coverage matrix CSV (all 147 sources)
+    # Dataset-by-dataset coverage matrix CSV (all 147 sources, non-provenance data rows)
     std_counts_by_ds: Counter = Counter()
     for tier in ("unrestricted", "research_only", "unverified_quarantine"):
         for pf in sorted((INT_DIR / tier).glob("*.parquet")):
+            if pf.name == "record_provenance.parquet":
+                continue
             cols = pq.ParquetFile(pf).schema_arrow.names
             if "source_dataset_id" in cols:
                 df_cnt = pd.read_parquet(pf, columns=["source_dataset_id"])["source_dataset_id"].value_counts().to_dict()
@@ -128,6 +152,8 @@ def main() -> None:
         dl_st = r["download_status"]
         if dl_st == "CREDENTIALING_REQUIRED":
             tier_lbl = "restricted"
+        elif dl_st == "PARTIALLY_DOWNLOADED":
+            tier_lbl = "partial_metadata_only"
         elif dl_st != "DOWNLOADED_AND_VERIFIED":
             tier_lbl = "unacquired"
         else:
@@ -185,14 +211,19 @@ def main() -> None:
         "total_triage_records": sum_tiers("triage_evidence.parquet"),
         "total_risk_factor_records": sum_tiers("risk_factors.parquet"),
         "total_prevalence_records": sum_tiers("disease_prevalence.parquet"),
-        "total_ontology_mappings": map_stats.get("total_entity_mappings", 0),
+        "total_ontology_mappings": sum_tiers("medical_entity_mappings.parquet"),
         "mapping_breakdown": map_stats.get("by_status", {}),
         "total_documented_duplicate_lineage_rows": len(dup_rows),
-        "total_quarantined_records": sum(int_sum.get(k, {}).get("unverified_quarantine", 0) for k in int_sum.keys()),
+        "total_quarantined_records": sum(int_sum.get(k, {}).get("unverified_quarantine", 0) for k in int_sum.keys() if k != "record_provenance.parquet"),
         "integration_tier_breakdown": int_sum,
         "test_results": test_summary,
     }
     (EXP_DIR / "FINAL_DATA_REPORT.json").write_text(json.dumps(report_metrics, indent=2), encoding="utf-8")
+    # Sync integration_summary.json to match live tier tables cleanly
+    if (EXP_DIR / "integration_summary.json").exists():
+        isum_doc = json.loads((EXP_DIR / "integration_summary.json").read_text(encoding="utf-8"))
+        isum_doc["integrated_tables"] = int_sum
+        (EXP_DIR / "integration_summary.json").write_text(json.dumps(isum_doc, indent=2), encoding="utf-8")
 
     # 1. FINAL_DATA_REPORT.md
     md_final = [
@@ -402,12 +433,12 @@ def main() -> None:
         "- `02_raw/` — Immutable raw downloaded files + SHA256/MD5 acquisition manifests",
         "- `03_extracted/` — Safely extracted archives",
         "- `04_standardized/` — Canonical Parquet/JSONL tables across 14 medical schemas",
-        "- `05_integrated/` — Strictly segregated by license tier: `unrestricted/`, `research_only/`, `restricted/`, `unverified_quarantine/`",
-        "- `06_quality_reports/` — Per-dataset profiles, mapping, duplicate, missing-data, and schema validation reports",
-        "- `07_documentation/` — Data dictionary, catalog, lineage, license, limitations, access instructions, and `FINAL_DATA_REPORT.md`",
-        "- `08_scripts/` — Modular Python scripts for discovery, acquisition, extraction, normalization, validation, and integration",
-        "- `10_tests/` — Automated `pytest` verification suite",
-        "- `11_exports/` — Unified queryable DuckDB database (`medical_research_kb.duckdb`) and machine-readable `FINAL_DATA_REPORT.json`",
+        "- `05_integrated/` — Strictly segregated by license tier (`unrestricted/`, `research_only/`, `restricted/`, `unverified_quarantine/`), `research_ready_core/`, `adaptive_questioning_research/`, and 8 `research_collections/`",
+        "- `06_quality_reports/` — Per-dataset profiles, mapping, duplicate, missing-data, negative-evidence, eligibility, and schema validation reports",
+        "- `07_documentation/` — Data dictionary, catalog, lineage, license, limitations, access instructions, `FINAL_DATA_REPORT.md`, and all 10 V2 readiness reports",
+        "- `08_scripts/` — Modular Python scripts for discovery, acquisition, extraction, normalization (V1 + V2 adapters), validation, and integration",
+        "- `10_tests/` — Automated 20-test `pytest` verification suite",
+        "- `11_exports/` — Unified queryable DuckDB database (`medical_research_kb.duckdb`), `FINAL_DATA_REPORT.json`, `FINAL_REPOSITORY_SUMMARY_V2.json`, and `output_files_inventory.json`",
         "",
         "## Quickstart & Reproducibility",
         "```powershell",

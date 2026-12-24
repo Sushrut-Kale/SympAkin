@@ -63,3 +63,8 @@
 | `hoom` | HOOM | `orphadata_phenotypes` | `NULL` |
 | `primekg_plus` | PrimeKG-Plus | `primekg` | `NULL` |
 | `semigran_triage` | Semigran triage vignettes | `semigran_45` | `DG_SEMIGRAN` |
+| `postzeun_patient_doctor` | Postzeun/Patient-Doctor | `fareez_osce` | `DG_FAREZ_MEDITOD` |
+| `abhishekgodara_symptoms_to_diseases` | Symptoms to Diseases by abhishekgodara | `symcat` | `DG_SYMCAT_KAGGLE_CLONES` |
+| `dhivyeshrk_disease_symptom` | Disease-Symptom Dataset by dhivyeshrk | `symcat` | `DG_SYMCAT_KAGGLE_CLONES` |
+| `sympscan` | SympScan | `symcat` | `DG_SYMCAT_KAGGLE_CLONES` |
+| `sibamsamanta07_disease_symptom` | Disease Symptom Prediction and Treatment Dataset by sibamsamanta07 | `itachi9604_disease_symptom` | `DG_ITACHI9604` |
