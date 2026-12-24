@@ -1,0 +1,125 @@
+{
+  "frozen_artifacts": {
+    "v2_verified": "67/67",
+    "v4a_verified": "117/117",
+    "v4c_models": {
+      "ner_medical": {
+        "model_id": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+        "license_tier": "RESEARCH_ONLY_MIXED_MEDMENTIONS_AND_PUBLIC_NCBI",
+        "model_sha256_ok": true,
+        "tokenizer_sha256_ok": true,
+        "calibration_sha256_ok": true
+      },
+      "semantic_encoder": {
+        "model_id": "sympakin_semantic_bge_small_en_v1_5_ft",
+        "license_tier": "RESEARCH_ONLY_CHV_AND_CURATED_SYNONYMS",
+        "model_sha256_ok": true,
+        "tokenizer_sha256_ok": true,
+        "calibration_sha256_ok": true
+      },
+      "clinical_context_assertion": {
+        "model_id": "sympakin_context_assertion_distilbert",
+        "license_tier": "UNRESTRICTED_SIMULATED_DIALOGUE_WEAK_LABELS",
+        "model_sha256_ok": true,
+        "tokenizer_sha256_ok": true,
+        "calibration_sha256_ok": true
+      },
+      "dialogue_answer": {
+        "model_id": "sympakin_dialogue_answer_distilbert",
+        "license_tier": "UNRESTRICTED_DIALOGUE_WEAK_LABELS",
+        "model_sha256_ok": true,
+        "tokenizer_sha256_ok": true,
+        "calibration_sha256_ok": true
+      }
+    },
+    "v4c_indexes": {
+      "retrieval_index_unrestricted": {
+        "num_entries": 11730,
+        "license_tier": "unrestricted",
+        "vectors_sha256_ok": true,
+        "concepts_sha256_ok": true
+      },
+      "retrieval_index_research": {
+        "num_entries": 69727,
+        "license_tier": "research_only",
+        "vectors_sha256_ok": true,
+        "concepts_sha256_ok": true
+      }
+    },
+    "v31_model_id": "ddxplus_bayesian_eig",
+    "v31_checksum_ok": true
+  },
+  "retrieval_root_causes": {
+    "reported_v4_0_c_dense_only": {
+      "queries_evaluated": 500,
+      "top1_recall": 0.322,
+      "top3_recall": 0.446,
+      "top5_recall": 0.508,
+      "mrr_at_5": 0.3919,
+      "abstain_rate_on_val_positives": 0.002,
+      "mean_query_latency_ms": 1.05,
+      "ambiguous_val_checked": 100,
+      "ambiguous_flagged_for_clarification_or_abstain": 62
+    },
+    "oracle_diagnostics_on_500_val_pos": {
+      "total_queries": 500,
+      "target_concept_id_in_index": 500,
+      "target_text_b_in_index": 500,
+      "query_text_a_in_index": 49,
+      "target_absent_from_index": 0,
+      "multi_concept_duplicate_surfaces": 91,
+      "low_lexical_overlap_lay_vs_clinical": 175,
+      "dense_top1_hits": 161,
+      "dense_top3_hits": 223,
+      "dense_top5_hits": 254,
+      "retrieved_rank_2_to_5": 93,
+      "present_in_index_but_missed_top5": 246
+    },
+    "root_causes_explained": [
+      "100% (500/500) target concepts exist in index, 0% absent; query surface text_a appears verbatim in only 49/500 (9.8%).",
+      "CHV bloat (~58,000 non-standardized near-synonymous surfaces in the 69,727-entry dense index) crowds Top-1..5 cosine ranking with closely related UMLS/CHV variants.",
+      "Single-vector dense search lacks exact canonical alias priority, BM25 anatomical keyword pinning, entity-type constraints, and duplicate-surface deduplication by canonical concept_id.",
+      "91/500 target strings map to multiple distinct concept_ids across overlapping ontologies (SNOMED/HPO/UMLS), splitting Top-1 match slots without concept-level merging."
+    ]
+  },
+  "v4_0_c_metric_reconciliation": {
+    "ner_reconciliation": {
+      "reported_micro_f1": 0.6136,
+      "verified_precision": 0.6237,
+      "verified_recall": 0.6038,
+      "exact_tp": 9490,
+      "exact_fp_dedup_per_doc_span": 5725,
+      "exact_fn_dedup_per_doc_span": 6228,
+      "taxonomy_sum_fp_components": 5727,
+      "taxonomy_discrepancy_cause": "2-span difference between set-deduplicated `(start, end)` map in compute_ner_span_metrics (5,725 FP) and raw list iteration in compute_ner_error_taxonomy (5,727 FP); missed_fn=3,765 omits 1,912 partial-overlap and 556 type-confused gold spans already paired in mutual exclusion.",
+      "symptom_f1": 0.5754
+    },
+    "semantic_reconciliation": {
+      "val_total_pairs": 4810,
+      "val_f1": 0.9514,
+      "hard_negative_count": 35,
+      "hard_negative_fp_rate": 0.2857,
+      "hard_negative_fp_exact_count": 10
+    },
+    "context_and_dialogue_limitations": {
+      "context_val_cues_total": 121,
+      "context_val_assertion_distribution": {
+        "UNCERTAIN": 28,
+        "ABSENT": 39,
+        "PRESENT": 53,
+        "UNKNOWN": 1
+      },
+      "dialogue_val_total": 249,
+      "limitation": "Assertion val set has only 121 cues (only 1 UNKNOWN cue -> macro-F1 highly sensitive to rare class), and dialogue val set (249 examples, 196 POS / 41 NEG / 12 UNC) uses weak labels rather than human clinician ground truth."
+    },
+    "v4_0_c_gates_verified": "30/30"
+  },
+  "onnxruntime_check": {
+    "python_venv": "3.13.13",
+    "onnxruntime_version": "1.32.0",
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  }
+}
