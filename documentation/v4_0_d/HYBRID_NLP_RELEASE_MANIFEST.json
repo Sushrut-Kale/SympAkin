@@ -1,0 +1,64 @@
+{
+  "release_version": "SYMPAKIN_HYBRID_NLP_V4_0_D_FROZEN",
+  "frozen_utc": "2026-12-24T16:21:13.421260+00:00",
+  "git_commit": "61aab029aa98953a9396e7d7f351cc853c082b69",
+  "runtime_architecture": "PERSISTENT_LOOPBACK_TOKEN_WORKER_OPTION_B",
+  "frozen_dependencies": {
+    "backend_env": ".venv (Python 3.13.13)",
+    "worker_env": ".venv_nlp (Python 3.11.9, requirements_v4_0_c_train.lock.txt)"
+  },
+  "models": {
+    "ner_medical": {
+      "model_id": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+      "license_tier": "RESEARCH_ONLY_MIXED_MEDMENTIONS_AND_PUBLIC_NCBI",
+      "model_sha256_ok": true,
+      "tokenizer_sha256_ok": true,
+      "calibration_sha256_ok": true
+    },
+    "semantic_encoder": {
+      "model_id": "sympakin_semantic_bge_small_en_v1_5_ft",
+      "license_tier": "RESEARCH_ONLY_CHV_AND_CURATED_SYNONYMS",
+      "model_sha256_ok": true,
+      "tokenizer_sha256_ok": true,
+      "calibration_sha256_ok": true
+    },
+    "clinical_context_assertion": {
+      "model_id": "sympakin_context_assertion_distilbert",
+      "license_tier": "UNRESTRICTED_SIMULATED_DIALOGUE_WEAK_LABELS",
+      "model_sha256_ok": true,
+      "tokenizer_sha256_ok": true,
+      "calibration_sha256_ok": true
+    },
+    "dialogue_answer": {
+      "model_id": "sympakin_dialogue_answer_distilbert",
+      "license_tier": "UNRESTRICTED_DIALOGUE_WEAK_LABELS",
+      "model_sha256_ok": true,
+      "tokenizer_sha256_ok": true,
+      "calibration_sha256_ok": true
+    }
+  },
+  "indexes": {
+    "retrieval_index_unrestricted": {
+      "num_entries": 11730,
+      "license_tier": "unrestricted",
+      "vectors_sha256_ok": true,
+      "concepts_sha256_ok": true
+    },
+    "retrieval_index_research": {
+      "num_entries": 69727,
+      "license_tier": "research_only",
+      "vectors_sha256_ok": true,
+      "concepts_sha256_ok": true
+    }
+  },
+  "thresholds": {
+    "transformer_ner_min_conf": 0.45,
+    "semantic_cosine_threshold": 0.56,
+    "ranker_clarification_conf_floor": 0.5,
+    "ranker_ambiguity_margin": 0.05,
+    "evidence_validator_conf_floor": 0.38,
+    "shadow_context_disagreement_conf": 0.72,
+    "dialogue_answer_temperature": 0.3
+  },
+  "v4_0_e_ready": true
+}

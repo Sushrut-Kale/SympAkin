@@ -1,0 +1,20 @@
+{
+  "v4_0_d_pytest": {
+    "exit_code": 0,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "v4_0_c_pytest": {
+    "exit_code": 0,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "regression_pytest": {
+    "exit_code": 0,
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0
+  }
+}

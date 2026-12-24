@@ -1,0 +1,1880 @@
+{
+  "worker_startup_seconds": 9.24,
+  "worker_health": {
+    "status": "HYBRID_READY",
+    "license_profile": "research_only",
+    "device": "cuda",
+    "uptime_seconds": 71.23,
+    "models": {
+      "ner_medical": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+      "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
+      "clinical_context_assertion": "sympakin_context_assertion_distilbert",
+      "dialogue_answer": "sympakin_dialogue_answer_distilbert"
+    },
+    "error": null
+  },
+  "pipeline_status": {
+    "runtime_state": "HYBRID_READY",
+    "license_profile": "research_only",
+    "neural_backend_available": true,
+    "worker_details": {
+      "status": "HYBRID_READY",
+      "license_profile": "research_only",
+      "device": "cuda",
+      "uptime_seconds": 71.23,
+      "models": {
+        "ner_medical": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+        "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
+        "clinical_context_assertion": "sympakin_context_assertion_distilbert",
+        "dialogue_answer": "sympakin_dialogue_answer_distilbert"
+      },
+      "error": null
+    },
+    "retrieval_index_entries": 69727,
+    "dense_channel_active": true
+  },
+  "process_rss_mb": 1393.27,
+  "ner_development_comparison": {
+    "validation_docs": 890,
+    "v4_0_b_rules": {
+      "exact_tp": 1770,
+      "exact_fp": 12684,
+      "exact_fn": 13948,
+      "precision": 0.1225,
+      "recall": 0.1126,
+      "micro_f1": 0.1173,
+      "relaxed_f1": 0.1459,
+      "macro_f1": 0.0919,
+      "boundary_overlap_errors": 431,
+      "entity_type_confusions": 2426,
+      "per_label_f1": {
+        "SYMPTOM": 0.0348,
+        "CLINICAL_SIGN": 0.0,
+        "DISEASE": 0.2763,
+        "MEDICATION": 0.0661,
+        "ANATOMY": 0.2662,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "MEDICAL_PROCEDURE": 0.0
+      }
+    },
+    "v4_0_c_biomedbert": {
+      "exact_tp": 9490,
+      "exact_fp": 5727,
+      "exact_fn": 6228,
+      "precision": 0.6236,
+      "recall": 0.6038,
+      "micro_f1": 0.6135,
+      "relaxed_f1": 0.7278,
+      "macro_f1": 0.5093,
+      "boundary_overlap_errors": 1767,
+      "entity_type_confusions": 556,
+      "per_label_f1": {
+        "SYMPTOM": 0.5754,
+        "CLINICAL_SIGN": 0.3131,
+        "DISEASE": 0.7684,
+        "MEDICATION": 0.5908,
+        "ANATOMY": 0.6323,
+        "CLINICAL_MEASUREMENT": 0.1058,
+        "MEDICAL_PROCEDURE": 0.5792
+      }
+    },
+    "v4_0_d_hybrid": {
+      "exact_tp": 8782,
+      "exact_fp": 5455,
+      "exact_fn": 6936,
+      "precision": 0.6168,
+      "recall": 0.5587,
+      "micro_f1": 0.5863,
+      "relaxed_f1": 0.6912,
+      "macro_f1": 0.4637,
+      "boundary_overlap_errors": 1570,
+      "entity_type_confusions": 531,
+      "per_label_f1": {
+        "SYMPTOM": 0.3319,
+        "CLINICAL_SIGN": 0.2946,
+        "DISEASE": 0.7281,
+        "MEDICATION": 0.5811,
+        "ANATOMY": 0.6294,
+        "CLINICAL_MEASUREMENT": 0.1058,
+        "MEDICAL_PROCEDURE": 0.5749
+      }
+    },
+    "live_worker_10doc_entities": 81,
+    "live_worker_mean_ms": 66.51
+  },
+  "retrieval_and_hard_negatives": {
+    "candidate_recall@K": {
+      "5": 0.562,
+      "10": 0.63,
+      "20": 0.678,
+      "50": 0.772
+    },
+    "top1_accuracy": 0.332,
+    "top3_accuracy": 0.474,
+    "top5_accuracy": 0.53,
+    "mrr@5": 0.407,
+    "val_hard_negative_count": 35,
+    "val_hard_negative_fp_count": 6,
+    "val_hard_negative_fp_rate": 0.1714,
+    "explicit_10_confusion_checks": [
+      {
+        "pair": "dizziness vs spinning",
+        "protected": true,
+        "clarifications": 0
+      },
+      {
+        "pair": "nausea vs emesis",
+        "protected": true,
+        "clarifications": 0
+      },
+      {
+        "pair": "chest pain vs chest pressure",
+        "protected": true,
+        "clarifications": 0
+      },
+      {
+        "pair": "exhaustion vs muscle weakness",
+        "protected": true,
+        "clarifications": 0
+      },
+      {
+        "pair": "difficulty breathing vs blocked nose",
+        "protected": true,
+        "clarifications": 0
+      },
+      {
+        "pair": "frequent urination vs burning urination",
+        "protected": true,
+        "clarifications": 1
+      },
+      {
+        "pair": "arthralgia vs muscle pain",
+        "protected": true,
+        "clarifications": 0
+      },
+      {
+        "pair": "anorexia vs weight loss",
+        "protected": true,
+        "clarifications": 0
+      },
+      {
+        "pair": "fever vs feeling hot",
+        "protected": true,
+        "clarifications": 0
+      },
+      {
+        "pair": "left-sided vs right-sided chest pain",
+        "protected": true,
+        "entities": 1
+      }
+    ],
+    "ambiguous_val_checked": 100,
+    "ambiguous_handled_count": 57,
+    "ambiguous_handling_rate": 0.57,
+    "risk_coverage_curve": [
+      {
+        "threshold": 0.35,
+        "coverage": 1.0,
+        "top1_precision_at_coverage": 0.332
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 1.0,
+        "top1_precision_at_coverage": 0.332
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.998,
+        "top1_precision_at_coverage": 0.3327
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.992,
+        "top1_precision_at_coverage": 0.3347
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.946,
+        "top1_precision_at_coverage": 0.3467
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.798,
+        "top1_precision_at_coverage": 0.3885
+      }
+    ]
+  },
+  "demonstrations_40": [
+    {
+      "case_id": "01_single_symptom",
+      "input_text": "I have a fever.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_91",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fever",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "MULTIPLE",
+        "presence_status": "PRESENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 118.38
+    },
+    {
+      "case_id": "02_multi_symptom",
+      "input_text": "I have a fever, dry cough, and nausea.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 3,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_91",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fever",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_148",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "nausea",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "MULTIPLE",
+        "presence_status": "PRESENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 159.54
+    },
+    {
+      "case_id": "03_informal_tummy",
+      "input_text": "My tummy hurts and I feel like throwing up.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_21",
+          "trigger_text": "feel like throwing up",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'feel like throwing up', do you mean 'Feculent vomiting' or 'Vomit <agg by> on food intake'?",
+          "options": [
+            {
+              "label": "Feculent vomiting",
+              "concept_id": "HP:0025089"
+            },
+            {
+              "label": "Vomit <agg by> on food intake",
+              "concept_id": "SYM_e82ba94c8a0a1ab9"
+            },
+            {
+              "label": "Vomit <since> less than 1 day",
+              "concept_id": "SYM_103d7591832d58a1"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 123.86
+    },
+    {
+      "case_id": "04_misspelling_hedache",
+      "input_text": "I have a severe hedache and shrotness of breth.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "hedache",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "MULTIPLE",
+        "presence_status": "PRESENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 110.79
+    },
+    {
+      "case_id": "05_abbreviation_sob",
+      "input_text": "Complaining of sob and ha since morning.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_66",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "sob",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "FREE_TEXT_OBSERVATIONS",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 152.48
+    },
+    {
+      "case_id": "06_explicit_negation",
+      "input_text": "I have chest pain but no fever and no cough.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 3,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_55",
+          "presence_status": "PRESENT",
+          "value": "V_101",
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_91",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "fever",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_201",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "cough",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "MULTIPLE",
+        "presence_status": "PRESENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 149.41
+    },
+    {
+      "case_id": "07_double_negation",
+      "input_text": "I cannot say I do not have a headache.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_53",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "headache",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "FREE_TEXT_OBSERVATIONS",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 141.5
+    },
+    {
+      "case_id": "08_uncertainty",
+      "input_text": "Maybe a mild fever, I am not really sure.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_91",
+          "presence_status": "UNCERTAIN",
+          "value": null,
+          "source_observation": "fever",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_answer_turn",
+          "trigger_text": "Maybe a mild fever, I am not really sure.",
+          "reason": "AMBIGUOUS_OR_CONTRADICTORY_ANSWER",
+          "prompt": "Could you clarify 'Maybe a mild fever, I am not really sure.' with a clearer Yes, No, or Not sure?",
+          "options": []
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "AMBIGUOUS_BINARY",
+        "presence_status": "UNCERTAIN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": true,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 103.62
+    },
+    {
+      "case_id": "09_historical_resolved",
+      "input_text": "I had a bad cough last week but it went away completely.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 135.4
+    },
+    {
+      "case_id": "10_family_history",
+      "input_text": "My mother has diabetes and my father has hypertension.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_14",
+          "trigger_text": "diabetes",
+          "reason": "AMBIGUOUS_UNDERSPECIFIED_CONCEPT",
+          "prompt": "Could you specify more precisely what you mean by 'diabetes' (diabetes vs diabetes insipidu vs coma diabetes)?",
+          "options": [
+            {
+              "label": "diabetes",
+              "concept_id": "C0011849"
+            },
+            {
+              "label": "diabetes insipidu",
+              "concept_id": "C0011848"
+            },
+            {
+              "label": "coma diabetes",
+              "concept_id": "C0011877"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 104.91
+    },
+    {
+      "case_id": "11_hypothetical",
+      "input_text": "If I develop shortness of breath tomorrow what should I do?",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 90.04
+    },
+    {
+      "case_id": "12_severity",
+      "input_text": "Severe throbbing headache rated 8 out of 10.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "headache",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_7",
+          "trigger_text": "throbbing",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'throbbing', do you mean 'Drooling' or 'giddiness'?",
+          "options": [
+            {
+              "label": "Drooling",
+              "concept_id": "HP:0002307"
+            },
+            {
+              "label": "giddiness",
+              "concept_id": "SYMP:0000015"
+            },
+            {
+              "label": "Alternating hyperphoria",
+              "concept_id": "HP:0500077"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "NUMERICAL",
+        "presence_status": "PRESENT",
+        "value": 8.0,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 133.17
+    },
+    {
+      "case_id": "13_duration",
+      "input_text": "Persistent cough for 5 days.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_201",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "cough",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_0",
+          "trigger_text": "Persistent",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'persistent', do you mean 'Persistent repetition of sounds' or 'Recurrent'?",
+          "options": [
+            {
+              "label": "Persistent repetition of sounds",
+              "concept_id": "HP:0031431"
+            },
+            {
+              "label": "Recurrent",
+              "concept_id": "HP:0031796"
+            },
+            {
+              "label": "repetitive behavior",
+              "concept_id": "SYMP:0019187"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "NUMERICAL",
+        "presence_status": "PRESENT",
+        "value": 5.0,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 121.43
+    },
+    {
+      "case_id": "14_frequency",
+      "input_text": "Episodic palpitations every few hours.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_151",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "palpitations",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "FREE_TEXT_OBSERVATIONS",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 122.01
+    },
+    {
+      "case_id": "15_anatomy",
+      "input_text": "Pain in my right shoulder.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_0",
+          "trigger_text": "Pain",
+          "reason": "AMBIGUOUS_UNDERSPECIFIED_CONCEPT",
+          "prompt": "Could you specify more precisely what you mean by 'Pain' (pain vs acute pain vs visceral pain)?",
+          "options": [
+            {
+              "label": "pain",
+              "concept_id": "SYMP:0000099"
+            },
+            {
+              "label": "Pain",
+              "concept_id": "HP:0012531"
+            },
+            {
+              "label": "Pain",
+              "concept_id": "MESH:D010146"
+            }
+          ]
+        },
+        {
+          "clarification_id": "clar_1_11",
+          "trigger_text": "right shoulder",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'right shoulder', do you mean 'Shoulder stiff <laterality> right' or 'Shoulder contracture'?",
+          "options": [
+            {
+              "label": "Shoulder stiff <laterality> right",
+              "concept_id": "SYM_9b3eb25de5b95d8f"
+            },
+            {
+              "label": "Shoulder contracture",
+              "concept_id": "HP:0034665"
+            },
+            {
+              "label": "Shoulder instability",
+              "concept_id": "HP:6001224"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 105.34
+    },
+    {
+      "case_id": "16_laterality",
+      "input_text": "Left knee pain when climbing stairs.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 106.43
+    },
+    {
+      "case_id": "17_measurement",
+      "input_text": "Temperature is 102.4 F and blood pressure is 145/92.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 2,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 158.88
+    },
+    {
+      "case_id": "18_ambiguous_dizzy",
+      "input_text": "I feel dizzy.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 112.05
+    },
+    {
+      "case_id": "19_ambiguous_pressure",
+      "input_text": "I have pressure.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 0,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_amb_pressure",
+          "trigger_text": "pressure",
+          "reason": "AMBIGUOUS_TERM_PRESSURE",
+          "prompt": "Could you clarify what you mean by pressure (e.g., chest pressure, sinus pressure, blood pressure)?",
+          "options": []
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "BINARY",
+        "presence_status": "PRESENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.9,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 38.5
+    },
+    {
+      "case_id": "20_ambiguous_pain",
+      "input_text": "pain",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_0",
+          "trigger_text": "pain",
+          "reason": "AMBIGUOUS_UNDERSPECIFIED_CONCEPT",
+          "prompt": "Could you specify more precisely what you mean by 'pain' (pain vs acute pain vs visceral pain)?",
+          "options": [
+            {
+              "label": "pain",
+              "concept_id": "SYMP:0000099"
+            },
+            {
+              "label": "Pain",
+              "concept_id": "HP:0012531"
+            },
+            {
+              "label": "Pain",
+              "concept_id": "MESH:D010146"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 145.82
+    },
+    {
+      "case_id": "21_unsupported_concept",
+      "input_text": "My fingernails feel brittle and yellowed.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_3",
+          "trigger_text": "fingernai",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'fingernai', do you mean 'Finger mass' or 'Flexed posturing of finger'?",
+          "options": [
+            {
+              "label": "Finger mass",
+              "concept_id": "HP:6001163"
+            },
+            {
+              "label": "Flexed posturing of finger",
+              "concept_id": "HP:6001241"
+            },
+            {
+              "label": "Splayed fingers",
+              "concept_id": "HP:0030029"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 105.41
+    },
+    {
+      "case_id": "22_contradictory_same_turn",
+      "input_text": "I have fever but I do not have a fever.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_91",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fever",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "MULTIPLE",
+        "presence_status": "PRESENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 125.88
+    },
+    {
+      "case_id": "23_patient_correction",
+      "input_text": "Actually wait, I do not have chest pain.",
+      "active_question": "Do you have chest pain?",
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_55",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "CORRECTION",
+        "presence_status": "ABSENT",
+        "value": null,
+        "is_correction": true,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.9,
+        "contradiction_detected": false,
+        "notes": "Patient corrected prior statement to ABSENT."
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 186.94
+    },
+    {
+      "case_id": "24_binary_yes_answer",
+      "input_text": "Yes, definitely since yesterday.",
+      "active_question": "Do you have a fever?",
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 0,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "BINARY",
+        "presence_status": "PRESENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.9,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 64.72
+    },
+    {
+      "case_id": "25_binary_no_plus_extra",
+      "input_text": "No, but I have been coughing since yesterday.",
+      "active_question": "Do you have a fever?",
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_201",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "coughing",
+          "license_tier": "research_only"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "MULTIPLE",
+        "presence_status": "ABSENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 150.78
+    },
+    {
+      "case_id": "26_skip_decline_answer",
+      "input_text": "I prefer not to answer that.",
+      "active_question": "Do you have a fever?",
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 0,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 40.04
+    },
+    {
+      "case_id": "27_ambiguous_binary",
+      "input_text": "Kind of, sometimes maybe.",
+      "active_question": "Do you have a fever?",
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 0,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_answer_turn",
+          "trigger_text": "Kind of, sometimes maybe.",
+          "reason": "AMBIGUOUS_OR_CONTRADICTORY_ANSWER",
+          "prompt": "Could you clarify 'Kind of, sometimes maybe.' with a clearer Yes, No, or Not sure?",
+          "options": []
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "AMBIGUOUS_BINARY",
+        "presence_status": "UNCERTAIN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": true,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 43.27
+    },
+    {
+      "case_id": "28_multi_attribute_split",
+      "input_text": "I have had a headache for two days and developed a cough this morning.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "headache",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_201",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "cough",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "NUMERICAL",
+        "presence_status": "PRESENT",
+        "value": 2.0,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 132.27
+    },
+    {
+      "case_id": "29_unrelated_text",
+      "input_text": "The weather outside is sunny today and I ate lunch.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 0,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": null,
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 44.6
+    },
+    {
+      "case_id": "30_unsupported_language",
+      "input_text": "Tengo mucha fiebre y dolor de cabeza fuerte.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 117.2
+    },
+    {
+      "case_id": "31_red_flag_chest",
+      "input_text": "Crushing chest pain radiating to my left arm with sweating and shortness of breath.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 4,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_55",
+          "presence_status": "PRESENT",
+          "value": "V_101",
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_66",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "shortness of breath",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_0",
+          "trigger_text": "Crus",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'crus', do you mean 'crus cerebri' or 'Additional crus of antihelix'?",
+          "options": [
+            {
+              "label": "crus cerebri",
+              "concept_id": "C0007793"
+            },
+            {
+              "label": "Additional crus of antihelix",
+              "concept_id": "HP:0011235"
+            },
+            {
+              "label": "Serpiginous crus of helix",
+              "concept_id": "HP:0011257"
+            }
+          ]
+        },
+        {
+          "clarification_id": "clar_2_50",
+          "trigger_text": "sweating",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'sweating', do you mean 'Sweating attack' or 'Increased sweating'?",
+          "options": [
+            {
+              "label": "Sweating attack",
+              "concept_id": "SYM_7f73ba303168483e"
+            },
+            {
+              "label": "Increased sweating",
+              "concept_id": "HP:0000975"
+            },
+            {
+              "label": "Sweating Sickness",
+              "concept_id": "MESH:D018614"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "FREE_TEXT_OBSERVATIONS",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": true,
+      "warnings": [],
+      "latency_ms": 163.14
+    },
+    {
+      "case_id": "32_red_flag_neuro",
+      "input_text": "Sudden worst headache of my life with neck stiffness and blurry vision.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 3,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "headache",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_1_38",
+          "trigger_text": "neck stiffness",
+          "reason": "AMBIGUOUS_UNDERSPECIFIED_CONCEPT",
+          "prompt": "Could you specify more precisely what you mean by 'neck stiffness' (stiff neck vs neck weakness vs Neck pain <char> neck stiffness)?",
+          "options": [
+            {
+              "label": "stiff neck",
+              "concept_id": "SYMP:0000383"
+            },
+            {
+              "label": "neck weakness",
+              "concept_id": "SYMP:0000335"
+            },
+            {
+              "label": "Stiff neck",
+              "concept_id": "HP:0025258"
+            }
+          ]
+        },
+        {
+          "clarification_id": "clar_2_57",
+          "trigger_text": "blurry vision",
+          "reason": "AMBIGUOUS_UNDERSPECIFIED_CONCEPT",
+          "prompt": "Could you specify more precisely what you mean by 'blurry vision' (blurred vision vs vision distortion vs blurred vision with haloes)?",
+          "options": [
+            {
+              "label": "blurred vision",
+              "concept_id": "SYMP:0000012"
+            },
+            {
+              "label": "Blurred vision",
+              "concept_id": "HP:0000622"
+            },
+            {
+              "label": "vision distortion",
+              "concept_id": "SYMP:0000628"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "FREE_TEXT_OBSERVATIONS",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 143.94
+    },
+    {
+      "case_id": "33_nausea_vs_vomiting",
+      "input_text": "I feel nausea without vomiting.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_148",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "nausea",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "FREE_TEXT_OBSERVATIONS",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 103.29
+    },
+    {
+      "case_id": "34_fatigue_vs_weakness",
+      "input_text": "Extreme fatigue after minimal activity.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "FREE_TEXT_OBSERVATIONS",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 124.11
+    },
+    {
+      "case_id": "35_congestion_vs_dyspnea",
+      "input_text": "My nose is completely blocked.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_22",
+          "trigger_text": "blocked",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'blocked', do you mean 'blocked branch bundle' or 'Excluded'?",
+          "options": [
+            {
+              "label": "blocked branch bundle",
+              "concept_id": "C0006384"
+            },
+            {
+              "label": "Excluded",
+              "concept_id": "HP:0040285"
+            },
+            {
+              "label": "blocked branch bundle left",
+              "concept_id": "C0023211"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 133.13
+    },
+    {
+      "case_id": "36_allergy_mention",
+      "input_text": "I am allergic to penicillin.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 1,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_5",
+          "trigger_text": "allergic to penicillin",
+          "reason": "AMBIGUOUS_MULTI_CANDIDATE_MARGIN",
+          "prompt": "When you mention 'allergic to penicillin', do you mean 'allergic drug reaction' or 'allergic reaction'?",
+          "options": [
+            {
+              "label": "allergic drug reaction",
+              "concept_id": "C0013182"
+            },
+            {
+              "label": "allergic reaction",
+              "concept_id": "SYMP:0000900"
+            },
+            {
+              "label": "allergic angiitis",
+              "concept_id": "C0008728"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 147.42
+    },
+    {
+      "case_id": "37_risk_factor_smoking",
+      "input_text": "15 pack-year smoking history.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 2,
+      "accepted_evidence": [],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_0_3",
+          "trigger_text": "pack-year",
+          "reason": "LOW_RANKING_CONFIDENCE",
+          "prompt": "Could you describe 'pack-year' in more detail (where it is and what it feels like)?",
+          "options": [
+            {
+              "label": "carrying capacity",
+              "concept_id": "C0007296"
+            },
+            {
+              "label": "holidays",
+              "concept_id": "C0019843"
+            },
+            {
+              "label": "History of outdoor activities",
+              "concept_id": "HP:6000094"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 1,
+      "answer_parse": {
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 145.89
+    },
+    {
+      "case_id": "38_empty_whitespace",
+      "input_text": "   ",
+      "active_question": null,
+      "runtime_state": "FAILED",
+      "extracted_count": 0,
+      "accepted_evidence": [],
+      "clarification_requests": [],
+      "unsupported_count": 0,
+      "answer_parse": null,
+      "safety_escalation": false,
+      "warnings": [
+        "EMPTY_INPUT"
+      ],
+      "latency_ms": 0.07
+    },
+    {
+      "case_id": "39_long_text_500plus",
+      "input_text": "I have mild fatigue, runny nose, and sore throat. I have mild fatigue, runny nose, and sore throat. I have mild fatigue, runny nose, and sor",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 28,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_88",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "fatigue",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_1_37",
+          "trigger_text": "sore throat",
+          "reason": "AMBIGUOUS_UNDERSPECIFIED_CONCEPT",
+          "prompt": "Could you specify more precisely what you mean by 'sore throat' (Pharyngalgia vs throat pain vs Do you have a sore throat?)?",
+          "options": [
+            {
+              "label": "Pharyngalgia",
+              "concept_id": "HP:0033050"
+            },
+            {
+              "label": "throat pain",
+              "concept_id": "SYMP:0000505"
+            },
+            {
+              "label": "Do you have a sore throat?",
+              "concept_id": "SYM_21a4a1a3365ce5e9"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "MULTIPLE",
+        "presence_status": "PRESENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 561.92
+    },
+    {
+      "case_id": "40_negated_emergency",
+      "input_text": "No chest pain, no shortness of breath, just a mild runny nose.",
+      "active_question": null,
+      "runtime_state": "HYBRID_READY",
+      "extracted_count": 3,
+      "accepted_evidence": [
+        {
+          "evidence_id": "E_55",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_66",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "shortness of breath",
+          "license_tier": "unrestricted"
+        }
+      ],
+      "clarification_requests": [
+        {
+          "clarification_id": "clar_2_51",
+          "trigger_text": "runny nose",
+          "reason": "AMBIGUOUS_UNDERSPECIFIED_CONCEPT",
+          "prompt": "Could you specify more precisely what you mean by 'runny nose' (Rhinorrhea vs Slender nose vs Prominent nose)?",
+          "options": [
+            {
+              "label": "Rhinorrhea",
+              "concept_id": "HP:0031417"
+            },
+            {
+              "label": "rhinorrhea",
+              "concept_id": "SYMP:0000372"
+            },
+            {
+              "label": "Slender nose",
+              "concept_id": "HP:0000417"
+            }
+          ]
+        }
+      ],
+      "unsupported_count": 0,
+      "answer_parse": {
+        "parsed_type": "MULTIPLE",
+        "presence_status": "ABSENT",
+        "value": null,
+        "is_correction": false,
+        "is_ambiguous": false,
+        "dialogue_confidence": 0.75,
+        "contradiction_detected": false,
+        "notes": null
+      },
+      "safety_escalation": false,
+      "warnings": [],
+      "latency_ms": 173.78
+    }
+  ],
+  "e2e_dev_simulation": {
+    "manual_structured": {
+      "cases": 40,
+      "mean_latency_ms": 13.15
+    },
+    "rule_only_nlp": {
+      "cases": 40,
+      "evidence_extraction_recall": 0.7391,
+      "incorrect_auto_commits": 5,
+      "top1_posterior_agreement_vs_manual": 0.75,
+      "mean_clarifications": 0.375,
+      "mean_latency_ms": 17.4
+    },
+    "hybrid_nlp": {
+      "cases": 40,
+      "evidence_extraction_recall": 0.7826,
+      "incorrect_auto_commits": 5,
+      "top1_posterior_agreement_vs_manual": 0.75,
+      "mean_clarifications": 0.375,
+      "mean_latency_ms": 234.78
+    }
+  },
+  "duckdb_optimization": {
+    "warm_up_seconds": 2.016,
+    "profile_parity_equal": true,
+    "v3_1_uncached_parquet": {
+      "concurrent_threads": 10,
+      "queries": 10,
+      "p50_ms": 819.31,
+      "p95_ms": 820.86,
+      "mean_ms": 771.64,
+      "wall_ms": 825.72
+    },
+    "v4_0_d_cached_memory_db": {
+      "concurrent_threads": 10,
+      "queries": 10,
+      "p50_ms": 55.68,
+      "p95_ms": 105.25,
+      "mean_ms": 57.51,
+      "wall_ms": 123.88
+    }
+  },
+  "concurrency_and_faults": {
+    "concurrency": {
+      "1": {
+        "sessions": 1,
+        "p50_ms": 327.22,
+        "p95_ms": 327.22,
+        "p99_ms": 327.22,
+        "qps": 3.05
+      },
+      "5": {
+        "sessions": 5,
+        "p50_ms": 438.26,
+        "p95_ms": 471.58,
+        "p99_ms": 473.23,
+        "qps": 10.48
+      },
+      "10": {
+        "sessions": 10,
+        "p50_ms": 236.02,
+        "p95_ms": 417.98,
+        "p99_ms": 423.18,
+        "qps": 23.38
+      },
+      "20": {
+        "sessions": 20,
+        "p50_ms": 440.71,
+        "p95_ms": 842.86,
+        "p99_ms": 935.08,
+        "qps": 20.03
+      }
+    },
+    "fault_injections": {
+      "worker_unreachable_graceful_degraded": true,
+      "unrestricted_blocks_research_models": true,
+      "missing_model_detected": true,
+      "safety_fail_closed": true,
+      "optimistic_concurrency_rejected": true,
+      "offline_zero_outbound": true
+    }
+  }
+}

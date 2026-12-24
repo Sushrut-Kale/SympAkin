@@ -1,0 +1,2 @@
+# Hybrid NLP Pipeline Architecture
+Patient text -> Input Validation & Normalization -> Conservative Spelling -> Parallel Rule Trie/Pattern & BiomedBERT NER -> Exact-Priority Span Reconciliation -> Multi-Channel Retrieval -> Hybrid Ranking + Hard-Negative Protection -> Rule-Primary Context + Shadow Assertion + Clause Attributes -> Hybrid Answer Parsing -> Clarification Loop Guard -> Pre-Inference Validation -> Independent Early & Final Safety Screening -> V3.1 Bayesian + EIG Engine.

@@ -1,0 +1,3 @@
+# Confidence Routing & Risk-Coverage Report
+- Separate confidence vectors tracked across 7 pipeline stages (`entity_detection`, `entity_type`, `canonical_linking`, `assertion`, `attribute`, `dialogue`, `evidence_mapping`).
+- Risk-Coverage curve on validation retrieval: `[{"threshold": 0.35, "coverage": 1.0, "top1_precision_at_coverage": 0.332}, {"threshold": 0.45, "coverage": 1.0, "top1_precision_at_coverage": 0.332}, {"threshold": 0.55, "coverage": 0.998, "top1_precision_at_coverage": 0.3327}, {"threshold": 0.65, "coverage": 0.992, "top1_precision_at_coverage": 0.3347}, {"threshold": 0.75, "coverage": 0.946, "top1_precision_at_coverage": 0.3467}, {"threshold": 0.85, "coverage": 0.798, "top1_precision_at_coverage": 0.3885}]`.

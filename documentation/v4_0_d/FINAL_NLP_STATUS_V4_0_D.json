@@ -1,0 +1,42 @@
+{
+  "phase": "SYMPAKIN_V4_0_D",
+  "classification": "HYBRID NLP OPERATIONAL WITH DOCUMENTED LIMITATIONS",
+  "gates_passed": 31,
+  "gates_total": 31,
+  "runtime_architecture": "OPTION_B_LOOPBACK_AUTHENTICATED_WORKER",
+  "key_metrics": {
+    "hybrid_ner_micro_f1": 0.5863,
+    "hybrid_ner_symptom_f1": 0.3319,
+    "candidate_recall_at_50": 0.772,
+    "retrieval_top1": 0.332,
+    "retrieval_top3": 0.474,
+    "retrieval_top5": 0.53,
+    "hard_negative_fp_rate": 0.1714,
+    "ambiguous_handling_rate": 0.57,
+    "e2e_hybrid_posterior_agreement": 0.75,
+    "duckdb_before_p95_ms": 820.86,
+    "duckdb_after_p95_ms": 105.25,
+    "concurrency_20_p95_ms": 842.86
+  },
+  "tests": {
+    "v4_0_d_pytest": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "v4_0_c_pytest": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "regression_pytest": {
+      "exit_code": 0,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "evaluation_split_isolated": true
+}

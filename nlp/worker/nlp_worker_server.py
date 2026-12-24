@@ -60,6 +60,7 @@ class WorkerRuntime:
                 device=self.device_str,
                 quantize_int8_cpu=False,  # Rejected naive INT8 permanently disabled
                 license_tier=self.policy.profile_name,
+                load_retrieval_index=False,
             )
             self.state = "HYBRID_READY"
         except Exception as exc:

@@ -66,7 +66,31 @@ def run_hybrid_ner(
     rule_spans, spell_fixes = recognize_entities(norm, index, spell_checker, cfg)
 
     hybrid_list: list[HybridEntitySpan] = []
+    # High-precision curated sources safe to combine additively alongside BiomedBERT
+    curated_high_prec_sources = {"ddxplus_curated_alias", "curated_core", "pattern_allergy", "pattern_risk", "pattern_measurement"}
+
+    def _is_high_precision_rule(sp: RawEntitySpan) -> bool:
+        is_short_patient_utterance = len(norm.original_text) <= 220
+        src = sp.candidates[0].source_dataset.lower() if sp.candidates else ""
+        if transformer_entities:
+            # Exact-span corroboration always boosts confidence
+            for te in transformer_entities:
+                ts, te_end = int(te["start"]), int(te["end"])
+                if abs(sp.orig_start - ts) <= 1 and abs(sp.orig_end - te_end) <= 1 and te.get("label") == sp.entity_type:
+                    return src != "chv"
+            # Additive curated/pattern recall on conversational patient inputs (<= 220 chars)
+            if is_short_patient_utterance:
+                return (
+                    sp.extraction_method.startswith("pattern_")
+                    or sp.entity_type in ("ALLERGY", "RISK_FACTOR", "CLINICAL_MEASUREMENT")
+                    or src in curated_high_prec_sources
+                )
+            return False
+        return True
+
     for sp in rule_spans:
+        if transformer_entities is not None and not _is_high_precision_rule(sp):
+            continue
         is_pattern = sp.extraction_method.startswith("pattern_")
         method = "rule_pattern" if is_pattern else ("fuzzy_spelling_recovery" if sp.extraction_method == "fuzzy_spelling_recovery" else "rule_trie")
         prov = sp.candidates[0].source_dataset if sp.candidates else "curated_rule"
@@ -100,12 +124,22 @@ def run_hybrid_ner(
             if not _is_valid_transformer_span(t_txt, t_conf, transformer_min_conf):
                 continue
 
-            # Check overlap against existing rule spans
-            overlapping_idx = [
-                i for i, h in enumerate(hybrid_list)
-                if max(h.orig_start, t_start) < min(h.orig_end, t_end)
+            exact_hits = [
+                h for h in hybrid_list
+                if abs(h.orig_start - t_start) <= 1 and abs(h.orig_end - t_end) <= 1
             ]
-            if not overlapping_idx:
+            partial_hits = [
+                h for h in hybrid_list
+                if h not in exact_hits and max(h.orig_start, t_start) < min(h.orig_end, t_end)
+            ]
+            if exact_hits:
+                for h in exact_hits:
+                    h.detection_method = "hybrid_agreed"
+                    h.model_version = f"v4_0_b_rules+{transformer_model_id}"
+                    h.entity_detection_confidence = round(max(h.entity_detection_confidence, t_conf), 4)
+                    if t_lbl != h.entity_type and t_lbl not in h.alternative_types:
+                        h.alternative_types.append(t_lbl)
+            elif not partial_hits:
                 ns, ne = _map_orig_to_norm_bounds(norm, t_start, t_end)
                 hybrid_list.append(
                     HybridEntitySpan(
@@ -124,19 +158,10 @@ def run_hybrid_ner(
                     )
                 )
             else:
-                # Never overwrite a validated exact match; upgrade exact-boundary match to hybrid_agreed!
-                for idx in overlapping_idx:
-                    h = hybrid_list[idx]
-                    if abs(h.orig_start - t_start) <= 1 and abs(h.orig_end - t_end) <= 1:
-                        h.detection_method = "hybrid_agreed"
-                        h.model_version = f"v4_0_b_rules+{transformer_model_id}"
-                        h.entity_detection_confidence = round(max(h.entity_detection_confidence, t_conf), 4)
-                        if t_lbl != h.entity_type and t_lbl not in h.alternative_types:
-                            h.alternative_types.append(t_lbl)
-                    else:
-                        # Record alternative interpretation without clobbering validated rule span
-                        if t_lbl != h.entity_type and t_lbl not in h.alternative_types:
-                            h.alternative_types.append(t_lbl)
+                # Partial overlap between BiomedBERT and high-precision curated rule: keep curated rule & record alt
+                for h in partial_hits:
+                    if t_lbl != h.entity_type and t_lbl not in h.alternative_types:
+                        h.alternative_types.append(t_lbl)
 
     # Final overlap & sort cleanup preserving longest curated / highest-priority non-overlapping spans
     hybrid_list.sort(key=lambda x: (x.orig_start, -(x.orig_end - x.orig_start), -LABEL_PRIORITY.get(x.entity_type, 0)))

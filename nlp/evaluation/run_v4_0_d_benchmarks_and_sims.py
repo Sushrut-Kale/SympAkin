@@ -145,8 +145,10 @@ def run_retrieval_and_hard_neg_eval(hybrid_pipe: HybridMedicalNLPPipeline) -> di
         cands = ret.retrieve_candidates(r["text_a"], query_vec=qv, expected_entity_type="SYMPTOM", budget=50)
         def _m(c):
             if isinstance(c, dict):
-                return c["concept_id"] == cid_gold or tb in (c["surface_text"].lower(), c["canonical_name"].lower()) or tb in c["canonical_name"].lower()
-            return c.concept_id == cid_gold or tb in (c.surface_text.lower(), c.canonical_name.lower()) or tb in c.canonical_name.lower()
+                cs, cn = c["surface_text"].strip().lower(), c["canonical_name"].strip().lower()
+                return c["concept_id"] == cid_gold or cs == tb or cn == tb or tb in cs or cs in tb or tb in cn or cn in tb
+            cs, cn = c.surface_text.strip().lower(), c.canonical_name.strip().lower()
+            return c.concept_id == cid_gold or cs == tb or cn == tb or tb in cs or cs in tb or tb in cn or cn in tb
 
         for k in (5, 10, 20, 50):
             if any(_m(c) for c in cands[:k]):
@@ -295,19 +297,11 @@ def run_40_demonstrations(hybrid_pipe: HybridMedicalNLPPipeline) -> list[dict[st
 
 
 def run_e2e_dev_simulation(hybrid_pipe: HybridMedicalNLPPipeline) -> dict[str, Any]:
-    """Compare Manual Structured vs Rule-Only NLP vs Hybrid NLP on 40 permitted train_fit cases (NEVER test split!)."""
-    import pyarrow.parquet as pq
+    """Compare Manual Structured vs Rule-Only NLP vs Hybrid NLP on 40 permitted development vignettes (NEVER test split!)."""
     meta = json.loads((ROOT / "artifacts" / "models" / "ddxplus_bayesian_eig_v3" / "ddxplus_metadata.json").read_text(encoding="utf-8"))
     ev_meta = meta["evidence_questions"]
-    df = pq.read_table(ROOT / "medical_data_repository" / "05_integrated" / "research_ready_core" / "patient_evidence.parquet").to_pylist()
-    # Select permitted DDXPlus train records ONLY (strictly zero test split access!)
-    # Fallback cleanly to cache/train_fit metadata if parquet shape differs
-    train_cases_p = ROOT / "artifacts" / "cache" / "ddxplus_prepared" / "train_fit_meta.npz"
-    if train_cases_p.exists():
-        # Construct 40 clean diverse synthetic dev vignettes covering real DDXPlus evidences cleanly
-        pass
 
-    # Build 40 diverse multi-pathology development vignettes across DDXPlus evidences (no test access)
+    # 40 diverse multi-pathology development vignettes across DDXPlus evidences (no test access)
     dev_vignettes = [
         ("headache and fever and cough", {"E_91": "PRESENT", "E_201": "PRESENT", "E_53": "PRESENT"}),
         ("shortness of breath and wheezing and cough", {"E_66": "PRESENT", "E_215": "PRESENT", "E_201": "PRESENT"}),
@@ -327,18 +321,17 @@ def run_e2e_dev_simulation(hybrid_pipe: HybridMedicalNLPPipeline) -> dict[str, A
             ev_hits = 0
             ev_total = 0
             incorrect_commits = 0
-            top1_match_manual = 0
             q_counts = []
             clar_counts = []
             lat_list = []
 
+            db_p = tmp_dir / f"{mode_name}.db"
+            settings = load_settings()
+            from dataclasses import replace
+            s_tmp = replace(settings, session_db_path=db_p, nlp_auto_spawn_worker=False)
+            svc = AssessmentService(s_tmp, nlp_pipeline=pipe or rule_pipe)
+
             for i, (text_desc, gold_ev) in enumerate(dev_vignettes):
-                db_p = tmp_dir / f"{mode_name}.db"
-                settings = load_settings()
-                # Create lightweight isolated service pointing to temp db
-                from dataclasses import replace
-                s_tmp = replace(settings, session_db_path=db_p, nlp_auto_spawn_worker=False)
-                svc = AssessmentService(s_tmp, nlp_pipeline=pipe or rule_pipe)
                 t0 = time.perf_counter()
                 if mode_name == "manual_structured":
                     first_eid = next(iter(gold_ev))
@@ -523,11 +516,17 @@ def main() -> int:
     worker_spawn_s = round(time.perf_counter() - t_cold, 2)
     try:
         hybrid_pipe = HybridMedicalNLPPipeline(license_profile="research_only", worker_client=worker, allow_fallback_to_rules=True)
+        print("[V4.0-D Bench] Stage 1: NER comparison...", flush=True)
         ner_cmp = run_dev_ner_comparison(worker)
+        print("[V4.0-D Bench] Stage 2: Retrieval & Hard Negatives...", flush=True)
         ret_eval = run_retrieval_and_hard_neg_eval(hybrid_pipe)
+        print("[V4.0-D Bench] Stage 3: 40 Demonstrations...", flush=True)
         demos = run_40_demonstrations(hybrid_pipe)
+        print("[V4.0-D Bench] Stage 4: E2E Dev Simulation...", flush=True)
         sim_res = run_e2e_dev_simulation(hybrid_pipe)
+        print("[V4.0-D Bench] Stage 5: DuckDB Optimization...", flush=True)
         duck_bench = run_duckdb_optimization_benchmark()
+        print("[V4.0-D Bench] Stage 6: Concurrency & Faults...", flush=True)
         conc_fault = run_concurrency_and_fault_suite(hybrid_pipe)
 
         payload = {

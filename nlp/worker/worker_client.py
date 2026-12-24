@@ -59,7 +59,7 @@ class LocalNLPWorkerClient:
             headers={"X-Worker-Token": self.token},
         )
 
-    def start_worker(self, startup_timeout_s: float = 45.0) -> dict[str, Any]:
+    def start_worker(self, startup_timeout_s: float = 120.0) -> dict[str, Any]:
         with self._lock:
             if not DEFAULT_WORKER_PYTHON.is_file():
                 raise WorkerUnavailableError(f"Worker python missing: {DEFAULT_WORKER_PYTHON}")
@@ -104,6 +104,8 @@ class LocalNLPWorkerClient:
                     self._init_http_client()
                     return info["health"]
                 time.sleep(0.15)
+            if self._proc is not None and self._proc.poll() is None:
+                self._proc.terminate()
             raise WorkerUnavailableError("NLP worker startup timed out.")
 
     def health(self) -> dict[str, Any]:

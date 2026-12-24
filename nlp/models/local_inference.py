@@ -45,6 +45,7 @@ class LocalMedicalNLPEngine:
         quantize_int8_cpu: bool = False,
         license_tier: str = "unrestricted",
         ner_confidence_threshold: float = 0.45,
+        load_retrieval_index: bool = True,
     ) -> None:
         self.selected_root = Path(selected_root)
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
@@ -65,12 +66,16 @@ class LocalMedicalNLPEngine:
         ner_cal = json.loads((ner_dir / "calibration.json").read_text(encoding="utf-8"))
         self.ner_temp = float(ner_cal.get("temperature", 1.0))
 
-        # 2. Verify & load Semantic Bi-Encoder + Dense Retrieval Index (license-isolated)
+        # 2. Verify & load Semantic Bi-Encoder + optional Dense Retrieval Index (license-isolated)
         sem_dir = self.selected_root / "semantic_encoder"
         self.sem_manifest = verify_nlp_model_artifact(sem_dir)
         self.sem_encoder = LocalBiEncoder(sem_dir, device=str(self.device), max_length=64)
         idx_name = "retrieval_index_research" if license_tier == "research_only" else "retrieval_index_unrestricted"
-        self.retrieval_index = LocalDenseRetrievalIndex.load(self.selected_root / idx_name, encoder=self.sem_encoder)
+        self.retrieval_index = (
+            LocalDenseRetrievalIndex.load(self.selected_root / idx_name, encoder=self.sem_encoder)
+            if load_retrieval_index
+            else None
+        )
 
         # 3. Verify & load Assertion Classifier
         ctx_dir = self.selected_root / "clinical_context_assertion"

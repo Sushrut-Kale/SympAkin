@@ -1,8 +1,9 @@
-"""Phase 7 & V4.0-D Optimized Hybrid Knowledge Graph Retrieval (Read-Only DuckDB + Thread-Safe Memory Cache)."""
+"""Phase 7 & V4.0-D Optimized Hybrid Knowledge Graph Retrieval (Read-Only DuckDB + Lock-Free Cache)."""
 
 from __future__ import annotations
 
 import threading
+from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -19,9 +20,9 @@ CORE_DIR = DATA_REPO / "05_integrated" / "research_ready_core"
 class KnowledgeGraphRetriever:
     """Thread-safe, parameterized, license-bounded medical KG & association retrieval.
 
-    Optimizes V3.1 cold Parquet scans by materializing non-patient immutable tables
-    once into a thread-safe in-memory DuckDB instance (`use_memory_cache=True`),
-    never caching patient-specific data across sessions.
+    Optimizes V3.1 cold Parquet scans by materializing non-patient immutable Parquet
+    tables once via DuckDB into read-only in-memory Python indexes (`use_memory_cache=True`),
+    achieving sub-millisecond concurrent reads without caching any patient session data.
     """
 
     def __init__(
@@ -37,63 +38,70 @@ class KnowledgeGraphRetriever:
         self._triage_p = (CORE_DIR / "triage_evidence.parquet").as_posix()
         self._sym_p = (CORE_DIR / "symptoms.parquet").as_posix()
         self._lock = threading.RLock()
-        self._mem_con: duckdb.DuckDBPyConnection | None = None
         self._initialized = False
+        self._elig_map: dict[str, tuple[Any, ...]] = {}
+        self._risk_map: dict[str, list[tuple[Any, ...]]] = defaultdict(list)
+        self._triage_map: dict[str, list[tuple[Any, ...]]] = defaultdict(list)
+        self._syms_list: list[tuple[str, str]] = []
+        self._tier_ab_by_sym: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
 
-    def _ensure_memory_db(self) -> duckdb.DuckDBPyConnection:
+    def _ensure_memory_db(self) -> None:
+        if self._initialized:
+            return
         with self._lock:
-            if self._mem_con is not None and self._initialized:
-                return self._mem_con
+            if self._initialized:
+                return
             con = None
             try:
                 con = duckdb.connect(":memory:")
-                con.execute(
+                for row in con.execute(
                     f"""
-                    CREATE TABLE elig AS
                     SELECT disease_id, canonical_name, number_of_associated_symptoms,
                            number_of_independent_sources, number_of_conditional_symptom_probabilities,
                            number_of_frequency_bands, licensing_eligibility, research_tier, clinical_evidence_limitations
-                    FROM read_parquet('{self._elig_p}');
+                    FROM read_parquet('{self._elig_p}')
                     """
-                )
-                con.execute(
+                ).fetchall():
+                    self._elig_map[str(row[0])] = row
+
+                for row in con.execute(
+                    f"SELECT DISTINCT disease_id, risk_factor_name, risk_factor_type, source_dataset_id FROM read_parquet('{self._risk_p}')"
+                ).fetchall():
+                    did = str(row[0])
+                    if len(self._risk_map[did]) < 8:
+                        self._risk_map[did].append((row[1], row[2], row[3]))
+
+                for row in con.execute(
+                    f"SELECT DISTINCT disease_id, original_triage_label, standardized_triage_label, source_dataset_id FROM read_parquet('{self._triage_p}')"
+                ).fetchall():
+                    did = str(row[0])
+                    if len(self._triage_map[did]) < 5:
+                        self._triage_map[did].append((row[1], row[2], row[3]))
+
+                self._syms_list = [
+                    (str(r[0]), str(r[1]))
+                    for r in con.execute(
+                        f"SELECT DISTINCT symptom_id, lower(canonical_name) FROM read_parquet('{self._sym_p}') WHERE canonical_name IS NOT NULL"
+                    ).fetchall()
+                ]
+
+                for did, cname, rtier, sid, src in con.execute(
                     f"""
-                    CREATE TABLE risks AS
-                    SELECT DISTINCT disease_id, risk_factor_name, risk_factor_type, source_dataset_id
-                    FROM read_parquet('{self._risk_p}');
-                    """
-                )
-                con.execute(
-                    f"""
-                    CREATE TABLE triages AS
-                    SELECT DISTINCT disease_id, original_triage_label, standardized_triage_label, source_dataset_id
-                    FROM read_parquet('{self._triage_p}');
-                    """
-                )
-                con.execute(
-                    f"""
-                    CREATE TABLE syms AS
-                    SELECT DISTINCT symptom_id, lower(canonical_name) AS norm_name
-                    FROM read_parquet('{self._sym_p}');
-                    """
-                )
-                con.execute(
-                    f"""
-                    CREATE TABLE tier_ab_rel AS
                     SELECT r.disease_id, e.canonical_name, e.research_tier, r.symptom_id, r.source_dataset_id
                     FROM read_parquet('{self._rel_p}') r
-                    JOIN elig e ON r.disease_id = e.disease_id
+                    JOIN read_parquet('{self._elig_p}') e ON r.disease_id = e.disease_id
                     WHERE e.research_tier IN ('TIER A', 'TIER B')
-                      AND r.symptom_presence_status = 'PRESENT';
+                      AND r.symptom_presence_status = 'PRESENT'
                     """
-                )
-                self._mem_con = con
+                ).fetchall():
+                    self._tier_ab_by_sym[str(sid)].append((str(did), str(cname), str(rtier), str(src)))
+
                 self._initialized = True
-                return self._mem_con
             except (duckdb.Error, OSError) as exc:
+                raise RepositoryUnavailableError(f"Knowledge graph Parquet warm-up failed: {type(exc).__name__}") from exc
+            finally:
                 if con is not None:
                     con.close()
-                raise RepositoryUnavailableError(f"Knowledge graph Parquet warm-up failed: {type(exc).__name__}") from exc
 
     def warm_up(self) -> None:
         if self.use_memory_cache:
@@ -104,33 +112,11 @@ class KnowledgeGraphRetriever:
         """Retrieve Tier A/B/C/D eligibility metadata, risk factors, and triage annotations."""
         if not self.use_memory_cache:
             return self._get_disease_profile_uncached(disease_id)
-        try:
-            mem = self._ensure_memory_db()
-            with self._lock:
-                cur = mem.cursor()
-                row = cur.execute(
-                    """
-                    SELECT disease_id, canonical_name, number_of_associated_symptoms,
-                           number_of_independent_sources, number_of_conditional_symptom_probabilities,
-                           number_of_frequency_bands, licensing_eligibility, research_tier, clinical_evidence_limitations
-                    FROM elig WHERE disease_id = ? LIMIT 1
-                    """,
-                    [disease_id],
-                ).fetchone()
-                if not row or row[6] not in self.allowed_tiers:
-                    return None
-                risks = cur.execute(
-                    "SELECT risk_factor_name, risk_factor_type, source_dataset_id FROM risks WHERE disease_id = ? LIMIT 8",
-                    [disease_id],
-                ).fetchall()
-                triages = cur.execute(
-                    "SELECT original_triage_label, standardized_triage_label, source_dataset_id FROM triages WHERE disease_id = ? LIMIT 5",
-                    [disease_id],
-                ).fetchall()
-                cur.close()
-            return self._format_profile(row, risks, triages)
-        except (duckdb.Error, OSError) as exc:
-            raise RepositoryUnavailableError(f"Knowledge graph cached query failed: {type(exc).__name__}") from exc
+        self._ensure_memory_db()
+        row = self._elig_map.get(disease_id)
+        if not row or row[6] not in self.allowed_tiers:
+            return None
+        return self._format_profile(row, self._risk_map.get(disease_id, []), self._triage_map.get(disease_id, []))
 
     def _get_disease_profile_uncached(self, disease_id: str) -> dict[str, Any] | None:
         con = None
@@ -180,47 +166,46 @@ class KnowledgeGraphRetriever:
         }
 
     def retrieve_tier_b_associations(self, symptom_terms: list[str], limit: int = 10) -> list[dict[str, Any]]:
-        """Association-only ranking restricted strictly to Tier A/B permitted diseases."""
+        """Association-only lock-free lookup restricted strictly to Tier A/B permitted diseases."""
         cleaned = [t.strip().lower() for t in symptom_terms if t and t.strip()]
         if not cleaned:
             return []
 
         if self.use_memory_cache:
-            try:
-                mem = self._ensure_memory_db()
-                like_clauses = " OR ".join("s.norm_name LIKE '%' || ? || '%'" for _ in cleaned)
-                with self._lock:
-                    cur = mem.cursor()
-                    rows = cur.execute(
-                        f"""
-                        WITH matched_syms AS (
-                            SELECT DISTINCT symptom_id FROM syms s WHERE {like_clauses} LIMIT 250
-                        )
-                        SELECT r.disease_id, r.canonical_name, r.research_tier,
-                               COUNT(DISTINCT r.symptom_id) AS matched_symptom_count,
-                               LIST(DISTINCT r.source_dataset_id)[:5] AS sources
-                        FROM tier_ab_rel r
-                        JOIN matched_syms ms ON r.symptom_id = ms.symptom_id
-                        GROUP BY 1, 2, 3
-                        ORDER BY matched_symptom_count DESC, r.disease_id ASC
-                        LIMIT ?
-                        """,
-                        cleaned + [limit],
-                    ).fetchall()
-                    cur.close()
-                return [
-                    {
-                        "disease_id": str(r[0]),
-                        "canonical_name": str(r[1]),
-                        "research_tier": str(r[2]),
-                        "matched_symptom_count": int(r[3]),
-                        "score_type": "ASSOCIATION_OVERLAP_COUNT_NOT_PROBABILITY",
-                        "sources": [str(s) for s in (r[4] or [])],
-                    }
-                    for r in rows
-                ]
-            except (duckdb.Error, OSError) as exc:
-                raise RepositoryUnavailableError(f"Knowledge graph association cache query failed: {type(exc).__name__}") from exc
+            self._ensure_memory_db()
+            matched_syms: set[str] = set()
+            for sid, sname in self._syms_list:
+                if any(term in sname for term in cleaned):
+                    matched_syms.add(sid)
+                    if len(matched_syms) >= 250:
+                        break
+            if not matched_syms:
+                return []
+
+            dis_syms: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+            dis_srcs: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+            for sid in matched_syms:
+                for did, cname, rtier, src in self._tier_ab_by_sym.get(sid, []):
+                    key = (did, cname, rtier)
+                    dis_syms[key].add(sid)
+                    if src not in dis_srcs[key] and len(dis_srcs[key]) < 5:
+                        dis_srcs[key].append(src)
+
+            ranked = sorted(
+                dis_syms.items(),
+                key=lambda kv: (-len(kv[1]), kv[0][0]),
+            )[:limit]
+            return [
+                {
+                    "disease_id": k[0],
+                    "canonical_name": k[1],
+                    "research_tier": k[2],
+                    "matched_symptom_count": len(sids),
+                    "score_type": "ASSOCIATION_OVERLAP_COUNT_NOT_PROBABILITY",
+                    "sources": dis_srcs[k],
+                }
+                for k, sids in ranked
+            ]
 
         con = None
         try:

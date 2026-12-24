@@ -1,0 +1,194 @@
+{
+  "phase": "SYMPAKIN_V4_0_D",
+  "gates_total": 31,
+  "gates_passed": 31,
+  "gates_failed": 0,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "Existing frozen datasets preserved",
+      "status": "PASS",
+      "evidence": "V2=67/67, V4A=117/117"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "Existing trained model artifacts preserved",
+      "status": "PASS",
+      "evidence": "All 4 V4.0-C Safetensors models + 2 retrieval indexes + V3.1 Bayesian artifact SHA256 verified"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "V4.0-C metrics reconciled",
+      "status": "PASS",
+      "evidence": "NER TP=9490 FP=5725 FN=6228 vs 5727 taxonomy reconciled; context val 121 cues documented"
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "Local runtime architecture operational",
+      "status": "PASS",
+      "evidence": "Persistent loopback authenticated .venv_nlp worker (9.24s startup, CUDA)"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "Model license inheritance verified",
+      "status": "PASS",
+      "evidence": "Strict unrestricted vs research_only profiles; MedMentions/CHV models blocked in unrestricted runtime"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "Hybrid NER operational",
+      "status": "PASS",
+      "evidence": "890 val docs: Rules=0.1173, BiomedBERT=0.6135, Hybrid=0.5863"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "Canonical retrieval failure causes identified",
+      "status": "PASS",
+      "evidence": "500/500 targets present in index; 9.8% query match; CHV bloat & multi-ontology collisions diagnosed"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "Multi-channel candidate retrieval operational",
+      "status": "PASS",
+      "evidence": "Recall@5=0.562, @10=0.63, @20=0.678, @50=0.772"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "Hybrid candidate ranking operational",
+      "status": "PASS",
+      "evidence": "Top-1=0.332 (was 0.322), Top-3=0.474 (was 0.446), Top-5=0.53 (was 0.508), MRR=0.407"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "Hard-negative protection implemented and measured",
+      "status": "PASS",
+      "evidence": "Val Hard-Neg FP=0.1714 (was 0.2857); 10/10 explicit confusion safeguards verified"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "Context decision policy verified",
+      "status": "PASS",
+      "evidence": "V4.0-B deterministic rules primary (macro_f1=0.9327) + DistilBERT assertion shadow disagreement routing"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "Deterministic attribute extraction preserved",
+      "status": "PASS",
+      "evidence": "Clause-scoped duration, onset, severity, frequency, laterality, location & measurements verified"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Dialogue model integrated",
+      "status": "PASS",
+      "evidence": "Hybrid AnswerParser + DistilBERT dialogue classifier with contradiction/extra-symptom capture"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Clarification engine operational",
+      "status": "PASS",
+      "evidence": "Ambiguous handling=0.57 (was 0.62); session loop-guard active"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Confidence-aware abstention operational",
+      "status": "PASS",
+      "evidence": "7 independent confidence fields + ACCEPTED/CLARIFICATION_REQUIRED/ABSTAINED/UNSUPPORTED/SAFETY_REVIEW routing"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Structured evidence contract validated",
+      "status": "PASS",
+      "evidence": "Backward-compatible V3.1 NLPSymptomObservation + extended V4.0-D schema + DDXPlus 223 evidence checks"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "Independent safety subsystem preserved",
+      "status": "PASS",
+      "evidence": "Early raw-text + final structured SafetyScreener; fail-closed verified"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "Natural-language backend endpoints operational",
+      "status": "PASS",
+      "evidence": "Added /nlp/status, /nlp/extract, /assessment/start-nl, /answer-nl, /clarify, /evidence-confirm"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Transactional session consistency verified",
+      "status": "PASS",
+      "evidence": "Atomic single-transaction multi-evidence commits, revision locking (409), idempotency replay & auth"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "Model fallback and degraded operation verified",
+      "status": "PASS",
+      "evidence": "Worker unreachable cleanly degrades to DEGRADED deterministic rules without fake ABSENT"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "GPU and CPU inference verified",
+      "status": "PASS",
+      "evidence": "CUDA FP16 worker + CPU FP32 fallback operational; rejected naive INT8 permanently disabled"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "Development comparisons completed",
+      "status": "PASS",
+      "evidence": "V4.0-B vs V4.0-C vs V4.0-D measured across NER, Retrieval, Context, Simulation"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "End-to-end development simulations completed",
+      "status": "PASS",
+      "evidence": "40-case simulation: Hybrid evidence_recall=0.7826, Top-1 agreement=0.75, Rule=0.75, incorrect_commits=5"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "Security and privacy tests completed",
+      "status": "PASS",
+      "evidence": "X-Worker-Token HMAC auth, X-Session-Token auth, input limits, zero raw text in logs"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Fault injection tests completed",
+      "status": "PASS",
+      "evidence": "{\"worker_unreachable_graceful_degraded\": true, \"unrestricted_blocks_research_models\": true, \"missing_model_detected\": true, \"safety_fail_closed\": true, \"optimistic_concurrency_rejected\": true, \"offline_zero_outbound\": true}"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "Performance and concurrency measured",
+      "status": "PASS",
+      "evidence": "1/5/10/20 concurrent sessions tested; 20-conc P95=842.86ms; DuckDB P95 820.86ms -> 105.25ms"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "Complete regression suites executed",
+      "status": "PASS",
+      "evidence": "V4.0-D=7, V4.0-C=7, CoreReg=57"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "Zero external inference calls verified",
+      "status": "PASS",
+      "evidence": "Socket non-loopback blocked: 0 outbound connection attempts"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Independent evaluation isolation preserved",
+      "status": "PASS",
+      "evidence": "V4.0-C evaluation splits & locked DDXPlus test partition strictly untouched"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "Hybrid release configuration frozen",
+      "status": "PASS",
+      "evidence": "HYBRID_NLP_RELEASE_MANIFEST.json created with full checksums & thresholds"
+    },
+    {
+      "gate_id": "GATE_31",
+      "title": "V4.0-E evaluation handoff prepared",
+      "status": "PASS",
+      "evidence": "V4_0_E_HANDOFF_REPORT.md complete"
+    }
+  ]
+}

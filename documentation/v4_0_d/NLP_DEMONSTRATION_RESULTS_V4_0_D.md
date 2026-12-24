@@ -1,0 +1,42 @@
+# V4.0-D 40 Development Demonstration Cases
+
+- **01_single_symptom** (`I have a fever.`): state=`HYBRID_READY`, entities=`1`, accepted=`[('E_91', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`118.38ms`
+- **02_multi_symptom** (`I have a fever, dry cough, and nausea.`): state=`HYBRID_READY`, entities=`3`, accepted=`[('E_91', 'PRESENT'), ('E_148', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`159.54ms`
+- **03_informal_tummy** (`My tummy hurts and I feel like throwing up.`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`123.86ms`
+- **04_misspelling_hedache** (`I have a severe hedache and shrotness of breth.`): state=`HYBRID_READY`, entities=`1`, accepted=`[('E_53', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`110.79ms`
+- **05_abbreviation_sob** (`Complaining of sob and ha since morning.`): state=`HYBRID_READY`, entities=`2`, accepted=`[('E_66', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`152.48ms`
+- **06_explicit_negation** (`I have chest pain but no fever and no cough.`): state=`HYBRID_READY`, entities=`3`, accepted=`[('E_53', 'PRESENT'), ('E_55', 'PRESENT'), ('E_91', 'ABSENT'), ('E_201', 'ABSENT')]`, clar=`0`, safety_esc=`False`, lat=`149.41ms`
+- **07_double_negation** (`I cannot say I do not have a headache.`): state=`HYBRID_READY`, entities=`1`, accepted=`[('E_53', 'ABSENT')]`, clar=`0`, safety_esc=`False`, lat=`141.5ms`
+- **08_uncertainty** (`Maybe a mild fever, I am not really sure.`): state=`HYBRID_READY`, entities=`1`, accepted=`[('E_91', 'UNCERTAIN')]`, clar=`1`, safety_esc=`False`, lat=`103.62ms`
+- **09_historical_resolved** (`I had a bad cough last week but it went away completely.`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`135.4ms`
+- **10_family_history** (`My mother has diabetes and my father has hypertension.`): state=`HYBRID_READY`, entities=`2`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`104.91ms`
+- **11_hypothetical** (`If I develop shortness of breath tomorrow what should I do?`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`90.04ms`
+- **12_severity** (`Severe throbbing headache rated 8 out of 10.`): state=`HYBRID_READY`, entities=`2`, accepted=`[('E_53', 'PRESENT')]`, clar=`1`, safety_esc=`False`, lat=`133.17ms`
+- **13_duration** (`Persistent cough for 5 days.`): state=`HYBRID_READY`, entities=`2`, accepted=`[('E_201', 'PRESENT')]`, clar=`1`, safety_esc=`False`, lat=`121.43ms`
+- **14_frequency** (`Episodic palpitations every few hours.`): state=`HYBRID_READY`, entities=`1`, accepted=`[('E_151', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`122.01ms`
+- **15_anatomy** (`Pain in my right shoulder.`): state=`HYBRID_READY`, entities=`2`, accepted=`[]`, clar=`2`, safety_esc=`False`, lat=`105.34ms`
+- **16_laterality** (`Left knee pain when climbing stairs.`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`106.43ms`
+- **17_measurement** (`Temperature is 102.4 F and blood pressure is 145/92.`): state=`HYBRID_READY`, entities=`2`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`158.88ms`
+- **18_ambiguous_dizzy** (`I feel dizzy.`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`112.05ms`
+- **19_ambiguous_pressure** (`I have pressure.`): state=`HYBRID_READY`, entities=`0`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`38.5ms`
+- **20_ambiguous_pain** (`pain`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`145.82ms`
+- **21_unsupported_concept** (`My fingernails feel brittle and yellowed.`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`105.41ms`
+- **22_contradictory_same_turn** (`I have fever but I do not have a fever.`): state=`HYBRID_READY`, entities=`2`, accepted=`[('E_91', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`125.88ms`
+- **23_patient_correction** (`Actually wait, I do not have chest pain.`): state=`HYBRID_READY`, entities=`1`, accepted=`[('E_55', 'ABSENT')]`, clar=`0`, safety_esc=`False`, lat=`186.94ms`
+- **24_binary_yes_answer** (`Yes, definitely since yesterday.`): state=`HYBRID_READY`, entities=`0`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`64.72ms`
+- **25_binary_no_plus_extra** (`No, but I have been coughing since yesterday.`): state=`HYBRID_READY`, entities=`1`, accepted=`[('E_201', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`150.78ms`
+- **26_skip_decline_answer** (`I prefer not to answer that.`): state=`HYBRID_READY`, entities=`0`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`40.04ms`
+- **27_ambiguous_binary** (`Kind of, sometimes maybe.`): state=`HYBRID_READY`, entities=`0`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`43.27ms`
+- **28_multi_attribute_split** (`I have had a headache for two days and developed a cough this morning.`): state=`HYBRID_READY`, entities=`2`, accepted=`[('E_53', 'PRESENT'), ('E_201', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`132.27ms`
+- **29_unrelated_text** (`The weather outside is sunny today and I ate lunch.`): state=`HYBRID_READY`, entities=`0`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`44.6ms`
+- **30_unsupported_language** (`Tengo mucha fiebre y dolor de cabeza fuerte.`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`117.2ms`
+- **31_red_flag_chest** (`Crushing chest pain radiating to my left arm with sweating and shortness of breath.`): state=`HYBRID_READY`, entities=`4`, accepted=`[('E_53', 'PRESENT'), ('E_55', 'PRESENT'), ('E_66', 'PRESENT')]`, clar=`2`, safety_esc=`True`, lat=`163.14ms`
+- **32_red_flag_neuro** (`Sudden worst headache of my life with neck stiffness and blurry vision.`): state=`HYBRID_READY`, entities=`3`, accepted=`[('E_53', 'PRESENT')]`, clar=`2`, safety_esc=`False`, lat=`143.94ms`
+- **33_nausea_vs_vomiting** (`I feel nausea without vomiting.`): state=`HYBRID_READY`, entities=`2`, accepted=`[('E_148', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`103.29ms`
+- **34_fatigue_vs_weakness** (`Extreme fatigue after minimal activity.`): state=`HYBRID_READY`, entities=`1`, accepted=`[('E_88', 'PRESENT')]`, clar=`0`, safety_esc=`False`, lat=`124.11ms`
+- **35_congestion_vs_dyspnea** (`My nose is completely blocked.`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`133.13ms`
+- **36_allergy_mention** (`I am allergic to penicillin.`): state=`HYBRID_READY`, entities=`1`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`147.42ms`
+- **37_risk_factor_smoking** (`15 pack-year smoking history.`): state=`HYBRID_READY`, entities=`2`, accepted=`[]`, clar=`1`, safety_esc=`False`, lat=`145.89ms`
+- **38_empty_whitespace** (`   `): state=`FAILED`, entities=`0`, accepted=`[]`, clar=`0`, safety_esc=`False`, lat=`0.07ms`
+- **39_long_text_500plus** (`I have mild fatigue, runny nose, and sore throat. I have mild fatigue, runny nose, and sore throat. I have mild fatigue, runny nose, and sor`): state=`HYBRID_READY`, entities=`28`, accepted=`[('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT'), ('E_88', 'PRESENT')]`, clar=`1`, safety_esc=`False`, lat=`561.92ms`
+- **40_negated_emergency** (`No chest pain, no shortness of breath, just a mild runny nose.`): state=`HYBRID_READY`, entities=`3`, accepted=`[('E_55', 'ABSENT'), ('E_66', 'ABSENT')]`, clar=`1`, safety_esc=`False`, lat=`173.78ms`

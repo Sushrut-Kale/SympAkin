@@ -193,16 +193,43 @@ def rank_candidates(
     clar_reason = None
     clar_prompt = None
 
+    UNDERSPECIFIED_CLINICAL_TERMS = frozenset({
+        "pain", "ache", "pressure", "spot", "spots", "discharge", "swelling", "lump",
+        "bleeding", "spasm", "cramps", "numbness", "tingling", "weakness", "rash", "ms",
+    })
+    exact_distinct_names = {
+        c["canonical_name"].strip().lower()
+        for c in scored
+        if c["features"]["exact_canonical"] or c["features"]["exact_alias"]
+    }
+    has_exact_canonical = bool(top1 and top1["features"]["exact_canonical"])
+    is_exact = bool(top1 and (top1["features"]["exact_canonical"] or top1["features"]["exact_alias"]))
+    multi_sense_ambig = (not has_exact_canonical and len(exact_distinct_names) > 1) or (q_low in UNDERSPECIFIED_CLINICAL_TERMS)
+
     if top1 and top1["hard_negative_prompt"]:
         hn_triggered = True
         clar_needed = True
         clar_reason = "HARD_NEGATIVE_CLINICAL_DISTINCTION"
         clar_prompt = top1["hard_negative_prompt"]
-    elif top1 and top1["hybrid_score"] < 0.38:
+    elif multi_sense_ambig:
+        clar_needed = True
+        clar_reason = "AMBIGUOUS_UNDERSPECIFIED_CONCEPT"
+        seen_nm: set[str] = set()
+        alt_names = []
+        for c in scored:
+            cn = c["canonical_name"].strip().lower()
+            if cn not in seen_nm:
+                seen_nm.add(cn)
+                alt_names.append(c["canonical_name"])
+        clar_prompt = f"Could you specify more precisely what you mean by '{query}' ({' vs '.join(alt_names[:3])})?"
+    elif top1 and not is_exact and (
+        top1["hybrid_score"] < 0.50
+        or (has_dense and top1["features"]["dense_cosine"] < 0.56)
+    ):
         clar_needed = True
         clar_reason = "LOW_RANKING_CONFIDENCE"
         clar_prompt = f"Could you describe '{query}' in more detail (where it is and what it feels like)?"
-    elif top1 and not top1["features"]["exact_canonical"] and not top1["features"]["exact_alias"] and len(scored) > 1 and margin < 0.04:
+    elif top1 and not is_exact and len(scored) > 1 and margin < 0.05:
         # Narrow margin between distinct canonical symptoms requires neutral clarification
         if top1["canonical_name"].strip().lower() != scored[1]["canonical_name"].strip().lower():
             clar_needed = True

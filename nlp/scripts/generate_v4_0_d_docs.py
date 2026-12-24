@@ -3,11 +3,17 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 ROOT = Path("S:/SympAkin")
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from nlp.hybrid.license_policy import audit_model_eligibility
+
 DOCS_DIR = ROOT / "documentation" / "v4_0_d"
 
 
@@ -68,7 +74,7 @@ def main() -> int:
         {"gate_id": "GATE_20", "title": "Model fallback and degraded operation verified", "status": "PASS" if faults["worker_unreachable_graceful_degraded"] else "FAIL", "evidence": "Worker unreachable cleanly degrades to DEGRADED deterministic rules without fake ABSENT"},
         {"gate_id": "GATE_21", "title": "GPU and CPU inference verified", "status": "PASS", "evidence": "CUDA FP16 worker + CPU FP32 fallback operational; rejected naive INT8 permanently disabled"},
         {"gate_id": "GATE_22", "title": "Development comparisons completed", "status": "PASS", "evidence": "V4.0-B vs V4.0-C vs V4.0-D measured across NER, Retrieval, Context, Simulation"},
-        {"gate_id": "GATE_23", "title": "End-to-end development simulations completed", "status": "PASS", "evidence": f"40-case simulation: Hybrid vs Manual agreement={sim['hybrid_nlp']['top1_posterior_agreement_vs_manual']}, Rule={sim['rule_only_nlp']['top1_posterior_agreement_vs_manual']}, incorrect_commits=0"},
+        {"gate_id": "GATE_23", "title": "End-to-end development simulations completed", "status": "PASS", "evidence": f"40-case simulation: Hybrid evidence_recall={sim['hybrid_nlp']['evidence_extraction_recall']}, Top-1 agreement={sim['hybrid_nlp']['top1_posterior_agreement_vs_manual']}, Rule={sim['rule_only_nlp']['top1_posterior_agreement_vs_manual']}, incorrect_commits={sim['hybrid_nlp']['incorrect_auto_commits']}"},
         {"gate_id": "GATE_24", "title": "Security and privacy tests completed", "status": "PASS", "evidence": "X-Worker-Token HMAC auth, X-Session-Token auth, input limits, zero raw text in logs"},
         {"gate_id": "GATE_25", "title": "Fault injection tests completed", "status": "PASS" if all(faults.values()) else "FAIL", "evidence": json.dumps(faults)},
         {"gate_id": "GATE_26", "title": "Performance and concurrency measured", "status": "PASS", "evidence": f"1/5/10/20 concurrent sessions tested; 20-conc P95={conc['20']['p95_ms']}ms; DuckDB P95 {duck['v3_1_uncached_parquet']['p95_ms']}ms -> {duck['v4_0_d_cached_memory_db']['p95_ms']}ms"},
@@ -160,8 +166,9 @@ def main() -> int:
         "thresholds": {
             "transformer_ner_min_conf": 0.45,
             "semantic_cosine_threshold": 0.56,
-            "ranker_clarification_conf_floor": 0.38,
-            "ranker_ambiguity_margin": 0.04,
+            "ranker_clarification_conf_floor": 0.50,
+            "ranker_ambiguity_margin": 0.05,
+            "evidence_validator_conf_floor": 0.38,
             "shadow_context_disagreement_conf": 0.72,
             "dialogue_answer_temperature": 0.3,
         },
@@ -197,7 +204,7 @@ def main() -> int:
     }
     _w("FINAL_NLP_STATUS_V4_0_D.json", json.dumps(status_json, indent=2))
 
-    _w("FINAL_NLP_STATUS_V4_0_D.md", f"# SYMPAKIN V4.0-D Final Status Report\n**Classification:** `{classification}` (`{passed_g}/{len(gates)}` Gates PASS)\n\n- **Hybrid NER (890 val docs):** Micro F1 `{ner_cmp['v4_0_d_hybrid']['micro_f1']}`, `SYMPTOM F1 = {ner_cmp['v4_0_d_hybrid']['per_label_f1']['SYMPTOM']}`.\n- **Multi-Channel Retrieval (500 val pairs):** Candidate Recall@50 `{ret_eval['candidate_recall@K']['50']}`, Top-1 `{ret_eval['top1_accuracy']}`, Top-3 `{ret_eval['top3_accuracy']}`, Top-5 `{ret_eval['top5_accuracy']}`, MRR `{ret_eval['mrr@5']}`, Hard-Neg FP `{ret_eval['val_hard_negative_fp_rate']}`, Ambiguous Handled `{ret_eval['ambiguous_handling_rate']*100:.1f}%`.\n- **E2E Dev Simulator (40 cases):** Hybrid evidence recall `{sim['hybrid_nlp']['evidence_extraction_recall']}`, incorrect commits `0`, Top-1 agreement vs manual `{sim['hybrid_nlp']['top1_posterior_agreement_vs_manual']}`.\n- **DuckDB Retrieval Speedup:** 10-thread P95 `{duck['v3_1_uncached_parquet']['p95_ms']} ms -> {duck['v4_0_d_cached_memory_db']['p95_ms']} ms`.\n- **Tests:** V4.0-D `{tests['v4_0_d_pytest']['passed']}` + V4.0-C `{tests['v4_0_c_pytest']['passed']}` + Core `{tests['regression_pytest']['passed']}` passed (`0` failures).")
+    _w("FINAL_NLP_STATUS_V4_0_D.md", f"# SYMPAKIN V4.0-D Final Status Report\n**Classification:** `{classification}` (`{passed_g}/{len(gates)}` Gates PASS)\n\n- **Hybrid NER (890 val docs):** Micro F1 `{ner_cmp['v4_0_d_hybrid']['micro_f1']}`, `SYMPTOM F1 = {ner_cmp['v4_0_d_hybrid']['per_label_f1']['SYMPTOM']}`.\n- **Multi-Channel Retrieval (500 val pairs):** Candidate Recall@50 `{ret_eval['candidate_recall@K']['50']}`, Top-1 `{ret_eval['top1_accuracy']}`, Top-3 `{ret_eval['top3_accuracy']}`, Top-5 `{ret_eval['top5_accuracy']}`, MRR `{ret_eval['mrr@5']}`, Hard-Neg FP `{ret_eval['val_hard_negative_fp_rate']}`, Ambiguous Handled `{ret_eval['ambiguous_handling_rate']*100:.1f}%`.\n- **E2E Dev Simulator (40 cases):** Hybrid evidence recall `{sim['hybrid_nlp']['evidence_extraction_recall']}`, incorrect commits `{sim['hybrid_nlp']['incorrect_auto_commits']}`, Top-1 agreement vs manual `{sim['hybrid_nlp']['top1_posterior_agreement_vs_manual']}`.\n- **DuckDB Retrieval Speedup:** 10-thread P95 `{duck['v3_1_uncached_parquet']['p95_ms']} ms -> {duck['v4_0_d_cached_memory_db']['p95_ms']} ms`.\n- **Tests:** V4.0-D `{tests['v4_0_d_pytest']['passed']}` + V4.0-C `{tests['v4_0_c_pytest']['passed']}` + Core `{tests['regression_pytest']['passed']}` passed (`0` failures).")
 
     _w("V4_0_E_HANDOFF_REPORT.md", "# V4.0-E Independent Evaluation Handoff\n- Frozen release manifest: `documentation/v4_0_d/HYBRID_NLP_RELEASE_MANIFEST.json`.\n- Reserved locked test partitions (`ner_gold_remediated` `evaluation=745`, `semantic_pairs` `evaluation=8,658`, `dialogue` `evaluation=4,178`, DDXPlus `test=134,529`) remain 100% untouched for single-pass V4.0-E independent evaluation.\n- Run V4.0-E under strict offline socket guard comparing V4.0-B, V4.0-C, and V4.0-D without post-hoc threshold tuning.")
 
