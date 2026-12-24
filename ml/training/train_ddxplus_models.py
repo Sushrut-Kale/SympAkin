@@ -12,10 +12,8 @@ from typing import Any
 import lightgbm as lgb
 import numpy as np
 import scipy
-import sklearn
-from scipy.optimize import minimize_scalar
-from sklearn.isotonic import IsotonicRegression
-from sklearn.linear_model import LogisticRegression
+from scipy import sparse
+from scipy.optimize import minimize, minimize_scalar
 
 ROOT = Path(r"S:\SympAkin")
 ART_MODEL = ROOT / "artifacts" / "models" / "ddxplus_bayesian_eig_v3"
@@ -39,6 +37,29 @@ AGE_EDGES = np.array([0.0, 5.0, 18.0, 40.0, 65.0, 200.0], dtype=np.float32)
 def age_to_bucket(ages: np.ndarray) -> np.ndarray:
     idx = np.searchsorted(AGE_EDGES[1:-1], ages, side="right")
     return idx.astype(np.int32)
+
+
+def fit_pava_isotonic(scores: np.ndarray, targets: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Pure-NumPy Pool-Adjacent-Violators Algorithm (PAVA) for isotonic probability calibration."""
+    order = np.argsort(scores, kind="mergesort")
+    x_s = scores[order]
+    y_s = targets[order].astype(np.float64)
+    blocks: list[list[float]] = []  # [sum_y, count, min_x, max_x]
+    for xi, yi in zip(x_s, y_s):
+        blocks.append([float(yi), 1.0, float(xi), float(xi)])
+        while len(blocks) >= 2 and (blocks[-2][0] / blocks[-2][1]) > (blocks[-1][0] / blocks[-1][1]):
+            b2 = blocks.pop()
+            blocks[-1][0] += b2[0]
+            blocks[-1][1] += b2[1]
+            blocks[-1][3] = b2[3]
+    thresholds = np.array([b[3] for b in blocks], dtype=np.float64)
+    values = np.array([b[0] / b[1] for b in blocks], dtype=np.float64)
+    return thresholds, values
+
+
+def apply_pava_isotonic(scores: np.ndarray, thresholds: np.ndarray, values: np.ndarray) -> np.ndarray:
+    idx = np.clip(np.searchsorted(thresholds, scores, side="left"), 0, len(values) - 1)
+    return values[idx]
 
 
 def main() -> None:
@@ -65,7 +86,6 @@ def main() -> None:
     prior_probs = (class_counts + alpha) / (n_tr + k * alpha)
     log_prior = np.log(prior_probs)
 
-    # Expanded token P(tok=1 | D): shape (n_tok, K)
     p_tok_given_d = np.zeros((n_tok, k), dtype=np.float64)
     for c in range(k):
         mask = (y_tr == c)
@@ -73,13 +93,9 @@ def main() -> None:
         sums = np.asarray(X_tr[mask].sum(axis=0)).ravel().astype(np.float64)
         p_tok_given_d[:, c] = np.clip((sums + alpha) / (cnt_c + 2.0 * alpha), EPS, 1.0 - EPS)
 
-    # Base evidence presence P(eid_active | D): shape (n_base, K)
-    # Map any token "E_55@V_62" or "E_91" back to its parent base evidence index
     tok_parent_base = np.array([base_to_idx[t.split("@", 1)[0]] for t in vocab], dtype=np.int32)
-    # Project X_tr -> X_base (patient x base_evidence binary indicator) cleanly via sparse aggregation matrix
     proj = np.zeros((n_tok, n_base), dtype=np.uint8)
     proj[np.arange(n_tok), tok_parent_base] = 1
-    from scipy import sparse
     X_tr_base = (X_tr @ sparse.csr_matrix(proj)).astype(np.uint8)
     X_tr_base.data[:] = 1
 
@@ -90,7 +106,6 @@ def main() -> None:
         sums = np.asarray(X_tr_base[mask].sum(axis=0)).ravel().astype(np.float64)
         p_base_given_d[:, c] = np.clip((sums + alpha) / (cnt_c + 2.0 * alpha), EPS, 1.0 - EPS)
 
-    # Demographic likelihoods: P(sex_m=1 | D) and P(age_bucket | D)
     p_sex_m_given_d = np.zeros(k, dtype=np.float64)
     n_age_b = len(AGE_EDGES) - 1
     p_age_b_given_d = np.zeros((n_age_b, k), dtype=np.float64)
@@ -102,19 +117,15 @@ def main() -> None:
         b_cnts = np.bincount(tr_age_b[mask], minlength=n_age_b).astype(np.float64)
         p_age_b_given_d[:, c] = np.clip((b_cnts + alpha) / (cnt_c + n_age_b * alpha), EPS, 1.0 - EPS)
 
-    # Helper to compute full-feature uncalibrated log-posteriors (for fair calibration comparison on calibration/validate)
-    log_p1 = np.log(p_tok_given_d)          # (n_tok, K)
-    log_p0 = np.log(1.0 - p_tok_given_d)    # (n_tok, K)
-    base_const_logp0 = np.sum(log_p0, axis=0)  # (K,)
-    log_diff = log_p1 - log_p0              # (n_tok, K)
+    log_p1 = np.log(p_tok_given_d)
+    log_p0 = np.log(1.0 - p_tok_given_d)
+    base_const_logp0 = np.sum(log_p0, axis=0)
+    log_diff = log_p1 - log_p0
 
     def compute_raw_log_post(split_d: dict[str, Any]) -> np.ndarray:
-        # Log-posterior = log_prior + base_const_logp0 + X @ log_diff + demographics
         lp = (split_d["X"] @ log_diff) + (log_prior + base_const_logp0)[None, :]
-        # Sex term
         sm = split_d["sex_m"].astype(np.float64)[:, None]
         lp += sm * np.log(p_sex_m_given_d)[None, :] + (1.0 - sm) * np.log(1.0 - p_sex_m_given_d)[None, :]
-        # Age bucket term
         ab = age_to_bucket(split_d["age"])
         lp += np.log(p_age_b_given_d[ab, :])
         return lp
@@ -124,34 +135,58 @@ def main() -> None:
     lp_val = compute_raw_log_post(va)
     y_val = va["y"]
 
-    # 2. Fit Calibration Models strictly on reserved `calibration` partition
     # 2a. Uncalibrated (T = 1.0)
-    p_val_uncal = np.array([normalize_log_posterior(r) for r in lp_val])
+    def vectorized_softmax(lp_mat: np.ndarray, temp: float = 1.0) -> np.ndarray:
+        z = lp_mat / temp
+        z -= np.max(z, axis=1, keepdims=True)
+        e = np.exp(z)
+        return e / np.sum(e, axis=1, keepdims=True)
 
-    # 2b. Temperature Scaling (minimizing NLL on calibration split)
+    p_val_uncal = vectorized_softmax(lp_val, 1.0)
+
+    # 2b. Temperature Scaling (fitted strictly on `calibration`)
     def cal_nll(temp: float) -> float:
-        scaled = np.array([apply_temperature_scaling_log_probs(r, temp) for r in lp_cal])
+        scaled = vectorized_softmax(lp_cal, temp)
         nll, _ = multiclass_brier_nll(scaled, y_cal)
         return nll
 
     res_t = minimize_scalar(cal_nll, bounds=(0.1, 15.0), method="bounded")
     best_temp = float(res_t.x)
-    p_val_temp = np.array([apply_temperature_scaling_log_probs(r, best_temp) for r in lp_val])
+    p_val_temp = vectorized_softmax(lp_val, best_temp)
 
-    # 2c. Platt-style Multiclass Logistic Recalibration on top log-posteriors (fitted on calibration)
-    lp_cal_centered = lp_cal - np.max(lp_cal, axis=1, keepdims=True)
-    lp_val_centered = lp_val - np.max(lp_val, axis=1, keepdims=True)
-    platt = LogisticRegression(C=1.0, max_iter=200)
-    platt.fit(lp_cal_centered, y_cal)
-    p_val_platt = platt.predict_proba(lp_val_centered)
+    # 2c. Vector Scaling (Diagonal Temperature + Bias per class via SciPy L-BFGS-B on calibration)
+    lp_cal_c = lp_cal - np.max(lp_cal, axis=1, keepdims=True)
+    lp_val_c = lp_val - np.max(lp_val, axis=1, keepdims=True)
+    idx_cal = np.arange(len(y_cal))
 
-    # 2d. One-vs-Rest Isotonic Calibration (normalized) fitted on calibration
-    p_cal_raw = np.array([normalize_log_posterior(r) for r in lp_cal])
+    def vec_scale_loss_and_grad(params: np.ndarray) -> tuple[float, np.ndarray]:
+        w = params[:k]
+        b = params[k:]
+        logits = lp_cal_c * w[None, :] + b[None, :]
+        logits -= np.max(logits, axis=1, keepdims=True)
+        ex = np.exp(logits)
+        probs = ex / np.sum(ex, axis=1, keepdims=True)
+        nll = -float(np.mean(np.log(np.clip(probs[idx_cal, y_cal], 1e-12, 1.0))))
+        reg = 1e-4 * float(np.sum((w - 1.0) ** 2) + np.sum(b ** 2))
+        diff = probs.copy()
+        diff[idx_cal, y_cal] -= 1.0
+        diff /= float(len(y_cal))
+        gw = np.sum(diff * lp_cal_c, axis=0) + 2e-4 * (w - 1.0)
+        gb = np.sum(diff, axis=0) + 2e-4 * b
+        return nll + reg, np.concatenate([gw, gb])
+
+    init_params = np.concatenate([np.full(k, 1.0 / best_temp), np.zeros(k)])
+    res_vs = minimize(vec_scale_loss_and_grad, init_params, jac=True, method="L-BFGS-B", options={"maxiter": 80})
+    w_vs = res_vs.x[:k]
+    b_vs = res_vs.x[k:]
+    p_val_vs = vectorized_softmax(lp_val_c * w_vs[None, :] + b_vs[None, :], 1.0)
+
+    # 2d. One-vs-Rest Isotonic Regression (PAVA) fitted on calibration
+    p_cal_raw = vectorized_softmax(lp_cal, 1.0)
     p_val_iso = np.zeros_like(p_val_uncal)
     for c in range(k):
-        iso = IsotonicRegression(out_of_bounds="clip")
-        iso.fit(p_cal_raw[:, c], (y_cal == c).astype(np.float64))
-        p_val_iso[:, c] = iso.predict(p_val_uncal[:, c])
+        th, val = fit_pava_isotonic(p_cal_raw[:, c], (y_cal == c).astype(np.float64))
+        p_val_iso[:, c] = apply_pava_isotonic(p_val_uncal[:, c], th, val)
     p_val_iso = np.clip(p_val_iso, 1e-12, 1.0)
     p_val_iso /= np.sum(p_val_iso, axis=1, keepdims=True)
 
@@ -159,8 +194,8 @@ def main() -> None:
     for cname, pv in [
         ("Uncalibrated_Bayes_T1.0", p_val_uncal),
         (f"Temperature_Scaled_T{best_temp:.3f}", p_val_temp),
-        ("Platt_Multinomial_Recalibration", p_val_platt),
-        ("Isotonic_OvR_Normalized", p_val_iso),
+        ("Vector_Scaling_PlattDiag", p_val_vs),
+        ("Isotonic_PAVA_Normalized", p_val_iso),
     ]:
         nll, brier = multiclass_brier_nll(pv, y_val)
         ece = compute_ece(pv, y_val)
@@ -184,7 +219,6 @@ def main() -> None:
     }
     (CAL_OUT / "calibration_results.json").write_text(json.dumps(cal_report, indent=2), encoding="utf-8")
 
-    # Save verified checksummed artifact into ml/model_registry target
     tr_hash = hashlib.sha256(",".join(map(str, tr["patient_ids"][:1000])).encode()).hexdigest()[:16]
     arrays = {
         "prior_probs": prior_probs,
@@ -215,7 +249,6 @@ def main() -> None:
         "dependency_versions": {
             "numpy": np.__version__,
             "scipy": scipy.__version__,
-            "scikit_learn": sklearn.__version__,
             "lightgbm": lgb.__version__,
         },
         "evaluation_metrics": {"calibration_comparison_on_validate": cal_methods},
@@ -227,7 +260,6 @@ def main() -> None:
         ),
     }
     save_bayesian_artifact(ART_MODEL, arrays, manifest)
-    # Copy metadata right alongside model artifact for zero-dependency backend serving
     (ART_MODEL / "ddxplus_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     print("TRAINING + CALIBRATION COMPLETE. Temp =", round(best_temp, 4))

@@ -1,0 +1,186 @@
+"""Strict Pydantic v2 schemas for SympAkin V3 API endpoints & state machine."""
+
+from __future__ import annotations
+
+from enum import Enum
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class AssessmentState(str, Enum):
+    CREATED = "CREATED"
+    SAFETY_SCREENING = "SAFETY_SCREENING"
+    COLLECTING_EVIDENCE = "COLLECTING_EVIDENCE"
+    QUESTION_PENDING = "QUESTION_PENDING"
+    PROCESSING_ANSWER = "PROCESSING_ANSWER"
+    ASSESSMENT_COMPLETE = "ASSESSMENT_COMPLETE"
+    INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
+    UNSUPPORTED_PRESENTATION = "UNSUPPORTED_PRESENTATION"
+    ESCALATION_REQUIRED = "ESCALATION_REQUIRED"
+    EXPIRED = "EXPIRED"
+    FAILED = "FAILED"
+
+
+TERMINAL_STATES = frozenset(
+    {
+        AssessmentState.ASSESSMENT_COMPLETE,
+        AssessmentState.INSUFFICIENT_EVIDENCE,
+        AssessmentState.UNSUPPORTED_PRESENTATION,
+        AssessmentState.ESCALATION_REQUIRED,
+        AssessmentState.EXPIRED,
+        AssessmentState.FAILED,
+    }
+)
+
+ALLOWED_TRANSITIONS: dict[AssessmentState, frozenset[AssessmentState]] = {
+    AssessmentState.CREATED: frozenset({AssessmentState.SAFETY_SCREENING, AssessmentState.FAILED}),
+    AssessmentState.SAFETY_SCREENING: frozenset(
+        {
+            AssessmentState.QUESTION_PENDING,
+            AssessmentState.ASSESSMENT_COMPLETE,
+            AssessmentState.INSUFFICIENT_EVIDENCE,
+            AssessmentState.UNSUPPORTED_PRESENTATION,
+            AssessmentState.ESCALATION_REQUIRED,
+            AssessmentState.FAILED,
+        }
+    ),
+    AssessmentState.COLLECTING_EVIDENCE: frozenset(
+        {AssessmentState.SAFETY_SCREENING, AssessmentState.QUESTION_PENDING, AssessmentState.EXPIRED, AssessmentState.FAILED}
+    ),
+    AssessmentState.QUESTION_PENDING: frozenset(
+        {
+            AssessmentState.PROCESSING_ANSWER,
+            AssessmentState.ASSESSMENT_COMPLETE,
+            AssessmentState.INSUFFICIENT_EVIDENCE,
+            AssessmentState.ESCALATION_REQUIRED,
+            AssessmentState.EXPIRED,
+            AssessmentState.FAILED,
+        }
+    ),
+    AssessmentState.PROCESSING_ANSWER: frozenset(
+        {AssessmentState.SAFETY_SCREENING, AssessmentState.QUESTION_PENDING, AssessmentState.FAILED}
+    ),
+    AssessmentState.ASSESSMENT_COMPLETE: frozenset(),
+    AssessmentState.INSUFFICIENT_EVIDENCE: frozenset(),
+    AssessmentState.UNSUPPORTED_PRESENTATION: frozenset(),
+    AssessmentState.ESCALATION_REQUIRED: frozenset(),
+    AssessmentState.EXPIRED: frozenset(),
+    AssessmentState.FAILED: frozenset(),
+}
+
+PresenceStatusLiteral = Literal["PRESENT", "ABSENT", "UNKNOWN", "UNCERTAIN", "NOT_ASKED", "NOT_APPLICABLE"]
+
+
+class StartAssessmentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    age: float | None = Field(default=None, ge=0.0, le=120.0)
+    sex: Literal["M", "F", "OTHER", "UNKNOWN"] | None = None
+    chief_complaint: str = Field(min_length=1, max_length=300)
+    max_questions: int | None = Field(default=None, ge=1, le=30)
+    include_kg_context: bool = True
+
+
+class QuestionPayload(BaseModel):
+    evidence_id: str
+    question_text: str
+    data_type: str
+    possible_values: list[Any] = Field(default_factory=list)
+    expected_information_gain_bits: float
+    reason: str
+
+
+class SafetySummary(BaseModel):
+    status: str
+    escalation_required: bool
+    triggered_rules: list[dict[str, str]]
+    warnings: list[str]
+    ood_detected: bool
+    contradictory_evidence: bool
+    requires_clinician_review: bool
+
+
+class DifferentialCandidate(BaseModel):
+    rank: int
+    disease_id: str
+    canonical_name: str
+    calibrated_benchmark_score: float
+    score_semantics: str
+    kg_profile: dict[str, Any] | None = None
+
+
+class StartAssessmentResponse(BaseModel):
+    session_id: str
+    session_token: str
+    state: AssessmentState
+    revision: int
+    model_version: str
+    dataset_version: str
+    mapped_initial_evidence: list[dict[str, Any]]
+    safety_screen: SafetySummary
+    next_question: QuestionPayload | None = None
+    shannon_entropy_bits: float
+    research_disclaimer: str
+
+
+class SubmitAnswerRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    evidence_id: str = Field(min_length=1, max_length=64)
+    presence_status: PresenceStatusLiteral
+    value: str | float | int | None = None
+    free_text_note: str | None = Field(default=None, max_length=300)
+    expected_revision: int | None = Field(default=None, ge=1)
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
+
+
+class SubmitAnswerResponse(BaseModel):
+    session_id: str
+    state: AssessmentState
+    revision: int
+    questions_asked: int
+    shannon_entropy_bits: float
+    safety_screen: SafetySummary
+    next_question: QuestionPayload | None = None
+    stopping_reason: str | None = None
+    idempotent_replay: bool = False
+
+
+class SessionStateResponse(BaseModel):
+    session_id: str
+    state: AssessmentState
+    revision: int
+    model_version: str
+    dataset_version: str
+    questions_asked: int
+    observed_evidence_count: int
+    shannon_entropy_bits: float
+    safety_screen: SafetySummary
+    created_at: str
+    updated_at: str
+    expires_at: str
+
+
+class DifferentialResponse(BaseModel):
+    session_id: str
+    state: AssessmentState
+    shannon_entropy_bits: float
+    abstained: bool
+    stopping_reason: str | None
+    candidates: list[DifferentialCandidate]
+    tier_b_associations: list[dict[str, Any]] = Field(default_factory=list)
+    research_disclaimer: str
+
+
+class FinishAssessmentResponse(BaseModel):
+    session_id: str
+    state: AssessmentState
+    revision: int
+    stopping_reason: str
+
+
+class ErrorResponse(BaseModel):
+    correlation_id: str
+    error_code: str
+    message: str
