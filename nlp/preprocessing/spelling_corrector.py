@@ -14,6 +14,9 @@ PROTECTED_WORDS: frozenset[str] = frozenset({
     "severe", "dizzy", "nausea", "vomit", "sweat", "swollen", "tight", "chest", "head",
     "throat", "stomach", "belly", "heart", "breath", "breathing", "blood", "pressure",
     "father", "mother", "sister", "brother", "maybe", "might", "unsure", "actually",
+    "should", "would", "could", "about", "after", "before", "where", "which", "there",
+    "their", "these", "those", "other", "being", "having", "think", "doing", "thing",
+    "develop", "really", "rather", "answer", "normally", "everything", "whether",
 })
 
 # High-value lay misspelling anchors (transpositions & phonetic drops) supplemented dynamically by lexicon single words

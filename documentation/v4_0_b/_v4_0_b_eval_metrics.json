@@ -17,66 +17,66 @@
     },
     "medmentions_val_baseline_B_trie": {
       "n_docs": 250,
-      "exact_tp": 349,
-      "exact_fp": 21755,
-      "exact_fn": 2596,
-      "precision": 0.0158,
-      "recall": 0.1185,
-      "micro_f1": 0.0279,
-      "relaxed_f1": 0.0481,
-      "macro_f1": 0.086,
+      "exact_tp": 370,
+      "exact_fp": 4283,
+      "exact_fn": 2575,
+      "precision": 0.0795,
+      "recall": 0.1256,
+      "micro_f1": 0.0974,
+      "relaxed_f1": 0.1643,
+      "macro_f1": 0.0995,
       "per_label_f1": {
-        "MEDICATION": 0.0177,
-        "SYMPTOM": 0.0054,
+        "MEDICATION": 0.0559,
+        "SYMPTOM": 0.0274,
         "CLINICAL_MEASUREMENT": 0.0,
-        "DISEASE": 0.1564,
-        "ANATOMY": 0.2507
+        "ANATOMY": 0.2507,
+        "DISEASE": 0.1637
       }
     },
     "medmentions_val_baseline_F_hybrid": {
       "n_docs": 250,
-      "exact_tp": 125,
-      "exact_fp": 18404,
-      "exact_fn": 2820,
-      "precision": 0.0067,
-      "recall": 0.0424,
-      "micro_f1": 0.0116,
-      "relaxed_f1": 0.0132,
-      "macro_f1": 0.0321,
+      "exact_tp": 389,
+      "exact_fp": 3718,
+      "exact_fn": 2556,
+      "precision": 0.0947,
+      "recall": 0.1321,
+      "micro_f1": 0.1103,
+      "relaxed_f1": 0.1373,
+      "macro_f1": 0.1086,
       "per_label_f1": {
-        "MEDICATION": 0.0493,
-        "SYMPTOM": 0.0061,
+        "MEDICATION": 0.0567,
+        "SYMPTOM": 0.0316,
         "CLINICAL_MEASUREMENT": 0.0,
-        "DISEASE": 0.0408,
-        "ANATOMY": 0.0642
+        "ANATOMY": 0.2764,
+        "DISEASE": 0.1785
       }
     },
     "ncbi_disease_val_baseline_B_trie": {
       "n_docs": 100,
-      "exact_tp": 157,
-      "exact_fp": 245,
-      "exact_fn": 630,
-      "precision": 0.3905,
-      "recall": 0.1995,
-      "micro_f1": 0.2641,
-      "relaxed_f1": 0.6224,
-      "macro_f1": 0.2641,
+      "exact_tp": 172,
+      "exact_fp": 260,
+      "exact_fn": 615,
+      "precision": 0.3981,
+      "recall": 0.2186,
+      "micro_f1": 0.2822,
+      "relaxed_f1": 0.6448,
+      "macro_f1": 0.2822,
       "per_label_f1": {
-        "DISEASE": 0.2641
+        "DISEASE": 0.2822
       }
     },
     "ncbi_disease_val_baseline_F_hybrid": {
       "n_docs": 100,
-      "exact_tp": 17,
-      "exact_fp": 11,
-      "exact_fn": 770,
-      "precision": 0.6071,
-      "recall": 0.0216,
-      "micro_f1": 0.0417,
-      "relaxed_f1": 0.0613,
-      "macro_f1": 0.0417,
+      "exact_tp": 153,
+      "exact_fp": 149,
+      "exact_fn": 634,
+      "precision": 0.5066,
+      "recall": 0.1944,
+      "micro_f1": 0.281,
+      "relaxed_f1": 0.4555,
+      "macro_f1": 0.281,
       "per_label_f1": {
-        "DISEASE": 0.0417
+        "DISEASE": 0.281
       }
     }
   },
@@ -103,10 +103,10 @@
       "unrelated_fp_rate": 0.0
     },
     "linker_combined_v4b": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "hard_negative_fp_rate": 0.0,
+      "precision": 0.4245,
+      "recall": 0.1475,
+      "f1": 0.2189,
+      "hard_negative_fp_rate": 0.4396,
       "unrelated_fp_rate": 0.0
     }
   },
@@ -123,17 +123,18 @@
     "human_review_queue_size": 750,
     "human_review_strata": {
       "COMMON_SYMPTOM": 150,
+      "UNCERTAINTY": 34,
       "AMBIGUOUS": 150,
+      "HISTORICAL": 54,
       "ATTRIBUTES_MEASUREMENTS": 150,
-      "UNCERTAINTY": 51,
-      "NEGATION": 150,
-      "HISTORICAL": 53,
-      "FAMILY_HISTORY": 43,
-      "SAFETY_CRITICAL": 3
+      "FAMILY_HISTORY": 51,
+      "NEGATION": 149,
+      "SAFETY_CRITICAL": 9,
+      "ALLERGY": 3
     },
     "human_review_path": "nlp/data/annotations/human_review_queue_v4_0_b.jsonl",
     "improved_weak_validation_count": 500,
-    "improved_weak_sha256": "9426c1fd72c28fc45a5f256c016d245f7d34a93e548ff66506b5259c76394732"
+    "improved_weak_sha256": "56798ec2afebbe582dcdc36e204ac0ceee2355d776573b85efab1a80e2cee274"
   },
   "twenty_demonstrations": [
     {
@@ -147,8 +148,8 @@
             24
           ],
           "type": "SYMPTOM",
-          "canonical_id": "25064002",
-          "canonical_name": "Headache",
+          "canonical_id": "SYMP:0000130",
+          "canonical_name": "severe headache",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
@@ -160,8 +161,8 @@
             },
             "severity": "severe"
           },
-          "mapping_status": "UNSUPPORTED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_53",
           "mapped_value_code": null
         },
         {
@@ -171,58 +172,35 @@
             50
           ],
           "type": "SYMPTOM",
-          "canonical_id": "386661006",
-          "canonical_name": "Fever",
+          "canonical_id": "HP:0001945",
+          "canonical_name": "Pyrexia / Fever",
           "assertion": "ABSENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_91",
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "NUMERICAL",
-        "presence_status": "PRESENT",
-        "value": 2.0,
-        "normalized_units": {
-          "duration_value": 2.0,
-          "duration_unit": "day"
-        },
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
-      "clarifications": [
+      "answer_parse": null,
+      "clarifications": [],
+      "committable_updates": [
         {
-          "clarification_id": "clar_lex_45",
-          "trigger_text": "fever",
-          "reason": "MULTI_CONCEPT_ALIAS_4",
-          "prompt": "'fever' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Fever",
-              "canonical_id": "386661006"
-            },
-            {
-              "label": "fever",
-              "canonical_id": "C0015967"
-            },
-            {
-              "label": "Do you have a fever (either felt or measured with a thermometer)?",
-              "canonical_id": "E_91"
-            },
-            {
-              "label": "Pyrexia / Fever",
-              "canonical_id": "HP:0001945"
-            }
-          ]
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "severe headache",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_91",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "fever",
+          "license_tier": "unrestricted"
         }
       ],
-      "committable_updates": [],
       "safety_escalation": false,
       "safety_warnings": []
     },
@@ -237,7 +215,7 @@
             12
           ],
           "type": "SYMPTOM",
-          "canonical_id": "404640003",
+          "canonical_id": "HP:0002321",
           "canonical_name": "Dizziness",
           "assertion": "UNCERTAIN",
           "temporality": "CURRENT",
@@ -256,14 +234,14 @@
             45
           ],
           "type": "SYMPTOM",
-          "canonical_id": "386661006",
-          "canonical_name": "Fever",
+          "canonical_id": "HP:0001945",
+          "canonical_name": "Pyrexia / Fever",
           "assertion": "UNCERTAIN",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_91",
           "mapped_value_code": null
         }
       ],
@@ -296,30 +274,6 @@
           ]
         },
         {
-          "clarification_id": "clar_lex_40",
-          "trigger_text": "fever",
-          "reason": "MULTI_CONCEPT_ALIAS_4",
-          "prompt": "'fever' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Fever",
-              "canonical_id": "386661006"
-            },
-            {
-              "label": "fever",
-              "canonical_id": "C0015967"
-            },
-            {
-              "label": "Do you have a fever (either felt or measured with a thermometer)?",
-              "canonical_id": "E_91"
-            },
-            {
-              "label": "Pyrexia / Fever",
-              "canonical_id": "HP:0001945"
-            }
-          ]
-        },
-        {
           "clarification_id": "clar_answer",
           "trigger_text": "I feel dizzy sometimes and maybe have a fever.",
           "reason": "AMBIGUOUS_STRUCTURED_ANSWER",
@@ -337,7 +291,15 @@
           ]
         }
       ],
-      "committable_updates": [],
+      "committable_updates": [
+        {
+          "evidence_id": "E_91",
+          "presence_status": "UNCERTAIN",
+          "value": null,
+          "source_observation": "fever",
+          "license_tier": "unrestricted"
+        }
+      ],
       "safety_escalation": false,
       "safety_warnings": []
     },
@@ -346,47 +308,13 @@
       "input_text": "My father has diabetes, but I do not.",
       "observations": [
         {
-          "text": "father",
-          "span": [
-            3,
-            9
-          ],
-          "type": "SYMPTOM",
-          "canonical_id": "C0015671",
-          "canonical_name": "father",
-          "assertion": "PRESENT",
-          "temporality": "CURRENT",
-          "experiencer": "FAMILY_MEMBER",
-          "attributes": {},
-          "mapping_status": "NOT_APPLICABLE",
-          "backend_evidence_id": null,
-          "mapped_value_code": null
-        },
-        {
-          "text": "father",
-          "span": [
-            3,
-            9
-          ],
-          "type": "SYMPTOM",
-          "canonical_id": "C0015671",
-          "canonical_name": "father",
-          "assertion": "ABSENT",
-          "temporality": "CURRENT",
-          "experiencer": "PATIENT",
-          "attributes": {},
-          "mapping_status": "UNSUPPORTED",
-          "backend_evidence_id": null,
-          "mapped_value_code": null
-        },
-        {
           "text": "diabetes",
           "span": [
             14,
             22
           ],
-          "type": "SYMPTOM",
-          "canonical_id": "73211009",
+          "type": "DISEASE",
+          "canonical_id": "MONDO:0005015",
           "canonical_name": "Diabetes mellitus",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
@@ -402,29 +330,19 @@
             14,
             22
           ],
-          "type": "SYMPTOM",
-          "canonical_id": "73211009",
+          "type": "DISEASE",
+          "canonical_id": "MONDO:0005015",
           "canonical_name": "Diabetes mellitus",
           "assertion": "ABSENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "UNSUPPORTED",
+          "mapping_status": "NOT_APPLICABLE",
           "backend_evidence_id": null,
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "FREE_TEXT_OBSERVATIONS",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
+      "answer_parse": null,
       "clarifications": [],
       "committable_updates": [],
       "safety_escalation": false,
@@ -441,55 +359,28 @@
             13
           ],
           "type": "SYMPTOM",
-          "canonical_id": "49727002",
+          "canonical_id": "HP:0012735",
           "canonical_name": "Cough",
           "assertion": "ABSENT",
           "temporality": "HISTORICAL",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_201",
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "FREE_TEXT_OBSERVATIONS",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
-      "clarifications": [
+      "answer_parse": null,
+      "clarifications": [],
+      "committable_updates": [
         {
-          "clarification_id": "clar_lex_8",
-          "trigger_text": "cough",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'cough' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Cough",
-              "canonical_id": "49727002"
-            },
-            {
-              "label": "cough",
-              "canonical_id": "C0010200"
-            },
-            {
-              "label": "Do you have a cough?",
-              "canonical_id": "E_201"
-            },
-            {
-              "label": "Cough",
-              "canonical_id": "HP:0012735"
-            }
-          ]
+          "evidence_id": "E_201",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "cough",
+          "license_tier": "unrestricted"
         }
       ],
-      "committable_updates": [],
       "safety_escalation": false,
       "safety_warnings": []
     },
@@ -504,14 +395,14 @@
             8
           ],
           "type": "SYMPTOM",
-          "canonical_id": "386661006",
-          "canonical_name": "Fever",
+          "canonical_id": "HP:0001945",
+          "canonical_name": "Pyrexia / Fever",
           "assertion": "ABSENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_91",
           "mapped_value_code": null
         },
         {
@@ -521,14 +412,14 @@
             20
           ],
           "type": "SYMPTOM",
-          "canonical_id": "422400008",
+          "canonical_id": "HP:0002013",
           "canonical_name": "Vomiting",
           "assertion": "ABSENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_148",
           "mapped_value_code": null
         },
         {
@@ -538,8 +429,8 @@
             45
           ],
           "type": "SYMPTOM",
-          "canonical_id": "271681002",
-          "canonical_name": "Stomach ache",
+          "canonical_id": "HP:0002027",
+          "canonical_name": "Abdominal pain",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
@@ -564,54 +455,6 @@
       },
       "clarifications": [
         {
-          "clarification_id": "clar_lex_3",
-          "trigger_text": "fever",
-          "reason": "MULTI_CONCEPT_ALIAS_4",
-          "prompt": "'fever' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Fever",
-              "canonical_id": "386661006"
-            },
-            {
-              "label": "fever",
-              "canonical_id": "C0015967"
-            },
-            {
-              "label": "Do you have a fever (either felt or measured with a thermometer)?",
-              "canonical_id": "E_91"
-            },
-            {
-              "label": "Pyrexia / Fever",
-              "canonical_id": "HP:0001945"
-            }
-          ]
-        },
-        {
-          "clarification_id": "clar_lex_12",
-          "trigger_text": "vomiting",
-          "reason": "MULTI_CONCEPT_ALIAS_4",
-          "prompt": "'vomiting' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Vomiting",
-              "canonical_id": "422400008"
-            },
-            {
-              "label": "vomiting",
-              "canonical_id": "C0042963"
-            },
-            {
-              "label": "Are you feeling nauseous or do you feel like vomiting?",
-              "canonical_id": "E_148"
-            },
-            {
-              "label": "Vomiting",
-              "canonical_id": "HP:0002013"
-            }
-          ]
-        },
-        {
           "clarification_id": "clar_33_45",
           "trigger_text": "stomach pain",
           "reason": "ANATOMICAL_LOCALIZATION_NEEDED",
@@ -632,7 +475,22 @@
           ]
         }
       ],
-      "committable_updates": [],
+      "committable_updates": [
+        {
+          "evidence_id": "E_91",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "fever",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_148",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "vomiting",
+          "license_tier": "unrestricted"
+        }
+      ],
       "safety_escalation": false,
       "safety_warnings": []
     },
@@ -660,36 +518,9 @@
           "mapping_status": "SUPPORTED",
           "backend_evidence_id": "E_53",
           "mapped_value_code": null
-        },
-        {
-          "text": "move",
-          "span": [
-            30,
-            34
-          ],
-          "type": "SYMPTOM",
-          "canonical_id": "C0560560",
-          "canonical_name": "move",
-          "assertion": "PRESENT",
-          "temporality": "CURRENT",
-          "experiencer": "PATIENT",
-          "attributes": {},
-          "mapping_status": "UNSUPPORTED",
-          "backend_evidence_id": null,
-          "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "FREE_TEXT_OBSERVATIONS",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
+      "answer_parse": null,
       "clarifications": [],
       "committable_updates": [
         {
@@ -714,7 +545,7 @@
             17
           ],
           "type": "SYMPTOM",
-          "canonical_id": "29857009",
+          "canonical_id": "HP:0100749",
           "canonical_name": "Chest pain",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
@@ -722,9 +553,9 @@
           "attributes": {
             "location": "chest"
           },
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
-          "mapped_value_code": null
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_55",
+          "mapped_value_code": "V_101"
         },
         {
           "text": "difficulty breathing",
@@ -733,8 +564,8 @@
             42
           ],
           "type": "SYMPTOM",
-          "canonical_id": "230145002",
-          "canonical_name": "Difficulty breathing",
+          "canonical_id": "HP:0002094",
+          "canonical_name": "Dyspnea",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
@@ -755,39 +586,28 @@
         "additional_observations_present": true,
         "notes": null
       },
-      "clarifications": [
-        {
-          "clarification_id": "clar_lex_7",
-          "trigger_text": "chest pain",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'chest pain' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Chest pain",
-              "canonical_id": "29857009"
-            },
-            {
-              "label": "chest pain",
-              "canonical_id": "C0008031"
-            },
-            {
-              "label": "Do you have pain somewhere, related to your reason for consulting?",
-              "canonical_id": "E_53"
-            },
-            {
-              "label": "Chest pain",
-              "canonical_id": "HP:0100749"
-            }
-          ]
-        }
-      ],
+      "clarifications": [],
       "committable_updates": [
+        {
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_55",
+          "presence_status": "PRESENT",
+          "value": "V_101",
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        },
         {
           "evidence_id": "E_66",
           "presence_status": "PRESENT",
           "value": null,
           "source_observation": "difficulty breathing",
-          "license_tier": "research_only"
+          "license_tier": "unrestricted"
         }
       ],
       "safety_escalation": true,
@@ -804,7 +624,7 @@
             17
           ],
           "type": "SYMPTOM",
-          "canonical_id": "29857009",
+          "canonical_id": "HP:0100749",
           "canonical_name": "Chest pain",
           "assertion": "ABSENT",
           "temporality": "CURRENT",
@@ -812,9 +632,9 @@
           "attributes": {
             "location": "chest"
           },
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
-          "mapped_value_code": null
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_55",
+          "mapped_value_code": "V_101"
         },
         {
           "text": "short of breath",
@@ -823,8 +643,8 @@
             42
           ],
           "type": "SYMPTOM",
-          "canonical_id": "267036007",
-          "canonical_name": "Dyspnoea",
+          "canonical_id": "HP:0002094",
+          "canonical_name": "Dyspnea",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
@@ -834,50 +654,22 @@
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "FREE_TEXT_OBSERVATIONS",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
-      "clarifications": [
-        {
-          "clarification_id": "clar_lex_7",
-          "trigger_text": "chest pain",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'chest pain' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Chest pain",
-              "canonical_id": "29857009"
-            },
-            {
-              "label": "chest pain",
-              "canonical_id": "C0008031"
-            },
-            {
-              "label": "Do you have pain somewhere, related to your reason for consulting?",
-              "canonical_id": "E_53"
-            },
-            {
-              "label": "Chest pain",
-              "canonical_id": "HP:0100749"
-            }
-          ]
-        }
-      ],
+      "answer_parse": null,
+      "clarifications": [],
       "committable_updates": [
+        {
+          "evidence_id": "E_55",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "chest pain",
+          "license_tier": "unrestricted"
+        },
         {
           "evidence_id": "E_66",
           "presence_status": "PRESENT",
           "value": null,
           "source_observation": "short of breath",
-          "license_tier": "research_only"
+          "license_tier": "unrestricted"
         }
       ],
       "safety_escalation": false,
@@ -894,7 +686,7 @@
             21
           ],
           "type": "SYMPTOM",
-          "canonical_id": "25064002",
+          "canonical_id": "HP:0002315",
           "canonical_name": "Headache",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
@@ -906,8 +698,8 @@
               "text": "for three days"
             }
           },
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_53",
           "mapped_value_code": null
         },
         {
@@ -917,7 +709,7 @@
             48
           ],
           "type": "SYMPTOM",
-          "canonical_id": "49727002",
+          "canonical_id": "HP:0012735",
           "canonical_name": "Cough",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
@@ -925,76 +717,29 @@
           "attributes": {
             "onset": "since yesterday"
           },
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_201",
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "NUMERICAL",
-        "presence_status": "PRESENT",
-        "value": 3.0,
-        "normalized_units": {
-          "duration_value": 3.0,
-          "duration_unit": "day"
-        },
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
-      "clarifications": [
+      "answer_parse": null,
+      "clarifications": [],
+      "committable_updates": [
         {
-          "clarification_id": "clar_lex_13",
-          "trigger_text": "headache",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'headache' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Headache",
-              "canonical_id": "25064002"
-            },
-            {
-              "label": "headache",
-              "canonical_id": "C0018681"
-            },
-            {
-              "label": "Do you have pain somewhere, related to your reason for consulting?",
-              "canonical_id": "E_53"
-            },
-            {
-              "label": "Headache",
-              "canonical_id": "HP:0002315"
-            }
-          ]
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "headache",
+          "license_tier": "unrestricted"
         },
         {
-          "clarification_id": "clar_lex_43",
-          "trigger_text": "cough",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'cough' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Cough",
-              "canonical_id": "49727002"
-            },
-            {
-              "label": "cough",
-              "canonical_id": "C0010200"
-            },
-            {
-              "label": "Do you have a cough?",
-              "canonical_id": "E_201"
-            },
-            {
-              "label": "Cough",
-              "canonical_id": "HP:0012735"
-            }
-          ]
+          "evidence_id": "E_201",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "cough",
+          "license_tier": "unrestricted"
         }
       ],
-      "committable_updates": [],
       "safety_escalation": false,
       "safety_warnings": []
     },
@@ -1026,20 +771,7 @@
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "NUMERICAL",
-        "presence_status": "PRESENT",
-        "value": 102.0,
-        "normalized_units": {
-          "temperature_value": 102.0,
-          "unit": "degrees"
-        },
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
+      "answer_parse": null,
       "clarifications": [],
       "committable_updates": [],
       "safety_escalation": false,
@@ -1067,17 +799,7 @@
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "FREE_TEXT_OBSERVATIONS",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
+      "answer_parse": null,
       "clarifications": [],
       "committable_updates": [],
       "safety_escalation": false,
@@ -1107,17 +829,7 @@
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "UNKNOWN",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": true,
-        "clarification_prompt": null,
-        "additional_observations_present": false,
-        "notes": "Uncertain / unknown answer."
-      },
+      "answer_parse": null,
       "clarifications": [],
       "committable_updates": [],
       "safety_escalation": false,
@@ -1134,25 +846,8 @@
             20
           ],
           "type": "SYMPTOM",
-          "canonical_id": "386661006",
-          "canonical_name": "Fever",
-          "assertion": "UNKNOWN",
-          "temporality": "HYPOTHETICAL",
-          "experiencer": "PATIENT",
-          "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
-          "mapped_value_code": null
-        },
-        {
-          "text": "should",
-          "span": [
-            27,
-            33
-          ],
-          "type": "SYMPTOM",
-          "canonical_id": "C0037004",
-          "canonical_name": "shoulder",
+          "canonical_id": "HP:0001945",
+          "canonical_name": "Pyrexia / Fever",
           "assertion": "UNKNOWN",
           "temporality": "HYPOTHETICAL",
           "experiencer": "PATIENT",
@@ -1162,43 +857,8 @@
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "FREE_TEXT_OBSERVATIONS",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
-      "clarifications": [
-        {
-          "clarification_id": "clar_lex_15",
-          "trigger_text": "fever",
-          "reason": "MULTI_CONCEPT_ALIAS_4",
-          "prompt": "'fever' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Fever",
-              "canonical_id": "386661006"
-            },
-            {
-              "label": "fever",
-              "canonical_id": "C0015967"
-            },
-            {
-              "label": "Do you have a fever (either felt or measured with a thermometer)?",
-              "canonical_id": "E_91"
-            },
-            {
-              "label": "Pyrexia / Fever",
-              "canonical_id": "HP:0001945"
-            }
-          ]
-        }
-      ],
+      "answer_parse": null,
+      "clarifications": [],
       "committable_updates": [],
       "safety_escalation": false,
       "safety_warnings": []
@@ -1214,14 +874,14 @@
             33
           ],
           "type": "SYMPTOM",
-          "canonical_id": "25064002",
+          "canonical_id": "HP:0002315",
           "canonical_name": "Headache",
           "assertion": "ABSENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_53",
           "mapped_value_code": null
         }
       ],
@@ -1236,33 +896,16 @@
         "additional_observations_present": true,
         "notes": "Patient corrected prior statement to ABSENT."
       },
-      "clarifications": [
+      "clarifications": [],
+      "committable_updates": [
         {
-          "clarification_id": "clar_lex_25",
-          "trigger_text": "headache",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'headache' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Headache",
-              "canonical_id": "25064002"
-            },
-            {
-              "label": "headache",
-              "canonical_id": "C0018681"
-            },
-            {
-              "label": "Do you have pain somewhere, related to your reason for consulting?",
-              "canonical_id": "E_53"
-            },
-            {
-              "label": "Headache",
-              "canonical_id": "HP:0002315"
-            }
-          ]
+          "evidence_id": "E_53",
+          "presence_status": "ABSENT",
+          "value": null,
+          "source_observation": "headache",
+          "license_tier": "unrestricted"
         }
       ],
-      "committable_updates": [],
       "safety_escalation": false,
       "safety_warnings": []
     },
@@ -1277,14 +920,14 @@
             14
           ],
           "type": "SYMPTOM",
-          "canonical_id": "25064002",
+          "canonical_id": "HP:0002315",
           "canonical_name": "Headache",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_53",
           "mapped_value_code": null
         },
         {
@@ -1300,8 +943,8 @@
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "UNSUPPORTED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_148",
           "mapped_value_code": null
         }
       ],
@@ -1316,33 +959,23 @@
         "additional_observations_present": true,
         "notes": null
       },
-      "clarifications": [
+      "clarifications": [],
+      "committable_updates": [
         {
-          "clarification_id": "clar_lex_7",
-          "trigger_text": "hedache",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'hedache' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Headache",
-              "canonical_id": "25064002"
-            },
-            {
-              "label": "headache",
-              "canonical_id": "C0018681"
-            },
-            {
-              "label": "Do you have pain somewhere, related to your reason for consulting?",
-              "canonical_id": "E_53"
-            },
-            {
-              "label": "Headache",
-              "canonical_id": "HP:0002315"
-            }
-          ]
+          "evidence_id": "E_53",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "hedache",
+          "license_tier": "unrestricted"
+        },
+        {
+          "evidence_id": "E_148",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "nausia",
+          "license_tier": "research_only"
         }
       ],
-      "committable_updates": [],
       "safety_escalation": false,
       "safety_warnings": []
     },
@@ -1385,17 +1018,7 @@
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "FREE_TEXT_OBSERVATIONS",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
+      "answer_parse": null,
       "clarifications": [],
       "committable_updates": [
         {
@@ -1421,15 +1044,15 @@
       "input_text": "I don't know.",
       "observations": [],
       "answer_parse": {
-        "parsed_type": "BINARY",
-        "presence_status": "ABSENT",
+        "parsed_type": "UNKNOWN",
+        "presence_status": "UNKNOWN",
         "value": null,
         "normalized_units": null,
         "is_correction": false,
-        "is_ambiguous": false,
+        "is_ambiguous": true,
         "clarification_prompt": null,
         "additional_observations_present": false,
-        "notes": null
+        "notes": "Uncertain / unknown answer."
       },
       "clarifications": [],
       "committable_updates": [],
@@ -1486,8 +1109,8 @@
             52
           ],
           "type": "SYMPTOM",
-          "canonical_id": "22253000",
-          "canonical_name": "Pain",
+          "canonical_id": "E_53",
+          "canonical_name": "Do you have pain somewhere, related to your reason for consulting?",
           "assertion": "UNCERTAIN",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
@@ -1497,17 +1120,7 @@
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "UNKNOWN",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": true,
-        "clarification_prompt": null,
-        "additional_observations_present": false,
-        "notes": "Uncertain / unknown answer."
-      },
+      "answer_parse": null,
       "clarifications": [
         {
           "clarification_id": "clar_chest_3",
@@ -1534,20 +1147,20 @@
           "prompt": "'pain' matches multiple medical concepts; please select the closest meaning.",
           "options": [
             {
-              "label": "Pain",
-              "canonical_id": "22253000"
-            },
-            {
-              "label": "pain",
-              "canonical_id": "C0030193"
-            },
-            {
               "label": "Do you have pain somewhere, related to your reason for consulting?",
               "canonical_id": "E_53"
             },
             {
               "label": "Pain",
               "canonical_id": "HP:0012531"
+            },
+            {
+              "label": "Pain",
+              "canonical_id": "MESH:D010146"
+            },
+            {
+              "label": "pain",
+              "canonical_id": "SYMP:0000099"
             }
           ]
         }
@@ -1563,36 +1176,19 @@
       "input_text": "My mother has asthma and I have a cough.",
       "observations": [
         {
-          "text": "mother",
-          "span": [
-            3,
-            9
-          ],
-          "type": "SYMPTOM",
-          "canonical_id": "C0026591",
-          "canonical_name": "mother",
-          "assertion": "PRESENT",
-          "temporality": "CURRENT",
-          "experiencer": "FAMILY_MEMBER",
-          "attributes": {},
-          "mapping_status": "NOT_APPLICABLE",
-          "backend_evidence_id": null,
-          "mapped_value_code": null
-        },
-        {
           "text": "asthma",
           "span": [
             14,
             20
           ],
-          "type": "SYMPTOM",
-          "canonical_id": "195967001",
+          "type": "DISEASE",
+          "canonical_id": "MONDO:0004979",
           "canonical_name": "Asthma",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
           "experiencer": "FAMILY_MEMBER",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
+          "mapping_status": "NOT_APPLICABLE",
           "backend_evidence_id": null,
           "mapped_value_code": null
         },
@@ -1603,106 +1199,55 @@
             39
           ],
           "type": "SYMPTOM",
-          "canonical_id": "49727002",
+          "canonical_id": "HP:0012735",
           "canonical_name": "Cough",
           "assertion": "PRESENT",
           "temporality": "CURRENT",
           "experiencer": "PATIENT",
           "attributes": {},
-          "mapping_status": "CLARIFICATION_REQUIRED",
-          "backend_evidence_id": null,
+          "mapping_status": "SUPPORTED",
+          "backend_evidence_id": "E_201",
           "mapped_value_code": null
         }
       ],
-      "answer_parse": {
-        "parsed_type": "FREE_TEXT_OBSERVATIONS",
-        "presence_status": "UNKNOWN",
-        "value": null,
-        "normalized_units": null,
-        "is_correction": false,
-        "is_ambiguous": false,
-        "clarification_prompt": null,
-        "additional_observations_present": true,
-        "notes": null
-      },
-      "clarifications": [
+      "answer_parse": null,
+      "clarifications": [],
+      "committable_updates": [
         {
-          "clarification_id": "clar_lex_14",
-          "trigger_text": "asthma",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'asthma' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Asthma",
-              "canonical_id": "195967001"
-            },
-            {
-              "label": "asthma",
-              "canonical_id": "C0004096"
-            },
-            {
-              "label": "Asthma",
-              "canonical_id": "HP:0002099"
-            },
-            {
-              "label": "Asthma",
-              "canonical_id": "MONDO:0004979"
-            }
-          ]
-        },
-        {
-          "clarification_id": "clar_lex_34",
-          "trigger_text": "cough",
-          "reason": "MULTI_CONCEPT_ALIAS_5",
-          "prompt": "'cough' matches multiple medical concepts; please select the closest meaning.",
-          "options": [
-            {
-              "label": "Cough",
-              "canonical_id": "49727002"
-            },
-            {
-              "label": "cough",
-              "canonical_id": "C0010200"
-            },
-            {
-              "label": "Do you have a cough?",
-              "canonical_id": "E_201"
-            },
-            {
-              "label": "Cough",
-              "canonical_id": "HP:0012735"
-            }
-          ]
+          "evidence_id": "E_201",
+          "presence_status": "PRESENT",
+          "value": null,
+          "source_observation": "cough",
+          "license_tier": "unrestricted"
         }
       ],
-      "committable_updates": [],
       "safety_escalation": false,
       "safety_warnings": []
     }
   ],
   "performance_security_offline": {
     "index_build_stats": {
-      "build_time_ms": 3797.01,
-      "unrestricted_phrases": 59257,
-      "research_only_phrases": 218882,
-      "unique_concepts_unrestricted": 56146,
-      "unique_concepts_research_only": 83261,
-      "unique_aliases_unrestricted": 54988,
-      "unique_aliases_research_only": 193104,
+      "build_time_ms": 3410.55,
+      "unrestricted_phrases": 59256,
+      "research_only_phrases": 181881,
+      "unique_concepts_unrestricted": 56145,
+      "unique_concepts_research_only": 67770,
+      "unique_aliases_unrestricted": 54987,
+      "unique_aliases_research_only": 158774,
       "ambiguous_surface_entries": 18529,
       "abbreviations_indexed": 923
     },
-    "cold_init_ms": 3815.7,
-    "warm_init_ms": 1.44,
-    "short_text_p50_ms": 3.801,
-    "short_text_p95_ms": 5.41,
-    "short_text_p99_ms": 5.766,
-    "short_text_throughput_rps": 252.48,
-    "long_text_p95_ms": 32.946,
+    "cold_init_ms": 3432.51,
+    "warm_init_ms": 1.39,
+    "short_text_p50_ms": 0.962,
+    "short_text_p95_ms": 1.838,
+    "short_text_p99_ms": 2.131,
+    "short_text_throughput_rps": 944.19,
+    "long_text_p95_ms": 26.267,
     "concurrent_100_queries_ok": 100,
-    "rss_before_mb": 813.05,
-    "rss_after_index_mb": 776.75,
-    "rss_peak_mb": 1034.57,
+    "rss_before_mb": 784.12,
+    "rss_after_index_mb": 740.33,
+    "rss_peak_mb": 972.32,
     "security_fuzz_cases_passed": "6/6",
     "offline_outbound_blocked_attempts": 0
   }

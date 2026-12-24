@@ -8,10 +8,10 @@ from typing import Any
 from nlp.core.schemas import AnswerParseResult
 
 YES_RE = re.compile(r"^\s*(?:yes|yeah|yep|yup|i do|i have|affirmative|definitely|correct)\b", re.IGNORECASE)
-NO_RE = re.compile(r"^\s*(?:no|nope|nah|i don't|i do not|i haven't|negative)\b", re.IGNORECASE)
+NO_RE = re.compile(r"^\s*(?:no|nope|nah|i don't(?!\s+know)|i do not(?!\s+know)|i haven't|negative)\b", re.IGNORECASE)
 SKIP_RE = re.compile(r"\b(?:rather not answer|prefer not to say|skip|pass|no comment|decline)\b", re.IGNORECASE)
 AMBIGUOUS_BINARY_RE = re.compile(r"\b(?:not really|sometimes|occasionally|depends|sort of|kind of|a little bit)\b", re.IGNORECASE)
-UNKNOWN_RE = re.compile(r"\b(?:i don't know|do not know|not sure|unsure|i cannot tell|uncertain)\b", re.IGNORECASE)
+UNKNOWN_RE = re.compile(r"\b(?:i don't know|don't know|do not know|not sure|unsure|i cannot tell|uncertain)\b", re.IGNORECASE)
 CORRECTION_RE = re.compile(r"\b(?:actually|wait|sorry|i meant|correct that|no longer|correction)\b", re.IGNORECASE)
 
 NUM_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}

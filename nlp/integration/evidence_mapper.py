@@ -93,6 +93,18 @@ def map_observation_to_backend(obs: ExtractedObservation, index: LocalTerminolog
         cand_eid, cand_v = SURFACE_TO_DDXPLUS[obs.normalized_text.lower()]
         if cand_eid in index.ddxplus_evidence_questions:
             ev_id, val_code = cand_eid, cand_v
+    elif (obs.canonical_name or "").strip().lower() in SURFACE_TO_DDXPLUS:
+        cand_eid, cand_v = SURFACE_TO_DDXPLUS[(obs.canonical_name or "").strip().lower()]
+        if cand_eid in index.ddxplus_evidence_questions:
+            ev_id, val_code = cand_eid, cand_v
+    else:
+        # Strip leading severity/temporal modifiers ("severe headache" -> "headache")
+        import re as _re
+        base_surf = _re.sub(r"^(?:severe|mild|moderate|acute|chronic|sudden|bad)\s+", "", obs.normalized_text.lower()).strip()
+        if base_surf in SURFACE_TO_DDXPLUS:
+            cand_eid, cand_v = SURFACE_TO_DDXPLUS[base_surf]
+            if cand_eid in index.ddxplus_evidence_questions:
+                ev_id, val_code = cand_eid, cand_v
 
     if ev_id is not None:
         # Verify val_code against actual DDXPlus possible_values if set

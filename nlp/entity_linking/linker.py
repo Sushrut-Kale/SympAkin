@@ -77,7 +77,7 @@ def lexical_combined_score(query: str, alias: str, pref: str) -> float:
     bm = max(bm25_token_overlap_score(query, alias), bm25_token_overlap_score(query, pref))
     fz = max(fuzz.token_sort_ratio(query.lower(), alias.lower()), fuzz.token_sort_ratio(query.lower(), pref.lower())) / 100.0
     exact = 1.0 if query.lower().strip() in (alias.lower().strip(), pref.lower().strip()) else 0.0
-    return round(0.40 * exact + 0.35 * fz + 0.25 * bm, 4)
+    return round(max(exact, 0.60 * fz + 0.40 * bm), 4)
 
 
 def link_and_check_ambiguity(
@@ -107,7 +107,13 @@ def link_and_check_ambiguity(
             license_tier=rec.license_tier,
         ))
 
-    candidates.sort(key=lambda c: (-c.lexical_score, c.canonical_id))
+    candidates.sort(
+        key=lambda c: (
+            -c.lexical_score,
+            0 if c.source == "curated_core" else (1 if c.license_tier == "unrestricted" else 2),
+            c.canonical_id,
+        )
+    )
 
     # 1. Explicit ambiguity rules (polysemous abbreviations, "pressure", "stomach pain", etc.)
     clar: ClarificationRequest | None = None
@@ -152,7 +158,7 @@ def link_and_check_ambiguity(
             options=[{"label": w} for w in span.spelling_fix.competing_candidates],
         )
 
-    if clar is None and q_low in index.ambiguous_surface_set and (not candidates or candidates[0].source != "curated_core"):
+    if clar is None and q_low in index.ambiguous_surface_set and not any(c.source == "curated_core" for c in candidates):
         amb_info = index.ambiguous_surface_set[q_low]
         if int(amb_info["candidate_count"]) >= 3 and len(candidates) >= 2 and (candidates[0].lexical_score - candidates[1].lexical_score) < 0.05:
             amb_reason = f"MULTI_CONCEPT_ALIAS_{amb_info['candidate_count']}"

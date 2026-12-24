@@ -103,10 +103,14 @@ def recognize_entities(
             recs,
             key=lambda r: (
                 0 if r.source_dataset == "curated_core" else (1 if r.license_tier == "unrestricted" else 2),
+                0 if (r.entity_type == "DISEASE" and r.source_dataset in ("disease_ontology", "mondo", "icd10", "ncbi_disease", "mesh")) else 1,
                 -LABEL_PRIORITY.get(r.entity_type, 0),
                 r.canonical_id,
             ),
         )
+        # Skip low-trust CHV-only matches on common scientific terms if longer/higher priority doesn't back it
+        if all(r.source_dataset == "chv" for r in recs_sorted) and len(ntxt[ns:ne]) < 7:
+            continue
         top = recs_sorted[0]
         raw_hits.append(RawEntitySpan(
             norm_start=ns,

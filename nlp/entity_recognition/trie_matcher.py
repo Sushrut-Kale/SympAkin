@@ -23,10 +23,15 @@ NOISE_BLOCKLIST: frozenset[str] = frozenset({
     "cells", "cell", "children", "child", "adult", "adults", "behavior", "drug",
     "drugs", "acid", "aged", "community", "costs", "cost", "youth", "diet", "none",
     "other", "area", "body", "test", "tests", "year", "years", "time", "times",
-    "days", "day", "week", "weeks", "more", "high", "low", "well", "normal",
-    "unknown", "patient", "doctor", "history", "system", "finding", "findings",
+    "days", "day", "week", "weeks", "month", "months", "more", "high", "low", "well", "normal",
+    "unknown", "patient", "patients", "doctor", "history", "system", "finding", "findings",
     "disorder", "disease", "syndrome", "condition", "symptom", "symptoms", "sign",
     "problem", "problems", "issue", "issues", "feeling", "feel", "feels", "felt",
+    "father", "mother", "sister", "brother", "parent", "family", "friend", "son", "daughter",
+    "move", "moving", "moved", "make", "take", "give", "good", "help", "care", "work",
+    "study", "group", "method", "model", "level", "type", "rate", "risk", "value", "effect",
+    "human", "person", "male", "female", "age", "present", "absent", "acute", "chronic",
+    "left", "right", "upper", "lower", "side", "part", "severe", "mild", "moderate",
     "pressure",  # handled explicitly as ambiguous single noun unless paired e.g. "blood pressure"
 })
 
@@ -271,7 +276,8 @@ class LocalTerminologyIndex:
             if 4 <= len(pref) <= 45:
                 _add(pref, ConceptRecord(cid, pref, pref, "ANATOMY", str(r["source_dataset_id"]), str(r["license_tier"])))
 
-        # 5. Consumer Health Terms (CADEC + CHV filtered against generic stopwords)
+        # 5. Consumer Health Terms (CADEC + DDXPlus curated; filter CHV to known symptom/disease targets)
+        valid_clinical_targets: set[str] = set(aliases_unres) | set(aliases_ro)
         if cfg.include_research_only_consumer_terms:
             cons_tbl = pq.read_table(term_dir / "consumer_health_terms.parquet", columns=["consumer_term", "preferred_term", "entity_type", "target_code", "source_dataset_id", "license_tier"])
             for r in cons_tbl.to_pylist():
@@ -281,6 +287,8 @@ class LocalTerminologyIndex:
                 ct = str(r["consumer_term"] or "").strip()
                 pt = str(r["preferred_term"] or "").strip()
                 if len(ct) < 4 or len(ct) > 55 or ct.lower() in NOISE_BLOCKLIST:
+                    continue
+                if src == "chv" and pt.lower() not in valid_clinical_targets and " " not in ct:
                     continue
                 raw_et = str(r["entity_type"] or "SYMPTOM").upper()
                 et = "MEDICATION" if raw_et in ("DRUG", "MEDICATION") else ("DISEASE" if raw_et == "DISEASE" else "SYMPTOM")

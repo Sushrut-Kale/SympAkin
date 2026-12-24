@@ -149,14 +149,23 @@ class MedicalNLPPipeline:
         for o, orig_s, orig_e in norm_shadow:
             o.start, o.end = orig_s, orig_e
 
-        # Structured answer parsing (active_question OR implicit answer parsing / ambiguity check)
-        ans_parse = parse_structured_answer(
-            norm.normalized_text,
-            active_question=active_question,
-            additional_symptom_count=len(observations),
-        )
+        # Structured answer parsing (run when active_question is supplied OR no entity spans exist / correction/skip cue detected)
+        if active_question is not None or not observations:
+            ans_parse = parse_structured_answer(
+                norm.normalized_text,
+                active_question=active_question,
+                additional_symptom_count=len(observations),
+            )
+        else:
+            # Still detect explicit answer corrections or compound Yes/No answers alongside observations
+            ap_probe = parse_structured_answer(
+                norm.normalized_text,
+                active_question=None,
+                additional_symptom_count=len(observations),
+            )
+            ans_parse = ap_probe if ap_probe.parsed_type in ("CORRECTION", "SKIPPED", "MULTIPLE", "AMBIGUOUS_BINARY") else None
         # Attach short standalone duration/pronoun follow-up to single active/recent symptom
-        if recent_symptoms and not observations and ans_parse.parsed_type == "NUMERICAL":
+        if recent_symptoms and not observations and ans_parse is not None and ans_parse.parsed_type == "NUMERICAL":
             if len(recent_symptoms) == 1:
                 warnings.append(f"CONTEXT_DURATION_LINKED_TO_RECENT_SYMPTOM:{recent_symptoms[0]}")
             else:
@@ -170,7 +179,7 @@ class MedicalNLPPipeline:
                     )
                 )
 
-        if ans_parse.clarification_prompt:
+        if ans_parse is not None and ans_parse.clarification_prompt:
             clarifications.append(
                 ClarificationRequest(
                     clarification_id="clar_answer",
