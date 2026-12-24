@@ -53,15 +53,23 @@ def parse_structured_answer(
             additional_observations_present=additional_symptom_count > 0,
         )
 
-    # 3. Correction cue ("Actually, I don't have a fever")
+    # 3. Correction cue ("Actually, I don't have a fever" OR "Actually, I do have a fever")
     is_corr = bool(CORRECTION_RE.search(tl))
-    if is_corr and (re.search(r"\b(?:don't|do not|no|not)\b", tl)):
+    if is_corr and re.search(r"\b(?:don't|do not|no|not|never|no longer)\b", tl):
         return AnswerParseResult(
             parsed_type="CORRECTION",
             presence_status="ABSENT",
             is_correction=True,
             additional_observations_present=additional_symptom_count > 0,
             notes="Patient corrected prior statement to ABSENT.",
+        )
+    if is_corr and re.search(r"\b(?:i do|i have|yes|yeah|present|definitely)\b", tl):
+        return AnswerParseResult(
+            parsed_type="CORRECTION",
+            presence_status="PRESENT",
+            is_correction=True,
+            additional_observations_present=additional_symptom_count > 0,
+            notes="Patient corrected prior statement to PRESENT.",
         )
 
     # 4. Active categorical / multi-choice schema matching against DDXPlus possible_values

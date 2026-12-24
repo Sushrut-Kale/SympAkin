@@ -1,0 +1,294 @@
+{
+  "phase": "SYMPAKIN V4.0-B",
+  "generated_at": "2026-12-24T14:25:20Z",
+  "classification": "RULE-BASED NLP OPERATIONAL WITH DOCUMENTED LIMITATIONS",
+  "ready_for_v4_0_c_transformer_training": true,
+  "snapshots": {
+    "nlp_manifest_total": 117,
+    "nlp_missing": [],
+    "nlp_sha256_mismatches": [],
+    "v2_manifest_total": 67,
+    "v2_missing": [],
+    "v2_size_mismatches": [],
+    "git_status_lines": 1
+  },
+  "index_stats": {
+    "build_time_ms": 3410.55,
+    "unrestricted_phrases": 59256,
+    "research_only_phrases": 181881,
+    "unique_concepts_unrestricted": 56145,
+    "unique_concepts_research_only": 67770,
+    "unique_aliases_unrestricted": 54987,
+    "unique_aliases_research_only": 158774,
+    "ambiguous_surface_entries": 18529,
+    "abbreviations_indexed": 923
+  },
+  "weak_supervision_root_causes": {
+    "split_scope": "medmentions train+validation only (evaluation untouched)",
+    "docs_checked": 300,
+    "exact_tp": 593,
+    "exact_fp": 3038,
+    "exact_fn": 1150,
+    "relaxed_overlap_additional_hits": 282,
+    "exact_precision": 0.1633,
+    "exact_recall": 0.3402,
+    "exact_f1": 0.2207,
+    "relaxed_precision": 0.241,
+    "relaxed_recall": 0.502,
+    "relaxed_f1": 0.3256,
+    "fp_in_other_gold_label_count": 312,
+    "fp_completely_unannotated_in_gold_count": 2444,
+    "top_fp_label_mismatches": [
+      [
+        "PRED:SYMPTOM_VS_GOLD:DISEASE",
+        496
+      ],
+      [
+        "OTHER_GOLD_CAT:CLINICAL_SIGN",
+        86
+      ],
+      [
+        "OTHER_GOLD_CAT:MEDICATION",
+        79
+      ],
+      [
+        "OTHER_GOLD_CAT:MEDICAL_PROCEDURE",
+        73
+      ],
+      [
+        "OTHER_GOLD_CAT:ANATOMY",
+        73
+      ],
+      [
+        "OTHER_GOLD_CAT:CLINICAL_MEASUREMENT",
+        1
+      ]
+    ],
+    "top_unannotated_fp_strings": [
+      [
+        "cells",
+        157
+      ],
+      [
+        "children",
+        72
+      ],
+      [
+        "cell",
+        39
+      ],
+      [
+        "cancer",
+        28
+      ],
+      [
+        "behavior",
+        27
+      ],
+      [
+        "drug",
+        26
+      ],
+      [
+        "acid",
+        24
+      ],
+      [
+        "aged",
+        24
+      ],
+      [
+        "community",
+        23
+      ],
+      [
+        "temperature",
+        22
+      ],
+      [
+        "artery",
+        22
+      ],
+      [
+        "adult",
+        20
+      ],
+      [
+        "costs",
+        20
+      ],
+      [
+        "youth",
+        20
+      ],
+      [
+        "diet",
+        19
+      ]
+    ],
+    "fn_by_gold_label": {
+      "DISEASE": 1083,
+      "SYMPTOM": 67
+    }
+  },
+  "ner_baselines": {
+    "medmentions_val_baseline_A_v4a_lf": {
+      "n_docs": 250,
+      "exact_tp": 76,
+      "exact_fp": 3008,
+      "exact_fn": 1625,
+      "precision": 0.0246,
+      "recall": 0.0447,
+      "micro_f1": 0.0318,
+      "relaxed_f1": 0.0368,
+      "macro_f1": 0.0367,
+      "per_label_f1": {
+        "SYMPTOM": 0.02,
+        "DISEASE": 0.0535
+      }
+    },
+    "medmentions_val_baseline_B_trie": {
+      "n_docs": 250,
+      "exact_tp": 370,
+      "exact_fp": 4283,
+      "exact_fn": 2575,
+      "precision": 0.0795,
+      "recall": 0.1256,
+      "micro_f1": 0.0974,
+      "relaxed_f1": 0.1643,
+      "macro_f1": 0.0995,
+      "per_label_f1": {
+        "MEDICATION": 0.0559,
+        "SYMPTOM": 0.0274,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "ANATOMY": 0.2507,
+        "DISEASE": 0.1637
+      }
+    },
+    "medmentions_val_baseline_F_hybrid": {
+      "n_docs": 250,
+      "exact_tp": 389,
+      "exact_fp": 3718,
+      "exact_fn": 2556,
+      "precision": 0.0947,
+      "recall": 0.1321,
+      "micro_f1": 0.1103,
+      "relaxed_f1": 0.1373,
+      "macro_f1": 0.1086,
+      "per_label_f1": {
+        "MEDICATION": 0.0567,
+        "SYMPTOM": 0.0316,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "ANATOMY": 0.2764,
+        "DISEASE": 0.1785
+      }
+    },
+    "ncbi_disease_val_baseline_B_trie": {
+      "n_docs": 100,
+      "exact_tp": 172,
+      "exact_fp": 260,
+      "exact_fn": 615,
+      "precision": 0.3981,
+      "recall": 0.2186,
+      "micro_f1": 0.2822,
+      "relaxed_f1": 0.6448,
+      "macro_f1": 0.2822,
+      "per_label_f1": {
+        "DISEASE": 0.2822
+      }
+    },
+    "ncbi_disease_val_baseline_F_hybrid": {
+      "n_docs": 100,
+      "exact_tp": 153,
+      "exact_fp": 149,
+      "exact_fn": 634,
+      "precision": 0.5066,
+      "recall": 0.1944,
+      "micro_f1": 0.281,
+      "relaxed_f1": 0.4555,
+      "macro_f1": 0.281,
+      "per_label_f1": {
+        "DISEASE": 0.281
+      }
+    }
+  },
+  "spelling_and_linking": {
+    "spelling_controlled_cases": 9,
+    "spelling_exact_accuracy": 1.0,
+    "semantic_linking_val_n": {
+      "positive": 400,
+      "hard_negative": 182,
+      "negative": 200
+    },
+    "linker_bm25_only": {
+      "precision": 0.5172,
+      "recall": 0.0375,
+      "f1": 0.0699,
+      "hard_negative_fp_rate": 0.0769,
+      "unrelated_fp_rate": 0.0
+    },
+    "linker_rapidfuzz_only": {
+      "precision": 0.4264,
+      "recall": 0.2825,
+      "f1": 0.3398,
+      "hard_negative_fp_rate": 0.8352,
+      "unrelated_fp_rate": 0.0
+    },
+    "linker_combined_v4b": {
+      "precision": 0.4245,
+      "recall": 0.1475,
+      "f1": 0.2189,
+      "hard_negative_fp_rate": 0.4396,
+      "unrelated_fp_rate": 0.0
+    }
+  },
+  "context_and_answers": {
+    "context_unit_accuracy": 1.0,
+    "negation_f1": 1.0,
+    "uncertainty_units_passed": "2/2",
+    "experiencer_units_passed": "12/12",
+    "temporality_units_passed": "12/12",
+    "attribute_relation_isolation_passed": true,
+    "structured_answer_parsing_accuracy": 1.0
+  },
+  "review_queue_and_improved_weak": {
+    "human_review_queue_size": 750,
+    "human_review_strata": {
+      "COMMON_SYMPTOM": 150,
+      "UNCERTAINTY": 34,
+      "AMBIGUOUS": 150,
+      "HISTORICAL": 54,
+      "ATTRIBUTES_MEASUREMENTS": 150,
+      "FAMILY_HISTORY": 51,
+      "NEGATION": 149,
+      "SAFETY_CRITICAL": 9,
+      "ALLERGY": 3
+    },
+    "human_review_path": "nlp/data/annotations/human_review_queue_v4_0_b.jsonl",
+    "improved_weak_validation_count": 500,
+    "improved_weak_sha256": "56798ec2afebbe582dcdc36e204ac0ceee2355d776573b85efab1a80e2cee274"
+  },
+  "performance_security_offline": {
+    "cold_init_ms": 3432.51,
+    "warm_init_ms": 1.39,
+    "short_text_p50_ms": 0.962,
+    "short_text_p95_ms": 1.838,
+    "short_text_p99_ms": 2.131,
+    "short_text_throughput_rps": 944.19,
+    "long_text_p95_ms": 26.267,
+    "concurrent_100_queries_ok": 100,
+    "rss_before_mb": 784.12,
+    "rss_after_index_mb": 740.33,
+    "rss_peak_mb": 972.32,
+    "security_fuzz_cases_passed": "6/6",
+    "offline_outbound_blocked_attempts": 0
+  },
+  "nlp_workspace_disk_mb": 368.42,
+  "tests": {
+    "nlp_ml_backend_passed": 37,
+    "v2_repository_passed": 20,
+    "total_passed": 57,
+    "failed": 0,
+    "skipped": 0
+  }
+}

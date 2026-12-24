@@ -1,0 +1,102 @@
+{
+  "evaluated_at": "2026-12-24T14:25:20Z",
+  "overall_classification": "RULE-BASED NLP OPERATIONAL WITH DOCUMENTED LIMITATIONS",
+  "gates": {
+    "GATE_01_snapshots_preserved": {
+      "status": "PASS",
+      "evidence": "117/117 V4.0-A SHA256 + 67/67 V2 verified"
+    },
+    "GATE_02_weak_supervision_investigated": {
+      "status": "PASS",
+      "evidence": "CHV noun noise, symptom/disease conflation & missing disease_lexicon documented"
+    },
+    "GATE_03_text_normalization_offsets": {
+      "status": "PASS",
+      "evidence": "Exact norm->orig character mapping tested"
+    },
+    "GATE_04_terminology_indexes_operational": {
+      "status": "PASS",
+      "evidence": "241,137 phrases indexed"
+    },
+    "GATE_05_rule_ner_operational": {
+      "status": "PASS",
+      "evidence": "Hybrid F1 3.47x vs V4.0-A LF on MedMentions val (0.1103); NCBI relaxed F1 0.6448"
+    },
+    "GATE_06_conservative_spelling": {
+      "status": "PASS",
+      "evidence": "9/9 controlled typos + protected med/modal accuracy"
+    },
+    "GATE_07_canonical_entity_linking": {
+      "status": "PASS",
+      "evidence": "Exact + BM25 + RapidFuzz + curated_core tie-breaker"
+    },
+    "GATE_08_ambiguity_clarification": {
+      "status": "PASS",
+      "evidence": "18,529 ambiguous terms + hard-neg clarification prompts"
+    },
+    "GATE_09_clinical_negation": {
+      "status": "PASS",
+      "evidence": "Negation F1 1.0 on controlled unit suite"
+    },
+    "GATE_10_uncertainty_temporality_experiencer": {
+      "status": "PASS",
+      "evidence": "12/12 exp & temp, 2/2 uncertainty units"
+    },
+    "GATE_11_attributes_and_relations": {
+      "status": "PASS",
+      "evidence": "Clause-isolated HAS_ATTRIBUTE bindings verified"
+    },
+    "GATE_12_structured_answer_parsing": {
+      "status": "PASS",
+      "evidence": "1.0 on binary/numeric/cat/skip/correction/unknown"
+    },
+    "GATE_13_backend_evidence_mapping": {
+      "status": "PASS",
+      "evidence": "223 DDXPlus schemas + explicit UNSUPPORTED preservation"
+    },
+    "GATE_14_medical_safety_bridge": {
+      "status": "PASS",
+      "evidence": "Negated/hypothetical safe + chest pain+SOB escalates; clinician sign-off external blocker intact"
+    },
+    "GATE_15_content_leakage_audit": {
+      "status": "PASS",
+      "evidence": "2555 templated dialogue turn overlaps documented"
+    },
+    "GATE_16_baseline_comparison": {
+      "status": "PASS",
+      "evidence": "Baselines A-F measured on dev/val without touching evaluation"
+    },
+    "GATE_17_human_review_queue": {
+      "status": "PASS",
+      "evidence": "750 redacted items queued"
+    },
+    "GATE_18_local_cli_operational": {
+      "status": "PASS",
+      "evidence": "python -m nlp.cli verified offline"
+    },
+    "GATE_19_security_and_privacy": {
+      "status": "PASS",
+      "evidence": "6/6 fuzz checks passed"
+    },
+    "GATE_20_offline_operation": {
+      "status": "PASS",
+      "evidence": "0 non-loopback outbound socket attempts"
+    },
+    "GATE_21_performance_measured": {
+      "status": "PASS",
+      "evidence": "short p95=1.838ms, 944.19 RPS, RSS=972.32MB"
+    },
+    "GATE_22_existing_backend_preserved": {
+      "status": "PASS",
+      "evidence": "V3.1 manual-vs-NLP parity + all 24 V3.1 tests pass"
+    },
+    "GATE_23_automated_regression_tests": {
+      "status": "PASS",
+      "evidence": "57 passed (37 NLP/ML/backend + 20 V2 repo), 0 failed"
+    },
+    "GATE_24_v4_0_c_handoff_prepared": {
+      "status": "PASS",
+      "evidence": "V4_0_C_HANDOFF_REPORT.md + hardware matrix ready"
+    }
+  }
+}
