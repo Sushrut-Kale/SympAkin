@@ -1,0 +1,177 @@
+{
+  "ddxplus_evidence_schema": {
+    "total_evidence_definitions": 223,
+    "by_data_type": {
+      "B": 208,
+      "M": 5,
+      "C": 10
+    },
+    "by_is_antecedent": {
+      "False": 110,
+      "True": 113
+    },
+    "default_zero_count": 214
+  },
+  "patient_evidence_totals_by_presence_status": {
+    "PRESENT": 27264219,
+    "ABSENT": 264071,
+    "UNKNOWN": 221,
+    "UNCERTAIN": 7865
+  },
+  "patient_evidence_by_tier_dataset_status": {
+    "unrestricted": {
+      "ddxplus": {
+        "PRESENT": 25559788
+      },
+      "phenopacket_store": {
+        "ABSENT": 147213,
+        "PRESENT": 105804
+      },
+      "namcs": {
+        "PRESENT": 14526
+      },
+      "nhamcs": {
+        "ABSENT": 3103,
+        "PRESENT": 39576
+      },
+      "nhanes": {
+        "ABSENT": 102383,
+        "PRESENT": 12271,
+        "UNKNOWN": 221
+      }
+    },
+    "research_only": {
+      "mddial": {
+        "ABSENT": 3118,
+        "PRESENT": 1563,
+        "UNCERTAIN": 1500
+      },
+      "mimic_iv_ed_demo": {
+        "PRESENT": 222
+      },
+      "scin": {
+        "PRESENT": 25290
+      }
+    },
+    "unverified_quarantine": {
+      "abhishekgodara_symptoms_to_diseases": {
+        "PRESENT": 1081459
+      },
+      "dxy": {
+        "ABSENT": 262,
+        "PRESENT": 2237
+      },
+      "mz_10": {
+        "ABSENT": 4275,
+        "PRESENT": 23643,
+        "UNCERTAIN": 6365
+      },
+      "mz_4": {
+        "ABSENT": 3717,
+        "PRESENT": 8161
+      },
+      "nlice": {
+        "PRESENT": 389679
+      }
+    }
+  },
+  "kb_excluded_relations_total": 5332,
+  "kb_excluded_by_tier_dataset": {
+    "unrestricted": {
+      "hoom": 749,
+      "orphadata_phenotypes": 738
+    },
+    "research_only": {
+      "hpo_phenotype_hpoa": 733,
+      "primekg": 2386,
+      "monarch_initiative": 726
+    }
+  },
+  "diseases_with_patient_absent_evidence": 1538,
+  "diseases_with_kb_excluded_relations": 1355,
+  "symptoms_with_patient_absent_evidence": 3401,
+  "symptoms_with_kb_excluded_relations": 725,
+  "dataset_presence_semantics": {
+    "ddxplus": {
+      "documented_policy": "Sparse positive/multi-choice encoding with simulator default_value=0 for binary evidences (208/223). Unlisted evidences mean simulator default (typically 0/absent), NOT independently asked/observed real clinical negation; our ETL preserves listed evidences only and never fabricates unlisted rows as patient-reported ABSENT.",
+      "PRESENT": "Explicitly listed evidence code in patient EVIDENCES array (or binary pathology antecedent=1).",
+      "ABSENT": "Not materialized from default_value=0 to prevent synthetic default conflation with observed clinical negation.",
+      "UNKNOWN": "Not explicitly encoded.",
+      "UNCERTAIN": "Not explicitly encoded.",
+      "NOT_ASKED": "Implicit in unmentioned features outside active questioning trajectory.",
+      "NOT_APPLICABLE": "Categorical/multi-choice defaults (V_123 = Nowhere/NA)."
+    },
+    "phenopacket_store": {
+      "documented_policy": "Clinician-curated GA4GH Phenopacket case reports with explicit excluded=true/false boolean.",
+      "PRESENT": "phenotypicFeature with excluded=false (confirmed observed clinical feature).",
+      "ABSENT": "phenotypicFeature with excluded=true (confirmed pertinent negative observation).",
+      "UNKNOWN": "Unobserved feature not recorded in case report.",
+      "UNCERTAIN": "Not applicable unless annotated.",
+      "NOT_ASKED": "Unrecorded features treated as unexamined, never converted to ABSENT.",
+      "NOT_APPLICABLE": "N/A."
+    },
+    "scin": {
+      "documented_policy": "Dermatology survey intake checkboxes where YES=PRESENT and NO=ABSENT when recorded on answered field.",
+      "PRESENT": "Checkbox/dropdown explicitly selected 'YES' by participant.",
+      "ABSENT": "Explicitly marked 'NO' or 0 on answered survey item (e.g. fever/chills question answered No).",
+      "UNKNOWN": "Missing/blank participant response (preserved as UNKNOWN or omitted, never converted to ABSENT).",
+      "UNCERTAIN": "Participant 'Not sure' response where present.",
+      "NOT_ASKED": "Unanswered conditional questions.",
+      "NOT_APPLICABLE": "Sex/age-conditional items skipped."
+    },
+    "mz_4": {
+      "documented_policy": "Real online Chinese medical consultation slots (explicit_inform_slots, implicit_inform_slots) with boolean True/False.",
+      "PRESENT": "Slot explicitly True or '1' (patient volunteered or affirmed upon doctor inquiry).",
+      "ABSENT": "Slot explicitly False or '0' (patient explicitly denied symptom during dialogue).",
+      "UNKNOWN": "Unmentioned symptoms remain absent from slot dictionary (never converted to ABSENT).",
+      "UNCERTAIN": "Slot value '2' (patient unsure).",
+      "NOT_ASKED": "Unqueried symptoms outside implicit_inform_slots.",
+      "NOT_APPLICABLE": "N/A."
+    },
+    "mz_10": {
+      "documented_policy": "Real online consultation corpus with explicit trinary status '1'=Present, '0'=Absent, '2'=Uncertain.",
+      "PRESENT": "exp_sxs / imp_sxs value == '1'.",
+      "ABSENT": "exp_sxs / imp_sxs value == '0' (pertinent negative elicited or volunteered).",
+      "UNKNOWN": "Not in slot dictionary.",
+      "UNCERTAIN": "exp_sxs / imp_sxs value == '2'.",
+      "NOT_ASKED": "Symptoms not queried in dialogue.",
+      "NOT_APPLICABLE": "N/A."
+    },
+    "dxy": {
+      "documented_policy": "Online pediatric consultation dataset with boolean True/False slots.",
+      "PRESENT": "explicit_inform_slots / implicit_inform_slots value == True.",
+      "ABSENT": "explicit_inform_slots / implicit_inform_slots value == False.",
+      "UNKNOWN": "Unrecorded slots.",
+      "UNCERTAIN": "N/A.",
+      "NOT_ASKED": "Unqueried symptoms.",
+      "NOT_APPLICABLE": "N/A."
+    },
+    "mddial": {
+      "documented_policy": "Simulated symptom dialogue parsed from patient Yes/No replies to doctor symptom inquiry turns.",
+      "PRESENT": "Patient turn explicitly affirming ('Yes...').",
+      "ABSENT": "Patient turn explicitly denying ('No...').",
+      "UNKNOWN": "Unasked symptoms or ambiguous turn.",
+      "UNCERTAIN": "Non-binary ambiguous reply.",
+      "NOT_ASKED": "Symptom not queried by doctor agent.",
+      "NOT_APPLICABLE": "N/A."
+    },
+    "nhanes": {
+      "documented_policy": "CDC NHANES MCQ_L questionnaire: 1=Yes -> PRESENT, 2=No -> ABSENT, 7=Refused/9=Don't know -> UNKNOWN, NaN/skip -> omitted.",
+      "PRESENT": "MCQ item response == 1.0.",
+      "ABSENT": "MCQ item response == 2.0.",
+      "UNKNOWN": "MCQ item response in {7.0, 9.0}.",
+      "UNCERTAIN": "Don't know coded as UNKNOWN.",
+      "NOT_ASKED": "Age/sex skip patterns (NaN omitted, never converted to ABSENT).",
+      "NOT_APPLICABLE": "Universe skip patterns."
+    },
+    "binary_matrix_kaggle_datasets": {
+      "documented_policy": "Applies to dhivyeshrk, kaushil268, sibamsamanta07, sympscan, abhishekgodara: binary matrix 0 indicates unmentioned/inactive column in template, NOT confirmed pertinent negative. ETL imports 1s as PRESENT only and drops 0s.",
+      "PRESENT": "Column value == 1 or listed symptom string.",
+      "ABSENT": "0 matrix entries NOT treated as ABSENT.",
+      "UNKNOWN": "Unlisted symptoms treated as unrecorded/unknown.",
+      "UNCERTAIN": "N/A.",
+      "NOT_ASKED": "Binary 0 columns treated as unasked/unmentioned.",
+      "NOT_APPLICABLE": "N/A."
+    }
+  }
+}

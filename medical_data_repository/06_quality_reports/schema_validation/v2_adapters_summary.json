@@ -1,0 +1,130 @@
+{
+  "per_dataset": {
+    "dxy": {
+      "diseases": 5,
+      "symptoms": 41,
+      "relations": 262,
+      "patients": 527,
+      "evidence": 2499,
+      "dialogues": 527
+    },
+    "mz_4": {
+      "diseases": 4,
+      "symptoms": 192,
+      "relations": 936,
+      "patients": 1559,
+      "evidence": 11878
+    },
+    "mz_10": {
+      "patients": 4116,
+      "evidence": 34283
+    },
+    "mddial": {
+      "patients": 1879,
+      "questions": 419,
+      "answers": 7320,
+      "evidence": 5484,
+      "dialogues": 1879
+    },
+    "semigran_45": {
+      "patients": 45,
+      "triage": 45
+    },
+    "postzeun_patient_doctor": {
+      "dialogues": 271
+    },
+    "abhishekgodara_symptoms_to_diseases": {
+      "patients": 192715,
+      "evidence": 1081459,
+      "relations": 2612
+    },
+    "icliniq_10k": {
+      "dialogues": 7321,
+      "questions": 7321,
+      "answers": 7321
+    },
+    "notechat": {
+      "dialogues": 207001
+    },
+    "omi_health_soap": {
+      "dialogues": 10000
+    },
+    "sully_open_clinical": {
+      "dialogues": 2237
+    },
+    "nhamcs": {
+      "patients": 16207,
+      "evidence": 42679,
+      "triage": 10495
+    },
+    "namcs": {
+      "patients": 8250,
+      "evidence": 14526
+    },
+    "nhanes": {
+      "patients": 11744,
+      "evidence": 114875
+    },
+    "openfda_drug_labels": {
+      "risk_factors": 37298
+    },
+    "ncbi_disease": {
+      "diseases": 2134,
+      "mappings": 2134
+    },
+    "medmentions": {
+      "mappings": 66751
+    },
+    "chv": {
+      "mappings": 158515
+    },
+    "icd10": {
+      "diseases": 71704,
+      "mappings": 71704
+    },
+    "icd10_cm": {
+      "mappings": 74719
+    },
+    "disease_ontology": {
+      "diseases": 12468,
+      "mappings": 39616
+    },
+    "ordo": {
+      "diseases": 16280,
+      "mappings": 79153
+    },
+    "hoom": {
+      "relations": 121106
+    },
+    "mesh": {
+      "symptoms": 416,
+      "diseases": 5069,
+      "mappings": 5069
+    },
+    "medlineplus_topics": {
+      "diseases": 1017,
+      "mappings": 928
+    },
+    "medlineplus_genetics": {
+      "diseases": 1307,
+      "mappings": 10533
+    },
+    "pro_ctcae": {
+      "symptoms": 80,
+      "questions": 124
+    }
+  },
+  "table_totals": {
+    "v2_diseases": 109988,
+    "v2_symptoms": 729,
+    "v2_relations": 124916,
+    "v2_patients": 237042,
+    "v2_encounters": 237042,
+    "v2_evidence": 1307683,
+    "v2_questions": 7864,
+    "v2_answers": 14641,
+    "v2_risk_factors": 37298,
+    "v2_triage": 10540,
+    "v2_mappings": 509122
+  }
+}

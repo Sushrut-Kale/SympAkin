@@ -1,0 +1,16 @@
+{
+  "total_diseases_profiled": 153348,
+  "by_research_tier": {
+    "TIER B": 13652,
+    "TIER A": 5281,
+    "TIER C": 132316,
+    "TIER D": 2099
+  },
+  "tier_criteria": {
+    "TIER A": "Controlled probabilistic inference experiments (>=3 conditional P(symptom|disease) values and >=3 distinct associated symptoms from >=1 verified research/unrestricted source).",
+    "TIER B": "Association-based symptom matching experiments (not Tier A; >=3 distinct associated symptoms or >=3 frequency-band annotations).",
+    "TIER C": "Knowledge graph & terminology research only (1-2 symptom relations, risk factors, prevalence, triage link, or resolved standard ontology term without >=3 symptoms).",
+    "TIER D": "Insufficient or unresolved evidence (0 symptom relations and unresolved disease entity or isolated label)."
+  },
+  "output_path": "S:\\SympAkin\\medical_data_repository\\05_integrated\\research_ready_core\\disease_research_eligibility.parquet"
+}

@@ -92,10 +92,10 @@ def main() -> None:
         c2 / "hpo_rare_disease_frequency_bounds_research_only.parquet",
         lambda d: d[d["source_dataset_id"] == "hpo_phenotype_hpoa"],
     )
-    m2["bodhi_clinical_empirical_probs_research_only.parquet"] = filter_parquet_to_file(
+    m2["bodhi_clinical_consensus_likelihoods_research_only.parquet"] = filter_parquet_to_file(
         [INT_DIR / "research_only" / "disease_symptom_relations.parquet"],
-        c2 / "bodhi_clinical_empirical_probs_research_only.parquet",
-        lambda d: d[d["source_dataset_id"].isin(["bodhi_s", "bodhi_m"]) & d["probability_symptom_given_disease"].notna()],
+        c2 / "bodhi_clinical_consensus_likelihoods_research_only.parquet",
+        lambda d: d[d["source_dataset_id"].isin(["bodhi_s", "bodhi_m"])],
     )
     m2["dxy_mz4_online_consult_probs_quarantine.parquet"] = filter_parquet_to_file(
         [INT_DIR / "unverified_quarantine" / "disease_symptom_relations.parquet"],

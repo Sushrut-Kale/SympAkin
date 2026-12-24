@@ -343,23 +343,32 @@ class V2Pipeline:
             if not fp.exists():
                 continue
             obj = json.loads(fp.read_text(encoding="utf-8"))
-            for dlg_key, turns_raw in obj.items():
-                if not isinstance(turns_raw, list) or not turns_raw:
+            for dlg_key, raw_entry in obj.items():
+                if isinstance(raw_entry, dict):
+                    turns_raw = raw_entry.get("dialogs") or []
+                    explicit_diag = clean_text(raw_entry.get("disease_tag"))
+                elif isinstance(raw_entry, list):
+                    turns_raw = raw_entry
+                    explicit_diag = None
+                else:
+                    continue
+                if not turns_raw:
                     continue
                 pid = make_id("pat", "mddial", split_name, dlg_key)
                 eid = make_id("enc", "mddial", split_name, dlg_key)
                 dlg_id = make_id("dlg", "mddial", split_name, dlg_key)
 
-                # Extract final diagnosis from last doctor utterance
+                # Extract final diagnosis from explicit tag or last doctor utterance
                 last_doc = ""
                 for t in reversed(turns_raw):
                     if isinstance(t, dict) and t.get("doctor"):
                         last_doc = str(t["doctor"])
                         break
-                diag = None
-                m = re.search(r"having\s+from\s+(.+?)\.?$", last_doc, flags=re.I)
-                if m:
-                    diag = clean_text(m.group(1))
+                diag = explicit_diag
+                if not diag:
+                    m = re.search(r"having\s+from\s+(.+?)\.?$", last_doc, flags=re.I)
+                    if m:
+                        diag = clean_text(m.group(1))
                 dis_id, _, _ = self.resolve_disease_id(diag) if diag else (None, 0.0, "NONE")
 
                 pat_row = {

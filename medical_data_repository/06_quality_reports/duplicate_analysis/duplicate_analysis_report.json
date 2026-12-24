@@ -1,17 +1,18 @@
 {
-  "documented_lineage_links": 49,
+  "documented_lineage_links": 54,
   "duplicate_groups": {
     "DG_MIMIC_IV": 10,
     "DG_MEDDIALOG": 5,
     "DG_MUZHI": 4,
     "DG_ROLEPLAY_CLINICAL": 3,
+    "DG_FAREZ_MEDITOD": 3,
+    "DG_SYMCAT_KAGGLE_CLONES": 3,
     "DG_SEMIGRAN": 2,
     "DG_COLUMBIA_DSKB": 2,
+    "DG_ITACHI9604": 2,
     "DG_MTS_DIALOG": 2,
-    "DG_FAREZ_MEDITOD": 2,
     "DG_MIMIC_III": 2,
-    "DG_TRIAGESIM": 2,
-    "DG_ITACHI9604": 1
+    "DG_TRIAGESIM": 2
   },
   "empirical_schema_overlap_findings": [
     "sympscan, abhishekgodara_symptoms_to_diseases, and dhivyeshrk_disease_symptom share identical binary symptom matrix schema (diseases, anxiety and nervousness, depression, ...).",

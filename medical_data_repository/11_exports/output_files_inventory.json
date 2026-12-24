@@ -1,5 +1,5 @@
 {
-  "total_files": 116,
+  "total_files": 191,
   "files": [
     {
       "path": "04_standardized\\anatomy\\anatomy_uberon.parquet",
@@ -262,6 +262,83 @@
       ]
     },
     {
+      "path": "04_standardized\\answers\\v2_answers.parquet",
+      "size_bytes": 4824807,
+      "sha256": "d3f9a166bb07e80a959f236bdcdb6006d1fae627cdbc1ecd5e5caa969eeb6606",
+      "format": "parquet",
+      "row_count": 15562,
+      "schema": [
+        {
+          "name": "qa_id",
+          "type": "string"
+        },
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "dialogue_id",
+          "type": "string"
+        },
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "question_order",
+          "type": "int64"
+        },
+        {
+          "name": "original_answer",
+          "type": "string"
+        },
+        {
+          "name": "normalized_answer",
+          "type": "string"
+        },
+        {
+          "name": "answer_status",
+          "type": "string"
+        },
+        {
+          "name": "categorical_value",
+          "type": "string"
+        },
+        {
+          "name": "numerical_value",
+          "type": "double"
+        },
+        {
+          "name": "measurement_unit",
+          "type": "string"
+        },
+        {
+          "name": "selected_options",
+          "type": "string"
+        },
+        {
+          "name": "response_uncertainty",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "annotation_method",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "path": "04_standardized\\dialogues\\clinical_dialogues.jsonl",
       "size_bytes": 802806468,
       "sha256": "a58ffe62c3570326a3cf3f5e3b113faa5f2ab873c742b0d050ccb31650290b96",
@@ -274,6 +351,13 @@
       "sha256": "9fe4fda54c076352d118900fef532293af95176a3eba17bb6e049dc04b9b6f6c",
       "format": "jsonl",
       "row_count": 713806
+    },
+    {
+      "path": "04_standardized\\dialogues\\v2_dialogues.jsonl",
+      "size_bytes": 1049114509,
+      "sha256": "1c83d9087a9ec91dbe94f7797f8173c0154edf579a0677929ae2ecc2b6480491",
+      "format": "jsonl",
+      "row_count": 229471
     },
     {
       "path": "04_standardized\\differential_diagnoses\\clinical_ddx.parquet",
@@ -769,6 +853,143 @@
       ]
     },
     {
+      "path": "04_standardized\\disease_symptom_relations\\v2_relations.parquet",
+      "size_bytes": 3745850,
+      "sha256": "fad4ccc7560f02363897536410f00c46a56d4ae00dca3dc3c1f08c64793128c1",
+      "format": "parquet",
+      "row_count": 124916,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "path": "04_standardized\\diseases\\kb_diseases.parquet",
       "size_bytes": 1614455,
       "sha256": "4b107bb769430c93174931bcb2c02e1597291b0a25feb6e2295965ffea4b2557",
@@ -871,6 +1092,103 @@
       "sha256": "df7b437f295fdbf83113d826bddf87a6114ad343320ee9c14924852a9f7f4594",
       "format": "parquet",
       "row_count": 15882,
+      "schema": [
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "canonical_name",
+          "type": "string"
+        },
+        {
+          "name": "original_name",
+          "type": "string"
+        },
+        {
+          "name": "synonyms",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "disease_category",
+          "type": "string"
+        },
+        {
+          "name": "disease_subcategory",
+          "type": "string"
+        },
+        {
+          "name": "affected_body_system",
+          "type": "string"
+        },
+        {
+          "name": "ICD10_code",
+          "type": "string"
+        },
+        {
+          "name": "ICD11_code",
+          "type": "string"
+        },
+        {
+          "name": "SNOMED_CT_code",
+          "type": "string"
+        },
+        {
+          "name": "UMLS_CUI",
+          "type": "string"
+        },
+        {
+          "name": "MONDO_id",
+          "type": "string"
+        },
+        {
+          "name": "DOID",
+          "type": "string"
+        },
+        {
+          "name": "ORPHA_code",
+          "type": "string"
+        },
+        {
+          "name": "acute_or_chronic",
+          "type": "string"
+        },
+        {
+          "name": "severity_information",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "mapping_method",
+          "type": "string"
+        },
+        {
+          "name": "validation_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "04_standardized\\diseases\\v2_diseases.parquet",
+      "size_bytes": 7142609,
+      "sha256": "354640b577474e4b7808b35c1ed8767fee26ab52f0c2df68f08fd97382fc487a",
+      "format": "parquet",
+      "row_count": 109988,
       "schema": [
         {
           "name": "disease_id",
@@ -1186,6 +1504,115 @@
       "sha256": "8c51c32b145f9bc1cbfd3fc3eee9f6fb1a141f179a43256f5d3e81b1acdb7400",
       "format": "parquet",
       "row_count": 119500,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "04_standardized\\encounters\\v2_encounters.parquet",
+      "size_bytes": 10234808,
+      "sha256": "4a64d92d0929c11b66ee4410282ffb0da2bc65a8f5814742d1ad3152b087311b",
+      "format": "parquet",
+      "row_count": 237277,
       "schema": [
         {
           "name": "patient_id",
@@ -1661,6 +2088,67 @@
       "format": "json"
     },
     {
+      "path": "04_standardized\\medical_terminology\\v2_mappings.parquet",
+      "size_bytes": 26191128,
+      "sha256": "a878b72d4abdc4713e4014ec01b201b5e1d62303e1a651d4543048ad11f838d5",
+      "format": "parquet",
+      "row_count": 509122,
+      "schema": [
+        {
+          "name": "mapping_id",
+          "type": "string"
+        },
+        {
+          "name": "entity_type",
+          "type": "string"
+        },
+        {
+          "name": "original_term",
+          "type": "string"
+        },
+        {
+          "name": "normalized_term",
+          "type": "string"
+        },
+        {
+          "name": "source_vocabulary",
+          "type": "string"
+        },
+        {
+          "name": "source_code",
+          "type": "string"
+        },
+        {
+          "name": "target_vocabulary",
+          "type": "string"
+        },
+        {
+          "name": "target_code",
+          "type": "string"
+        },
+        {
+          "name": "mapping_method",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "mapping_status",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "path": "04_standardized\\patient_evidence\\clinical_evidence.parquet",
       "size_bytes": 6003737,
       "sha256": "587159f695393322648d99f45b859ccf0d579002014c31379161a9f978196b60",
@@ -1860,6 +2348,103 @@
       "sha256": "06d64fcfb3051db8f1cc6e686b363b23db3a195d2258f61d275ca479854a1deb",
       "format": "parquet",
       "row_count": 389679,
+      "schema": [
+        {
+          "name": "evidence_id",
+          "type": "string"
+        },
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "presence_status",
+          "type": "string"
+        },
+        {
+          "name": "severity",
+          "type": "string"
+        },
+        {
+          "name": "severity_scale",
+          "type": "string"
+        },
+        {
+          "name": "duration_value",
+          "type": "double"
+        },
+        {
+          "name": "duration_unit",
+          "type": "string"
+        },
+        {
+          "name": "onset",
+          "type": "string"
+        },
+        {
+          "name": "progression",
+          "type": "string"
+        },
+        {
+          "name": "anatomical_location",
+          "type": "string"
+        },
+        {
+          "name": "pain_character",
+          "type": "string"
+        },
+        {
+          "name": "pain_radiation",
+          "type": "string"
+        },
+        {
+          "name": "aggravating_factors",
+          "type": "string"
+        },
+        {
+          "name": "relieving_factors",
+          "type": "string"
+        },
+        {
+          "name": "associated_symptoms",
+          "type": "string"
+        },
+        {
+          "name": "evidence_source",
+          "type": "string"
+        },
+        {
+          "name": "observation_time",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "04_standardized\\patient_evidence\\v2_evidence.parquet",
+      "size_bytes": 42174139,
+      "sha256": "b906f7bd08b68aa57c8169d75c358117094dcc49c17d2528647214058eecbfde",
+      "format": "parquet",
+      "row_count": 1308380,
       "schema": [
         {
           "name": "evidence_id",
@@ -2175,6 +2760,115 @@
       "sha256": "8c51c32b145f9bc1cbfd3fc3eee9f6fb1a141f179a43256f5d3e81b1acdb7400",
       "format": "parquet",
       "row_count": 119500,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "04_standardized\\patients\\v2_patients.parquet",
+      "size_bytes": 10234808,
+      "sha256": "4a64d92d0929c11b66ee4410282ffb0da2bc65a8f5814742d1ad3152b087311b",
+      "format": "parquet",
+      "row_count": 237277,
       "schema": [
         {
           "name": "patient_id",
@@ -2757,6 +3451,87 @@
       ]
     },
     {
+      "path": "04_standardized\\questions\\v2_questions.parquet",
+      "size_bytes": 4170127,
+      "sha256": "04ebefe75fcdf907653ed37dd9c9f2ae3c94399170f3f71767cb18d474a9cd62",
+      "format": "parquet",
+      "row_count": 7867,
+      "schema": [
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "question_text",
+          "type": "string"
+        },
+        {
+          "name": "original_question_text",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "question_type",
+          "type": "string"
+        },
+        {
+          "name": "target_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "target_evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "target_body_system",
+          "type": "string"
+        },
+        {
+          "name": "answer_type",
+          "type": "string"
+        },
+        {
+          "name": "answer_options",
+          "type": "string"
+        },
+        {
+          "name": "question_category",
+          "type": "string"
+        },
+        {
+          "name": "prerequisite_question_ids",
+          "type": "string"
+        },
+        {
+          "name": "prerequisite_evidence",
+          "type": "string"
+        },
+        {
+          "name": "clinical_context",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "question_origin",
+          "type": "string"
+        },
+        {
+          "name": "validation_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "path": "04_standardized\\record_provenance_kb.parquet",
       "size_bytes": 15126945,
       "sha256": "f0128e0bbaf3f0f936e33e761136041ff8fc248aef1b7344049a8e08d79049cb",
@@ -2884,6 +3659,67 @@
       "sha256": "67b5e97802c609925421bcd34411969cddfc037b9dd6a9f6d186c59c3c01f818",
       "format": "parquet",
       "row_count": 109570,
+      "schema": [
+        {
+          "name": "risk_factor_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "risk_factor_name",
+          "type": "string"
+        },
+        {
+          "name": "risk_factor_type",
+          "type": "string"
+        },
+        {
+          "name": "demographic_group",
+          "type": "string"
+        },
+        {
+          "name": "exposure_definition",
+          "type": "string"
+        },
+        {
+          "name": "relative_risk",
+          "type": "double"
+        },
+        {
+          "name": "odds_ratio",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval",
+          "type": "string"
+        },
+        {
+          "name": "population",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_quality",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "04_standardized\\risk_factors\\v2_risk_factors.parquet",
+      "size_bytes": 7960234,
+      "sha256": "00ba9fec2bf3371ebe372d885b40fb804f1dd8f07033563d0f52a527a5e1503c",
+      "format": "parquet",
+      "row_count": 37298,
       "schema": [
         {
           "name": "risk_factor_id",
@@ -3110,6 +3946,91 @@
       ]
     },
     {
+      "path": "04_standardized\\symptoms\\v2_symptoms.parquet",
+      "size_bytes": 76089,
+      "sha256": "00b87e020a6fb553e58c0907dd742cc4302caa6ad228ed9307e77d31dd4390f7",
+      "format": "parquet",
+      "row_count": 729,
+      "schema": [
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "canonical_name",
+          "type": "string"
+        },
+        {
+          "name": "original_name",
+          "type": "string"
+        },
+        {
+          "name": "synonyms",
+          "type": "string"
+        },
+        {
+          "name": "layperson_description",
+          "type": "string"
+        },
+        {
+          "name": "medical_description",
+          "type": "string"
+        },
+        {
+          "name": "symptom_category",
+          "type": "string"
+        },
+        {
+          "name": "body_system",
+          "type": "string"
+        },
+        {
+          "name": "anatomical_location",
+          "type": "string"
+        },
+        {
+          "name": "HPO_id",
+          "type": "string"
+        },
+        {
+          "name": "SNOMED_CT_code",
+          "type": "string"
+        },
+        {
+          "name": "UMLS_CUI",
+          "type": "string"
+        },
+        {
+          "name": "MeSH_id",
+          "type": "string"
+        },
+        {
+          "name": "severity_scale",
+          "type": "string"
+        },
+        {
+          "name": "duration_type",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "validation_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "path": "04_standardized\\triage\\clinical_triage.parquet",
       "size_bytes": 3303940,
       "sha256": "a5f89e5b368d0569bf52250de7f5041222dcb72546fcf2b29c4863b765ab28a2",
@@ -3232,11 +4153,3803 @@
       ]
     },
     {
-      "path": "05_integrated\\research_only\\clinical_dialogues.jsonl",
-      "size_bytes": 226481056,
-      "sha256": "3af9efb651f397244f1aaa2b4b6fc01b07b74d99d898f1e8525f1f84805f81a0",
+      "path": "04_standardized\\triage\\v2_triage.parquet",
+      "size_bytes": 378144,
+      "sha256": "3d0b72eaaa8722d1f8a3a1cfecc39e356897b5390d2546a0ec42ef60e06839dc",
+      "format": "parquet",
+      "row_count": 10540,
+      "schema": [
+        {
+          "name": "triage_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_combination",
+          "type": "string"
+        },
+        {
+          "name": "original_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "standardized_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "source_guideline",
+          "type": "string"
+        },
+        {
+          "name": "source_version",
+          "type": "string"
+        },
+        {
+          "name": "population_scope",
+          "type": "string"
+        },
+        {
+          "name": "clinical_context",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\adaptive_questioning_research\\adaptive_questioning_bank_summary.json",
+      "size_bytes": 1787,
+      "sha256": "3ad67c26ff3c7dafb3548ab8cf0b56e82334a915fa2ad5202882244a7bc0d476",
+      "format": "json"
+    },
+    {
+      "path": "05_integrated\\adaptive_questioning_research\\excluded_non_patient_facing_questions.parquet",
+      "size_bytes": 46072866,
+      "sha256": "66e6bbefa33ec2a641b8e7f16439ed1ae1d9adec86a23eb64fb5b695d397f311",
+      "format": "parquet",
+      "row_count": 371651,
+      "schema": [
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "original_question",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "original_question_type",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset",
+          "type": "string"
+        },
+        {
+          "name": "original_source_record",
+          "type": "string"
+        },
+        {
+          "name": "question_origin",
+          "type": "string"
+        },
+        {
+          "name": "exclusion_reason",
+          "type": "string"
+        },
+        {
+          "name": "license_tier",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\adaptive_questioning_research\\patient_facing_questions_all_research.parquet",
+      "size_bytes": 2883376,
+      "sha256": "1e0dd8cc9d9ae028745e2280af32be89b256903e9bf78694ceb0bfdb779f2a60",
+      "format": "parquet",
+      "row_count": 33509,
+      "schema": [
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "original_question",
+          "type": "string"
+        },
+        {
+          "name": "normalized_question",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "question_type",
+          "type": "string"
+        },
+        {
+          "name": "target_clinical_evidence",
+          "type": "string"
+        },
+        {
+          "name": "associated_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "answer_type",
+          "type": "string"
+        },
+        {
+          "name": "permitted_answer_options",
+          "type": "string"
+        },
+        {
+          "name": "prerequisite_evidence",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset",
+          "type": "string"
+        },
+        {
+          "name": "original_source_record",
+          "type": "string"
+        },
+        {
+          "name": "clinical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "question_origin",
+          "type": "string"
+        },
+        {
+          "name": "license_tier",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\adaptive_questioning_research\\patient_facing_questions_research_only.parquet",
+      "size_bytes": 1943951,
+      "sha256": "f97ece3c056ee8e980af5088262a0b17371b960a580c6c9f4ab4eb29c542c7d0",
+      "format": "parquet",
+      "row_count": 22825,
+      "schema": [
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "original_question",
+          "type": "string"
+        },
+        {
+          "name": "normalized_question",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "question_type",
+          "type": "string"
+        },
+        {
+          "name": "target_clinical_evidence",
+          "type": "string"
+        },
+        {
+          "name": "associated_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "answer_type",
+          "type": "string"
+        },
+        {
+          "name": "permitted_answer_options",
+          "type": "string"
+        },
+        {
+          "name": "prerequisite_evidence",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset",
+          "type": "string"
+        },
+        {
+          "name": "original_source_record",
+          "type": "string"
+        },
+        {
+          "name": "clinical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "question_origin",
+          "type": "string"
+        },
+        {
+          "name": "license_tier",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\adaptive_questioning_research\\patient_facing_questions_unrestricted.parquet",
+      "size_bytes": 995073,
+      "sha256": "026dc1ad869c389846fb4b6cb9bedf316a60495a08540af86f2996749b2d15d5",
+      "format": "parquet",
+      "row_count": 10684,
+      "schema": [
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "original_question",
+          "type": "string"
+        },
+        {
+          "name": "normalized_question",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "question_type",
+          "type": "string"
+        },
+        {
+          "name": "target_clinical_evidence",
+          "type": "string"
+        },
+        {
+          "name": "associated_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "answer_type",
+          "type": "string"
+        },
+        {
+          "name": "permitted_answer_options",
+          "type": "string"
+        },
+        {
+          "name": "prerequisite_evidence",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset",
+          "type": "string"
+        },
+        {
+          "name": "original_source_record",
+          "type": "string"
+        },
+        {
+          "name": "clinical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "question_origin",
+          "type": "string"
+        },
+        {
+          "name": "license_tier",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\01_adaptive_symptom_questioning\\excluded_non_patient_facing_questions.parquet",
+      "size_bytes": 46072866,
+      "sha256": "66e6bbefa33ec2a641b8e7f16439ed1ae1d9adec86a23eb64fb5b695d397f311",
+      "format": "parquet",
+      "row_count": 371651,
+      "schema": [
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "original_question",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "original_question_type",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset",
+          "type": "string"
+        },
+        {
+          "name": "original_source_record",
+          "type": "string"
+        },
+        {
+          "name": "question_origin",
+          "type": "string"
+        },
+        {
+          "name": "exclusion_reason",
+          "type": "string"
+        },
+        {
+          "name": "license_tier",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\01_adaptive_symptom_questioning\\mddial_answers_research_only.parquet",
+      "size_bytes": 362200,
+      "sha256": "1313a1cc57b11938014e4e6efb811562ee60cc9ba122749f0f21d7e4fc903a49",
+      "format": "parquet",
+      "row_count": 8241,
+      "schema": [
+        {
+          "name": "qa_id",
+          "type": "string"
+        },
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "dialogue_id",
+          "type": "string"
+        },
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "question_order",
+          "type": "int64"
+        },
+        {
+          "name": "original_answer",
+          "type": "string"
+        },
+        {
+          "name": "normalized_answer",
+          "type": "string"
+        },
+        {
+          "name": "answer_status",
+          "type": "string"
+        },
+        {
+          "name": "categorical_value",
+          "type": "string"
+        },
+        {
+          "name": "numerical_value",
+          "type": "double"
+        },
+        {
+          "name": "measurement_unit",
+          "type": "string"
+        },
+        {
+          "name": "selected_options",
+          "type": "string"
+        },
+        {
+          "name": "response_uncertainty",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "annotation_method",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\01_adaptive_symptom_questioning\\patient_facing_questions_research_only.parquet",
+      "size_bytes": 1943951,
+      "sha256": "f97ece3c056ee8e980af5088262a0b17371b960a580c6c9f4ab4eb29c542c7d0",
+      "format": "parquet",
+      "row_count": 22825,
+      "schema": [
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "original_question",
+          "type": "string"
+        },
+        {
+          "name": "normalized_question",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "question_type",
+          "type": "string"
+        },
+        {
+          "name": "target_clinical_evidence",
+          "type": "string"
+        },
+        {
+          "name": "associated_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "answer_type",
+          "type": "string"
+        },
+        {
+          "name": "permitted_answer_options",
+          "type": "string"
+        },
+        {
+          "name": "prerequisite_evidence",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset",
+          "type": "string"
+        },
+        {
+          "name": "original_source_record",
+          "type": "string"
+        },
+        {
+          "name": "clinical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "question_origin",
+          "type": "string"
+        },
+        {
+          "name": "license_tier",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\01_adaptive_symptom_questioning\\patient_facing_questions_unrestricted.parquet",
+      "size_bytes": 995073,
+      "sha256": "026dc1ad869c389846fb4b6cb9bedf316a60495a08540af86f2996749b2d15d5",
+      "format": "parquet",
+      "row_count": 10684,
+      "schema": [
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "original_question",
+          "type": "string"
+        },
+        {
+          "name": "normalized_question",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "question_type",
+          "type": "string"
+        },
+        {
+          "name": "target_clinical_evidence",
+          "type": "string"
+        },
+        {
+          "name": "associated_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "answer_type",
+          "type": "string"
+        },
+        {
+          "name": "permitted_answer_options",
+          "type": "string"
+        },
+        {
+          "name": "prerequisite_evidence",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset",
+          "type": "string"
+        },
+        {
+          "name": "original_source_record",
+          "type": "string"
+        },
+        {
+          "name": "clinical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "question_origin",
+          "type": "string"
+        },
+        {
+          "name": "license_tier",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\02_probabilistic_ddx\\bodhi_clinical_consensus_likelihoods_research_only.parquet",
+      "size_bytes": 438473,
+      "sha256": "33000ad50db69c0bfc2d098448d23fcd5efd151309e5c2f1a8840370e2ce6839",
+      "format": "parquet",
+      "row_count": 10352,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\02_probabilistic_ddx\\ddxplus_synthetic_conditional_probs_unrestricted.parquet",
+      "size_bytes": 50572,
+      "sha256": "f2475ce3086bffcbb1384e4b8e7d734b1b37f0890b0365ddeaa1c4fe8b30dc20",
+      "format": "parquet",
+      "row_count": 888,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\02_probabilistic_ddx\\dxy_mz4_online_consult_probs_quarantine.parquet",
+      "size_bytes": 60463,
+      "sha256": "7e4decb1c342979ad8342dc7d89a37d9af9b1d11464bb4b274299d3db9dfb7fc",
+      "format": "parquet",
+      "row_count": 1198,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\02_probabilistic_ddx\\hpo_rare_disease_frequency_bounds_research_only.parquet",
+      "size_bytes": 10269174,
+      "sha256": "68bebc08c9506453532b154eedea0d33115722f74db964910c928826e55650ba",
+      "format": "parquet",
+      "row_count": 289952,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\02_probabilistic_ddx\\orphadata_hpo_frequency_bounds_unrestricted.parquet",
+      "size_bytes": 6697452,
+      "sha256": "4c810ddad35629afa439ca5bc3d9714b01ad450c7ac8a54a95e70cd6bcd9b0ba",
+      "format": "parquet",
+      "row_count": 238023,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\03_disease_symptom_association\\clinician_curated_research_only.parquet",
+      "size_bytes": 10678523,
+      "sha256": "57c25f755e3051fc6a3c46802d42397ba0dd6cdacc0fc0ab26fdc0e076df17a0",
+      "format": "parquet",
+      "row_count": 300304,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\03_disease_symptom_association\\clinician_curated_unrestricted.parquet",
+      "size_bytes": 6697452,
+      "sha256": "4c810ddad35629afa439ca5bc3d9714b01ad450c7ac8a54a95e70cd6bcd9b0ba",
+      "format": "parquet",
+      "row_count": 238023,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\03_disease_symptom_association\\derived_kg_research_only.parquet",
+      "size_bytes": 16969872,
+      "sha256": "110687a0326390c5a97d2cc447e3f2dd95af6501201803145c54442ca3a5ec61",
+      "format": "parquet",
+      "row_count": 571755,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\03_disease_symptom_association\\literature_mined_research_only.parquet",
+      "size_bytes": 496836,
+      "sha256": "50cd9d3d2cddf53d7a824a0400f66fcc5213aaf94154cc1f6f5a9b330e1f544d",
+      "format": "parquet",
+      "row_count": 14344,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\03_disease_symptom_association\\synthetic_or_unverified_quarantine.parquet",
+      "size_bytes": 460486,
+      "sha256": "8ce36d6641df3435d047cac5e15f4991f4e98f5551361af7a30dc1a7777ce773",
+      "format": "parquet",
+      "row_count": 10938,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\04_medical_terminology_normalization\\research_only_diseases.parquet",
+      "size_bytes": 7610522,
+      "sha256": "3f36fdd1146e0a2b61bd0e9287d5fd069de768bb639c3d45af87e2ced640a5cf",
+      "format": "parquet",
+      "row_count": 124501,
+      "schema": [
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "canonical_name",
+          "type": "string"
+        },
+        {
+          "name": "original_name",
+          "type": "string"
+        },
+        {
+          "name": "synonyms",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "disease_category",
+          "type": "string"
+        },
+        {
+          "name": "disease_subcategory",
+          "type": "string"
+        },
+        {
+          "name": "affected_body_system",
+          "type": "string"
+        },
+        {
+          "name": "ICD10_code",
+          "type": "string"
+        },
+        {
+          "name": "ICD11_code",
+          "type": "string"
+        },
+        {
+          "name": "SNOMED_CT_code",
+          "type": "string"
+        },
+        {
+          "name": "UMLS_CUI",
+          "type": "string"
+        },
+        {
+          "name": "MONDO_id",
+          "type": "string"
+        },
+        {
+          "name": "DOID",
+          "type": "string"
+        },
+        {
+          "name": "ORPHA_code",
+          "type": "string"
+        },
+        {
+          "name": "acute_or_chronic",
+          "type": "string"
+        },
+        {
+          "name": "severity_information",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "mapping_method",
+          "type": "string"
+        },
+        {
+          "name": "validation_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\04_medical_terminology_normalization\\research_only_medical_entity_mappings.parquet",
+      "size_bytes": 18735719,
+      "sha256": "155a5b4652f1f54e67cd578142b7faea1874578d2703dcfa7629dfb496610d49",
+      "format": "parquet",
+      "row_count": 356205,
+      "schema": [
+        {
+          "name": "mapping_id",
+          "type": "string"
+        },
+        {
+          "name": "entity_type",
+          "type": "string"
+        },
+        {
+          "name": "original_term",
+          "type": "string"
+        },
+        {
+          "name": "normalized_term",
+          "type": "string"
+        },
+        {
+          "name": "source_vocabulary",
+          "type": "string"
+        },
+        {
+          "name": "source_code",
+          "type": "string"
+        },
+        {
+          "name": "target_vocabulary",
+          "type": "string"
+        },
+        {
+          "name": "target_code",
+          "type": "string"
+        },
+        {
+          "name": "mapping_method",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "mapping_status",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\04_medical_terminology_normalization\\research_only_symptoms.parquet",
+      "size_bytes": 3973984,
+      "sha256": "2c656293298518dda22d7d91db35db358abd4b43b8c43ed50f8084e108b00c46",
+      "format": "parquet",
+      "row_count": 46074,
+      "schema": [
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "canonical_name",
+          "type": "string"
+        },
+        {
+          "name": "original_name",
+          "type": "string"
+        },
+        {
+          "name": "synonyms",
+          "type": "string"
+        },
+        {
+          "name": "layperson_description",
+          "type": "string"
+        },
+        {
+          "name": "medical_description",
+          "type": "string"
+        },
+        {
+          "name": "symptom_category",
+          "type": "string"
+        },
+        {
+          "name": "body_system",
+          "type": "string"
+        },
+        {
+          "name": "anatomical_location",
+          "type": "string"
+        },
+        {
+          "name": "HPO_id",
+          "type": "string"
+        },
+        {
+          "name": "SNOMED_CT_code",
+          "type": "string"
+        },
+        {
+          "name": "UMLS_CUI",
+          "type": "string"
+        },
+        {
+          "name": "MeSH_id",
+          "type": "string"
+        },
+        {
+          "name": "severity_scale",
+          "type": "string"
+        },
+        {
+          "name": "duration_type",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "validation_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\04_medical_terminology_normalization\\unrestricted_anatomy_uberon.parquet",
+      "size_bytes": 1756862,
+      "sha256": "9b4217ef2dadcb48e1dcf506e2aa10fdc1f6c5f98900977f4476e1fc8dc384f5",
+      "format": "parquet",
+      "row_count": 15047,
+      "schema": [
+        {
+          "name": "anatomy_id",
+          "type": "large_string"
+        },
+        {
+          "name": "canonical_name",
+          "type": "large_string"
+        },
+        {
+          "name": "synonyms",
+          "type": "large_string"
+        },
+        {
+          "name": "definition",
+          "type": "large_string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "large_string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\04_medical_terminology_normalization\\unrestricted_diseases.parquet",
+      "size_bytes": 8880488,
+      "sha256": "a7bd92f45da0f59c40a524e9dfcafc4d625c3caa00bd77d6d343420b41b5e185",
+      "format": "parquet",
+      "row_count": 58233,
+      "schema": [
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "canonical_name",
+          "type": "string"
+        },
+        {
+          "name": "original_name",
+          "type": "string"
+        },
+        {
+          "name": "synonyms",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "disease_category",
+          "type": "string"
+        },
+        {
+          "name": "disease_subcategory",
+          "type": "string"
+        },
+        {
+          "name": "affected_body_system",
+          "type": "string"
+        },
+        {
+          "name": "ICD10_code",
+          "type": "string"
+        },
+        {
+          "name": "ICD11_code",
+          "type": "string"
+        },
+        {
+          "name": "SNOMED_CT_code",
+          "type": "string"
+        },
+        {
+          "name": "UMLS_CUI",
+          "type": "string"
+        },
+        {
+          "name": "MONDO_id",
+          "type": "string"
+        },
+        {
+          "name": "DOID",
+          "type": "string"
+        },
+        {
+          "name": "ORPHA_code",
+          "type": "string"
+        },
+        {
+          "name": "acute_or_chronic",
+          "type": "string"
+        },
+        {
+          "name": "severity_information",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "mapping_method",
+          "type": "string"
+        },
+        {
+          "name": "validation_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\04_medical_terminology_normalization\\unrestricted_medical_entity_mappings.parquet",
+      "size_bytes": 17662810,
+      "sha256": "dbaa8633df39ec9c5a4bf5ca378b115d10ecdda6fee72eceb4660a5bcb43a74c",
+      "format": "parquet",
+      "row_count": 379274,
+      "schema": [
+        {
+          "name": "mapping_id",
+          "type": "string"
+        },
+        {
+          "name": "entity_type",
+          "type": "string"
+        },
+        {
+          "name": "original_term",
+          "type": "string"
+        },
+        {
+          "name": "normalized_term",
+          "type": "string"
+        },
+        {
+          "name": "source_vocabulary",
+          "type": "string"
+        },
+        {
+          "name": "source_code",
+          "type": "string"
+        },
+        {
+          "name": "target_vocabulary",
+          "type": "string"
+        },
+        {
+          "name": "target_code",
+          "type": "string"
+        },
+        {
+          "name": "mapping_method",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "mapping_status",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "reviewer_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\04_medical_terminology_normalization\\unrestricted_symptoms.parquet",
+      "size_bytes": 761982,
+      "sha256": "569b792676a5352c0e4af85ed865f8e7a032d098b80600c2df37fdb40f1da681",
+      "format": "parquet",
+      "row_count": 11452,
+      "schema": [
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "canonical_name",
+          "type": "string"
+        },
+        {
+          "name": "original_name",
+          "type": "string"
+        },
+        {
+          "name": "synonyms",
+          "type": "string"
+        },
+        {
+          "name": "layperson_description",
+          "type": "string"
+        },
+        {
+          "name": "medical_description",
+          "type": "string"
+        },
+        {
+          "name": "symptom_category",
+          "type": "string"
+        },
+        {
+          "name": "body_system",
+          "type": "string"
+        },
+        {
+          "name": "anatomical_location",
+          "type": "string"
+        },
+        {
+          "name": "HPO_id",
+          "type": "string"
+        },
+        {
+          "name": "SNOMED_CT_code",
+          "type": "string"
+        },
+        {
+          "name": "UMLS_CUI",
+          "type": "string"
+        },
+        {
+          "name": "MeSH_id",
+          "type": "string"
+        },
+        {
+          "name": "severity_scale",
+          "type": "string"
+        },
+        {
+          "name": "duration_type",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "validation_status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\05_clinical_dialogue_research\\research_only_derived_dialogues.jsonl",
+      "size_bytes": 6379611,
+      "sha256": "3500a21892c83f25800dba01a93a2f7b47b34b424e5dfc11e4f81c6749e2a461",
       "format": "jsonl",
-      "row_count": 24351
+      "row_count": 2237
+    },
+    {
+      "path": "05_integrated\\research_collections\\05_clinical_dialogue_research\\research_only_real_online_consultation_dialogues.jsonl",
+      "size_bytes": 226355521,
+      "sha256": "cb1ec37285f9e384023e19034f0c7f1238fe9164cee1ca3b8bc64c037c60ae6b",
+      "format": "jsonl",
+      "row_count": 24348
+    },
+    {
+      "path": "05_integrated\\research_collections\\05_clinical_dialogue_research\\research_only_simulated_patient_dialogues.jsonl",
+      "size_bytes": 2547197,
+      "sha256": "1caad9f7539496b47c4a22b13303f3dd8c7b1344b6d63425a938602e023f1638",
+      "format": "jsonl",
+      "row_count": 2117
+    },
+    {
+      "path": "05_integrated\\research_collections\\05_clinical_dialogue_research\\unrestricted_simulated_patient_dialogues.jsonl",
+      "size_bytes": 113792694,
+      "sha256": "39058d1c25a74f8aa941be96bae566b10913f893940d0e64d5e841b267fa419b",
+      "format": "jsonl",
+      "row_count": 13664
+    },
+    {
+      "path": "05_integrated\\research_collections\\05_clinical_dialogue_research\\unverified_quarantine_derived_dialogues.jsonl",
+      "size_bytes": 441971391,
+      "sha256": "45b58e609f77a764c6474dbf312423a99f06b2fe56f34f7699ac3641df9bd80c",
+      "format": "jsonl",
+      "row_count": 40271
+    },
+    {
+      "path": "05_integrated\\research_collections\\05_clinical_dialogue_research\\unverified_quarantine_llm_generated_dialogues.jsonl",
+      "size_bytes": 983646669,
+      "sha256": "7fcf05e1a2d8edceee79600cd61fc3c90f0cbf4c5e3007daf8dceb83ba64e849",
+      "format": "jsonl",
+      "row_count": 212453
+    },
+    {
+      "path": "05_integrated\\research_collections\\05_clinical_dialogue_research\\unverified_quarantine_real_online_consultation_dialogues.jsonl",
+      "size_bytes": 1526172553,
+      "sha256": "6dce8581e939baef0c4813a83bc1a31ff5dfff679cf33277f7e2809513a20224",
+      "format": "jsonl",
+      "row_count": 807572
+    },
+    {
+      "path": "05_integrated\\research_collections\\05_clinical_dialogue_research\\unverified_quarantine_simulated_patient_dialogues.jsonl",
+      "size_bytes": 4745757,
+      "sha256": "ae18d2f5afc04de5bc51ee95645ec5168ceb7b79949979fae93a2cb986cf825e",
+      "format": "jsonl",
+      "row_count": 7154
+    },
+    {
+      "path": "05_integrated\\research_collections\\06_medical_knowledge_graph\\kg_relations_research_only.parquet",
+      "size_bytes": 17390485,
+      "sha256": "0b90a345cd74ec137e42410d648b41e2c1facc35f5413ebe05a66683956edb1a",
+      "format": "parquet",
+      "row_count": 585577,
+      "schema": [
+        {
+          "name": "relation_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "symptom_presence_status",
+          "type": "string"
+        },
+        {
+          "name": "probability_symptom_given_disease",
+          "type": "double"
+        },
+        {
+          "name": "probability_disease_given_symptom",
+          "type": "double"
+        },
+        {
+          "name": "original_probability",
+          "type": "double"
+        },
+        {
+          "name": "probability_type",
+          "type": "string"
+        },
+        {
+          "name": "frequency_category",
+          "type": "string"
+        },
+        {
+          "name": "frequency_lower_bound",
+          "type": "double"
+        },
+        {
+          "name": "frequency_upper_bound",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_positive",
+          "type": "double"
+        },
+        {
+          "name": "likelihood_ratio_negative",
+          "type": "double"
+        },
+        {
+          "name": "numerator",
+          "type": "double"
+        },
+        {
+          "name": "denominator",
+          "type": "double"
+        },
+        {
+          "name": "sample_size",
+          "type": "int64"
+        },
+        {
+          "name": "confidence_interval_lower",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval_upper",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "geographic_region",
+          "type": "string"
+        },
+        {
+          "name": "population_definition",
+          "type": "string"
+        },
+        {
+          "name": "symptom_severity",
+          "type": "string"
+        },
+        {
+          "name": "symptom_duration",
+          "type": "string"
+        },
+        {
+          "name": "symptom_onset",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_type",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "calculation_method",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\06_medical_knowledge_graph\\research_only_risk_factors.parquet",
+      "size_bytes": 3413016,
+      "sha256": "51f70b6830f718508d2eee27e596a804cbdcf456cde95839b0a141aa898d6475",
+      "format": "parquet",
+      "row_count": 163233,
+      "schema": [
+        {
+          "name": "risk_factor_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "risk_factor_name",
+          "type": "string"
+        },
+        {
+          "name": "risk_factor_type",
+          "type": "string"
+        },
+        {
+          "name": "demographic_group",
+          "type": "string"
+        },
+        {
+          "name": "exposure_definition",
+          "type": "string"
+        },
+        {
+          "name": "relative_risk",
+          "type": "double"
+        },
+        {
+          "name": "odds_ratio",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval",
+          "type": "string"
+        },
+        {
+          "name": "population",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_quality",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\06_medical_knowledge_graph\\unrestricted_risk_factors.parquet",
+      "size_bytes": 10326436,
+      "sha256": "34680ff0005f10910b3ac2365a70892797baf8cb93429321fb367c216e5d8713",
+      "format": "parquet",
+      "row_count": 137298,
+      "schema": [
+        {
+          "name": "risk_factor_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "risk_factor_name",
+          "type": "string"
+        },
+        {
+          "name": "risk_factor_type",
+          "type": "string"
+        },
+        {
+          "name": "demographic_group",
+          "type": "string"
+        },
+        {
+          "name": "exposure_definition",
+          "type": "string"
+        },
+        {
+          "name": "relative_risk",
+          "type": "double"
+        },
+        {
+          "name": "odds_ratio",
+          "type": "double"
+        },
+        {
+          "name": "confidence_interval",
+          "type": "string"
+        },
+        {
+          "name": "population",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_quality",
+          "type": "string"
+        },
+        {
+          "name": "provenance_reference",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\07_triage_research\\clinician_authored_semigran45_unrestricted.parquet",
+      "size_bytes": 15343,
+      "sha256": "dcf7a6bd566086c713562feda6e36cfd4e0af320d08267e9e1d1b79497687a97",
+      "format": "parquet",
+      "row_count": 45,
+      "schema": [
+        {
+          "name": "triage_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_combination",
+          "type": "string"
+        },
+        {
+          "name": "original_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "standardized_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "source_guideline",
+          "type": "string"
+        },
+        {
+          "name": "source_version",
+          "type": "string"
+        },
+        {
+          "name": "population_scope",
+          "type": "string"
+        },
+        {
+          "name": "clinical_context",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\07_triage_research\\clinician_curated_kb_ddxplus_unrestricted.parquet",
+      "size_bytes": 11317,
+      "sha256": "0d046e799bd522e033751d0aa5e576cb3565b514ef0ddd556032b3af3305d5e9",
+      "format": "parquet",
+      "row_count": 49,
+      "schema": [
+        {
+          "name": "triage_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_combination",
+          "type": "string"
+        },
+        {
+          "name": "original_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "standardized_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "source_guideline",
+          "type": "string"
+        },
+        {
+          "name": "source_version",
+          "type": "string"
+        },
+        {
+          "name": "population_scope",
+          "type": "string"
+        },
+        {
+          "name": "clinical_context",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\07_triage_research\\real_clinical_ed_mimic_demo_research_only.parquet",
+      "size_bytes": 23453,
+      "sha256": "56578928003d732e11c004882dd141e0bac8882c74ac8e4a8304ba6cd2f42f9b",
+      "format": "parquet",
+      "row_count": 207,
+      "schema": [
+        {
+          "name": "triage_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_combination",
+          "type": "string"
+        },
+        {
+          "name": "original_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "standardized_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "source_guideline",
+          "type": "string"
+        },
+        {
+          "name": "source_version",
+          "type": "string"
+        },
+        {
+          "name": "population_scope",
+          "type": "string"
+        },
+        {
+          "name": "clinical_context",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\07_triage_research\\real_clinical_ed_nhamcs_unrestricted.parquet",
+      "size_bytes": 375343,
+      "sha256": "93a890bd2d18112420ea5f899880038be9b0b5dec1862385e3e23136460ea5f1",
+      "format": "parquet",
+      "row_count": 10495,
+      "schema": [
+        {
+          "name": "triage_id",
+          "type": "string"
+        },
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "evidence_combination",
+          "type": "string"
+        },
+        {
+          "name": "original_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "standardized_triage_label",
+          "type": "string"
+        },
+        {
+          "name": "source_guideline",
+          "type": "string"
+        },
+        {
+          "name": "source_version",
+          "type": "string"
+        },
+        {
+          "name": "population_scope",
+          "type": "string"
+        },
+        {
+          "name": "clinical_context",
+          "type": "string"
+        },
+        {
+          "name": "medical_validation_status",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\08_independent_evaluation_benchmarks\\ddxplus_heldout_test_patients_unrestricted.parquet",
+      "size_bytes": 3023476,
+      "sha256": "a0faf91c6fd91543a10d3b30429090936d3013d6dda9016db8c0b41fdda15dc8",
+      "format": "parquet",
+      "row_count": 134529,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\08_independent_evaluation_benchmarks\\mddial_heldout_test_research_only.parquet",
+      "size_bytes": 28154,
+      "sha256": "848eecb6020992a138672db689494be24643725fb1dbffcf9888de7dba819c6c",
+      "format": "parquet",
+      "row_count": 235,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\08_independent_evaluation_benchmarks\\mimic_iv_ed_demo_eval_research_only.parquet",
+      "size_bytes": 35861,
+      "sha256": "824d992eab77b26b0f2bff135ae51f567a01e2f73fb0f852d9c7baa06dfe2ffe",
+      "format": "parquet",
+      "row_count": 222,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\08_independent_evaluation_benchmarks\\mz10_heldout_test_quarantine.parquet",
+      "size_bytes": 51191,
+      "sha256": "89b6aed46e2fcefb1d6dd0be5b4ebc289a1fa2dfb433c0a26d582dbb90463a06",
+      "format": "parquet",
+      "row_count": 811,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\08_independent_evaluation_benchmarks\\phenopacket_store_clinical_eval_unrestricted.parquet",
+      "size_bytes": 388169,
+      "sha256": "84241ce270ed69508a67c6d90eebefd9367383d346852c6ebaf9eabbed784bda",
+      "format": "parquet",
+      "row_count": 11457,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\08_independent_evaluation_benchmarks\\scin_dermatology_eval_research_only.parquet",
+      "size_bytes": 300308,
+      "sha256": "a1c5fe5e07ff174e60cebb3c5ec528f9b2080381d903cf32be20deac6b38ffdc",
+      "format": "parquet",
+      "row_count": 5033,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\08_independent_evaluation_benchmarks\\semigran_45_vignettes_eval_unrestricted.parquet",
+      "size_bytes": 20952,
+      "sha256": "1bb0cf51350828210a6bf7ef3b86214d624d3bedadac796c7a1856f9276d1b4b",
+      "format": "parquet",
+      "row_count": 45,
+      "schema": [
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "original_patient_id",
+          "type": "string"
+        },
+        {
+          "name": "age",
+          "type": "double"
+        },
+        {
+          "name": "age_group",
+          "type": "string"
+        },
+        {
+          "name": "sex",
+          "type": "string"
+        },
+        {
+          "name": "chief_complaint",
+          "type": "string"
+        },
+        {
+          "name": "initial_symptom_id",
+          "type": "string"
+        },
+        {
+          "name": "medical_history",
+          "type": "string"
+        },
+        {
+          "name": "family_history",
+          "type": "string"
+        },
+        {
+          "name": "medication_history",
+          "type": "string"
+        },
+        {
+          "name": "allergy_history",
+          "type": "string"
+        },
+        {
+          "name": "lifestyle_factors",
+          "type": "string"
+        },
+        {
+          "name": "exposure_history",
+          "type": "string"
+        },
+        {
+          "name": "travel_history",
+          "type": "string"
+        },
+        {
+          "name": "vital_signs",
+          "type": "string"
+        },
+        {
+          "name": "laboratory_results",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_id",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_status",
+          "type": "string"
+        },
+        {
+          "name": "diagnosis_confirmation_method",
+          "type": "string"
+        },
+        {
+          "name": "triage_label",
+          "type": "string"
+        },
+        {
+          "name": "data_origin",
+          "type": "string"
+        },
+        {
+          "name": "original_split",
+          "type": "string"
+        },
+        {
+          "name": "permitted_usage",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_collections\\research_collections_manifest.json",
+      "size_bytes": 2891,
+      "sha256": "1746762d6fa80a40bd04057d14d9f4554b4e0745228365f9c3c6968433e65cc7",
+      "format": "json"
+    },
+    {
+      "path": "05_integrated\\research_only\\clinical_dialogues.jsonl",
+      "size_bytes": 235282329,
+      "sha256": "14db24b6a52b2cceb90a5798c5432f9c1cb2d63f7e843d09604bea06c3982cab",
+      "format": "jsonl",
+      "row_count": 28702
     },
     {
       "path": "05_integrated\\research_only\\differential_diagnoses.parquet",
@@ -3450,10 +8163,10 @@
     },
     {
       "path": "05_integrated\\research_only\\diseases.parquet",
-      "size_bytes": 3304584,
-      "sha256": "7db6b42d4dbce1b724052965ea62285a93892975511e202e7be1e13cfa8913a6",
+      "size_bytes": 7610522,
+      "sha256": "3f36fdd1146e0a2b61bd0e9287d5fd069de768bb639c3d45af87e2ced640a5cf",
       "format": "parquet",
-      "row_count": 36517,
+      "row_count": 124501,
       "schema": [
         {
           "name": "disease_id",
@@ -3547,10 +8260,10 @@
     },
     {
       "path": "05_integrated\\research_only\\encounters.parquet",
-      "size_bytes": 33495224,
-      "sha256": "6a68a6e5bf253c9bceb71a58d094039efa0373929a987a45a228d799f8cd3554",
+      "size_bytes": 32726375,
+      "sha256": "83fcede280190ca51e77917217701517ff200596ffbfca6e0aae671f8bf817d1",
       "format": "parquet",
-      "row_count": 303292,
+      "row_count": 305406,
       "schema": [
         {
           "name": "patient_id",
@@ -3656,10 +8369,10 @@
     },
     {
       "path": "05_integrated\\research_only\\medical_entity_mappings.parquet",
-      "size_bytes": 3075626,
-      "sha256": "5f939b870d5fadae7fcffa9dd341349198b3b414ead5933246c608a9e4980558",
+      "size_bytes": 18735719,
+      "sha256": "155a5b4652f1f54e67cd578142b7faea1874578d2703dcfa7629dfb496610d49",
       "format": "parquet",
-      "row_count": 46833,
+      "row_count": 356205,
       "schema": [
         {
           "name": "mapping_id",
@@ -3717,10 +8430,10 @@
     },
     {
       "path": "05_integrated\\research_only\\patient_evidence.parquet",
-      "size_bytes": 826834,
-      "sha256": "223d5791136634754a36c6044aaabb81471a2d3a5951588619c0a6da140c6319",
+      "size_bytes": 1077619,
+      "sha256": "bb6e85e84b9a0c1a1e2cd268e7dac98be20b98aba15f48c64df9b2d362a96c0c",
       "format": "parquet",
-      "row_count": 25512,
+      "row_count": 31693,
       "schema": [
         {
           "name": "evidence_id",
@@ -3814,10 +8527,10 @@
     },
     {
       "path": "05_integrated\\research_only\\patients.parquet",
-      "size_bytes": 33495224,
-      "sha256": "6a68a6e5bf253c9bceb71a58d094039efa0373929a987a45a228d799f8cd3554",
+      "size_bytes": 32726375,
+      "sha256": "83fcede280190ca51e77917217701517ff200596ffbfca6e0aae671f8bf817d1",
       "format": "parquet",
-      "row_count": 303292,
+      "row_count": 305406,
       "schema": [
         {
           "name": "patient_id",
@@ -3922,11 +8635,88 @@
       ]
     },
     {
-      "path": "05_integrated\\research_only\\questions.parquet",
-      "size_bytes": 16524,
-      "sha256": "7fc983e0d640b2980dcf1f461a4c76b3da86b83bd756a34a78dd92779a040b6a",
+      "path": "05_integrated\\research_only\\question_answers.parquet",
+      "size_bytes": 362200,
+      "sha256": "1313a1cc57b11938014e4e6efb811562ee60cc9ba122749f0f21d7e4fc903a49",
       "format": "parquet",
-      "row_count": 11,
+      "row_count": 8241,
+      "schema": [
+        {
+          "name": "qa_id",
+          "type": "string"
+        },
+        {
+          "name": "patient_id",
+          "type": "string"
+        },
+        {
+          "name": "encounter_id",
+          "type": "string"
+        },
+        {
+          "name": "dialogue_id",
+          "type": "string"
+        },
+        {
+          "name": "question_id",
+          "type": "string"
+        },
+        {
+          "name": "question_order",
+          "type": "int64"
+        },
+        {
+          "name": "original_answer",
+          "type": "string"
+        },
+        {
+          "name": "normalized_answer",
+          "type": "string"
+        },
+        {
+          "name": "answer_status",
+          "type": "string"
+        },
+        {
+          "name": "categorical_value",
+          "type": "string"
+        },
+        {
+          "name": "numerical_value",
+          "type": "double"
+        },
+        {
+          "name": "measurement_unit",
+          "type": "string"
+        },
+        {
+          "name": "selected_options",
+          "type": "string"
+        },
+        {
+          "name": "response_uncertainty",
+          "type": "string"
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "string"
+        },
+        {
+          "name": "source_record_id",
+          "type": "string"
+        },
+        {
+          "name": "annotation_method",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_only\\questions.parquet",
+      "size_bytes": 38343,
+      "sha256": "2a20eb1bb1e7181041278d37b37795162f976f5db8b55caa90c272d912a72af9",
+      "format": "parquet",
+      "row_count": 433,
       "schema": [
         {
           "name": "question_id",
@@ -4004,10 +8794,10 @@
     },
     {
       "path": "05_integrated\\research_only\\record_provenance.parquet",
-      "size_bytes": 15429954,
-      "sha256": "d3e5277148d745b5951999dbb3e37086511a9983fa2b7fec9304307b298f0ff9",
+      "size_bytes": 110110843,
+      "sha256": "72ae62e9da80db8dc468209188630dfa20488176c26afe618f2458d01c68416c",
       "format": "parquet",
-      "row_count": 251531,
+      "row_count": 2396014,
       "schema": [
         {
           "name": "canonical_record_id",
@@ -4344,11 +9134,100 @@
       ]
     },
     {
-      "path": "05_integrated\\research_ready_core\\disease_symptom_relations.parquet",
-      "size_bytes": 32061353,
-      "sha256": "628c42e915b3231288558ad9327fe1ed9e844dac334471a46353bd6cc2e04e92",
+      "path": "05_integrated\\research_ready_core\\disease_research_eligibility.parquet",
+      "size_bytes": 3331413,
+      "sha256": "06370b346681c75c1a155a82c0af036c2e379fa77b96f24bec9431bf4117f8b0",
       "format": "parquet",
-      "row_count": 1004208,
+      "row_count": 153348,
+      "schema": [
+        {
+          "name": "disease_id",
+          "type": "string"
+        },
+        {
+          "name": "canonical_name",
+          "type": "string"
+        },
+        {
+          "name": "number_of_associated_symptoms",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_independent_sources",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_conditional_symptom_probabilities",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_frequency_bands",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_explicit_exclusion_relationships",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_linked_patient_facing_questions",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_patient_cases",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_confirmed_diagnoses",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_synthetic_cases",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_real_clinical_cases",
+          "type": "int64"
+        },
+        {
+          "name": "number_of_relevant_risk_factors",
+          "type": "int64"
+        },
+        {
+          "name": "has_demographic_information",
+          "type": "bool"
+        },
+        {
+          "name": "has_prevalence_information",
+          "type": "bool"
+        },
+        {
+          "name": "has_triage_evidence",
+          "type": "bool"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "double"
+        },
+        {
+          "name": "licensing_eligibility",
+          "type": "string"
+        },
+        {
+          "name": "research_tier",
+          "type": "string"
+        },
+        {
+          "name": "clinical_evidence_limitations",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "05_integrated\\research_ready_core\\disease_symptom_relations.parquet",
+      "size_bytes": 35541260,
+      "sha256": "1296bb40242d017660ab6a874bccfedf0402aa842da75adc24a05a65280e61fb",
+      "format": "parquet",
+      "row_count": 1125314,
       "schema": [
         {
           "name": "relation_id",
@@ -4482,10 +9361,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\diseases.parquet",
-      "size_bytes": 9094735,
-      "sha256": "baa13563e9cf8cccf20d77825ba95d15e566a43a3e04f600e6ae601e2cac4bc1",
+      "size_bytes": 15852493,
+      "sha256": "97afa97bfb8ac4317e742cfc8fdaed825085a6fcbb13f2c7de17ac976cfd3db4",
       "format": "parquet",
-      "row_count": 72755,
+      "row_count": 182734,
       "schema": [
         {
           "name": "disease_id",
@@ -4579,10 +9458,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\patient_evidence.parquet",
-      "size_bytes": 329666831,
-      "sha256": "2695ecdeadd7c07d964f24d77d8860bf5e1b9e7f6be3084d1bd408371b1b2501",
+      "size_bytes": 335687169,
+      "sha256": "656f034e9039a46700a5830c7547073bfd4871163df8fc0bbcc11b18f388b00d",
       "format": "parquet",
-      "row_count": 25838317,
+      "row_count": 26016578,
       "schema": [
         {
           "name": "evidence_id",
@@ -4749,10 +9628,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\question_answers.parquet",
-      "size_bytes": 37332117,
-      "sha256": "7cde1e166eaf1f73bdfbe9facf967355ce90845527459ea238bf92ac8ff16be7",
+      "size_bytes": 37692416,
+      "sha256": "6651f2a81e2da8f335f3f1fddf48a27c730d80fd75100e45adbb37f4bc079f57",
       "format": "parquet",
-      "row_count": 182728,
+      "row_count": 190969,
       "schema": [
         {
           "name": "qa_id",
@@ -4826,10 +9705,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\questions.parquet",
-      "size_bytes": 237298533,
-      "sha256": "d80853a0358ceb31c4a5a9a02f4fa2bb23d672713d49bb73ec3e655abe52d9ce",
+      "size_bytes": 237330870,
+      "sha256": "20bbdffd0f54ac274f1a4802069250460a15bbb15c158adff8d046d710fa1a0e",
       "format": "parquet",
-      "row_count": 282556,
+      "row_count": 283102,
       "schema": [
         {
           "name": "question_id",
@@ -4907,10 +9786,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\record_provenance.parquet",
-      "size_bytes": 15577358,
-      "sha256": "ef539494d9b05cf6f4987b18a2d2b2e1e193b83ebaafcf5a5fbea47fe9062c25",
+      "size_bytes": 1510987205,
+      "sha256": "3b4fc52e67e5e2737d65ad9737798676819615440bd606b3a88344e1699be5a2",
       "format": "parquet",
-      "row_count": 257889,
+      "row_count": 44267405,
       "schema": [
         {
           "name": "canonical_record_id",
@@ -4968,10 +9847,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\risk_factors.parquet",
-      "size_bytes": 5648728,
-      "sha256": "ebf09c5bbaa4a6796e6a553cb76855c8f263bd9844b3ab2114fbd7a99d574411",
+      "size_bytes": 13543661,
+      "sha256": "28ed9cf2a3613b910f542f82fb9bcdc78f42d42c83a47f1cec9914ab743581c2",
       "format": "parquet",
-      "row_count": 263233,
+      "row_count": 300531,
       "schema": [
         {
           "name": "risk_factor_id",
@@ -5029,10 +9908,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\symptoms.parquet",
-      "size_bytes": 4187854,
-      "sha256": "629ca295b1393bb9c27a8e4c17c58748d02a5b08db7bd4516ee7d483b11ea8ae",
+      "size_bytes": 4247848,
+      "sha256": "22c2431466d9c7105267f4f8e102e303c794192f9de1b3855b2dd984be8ca6b1",
       "format": "parquet",
-      "row_count": 57030,
+      "row_count": 57526,
       "schema": [
         {
           "name": "symptom_id",
@@ -5114,10 +9993,10 @@
     },
     {
       "path": "05_integrated\\research_ready_core\\triage_evidence.parquet",
-      "size_bytes": 3339127,
-      "sha256": "69ce25d75402c8947f60e60c40136641a5e44039976820f2262ae476a522e1e0",
+      "size_bytes": 3714410,
+      "sha256": "95f45a9df4c1cd9fdc54363a98aea38258aeee3fbe7242fabaf9bae33112d6b9",
       "format": "parquet",
-      "row_count": 131672,
+      "row_count": 142212,
       "schema": [
         {
           "name": "triage_id",
@@ -5363,10 +10242,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\disease_symptom_relations.parquet",
-      "size_bytes": 3537532,
-      "sha256": "47d73a2ce0bd6f96faf148d251bc7379c651b1e1e828dddbdfa5fd866f983761",
+      "size_bytes": 7139403,
+      "sha256": "8a717a902d7b1d8d0ffb1bf7b521991b52a7c0b5d4e849a96fff88133ce002b8",
       "format": "parquet",
-      "row_count": 117805,
+      "row_count": 238911,
       "schema": [
         {
           "name": "relation_id",
@@ -5500,10 +10379,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\diseases.parquet",
-      "size_bytes": 5953629,
-      "sha256": "c621f55ea9a2234f989fc42bac151ada7d34466135a459afca611d7fbbc02838",
+      "size_bytes": 8880488,
+      "sha256": "a7bd92f45da0f59c40a524e9dfcafc4d625c3caa00bd77d6d343420b41b5e185",
       "format": "parquet",
-      "row_count": 36238,
+      "row_count": 58233,
       "schema": [
         {
           "name": "disease_id",
@@ -5597,10 +10476,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\encounters.parquet",
-      "size_bytes": 28725016,
-      "sha256": "2fc095ed9bdcc2cf20f8d326db86e56f9c11dc0958209f5495e2a7630eed40cd",
+      "size_bytes": 30960306,
+      "sha256": "d48ac3ea1fc52c15c09512fd6f40f57e20beaa860dddb7e0914040d2d27734db",
       "format": "parquet",
-      "row_count": 1308171,
+      "row_count": 1344417,
       "schema": [
         {
           "name": "patient_id",
@@ -5706,10 +10585,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\medical_entity_mappings.parquet",
-      "size_bytes": 6964230,
-      "sha256": "5ba9595d217eee2f6212acd1f6075328a77372723e5c2a8305108824ec431eef",
+      "size_bytes": 17662810,
+      "sha256": "dbaa8633df39ec9c5a4bf5ca378b115d10ecdda6fee72eceb4660a5bcb43a74c",
       "format": "parquet",
-      "row_count": 179524,
+      "row_count": 379274,
       "schema": [
         {
           "name": "mapping_id",
@@ -5767,10 +10646,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\patient_evidence.parquet",
-      "size_bytes": 344989279,
-      "sha256": "b40f091111780b602adb6a07939a6ae87fc26f872128ec315da16731f32ff2dc",
+      "size_bytes": 350851783,
+      "sha256": "92e24a6b343ffb5a99441f050501575696eedc3cd90d37de12a942030e6c7ca6",
       "format": "parquet",
-      "row_count": 25812805,
+      "row_count": 25984885,
       "schema": [
         {
           "name": "evidence_id",
@@ -5864,10 +10743,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\patients.parquet",
-      "size_bytes": 28725016,
-      "sha256": "2fc095ed9bdcc2cf20f8d326db86e56f9c11dc0958209f5495e2a7630eed40cd",
+      "size_bytes": 30960306,
+      "sha256": "d48ac3ea1fc52c15c09512fd6f40f57e20beaa860dddb7e0914040d2d27734db",
       "format": "parquet",
-      "row_count": 1308171,
+      "row_count": 1344417,
       "schema": [
         {
           "name": "patient_id",
@@ -6050,10 +10929,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\questions.parquet",
-      "size_bytes": 237696391,
-      "sha256": "85e50ea4c2e411f9ffd6edd324c088a179fc8abb598aeec1e469c523b0bf544e",
+      "size_bytes": 237710156,
+      "sha256": "801dbcad23bfce68142fa3c0314f614d4d986f6d33679bc81d52f2fb4bb0d93d",
       "format": "parquet",
-      "row_count": 282545,
+      "row_count": 282669,
       "schema": [
         {
           "name": "question_id",
@@ -6131,10 +11010,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\record_provenance.parquet",
-      "size_bytes": 363573,
-      "sha256": "74ed94806de6b542fc0562dbb8a509dbe213a2a4459fe51752835959a23b749a",
+      "size_bytes": 1295295352,
+      "sha256": "50759f8c58db053ed02fe403dad37a7dc8189054b3edce189b9fc08ac2d605e9",
       "format": "parquet",
-      "row_count": 6358,
+      "row_count": 41871391,
       "schema": [
         {
           "name": "canonical_record_id",
@@ -6192,10 +11071,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\risk_factors.parquet",
-      "size_bytes": 2367727,
-      "sha256": "376909f8ec85eb8d9479788c40a6ba2675f28da0bbe4b58fe030ee7935cce598",
+      "size_bytes": 10326436,
+      "sha256": "34680ff0005f10910b3ac2365a70892797baf8cb93429321fb367c216e5d8713",
       "format": "parquet",
-      "row_count": 100000,
+      "row_count": 137298,
       "schema": [
         {
           "name": "risk_factor_id",
@@ -6253,10 +11132,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\symptoms.parquet",
-      "size_bytes": 695670,
-      "sha256": "8829d72f9e540fd84c07f12af653e4b59534055ba94430a41808f984afc81147",
+      "size_bytes": 761982,
+      "sha256": "569b792676a5352c0e4af85ed865f8e7a032d098b80600c2df37fdb40f1da681",
       "format": "parquet",
-      "row_count": 10956,
+      "row_count": 11452,
       "schema": [
         {
           "name": "symptom_id",
@@ -6338,10 +11217,10 @@
     },
     {
       "path": "05_integrated\\unrestricted\\triage_evidence.parquet",
-      "size_bytes": 11317,
-      "sha256": "0d046e799bd522e033751d0aa5e576cb3565b514ef0ddd556032b3af3305d5e9",
+      "size_bytes": 387882,
+      "sha256": "6441927f9a8631cf1dba6581319449cb7b24f860fa92366bc15aa88379d2bcc1",
       "format": "parquet",
-      "row_count": 49,
+      "row_count": 10589,
       "schema": [
         {
           "name": "triage_id",
@@ -6399,17 +11278,17 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\clinical_dialogues.jsonl",
-      "size_bytes": 1916223134,
-      "sha256": "a598e3b5cd6ee8f6240b69d2a4a4952184e2df036f33360c758601c2bf1755bc",
+      "size_bytes": 2956536370,
+      "sha256": "ef44bd491664abb8039324739d8b602ccae589f3c82453b563fb4e35c527ca51",
       "format": "jsonl",
-      "row_count": 842330
+      "row_count": 1067450
     },
     {
       "path": "05_integrated\\unverified_quarantine\\disease_symptom_relations.parquet",
-      "size_bytes": 311292,
-      "sha256": "e6b40deff39778e46f9285082d0992c4f088685a0e1f2711204d5bed5d694e56",
+      "size_bytes": 471831,
+      "sha256": "c0eef9951df31ff491a6b2e36448b47e3ded302913cd69418b8d598e8b8944cc",
       "format": "parquet",
-      "row_count": 7128,
+      "row_count": 10938,
       "schema": [
         {
           "name": "relation_id",
@@ -6543,10 +11422,10 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\diseases.parquet",
-      "size_bytes": 80648,
-      "sha256": "245d64642f69c81c74a8abcd6942efbb9f25d126e376d8d5ba806d4811e3676e",
+      "size_bytes": 84451,
+      "sha256": "269fc206bf18bc9302fbd35a9e28f4fa27e6f1188e46fe98b20085068eef2af3",
       "format": "parquet",
-      "row_count": 768,
+      "row_count": 777,
       "schema": [
         {
           "name": "disease_id",
@@ -6640,10 +11519,10 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\encounters.parquet",
-      "size_bytes": 3590067,
-      "sha256": "51613e48701f56ed1adcc0118eb6e7984bbb6ac8cb7959ffba1ca414118a2a89",
+      "size_bytes": 12041783,
+      "sha256": "89bcf0befe0c569f501b2836bb3c37e3d54ba172a59639a6839d22ce3308a832",
       "format": "parquet",
-      "row_count": 114999,
+      "row_count": 313916,
       "schema": [
         {
           "name": "patient_id",
@@ -6810,10 +11689,10 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\patient_evidence.parquet",
-      "size_bytes": 10823828,
-      "sha256": "54a38fb9fa0fc490742fdf33d8c497a878148e276db052f619d61b3942879c56",
+      "size_bytes": 48840375,
+      "sha256": "a6f3bbfd43d96f13ebfcb6b1a860d172e4c409891afd019f3df1041de15e188c",
       "format": "parquet",
-      "row_count": 389679,
+      "row_count": 1519798,
       "schema": [
         {
           "name": "evidence_id",
@@ -6907,10 +11786,10 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\patients.parquet",
-      "size_bytes": 3590067,
-      "sha256": "51613e48701f56ed1adcc0118eb6e7984bbb6ac8cb7959ffba1ca414118a2a89",
+      "size_bytes": 12041783,
+      "sha256": "89bcf0befe0c569f501b2836bb3c37e3d54ba172a59639a6839d22ce3308a832",
       "format": "parquet",
-      "row_count": 114999,
+      "row_count": 313916,
       "schema": [
         {
           "name": "patient_id",
@@ -7016,10 +11895,10 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\question_answers.parquet",
-      "size_bytes": 4023886,
-      "sha256": "8618bc93d4bc7fc0b6e2205fa8106c801e19c3b0a1d14efca5bf68dfa351ed3a",
+      "size_bytes": 8466238,
+      "sha256": "581627f952046d388c60d630ee200be88db27bd5870237928fb3b6cf40c13924",
       "format": "parquet",
-      "row_count": 78796,
+      "row_count": 86117,
       "schema": [
         {
           "name": "qa_id",
@@ -7093,10 +11972,10 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\questions.parquet",
-      "size_bytes": 10960053,
-      "sha256": "278554c8f515ff9cd8b31a8c702f9060f9c4f1a8f9fb8be66730afb468b74075",
+      "size_bytes": 15098339,
+      "sha256": "62333a5103c49b3bae3add52336d8e62c883ec6291d8d92b8b9110831cba2bf2",
       "format": "parquet",
-      "row_count": 82008,
+      "row_count": 89329,
       "schema": [
         {
           "name": "question_id",
@@ -7174,10 +12053,10 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\record_provenance.parquet",
-      "size_bytes": 15841,
-      "sha256": "a20e5454ce8423929fee25b9930a0b1004920f10ad2742f1a7fe0fe316102aa7",
+      "size_bytes": 147219220,
+      "sha256": "61a48ccfb8f61a4be0058126e703191d9bcf283fdb3c103c9adf6c2c758bf74d",
       "format": "parquet",
-      "row_count": 91,
+      "row_count": 3405649,
       "schema": [
         {
           "name": "canonical_record_id",
@@ -7235,10 +12114,10 @@
     },
     {
       "path": "05_integrated\\unverified_quarantine\\symptoms.parquet",
-      "size_bytes": 68927,
-      "sha256": "d4a7a9340353836ded355c6b92ef3866bcd8d4eb3fa377d23568b146893075bf",
+      "size_bytes": 79183,
+      "sha256": "07e816e09b93cdb092a1df5c7372b91ce735a0640d87673d8e33729286982f55",
       "format": "parquet",
-      "row_count": 1265,
+      "row_count": 1498,
       "schema": [
         {
           "name": "symptom_id",
@@ -7331,6 +12210,12 @@
       "format": "md"
     },
     {
+      "path": "07_documentation\\BENCHMARK_LEAKAGE_REPORT.md",
+      "size_bytes": 1940,
+      "sha256": "8007fc46f46dfcfef75d08dd5eb0c46fc4884ae6f7578c97bc69790580e8638d",
+      "format": "md"
+    },
+    {
       "path": "07_documentation\\DATA_DICTIONARY.md",
       "size_bytes": 2505,
       "sha256": "4003535580ccc44ca34b21c63501d31b8b57f7690570a939c1bcb55da1113984",
@@ -7367,6 +12252,12 @@
       "format": "md"
     },
     {
+      "path": "07_documentation\\DISEASE_RESEARCH_ELIGIBILITY_REPORT.md",
+      "size_bytes": 1166,
+      "sha256": "c1f21dd309b0ef14950d622bab1b7c964acf71bcee19325536065f1945ac6060",
+      "format": "md"
+    },
+    {
       "path": "07_documentation\\DISEASE_SYMPTOM_COVERAGE_REPORT.md",
       "size_bytes": 958,
       "sha256": "88f1b24c0663e6a4417b6a212b8b2c7dee2e7dc835451c64ac0e651640a4eb90",
@@ -7385,9 +12276,27 @@
       "format": "md"
     },
     {
+      "path": "07_documentation\\FINAL_DATASET_COMPLETENESS_V2.md",
+      "size_bytes": 3729,
+      "sha256": "3783f79901781a1f3671461732d6f8fee555ce195b47dcef9b2763483e7cd56c",
+      "format": "md"
+    },
+    {
       "path": "07_documentation\\FINAL_REPOSITORY_SUMMARY.md",
       "size_bytes": 952,
       "sha256": "3862fac33148b004a0ff325b178732312a56119f99cf6c2e0b04cf6a8b3c9522",
+      "format": "md"
+    },
+    {
+      "path": "07_documentation\\FINAL_REPOSITORY_SUMMARY_V2.json",
+      "size_bytes": 10959,
+      "sha256": "2c5d70a9cd814a309c9a2812afddc2db8660cbf3578ef6146688ae8635d11d2c",
+      "format": "json"
+    },
+    {
+      "path": "07_documentation\\FINAL_TEST_REPORT.md",
+      "size_bytes": 2835,
+      "sha256": "0b7507a3937ce65eb9ac5fab94c4fd500f38d7455aa7fee031b2e32dd8d22786",
       "format": "md"
     },
     {
@@ -7409,9 +12318,45 @@
       "format": "md"
     },
     {
+      "path": "07_documentation\\NEGATIVE_EVIDENCE_AUDIT.md",
+      "size_bytes": 1668,
+      "sha256": "4e8faccb71d0b60410db2aad4eed37d4b5cc92e816de923e6663c74553d84847",
+      "format": "md"
+    },
+    {
+      "path": "07_documentation\\NUMERICAL_RECONCILIATION_REPORT.md",
+      "size_bytes": 7167,
+      "sha256": "85c5b7c8ee2f2097216c42d0b64433d30e7780e2d51c3499d2ade89b613fd26c",
+      "format": "md"
+    },
+    {
+      "path": "07_documentation\\PATIENT_FACING_QUESTION_BANK_REPORT.md",
+      "size_bytes": 2302,
+      "sha256": "2761ee857ed066263c38add253e0240988e7760e2c45e806482a67b378adfb9e",
+      "format": "md"
+    },
+    {
+      "path": "07_documentation\\PROBABILISTIC_DATA_READINESS.md",
+      "size_bytes": 3209,
+      "sha256": "bfe2ba3152c5f2b4725897f3b9fba093522debca3413dd41a92cf2ce0227064c",
+      "format": "md"
+    },
+    {
       "path": "07_documentation\\PROBABILITY_AVAILABILITY_REPORT.md",
       "size_bytes": 1063,
       "sha256": "8372138aa40593b5fcf727fbe860359d1dfb8cdf181f7c6b0cd98a842a83d830",
+      "format": "md"
+    },
+    {
+      "path": "07_documentation\\PROVENANCE_COVERAGE_REPORT.md",
+      "size_bytes": 3182,
+      "sha256": "081dbca4bb3f455267e11e4b3296dd1cf51c1674eb0082725dda3b57bd67e89d",
+      "format": "md"
+    },
+    {
+      "path": "07_documentation\\REMAINING_ADAPTERS_REPORT.md",
+      "size_bytes": 3420,
+      "sha256": "1df1c901995a2b1d6ad27f99eaa46e28901a7b2ae3634eefdd0c32c1a316c8d3",
       "format": "md"
     },
     {
@@ -7439,21 +12384,27 @@
       "format": "json"
     },
     {
+      "path": "11_exports\\FINAL_REPOSITORY_SUMMARY_V2.json",
+      "size_bytes": 10959,
+      "sha256": "2c5d70a9cd814a309c9a2812afddc2db8660cbf3578ef6146688ae8635d11d2c",
+      "format": "json"
+    },
+    {
       "path": "11_exports\\integration_summary.json",
-      "size_bytes": 2395,
-      "sha256": "6ef53cada1e8e9386a0dfb1708466ad42297d1dba17517218ba7ffb4b53f8041",
+      "size_bytes": 2407,
+      "sha256": "5842a6b006dbf428c4fb9178ae56420e87e9c69910813b9c6010c426f4e03ab4",
       "format": "json"
     },
     {
       "path": "11_exports\\medical_research_kb.duckdb",
       "size_bytes": 274432,
-      "sha256": "b9f8477d1638514e40ccbb67fa64f0b22fa11b6b236b0aafe12e0f361a64fa6f",
+      "sha256": "c33795fd1b802fe8439821e34a160e4e76a16e2284993a3b2e757b8601e98f94",
       "format": "duckdb"
     },
     {
       "path": "11_exports\\output_files_inventory.json",
       "size_bytes": 175554,
-      "sha256": "cc2f5689024a26e2efed42a47fb2770a6acc1d2276fce304f909aaa305e0a021",
+      "sha256": "9d426b5fc5df9422a6c5189caf6e15a2d9a82d95e2a3d50273b9deb8268fccd3",
       "format": "json"
     }
   ]

@@ -47,4 +47,9 @@ mietic,MIETIC,mimic_iv_ed,DG_MIMIC_IV,NOT_REPORTED
 triagesim,TriageSim,mimic_iv_ed_ext_triagesim,DG_TRIAGESIM,NOT_REPORTED
 hoom,HOOM,orphadata_phenotypes,NULL,NOT_REPORTED
 primekg_plus,PrimeKG-Plus,primekg,NULL,Preprint refresh mentioned in PDF p.9.
-semigran_triage,Semigran triage vignettes,semigran_45,DG_SEMIGRAN,NOT_REPORTED
+semigran_triage,Semigran triage vignettes,semigran_45,DG_SEMIGRAN,Shares the 45 NEJM/BMJ vignettes with semigran_45.
+postzeun_patient_doctor,Postzeun/Patient-Doctor,fareez_osce,DG_FAREZ_MEDITOD,271 OSCE transcripts repackaged from Fareez OSCE interviews (CAR/RES*).
+abhishekgodara_symptoms_to_diseases,Symptoms to Diseases by abhishekgodara,symcat,DG_SYMCAT_KAGGLE_CLONES,Shares identical 377-symptom matrix schema with sympscan and dhivyeshrk.
+dhivyeshrk_disease_symptom,Disease-Symptom Dataset by dhivyeshrk,symcat,DG_SYMCAT_KAGGLE_CLONES,Shares identical 377-symptom matrix schema with abhishekgodara and sympscan.
+sympscan,SympScan,symcat,DG_SYMCAT_KAGGLE_CLONES,Shares identical 377-symptom matrix schema with dhivyeshrk and abhishekgodara.
+sibamsamanta07_disease_symptom,Disease Symptom Prediction and Treatment Dataset by sibamsamanta07,itachi9604_disease_symptom,DG_ITACHI9604,Shares 41-disease Kaggle schema with itachi9604 and kaushil268.

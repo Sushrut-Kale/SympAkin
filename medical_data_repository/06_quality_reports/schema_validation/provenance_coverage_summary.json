@@ -1,0 +1,167 @@
+{
+  "transformation_id": "SYMPAKIN_V2_PROVENANCE_SYNC",
+  "generated_at": "2026-12-18T17:45:27Z",
+  "total_integrated_records": 47673054,
+  "total_provenance_records": 47673054,
+  "coverage_ratio": 1.0,
+  "by_tier": {
+    "unrestricted": {
+      "anatomy_uberon.parquet": {
+        "table_rows": 15047,
+        "provenance_rows": 15047
+      },
+      "differential_diagnoses.parquet": {
+        "table_rows": 11864708,
+        "provenance_rows": 11864708
+      },
+      "disease_prevalence.parquet": {
+        "table_rows": 3099,
+        "provenance_rows": 3099
+      },
+      "disease_symptom_relations.parquet": {
+        "table_rows": 238911,
+        "provenance_rows": 238911
+      },
+      "diseases.parquet": {
+        "table_rows": 58233,
+        "provenance_rows": 58233
+      },
+      "encounters.parquet": {
+        "table_rows": 1344417,
+        "provenance_rows": 1344417
+      },
+      "medical_entity_mappings.parquet": {
+        "table_rows": 379274,
+        "provenance_rows": 379274
+      },
+      "patient_evidence.parquet": {
+        "table_rows": 25984885,
+        "provenance_rows": 25984885
+      },
+      "patients.parquet": {
+        "table_rows": 1344417,
+        "provenance_rows": 1344417
+      },
+      "question_answers.parquet": {
+        "table_rows": 182728,
+        "provenance_rows": 182728
+      },
+      "questions.parquet": {
+        "table_rows": 282669,
+        "provenance_rows": 282669
+      },
+      "risk_factors.parquet": {
+        "table_rows": 137298,
+        "provenance_rows": 137298
+      },
+      "symptoms.parquet": {
+        "table_rows": 11452,
+        "provenance_rows": 11452
+      },
+      "triage_evidence.parquet": {
+        "table_rows": 10589,
+        "provenance_rows": 10589
+      },
+      "clinical_dialogues.jsonl": {
+        "table_rows": 13664,
+        "provenance_rows": 13664
+      }
+    },
+    "research_only": {
+      "differential_diagnoses.parquet": {
+        "table_rows": 8094,
+        "provenance_rows": 8094
+      },
+      "disease_symptom_relations.parquet": {
+        "table_rows": 886403,
+        "provenance_rows": 886403
+      },
+      "diseases.parquet": {
+        "table_rows": 124501,
+        "provenance_rows": 124501
+      },
+      "encounters.parquet": {
+        "table_rows": 305406,
+        "provenance_rows": 305406
+      },
+      "medical_entity_mappings.parquet": {
+        "table_rows": 356205,
+        "provenance_rows": 356205
+      },
+      "patient_evidence.parquet": {
+        "table_rows": 31693,
+        "provenance_rows": 31693
+      },
+      "patients.parquet": {
+        "table_rows": 305406,
+        "provenance_rows": 305406
+      },
+      "question_answers.parquet": {
+        "table_rows": 8241,
+        "provenance_rows": 8241
+      },
+      "questions.parquet": {
+        "table_rows": 433,
+        "provenance_rows": 433
+      },
+      "risk_factors.parquet": {
+        "table_rows": 163233,
+        "provenance_rows": 163233
+      },
+      "symptoms.parquet": {
+        "table_rows": 46074,
+        "provenance_rows": 46074
+      },
+      "triage_evidence.parquet": {
+        "table_rows": 131623,
+        "provenance_rows": 131623
+      },
+      "clinical_dialogues.jsonl": {
+        "table_rows": 28702,
+        "provenance_rows": 28702
+      }
+    },
+    "unverified_quarantine": {
+      "disease_symptom_relations.parquet": {
+        "table_rows": 10938,
+        "provenance_rows": 10938
+      },
+      "diseases.parquet": {
+        "table_rows": 777,
+        "provenance_rows": 777
+      },
+      "encounters.parquet": {
+        "table_rows": 313916,
+        "provenance_rows": 313916
+      },
+      "medical_entity_mappings.parquet": {
+        "table_rows": 1910,
+        "provenance_rows": 1910
+      },
+      "patient_evidence.parquet": {
+        "table_rows": 1519798,
+        "provenance_rows": 1519798
+      },
+      "patients.parquet": {
+        "table_rows": 313916,
+        "provenance_rows": 313916
+      },
+      "question_answers.parquet": {
+        "table_rows": 86117,
+        "provenance_rows": 86117
+      },
+      "questions.parquet": {
+        "table_rows": 89329,
+        "provenance_rows": 89329
+      },
+      "symptoms.parquet": {
+        "table_rows": 1498,
+        "provenance_rows": 1498
+      },
+      "clinical_dialogues.jsonl": {
+        "table_rows": 1067450,
+        "provenance_rows": 1067450
+      }
+    }
+  }
+}

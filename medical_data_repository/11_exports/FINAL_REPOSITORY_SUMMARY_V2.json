@@ -1,0 +1,282 @@
+{
+  "generated_at": "2026-12-18T17:55:30Z",
+  "missing_input_documents": [
+    "Pasted text(1).txt",
+    "Pasted text (2).txt",
+    "Pasted text (3).txt",
+    "Original 6-dataset & 52-entry documents"
+  ],
+  "registry": {
+    "total_mentions": 203,
+    "total_canonical_sources": 147,
+    "download_status_counts": {
+      "DOWNLOADED_AND_VERIFIED": 102,
+      "DUPLICATE_ALIAS": 1,
+      "NOT_A_DOWNLOADABLE_DATASET": 2,
+      "SOURCE_UNAVAILABLE": 4,
+      "CREDENTIALING_REQUIRED": 21,
+      "METADATA_ONLY": 3,
+      "AUTHENTICATION_REQUIRED": 5,
+      "MANUAL_ACTION_REQUIRED": 3,
+      "LICENSE_ACCEPTANCE_REQUIRED": 5,
+      "PARTIALLY_DOWNLOADED": 1
+    },
+    "status_access_pairs": {
+      "('DOWNLOADED_AND_VERIFIED', 'PUBLIC_OPEN')": 102,
+      "('DUPLICATE_ALIAS', 'PUBLIC_OPEN')": 1,
+      "('NOT_A_DOWNLOADABLE_DATASET', 'PUBLIC_OPEN')": 2,
+      "('SOURCE_UNAVAILABLE', 'PUBLIC_OPEN')": 4,
+      "('CREDENTIALING_REQUIRED', 'CREDENTIALED')": 21,
+      "('METADATA_ONLY', 'PUBLIC_OPEN')": 3,
+      "('AUTHENTICATION_REQUIRED', 'REGISTRATION_REQUIRED')": 5,
+      "('MANUAL_ACTION_REQUIRED', 'PUBLIC_OPEN')": 3,
+      "('LICENSE_ACCEPTANCE_REQUIRED', 'LICENSE_REQUIRED')": 5,
+      "('PARTIALLY_DOWNLOADED', 'PUBLIC_OPEN')": 1
+    },
+    "restricted_or_blocked_entries": 44
+  },
+  "physical_audit_summary": {
+    "VERIFIED_MEDICAL_DATA_PRESENT": 95,
+    "ISSUES_FOUND": 8
+  },
+  "standardized_datasets_contributing_rows": 97,
+  "v2_adapters_added_totals": {
+    "v2_diseases": 109988,
+    "v2_symptoms": 729,
+    "v2_relations": 124916,
+    "v2_patients": 237042,
+    "v2_encounters": 237042,
+    "v2_evidence": 1307683,
+    "v2_questions": 7864,
+    "v2_answers": 14641,
+    "v2_risk_factors": 37298,
+    "v2_triage": 10540,
+    "v2_mappings": 509122
+  },
+  "integrated_tier_row_counts": {
+    "unrestricted": {
+      "anatomy_uberon.parquet": 15047,
+      "differential_diagnoses.parquet": 11864708,
+      "disease_prevalence.parquet": 3099,
+      "disease_symptom_relations.parquet": 238911,
+      "diseases.parquet": 58233,
+      "encounters.parquet": 1344417,
+      "medical_entity_mappings.parquet": 379274,
+      "patient_evidence.parquet": 25984885,
+      "patients.parquet": 1344417,
+      "question_answers.parquet": 182728,
+      "questions.parquet": 282669,
+      "record_provenance.parquet": 41871391,
+      "risk_factors.parquet": 137298,
+      "symptoms.parquet": 11452,
+      "triage_evidence.parquet": 10589,
+      "clinical_dialogues.jsonl": 13664
+    },
+    "research_only": {
+      "differential_diagnoses.parquet": 8094,
+      "disease_symptom_relations.parquet": 886403,
+      "diseases.parquet": 124501,
+      "encounters.parquet": 305406,
+      "medical_entity_mappings.parquet": 356205,
+      "patient_evidence.parquet": 31693,
+      "patients.parquet": 305406,
+      "question_answers.parquet": 8241,
+      "questions.parquet": 433,
+      "record_provenance.parquet": 2396014,
+      "risk_factors.parquet": 163233,
+      "symptoms.parquet": 46074,
+      "triage_evidence.parquet": 131623,
+      "clinical_dialogues.jsonl": 28702
+    },
+    "unverified_quarantine": {
+      "disease_symptom_relations.parquet": 10938,
+      "diseases.parquet": 777,
+      "encounters.parquet": 313916,
+      "medical_entity_mappings.parquet": 1910,
+      "patient_evidence.parquet": 1519798,
+      "patients.parquet": 313916,
+      "question_answers.parquet": 86117,
+      "questions.parquet": 89329,
+      "record_provenance.parquet": 3405649,
+      "symptoms.parquet": 1498,
+      "clinical_dialogues.jsonl": 1067450
+    }
+  },
+  "research_ready_core_counts": {
+    "differential_diagnoses.parquet": 11872802,
+    "disease_research_eligibility.parquet": 153348,
+    "disease_symptom_relations.parquet": 1125314,
+    "diseases.parquet": 182734,
+    "patient_evidence.parquet": 26016578,
+    "prevalence.parquet": 3099,
+    "question_answers.parquet": 190969,
+    "questions.parquet": 283102,
+    "record_provenance.parquet": 44267405,
+    "risk_factors.parquet": 300531,
+    "symptoms.parquet": 57526,
+    "triage_evidence.parquet": 142212
+  },
+  "provenance_coverage": {
+    "total_integrated_records": 47673054,
+    "total_provenance_records": 47673054,
+    "coverage_ratio": 1.0
+  },
+  "adaptive_questioning_bank": {
+    "total_patient_facing_questions": 33509,
+    "unrestricted_count": 10684,
+    "research_only_count": 22825,
+    "excluded_non_patient_facing_count": 371651,
+    "by_20_clinical_categories": {
+      "Chief complaint": 461,
+      "Symptom presence": 3456,
+      "Symptom absence": 32,
+      "Symptom location": 200,
+      "Pain severity": 314,
+      "Pain characteristics": 264,
+      "Symptom duration": 2205,
+      "Symptom onset": 628,
+      "Symptom progression": 591,
+      "Associated symptoms": 846,
+      "Medical history": 938,
+      "Family history": 325,
+      "Medication history": 1495,
+      "Allergies": 440,
+      "Risk factors": 1108,
+      "Exposure history": 149,
+      "Travel history": 208,
+      "Emergency warning signs": 111,
+      "Demographics": 332,
+      "Other clinically relevant questions": 19406
+    },
+    "by_source_dataset": {
+      "ddxplus": 223,
+      "pro_ctcae": 124,
+      "mts_dialog": 3270,
+      "aci_bench": 604,
+      "fareez_osce": 6463,
+      "scin": 11,
+      "mddial": 422,
+      "imcs_21": 5804,
+      "meditod": 96,
+      "meddg": 16492
+    },
+    "by_question_origin": {
+      "SOURCE_AUTHORED": 780,
+      "EXTRACTED_CLINICAL_DIALOGUE_TURN": 32729
+    },
+    "by_clinical_validation_status": {
+      "CLINICALLY_VALIDATED_SOURCE_AUTHORED": 358,
+      "CONVERSATION_DERIVED_UNVALIDATED": 32729,
+      "BENCHMARK_DIALOGUE_AUTHORED": 422
+    },
+    "excluded_by_reason": {
+      "MEDICAL_EXAM_QUESTION": 116743,
+      "BIOMEDICAL_LITERATURE_QA": 101000,
+      "MEDICAL_CASE_REASONING_VIGNETTE": 14697,
+      "CONSUMER_MEDICAL_INFORMATION_QUERY": 50718,
+      "MEDICAL_EXAM_STIMULUS_VIGNETTE": 2545,
+      "SYNTHETIC_CASE_NARRATIVE": 74695,
+      "PATIENT_CHIEF_COMPLAINT_NARRATIVE": 2265,
+      "OSCE_CASE_SCENARIO_STEM": 1667,
+      "CONSUMER_MEDICAL_CONSULTATION_NARRATIVE": 7321
+    }
+  },
+  "negative_evidence_audit": {
+    "patient_evidence_presence_counts": {
+      "PRESENT": 27264219,
+      "ABSENT": 264071,
+      "UNKNOWN": 221,
+      "UNCERTAIN": 7865
+    },
+    "kb_excluded_relations_total": 5332,
+    "diseases_with_patient_absent": 1538,
+    "diseases_with_kb_excluded": 1355
+  },
+  "disease_research_eligibility": {
+    "total_diseases_profiled": 153348,
+    "by_research_tier": {
+      "TIER B": 13652,
+      "TIER A": 5281,
+      "TIER C": 132316,
+      "TIER D": 2099
+    },
+    "tier_criteria": {
+      "TIER A": "Controlled probabilistic inference experiments (>=3 conditional P(symptom|disease) values and >=3 distinct associated symptoms from >=1 verified research/unrestricted source).",
+      "TIER B": "Association-based symptom matching experiments (not Tier A; >=3 distinct associated symptoms or >=3 frequency-band annotations).",
+      "TIER C": "Knowledge graph & terminology research only (1-2 symptom relations, risk factors, prevalence, triage link, or resolved standard ontology term without >=3 symptoms).",
+      "TIER D": "Insufficient or unresolved evidence (0 symptom relations and unresolved disease entity or isolated label)."
+    },
+    "output_path": "S:\\SympAkin\\medical_data_repository\\05_integrated\\research_ready_core\\disease_research_eligibility.parquet"
+  },
+  "research_collections": {
+    "01_adaptive_symptom_questioning": {
+      "patient_facing_questions_unrestricted.parquet": 10684,
+      "patient_facing_questions_research_only.parquet": 22825,
+      "excluded_non_patient_facing_questions.parquet": 371651,
+      "mddial_answers_research_only.parquet": 8241
+    },
+    "02_probabilistic_ddx": {
+      "ddxplus_synthetic_conditional_probs_unrestricted.parquet": 888,
+      "orphadata_hpo_frequency_bounds_unrestricted.parquet": 238023,
+      "hpo_rare_disease_frequency_bounds_research_only.parquet": 289952,
+      "bodhi_clinical_consensus_likelihoods_research_only.parquet": 10352,
+      "dxy_mz4_online_consult_probs_quarantine.parquet": 1198
+    },
+    "03_disease_symptom_association": {
+      "clinician_curated_unrestricted.parquet": 238023,
+      "clinician_curated_research_only.parquet": 300304,
+      "literature_mined_research_only.parquet": 14344,
+      "derived_kg_research_only.parquet": 571755,
+      "synthetic_or_unverified_quarantine.parquet": 10938
+    },
+    "04_medical_terminology_normalization": {
+      "unrestricted_diseases.parquet": 58233,
+      "unrestricted_symptoms.parquet": 11452,
+      "unrestricted_medical_entity_mappings.parquet": 379274,
+      "unrestricted_anatomy_uberon.parquet": 15047,
+      "research_only_diseases.parquet": 124501,
+      "research_only_symptoms.parquet": 46074,
+      "research_only_medical_entity_mappings.parquet": 356205
+    },
+    "05_clinical_dialogue_research": {
+      "unrestricted_simulated_patient_dialogues.jsonl": 13664,
+      "research_only_real_online_consultation_dialogues.jsonl": 24348,
+      "research_only_simulated_patient_dialogues.jsonl": 2117,
+      "research_only_derived_dialogues.jsonl": 2237,
+      "unverified_quarantine_real_online_consultation_dialogues.jsonl": 807572,
+      "unverified_quarantine_llm_generated_dialogues.jsonl": 212453,
+      "unverified_quarantine_derived_dialogues.jsonl": 40271,
+      "unverified_quarantine_simulated_patient_dialogues.jsonl": 7154
+    },
+    "06_medical_knowledge_graph": {
+      "kg_relations_research_only.parquet": 585577,
+      "unrestricted_risk_factors.parquet": 137298,
+      "research_only_risk_factors.parquet": 163233
+    },
+    "07_triage_research": {
+      "real_clinical_ed_nhamcs_unrestricted.parquet": 10495,
+      "clinician_authored_semigran45_unrestricted.parquet": 45,
+      "clinician_curated_kb_ddxplus_unrestricted.parquet": 49,
+      "real_clinical_ed_mimic_demo_research_only.parquet": 207
+    },
+    "08_independent_evaluation_benchmarks": {
+      "ddxplus_heldout_test_patients_unrestricted.parquet": 134529,
+      "semigran_45_vignettes_eval_unrestricted.parquet": 45,
+      "phenopacket_store_clinical_eval_unrestricted.parquet": 11457,
+      "mimic_iv_ed_demo_eval_research_only.parquet": 222,
+      "scin_dermatology_eval_research_only.parquet": 5033,
+      "mddial_heldout_test_research_only.parquet": 235,
+      "mz10_heldout_test_quarantine.parquet": 811
+    }
+  },
+  "storage_bytes": {
+    "02_raw": 24673610223,
+    "03_extracted": 27788832423,
+    "04_standardized": 4598359198,
+    "05_integrated": 12135405864,
+    "06_quality_reports": 1133043,
+    "11_exports": 478930
+  },
+  "total_repository_bytes": 69199469896,
+  "total_repository_gib": 64.45
+}

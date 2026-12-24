@@ -1,7 +1,7 @@
 {
   "summary": {
-    "VERIFIED_MEDICAL_DATA_PRESENT": 94,
-    "ISSUES_FOUND": 9
+    "VERIFIED_MEDICAL_DATA_PRESENT": 95,
+    "ISSUES_FOUND": 8
   },
   "datasets": [
     {
@@ -3492,20 +3492,20 @@
       "registry_status": "DOWNLOADED_AND_VERIFIED",
       "raw_file_count": 1,
       "extracted_file_count": 1,
-      "usable_data_file_count": 0,
-      "usable_data_bytes": 0,
+      "usable_data_file_count": 1,
+      "usable_data_bytes": 8072413,
       "code_file_count": 0,
-      "bad_files": [
-        {
-          "file": "03_extracted\\medlineplus_genetics\\direct\\ghr-summaries.xml",
-          "issue": "HTML_ERROR_PAGE",
-          "size": 8072413
-        }
-      ],
+      "bad_files": [],
       "zip_errors": [],
       "part_files": [],
-      "verdict": "ISSUES_FOUND",
-      "sample_data_files": []
+      "verdict": "VERIFIED_MEDICAL_DATA_PRESENT",
+      "sample_data_files": [
+        {
+          "file": "ghr-summaries.xml",
+          "size": 8072413,
+          "ext": ".xml"
+        }
+      ]
     },
     {
       "dataset_id": "ctd",

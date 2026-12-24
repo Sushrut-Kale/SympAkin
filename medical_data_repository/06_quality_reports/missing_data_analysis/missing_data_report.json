@@ -1,17 +1,20 @@
 {
   "patient_evidence_presence_status_counts": {
-    "PRESENT": 26080783,
-    "ABSENT": 147213
+    "PRESENT": 27264028,
+    "ABSENT": 263736,
+    "UNKNOWN": 221,
+    "UNCERTAIN": 7694
   },
   "registry_unacquired_or_restricted_counts": {
     "DUPLICATE_ALIAS": 1,
     "NOT_A_DOWNLOADABLE_DATASET": 2,
-    "SOURCE_UNAVAILABLE": 6,
+    "SOURCE_UNAVAILABLE": 4,
     "CREDENTIALING_REQUIRED": 21,
     "METADATA_ONLY": 3,
     "AUTHENTICATION_REQUIRED": 5,
-    "MANUAL_ACTION_REQUIRED": 8,
-    "LICENSE_ACCEPTANCE_REQUIRED": 5
+    "MANUAL_ACTION_REQUIRED": 3,
+    "LICENSE_ACCEPTANCE_REQUIRED": 5,
+    "PARTIALLY_DOWNLOADED": 1
   },
   "remaining_data_gaps": [
     "No unrestricted real clinical English/Indian multi-turn doctor-patient consultation dataset with confirmed diagnoses.",
