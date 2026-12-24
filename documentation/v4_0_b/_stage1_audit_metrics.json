@@ -1,0 +1,189 @@
+{
+  "snapshots": {
+    "nlp_manifest_total": 117,
+    "nlp_missing": [],
+    "nlp_sha256_mismatches": [],
+    "v2_manifest_total": 67,
+    "v2_missing": [],
+    "v2_size_mismatches": [],
+    "git_status_lines": 1
+  },
+  "weak_supervision_root_causes": {
+    "split_scope": "medmentions train+validation only (evaluation untouched)",
+    "docs_checked": 300,
+    "exact_tp": 593,
+    "exact_fp": 3038,
+    "exact_fn": 1150,
+    "relaxed_overlap_additional_hits": 282,
+    "exact_precision": 0.1633,
+    "exact_recall": 0.3402,
+    "exact_f1": 0.2207,
+    "relaxed_precision": 0.241,
+    "relaxed_recall": 0.502,
+    "relaxed_f1": 0.3256,
+    "fp_in_other_gold_label_count": 312,
+    "fp_completely_unannotated_in_gold_count": 2444,
+    "top_fp_label_mismatches": [
+      [
+        "PRED:SYMPTOM_VS_GOLD:DISEASE",
+        496
+      ],
+      [
+        "OTHER_GOLD_CAT:CLINICAL_SIGN",
+        86
+      ],
+      [
+        "OTHER_GOLD_CAT:MEDICATION",
+        79
+      ],
+      [
+        "OTHER_GOLD_CAT:MEDICAL_PROCEDURE",
+        73
+      ],
+      [
+        "OTHER_GOLD_CAT:ANATOMY",
+        73
+      ],
+      [
+        "OTHER_GOLD_CAT:CLINICAL_MEASUREMENT",
+        1
+      ]
+    ],
+    "top_unannotated_fp_strings": [
+      [
+        "cells",
+        157
+      ],
+      [
+        "children",
+        72
+      ],
+      [
+        "cell",
+        39
+      ],
+      [
+        "cancer",
+        28
+      ],
+      [
+        "behavior",
+        27
+      ],
+      [
+        "drug",
+        26
+      ],
+      [
+        "acid",
+        24
+      ],
+      [
+        "aged",
+        24
+      ],
+      [
+        "community",
+        23
+      ],
+      [
+        "temperature",
+        22
+      ],
+      [
+        "artery",
+        22
+      ],
+      [
+        "adult",
+        20
+      ],
+      [
+        "costs",
+        20
+      ],
+      [
+        "youth",
+        20
+      ],
+      [
+        "diet",
+        19
+      ]
+    ],
+    "fn_by_gold_label": {
+      "DISEASE": 1083,
+      "SYMPTOM": 67
+    }
+  },
+  "content_leakage": {
+    "english_unique_turn_hashes": 59820,
+    "cross_split_generic_short_hashes_le4words": 1159,
+    "cross_split_substantive_hashes_gt4words": 6738,
+    "train_vs_eval_generic_short_hashes": 616,
+    "train_vs_eval_substantive_hashes": 2555,
+    "top_cross_split_substantive_examples": [
+      [
+        "Have you had any other surgeries in the past?",
+        5,
+        "evaluation,train"
+      ],
+      [
+        "No. None that I know of.",
+        13,
+        "calibration,evaluation,train"
+      ],
+      [
+        "Do you have any children?",
+        14,
+        "evaluation,train,validation"
+      ],
+      [
+        "First, how old are you?",
+        5,
+        "evaluation,train"
+      ],
+      [
+        "Are you right handed or left handed?",
+        26,
+        "calibration,evaluation,train"
+      ],
+      [
+        "When did you first notice it?",
+        22,
+        "evaluation,train"
+      ],
+      [
+        "Hi there, how are you?",
+        5,
+        "evaluation,train"
+      ],
+      [
+        "Hello there, how are you?",
+        13,
+        "evaluation,train"
+      ],
+      [
+        "I am [PERSON_NAME], thank you.",
+        9,
+        "evaluation,train"
+      ],
+      [
+        "Anyone sick in your family?",
+        9,
+        "train,validation"
+      ],
+      [
+        "Did you travel anywhere recently?",
+        5,
+        "evaluation,train"
+      ],
+      [
+        "Have you had any surgeries in the past?",
+        21,
+        "train,validation"
+      ]
+    ],
+    "ner_gold_exact_doc_overlap_train_vs_eval": 0
+  }
+}
