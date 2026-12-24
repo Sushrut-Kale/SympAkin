@@ -1,0 +1,208 @@
+{
+  "version": "3.1.0",
+  "generated_at": "2026-12-24T13:57:08Z",
+  "classification": "V3.1 RESEARCH BACKEND VERIFIED WITH DOCUMENTED LIMITATIONS",
+  "ready_for_v4_0_local_nlp_integration": true,
+  "clinician_safety_review_complete": false,
+  "dataset_snapshot_version": "V2_FROZEN_2026_12_24",
+  "manifest_hashed_files_verified": 67,
+  "defects_logged": 9,
+  "defects_remediated_in_code": 8,
+  "tests_passed": 44,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "code_coverage_percent": 91.12,
+  "validate_adaptive_metrics": {
+    "B_5": {
+      "n_cases": 2000,
+      "top1_accuracy_all": 0.7905,
+      "top1_ci95": [
+        0.772116,
+        0.80777
+      ],
+      "top3_accuracy_all": 0.912,
+      "macro_f1": 0.808064,
+      "mrr": 0.858574,
+      "brier_score": 0.243397,
+      "nll": 0.556907,
+      "ece_15bins": 0.018213,
+      "mean_questions": 3.9295,
+      "median_questions": 4.0,
+      "abstain_count": 259,
+      "abstention_rate": 0.1295
+    },
+    "B_10": {
+      "n_cases": 2000,
+      "top1_accuracy_all": 0.932,
+      "top1_ci95": [
+        0.920118,
+        0.942225
+      ],
+      "top3_accuracy_all": 0.9725,
+      "macro_f1": 0.938947,
+      "mrr": 0.954383,
+      "brier_score": 0.09462,
+      "nll": 0.219542,
+      "ece_15bins": 0.013957,
+      "mean_questions": 4.969,
+      "median_questions": 4.0,
+      "abstain_count": 60,
+      "abstention_rate": 0.03
+    },
+    "B_20": {
+      "n_cases": 2000,
+      "top1_accuracy_all": 0.9745,
+      "top1_ci95": [
+        0.966629,
+        0.980552
+      ],
+      "top3_accuracy_all": 0.9955,
+      "macro_f1": 0.976016,
+      "mrr": 0.985652,
+      "brier_score": 0.042622,
+      "nll": 0.09363,
+      "ece_15bins": 0.007874,
+      "mean_questions": 5.484,
+      "median_questions": 4.0,
+      "abstain_count": 12,
+      "abstention_rate": 0.006
+    }
+  },
+  "preserved_v3_0_locked_test_full_top1": 0.99602,
+  "api_vs_offline_parity": {
+    "n_cases_tested": 20,
+    "exact_question_sequence_matches": 20,
+    "exact_top1_matches": 20,
+    "max_top1_probability_abs_diff": 4.6e-07
+  },
+  "concurrency_and_performance": {
+    "concurrent_sessions": 20,
+    "thread_pool_workers": 8,
+    "total_requests": 160,
+    "unexpected_non_200_count": 0,
+    "cold_startup_ms": 15.88,
+    "wall_seconds": 3.379,
+    "throughput_rps": 47.35,
+    "overall_p50_ms": 33.916,
+    "overall_p95_ms": 654.529,
+    "overall_p99_ms": 1904.289,
+    "per_endpoint_latency": {
+      "start": {
+        "count": 20,
+        "p50_ms": 38.354,
+        "p95_ms": 165.168,
+        "p99_ms": 197.735
+      },
+      "answer": {
+        "count": 80,
+        "p50_ms": 33.398,
+        "p95_ms": 73.616,
+        "p99_ms": 98.415
+      },
+      "differential": {
+        "count": 20,
+        "p50_ms": 555.678,
+        "p95_ms": 1911.251,
+        "p99_ms": 1943.551
+      },
+      "explanation": {
+        "count": 20,
+        "p50_ms": 23.128,
+        "p95_ms": 51.312,
+        "p99_ms": 73.12
+      },
+      "finish": {
+        "count": 20,
+        "p50_ms": 14.806,
+        "p95_ms": 49.546,
+        "p99_ms": 67.182
+      }
+    },
+    "rss_before_mb": 110.0,
+    "rss_after_mb": 159.06,
+    "sqlite_integrity_ok_post_concurrency": true
+  },
+  "offline_socket_isolation": {
+    "outbound_network_blocked": true,
+    "blocked_outbound_attempts_count": 0,
+    "blocked_outbound_attempts": [],
+    "offline_full_workflow_passed": true
+  },
+  "previous_v3_0_reference": {
+    "generated_at": "2026-12-24T13:38:06Z",
+    "classification": "RESEARCH BACKEND READY FOR INDEPENDENT EVALUATION",
+    "acceptance_gates": {
+      "dataset_snapshot_versioned_and_verified": true,
+      "data_provenance_traceable_100pct": true,
+      "licensing_boundaries_enforced": true,
+      "zero_unresolved_leakage_in_accepted_experiments": true,
+      "official_benchmark_splits_preserved": true,
+      "hidden_answers_inaccessible_to_question_engine": true,
+      "mathematical_reference_tests_pass": true,
+      "baseline_comparisons_completed": true,
+      "model_artifacts_versioned_and_checksummed": true,
+      "calibration_evaluated": true,
+      "abstention_and_safety_fail_closed": true,
+      "api_state_ownership_security_verified": true,
+      "performance_measured": true,
+      "reproduction_instructions_complete": true
+    },
+    "dataset_snapshot": "V2_FROZEN_2026_12_24",
+    "model_version": "ddxplus_bayesian_eig:3.0.0",
+    "calibration_temperature": 1.0072539503849813,
+    "locked_test_full_info": {
+      "n_patients": 134529,
+      "top1_accuracy": 0.99602,
+      "top3_accuracy": 1.0,
+      "top5_accuracy": 1.0,
+      "balanced_accuracy": 0.99475,
+      "macro_f1": 0.99519,
+      "nll": 0.01004,
+      "brier_score": 0.00602,
+      "ece_15bins": 0.00046
+    },
+    "locked_test_adaptive_b20": {
+      "strategy": "eig_hybrid",
+      "budget": 20,
+      "n_patients": 2000,
+      "top1_accuracy": 0.9735,
+      "top1_bootstrap_95ci": [
+        0.96724,
+        0.9795
+      ],
+      "top3_accuracy": 0.994,
+      "top5_accuracy": 0.997,
+      "balanced_accuracy": 0.95189,
+      "macro_f1": 0.95397,
+      "mrr": 0.98459,
+      "mean_questions_asked": 5.55,
+      "median_questions_asked": 4.0,
+      "abstention_rate": 0.008,
+      "selective_risk": 0.02218,
+      "nll": 0.10558,
+      "brier_score": 0.04711,
+      "ece_15bins": 0.00888
+    },
+    "performance": {
+      "generated_at": "2026-12-24T13:37:27Z",
+      "cold_start_ms": 41.52,
+      "warm_health_ms": 9.81,
+      "total_requests_measured": 300,
+      "mean_latency_ms": 7.46,
+      "p50_latency_ms": 8.19,
+      "p95_latency_ms": 9.55,
+      "p99_latency_ms": 10.22,
+      "throughput_req_per_sec": 133.95,
+      "concurrent_20_starts_ok": 20,
+      "concurrent_20_starts_ms": 228.18,
+      "peak_process_rss_mb": 69.93,
+      "secret_scan": {
+        "scanned_files": 146,
+        "secret_findings_count": 0,
+        "findings": []
+      }
+    },
+    "test_coverage_percent": 88.95,
+    "pytest_returncode": 0
+  }
+}

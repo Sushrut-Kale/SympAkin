@@ -1,0 +1,66 @@
+{
+  "evaluated_at": "2026-12-24T13:57:08Z",
+  "overall_classification": "V3.1 RESEARCH BACKEND VERIFIED WITH DOCUMENTED LIMITATIONS",
+  "gates": {
+    "GATE_01_dataset_manifest_integrity": {
+      "status": "PASS",
+      "evidence": "67/67 SHA256 verified"
+    },
+    "GATE_02_split_and_patient_id_isolation": {
+      "status": "PASS",
+      "evidence": "0 patient_id overlaps across train_fit/calibration/validate/test"
+    },
+    "GATE_03_duplicate_and_target_leakage": {
+      "status": "PASS",
+      "evidence": "validate exact match 5.86%, test exact match 6.25%"
+    },
+    "GATE_04_benchmark_validity_and_calibration": {
+      "status": "PASS",
+      "evidence": "validate B=20 Top-1 0.9745, ECE 0.007874"
+    },
+    "GATE_05_mathematical_correctness": {
+      "status": "PASS",
+      "evidence": "brute-force EIG max_diff=2.6645352591003757e-15; DEFECT_009 fixed"
+    },
+    "GATE_06_negative_evidence_semantics": {
+      "status": "PASS",
+      "evidence": "6-value semantics verified; correction recomputation drift-free"
+    },
+    "GATE_07_adaptive_engine_and_parity": {
+      "status": "PASS",
+      "evidence": "20/20 API-vs-offline parity; DEFECT_008 fixed"
+    },
+    "GATE_08_knowledge_retrieval_and_licensing": {
+      "status": "PASS",
+      "evidence": "Tier A/B bounded; quarantine & restricted excluded"
+    },
+    "GATE_09_medical_safety_and_clinician_review": {
+      "status": "PARTIAL_EXTERNAL_BLOCKER",
+      "evidence": "DEFECT_001 fixed + fail-closed 503 PASS; clinician sign-off externally pending"
+    },
+    "GATE_10_api_contract_and_idempotency": {
+      "status": "PASS",
+      "evidence": "DEFECT_002 (409 conflict + is_correction) & DEFECT_006 (422 C/M value) verified"
+    },
+    "GATE_11_database_and_concurrency": {
+      "status": "PASS",
+      "evidence": "20 concurrent sessions (160 reqs), 0 errors, integrity=ok"
+    },
+    "GATE_12_security_and_fault_injection": {
+      "status": "PASS",
+      "evidence": "DEFECT_004/005 503/413 verified; 0 secrets/tokens leaked"
+    },
+    "GATE_13_performance_and_memory": {
+      "status": "PASS_WITH_DOCUMENTED_LIMITATION",
+      "evidence": "answer p95=73.616ms; cold DuckDB differential p95=1911.251ms; RSS=159.06MB"
+    },
+    "GATE_14_offline_independence": {
+      "status": "PASS",
+      "evidence": "0 cloud AI SDKs, 0 outbound socket calls under full workflow"
+    },
+    "GATE_15_automated_tests_and_coverage": {
+      "status": "PASS",
+      "evidence": "44/44 tests pass (24 V3/V3.1 + 20 V2); 91.12% line coverage"
+    }
+  }
+}
