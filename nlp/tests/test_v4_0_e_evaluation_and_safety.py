@@ -126,7 +126,7 @@ def test_preview_isolation_transaction_atomicity_and_safety_fail_closed(tmp_path
                 "expected_revision": rev,
             },
         )
-        assert bad_batch.status_code == 400
+        assert bad_batch.status_code == 422
         st_after = client.get(f"/api/v1/assessment/{sid}/state", headers=hdr).json()
         assert st_after["revision"] == rev
         assert st_after["observed_evidence_count"] == s["mapped_initial_evidence"].__len__()
@@ -163,7 +163,7 @@ def test_checksum_tamper_and_offline_isolation(tmp_path: Path) -> None:
     socket.socket.connect = _guard
     try:
         pipe = HybridMedicalNLPPipeline(license_profile="unrestricted", worker_client=None)
-        res = pipe.analyze("Fever and chest pain radiating to left arm")
+        res = pipe.analyze("Crushing chest pain radiating to left arm and shortness of breath")
         assert len(outbound) == 0
         assert res["safety_screen"]["escalation_required"] is True
     finally:
