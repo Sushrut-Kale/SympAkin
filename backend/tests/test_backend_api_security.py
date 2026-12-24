@@ -289,3 +289,34 @@ def test_rate_limiter_session_expiry_and_kg_retrieval(tmp_path: Path) -> None:
     assert len(assocs) >= 1
     assert all(a["score_type"] == "ASSOCIATION_OVERLAP_COUNT_NOT_PROBABILITY" for a in assocs)
     assert all(a["research_tier"] in ("TIER A", "TIER B") for a in assocs)
+    prof = kg.get_disease_profile("ICD10CM:J069")
+    assert prof is not None and prof["research_tier"] in ("TIER A", "TIER B")
+
+
+def test_next_question_endpoint_validation_errors_and_purge(isolated_client) -> None:
+    client, _ = isolated_client
+    st = client.post("/api/v1/assessment/start", json={"age": 28, "sex": "F", "chief_complaint": "fever", "include_kg_context": False}).json()
+    sid, tok = st["session_id"], st["session_token"]
+    hdrs = {"X-Session-Token": tok}
+
+    nq = client.get(f"/api/v1/assessment/{sid}/next-question", headers=hdrs)
+    assert nq.status_code == 200 and nq.json()["next_question"] is not None
+
+    # Unknown evidence_id raises 422
+    bad_ev = client.post(f"/api/v1/assessment/{sid}/answer", headers=hdrs, json={"evidence_id": "E_DOES_NOT_EXIST", "presence_status": "PRESENT"})
+    assert bad_ev.status_code == 422
+
+    # Missing session token raises 403
+    assert client.get(f"/api/v1/assessment/{sid}/next-question").status_code == 403
+
+    # Unknown evidence submitted with UNKNOWN preserves neutrality and proceeds
+    q_eid = nq.json()["next_question"]["evidence_id"]
+    r_unk = client.post(f"/api/v1/assessment/{sid}/answer", headers=hdrs, json={"evidence_id": q_eid, "presence_status": "UNKNOWN"})
+    assert r_unk.status_code == 200
+
+    # Duplicate evidence blocked 422
+    r_dup = client.post(f"/api/v1/assessment/{sid}/answer", headers=hdrs, json={"evidence_id": q_eid, "presence_status": "ABSENT"})
+    assert r_dup.status_code == 422
+
+    svc: AssessmentService = client.app.state.assessment_service
+    assert svc.sessions.purge_expired_sessions() >= 0

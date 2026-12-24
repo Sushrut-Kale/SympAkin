@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-24T13:38:06Z",
+  "classification": "RESEARCH BACKEND READY FOR INDEPENDENT EVALUATION",
+  "acceptance_gates": {
+    "dataset_snapshot_versioned_and_verified": true,
+    "data_provenance_traceable_100pct": true,
+    "licensing_boundaries_enforced": true,
+    "zero_unresolved_leakage_in_accepted_experiments": true,
+    "official_benchmark_splits_preserved": true,
+    "hidden_answers_inaccessible_to_question_engine": true,
+    "mathematical_reference_tests_pass": true,
+    "baseline_comparisons_completed": true,
+    "model_artifacts_versioned_and_checksummed": true,
+    "calibration_evaluated": true,
+    "abstention_and_safety_fail_closed": true,
+    "api_state_ownership_security_verified": true,
+    "performance_measured": true,
+    "reproduction_instructions_complete": true
+  },
+  "dataset_snapshot": "V2_FROZEN_2026_12_24",
+  "model_version": "ddxplus_bayesian_eig:3.0.0",
+  "calibration_temperature": 1.0072539503849813,
+  "locked_test_full_info": {
+    "n_patients": 134529,
+    "top1_accuracy": 0.99602,
+    "top3_accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "balanced_accuracy": 0.99475,
+    "macro_f1": 0.99519,
+    "nll": 0.01004,
+    "brier_score": 0.00602,
+    "ece_15bins": 0.00046
+  },
+  "locked_test_adaptive_b20": {
+    "strategy": "eig_hybrid",
+    "budget": 20,
+    "n_patients": 2000,
+    "top1_accuracy": 0.9735,
+    "top1_bootstrap_95ci": [
+      0.96724,
+      0.9795
+    ],
+    "top3_accuracy": 0.994,
+    "top5_accuracy": 0.997,
+    "balanced_accuracy": 0.95189,
+    "macro_f1": 0.95397,
+    "mrr": 0.98459,
+    "mean_questions_asked": 5.55,
+    "median_questions_asked": 4.0,
+    "abstention_rate": 0.008,
+    "selective_risk": 0.02218,
+    "nll": 0.10558,
+    "brier_score": 0.04711,
+    "ece_15bins": 0.00888
+  },
+  "performance": {
+    "generated_at": "2026-12-24T13:37:27Z",
+    "cold_start_ms": 41.52,
+    "warm_health_ms": 9.81,
+    "total_requests_measured": 300,
+    "mean_latency_ms": 7.46,
+    "p50_latency_ms": 8.19,
+    "p95_latency_ms": 9.55,
+    "p99_latency_ms": 10.22,
+    "throughput_req_per_sec": 133.95,
+    "concurrent_20_starts_ok": 20,
+    "concurrent_20_starts_ms": 228.18,
+    "peak_process_rss_mb": 69.93,
+    "secret_scan": {
+      "scanned_files": 146,
+      "secret_findings_count": 0,
+      "findings": []
+    }
+  },
+  "test_coverage_percent": 88.95,
+  "pytest_returncode": 0
+}

@@ -62,7 +62,7 @@ flowchart TD
 ```
 
 ## Separation of Concerns
-- **Analytical Data Layer (Read-Only):** `05_integrated/{unrestricted,research_only,research_ready_core}` queried lazily via DuckDB (`~2-15 ms`).
+- **Analytical Data Layer (Read-Only):** `05_integrated/{{unrestricted,research_only,research_ready_core}}` queried lazily via DuckDB (`~2-15 ms`).
 - **Transactional State Layer:** Dedicated SQLite WAL store (`assessment_sessions`, `session_idempotency`, `schema_migrations`) with optimistic revision concurrency.
 - **ML Artifact Boundary:** Checksummed `.npz` arrays (`ddxplus_bayesian_eig_v3`) loaded cleanly without unsafe `pickle` deserialization.
 """, encoding="utf-8")
