@@ -1,6 +1,6 @@
 # FINAL AUTOMATED VALIDATION TEST REPORT (TASK 9 & 10)
 
-Generated: `2026-12-18T17:56:10Z`
+Generated: `2026-12-24T13:12:38Z`
 
 - **Command:** `S:\SympAkin\.venv\Scripts\python.exe -m pytest 10_tests/test_repository.py -v`
 - **Exit Code:** `0`
@@ -34,5 +34,5 @@ medical_data_repository/10_tests/test_repository.py::test_disease_research_eligi
 medical_data_repository/10_tests/test_repository.py::test_licensing_boundaries_and_restricted_isolation PASSED [ 95%]
 medical_data_repository/10_tests/test_repository.py::test_provenance_duckdb_and_count_reconciliation PASSED [100%]
 
-============================= 20 passed in 39.38s =============================
+======================= 20 passed in 126.05s (0:02:06) ========================
 ```
