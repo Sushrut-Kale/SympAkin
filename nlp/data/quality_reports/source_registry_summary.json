@@ -1,0 +1,33 @@
+{
+  "total_sources_inspected": 147,
+  "physically_available_count": 103,
+  "nlp_compatible_sources_count": 51,
+  "accepted_for_nlp_training_count": 51,
+  "restricted_or_quarantined_or_rejected_count": 96,
+  "suitability_counts": {
+    "SYNTHETIC_TRAINING": 1,
+    "QUESTION_TEMPLATE_SOURCE": 12,
+    "UNSUITABLE": 40,
+    "QUARANTINED": 25,
+    "WEAKLY_SUPERVISED": 9,
+    "UNLABELED_CLINICAL_TEXT": 10,
+    "EVALUATION_ONLY": 9,
+    "RESTRICTED": 31,
+    "TERMINOLOGY_ONLY": 27,
+    "GOLD_SUPERVISED": 2,
+    "HUMAN_ANNOTATED": 3
+  },
+  "training_permission_counts": {
+    "PERMITTED_TERM_AND_QUESTION_MAPPING_ONLY_TEST_VAL_LOCKED": 1,
+    "UNAVAILABLE_NOT_DOWNLOADED": 13,
+    "NOT_SUITABLE_OR_NON_TEXT": 27,
+    "QUARANTINED_EXCLUDED_FROM_TRAINING": 25,
+    "PERMITTED_RESEARCH_ONLY": 7,
+    "PERMITTED_EVALUATION_OR_AUXILIARY_QA_ONLY": 9,
+    "RESTRICTED_ACCESS_DENIED": 31,
+    "PERMITTED_UNRESTRICTED": 8,
+    "PERMITTED_AUXILIARY_CONTEXT": 5,
+    "PERMITTED_RESEARCH_TRAINING": 3,
+    "PERMITTED_RESEARCH_OR_UNRESTRICTED": 18
+  }
+}

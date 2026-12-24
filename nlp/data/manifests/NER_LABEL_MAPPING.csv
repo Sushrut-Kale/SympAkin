@@ -1,0 +1,133 @@
+source_dataset,original_label,target_label,mapping_rationale,information_lost,ambiguity,excluded_cases
+medmentions,T017,ANATOMY,UMLS Anatomical Structure.,NONE,LOW,NONE
+medmentions,T022,ANATOMY,UMLS Body System.,NONE,LOW,NONE
+medmentions,T023,ANATOMY,"UMLS Body Part, Organ, or Organ Component.",NONE,LOW,NONE
+medmentions,T024,ANATOMY,UMLS Tissue.,NONE,LOW,NONE
+medmentions,T029,ANATOMY,UMLS Body Location or Region.,NONE,LOW,NONE
+medmentions,T033,CLINICAL_SIGN,UMLS Clinical Finding / Objective Exam Sign.,May overlap borderline symptom/lab findings.,MEDIUM,NONE
+medmentions,T034,CLINICAL_MEASUREMENT,UMLS Laboratory or Test Result.,Mixed analyte name vs result qualitative phrase.,MEDIUM,NONE
+medmentions,T037,DISEASE,UMLS Injury or Poisoning -> DISEASE.,Trauma/toxicology distinct from infectious/chronic illness.,MEDIUM,NONE
+medmentions,T046,DISEASE,UMLS Pathologic Function -> DISEASE.,Includes pathophysiologic processes alongside named diseases.,MEDIUM,NONE
+medmentions,T047,DISEASE,UMLS Disease or Syndrome.,NONE,LOW,NONE
+medmentions,T048,DISEASE,UMLS Mental or Behavioral Dysfunction -> DISEASE.,Behavioral sub-category collapsed into DISEASE.,LOW,NONE
+medmentions,T060,MEDICAL_PROCEDURE,UMLS Diagnostic Procedure.,Diagnostic vs therapeutic collapsed into MEDICAL_PROCEDURE.,LOW,NONE
+medmentions,T061,MEDICAL_PROCEDURE,UMLS Therapeutic or Preventive Procedure.,Diagnostic vs therapeutic collapsed into MEDICAL_PROCEDURE.,LOW,NONE
+medmentions,T121,MEDICATION,UMLS Pharmacologic Substance -> MEDICATION.,Includes investigational agents.,LOW,NONE
+medmentions,T184,SYMPTOM,Direct UMLS Sign or Symptom semantic type.,NONE,LOW,NONE
+medmentions,T191,DISEASE,UMLS Neoplastic Process -> DISEASE.,Oncology specialty collapsed into DISEASE.,LOW,NONE
+medmentions,T200,MEDICATION,UMLS Clinical Drug -> MEDICATION.,NONE,LOW,NONE
+ncbi_disease,CompositeMention,DISEASE,Composite coordinated disease mention (split CUI pipe).,Coordinated span kept intact; multiple CUIs preserved in canonical_id.,MEDIUM,NONE
+ncbi_disease,DiseaseClass,DISEASE,Disease class / umbrella disorder.,Umbrella class vs specific disease collapsed.,LOW,NONE
+ncbi_disease,Modifier,DISEASE,Disease modifier span in NCBI corpus.,Modifier noun/adjective treated as DISEASE mention span.,MEDIUM,NONE
+ncbi_disease,SpecificDisease,DISEASE,Specific named disease entity.,NONE,LOW,NONE
+medmentions,T080,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,31485 spans excluded
+medmentions,T169,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,23661 spans excluded
+medmentions,T081,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,19995 spans excluded
+medmentions,T116,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,13199 spans excluded
+medmentions,T079,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,10169 spans excluded
+medmentions,T170,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,9870 spans excluded
+medmentions,T078,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,9348 spans excluded
+medmentions,T062,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,8851 spans excluded
+medmentions,T123,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,8763 spans excluded
+medmentions,T082,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,7576 spans excluded
+medmentions,T052,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,7253 spans excluded
+medmentions,T098,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,6319 spans excluded
+medmentions,T101,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,6300 spans excluded
+medmentions,T058,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,5681 spans excluded
+medmentions,T025,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,5536 spans excluded
+medmentions,T059,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,5107 spans excluded
+medmentions,T109,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,5048 spans excluded
+medmentions,T028,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,4543 spans excluded
+medmentions,T032,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,3732 spans excluded
+medmentions,T073,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,3615 spans excluded
+medmentions,T044,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,3471 spans excluded
+medmentions,T126,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,3454 spans excluded
+medmentions,T045,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,3438 spans excluded
+medmentions,T041,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,3235 spans excluded
+medmentions,T043,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,3089 spans excluded
+medmentions,T083,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,3007 spans excluded
+medmentions,T077,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2997 spans excluded
+medmentions,T070,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2831 spans excluded
+medmentions,T040,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2713 spans excluded
+medmentions,T129,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2508 spans excluded
+medmentions,UnknownType,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2473 spans excluded
+medmentions,T074,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2386 spans excluded
+medmentions,T015,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2299 spans excluded
+medmentions,T114,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2228 spans excluded
+medmentions,T100,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2157 spans excluded
+medmentions,T007,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2051 spans excluded
+medmentions,T067,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2034 spans excluded
+medmentions,T201,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2027 spans excluded
+medmentions,T002,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1924 spans excluded
+medmentions,T097,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1856 spans excluded
+medmentions,T204,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1798 spans excluded
+medmentions,T093,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1779 spans excluded
+medmentions,T167,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1769 spans excluded
+medmentions,T042,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1699 spans excluded
+medmentions,T026,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1594 spans excluded
+medmentions,T122,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1476 spans excluded
+medmentions,T192,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1462 spans excluded
+medmentions,T168,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1461 spans excluded
+medmentions,T185,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1393 spans excluded
+medmentions,T039,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1311 spans excluded
+medmentions,T131,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1300 spans excluded
+medmentions,T031,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1258 spans excluded
+medmentions,T063,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1105 spans excluded
+medmentions,T005,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1105 spans excluded
+medmentions,T130,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1078 spans excluded
+medmentions,T096,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1046 spans excluded
+medmentions,T001,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1038 spans excluded
+medmentions,T196,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1021 spans excluded
+medmentions,T055,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,1012 spans excluded
+medmentions,T054,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,982 spans excluded
+medmentions,T038,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,946 spans excluded
+medmentions,T091,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,938 spans excluded
+medmentions,T057,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,891 spans excluded
+medmentions,T056,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,863 spans excluded
+medmentions,T099,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,816 spans excluded
+medmentions,T104,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,799 spans excluded
+medmentions,T016,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,732 spans excluded
+medmentions,T195,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,727 spans excluded
+medmentions,T197,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,671 spans excluded
+medmentions,T086,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,624 spans excluded
+medmentions,T004,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,612 spans excluded
+medmentions,T030,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,602 spans excluded
+medmentions,T049,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,594 spans excluded
+medmentions,T090,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,565 spans excluded
+medmentions,T065,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,554 spans excluded
+medmentions,T012,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,465 spans excluded
+medmentions,T053,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,447 spans excluded
+medmentions,T008,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,429 spans excluded
+medmentions,T092,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,421 spans excluded
+medmentions,T075,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,365 spans excluded
+medmentions,T087,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,365 spans excluded
+medmentions,T120,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,318 spans excluded
+medmentions,T019,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,306 spans excluded
+medmentions,T068,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,295 spans excluded
+medmentions,T051,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,292 spans excluded
+medmentions,T103,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,289 spans excluded
+medmentions,T066,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,288 spans excluded
+medmentions,T050,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,287 spans excluded
+medmentions,T013,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,276 spans excluded
+medmentions,T190,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,271 spans excluded
+medmentions,T018,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,267 spans excluded
+medmentions,T125,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,243 spans excluded
+medmentions,T069,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,190 spans excluded
+medmentions,T020,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,189 spans excluded
+medmentions,T064,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,188 spans excluded
+medmentions,T102,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,154 spans excluded
+medmentions,T071,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,109 spans excluded
+medmentions,T089,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,102 spans excluded
+medmentions,T171,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,99 spans excluded
+medmentions,T072,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,79 spans excluded
+medmentions,T085,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,61 spans excluded
+medmentions,T014,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,58 spans excluded
+medmentions,T127,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,56 spans excluded
+medmentions,T094,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,36 spans excluded
+medmentions,T011,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,27 spans excluded
+medmentions,T194,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,25 spans excluded
+medmentions,T010,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,20 spans excluded
+medmentions,T203,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,20 spans excluded
+medmentions,T095,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,19 spans excluded
+medmentions,T021,EXCLUDED_NON_CLINICAL,Genomic/molecular/protein/organism/occupation UMLS semantic type excluded to prevent non-symptom noise.,Non-clinical spans excluded from NER.,NONE,2 spans excluded
+cadec,Original(.ann),EXCLUDED_FROM_PROSE_NER,CADEC.v1 excluded from full-text sentence NER because AskAPatient prose .txt files are absent locally; preserved in terminology & semantic pairs.,No raw prose text available locally.,NONE,Preserved in terminology & semantic pairs

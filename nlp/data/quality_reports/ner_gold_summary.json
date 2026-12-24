@@ -1,0 +1,26 @@
+{
+  "total_gold_documents": 5185,
+  "by_source": {
+    "medmentions": 4392,
+    "ncbi_disease": 793
+  },
+  "by_split": {
+    "train": 3018,
+    "evaluation": 979,
+    "validation": 978,
+    "calibration": 210
+  },
+  "total_gold_entity_spans": 86524,
+  "entity_counts_by_label": {
+    "DISEASE": 31517,
+    "CLINICAL_SIGN": 15675,
+    "MEDICATION": 11366,
+    "ANATOMY": 9694,
+    "MEDICAL_PROCEDURE": 15512,
+    "SYMPTOM": 1886,
+    "CLINICAL_MEASUREMENT": 874
+  },
+  "span_alignment_mismatches_skipped": 1,
+  "excluded_medmentions_non_clinical_spans": 292908,
+  "cadec_limitation_note": "CADEC.v1 excluded from full-text sentence NER because AskAPatient prose .txt files are absent locally; preserved in terminology & semantic pairs."
+}
