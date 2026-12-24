@@ -1,6 +1,6 @@
 # DISEASE RESEARCH ELIGIBILITY REPORT (TASK 7)
 
-Generated: `2026-12-18T17:55:30Z`
+Generated: `2026-12-24T13:10:29Z`
 
 Output File: `05_integrated/research_ready_core/disease_research_eligibility.parquet` (`153,348` unique diseases across permitted `unrestricted` and `research_only` tiers).
 

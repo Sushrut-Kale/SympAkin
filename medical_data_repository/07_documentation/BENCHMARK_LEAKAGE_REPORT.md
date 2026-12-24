@@ -1,20 +1,20 @@
 # BENCHMARK LEAKAGE & DATASET LINEAGE REPORT
 
-Generated: `2026-12-18T17:55:30Z`
+Generated: `2026-12-24T13:10:29Z`
 
 ## 1. Preserved Native Train / Val / Test Splits
 
 | Dataset ID | Original Split | Patient Rows | Distinct Original Patient IDs |
 | --- | --- | --- | --- |
-| ddxplus | train | 1,025,602 | 1,025,602 |
 | ddxplus | test | 134,529 | 134,529 |
 | ddxplus | validate | 132,448 | 132,448 |
-| mddial | test | 235 | 235 |
+| ddxplus | train | 1,025,602 | 1,025,602 |
 | mddial | train | 1,879 | 1,879 |
-| mz_10 | test | 811 | 811 |
+| mddial | test | 235 | 235 |
 | mz_10 | train | 3,305 | 3,305 |
-| dxy | train | 423 | 423 |
+| mz_10 | test | 811 | 811 |
 | dxy | test | 104 | 104 |
+| dxy | train | 423 | 423 |
 
 ## 2. Independent Held-Out Evaluation Collection (`05_integrated/research_collections/08_independent_evaluation_benchmarks/`)
 

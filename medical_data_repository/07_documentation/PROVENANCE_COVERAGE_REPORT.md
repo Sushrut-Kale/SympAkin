@@ -1,6 +1,6 @@
 # PROVENANCE COVERAGE REPORT
 
-Generated: `2026-12-18T17:55:30Z`
+Generated: `2026-12-24T13:10:29Z`
 
 - **Transformation ID:** `SYMPAKIN_V2_PROVENANCE_SYNC`
 - **Total Integrated Records:** `47,673,054`

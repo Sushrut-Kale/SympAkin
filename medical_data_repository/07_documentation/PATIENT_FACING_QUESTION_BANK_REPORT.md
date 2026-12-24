@@ -1,6 +1,6 @@
 # PATIENT-FACING ADAPTIVE QUESTION BANK REPORT (TASK 5)
 
-Generated: `2026-12-18T17:55:30Z`
+Generated: `2026-12-24T13:10:29Z`
 
 ## 1. Overview & Separation
 

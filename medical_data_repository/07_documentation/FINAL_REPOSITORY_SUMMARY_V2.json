@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:55:30Z",
+  "generated_at": "2026-12-24T13:10:29Z",
   "missing_input_documents": [
     "Pasted text(1).txt",
     "Pasted text (2).txt",
@@ -274,9 +274,9 @@
     "03_extracted": 27788832423,
     "04_standardized": 4598359198,
     "05_integrated": 12135405864,
-    "06_quality_reports": 1133043,
-    "11_exports": 478930
+    "06_quality_reports": 1128643,
+    "11_exports": 599451
   },
-  "total_repository_bytes": 69199469896,
+  "total_repository_bytes": 69199584265,
   "total_repository_gib": 64.45
 }
