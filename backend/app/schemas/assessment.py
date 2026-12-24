@@ -133,6 +133,7 @@ class SubmitAnswerRequest(BaseModel):
     free_text_note: str | None = Field(default=None, max_length=300)
     expected_revision: int | None = Field(default=None, ge=1)
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
+    is_correction: bool = False
 
 
 class SubmitAnswerResponse(BaseModel):

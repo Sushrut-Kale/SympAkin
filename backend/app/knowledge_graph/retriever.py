@@ -8,6 +8,8 @@ from typing import Any
 
 import duckdb
 
+from backend.app.core.exceptions import RepositoryUnavailableError
+
 ROOT = Path(r"S:\SympAkin")
 DATA_REPO = ROOT / "medical_data_repository"
 CORE_DIR = DATA_REPO / "05_integrated" / "research_ready_core"
@@ -81,6 +83,8 @@ class KnowledgeGraphRetriever:
                     {"original_label": t[0], "standardized_label": t[1], "source": t[2]} for t in triages
                 ],
             }
+        except (duckdb.Error, OSError) as exc:
+            raise RepositoryUnavailableError(f"Knowledge graph Parquet query failed: {type(exc).__name__}") from exc
         finally:
             con.close()
 
@@ -128,5 +132,7 @@ class KnowledgeGraphRetriever:
                 }
                 for r in rows
             ]
+        except (duckdb.Error, OSError) as exc:
+            raise RepositoryUnavailableError(f"Knowledge graph association query failed: {type(exc).__name__}") from exc
         finally:
             con.close()

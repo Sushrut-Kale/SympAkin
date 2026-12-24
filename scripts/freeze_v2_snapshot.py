@@ -60,6 +60,14 @@ def main() -> None:
     target_paths.append(ROOT / "configs" / "v3_config.yaml")
     target_paths.append(EXP_DIR / "FINAL_REPOSITORY_SUMMARY_V2.json")
     target_paths.append(EXP_DIR / "medical_research_kb.duckdb")
+    # Include training, terminology, and metadata source files directly consumed by V3 pipelines
+    target_paths.extend([
+        DATA_REPO / "04_standardized" / "patients" / "ddxplus_patients.parquet",
+        DATA_REPO / "04_standardized" / "patient_evidence" / "ddxplus_evidence.parquet",
+        DATA_REPO / "04_standardized" / "medical_terminology" / "ontology_symptoms.parquet",
+        DATA_REPO / "03_extracted" / "ddxplus" / "figshare" / "release_conditions.json",
+        DATA_REPO / "03_extracted" / "ddxplus" / "figshare" / "release_evidences.json",
+    ])
 
     file_checksums: list[dict[str, Any]] = []
     for p in target_paths:

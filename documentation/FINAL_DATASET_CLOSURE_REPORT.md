@@ -1,11 +1,11 @@
 # FINAL DATASET CLOSURE REPORT (PHASE 1)
 
-Generated: `2026-12-24T13:19:19Z`  
+Generated: `2026-12-24T13:50:23Z`  
 Snapshot Version: `V2_FROZEN_2026_12_24` | Schema Version: `2.0.0`
 
 ## 1. Independent Verification of V2 Snapshot
 
-All previously reported V2 counts were verified against local files and frozen via SHA256 checksums in `DATASET_VERSION_MANIFEST.json` (`62` critical files hashed directly + `output_files_inventory.json`).
+All previously reported V2 counts were verified against local files and frozen via SHA256 checksums in `DATASET_VERSION_MANIFEST.json` (`67` critical files hashed directly + `output_files_inventory.json`).
 
 | Metric | Verified Value |
 | --- | --- |

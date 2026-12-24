@@ -11,6 +11,8 @@ from typing import Any
 import duckdb
 from rapidfuzz import fuzz, process
 
+from backend.app.core.exceptions import RepositoryUnavailableError
+
 ROOT = Path(r"S:\SympAkin")
 DATA_REPO = ROOT / "medical_data_repository"
 
@@ -134,5 +136,7 @@ class TerminologyResolver:
                 {"symptom_id": str(r[0]), "canonical_name": str(r[1]), "hpo_id": r[2]}
                 for r in rows
             ]
+        except (duckdb.Error, OSError) as exc:
+            raise RepositoryUnavailableError(f"Ontology lookup failed: {type(exc).__name__}") from exc
         finally:
             con.close()

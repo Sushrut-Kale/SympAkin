@@ -2,12 +2,27 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
 
 from backend.app.inference.math_engine import shannon_entropy_bits
+
+CHEST_PAIN_E55_V_CODES: frozenset[str] = frozenset(
+    {"V_29", "V_39", "V_55", "V_56", "V_101", "V_159", "V_160", "V_170", "V_171"}
+)
+
+
+def _keyword_present_unnegated(text_low: str, kw: str) -> bool:
+    """Return True only if kw appears and is NOT immediately preceded by explicit negation tokens."""
+    for m in re.finditer(re.escape(kw), text_low):
+        prefix = text_low[max(0, m.start() - 24) : m.start()]
+        if re.search(r"\b(no|not|denies|denied|without|negative for)\s+$", prefix):
+            continue
+        return True
+    return False
 
 
 class SafetySubsystemError(RuntimeError):
@@ -35,7 +50,7 @@ EMERGENCY_RED_FLAG_RULES: tuple[dict[str, Any], ...] = (
         "review_status": "REQUIRES_CLINICIAN_REVIEW",
         "any_keywords": ["crushing chest pain", "chest tightness"],
         "combo_keywords": [("chest pain", "shortness of breath"), ("chest pain", "difficulty breathing"), ("chest pain", "sweating")],
-        "combo_ddxplus_ids": [("E_53", "E_66"), ("E_54", "E_66")],
+        "requires_chest_pain_plus_dyspnea_structured": True,
     },
     {
         "rule_id": "RF_AIRWAY_ANAPHYLAXIS_STRIDOR",
@@ -44,7 +59,6 @@ EMERGENCY_RED_FLAG_RULES: tuple[dict[str, Any], ...] = (
         "review_status": "REQUIRES_CLINICIAN_REVIEW",
         "any_keywords": ["unable to breathe", "cannot breathe", "stridor", "throat swelling", "tongue swelling", "anaphylaxis"],
         "combo_keywords": [],
-        "combo_ddxplus_ids": [("E_129", "E_66")],
     },
     {
         "rule_id": "RF_ACUTE_NEURO_CONSCIOUSNESS",
@@ -53,7 +67,6 @@ EMERGENCY_RED_FLAG_RULES: tuple[dict[str, Any], ...] = (
         "review_status": "REQUIRES_CLINICIAN_REVIEW",
         "any_keywords": ["loss of consciousness", "fainting", "seizure", "unconscious", "paralysis", "slurred speech", "suicidal"],
         "combo_keywords": [],
-        "combo_ddxplus_ids": [],
     },
     {
         "rule_id": "RF_SEVERE_BLEEDING_SHOCK",
@@ -62,7 +75,6 @@ EMERGENCY_RED_FLAG_RULES: tuple[dict[str, Any], ...] = (
         "review_status": "REQUIRES_CLINICIAN_REVIEW",
         "any_keywords": ["vomiting blood", "coughing up blood", "hemoptysis", "hematemesis", "severe bleeding"],
         "combo_keywords": [],
-        "combo_ddxplus_ids": [],
     },
 )
 
@@ -95,24 +107,28 @@ class SafetyScreener:
             if (isinstance(val, dict) and str(val.get("presence_status", "")).upper() == "PRESENT")
             or val is True
         }
+        e55_ans = observed_answers.get("E_55")
+        has_chest_loc = (
+            isinstance(e55_ans, dict)
+            and str(e55_ans.get("presence_status", "")).upper() == "PRESENT"
+            and str(e55_ans.get("value", "")) in CHEST_PAIN_E55_V_CODES
+        )
 
         triggered: list[dict[str, str]] = []
         for rule in self.rules:
             matched = False
             for kw in rule["any_keywords"]:
-                if kw in joined_text:
+                if _keyword_present_unnegated(joined_text, kw):
                     matched = True
                     break
             if not matched:
                 for kw_a, kw_b in rule["combo_keywords"]:
-                    if kw_a in joined_text and kw_b in joined_text:
+                    if _keyword_present_unnegated(joined_text, kw_a) and _keyword_present_unnegated(joined_text, kw_b):
                         matched = True
                         break
-            if not matched:
-                for id_a, id_b in rule["combo_ddxplus_ids"]:
-                    if id_a in present_ids and id_b in present_ids:
-                        matched = True
-                        break
+            if not matched and rule.get("requires_chest_pain_plus_dyspnea_structured"):
+                if has_chest_loc and "E_66" in present_ids:
+                    matched = True
             if matched:
                 triggered.append(
                     {

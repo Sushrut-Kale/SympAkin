@@ -102,6 +102,7 @@ def assessment_answer(
         free_text_note=req.free_text_note,
         expected_revision=req.expected_revision,
         idempotency_key=req.idempotency_key,
+        is_correction=req.is_correction,
     )
 
 

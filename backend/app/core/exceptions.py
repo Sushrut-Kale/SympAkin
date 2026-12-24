@@ -67,3 +67,17 @@ class RateLimitExceededError(SympAkinError):
 class AdminAuthError(SympAkinError):
     def __init__(self) -> None:
         super().__init__("ADMIN_AUTH_REQUIRED", "Valid X-Admin-Key header required for protected administrative endpoint.", 403)
+
+
+class IdempotencyConflictError(SympAkinError):
+    def __init__(self, key: str) -> None:
+        super().__init__(
+            "IDEMPOTENCY_CONFLICT",
+            f"Idempotency key '{key}' was reused with a conflicting request payload.",
+            409,
+        )
+
+
+class RepositoryUnavailableError(SympAkinError):
+    def __init__(self, message: str) -> None:
+        super().__init__("REPOSITORY_UNAVAILABLE", message, 503)

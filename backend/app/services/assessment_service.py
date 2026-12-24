@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from dataclasses import asdict
@@ -265,16 +266,31 @@ class AssessmentService:
         free_text_note: str | None = None,
         expected_revision: int | None = None,
         idempotency_key: str | None = None,
+        is_correction: bool = False,
     ) -> dict[str, Any]:
+        sess = self.sessions.get_session(session_id, session_token)
+        eid = evidence_id.strip()
+        pst_upper = presence_status.upper()
+        req_hash = hashlib.sha256(
+            json.dumps(
+                {
+                    "evidence_id": eid,
+                    "presence_status": pst_upper,
+                    "value": value,
+                    "free_text_note": free_text_note,
+                    "is_correction": bool(is_correction),
+                },
+                sort_keys=True,
+                default=str,
+            ).encode("utf-8")
+        ).hexdigest()
+
         if idempotency_key:
-            cached = self.sessions.check_idempotency(session_id, idempotency_key)
+            cached = self.sessions.check_idempotency(session_id, idempotency_key, request_hash=req_hash)
             if cached is not None:
-                # Verify token before returning idempotent replay!
-                _ = self.sessions.get_session(session_id, session_token)
                 cached["idempotent_replay"] = True
                 return cached
 
-        sess = self.sessions.get_session(session_id, session_token)
         cur_state = AssessmentState(sess["state"])
         if cur_state in TERMINAL_STATES:
             raise InvalidStateTransitionError(cur_state.value, AssessmentState.PROCESSING_ANSWER.value)
@@ -284,23 +300,37 @@ class AssessmentService:
             from backend.app.core.exceptions import OptimisticConcurrencyError
             raise OptimisticConcurrencyError(expected_revision)
 
-        eid = evidence_id.strip()
         if eid not in self.evidence_questions:
             raise ValidationInputError(f"Unknown DDXPlus evidence_id '{eid}'.")
+
+        if pst_upper == "PRESENT" and value is not None:
+            em = self.evidence_questions[eid]
+            dtype = str(em.get("data_type", "B")).upper()
+            poss = [str(x) for x in (em.get("possible_values") or [])]
+            if dtype in ("C", "M") and poss and str(value) not in poss:
+                raise ValidationInputError(
+                    f"Invalid value '{value}' for {dtype}-type evidence '{eid}'. Permitted values: {poss}"
+                )
 
         self._assert_transition(cur_state, AssessmentState.PROCESSING_ANSWER)
 
         payload = sess["payload"]
         observed = payload["observed_answers"]
-        if eid in observed:
-            raise ValidationInputError(f"Evidence '{eid}' was already submitted in this session; duplicate modification blocked.")
+        was_observed = eid in observed
+        if was_observed and not is_correction:
+            raise ValidationInputError(f"Evidence '{eid}' was already submitted in this session; set is_correction=true to revise it.")
 
-        observed[eid] = {"presence_status": presence_status.upper(), "value": value}
+        observed[eid] = {"presence_status": pst_upper, "value": value}
         if free_text_note:
             payload["free_texts"].append(free_text_note)
 
-        lp = np.asarray(payload["log_posterior"], dtype=np.float64)
-        lp = lp + self._delta_for_observation(eid, presence_status, value)
+        if is_correction and was_observed:
+            lp = self._initial_log_posterior(payload["age"], payload["sex"], observed)
+            q_asked = int(payload["questions_asked"])
+        else:
+            lp = np.asarray(payload["log_posterior"], dtype=np.float64)
+            lp = lp + self._delta_for_observation(eid, pst_upper, value)
+            q_asked = int(payload["questions_asked"]) + 1
         probs = apply_temperature_scaling_log_probs(lp, self.temperature)
         entropy_bits = shannon_entropy_bits(probs)
 
@@ -315,7 +345,6 @@ class AssessmentService:
         except SafetySubsystemError as exc:
             raise SafetySubsystemUnavailableError(str(exc)) from exc
 
-        q_asked = int(payload["questions_asked"]) + 1
         eligible = filter_eligible_evidences(self.base_evidences, self.evidence_questions, observed, payload["age"], payload["sex"])
         cand_q = select_next_question_eig(probs, eligible, self.base_ev_to_idx, self.p_base_given_d, self.evidence_questions)
 
@@ -377,6 +406,7 @@ class AssessmentService:
             new_payload=payload,
             idempotency_key=idempotency_key,
             idempotent_response={**resp, "state": target_state.value},
+            request_hash=req_hash,
         )
         resp["revision"] = upd["revision"]
         return resp

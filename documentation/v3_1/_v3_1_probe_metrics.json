@@ -1,0 +1,59 @@
+{
+  "manifest_integrity": {
+    "manifest_files_count": 62,
+    "missing_files": [],
+    "size_or_row_mismatches": [],
+    "sha256_verified_count": 61,
+    "sha256_mismatches": [],
+    "omitted_runtime_or_training_dependencies": [
+      "medical_data_repository/04_standardized/patients/ddxplus_patients.parquet",
+      "medical_data_repository/04_standardized/patient_evidence/ddxplus_evidence.parquet",
+      "medical_data_repository/04_standardized/medical_terminology/ontology_symptoms.parquet",
+      "medical_data_repository/03_extracted/ddxplus/figshare/release_conditions.json",
+      "medical_data_repository/03_extracted/ddxplus/figshare/release_evidences.json"
+    ]
+  },
+  "ddxplus_exact_vector_overlap": {
+    "train_fit": {
+      "total_rows": 923032,
+      "unique_full_feature_vectors": 882734,
+      "identical_feature_vector_in_train_fit": 923032,
+      "identical_feature_and_dx_in_train_fit": 923032,
+      "pct_exact_vector_match_in_train_fit": 100.0
+    },
+    "calibration": {
+      "total_rows": 102570,
+      "unique_full_feature_vectors": 101985,
+      "identical_feature_vector_in_train_fit": 7894,
+      "identical_feature_and_dx_in_train_fit": 7894,
+      "pct_exact_vector_match_in_train_fit": 7.7
+    },
+    "validate": {
+      "total_rows": 132448,
+      "unique_full_feature_vectors": 131840,
+      "identical_feature_vector_in_train_fit": 7767,
+      "identical_feature_and_dx_in_train_fit": 7767,
+      "pct_exact_vector_match_in_train_fit": 5.86
+    },
+    "test": {
+      "total_rows": 134529,
+      "unique_full_feature_vectors": 133805,
+      "identical_feature_vector_in_train_fit": 8411,
+      "identical_feature_and_dx_in_train_fit": 8411,
+      "pct_exact_vector_match_in_train_fit": 6.25
+    }
+  },
+  "ddxplus_mean_active_tokens_per_patient": 18.61,
+  "chest_location_v_codes_sample": {
+    "V_39": "thoracic spine",
+    "V_55": "side of the chest(R)",
+    "V_56": "side of the chest(L)",
+    "V_29": "lower chest",
+    "V_170": "posterior chest wall(R)",
+    "V_171": "posterior chest wall(L)",
+    "V_159": "breast(R)",
+    "V_160": "breast(L)",
+    "V_101": "upper chest"
+  },
+  "math_brute_force_max_eig_diff": 2.6645352591003757e-15
+}

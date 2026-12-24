@@ -13,14 +13,16 @@ from pathlib import Path
 from typing import Any
 
 from backend.app.core.exceptions import (
+    IdempotencyConflictError,
     OptimisticConcurrencyError,
+    RepositoryUnavailableError,
     SessionExpiredError,
     SessionNotFoundError,
     SessionOwnershipError,
 )
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 MIGRATIONS: list[tuple[int, str]] = [
     (
@@ -52,7 +54,13 @@ MIGRATIONS: list[tuple[int, str]] = [
             FOREIGN KEY (session_id) REFERENCES assessment_sessions(session_id) ON DELETE CASCADE
         );
         """,
-    )
+    ),
+    (
+        2,
+        """
+        ALTER TABLE session_idempotency ADD COLUMN request_hash TEXT NOT NULL DEFAULT '';
+        """,
+    ),
 ]
 
 
@@ -79,11 +87,14 @@ class SessionRepository:
         self._apply_migrations()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path), timeout=self.timeout_seconds, isolation_level=None)
-        conn.execute("PRAGMA journal_mode=WAL;")
-        conn.execute("PRAGMA foreign_keys=ON;")
-        conn.execute("PRAGMA busy_timeout=5000;")
-        return conn
+        try:
+            conn = sqlite3.connect(str(self.db_path), timeout=self.timeout_seconds, isolation_level=None)
+            conn.execute("PRAGMA journal_mode=WAL;")
+            conn.execute("PRAGMA foreign_keys=ON;")
+            conn.execute("PRAGMA busy_timeout=5000;")
+            return conn
+        except sqlite3.Error as exc:
+            raise RepositoryUnavailableError(f"Session database unavailable: {type(exc).__name__}") from exc
 
     def _apply_migrations(self) -> None:
         conn = self._connect()
@@ -114,6 +125,8 @@ class SessionRepository:
         try:
             res = conn.execute("PRAGMA integrity_check;").fetchone()
             return bool(res and res[0] == "ok")
+        except sqlite3.Error as exc:
+            raise RepositoryUnavailableError(f"Session database integrity check failed: {type(exc).__name__}") from exc
         finally:
             conn.close()
 
@@ -198,14 +211,23 @@ class SessionRepository:
             "expires_at": row[9],
         }
 
-    def check_idempotency(self, session_id: str, idempotency_key: str) -> dict[str, Any] | None:
+    def check_idempotency(
+        self, session_id: str, idempotency_key: str, request_hash: str | None = None
+    ) -> dict[str, Any] | None:
         conn = self._connect()
         try:
             row = conn.execute(
-                "SELECT response_json FROM session_idempotency WHERE session_id = ? AND idempotency_key = ?;",
+                "SELECT response_json, request_hash FROM session_idempotency WHERE session_id = ? AND idempotency_key = ?;",
                 (session_id, idempotency_key),
             ).fetchone()
-            return json.loads(row[0]) if row else None
+            if not row:
+                return None
+            stored_hash = str(row[1] or "")
+            if request_hash is not None and stored_hash and stored_hash != request_hash:
+                raise IdempotencyConflictError()
+            return json.loads(row[0])
+        except sqlite3.Error as exc:
+            raise RepositoryUnavailableError(f"Session idempotency lookup failed: {type(exc).__name__}") from exc
         finally:
             conn.close()
 
@@ -217,6 +239,7 @@ class SessionRepository:
         new_payload: dict[str, Any],
         idempotency_key: str | None = None,
         idempotent_response: dict[str, Any] | None = None,
+        request_hash: str = "",
     ) -> dict[str, Any]:
         now_s = _fmt(_utc_now())
         new_rev = expected_revision + 1
@@ -238,14 +261,17 @@ class SessionRepository:
             if idempotency_key and idempotent_response is not None:
                 conn.execute(
                     """
-                    INSERT OR IGNORE INTO session_idempotency (session_id, idempotency_key, response_json, created_at)
-                    VALUES (?, ?, ?, ?);
+                    INSERT OR IGNORE INTO session_idempotency (session_id, idempotency_key, response_json, created_at, request_hash)
+                    VALUES (?, ?, ?, ?, ?);
                     """,
-                    (session_id, idempotency_key, json.dumps(idempotent_response), now_s),
+                    (session_id, idempotency_key, json.dumps(idempotent_response), now_s, request_hash),
                 )
             conn.execute("COMMIT;")
         except OptimisticConcurrencyError:
             raise
+        except sqlite3.Error as exc:
+            conn.execute("ROLLBACK;")
+            raise RepositoryUnavailableError(f"Session write failed: {type(exc).__name__}") from exc
         except Exception:
             conn.execute("ROLLBACK;")
             raise
