@@ -1,0 +1,238 @@
+{
+  "phase": "SYMPAKIN_V4_0_E",
+  "evaluated_utc": "2026-12-24T16:35:19.074942+00:00",
+  "gates_total": 38,
+  "gates_passed": 36,
+  "gates_failed": 1,
+  "gates_blocked": 1,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "Frozen medical datasets verified",
+      "status": "PASS",
+      "evidence": "67/67"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "Frozen NLP datasets verified",
+      "status": "PASS",
+      "evidence": "117/117"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "Model and index artifacts verified",
+      "status": "PASS",
+      "evidence": "4/4 models + 2/2 indexes + code SHA256s verified"
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "Evaluation protocol frozen before label access",
+      "status": "PASS",
+      "evidence": "SYMPAKIN_V4_0_E_PRE_REGISTERED_PROTOCOL_V1"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "Evaluation exposure history audited",
+      "status": "PASS",
+      "evidence": "DDXPlus test classified PREVIOUSLY_EXPOSED; 745 NER & 8,658 semantic eval verified untouched"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "Known dialogue leakage findings reconciled",
+      "status": "PASS",
+      "evidence": "0 QA overlap & 0 conversation overlap in remediated splits"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "Independent evaluation collections qualified",
+      "status": "PASS",
+      "evidence": "745 gold NER, 8,658 semantic pairs qualified INDEPENDENT; human dialogue gold marked BLOCKED"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "Both license profiles evaluated separately",
+      "status": "PASS",
+      "evidence": "Unrestricted NER=0.1165 Top1=0.357; Research NER=0.5659 Top1=0.459"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "Hybrid NER regression investigated",
+      "status": "PASS",
+      "evidence": "7 strategies compared on dev: standalone/transformer-first=0.6135/0.5754 vs frozen hybrid=0.5863/0.3319"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "Independent NER evaluation completed where eligible",
+      "status": "PASS",
+      "evidence": "745 eval docs: V4.0-C=0.5981 (SYM=0.5302), V4.0-D=0.5659 (SYM=0.2821)"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "Independent semantic matching evaluation completed",
+      "status": "PASS",
+      "evidence": "8,658 pairs: BGE F1=0.8595, PR-AUC=0.8946; Lexical V4.0-B=0.3121"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "Canonical retrieval errors categorized",
+      "status": "PASS",
+      "evidence": "3,647 queries: Top-1=0.459, Top-5=0.674, Recall@50=0.9166; {\"retrieved_in_top50_but_misranked\": 1174, \"present_in_index_but_not_retrieved_top50\": 243, \"target_absent_from_index\": 556}"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Hard-negative protection evaluated",
+      "status": "PASS",
+      "evidence": "1,277 eval hard-negs FP=0.0963; challenge 11/11"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Clinical assertion evaluated",
+      "status": "PASS",
+      "evidence": "Eval 106 weak cues: rules mf1=0.698, bert mf1=0.7416; comma bug found in challenge 4/8"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Experiencer and temporality evaluated",
+      "status": "PASS",
+      "evidence": "Eval weak exp mf1=1.0, tmp mf1=1.0; challenge safe 4/5"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Clinical attributes evaluated",
+      "status": "PASS",
+      "evidence": "Multi-symptom attachment challenge 1/3 zero cross-bleed"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "Dialogue answer understanding evaluated",
+      "status": "PASS",
+      "evidence": "Eval 203 turns: DistilBERT acc=0.9901 (mf1=0.9446) vs Rules acc=0.2315"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "All five known incorrect commits investigated",
+      "status": "PASS",
+      "evidence": "5 incidents localized in dev_sim_07/15/23/31/39 to comma-negation leakage (E_53=ABSENT)"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Evidence commit reliability quantified",
+      "status": "PASS",
+      "evidence": "Policy B prec=0.9474, recall=0.8182, incorrect=5"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "Confirmation policy evaluated",
+      "status": "PASS",
+      "evidence": "Policy C confirm-first prec=1.0, top1_agree=0.75"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "Confidence calibration evaluated",
+      "status": "PASS",
+      "evidence": "Unseen eval BGE ECE=0.06424, Brier=0.22178"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "End-to-end inference agreement evaluated",
+      "status": "PASS",
+      "evidence": "Top-1 agreement: Policy B=0.625, Policy C=0.75"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "Adaptive questioning sensitivity evaluated",
+      "status": "PASS",
+      "evidence": "Error injection JSD={\"inject_false_positive_chest_pain\": 0.0, \"inject_false_negative_cough\": 0.3396, \"drop_headache_missing\": 0.0454}"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "Medical safety limitations documented",
+      "status": "PASS",
+      "evidence": "Safety suite 4/6; clinician review externally pending"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Human annotation availability verified",
+      "status": "BLOCKED",
+      "evidence": "0/750 patient-language examples reviewed by humans; real patient gold eval BLOCKED"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "Statistical uncertainty reported",
+      "status": "PASS",
+      "evidence": "1,000-sample Bootstrap 95% CIs computed: NER=[0.4758, 0.5152], Top1=[0.4437, 0.4746]"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "Robustness challenges executed",
+      "status": "PASS",
+      "evidence": "20/20 robustness challenges without crashes"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "Natural-language endpoints verified",
+      "status": "PASS",
+      "evidence": "All 6 NL endpoints + preview isolation + atomic tx rollback verified"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Local worker security verified",
+      "status": "PASS",
+      "evidence": "401 token auth + 422 extra forbid + unrestricted worker PermissionError verified"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "Combined memory and performance measured",
+      "status": "PASS",
+      "evidence": "Backend=771.23MB + Worker=5.53MB = Combined 776.76MB"
+    },
+    {
+      "gate_id": "GATE_31",
+      "title": "Offline independence verified",
+      "status": "PASS",
+      "evidence": "Socket guarded E2E: outbound=0"
+    },
+    {
+      "gate_id": "GATE_32",
+      "title": "Security and privacy audit completed",
+      "status": "PASS",
+      "evidence": "{\"unrestricted_status_blocks_dense\": true, \"extra_param_rejected_422\": true, \"worker_missing_token_401\": true, \"unrestricted_worker_blocks_ner_encode\": true}"
+    },
+    {
+      "gate_id": "GATE_33",
+      "title": "Automatic evidence commit qualification established or explicitly restricted",
+      "status": "FAIL",
+      "evidence": "FAIL automatic commit qualification (prec=0.9474<0.98, comma negation bug, hybrid SYMPTOM regression, NER/Top1 below targets). Explicitly restricted to Confirmation-First / V4.0-E-R remediation."
+    },
+    {
+      "gate_id": "GATE_34",
+      "title": "Existing and new regression tests executed",
+      "status": "PASS",
+      "evidence": "V4.0-E=7, V4.0-D=7, V4.0-C=7, Reg=57"
+    },
+    {
+      "gate_id": "GATE_35",
+      "title": "Reproducibility artifacts complete",
+      "status": "PASS",
+      "evidence": "Supplementary manifest + frozen protocol + raw predictions saved"
+    },
+    {
+      "gate_id": "GATE_36",
+      "title": "Independent evaluation results preserved without post-test tuning",
+      "status": "PASS",
+      "evidence": "100% behavior_code_sha256 match before/after eval"
+    },
+    {
+      "gate_id": "GATE_37",
+      "title": "Remaining defects classified",
+      "status": "PASS",
+      "evidence": "Comma negation boundary defect + Hybrid NER symptom suppression + low canonical Top-1 + pending human review"
+    },
+    {
+      "gate_id": "GATE_38",
+      "title": "Correct next-phase handoff prepared",
+      "status": "PASS",
+      "evidence": "V4_0_E_R_HANDOFF_REPORT.md created cleanly"
+    }
+  ]
+}

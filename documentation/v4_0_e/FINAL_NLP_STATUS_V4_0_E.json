@@ -1,0 +1,57 @@
+{
+  "phase": "SYMPAKIN_V4_0_E",
+  "classification": "NLP EVALUATED \u2014 CRITICAL REMEDIATION REQUIRED",
+  "evaluated_release": "SYMPAKIN_HYBRID_NLP_V4_0_D_FROZEN",
+  "gates_passed": 36,
+  "gates_failed": 1,
+  "gates_blocked": 1,
+  "gates_total": 38,
+  "independent_metrics": {
+    "ner_eval_docs": 745,
+    "ner_unrestricted_micro_f1": 0.1165,
+    "ner_v4c_biomedbert_micro_f1": 0.5981,
+    "ner_v4c_biomedbert_symptom_f1": 0.5302,
+    "ner_v4d_hybrid_micro_f1": 0.5659,
+    "ner_v4d_hybrid_symptom_f1": 0.2821,
+    "semantic_8658_bge_f1": 0.8595,
+    "canonical_3647_top1": 0.459,
+    "canonical_3647_top3": 0.618,
+    "canonical_3647_top5": 0.674,
+    "canonical_3647_recall50": 0.9166,
+    "hard_negative_1277_fpr": 0.0963,
+    "ambiguous_494_handled": 0.5061,
+    "assertion_eval_rules_weak_mf1": 0.698,
+    "dialogue_eval_bert_weak_acc": 0.9901,
+    "policy_b_commit_precision": 0.9474,
+    "policy_c_commit_precision": 1.0,
+    "combined_backend_worker_rss_mb": 776.76,
+    "offline_e2e_passed": true
+  },
+  "tests": {
+    "v4_0_e_pytest": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "v4_0_d_pytest": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "v4_0_c_pytest": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "regression_pytest": {
+      "exit_code": 0,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "recommended_handoff": "V4_0_E_R_HANDOFF_REPORT.md"
+}
