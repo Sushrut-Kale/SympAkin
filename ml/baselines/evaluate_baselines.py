@@ -264,11 +264,12 @@ def main() -> None:
     p_rf = rf.predict_proba(X_va_full)
     results.append(evaluate_predictions("08_RandomForest_LGBM_RF_FullInfo", "FULL_EVIDENCE_ML", p_rf, y_va, k, t_rf, time.perf_counter() - t0, float(n_feat)))
 
-    # 9. Gradient Boosting (GBDT)
+    # 9. Gradient Boosting (GBDT with L2 regularization & bounded depth to prevent multiclass softmax blow-up)
     t0 = time.perf_counter()
     lgbm = lgb.LGBMClassifier(
         objective="multiclass", num_class=k, boosting_type="gbdt",
-        n_estimators=60, learning_rate=0.1, num_leaves=31,
+        n_estimators=40, learning_rate=0.05, max_depth=8, num_leaves=31,
+        reg_lambda=1.0, min_child_samples=50,
         n_jobs=14, random_state=42, verbose=-1,
     )
     lgbm.fit(X_tr_full, y_tr)

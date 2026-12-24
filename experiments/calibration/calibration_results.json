@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-24T13:28:39Z",
+  "calibration_split": "train_reserved_10pct (102,570 patients)",
+  "evaluation_split": "validate (132,448 patients)",
+  "fitted_temperature": 1.0072539503849813,
+  "methods": [
+    {
+      "method": "Uncalibrated_Bayes_T1.0",
+      "validate_top1": 0.99581,
+      "validate_top3": 1.0,
+      "validate_nll": 0.01067,
+      "validate_brier": 0.00637,
+      "validate_ece_15bins": 0.0004
+    },
+    {
+      "method": "Temperature_Scaled_T1.007",
+      "validate_top1": 0.99581,
+      "validate_top3": 1.0,
+      "validate_nll": 0.01066,
+      "validate_brier": 0.00636,
+      "validate_ece_15bins": 0.00038
+    },
+    {
+      "method": "Vector_Scaling_PlattDiag",
+      "validate_top1": 0.99577,
+      "validate_top3": 1.0,
+      "validate_nll": 0.01063,
+      "validate_brier": 0.00636,
+      "validate_ece_15bins": 0.00037
+    },
+    {
+      "method": "Isotonic_PAVA_Normalized",
+      "validate_top1": 0.99558,
+      "validate_top3": 0.99994,
+      "validate_nll": 0.01231,
+      "validate_brier": 0.00661,
+      "validate_ece_15bins": 0.00059
+    }
+  ]
+}
