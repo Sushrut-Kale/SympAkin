@@ -1,0 +1,55 @@
+{
+  "model_id": "sympakin_dialogue_answer_distilbert",
+  "task": "dialogue_answer_understanding",
+  "architecture": "distilbert-base-uncased-sequence-classification",
+  "model_version": "4.0.0-c",
+  "base_model_id": "distilbert/distilbert-base-uncased",
+  "base_model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "training_dataset_version": "SYMPAKIN_NLP_DATA_V4_0_C_REMEDIATED",
+  "training_data_license_tier": "UNRESTRICTED_DIALOGUE_WEAK_LABELS",
+  "training_configuration": {
+    "epochs": 2,
+    "batch_size": 32,
+    "lr": 3e-05,
+    "train_examples": 14432
+  },
+  "training_seed": 42,
+  "validation_metrics": {
+    "run_name": "distilbert_answer",
+    "model_type": "TRANSFORMER_DISTILBERT",
+    "labels": [
+      "POSITIVE_OR_INFORMATIVE",
+      "NEGATIVE_ANSWER",
+      "UNCERTAIN"
+    ],
+    "best_epoch": 1,
+    "accuracy": 0.996,
+    "macro_f1": 0.995,
+    "weighted_f1": 0.996,
+    "calibration_metrics": {
+      "ece_15bins": 0.00402,
+      "brier_score": 0.00803,
+      "nll": 0.06845
+    },
+    "temperature": 0.3,
+    "train_seconds": 76.64,
+    "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/dialogue/distilbert_answer"
+  },
+  "hardware_requirements": {
+    "cpu_compatible": true,
+    "gpu_recommended": true
+  },
+  "inference_latency_ms": {
+    "pipeline_cpu_fp32_p50_ms": 120.89,
+    "pipeline_gpu_fp16_p50_ms": 71.87
+  },
+  "known_limitations": [
+    "Trained on LOCAL_WEAK_SUPERVISION_1.0.0 labels over heterogeneous dialogue turns; not clinically validated."
+  ],
+  "deployment_eligibility": "RESEARCH_AND_INTERNAL_BENCHMARK_ONLY",
+  "independent_evaluation_status": "NOT_RUN_RESERVED_FOR_V4_0_E",
+  "model_checksum": "92270681c9ee8182ead209ba2b2e008bbf581be604e041afbafca87bcd5eab44",
+  "tokenizer_checksum": "1b19820b21bee2ab9a5d3f2ac461f9517c4589536c7d751d60d38877993c5e8b",
+  "calibration_artifact_checksum": "482fc317e3af42c3d282b67b435adef3963f143d4b09c00e48584751840ace56",
+  "registered_at": "2026-12-24T15:37:15Z"
+}

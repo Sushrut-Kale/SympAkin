@@ -1,0 +1,22 @@
+{
+  "task": "medical_ner",
+  "method": "temperature_scaling",
+  "fitted_on_split": "calibration",
+  "temperature": 1.13,
+  "calibration_tokens": 55241,
+  "before_calibration": {
+    "ece_15bins": 0.01266,
+    "brier_score": 0.08002,
+    "nll": 0.17245
+  },
+  "after_calibration": {
+    "ece_15bins": 0.00525,
+    "brier_score": 0.0793,
+    "nll": 0.16954
+  },
+  "validation_calibration_after_scaling": {
+    "ece_15bins": 0.01033,
+    "brier_score": 0.09425,
+    "nll": 0.20012
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "model_id": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+  "task": "medical_ner",
+  "architecture": "biomedbert-base-uncased-token-classification-bio",
+  "model_version": "4.0.0-c",
+  "base_model_id": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+  "base_model_revision": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+  "training_dataset_version": "SYMPAKIN_NLP_DATA_V4_0_C_REMEDIATED",
+  "training_data_license_tier": "RESEARCH_ONLY_MIXED_MEDMENTIONS_AND_PUBLIC_NCBI",
+  "training_configuration": {
+    "epochs": 3,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 3e-05,
+    "max_length": 256,
+    "stride": 64,
+    "use_class_weights": false,
+    "train_docs": 8376,
+    "val_docs": 890
+  },
+  "training_seed": 42,
+  "validation_metrics": {
+    "exact_tp": 9490,
+    "exact_fp": 5725,
+    "exact_fn": 6228,
+    "precision": 0.6237,
+    "recall": 0.6038,
+    "micro_f1": 0.6136,
+    "relaxed_f1": 0.7278,
+    "macro_f1": 0.5093,
+    "boundary_overlap_errors": 1766,
+    "entity_type_confusions": 556,
+    "per_label_f1": {
+      "SYMPTOM": 0.5754,
+      "CLINICAL_SIGN": 0.3131,
+      "DISEASE": 0.7684,
+      "MEDICATION": 0.5908,
+      "ANATOMY": 0.6327,
+      "CLINICAL_MEASUREMENT": 0.1058,
+      "MEDICAL_PROCEDURE": 0.5792
+    }
+  },
+  "hardware_requirements": {
+    "cpu_compatible": true,
+    "gpu_recommended": true,
+    "peak_training_vram_mb": 2755.3
+  },
+  "inference_latency_ms": {
+    "pipeline_cpu_fp32_p50_ms": 120.89,
+    "pipeline_gpu_fp16_p50_ms": 71.87
+  },
+  "known_limitations": [
+    "Gold NER trained on biomedical literature (MedMentions + NCBI Disease), not patient dialogue.",
+    "Zero gold ALLERGY or RISK_FACTOR spans available; 7 core entity classes supported.",
+    "Patient conversational language coverage requires V4.0-D hybrid rule+neural fusion."
+  ],
+  "deployment_eligibility": "RESEARCH_AND_INTERNAL_BENCHMARK_ONLY",
+  "independent_evaluation_status": "NOT_RUN_RESERVED_FOR_V4_0_E",
+  "model_checksum": "cfabf3ee6358c9740625bdea60c1a89b5789fa85c191ebba5a362c0e88708241",
+  "tokenizer_checksum": "5e1a8636a1702e858a54644d6cc18b0d40d43ddbcc8112fcb9d218d29aa08c85",
+  "calibration_artifact_checksum": "54c31964f6e5f5b31015a8c7c069c1b9718d86e1a4aea5c4d1ff4e71d20699c6",
+  "registered_at": "2026-12-24T15:37:14Z"
+}

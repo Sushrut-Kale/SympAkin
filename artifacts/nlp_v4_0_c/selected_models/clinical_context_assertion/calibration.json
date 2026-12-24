@@ -1,0 +1,11 @@
+{
+  "task": "distilbert_assertion",
+  "method": "temperature_scaling",
+  "fitted_on_split": "calibration",
+  "temperature": 1.2237,
+  "validation_calibration": {
+    "ece_15bins": 0.01775,
+    "brier_score": 0.07628,
+    "nll": 0.1765
+  }
+}

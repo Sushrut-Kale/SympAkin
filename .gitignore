@@ -9,6 +9,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv_nlp/
 .pytest_cache/
 .coverage
 htmlcov/
@@ -23,3 +24,12 @@ artifacts/models/
 artifacts/sessions/
 artifacts/cache/
 artifacts/benchmarks/*.parquet
+artifacts/snapshot_v2_frozen/*.parquet
+artifacts/nlp_v4_0_c/pretrained/
+artifacts/nlp_v4_0_c/checkpoints/
+artifacts/nlp_v4_0_c/selected_models/**/model.safetensors
+artifacts/nlp_v4_0_c/selected_models/**/vectors.npz
+artifacts/nlp_v4_0_c/selected_models/**/concepts.jsonl
+artifacts/nlp_v4_0_c/selected_models/**/validation_doc_predictions.jsonl
+nlp/data/**/*.parquet
+nlp/data/**/*.jsonl

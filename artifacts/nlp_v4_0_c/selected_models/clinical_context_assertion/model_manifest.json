@@ -1,0 +1,57 @@
+{
+  "model_id": "sympakin_context_assertion_distilbert",
+  "task": "clinical_assertion_classification",
+  "architecture": "distilbert-base-uncased-sequence-classification",
+  "model_version": "4.0.0-c",
+  "base_model_id": "distilbert/distilbert-base-uncased",
+  "base_model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "training_dataset_version": "SYMPAKIN_NLP_DATA_V4_0_C_REMEDIATED",
+  "training_data_license_tier": "UNRESTRICTED_SIMULATED_DIALOGUE_WEAK_LABELS",
+  "training_configuration": {
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 3e-05,
+    "train_cues": 5109
+  },
+  "training_seed": 42,
+  "validation_metrics": {
+    "run_name": "distilbert_assertion",
+    "model_type": "TRANSFORMER_DISTILBERT",
+    "labels": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN"
+    ],
+    "best_epoch": 3,
+    "accuracy": 0.9587,
+    "macro_f1": 0.7242,
+    "weighted_f1": 0.9547,
+    "calibration_metrics": {
+      "ece_15bins": 0.01775,
+      "brier_score": 0.07628,
+      "nll": 0.1765
+    },
+    "temperature": 1.2237,
+    "train_seconds": 37.79,
+    "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/context/distilbert_assertion"
+  },
+  "hardware_requirements": {
+    "cpu_compatible": true,
+    "gpu_recommended": true
+  },
+  "inference_latency_ms": {
+    "pipeline_cpu_fp32_p50_ms": 120.89,
+    "pipeline_gpu_fp16_p50_ms": 71.87
+  },
+  "known_limitations": [
+    "Trained strictly on LOCAL_WEAK_SUPERVISION_1.0.0 cues; metrics measure agreement with weak labels rather than gold clinician judgment.",
+    "Rule-based NegEx clause guards remain mandatory in hybrid safety validation."
+  ],
+  "deployment_eligibility": "RESEARCH_AND_INTERNAL_BENCHMARK_ONLY",
+  "independent_evaluation_status": "NOT_RUN_RESERVED_FOR_V4_0_E",
+  "model_checksum": "e56811a35ba4aaec46bcf466107c9219bf225dd08d17f46bac3f92f8f8b2b1e8",
+  "tokenizer_checksum": "1b19820b21bee2ab9a5d3f2ac461f9517c4589536c7d751d60d38877993c5e8b",
+  "calibration_artifact_checksum": "6f8af70b2585ab6803f6f7f84f8a2143e6c89ead8fb80370c3e6ffe74a73a84c",
+  "registered_at": "2026-12-24T15:37:15Z"
+}

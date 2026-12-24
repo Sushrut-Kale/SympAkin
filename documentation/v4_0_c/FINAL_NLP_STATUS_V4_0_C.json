@@ -1,0 +1,57 @@
+{
+  "phase": "SYMPAKIN_V4_0_C",
+  "classification": "LOCAL NLP MODELS TRAINED WITH DOCUMENTED LIMITATIONS",
+  "gates_passed": 30,
+  "gates_total": 30,
+  "selected_models": {
+    "ner_medical": {
+      "model_id": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+      "checksum": "cfabf3ee6358c9740625bdea60c1a89b5789fa85c191ebba5a362c0e88708241"
+    },
+    "semantic_encoder": {
+      "model_id": "sympakin_semantic_bge_small_en_v1_5_ft",
+      "checksum": "9f7b449b0d84f12bd4e596370ace84a74f97af28cc23b14b81c432c873711751"
+    },
+    "clinical_context_assertion": {
+      "model_id": "sympakin_context_assertion_distilbert",
+      "checksum": "e56811a35ba4aaec46bcf466107c9219bf225dd08d17f46bac3f92f8f8b2b1e8"
+    },
+    "dialogue_answer": {
+      "model_id": "sympakin_dialogue_answer_distilbert",
+      "checksum": "92270681c9ee8182ead209ba2b2e008bbf581be604e041afbafca87bcd5eab44"
+    }
+  },
+  "key_metrics": {
+    "ner_best_val_micro_f1": 0.6136,
+    "ner_best_val_symptom_f1": 0.5754,
+    "semantic_best_val_pr_auc": 0.9935,
+    "semantic_best_val_f1": 0.9514,
+    "semantic_hard_neg_fp_rate": 0.2857,
+    "retrieval_top5_recall": 0.508,
+    "assertion_distilbert_weak_mf1": 0.7242,
+    "dialogue_answer_distilbert_weak_mf1": 0.995,
+    "cpu_fp32_p95_ms": 142.47,
+    "gpu_fp16_p95_ms": 93.61
+  },
+  "tests": {
+    "v4_0_c_pytest": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "summary_line": [
+        "============================= 7 passed in 14.77s =============================="
+      ]
+    },
+    "regression_pytest": {
+      "exit_code": 0,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "summary_line": [
+        "============================= 57 passed in 41.62s ============================="
+      ]
+    }
+  },
+  "evaluation_split_isolated": true
+}

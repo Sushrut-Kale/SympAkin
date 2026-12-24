@@ -1,0 +1,106 @@
+{
+  "run_name": "biomedbert_gold_plus_weak_s42",
+  "pretrained_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/biomedbert-base-uncased",
+  "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/ner/biomedbert_gold_plus_weak_s42",
+  "device": "cuda",
+  "train_docs": 8376,
+  "train_chunks": 10896,
+  "val_docs": 890,
+  "val_chunks": 1575,
+  "cal_chunks": 280,
+  "epochs": 3,
+  "batch_size": 8,
+  "grad_accum": 2,
+  "lr": 3e-05,
+  "max_length": 256,
+  "stride": 64,
+  "seed": 42,
+  "use_class_weights": false,
+  "best_epoch": 3,
+  "total_training_seconds": 457.15,
+  "peak_vram_mb": 2755.3,
+  "epoch_history": [
+    {
+      "run_name": "biomedbert_gold_plus_weak_s42",
+      "epoch": 1,
+      "train_loss": 0.40634,
+      "val_micro_f1": 0.5829,
+      "val_macro_f1": 0.4494,
+      "val_relaxed_f1": 0.7016,
+      "val_symptom_f1": 0.5492,
+      "val_disease_f1": 0.7473,
+      "val_ece": 0.01261,
+      "epoch_seconds": 148.75,
+      "peak_vram_mb": 2753.03
+    },
+    {
+      "run_name": "biomedbert_gold_plus_weak_s42",
+      "epoch": 2,
+      "train_loss": 0.15559,
+      "val_micro_f1": 0.6095,
+      "val_macro_f1": 0.4869,
+      "val_relaxed_f1": 0.7265,
+      "val_symptom_f1": 0.5639,
+      "val_disease_f1": 0.766,
+      "val_ece": 0.01602,
+      "epoch_seconds": 149.23,
+      "peak_vram_mb": 2753.03
+    },
+    {
+      "run_name": "biomedbert_gold_plus_weak_s42",
+      "epoch": 3,
+      "train_loss": 0.11977,
+      "val_micro_f1": 0.6136,
+      "val_macro_f1": 0.5093,
+      "val_relaxed_f1": 0.7278,
+      "val_symptom_f1": 0.5754,
+      "val_disease_f1": 0.7684,
+      "val_ece": 0.02009,
+      "epoch_seconds": 148.9,
+      "peak_vram_mb": 2755.3
+    }
+  ],
+  "best_validation_span_metrics": {
+    "exact_tp": 9490,
+    "exact_fp": 5725,
+    "exact_fn": 6228,
+    "precision": 0.6237,
+    "recall": 0.6038,
+    "micro_f1": 0.6136,
+    "relaxed_f1": 0.7278,
+    "macro_f1": 0.5093,
+    "boundary_overlap_errors": 1766,
+    "entity_type_confusions": 556,
+    "per_label_f1": {
+      "SYMPTOM": 0.5754,
+      "CLINICAL_SIGN": 0.3131,
+      "DISEASE": 0.7684,
+      "MEDICATION": 0.5908,
+      "ANATOMY": 0.6327,
+      "CLINICAL_MEASUREMENT": 0.1058,
+      "MEDICAL_PROCEDURE": 0.5792
+    }
+  },
+  "calibration": {
+    "task": "medical_ner",
+    "method": "temperature_scaling",
+    "fitted_on_split": "calibration",
+    "temperature": 1.13,
+    "calibration_tokens": 55241,
+    "before_calibration": {
+      "ece_15bins": 0.01266,
+      "brier_score": 0.08002,
+      "nll": 0.17245
+    },
+    "after_calibration": {
+      "ece_15bins": 0.00525,
+      "brier_score": 0.0793,
+      "nll": 0.16954
+    },
+    "validation_calibration_after_scaling": {
+      "ece_15bins": 0.01033,
+      "brier_score": 0.09425,
+      "nll": 0.20012
+    }
+  }
+}

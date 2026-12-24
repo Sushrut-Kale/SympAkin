@@ -1,0 +1,85 @@
+{
+  "run_name": "bge_small_en_v1_5_ft",
+  "pretrained_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/bge-small-en-v1.5",
+  "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/semantic/bge_small_en_v1_5_ft",
+  "zero_shot_validation": {
+    "threshold": 0.59,
+    "total_pairs": 4810,
+    "precision": 0.9566,
+    "recall": 0.9413,
+    "f1": 0.9489,
+    "pr_auc": 0.9865,
+    "roc_auc": 0.9779,
+    "mean_pos_cos": 0.8421,
+    "mean_hard_neg_cos": 0.725,
+    "mean_random_neg_cos": 0.4753,
+    "hard_negative_fp_rate": 0.9714,
+    "hard_negative_count": 35,
+    "random_negative_fp_rate": 0.0438,
+    "calibration_metrics": {
+      "ece_15bins": 0.03959,
+      "brier_score": 0.10141,
+      "nll": 0.18604
+    }
+  },
+  "finetuned_validation": {
+    "threshold": 0.56,
+    "total_pairs": 4810,
+    "precision": 0.9707,
+    "recall": 0.9327,
+    "f1": 0.9514,
+    "pr_auc": 0.9935,
+    "roc_auc": 0.9907,
+    "mean_pos_cos": 0.8725,
+    "mean_hard_neg_cos": 0.3571,
+    "mean_random_neg_cos": 0.144,
+    "hard_negative_fp_rate": 0.2857,
+    "hard_negative_count": 35,
+    "random_negative_fp_rate": 0.0351,
+    "calibration_metrics": {
+      "ece_15bins": 0.01938,
+      "brier_score": 0.07274,
+      "nll": 0.12804
+    }
+  },
+  "best_epoch": 2,
+  "total_training_seconds": 135.64,
+  "peak_vram_mb": 1964.68,
+  "epoch_history": [
+    {
+      "run_name": "bge_small_en_v1_5_ft",
+      "epoch": 1,
+      "train_loss": 0.05292,
+      "val_pr_auc": 0.9928,
+      "val_roc_auc": 0.9897,
+      "val_f1_at_zs_th": 0.9461,
+      "val_hard_neg_cos": 0.363,
+      "epoch_seconds": 68.88,
+      "peak_vram_mb": 1964.68
+    },
+    {
+      "run_name": "bge_small_en_v1_5_ft",
+      "epoch": 2,
+      "train_loss": 0.02537,
+      "val_pr_auc": 0.9935,
+      "val_roc_auc": 0.9907,
+      "val_f1_at_zs_th": 0.9489,
+      "val_hard_neg_cos": 0.3571,
+      "epoch_seconds": 65.04,
+      "peak_vram_mb": 1964.68
+    }
+  ],
+  "calibration": {
+    "task": "semantic_matching",
+    "method": "logistic_similarity_calibration",
+    "fitted_on_split": "calibration",
+    "optimal_cosine_threshold": 0.56,
+    "logistic_coef": 9.515499477845298,
+    "logistic_intercept": -4.650318992684442,
+    "calibration_split_metrics": {
+      "ece_15bins": 0.01079,
+      "brier_score": 0.07717,
+      "nll": 0.14172
+    }
+  }
+}

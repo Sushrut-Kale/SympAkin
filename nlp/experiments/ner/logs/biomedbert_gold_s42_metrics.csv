@@ -1,0 +1,5 @@
+timestamp,run_name,epoch,train_loss,val_micro_f1,val_macro_f1,val_relaxed_f1,val_symptom_f1,val_disease_f1,val_ece,epoch_seconds,peak_vram_mb
+2026-12-24T15:15:14Z,biomedbert_gold_s42,1,0.51209,0.5532,0.3885,0.68,0.3917,0.7295,0.01445,85.11,2741.69
+2026-12-24T15:16:40Z,biomedbert_gold_s42,2,0.17309,0.599,0.4649,0.7139,0.5353,0.7569,0.01832,85.2,2741.69
+2026-12-24T15:18:06Z,biomedbert_gold_s42,3,0.13249,0.6072,0.4981,0.7207,0.5743,0.7674,0.01917,85.39,2741.69
+2026-12-24T15:19:32Z,biomedbert_gold_s42,4,0.11425,0.612,0.5005,0.7227,0.5682,0.77,0.02166,85.25,2741.69

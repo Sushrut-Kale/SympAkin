@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-24T15:32:40Z", "run_name": "distilbert_assertion", "epoch": 1, "train_loss": 0.69209, "val_macro_f1": 0.6851, "val_weighted_f1": 0.9054, "val_accuracy": 0.9091}
+{"timestamp": "2026-12-24T15:32:53Z", "run_name": "distilbert_assertion", "epoch": 2, "train_loss": 0.16224, "val_macro_f1": 0.7107, "val_weighted_f1": 0.9383, "val_accuracy": 0.9421}
+{"timestamp": "2026-12-24T15:33:05Z", "run_name": "distilbert_assertion", "epoch": 3, "train_loss": 0.08605, "val_macro_f1": 0.7242, "val_weighted_f1": 0.9547, "val_accuracy": 0.9587}

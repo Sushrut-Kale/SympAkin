@@ -1,0 +1,189 @@
+{
+  "phase": "SYMPAKIN_V4_0_C",
+  "evaluated_utc": "2026-12-24T15:39:10.130928+00:00",
+  "gates_total": 30,
+  "gates_passed": 30,
+  "gates_failed": 0,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "Existing frozen datasets and model artifacts preserved",
+      "status": "PASS",
+      "evidence": "V2=67/67, V4A=117/117"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "Known substantive dialogue overlap investigated and remediated",
+      "status": "PASS",
+      "evidence": "446,145 SimHash near-dup edges + 56,609 MTS links clustered -> 0 train/val vs eval overlap"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "Cross-task leakage audited",
+      "status": "PASS",
+      "evidence": "0 surface-term overlap across semantic train/cal/val/eval; clinical context aligned to dialogue clusters"
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "Corrected NLP training snapshot frozen",
+      "status": "PASS",
+      "evidence": "nlp/data/manifests/NLP_CORRECTED_SPLIT_MANIFEST.json + SYMPAKIN_NLP_DATA_V4_0_C_REMEDIATED"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "Human annotation workflow prepared",
+      "status": "PASS",
+      "evidence": "750-row spreadsheet CSV + validate_imported_human_review() rejecting pending/eval-leaked records"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "Weak-label training policy implemented",
+      "status": "PASS",
+      "evidence": "Accepted 4988 train-only high-precision weak docs (weight=0.35), rejected 3234"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "Hardware and dependency compatibility verified",
+      "status": "PASS",
+      "evidence": "Python 3.11.9 .venv_nlp + torch 2.11.0+cu128 + CUDA 12.8 under WDAC"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "GPU training smoke test executed or documented",
+      "status": "PASS",
+      "evidence": "RTX 5050 Laptop GPU 8-step loss=1.8746 peak=18.68MB"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "Pretrained model licenses and checksums verified",
+      "status": "PASS",
+      "evidence": "4 Safetensors encoders (Apache-2.0 / MIT) verified offline with SHA256s"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "NER training dataset alignment verified",
+      "status": "PASS",
+      "evidence": "Subword offset-mapping BIO alignment tested and verified round-trip"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "At least one medical NER model actually trained",
+      "status": "PASS",
+      "evidence": "4 NER GPU runs; best=biomedbert_gold_plus_weak_s42 val micro_f1=0.6136"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "At least one semantic matching model actually trained",
+      "status": "PASS",
+      "evidence": "2 bi-encoder runs; best=bge_small_en_v1_5_ft PR-AUC=0.9935 F1=0.9514"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Semantic retrieval index operational",
+      "status": "PASS",
+      "evidence": "Unrestricted=11730 entries; Research=69727 entries; 1.05ms/query"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Clinical context learning feasibility evaluated",
+      "status": "PASS",
+      "evidence": "Rules vs TF-IDF vs DistilBERT vs MultiTask evaluated (Assertion DistilBERT weak-acc=0.9587, macro_f1=0.7242)"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Clinical attribute learning feasibility evaluated",
+      "status": "PASS",
+      "evidence": "890 weak docs assessed; decision=RETAIN_V4_0_B_DETERMINISTIC_ATTRIBUTE_RULES"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Dialogue understanding learning feasibility evaluated",
+      "status": "PASS",
+      "evidence": "V4.0-B Rules vs TF-IDF vs DistilBERT compared on 249 weak val examples (DistilBERT macro_f1=0.995)"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "Rule-based and learned baselines compared fairly",
+      "status": "PASS",
+      "evidence": "Rules vs TF-IDF linear vs DistilBERT vs MultiTask + Gold vs Gold+Weak documented"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "Model selection based exclusively on permitted development results",
+      "status": "PASS",
+      "evidence": "All selection & calibration confined strictly to validation and calibration partitions"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Calibration and abstention evaluated",
+      "status": "PASS",
+      "evidence": "NER T=1.13, Semantic cosine_th=0.56, 62/100 ambiguous flagged"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "Medical safety architecture preserved",
+      "status": "PASS",
+      "evidence": "Zero clinical diagnostic autonomy or safety overrides added; backend V3.1 regression intact"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "Model artifacts safely serialized",
+      "status": "PASS",
+      "evidence": "100% Safetensors / NumPy .npz + JSON; zero .pkl/.pickle weights"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "Training data licensing inherited correctly",
+      "status": "PASS",
+      "evidence": "Separate unrestricted (11,730) & research_only (69,727) indexes + manifest license tiers"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "Local model inference operational",
+      "status": "PASS",
+      "evidence": "LocalMedicalNLPEngine runs CPU FP32, CPU INT8, and GPU FP16 cleanly"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "Offline inference verified",
+      "status": "PASS",
+      "evidence": "Socket non-loopback connect blocked; 0 external attempts on both CPU & CUDA"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Resource consumption measured",
+      "status": "PASS",
+      "evidence": "Peak NER VRAM=2755.3MB; CPU FP32 P95=142.47ms; GPU FP16 P95=93.61ms"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "Independent evaluation partition preserved",
+      "status": "PASS",
+      "evidence": "evaluation splits untouched across training, calibration, tuning, and V4.0-C reports"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "Automated regression tests executed",
+      "status": "PASS",
+      "evidence": "V4.0-C pytest=7/7, Regressions=57/57"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "Model registry and reproducibility artifacts complete",
+      "status": "PASS",
+      "evidence": "All 4 selected model manifests signed with SHA256 + requirements_v4_0_c_train.lock.txt"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Known limitations documented",
+      "status": "PASS",
+      "evidence": "No human English patient-dialogue NER/context corpus; weak-label ceilings & rule retention recorded"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "V4.0-D hybrid integration handoff prepared",
+      "status": "PASS",
+      "evidence": "V4_0_D_HANDOFF_REPORT.md + NLP_INDEPENDENT_EVALUATION_PROTOCOL.md complete"
+    }
+  ]
+}

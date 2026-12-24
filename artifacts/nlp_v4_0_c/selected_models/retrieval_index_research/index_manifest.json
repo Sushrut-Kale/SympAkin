@@ -1,0 +1,13 @@
+{
+  "num_entries": 69727,
+  "embedding_dim": 384,
+  "vector_dtype": "float16",
+  "similarity_threshold": 0.56,
+  "margin_threshold": 0.03,
+  "vectors_size_mb": 47.076,
+  "vectors_sha256": "353aaf773ea8d94dd03c4de2220cbeae6fe0d9770da1fd4865230a1139123528",
+  "concepts_sha256": "59dab2c391a38a954764a114ee740b93eb1e550400069102c37a26374925a6b4",
+  "license_tier": "research_only",
+  "encoder_model_id": "sympakin_semantic_bge_small_en_v1_5_ft",
+  "build_seconds": 8.29
+}

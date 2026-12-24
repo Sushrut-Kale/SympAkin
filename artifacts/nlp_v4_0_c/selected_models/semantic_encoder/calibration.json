@@ -1,0 +1,13 @@
+{
+  "task": "semantic_matching",
+  "method": "logistic_similarity_calibration",
+  "fitted_on_split": "calibration",
+  "optimal_cosine_threshold": 0.56,
+  "logistic_coef": 9.515499477845298,
+  "logistic_intercept": -4.650318992684442,
+  "calibration_split_metrics": {
+    "ece_15bins": 0.01079,
+    "brier_score": 0.07717,
+    "nll": 0.14172
+  }
+}

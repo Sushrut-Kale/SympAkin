@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-24T15:34:35Z", "run": "multitask_context", "epoch": 1, "loss": 1.0076, "ass_mf1": 0.6673, "exp_mf1": 0.629, "tmp_mf1": 0.5941}
+{"timestamp": "2026-12-24T15:34:47Z", "run": "multitask_context", "epoch": 2, "loss": 0.2135, "ass_mf1": 0.7119, "exp_mf1": 0.9492, "tmp_mf1": 0.6652}
+{"timestamp": "2026-12-24T15:35:00Z", "run": "multitask_context", "epoch": 3, "loss": 0.0973, "ass_mf1": 0.7287, "exp_mf1": 0.9608, "tmp_mf1": 0.6652}
+{"timestamp": "2026-12-24T15:35:12Z", "run": "multitask_context", "epoch": 4, "loss": 0.0575, "ass_mf1": 0.7287, "exp_mf1": 0.9608, "tmp_mf1": 0.6652}

@@ -1,0 +1,3 @@
+timestamp,run_name,epoch,train_loss,val_pr_auc,val_roc_auc,val_f1_at_zs_th,val_hard_neg_cos,epoch_seconds,peak_vram_mb
+2026-12-24T15:30:44Z,bge_small_en_v1_5_ft,1,0.05292,0.9928,0.9897,0.9461,0.363,68.88,1964.68
+2026-12-24T15:31:49Z,bge_small_en_v1_5_ft,2,0.02537,0.9935,0.9907,0.9489,0.3571,65.04,1964.68

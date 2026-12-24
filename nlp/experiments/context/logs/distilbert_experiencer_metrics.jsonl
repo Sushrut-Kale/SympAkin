@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-24T15:33:19Z", "run_name": "distilbert_experiencer", "epoch": 1, "train_loss": 0.37796, "val_macro_f1": 0.6989, "val_weighted_f1": 0.931, "val_accuracy": 0.9174}
+{"timestamp": "2026-12-24T15:33:31Z", "run_name": "distilbert_experiencer", "epoch": 2, "train_loss": 0.07655, "val_macro_f1": 0.7444, "val_weighted_f1": 0.9613, "val_accuracy": 0.9504}
+{"timestamp": "2026-12-24T15:33:44Z", "run_name": "distilbert_experiencer", "epoch": 3, "train_loss": 0.02587, "val_macro_f1": 0.7426, "val_weighted_f1": 0.961, "val_accuracy": 0.9504}

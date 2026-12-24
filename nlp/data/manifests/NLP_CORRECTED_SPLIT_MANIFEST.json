@@ -1,0 +1,120 @@
+{
+  "snapshot_version": "SYMPAKIN_NLP_DATA_V4_0_C_REMEDIATED",
+  "parent_snapshot": "SYMPAKIN_NLP_DATA_V4_0_A",
+  "snapshots_verified": {
+    "v2_files_verified": "67/67",
+    "v4a_files_verified": "117/117",
+    "v4a_all_match": true,
+    "v2_all_match": true,
+    "git_modified_or_untracked": 8
+  },
+  "ner_gold_remediation": {
+    "total_gold_docs": 5185,
+    "pmid_shared_medmentions_ncbi": 0,
+    "original_cross_split_pmid_or_neardup_leaks": 0,
+    "records_reassigned_for_isolation": 441,
+    "final_cross_split_component_overlaps": 0,
+    "final_split_counts": {
+      "train": 3388,
+      "evaluation": 745,
+      "validation": 890,
+      "calibration": 162
+    },
+    "output_path": "nlp/data/standardized/ner_gold_remediated_v4_0_c.jsonl"
+  },
+  "semantic_pairs_remediation": {
+    "total_pairs": 62967,
+    "original_train_eval_surface_term_overlap": 1974,
+    "corrected_train_eval_surface_term_overlap": 0,
+    "corrected_val_eval_surface_term_overlap": 0,
+    "unique_connected_clusters": 16850,
+    "pairs_reassigned": 40509,
+    "corrected_split_counts": {
+      "evaluation": 33052,
+      "train": 24754,
+      "validation": 3428,
+      "calibration": 1733
+    },
+    "output_path": "nlp/data/semantic_pairs/semantic_pairs_remediated_v4_0_c.parquet"
+  },
+  "dialogue_remediation": {
+    "english_dialogue_turns": 312864,
+    "unique_conversation_clusters": 2263,
+    "near_duplicate_simhash_edges_found": 446145,
+    "mts_family_links": 56609,
+    "corrected_train_vs_eval_substantive_overlap": 0,
+    "corrected_val_vs_eval_substantive_overlap": 0,
+    "corrected_turn_splits": {
+      "train": 301868,
+      "evaluation": 4178,
+      "validation": 4433,
+      "calibration": 2385
+    },
+    "answer_understanding_records": 15000,
+    "answer_understanding_reassigned": 3833,
+    "answer_understanding_unique_qa_pairs": 15000,
+    "outputs": [
+      "nlp/data/dialogue/english_dialogue_turns_remediated_v4_0_c.parquet",
+      "nlp/data/dialogue/answer_understanding_remediated_v4_0_c.jsonl"
+    ]
+  },
+  "corrected_split_assignment_rows": 83152,
+  "semantic_pairs": {
+    "total_pairs": 58827,
+    "original_train_eval_surface_term_overlap": 1974,
+    "corrected_train_eval_surface_term_overlap": 0,
+    "corrected_cal_eval_surface_term_overlap": 0,
+    "corrected_val_eval_surface_term_overlap": 0,
+    "corrected_train_val_surface_term_overlap": 0,
+    "dropped_cross_split_random_edges": 14575,
+    "generated_intrasplit_negatives": {
+      "train": 7112,
+      "calibration": 1422,
+      "validation": 1901
+    },
+    "split_breakdown": {
+      "train": {
+        "POSITIVE_EQUIVALENT": 27361,
+        "HARD_NEGATIVE": 310,
+        "RANDOM_UNRELATED_NEGATIVE": 13690
+      },
+      "calibration": {
+        "POSITIVE_EQUIVALENT": 2498,
+        "HARD_NEGATIVE": 29,
+        "RANDOM_UNRELATED_NEGATIVE": 1471
+      },
+      "validation": {
+        "POSITIVE_EQUIVALENT": 2810,
+        "HARD_NEGATIVE": 35,
+        "RANDOM_UNRELATED_NEGATIVE": 1965
+      },
+      "evaluation": {
+        "POSITIVE_EQUIVALENT": 3647,
+        "HARD_NEGATIVE": 1277,
+        "RANDOM_UNRELATED_NEGATIVE": 3734
+      }
+    }
+  },
+  "context_and_attributes_remediated": {
+    "training/clinical_context_remediated_v4_0_c.jsonl": {
+      "total": 3028,
+      "corrected_splits": {
+        "train": 2843,
+        "validation": 61,
+        "evaluation": 65,
+        "calibration": 39,
+        "evaluation_adversarial_challenge": 20
+      }
+    },
+    "training/clinical_attribute_remediated_v4_0_c.jsonl": {
+      "total": 890,
+      "corrected_splits": {
+        "train": 812,
+        "evaluation": 25,
+        "calibration": 14,
+        "validation": 33,
+        "evaluation_adversarial_challenge": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "manifest_version": "4.0-c",
+  "created_utc": "2026-12-24T14:50:17.510750+00:00",
+  "trust_remote_code": false,
+  "models": [
+    {
+      "alias": "distilbert-base-uncased",
+      "repo_id": "distilbert/distilbert-base-uncased",
+      "commit_sha": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "declared_license": "Apache-2.0",
+      "card_tags": [
+        "transformers",
+        "pytorch",
+        "tf",
+        "jax",
+        "rust",
+        "safetensors",
+        "distilbert",
+        "fill-mask",
+        "exbert",
+        "en",
+        "dataset:bookcorpus",
+        "dataset:wikipedia",
+        "arxiv:1910.01108",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "deploy:sagemaker",
+        "deploy:azure",
+        "region:us"
+      ],
+      "intended_tasks": [
+        "ner",
+        "clinical_context",
+        "dialogue_understanding"
+      ],
+      "local_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/distilbert-base-uncased",
+      "model_type": "distilbert",
+      "vocab_size": 30522,
+      "hidden_size": 768,
+      "parameter_count": 66362880,
+      "safetensors_files": [
+        "model.safetensors"
+      ],
+      "total_disk_mb": 256.23,
+      "offline_reload_verified": true,
+      "files": {
+        ".gitattributes": {
+          "size_bytes": 445,
+          "sha256": "98c91dabef4df27b2fc7c8454d220aba47476f73593cbd034d961fe4927304c1"
+        },
+        "config.json": {
+          "size_bytes": 483,
+          "sha256": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83"
+        },
+        "LICENSE": {
+          "size_bytes": 11356,
+          "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+        },
+        "model.safetensors": {
+          "size_bytes": 267954768,
+          "sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063"
+        },
+        "README.md": {
+          "size_bytes": 8577,
+          "sha256": "b925a22d8efd7a29608a0e10d3f2fb33d5d80df7de4ac6e34093853cd8e0274e"
+        },
+        "tokenizer.json": {
+          "size_bytes": 466062,
+          "sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98"
+        },
+        "tokenizer_config.json": {
+          "size_bytes": 48,
+          "sha256": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10"
+        },
+        "vocab.txt": {
+          "size_bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      }
+    },
+    {
+      "alias": "biomedbert-base-uncased",
+      "repo_id": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+      "commit_sha": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+      "declared_license": "MIT",
+      "card_tags": [
+        "transformers",
+        "pytorch",
+        "jax",
+        "bert",
+        "fill-mask",
+        "exbert",
+        "en",
+        "arxiv:2007.15779",
+        "license:mit",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "intended_tasks": [
+        "ner",
+        "clinical_context"
+      ],
+      "local_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/biomedbert-base-uncased",
+      "model_type": "bert",
+      "vocab_size": 30522,
+      "hidden_size": 768,
+      "parameter_count": 109482240,
+      "safetensors_files": [
+        "model.safetensors"
+      ],
+      "total_disk_mb": 417.885,
+      "offline_reload_verified": true,
+      "files": {
+        ".gitattributes": {
+          "size_bytes": 391,
+          "sha256": "f049f7c0d16eaffe605baca479013bcb7a3847077cf6e548ba7b228831cf9c38"
+        },
+        "config.json": {
+          "size_bytes": 698,
+          "sha256": "2c8b15a84a6da3d4dc915bdfbe76a1fed98bac36ca6fc988c56237351693159c"
+        },
+        "LICENSE.md": {
+          "size_bytes": 1072,
+          "sha256": "8542b3a65414366ae3228e8f1658e538ec95f9b8855599c9c6e36751d592be66"
+        },
+        "model.safetensors": {
+          "size_bytes": 437951328,
+          "sha256": "6debbaad3ff02e9d9a9f08e43135ba25d0397fdf922e98b026754b90e60c57f7"
+        },
+        "README.md": {
+          "size_bytes": 2436,
+          "sha256": "33ee2e0c3178e144af68c8e8c741a227373304151a6b53660c8542306fffb0d4"
+        },
+        "tokenizer_config.json": {
+          "size_bytes": 28,
+          "sha256": "53b6f42b8b8daddbdc6d3532c324187a92b46c1602bd6e8d4ad5a413b4fc90e1"
+        },
+        "vocab.txt": {
+          "size_bytes": 226150,
+          "sha256": "79489a52be45e6fa033521e8ce8e4f62aedc0a742ee2aa6fc04667e5b0b1454d"
+        }
+      }
+    },
+    {
+      "alias": "all-MiniLM-L6-v2",
+      "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "commit_sha": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "declared_license": "Apache-2.0",
+      "card_tags": [
+        "sentence-transformers",
+        "pytorch",
+        "tf",
+        "rust",
+        "onnx",
+        "safetensors",
+        "openvino",
+        "bert",
+        "feature-extraction",
+        "sentence-similarity",
+        "transformers",
+        "en",
+        "dataset:s2orc",
+        "dataset:flax-sentence-embeddings/stackexchange_xml",
+        "dataset:ms_marco",
+        "dataset:gooaq",
+        "dataset:yahoo_answers_topics",
+        "dataset:code_search_net",
+        "dataset:search_qa",
+        "dataset:eli5",
+        "dataset:snli",
+        "dataset:multi_nli",
+        "dataset:wikihow",
+        "dataset:natural_questions",
+        "dataset:trivia_qa"
+      ],
+      "intended_tasks": [
+        "semantic_matching",
+        "retrieval_index"
+      ],
+      "local_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/all-MiniLM-L6-v2",
+      "model_type": "bert",
+      "vocab_size": 30522,
+      "hidden_size": 384,
+      "parameter_count": 22713216,
+      "safetensors_files": [
+        "model.safetensors"
+      ],
+      "total_disk_mb": 87.948,
+      "offline_reload_verified": true,
+      "files": {
+        ".gitattributes": {
+          "size_bytes": 1229,
+          "sha256": "98ccb431c012ebfe976280fbd45aea4cec7409935868ccecf3954370f96732a1"
+        },
+        "1_Pooling/config.json": {
+          "size_bytes": 190,
+          "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+        },
+        "config.json": {
+          "size_bytes": 612,
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+        },
+        "config_sentence_transformers.json": {
+          "size_bytes": 116,
+          "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3"
+        },
+        "data_config.json": {
+          "size_bytes": 39265,
+          "sha256": "32edcb108fc2516b920734a862ae0692bcae1c5d45d5f8d972cb0d53434a4c54"
+        },
+        "model.safetensors": {
+          "size_bytes": 90868376,
+          "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+        },
+        "modules.json": {
+          "size_bytes": 349,
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        "openvino/openvino_model.xml": {
+          "size_bytes": 211315,
+          "sha256": "f87dd1482b2a745f8c699b81ddd9cbcad666a193be4693abcea44b7ac8c67c1e"
+        },
+        "openvino/openvino_model_qint8_quantized.xml": {
+          "size_bytes": 368006,
+          "sha256": "a19425e3f56f7736f752923f0a0b5a8d61c7878017f02e1fc9086615391105dd"
+        },
+        "README.md": {
+          "size_bytes": 10502,
+          "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "sentence_bert_config.json": {
+          "size_bytes": 53,
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+        },
+        "special_tokens_map.json": {
+          "size_bytes": 112,
+          "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+        },
+        "tokenizer.json": {
+          "size_bytes": 466247,
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+        },
+        "tokenizer_config.json": {
+          "size_bytes": 350,
+          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+        },
+        "train_script.py": {
+          "size_bytes": 13156,
+          "sha256": "f9b98b9d203d728cbf93ccdbae84131ab926541b56196f11d1385fed0b4d1a07"
+        },
+        "vocab.txt": {
+          "size_bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      }
+    },
+    {
+      "alias": "bge-small-en-v1.5",
+      "repo_id": "BAAI/bge-small-en-v1.5",
+      "commit_sha": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "declared_license": "MIT",
+      "card_tags": [
+        "sentence-transformers",
+        "pytorch",
+        "onnx",
+        "safetensors",
+        "bert",
+        "feature-extraction",
+        "sentence-similarity",
+        "transformers",
+        "mteb",
+        "en",
+        "arxiv:2401.03462",
+        "arxiv:2312.15503",
+        "arxiv:2311.13534",
+        "arxiv:2310.07554",
+        "arxiv:2309.07597",
+        "license:mit",
+        "model-index",
+        "text-embeddings-inference",
+        "endpoints_compatible",
+        "deploy:sagemaker",
+        "region:us"
+      ],
+      "intended_tasks": [
+        "semantic_matching",
+        "retrieval_index"
+      ],
+      "local_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/bge-small-en-v1.5",
+      "model_type": "bert",
+      "vocab_size": 30522,
+      "hidden_size": 384,
+      "parameter_count": 33360000,
+      "safetensors_files": [
+        "model.safetensors"
+      ],
+      "total_disk_mb": 128.28,
+      "offline_reload_verified": true,
+      "files": {
+        ".gitattributes": {
+          "size_bytes": 1519,
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+        },
+        "1_Pooling/config.json": {
+          "size_bytes": 190,
+          "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c"
+        },
+        "config.json": {
+          "size_bytes": 743,
+          "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        "config_sentence_transformers.json": {
+          "size_bytes": 124,
+          "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56"
+        },
+        "model.safetensors": {
+          "size_bytes": 133466304,
+          "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+        },
+        "modules.json": {
+          "size_bytes": 349,
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        "README.md": {
+          "size_bytes": 94783,
+          "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837"
+        },
+        "sentence_bert_config.json": {
+          "size_bytes": 52,
+          "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf"
+        },
+        "special_tokens_map.json": {
+          "size_bytes": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+        },
+        "tokenizer.json": {
+          "size_bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        "tokenizer_config.json": {
+          "size_bytes": 366,
+          "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+        },
+        "vocab.txt": {
+          "size_bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      }
+    }
+  ]
+}

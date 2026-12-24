@@ -1,0 +1,4 @@
+timestamp,run_name,epoch,train_loss,val_macro_f1,val_weighted_f1,val_accuracy
+2026-12-24T15:32:40Z,distilbert_assertion,1,0.69209,0.6851,0.9054,0.9091
+2026-12-24T15:32:53Z,distilbert_assertion,2,0.16224,0.7107,0.9383,0.9421
+2026-12-24T15:33:05Z,distilbert_assertion,3,0.08605,0.7242,0.9547,0.9587

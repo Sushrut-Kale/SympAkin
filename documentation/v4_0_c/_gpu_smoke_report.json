@@ -1,0 +1,19 @@
+{
+  "os": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "ram_total_gb": 15.71,
+  "ram_avail_gb": 5.16,
+  "disk_s_free_gb": 234.79,
+  "gpu_smoke_test_passed": true,
+  "torch_version": "2.11.0+cu128",
+  "cuda_compiled_version": "12.8",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "compute_capability": "12.0",
+  "total_vram_mb": 8150.56,
+  "bf16_supported": true,
+  "fp16_supported": true,
+  "peak_gpu_vram_allocated_mb": 18.68,
+  "smoke_test_duration_ms": 11444.47,
+  "smoke_loss_value": 1.8746
+}

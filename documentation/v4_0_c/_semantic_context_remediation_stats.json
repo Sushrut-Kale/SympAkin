@@ -1,0 +1,64 @@
+{
+  "semantic_pairs": {
+    "total_pairs": 58827,
+    "original_train_eval_surface_term_overlap": 1974,
+    "corrected_train_eval_surface_term_overlap": 0,
+    "corrected_cal_eval_surface_term_overlap": 0,
+    "corrected_val_eval_surface_term_overlap": 0,
+    "corrected_train_val_surface_term_overlap": 0,
+    "dropped_cross_split_random_edges": 14575,
+    "generated_intrasplit_negatives": {
+      "train": 7112,
+      "calibration": 1422,
+      "validation": 1901
+    },
+    "split_breakdown": {
+      "train": {
+        "POSITIVE_EQUIVALENT": 27361,
+        "HARD_NEGATIVE": 310,
+        "RANDOM_UNRELATED_NEGATIVE": 13690
+      },
+      "calibration": {
+        "POSITIVE_EQUIVALENT": 2498,
+        "HARD_NEGATIVE": 29,
+        "RANDOM_UNRELATED_NEGATIVE": 1471
+      },
+      "validation": {
+        "POSITIVE_EQUIVALENT": 2810,
+        "HARD_NEGATIVE": 35,
+        "RANDOM_UNRELATED_NEGATIVE": 1965
+      },
+      "evaluation": {
+        "POSITIVE_EQUIVALENT": 3647,
+        "HARD_NEGATIVE": 1277,
+        "RANDOM_UNRELATED_NEGATIVE": 3734
+      }
+    }
+  },
+  "terminology_caches": {
+    "terminology/symptom_lexicon_v4_0_c_cache.jsonl": 57526,
+    "terminology/consumer_health_terms_v4_0_c_cache.jsonl": 167653
+  },
+  "context_and_attributes": {
+    "training/clinical_context_remediated_v4_0_c.jsonl": {
+      "total": 3028,
+      "corrected_splits": {
+        "train": 2843,
+        "validation": 61,
+        "evaluation": 65,
+        "calibration": 39,
+        "evaluation_adversarial_challenge": 20
+      }
+    },
+    "training/clinical_attribute_remediated_v4_0_c.jsonl": {
+      "total": 890,
+      "corrected_splits": {
+        "train": 812,
+        "evaluation": 25,
+        "calibration": 14,
+        "validation": 33,
+        "evaluation_adversarial_challenge": 6
+      }
+    }
+  }
+}
