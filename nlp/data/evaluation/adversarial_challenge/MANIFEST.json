@@ -1,0 +1,8 @@
+{
+  "task": "adversarial_challenge",
+  "annotation_origin": "SYNTHETIC_CHALLENGE_UNIT_NOT_GOLD_TRUTH",
+  "license_tier": "unrestricted",
+  "split": "evaluation_adversarial_challenge",
+  "schema_version": "1.0.0",
+  "record_count": 20
+}

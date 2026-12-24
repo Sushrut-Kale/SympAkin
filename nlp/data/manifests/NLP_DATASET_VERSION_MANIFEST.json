@@ -1,0 +1,696 @@
+{
+  "snapshot_id": "SYMPAKIN_NLP_DATA_V4_0_A",
+  "v2_frozen_snapshot_dependency": "V2_FROZEN_2026_12_24",
+  "schema_version": "1.0.0",
+  "frozen_at": "2026-12-24T14:08:41Z",
+  "immutable": true,
+  "total_frozen_files": 117,
+  "total_size_mb": 366.51,
+  "export_summary": {
+    "ner_gold": {
+      "train": 3018,
+      "calibration": 210,
+      "validation": 978,
+      "evaluation": 979
+    },
+    "ner_weak": {
+      "train": 6387,
+      "calibration": 329,
+      "validation": 498,
+      "evaluation": 1008
+    },
+    "entity_linking": {
+      "train": 50251,
+      "calibration": 3449,
+      "validation": 16718,
+      "evaluation": 16106
+    },
+    "semantic_matching": {
+      "train": 47059,
+      "calibration": 3090,
+      "validation": 6328,
+      "evaluation": 6490
+    },
+    "negation": {
+      "train": 1097,
+      "calibration": 40,
+      "validation": 104,
+      "evaluation": 188
+    },
+    "assertion": {
+      "train": 2313,
+      "calibration": 97,
+      "validation": 223,
+      "evaluation": 375
+    },
+    "experiencer": {
+      "train": 394,
+      "calibration": 22,
+      "validation": 33,
+      "evaluation": 51
+    },
+    "temporality": {
+      "train": 234,
+      "calibration": 10,
+      "validation": 27,
+      "evaluation": 45
+    },
+    "adversarial_challenge_units": 20,
+    "clinical_attributes": {
+      "train": 701,
+      "calibration": 35,
+      "validation": 57,
+      "evaluation": 91
+    },
+    "dialogue_understanding": {
+      "train": 23751,
+      "calibration": 1403,
+      "validation": 873,
+      "evaluation": 2627
+    },
+    "question_understanding_en": {
+      "train": 8386,
+      "calibration": 532,
+      "validation": 1169,
+      "evaluation": 1129
+    }
+  },
+  "checksum_verified_files": [
+    {
+      "path": "nlp/configs/annotation_schema.yaml",
+      "size_bytes": 2803,
+      "sha256": "8e09ecf490d8fb79f2ccab0777d1a721fffdb22c8baf832cfa148d2de085000a"
+    },
+    {
+      "path": "nlp/configs/pipeline_config.yaml",
+      "size_bytes": 754,
+      "sha256": "bcac6c75c7825ad58396157f84fe8230fb1cd016b3c9fc7048810d1c433658d6"
+    },
+    {
+      "path": "nlp/data/manifests/NER_LABEL_MAPPING.csv",
+      "size_bytes": 25360,
+      "sha256": "ee619664e3e43fe79b6f778c9a3b79c7049380406854c96b3ee13fe2b30d874f"
+    },
+    {
+      "path": "nlp/data/manifests/NLP_SOURCE_REGISTRY.csv",
+      "size_bytes": 49330,
+      "sha256": "f3c3d9883f3118424dc6027d1ae117cc0c80ff6f62001a795a1b1afb9ee79f71"
+    },
+    {
+      "path": "nlp/data/manifests/NLP_EVALUATION_ISOLATION.json",
+      "size_bytes": 412,
+      "sha256": "091c220ef49dd2a31d1e53eb578121a2fe0d71fc3d09d187c25f6cbba9000f98"
+    },
+    {
+      "path": "nlp/data/manifests/NLP_SPLIT_MANIFEST.json",
+      "size_bytes": 1986,
+      "sha256": "cf5b1745730c390a91d67a67c6ee470eb307ab724a8aadf857e9148089619b7c"
+    },
+    {
+      "path": "nlp/data/manifests/NLP_SPLIT_ASSIGNMENTS.parquet",
+      "size_bytes": 462546,
+      "sha256": "5bdf2549bc4d5f1520c886e1ad3c06bc3d7f674e2b02130c69f2c6369a6b9c4c",
+      "num_rows": 45069
+    },
+    {
+      "path": "nlp/data/terminology/ambiguous_terms.parquet",
+      "size_bytes": 681317,
+      "sha256": "f28c1fffb34337948ca6f995a7001a40bf7bea4ffb1e0eda27ad8b5edb1e9897",
+      "num_rows": 18529
+    },
+    {
+      "path": "nlp/data/terminology/anatomy_lexicon.parquet",
+      "size_bytes": 1755332,
+      "sha256": "1609d0f45a17b528537521dba8350f54b2c554df108bbd381376cda9c211bb31",
+      "num_rows": 15047
+    },
+    {
+      "path": "nlp/data/terminology/consumer_health_terms.parquet",
+      "size_bytes": 5070941,
+      "sha256": "6b2765bca3fd4987d341260110b655e4e66e675709a026e1ecd622baf74f3e09",
+      "num_rows": 167653
+    },
+    {
+      "path": "nlp/data/terminology/disease_lexicon.parquet",
+      "size_bytes": 10566868,
+      "sha256": "0636347d572f8c22328cd9eab2297c3bb8e36b2d9007f4041d702d39d69aaefa",
+      "num_rows": 182734
+    },
+    {
+      "path": "nlp/data/terminology/medical_abbreviations.parquet",
+      "size_bytes": 31942,
+      "sha256": "89d5a753b517c5c7a8ea00f75958daa2f8225aff26f6e7e2a2b9412ddb3a7336",
+      "num_rows": 1098
+    },
+    {
+      "path": "nlp/data/terminology/symptom_lexicon.parquet",
+      "size_bytes": 3750793,
+      "sha256": "99f68e650c2af31c7cbe4d7254bc4a6bfe5aee6a248ad732817b0e975b23d4d9",
+      "num_rows": 57526
+    },
+    {
+      "path": "nlp/data/terminology/terminology_manifest.json",
+      "size_bytes": 640,
+      "sha256": "5b4d0a61ffead95d2bac2f4fe22d027b18510c979ed2213f02e2fef08d9ccbda"
+    },
+    {
+      "path": "nlp/data/semantic_pairs/ambiguous_pairs.parquet",
+      "size_bytes": 206781,
+      "sha256": "5c50daf33bd5ac4e9caa7dc28b5e4ea69f2788e25b2426ac7f806a570247bff8",
+      "num_rows": 5005
+    },
+    {
+      "path": "nlp/data/semantic_pairs/hard_negative_pairs.parquet",
+      "size_bytes": 71748,
+      "sha256": "c19f8222e54d7e40186d33bbcd056d7f5a265c9baa435988ba1dada305d0bb1c",
+      "num_rows": 1650
+    },
+    {
+      "path": "nlp/data/semantic_pairs/negative_pairs.parquet",
+      "size_bytes": 327914,
+      "sha256": "4748ca27f84618aae3746860d4d6177a010634c379c40d57e6f2b5dde82a0226",
+      "num_rows": 25000
+    },
+    {
+      "path": "nlp/data/semantic_pairs/positive_pairs.parquet",
+      "size_bytes": 1335490,
+      "sha256": "90a25ef7bed8c9ec6aa5af418517a4ff238cce06b3c9bea63e4639e6634484c9",
+      "num_rows": 36317
+    },
+    {
+      "path": "nlp/data/standardized/clinical_attribute_annotations.jsonl",
+      "size_bytes": 1636380,
+      "sha256": "d66f0485ff497eb7b9b8061f0ea9bd4eef51274cdfeb8685d1991106e13fd733"
+    },
+    {
+      "path": "nlp/data/standardized/clinical_context_annotations.jsonl",
+      "size_bytes": 4671329,
+      "sha256": "044afaa79db4a7a83a3183483a9be72e1c804fe9729f8f38f3d8a75dc458add2"
+    },
+    {
+      "path": "nlp/data/standardized/ddxplus_question_mapping.parquet",
+      "size_bytes": 13674,
+      "sha256": "77d46d2a04c159728e2d8e77e7cc6fe3445da69a1183219b33ea0875cfa3e84e",
+      "num_rows": 223
+    },
+    {
+      "path": "nlp/data/standardized/ner_gold.jsonl",
+      "size_bytes": 59704756,
+      "sha256": "9434b22898b13b851bcd89f80238e645cc2eac4ce2a652457c9082cfe387b535"
+    },
+    {
+      "path": "nlp/data/standardized/ner_weak.jsonl",
+      "size_bytes": 7820687,
+      "sha256": "0cf4f5598bdac6d9a6e481c27744d3ffafadfe968e0e47c4d3f213c6c45d4afd"
+    },
+    {
+      "path": "nlp/data/standardized/patient_question_bank.parquet",
+      "size_bytes": 2655717,
+      "sha256": "f8aa79baccb2722e6182894d64fc7fafbd80d513dc74e923063e6e5dfe004aa0",
+      "num_rows": 33509
+    },
+    {
+      "path": "nlp/data/dialogue/answer_understanding_examples.jsonl",
+      "size_bytes": 8564508,
+      "sha256": "6e7a2bc1dbebf8a8b32434e09e086cf624c45dad4156a97cdccffdeff018fb9a"
+    },
+    {
+      "path": "nlp/data/dialogue/context_examples.jsonl",
+      "size_bytes": 11331454,
+      "sha256": "c746bac587c17092fd128e264974575ed786f2883bc93dd56399fa39593c7bd5"
+    },
+    {
+      "path": "nlp/data/dialogue/conversations.parquet",
+      "size_bytes": 553087,
+      "sha256": "74b3a05d5fb985a4c3b95ffd56423eb9b186adea9222d6c073550b77aea32cf5",
+      "num_rows": 40468
+    },
+    {
+      "path": "nlp/data/dialogue/dialogue_turns.parquet",
+      "size_bytes": 126990479,
+      "sha256": "a1b8208325088655c28b7fb8eb603b92e26f15f0dfd87f5644ec74c6e6508745",
+      "num_rows": 925267
+    },
+    {
+      "path": "nlp/data/training/assertion/weak_research_only.jsonl",
+      "size_bytes": 976944,
+      "sha256": "b98559c131b5b8c0b52a7f385b9943a765be632d41f7d37b6d0fc2825ccd2289"
+    },
+    {
+      "path": "nlp/data/training/assertion/weak_unrestricted.jsonl",
+      "size_bytes": 2574693,
+      "sha256": "39f8d2cc350a8297be485ffdbff2199ac0cc3e2cc6b6af6f0e9301ea3607bbf5"
+    },
+    {
+      "path": "nlp/data/training/clinical_attributes/weak_research_only.jsonl",
+      "size_bytes": 378738,
+      "sha256": "216d1f9c80b80ba8a4e7c9612f42c0a833220170af085f0b5082d20f13af98be"
+    },
+    {
+      "path": "nlp/data/training/clinical_attributes/weak_unrestricted.jsonl",
+      "size_bytes": 899173,
+      "sha256": "ec56eec02bd69fe606e861faebe268621bcb89d18fa12ffe26b093bd88d02f36"
+    },
+    {
+      "path": "nlp/data/training/dialogue_understanding/answers_research_only.jsonl",
+      "size_bytes": 3235040,
+      "sha256": "1c93c08b40311b31e61ce1235c1eb1b0ec9558b69ed46b6fb274109eaa977e0b"
+    },
+    {
+      "path": "nlp/data/training/dialogue_understanding/answers_unrestricted.jsonl",
+      "size_bytes": 3486046,
+      "sha256": "561ba7557ddfcf37148811fa26af8bec739fba19474970f5e4619ffba38dbe2a"
+    },
+    {
+      "path": "nlp/data/training/dialogue_understanding/context_research_only.jsonl",
+      "size_bytes": 9649492,
+      "sha256": "0a0a6479cb212e1995887afaa469325f256baf9c93568634a26187f712463741"
+    },
+    {
+      "path": "nlp/data/training/dialogue_understanding/context_unrestricted.jsonl",
+      "size_bytes": 340106,
+      "sha256": "4b65983ffc211a435d9450193ea29bcf971a223a79050b2770880972a631c41c"
+    },
+    {
+      "path": "nlp/data/training/entity_linking/gold_entity_linking.jsonl",
+      "size_bytes": 20798483,
+      "sha256": "2fa6e14a34af3b43ca43ab80bfb5dc6ba3acc637ff43f2f950b644ab90a7b7ae"
+    },
+    {
+      "path": "nlp/data/training/experiencer/weak_research_only.jsonl",
+      "size_bytes": 105084,
+      "sha256": "0bdb2d5d5f9dd353371a6c02523def5154d247071e563bacf3ce7505e790f8ae"
+    },
+    {
+      "path": "nlp/data/training/experiencer/weak_unrestricted.jsonl",
+      "size_bytes": 536915,
+      "sha256": "ce3199fa3c128e7b4618a8a5077cb954d5532829470a2494f29bb03d1e780118"
+    },
+    {
+      "path": "nlp/data/training/negation/weak_research_only.jsonl",
+      "size_bytes": 467309,
+      "sha256": "6f26300ad9995f41c589f97a83e870960fc86a00c47e5e7798c27ed798967670"
+    },
+    {
+      "path": "nlp/data/training/negation/weak_unrestricted.jsonl",
+      "size_bytes": 1170900,
+      "sha256": "a0c2eaec3b20b9a66637590c8d389e45eea1f04558fbc7419fe6a8bda50e4a88"
+    },
+    {
+      "path": "nlp/data/training/ner/gold_unrestricted.jsonl",
+      "size_bytes": 34519811,
+      "sha256": "e166236ced3a84c8a488484d023de97c50b7c40e3669e545cebf8a73891809fe"
+    },
+    {
+      "path": "nlp/data/training/ner/weak_research_only.jsonl",
+      "size_bytes": 2186929,
+      "sha256": "86efa3e21d3627f80551eb9768498b6882182344119c82f92126a8b8e55d09e7"
+    },
+    {
+      "path": "nlp/data/training/ner/weak_unrestricted.jsonl",
+      "size_bytes": 3893383,
+      "sha256": "82d8ff1adba8c717b5b9268faa9b4611b11a7eb32700ceca6f367947f6b5d271"
+    },
+    {
+      "path": "nlp/data/training/temporality/weak_research_only.jsonl",
+      "size_bytes": 102661,
+      "sha256": "efe9a40bbe026947d49cb55b9069a55e0e809ac8aed39e5a34dbd1d5d0f0a6be"
+    },
+    {
+      "path": "nlp/data/training/temporality/weak_unrestricted.jsonl",
+      "size_bytes": 276909,
+      "sha256": "0e57eddf655e4a9943fcc624383c0b41e70db35177dd2534e576576389a65fc6"
+    },
+    {
+      "path": "nlp/data/training/question_understanding/questions_en_research_only.parquet",
+      "size_bytes": 30838,
+      "sha256": "c6cb09400a2fe997e73878f169f9fabdd9017a8faeee9df03291ab89d95c7778",
+      "num_rows": 390
+    },
+    {
+      "path": "nlp/data/training/question_understanding/questions_en_unrestricted.parquet",
+      "size_bytes": 699275,
+      "sha256": "3ba170619f2f32e7c81871aff52f4425ab6938a79405b14337f109f7bf751d63",
+      "num_rows": 7996
+    },
+    {
+      "path": "nlp/data/training/semantic_matching/pairs_research_only.parquet",
+      "size_bytes": 986922,
+      "sha256": "1ad09054f16a29abb97cc302c26e6bdd5a029839addae42f1423042d18b03430",
+      "num_rows": 26891
+    },
+    {
+      "path": "nlp/data/training/semantic_matching/pairs_unrestricted.parquet",
+      "size_bytes": 273420,
+      "sha256": "131d6b157bacb4161efe1575353d603eda535405e6fe398a5ff6733901dfe25f",
+      "num_rows": 20168
+    },
+    {
+      "path": "nlp/data/calibration/assertion/weak_research_only.jsonl",
+      "size_bytes": 53319,
+      "sha256": "9de4178baeea58049e3602560b1de77a715b0e6570807dc88131cc4e6380933a"
+    },
+    {
+      "path": "nlp/data/calibration/assertion/weak_unrestricted.jsonl",
+      "size_bytes": 102932,
+      "sha256": "ac47093aa5552b4896d6d19c88b411e21f3306202f57fe7014d88a5feb270dc7"
+    },
+    {
+      "path": "nlp/data/calibration/clinical_attributes/weak_research_only.jsonl",
+      "size_bytes": 18890,
+      "sha256": "bd04ae690d5b562b053f82284b6d21d770ed506ee8296de24e84f61231d1b4fe"
+    },
+    {
+      "path": "nlp/data/calibration/clinical_attributes/weak_unrestricted.jsonl",
+      "size_bytes": 43342,
+      "sha256": "2c5a97cf8fe14a086fe2be2a396f9778158bc35f4dc340f23403d8840d17fee9"
+    },
+    {
+      "path": "nlp/data/calibration/dialogue_understanding/answers_research_only.jsonl",
+      "size_bytes": 186634,
+      "sha256": "a60e43e1be5251af31e1d29ec2fdf946906ca7d8d6a6a10aba68b727c5424179"
+    },
+    {
+      "path": "nlp/data/calibration/dialogue_understanding/answers_unrestricted.jsonl",
+      "size_bytes": 151560,
+      "sha256": "a822de88571d38a6b3ba3e23fd61be668d521a26fe3de8ae5414aed39ad100d7"
+    },
+    {
+      "path": "nlp/data/calibration/dialogue_understanding/context_research_only.jsonl",
+      "size_bytes": 644096,
+      "sha256": "4ab3bb29cff95cd075f8bf214aedbb4b490cef647c39e094db0c88414f2c53bf"
+    },
+    {
+      "path": "nlp/data/calibration/dialogue_understanding/context_unrestricted.jsonl",
+      "size_bytes": 16108,
+      "sha256": "918bf4bf67db6d623acc6121c3afee8463805e993c63d4d66edd10a6c9d4deef"
+    },
+    {
+      "path": "nlp/data/calibration/entity_linking/gold_entity_linking.jsonl",
+      "size_bytes": 1448466,
+      "sha256": "292c3e2a1029d980b08cd007f799a4b35c5ff90a70617fe88721f5bb71809e35"
+    },
+    {
+      "path": "nlp/data/calibration/experiencer/weak_research_only.jsonl",
+      "size_bytes": 15324,
+      "sha256": "794f535d2b29dea447108b1c8ad77fc6bad9ff238bce96982a66cc6af66d9604"
+    },
+    {
+      "path": "nlp/data/calibration/experiencer/weak_unrestricted.jsonl",
+      "size_bytes": 26526,
+      "sha256": "fa745bbb56067ae43e63db952cef6738c3d000fbddbad9a5eb27bc04e36b04bb"
+    },
+    {
+      "path": "nlp/data/calibration/negation/weak_research_only.jsonl",
+      "size_bytes": 18852,
+      "sha256": "83d20902b610c521bc084c7183112555505e1deb61cb4a745d0d48e70a6e68d2"
+    },
+    {
+      "path": "nlp/data/calibration/negation/weak_unrestricted.jsonl",
+      "size_bytes": 36790,
+      "sha256": "6c442629506fb16f9be661f0bf32b76064af208996aab6f9b7dfc2a652c9975b"
+    },
+    {
+      "path": "nlp/data/calibration/ner/gold_unrestricted.jsonl",
+      "size_bytes": 2403247,
+      "sha256": "37b981ecf305dca634e0e046434e6868bbb13bfba686a9c8381575614d3bb75c"
+    },
+    {
+      "path": "nlp/data/calibration/ner/weak_research_only.jsonl",
+      "size_bytes": 142413,
+      "sha256": "105ee99d2945e387a004ce9b8f2e95f192b99ec3df861e52f9d94fdbfa84dd2f"
+    },
+    {
+      "path": "nlp/data/calibration/ner/weak_unrestricted.jsonl",
+      "size_bytes": 172283,
+      "sha256": "e9414b9686daccfe254840c740be6602201de7d29523037129dddb7aa4b22d85"
+    },
+    {
+      "path": "nlp/data/calibration/temporality/weak_research_only.jsonl",
+      "size_bytes": 6379,
+      "sha256": "1aae80cb5f106979bba203bb556ac956129ed15d31f3791c505147bb7b9ea2ef"
+    },
+    {
+      "path": "nlp/data/calibration/temporality/weak_unrestricted.jsonl",
+      "size_bytes": 12616,
+      "sha256": "bf6f0b2976d6c53d00c282db178be6e36e9f182c2b584c7905d6d3d64c55c749"
+    },
+    {
+      "path": "nlp/data/calibration/question_understanding/questions_en_research_only.parquet",
+      "size_bytes": 8890,
+      "sha256": "634cf1f068f006cdd6da12f12ea4d206cf3cdb966926ba92700fd14c9fc95cc7",
+      "num_rows": 28
+    },
+    {
+      "path": "nlp/data/calibration/question_understanding/questions_en_unrestricted.parquet",
+      "size_bytes": 54375,
+      "sha256": "fc0779355af31c1098690170bacd383b03f9957167ff4c3327f65e2b657d0998",
+      "num_rows": 504
+    },
+    {
+      "path": "nlp/data/calibration/semantic_matching/pairs_research_only.parquet",
+      "size_bytes": 70964,
+      "sha256": "b35e9b90b51f3595605a025b95f2484413fb28f6c385c5307a7bc4a2bd472884",
+      "num_rows": 1749
+    },
+    {
+      "path": "nlp/data/calibration/semantic_matching/pairs_unrestricted.parquet",
+      "size_bytes": 44135,
+      "sha256": "cb9715a7ea30a1167b02b757a13cfd3ebd560980922f9347e88b0ea58e926939",
+      "num_rows": 1341
+    },
+    {
+      "path": "nlp/data/validation/assertion/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/validation/assertion/weak_unrestricted.jsonl",
+      "size_bytes": 327548,
+      "sha256": "162d80562e9d7c780dc5672ff817226ecce8b0498c2dedf92396ea807eb7e57b"
+    },
+    {
+      "path": "nlp/data/validation/clinical_attributes/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/validation/clinical_attributes/weak_unrestricted.jsonl",
+      "size_bytes": 94819,
+      "sha256": "53278d1939a94f751aa4edad35225697b4476542f9c273057390faa385a4732b"
+    },
+    {
+      "path": "nlp/data/validation/dialogue_understanding/answers_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/validation/dialogue_understanding/answers_unrestricted.jsonl",
+      "size_bytes": 481010,
+      "sha256": "c7a86c8399af999145c70e7410e7eafecad0c56799c8a6cee67c69cb1079acba"
+    },
+    {
+      "path": "nlp/data/validation/dialogue_understanding/context_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/validation/dialogue_understanding/context_unrestricted.jsonl",
+      "size_bytes": 455,
+      "sha256": "37ba81f288c7b6c5d9a6f16073e487a7f36f33d069451a2f566a0978b120a9a5"
+    },
+    {
+      "path": "nlp/data/validation/entity_linking/gold_entity_linking.jsonl",
+      "size_bytes": 7003208,
+      "sha256": "6332527a2a8758c3f2412ba899fe1a4217571e56f73f39a0501fc44649e463c0"
+    },
+    {
+      "path": "nlp/data/validation/experiencer/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/validation/experiencer/weak_unrestricted.jsonl",
+      "size_bytes": 55590,
+      "sha256": "e7f632ed076abf1c793a8a41d4418b7cb23071d7aa79425356daa343c0e293d5"
+    },
+    {
+      "path": "nlp/data/validation/negation/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/validation/negation/weak_unrestricted.jsonl",
+      "size_bytes": 138040,
+      "sha256": "e43e08e3cc17149ebc5acb3e64e3ee4555ab34221bf9fcdd3aace692ceb84d7b"
+    },
+    {
+      "path": "nlp/data/validation/ner/gold_unrestricted.jsonl",
+      "size_bytes": 11469620,
+      "sha256": "dd4d94eac5921714e6325223bac3cf10196646633083289fc1ae647ebe4472de"
+    },
+    {
+      "path": "nlp/data/validation/ner/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/validation/ner/weak_unrestricted.jsonl",
+      "size_bytes": 470661,
+      "sha256": "92c8cd3214214fdbee44d0c40223276fa10959cbf6dcca13baca51ac77ae1594"
+    },
+    {
+      "path": "nlp/data/validation/temporality/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/validation/temporality/weak_unrestricted.jsonl",
+      "size_bytes": 44477,
+      "sha256": "9380b0821bfd32a506cad06a9fed2548399112505f79ab89dcd1b991ba0f743b"
+    },
+    {
+      "path": "nlp/data/validation/question_understanding/questions_en_research_only.parquet",
+      "size_bytes": 9718,
+      "sha256": "68356ea3a9ea653b67032e0b1afaabcba1f9c36abca8a553b9f8f52d7c069d31",
+      "num_rows": 53
+    },
+    {
+      "path": "nlp/data/validation/question_understanding/questions_en_unrestricted.parquet",
+      "size_bytes": 106502,
+      "sha256": "ee457591030131a3edbe0c818e7dc5fec8e3975ef31766e83627f6cc5eeb0287",
+      "num_rows": 1116
+    },
+    {
+      "path": "nlp/data/validation/semantic_matching/pairs_research_only.parquet",
+      "size_bytes": 137811,
+      "sha256": "7bf495098ea6b6377dd8b4509dac096492969c84522808a84e36a066b5c8df36",
+      "num_rows": 3581
+    },
+    {
+      "path": "nlp/data/validation/semantic_matching/pairs_unrestricted.parquet",
+      "size_bytes": 73130,
+      "sha256": "fbeaffa41591bb35deca4a0cf9a9b2283e5c7170625cb7d8fd909095bb89983a",
+      "num_rows": 2747
+    },
+    {
+      "path": "nlp/data/evaluation/adversarial_challenge/challenge_context_units.jsonl",
+      "size_bytes": 28872,
+      "sha256": "561214cab24b2f21db3341a2683206e2fc6b9ca362f8f06d873801eb175ed82b"
+    },
+    {
+      "path": "nlp/data/evaluation/assertion/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/evaluation/assertion/weak_unrestricted.jsonl",
+      "size_bytes": 607021,
+      "sha256": "bae74afad00ade487051d60ab0a37dad2da32ec1df9e60cd6f68a2554f085576"
+    },
+    {
+      "path": "nlp/data/evaluation/clinical_attributes/weak_research_only.jsonl",
+      "size_bytes": 2991,
+      "sha256": "e3a6b102fcf68305c3ba6b8657d2c1424baa15b32af6919e4ae8deb5ce527d66"
+    },
+    {
+      "path": "nlp/data/evaluation/clinical_attributes/weak_unrestricted.jsonl",
+      "size_bytes": 187264,
+      "sha256": "5a81ab96aa495e79b9fa6e3139ed4181fd66ead226b6dc42fb80c9e0a9c4817d"
+    },
+    {
+      "path": "nlp/data/evaluation/dialogue_understanding/answers_research_only.jsonl",
+      "size_bytes": 3639,
+      "sha256": "1ce1bfcf3455e03fad3281f063cc1f73b2a0f45b336fcceee4c3c39e55e09853"
+    },
+    {
+      "path": "nlp/data/evaluation/dialogue_understanding/answers_unrestricted.jsonl",
+      "size_bytes": 1020579,
+      "sha256": "5f5a0845fa54a63a1a339f1e4e7b50502491050dd498588f4693fc6d0c758517"
+    },
+    {
+      "path": "nlp/data/evaluation/dialogue_understanding/context_research_only.jsonl",
+      "size_bytes": 365099,
+      "sha256": "c86ae33f23ef5ae52ad1811a9f6d9b6262753d277a13a3fdbde09dba23d30620"
+    },
+    {
+      "path": "nlp/data/evaluation/dialogue_understanding/context_unrestricted.jsonl",
+      "size_bytes": 316098,
+      "sha256": "161340f298c134eec7f05cdcfdbf2571975c8ebd0cf34bd0b2cde0993db15001"
+    },
+    {
+      "path": "nlp/data/evaluation/entity_linking/gold_entity_linking.jsonl",
+      "size_bytes": 6747192,
+      "sha256": "f3eaffe79a0d5e431c13f46879980dc2dec040fd59b2d1700b8254f4c97e72d6"
+    },
+    {
+      "path": "nlp/data/evaluation/experiencer/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/evaluation/experiencer/weak_unrestricted.jsonl",
+      "size_bytes": 87071,
+      "sha256": "92e90ace565c5a38f6fa6150327c9657a04df28d4419ba30800b8d89cf8051e7"
+    },
+    {
+      "path": "nlp/data/evaluation/negation/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/evaluation/negation/weak_unrestricted.jsonl",
+      "size_bytes": 301837,
+      "sha256": "0f7a201161b72980fce57ca131a4c690a2146fca9623a9f7e94d8c32414f4a00"
+    },
+    {
+      "path": "nlp/data/evaluation/ner/gold_unrestricted.jsonl",
+      "size_bytes": 11312078,
+      "sha256": "e5ee007ce1728adfe14dcdc62e467f8502b46f89218f5709b24659330c296f42"
+    },
+    {
+      "path": "nlp/data/evaluation/ner/weak_research_only.jsonl",
+      "size_bytes": 118648,
+      "sha256": "c51c48841079135b0ece364e74a703fc31a698b2cd1c367fcec4cf7cd6444de4"
+    },
+    {
+      "path": "nlp/data/evaluation/ner/weak_unrestricted.jsonl",
+      "size_bytes": 836370,
+      "sha256": "728e5021e3f8237dccdbac83e0bfce6969bf45c218c5f782e1139c309e5e44fc"
+    },
+    {
+      "path": "nlp/data/evaluation/temporality/weak_research_only.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nlp/data/evaluation/temporality/weak_unrestricted.jsonl",
+      "size_bytes": 86115,
+      "sha256": "8b73d1f9e98978e5d3f5cd95ca758d910dd28550aa3e225a9e4fc51d10294c5b"
+    },
+    {
+      "path": "nlp/data/evaluation/question_understanding/questions_en_research_only.parquet",
+      "size_bytes": 12458,
+      "sha256": "9b11cbb84d8cf7d51eb06c3acf9e91c941fae62bd702a2e9b1cf1c2637aac295",
+      "num_rows": 61
+    },
+    {
+      "path": "nlp/data/evaluation/question_understanding/questions_en_unrestricted.parquet",
+      "size_bytes": 103381,
+      "sha256": "eb841f2f9d089cc1f361ef87202853317954b51ac747ccfa5a0c51733b2c2e85",
+      "num_rows": 1068
+    },
+    {
+      "path": "nlp/data/evaluation/semantic_matching/pairs_research_only.parquet",
+      "size_bytes": 142323,
+      "sha256": "86a8eec3efa7990fd82d59e117e89591b8bdd2e0f68cc35d3ed26b194d6ad7e7",
+      "num_rows": 3713
+    },
+    {
+      "path": "nlp/data/evaluation/semantic_matching/pairs_unrestricted.parquet",
+      "size_bytes": 73631,
+      "sha256": "986b7fc8fa8ea1b24bdfdee6fbfea8850e509d388be26f64afe60cf02ad58f0c",
+      "num_rows": 2777
+    }
+  ]
+}

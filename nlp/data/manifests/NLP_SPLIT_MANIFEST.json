@@ -1,0 +1,86 @@
+{
+  "snapshot_version": "SYMPAKIN_NLP_DATA_V4_0_A",
+  "generated_at": "2026-12-24T14:08:41Z",
+  "target_ratios": {
+    "train": 0.75,
+    "calibration": 0.05,
+    "validation": 0.1,
+    "evaluation": 0.1
+  },
+  "grouping_keys": [
+    "pmid (MedMentions/NCBI)",
+    "canonical_concept_id (semantic matching)",
+    "patient_group_id:dialogue_id (dialogues)",
+    "question_id (question bank)"
+  ],
+  "task_split_counts": {
+    "ner_gold": {
+      "train": 3018,
+      "calibration": 210,
+      "validation": 978,
+      "evaluation": 979
+    },
+    "ner_weak": {
+      "train": 6387,
+      "calibration": 329,
+      "validation": 498,
+      "evaluation": 1008
+    },
+    "entity_linking": {
+      "train": 50251,
+      "calibration": 3449,
+      "validation": 16718,
+      "evaluation": 16106
+    },
+    "semantic_matching": {
+      "train": 47059,
+      "calibration": 3090,
+      "validation": 6328,
+      "evaluation": 6490
+    },
+    "negation": {
+      "train": 1097,
+      "calibration": 40,
+      "validation": 104,
+      "evaluation": 188
+    },
+    "assertion": {
+      "train": 2313,
+      "calibration": 97,
+      "validation": 223,
+      "evaluation": 375
+    },
+    "experiencer": {
+      "train": 394,
+      "calibration": 22,
+      "validation": 33,
+      "evaluation": 51
+    },
+    "temporality": {
+      "train": 234,
+      "calibration": 10,
+      "validation": 27,
+      "evaluation": 45
+    },
+    "adversarial_challenge_units": 20,
+    "clinical_attributes": {
+      "train": 701,
+      "calibration": 35,
+      "validation": 57,
+      "evaluation": 91
+    },
+    "dialogue_understanding": {
+      "train": 23751,
+      "calibration": 1403,
+      "validation": 873,
+      "evaluation": 2627
+    },
+    "question_understanding_en": {
+      "train": 8386,
+      "calibration": 532,
+      "validation": 1169,
+      "evaluation": 1129
+    }
+  },
+  "total_split_assignment_rows": 45069
+}

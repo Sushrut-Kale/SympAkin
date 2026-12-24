@@ -1,0 +1,8 @@
+{
+  "task": "semantic_matching",
+  "annotation_origin": "ONTOLOGY_CADEC_CHV",
+  "license_tier": "research_only",
+  "split": "validation",
+  "schema_version": "1.0.0",
+  "record_count": 3581
+}

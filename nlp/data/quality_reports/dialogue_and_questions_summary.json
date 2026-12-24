@@ -1,0 +1,49 @@
+{
+  "permitted_conversations_exported": 40468,
+  "permitted_turns_exported": 925267,
+  "rejected_empty_or_corrupt_turns": 9202,
+  "duplicate_turns_flagged": 415294,
+  "privacy_quarantined_conversations": 197,
+  "pii_detections_redacted": {
+    "PERSON_NAME_CUE": 8920,
+    "MRN": 197,
+    "URL": 9
+  },
+  "conversations_by_tier": {
+    "unrestricted": 13477,
+    "research_only": 26991
+  },
+  "conversations_by_language": {
+    "en": 16120,
+    "zh": 24348
+  },
+  "turns_by_language": {
+    "en": 312864,
+    "zh": 611687,
+    "mixed": 716
+  },
+  "turns_by_speaker_role": {
+    "DOCTOR": 377202,
+    "PATIENT": 379589,
+    "OTHER": 168476
+  },
+  "patient_facing_questions_total": 33509,
+  "patient_facing_questions_by_language": {
+    "en": 11216,
+    "zh": 22284,
+    "mixed": 9
+  },
+  "patient_facing_questions_by_subtype": {
+    "BINARY": 31789,
+    "MULTI_SELECT": 2,
+    "ANATOMICAL": 327,
+    "CATEGORICAL": 14,
+    "SEVERITY": 53,
+    "FREQUENCY": 125,
+    "DURATION": 774,
+    "SAFETY": 421,
+    "CLARIFICATION": 4
+  },
+  "patient_facing_question_duplicates_flagged": 126,
+  "ddxplus_mapped_evidence_questions": 223
+}

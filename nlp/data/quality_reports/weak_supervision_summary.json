@@ -1,0 +1,57 @@
+{
+  "lf_version": "1.0.0",
+  "lf_vs_medmentions_gold_sample": {
+    "docs_checked": 300,
+    "exact_span_tp": 593,
+    "exact_span_fp": 3038,
+    "exact_span_fn": 1150,
+    "precision": 0.1633,
+    "recall": 0.3402,
+    "f1": 0.2207
+  },
+  "ner_weak_records": 8222,
+  "lf_abstention_zero_entity_patient_turns": 12428,
+  "lf_negation_uncertainty_conflicts": 160,
+  "schema_validation_errors": 0,
+  "clinical_context_records": 3028,
+  "clinical_attribute_records": 890,
+  "dialogue_context_records": 13654,
+  "answer_understanding_records": 15000,
+  "weak_entity_label_counts": {
+    "SYMPTOM": 13008,
+    "DISEASE": 336
+  },
+  "assertion_counts": {
+    "UNCERTAIN": 1430,
+    "ABSENT": 1784,
+    "PRESENT": 10145,
+    "UNKNOWN": 13
+  },
+  "temporality_counts": {
+    "CURRENT": 12946,
+    "HISTORICAL": 413,
+    "HYPOTHETICAL": 13
+  },
+  "experiencer_counts": {
+    "PATIENT": 12583,
+    "FAMILY_MEMBER": 712,
+    "OTHER_PERSON": 77
+  },
+  "attribute_counts": {
+    "DURATION": 74,
+    "LATERALITY": 674,
+    "SEVERITY": 164,
+    "FREQUENCY": 130,
+    "TRIGGER": 20,
+    "ONSET": 42,
+    "RELIEVING_FACTOR": 6,
+    "MEASUREMENT_VALUE": 1,
+    "MEASUREMENT_UNIT": 1
+  },
+  "weak_ner_splits": {
+    "evaluation": 1008,
+    "train": 6387,
+    "calibration": 329,
+    "validation": 498
+  }
+}

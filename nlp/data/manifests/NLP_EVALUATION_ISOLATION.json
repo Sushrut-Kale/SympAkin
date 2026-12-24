@@ -1,0 +1,12 @@
+{
+  "ddxplus_test_excluded_from_nlp": true,
+  "ddxplus_validate_excluded_from_nlp": true,
+  "unverified_quarantine_excluded_from_training": true,
+  "synthetic_challenge_separated_from_gold_evaluation": true,
+  "gold_human_evaluation_sources": [
+    "medmentions (test)",
+    "ncbi_disease (test)"
+  ],
+  "english_isolated_from_chinese_training": true,
+  "chinese_preserved_non_training_count": 22284
+}

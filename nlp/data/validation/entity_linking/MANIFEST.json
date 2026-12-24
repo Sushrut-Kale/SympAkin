@@ -1,0 +1,8 @@
+{
+  "task": "entity_linking",
+  "annotation_origin": "HUMAN_EXPERT_ANNOTATED",
+  "license_tier": "unrestricted",
+  "split": "validation",
+  "schema_version": "1.0.0",
+  "record_count": 16718
+}
