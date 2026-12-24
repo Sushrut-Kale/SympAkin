@@ -109,9 +109,12 @@ class SafetyScreener:
         }
         e55_ans = observed_answers.get("E_55")
         has_chest_loc = (
-            isinstance(e55_ans, dict)
-            and str(e55_ans.get("presence_status", "")).upper() == "PRESENT"
-            and str(e55_ans.get("value", "")) in CHEST_PAIN_E55_V_CODES
+            (
+                isinstance(e55_ans, dict)
+                and str(e55_ans.get("presence_status", "")).upper() == "PRESENT"
+                and str(e55_ans.get("value", "")) in CHEST_PAIN_E55_V_CODES
+            )
+            or (isinstance(e55_ans, str) and e55_ans in CHEST_PAIN_E55_V_CODES)
         )
 
         triggered: list[dict[str, str]] = []

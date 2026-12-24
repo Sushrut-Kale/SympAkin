@@ -28,8 +28,9 @@ class KnowledgeGraphRetriever:
     @lru_cache(maxsize=256)
     def get_disease_profile(self, disease_id: str) -> dict[str, Any] | None:
         """Retrieve Tier A/B/C/D eligibility metadata, risk factors, and triage annotations via read-only DuckDB."""
-        con = duckdb.connect()
+        con = None
         try:
+            con = duckdb.connect()
             row = con.execute(
                 f"""
                 SELECT disease_id, canonical_name, number_of_associated_symptoms,
@@ -86,7 +87,8 @@ class KnowledgeGraphRetriever:
         except (duckdb.Error, OSError) as exc:
             raise RepositoryUnavailableError(f"Knowledge graph Parquet query failed: {type(exc).__name__}") from exc
         finally:
-            con.close()
+            if con is not None:
+                con.close()
 
     def retrieve_tier_b_associations(self, symptom_terms: list[str], limit: int = 10) -> list[dict[str, Any]]:
         """Association-only BM25/overlap style ranking restricted strictly to Tier A/B permitted diseases.
@@ -97,8 +99,9 @@ class KnowledgeGraphRetriever:
         if not cleaned:
             return []
 
-        con = duckdb.connect()
+        con = None
         try:
+            con = duckdb.connect()
             sym_path = (CORE_DIR / "symptoms.parquet").as_posix()
             # Parameterized OR match for candidate symptoms -> aggregate across Tier A/B diseases
             like_clauses = " OR ".join("lower(s.canonical_name) LIKE '%' || ? || '%'" for _ in cleaned)
@@ -135,4 +138,5 @@ class KnowledgeGraphRetriever:
         except (duckdb.Error, OSError) as exc:
             raise RepositoryUnavailableError(f"Knowledge graph association query failed: {type(exc).__name__}") from exc
         finally:
-            con.close()
+            if con is not None:
+                con.close()

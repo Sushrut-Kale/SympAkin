@@ -120,8 +120,9 @@ class TerminologyResolver:
         qn = _norm(query)
         if not qn or len(qn) < 2:
             return []
-        con = duckdb.connect()
+        con = None
         try:
+            con = duckdb.connect()
             rows = con.execute(
                 f"""
                 SELECT symptom_id, canonical_name, HPO_id
@@ -139,4 +140,5 @@ class TerminologyResolver:
         except (duckdb.Error, OSError) as exc:
             raise RepositoryUnavailableError(f"Ontology lookup failed: {type(exc).__name__}") from exc
         finally:
-            con.close()
+            if con is not None:
+                con.close()

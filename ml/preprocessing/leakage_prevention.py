@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass, field
-from typing import Any, FrozenSet
+from types import MappingProxyType
+from typing import Any, Mapping, FrozenSet
 
 
 FORBIDDEN_TARGET_COLUMNS: FrozenSet[str] = frozenset(
@@ -79,7 +80,11 @@ class DisclosedState:
     age: float | None
     sex: str | None
     initial_evidence: str | None
-    observed_answers: dict[str, Any] = field(default_factory=dict)
+    observed_answers: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.observed_answers, MappingProxyType):
+            object.__setattr__(self, "observed_answers", MappingProxyType(dict(self.observed_answers)))
 
     def copy_with_answer(self, evidence_id: str, value: Any) -> "DisclosedState":
         nxt = dict(self.observed_answers)

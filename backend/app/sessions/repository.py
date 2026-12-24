@@ -224,7 +224,7 @@ class SessionRepository:
                 return None
             stored_hash = str(row[1] or "")
             if request_hash is not None and stored_hash and stored_hash != request_hash:
-                raise IdempotencyConflictError()
+                raise IdempotencyConflictError(idempotency_key)
             return json.loads(row[0])
         except sqlite3.Error as exc:
             raise RepositoryUnavailableError(f"Session idempotency lookup failed: {type(exc).__name__}") from exc
