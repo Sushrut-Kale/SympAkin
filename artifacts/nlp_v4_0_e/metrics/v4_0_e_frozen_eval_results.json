@@ -1,0 +1,598 @@
+{
+  "release_evaluated": "SYMPAKIN_HYBRID_NLP_V4_0_D_FROZEN",
+  "worker_startup_seconds": 9.39,
+  "ner_independent": {
+    "eval_docs": 745,
+    "elapsed_seconds": 85.52,
+    "unrestricted_rules": {
+      "exact_tp": 1408,
+      "exact_fp": 10524,
+      "exact_fn": 10823,
+      "precision": 0.118,
+      "recall": 0.1151,
+      "micro_f1": 0.1165,
+      "relaxed_f1": 0.1452,
+      "macro_f1": 0.0906,
+      "boundary_overlap_errors": 346,
+      "entity_type_confusions": 1945,
+      "per_label_f1": {
+        "SYMPTOM": 0.0339,
+        "CLINICAL_SIGN": 0.0,
+        "DISEASE": 0.2999,
+        "MEDICATION": 0.053,
+        "ANATOMY": 0.2477,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "MEDICAL_PROCEDURE": 0.0
+      }
+    },
+    "research_only_v4c_biomedbert": {
+      "exact_tp": 7112,
+      "exact_fp": 4440,
+      "exact_fn": 5119,
+      "precision": 0.6157,
+      "recall": 0.5815,
+      "micro_f1": 0.5981,
+      "relaxed_f1": 0.7166,
+      "macro_f1": 0.4779,
+      "boundary_overlap_errors": 1410,
+      "entity_type_confusions": 350,
+      "per_label_f1": {
+        "SYMPTOM": 0.5302,
+        "CLINICAL_SIGN": 0.2722,
+        "DISEASE": 0.7557,
+        "MEDICATION": 0.5934,
+        "ANATOMY": 0.5954,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "MEDICAL_PROCEDURE": 0.5986
+      }
+    },
+    "research_only_v4d_hybrid": {
+      "exact_tp": 6523,
+      "exact_fp": 4298,
+      "exact_fn": 5708,
+      "precision": 0.6028,
+      "recall": 0.5333,
+      "micro_f1": 0.5659,
+      "relaxed_f1": 0.6771,
+      "macro_f1": 0.4245,
+      "boundary_overlap_errors": 1281,
+      "entity_type_confusions": 351,
+      "per_label_f1": {
+        "SYMPTOM": 0.2821,
+        "CLINICAL_SIGN": 0.2505,
+        "DISEASE": 0.7221,
+        "MEDICATION": 0.5649,
+        "ANATOMY": 0.5627,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "MEDICAL_PROCEDURE": 0.5894
+      }
+    },
+    "doc_f1_95ci_v4c": [
+      0.5007,
+      0.5403
+    ],
+    "doc_f1_95ci_v4d_hybrid": [
+      0.4758,
+      0.5152
+    ],
+    "mean_fp_per_doc_hybrid": 5.769,
+    "mean_missed_symptom_per_doc_hybrid": 0.238,
+    "by_source": {
+      "medmentions": {
+        "docs": 668,
+        "unrestricted_rules": {
+          "exact_tp": 1250,
+          "exact_fp": 9506,
+          "exact_fn": 10249,
+          "precision": 0.1162,
+          "recall": 0.1087,
+          "micro_f1": 0.1123,
+          "relaxed_f1": 0.136,
+          "macro_f1": 0.0918,
+          "boundary_overlap_errors": 263,
+          "entity_type_confusions": 1865,
+          "per_label_f1": {
+            "SYMPTOM": 0.0373,
+            "CLINICAL_SIGN": 0.0,
+            "DISEASE": 0.2971,
+            "MEDICATION": 0.053,
+            "ANATOMY": 0.2554,
+            "CLINICAL_MEASUREMENT": 0.0,
+            "MEDICAL_PROCEDURE": 0.0
+          }
+        },
+        "research_only_v4c_biomedbert": {
+          "exact_tp": 6467,
+          "exact_fp": 4281,
+          "exact_fn": 5032,
+          "precision": 0.6017,
+          "recall": 0.5624,
+          "micro_f1": 0.5814,
+          "relaxed_f1": 0.701,
+          "macro_f1": 0.4756,
+          "boundary_overlap_errors": 1331,
+          "entity_type_confusions": 350,
+          "per_label_f1": {
+            "SYMPTOM": 0.5302,
+            "CLINICAL_SIGN": 0.2726,
+            "DISEASE": 0.736,
+            "MEDICATION": 0.5941,
+            "ANATOMY": 0.5968,
+            "CLINICAL_MEASUREMENT": 0.0,
+            "MEDICAL_PROCEDURE": 0.5992
+          }
+        },
+        "research_only_v4d_hybrid": {
+          "exact_tp": 5963,
+          "exact_fp": 4151,
+          "exact_fn": 5536,
+          "precision": 0.5896,
+          "recall": 0.5186,
+          "micro_f1": 0.5518,
+          "relaxed_f1": 0.6636,
+          "macro_f1": 0.423,
+          "boundary_overlap_errors": 1208,
+          "entity_type_confusions": 351,
+          "per_label_f1": {
+            "SYMPTOM": 0.2821,
+            "CLINICAL_SIGN": 0.2508,
+            "DISEASE": 0.7087,
+            "MEDICATION": 0.5656,
+            "ANATOMY": 0.5641,
+            "CLINICAL_MEASUREMENT": 0.0,
+            "MEDICAL_PROCEDURE": 0.5899
+          }
+        }
+      },
+      "ncbi_disease": {
+        "docs": 77,
+        "unrestricted_rules": {
+          "exact_tp": 158,
+          "exact_fp": 1018,
+          "exact_fn": 574,
+          "precision": 0.1344,
+          "recall": 0.2158,
+          "micro_f1": 0.1656,
+          "relaxed_f1": 0.2526,
+          "macro_f1": 0.0447,
+          "boundary_overlap_errors": 83,
+          "entity_type_confusions": 80,
+          "per_label_f1": {
+            "SYMPTOM": 0.0,
+            "CLINICAL_SIGN": 0.0,
+            "DISEASE": 0.3132,
+            "MEDICATION": 0.0,
+            "ANATOMY": 0.0,
+            "CLINICAL_MEASUREMENT": 0.0,
+            "MEDICAL_PROCEDURE": 0.0
+          }
+        },
+        "research_only_v4c_biomedbert": {
+          "exact_tp": 645,
+          "exact_fp": 159,
+          "exact_fn": 87,
+          "precision": 0.8022,
+          "recall": 0.8811,
+          "micro_f1": 0.8398,
+          "relaxed_f1": 0.9427,
+          "macro_f1": 0.1215,
+          "boundary_overlap_errors": 79,
+          "entity_type_confusions": 0,
+          "per_label_f1": {
+            "SYMPTOM": 0.0,
+            "CLINICAL_SIGN": 0.0,
+            "DISEASE": 0.8504,
+            "MEDICATION": 0.0,
+            "ANATOMY": 0.0,
+            "CLINICAL_MEASUREMENT": 0.0,
+            "MEDICAL_PROCEDURE": 0.0
+          }
+        },
+        "research_only_v4d_hybrid": {
+          "exact_tp": 560,
+          "exact_fp": 147,
+          "exact_fn": 172,
+          "precision": 0.7921,
+          "recall": 0.765,
+          "micro_f1": 0.7783,
+          "relaxed_f1": 0.8798,
+          "macro_f1": 0.1127,
+          "boundary_overlap_errors": 73,
+          "entity_type_confusions": 0,
+          "per_label_f1": {
+            "SYMPTOM": 0.0,
+            "CLINICAL_SIGN": 0.0,
+            "DISEASE": 0.7887,
+            "MEDICATION": 0.0,
+            "ANATOMY": 0.0,
+            "CLINICAL_MEASUREMENT": 0.0,
+            "MEDICAL_PROCEDURE": 0.0
+          }
+        }
+      }
+    }
+  },
+  "semantic_and_retrieval_independent": {
+    "pair_classification": {
+      "bm25_only": {
+        "threshold": 0.5,
+        "total_pairs": 8658,
+        "precision": 0.8674,
+        "recall": 0.1722,
+        "f1": 0.2873,
+        "pr_auc": 0.6317,
+        "hard_negative_count": 1277,
+        "hard_negative_fp_rate": 0.0752,
+        "random_negative_fp_rate": 0.0,
+        "accuracy_95ci": [
+          0.6304,
+          0.6507
+        ]
+      },
+      "rapidfuzz_only": {
+        "threshold": 0.65,
+        "total_pairs": 8658,
+        "precision": 0.6152,
+        "recall": 0.4472,
+        "f1": 0.5179,
+        "pr_auc": 0.6956,
+        "hard_negative_count": 1277,
+        "hard_negative_fp_rate": 0.7964,
+        "random_negative_fp_rate": 0.0008,
+        "accuracy_95ci": [
+          0.6391,
+          0.6596
+        ]
+      },
+      "v4_0_b_lexical_combined": {
+        "threshold": 0.65,
+        "total_pairs": 8658,
+        "precision": 0.8561,
+        "recall": 0.1908,
+        "f1": 0.3121,
+        "pr_auc": 0.6966,
+        "hard_negative_count": 1277,
+        "hard_negative_fp_rate": 0.0916,
+        "random_negative_fp_rate": 0.0,
+        "accuracy_95ci": [
+          0.6355,
+          0.6557
+        ]
+      },
+      "v4_0_c_bge_dense_calibrated": {
+        "threshold": 0.56,
+        "total_pairs": 8658,
+        "precision": 0.8071,
+        "recall": 0.9191,
+        "f1": 0.8595,
+        "pr_auc": 0.8946,
+        "hard_negative_count": 1277,
+        "hard_negative_fp_rate": 0.5826,
+        "random_negative_fp_rate": 0.0153,
+        "accuracy_95ci": [
+          0.8658,
+          0.8807
+        ]
+      },
+      "bge_calibration_eval": {
+        "ece_15bins": 0.06424,
+        "brier_score": 0.22178,
+        "nll": 0.39801
+      }
+    },
+    "canonical_retrieval_research_3647": {
+      "queries": 3647,
+      "strict_canonical_id_top1": 0.2545,
+      "top1_accuracy": 0.459,
+      "top1_95ci": [
+        0.4437,
+        0.4746
+      ],
+      "top3_accuracy": 0.618,
+      "top5_accuracy": 0.674,
+      "top10_accuracy": 0.7401,
+      "mrr_at_5": 0.5425,
+      "candidate_recall_at_k": {
+        "5": 0.8092,
+        "10": 0.8445,
+        "20": 0.8676,
+        "50": 0.9166
+      },
+      "abstention_rate": 0.4675,
+      "selective_top1_accuracy": 0.604,
+      "failure_categories": {
+        "retrieved_in_top50_but_misranked": 1174,
+        "present_in_index_but_not_retrieved_top50": 243,
+        "target_absent_from_index": 556
+      }
+    },
+    "canonical_retrieval_unrestricted_1000": {
+      "queries": 1000,
+      "strict_canonical_id_top1": 0.284,
+      "top1_accuracy": 0.357,
+      "top1_95ci": [
+        0.326,
+        0.387
+      ],
+      "top3_accuracy": 0.485,
+      "top5_accuracy": 0.54,
+      "top10_accuracy": 0.598,
+      "mrr_at_5": 0.4251,
+      "candidate_recall_at_k": {
+        "5": 0.577,
+        "10": 0.621,
+        "20": 0.673,
+        "50": 0.709
+      },
+      "abstention_rate": 0.433,
+      "selective_top1_accuracy": 0.5044,
+      "failure_categories": {
+        "retrieved_in_top50_but_misranked": 352,
+        "present_in_index_but_not_retrieved_top50": 291
+      }
+    },
+    "hybrid_hard_negative_1277": {
+      "total": 1277,
+      "fp_count": 123,
+      "fp_rate": 0.0963
+    },
+    "ambiguous_evaluation_494": {
+      "total": 494,
+      "handled": 250,
+      "rate": 0.5061
+    }
+  },
+  "context_and_dialogue_weak_eval": {
+    "warning": "Evaluated against LOCAL_WEAK_SUPERVISION_1.0.0 labels; NOT human clinician ground truth.",
+    "assertion_eval": {
+      "cues_count": 106,
+      "class_support": {
+        "UNCERTAIN": 21,
+        "ABSENT": 37,
+        "PRESENT": 48
+      },
+      "rules_accuracy": 0.9434,
+      "rules_macro_f1": 0.698,
+      "distilbert_accuracy": 0.9906,
+      "distilbert_macro_f1": 0.7416,
+      "hybrid_shadow_accuracy": 0.9434,
+      "disagreement_rate": 0.0566,
+      "rules_confusion_matrix": [
+        [
+          47,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          32,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "distilbert_confusion_matrix": [
+        [
+          47,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          37,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_present_rate_rules": 0.0,
+      "false_absent_rate_rules": 0.0
+    },
+    "experiencer_eval": {
+      "support": {
+        "PATIENT": 84,
+        "OTHER_PERSON": 4,
+        "FAMILY_MEMBER": 18
+      },
+      "rules_accuracy": 1.0,
+      "rules_macro_f1": 1.0
+    },
+    "temporality_eval": {
+      "support": {
+        "CURRENT": 97,
+        "HISTORICAL": 9
+      },
+      "rules_accuracy": 1.0,
+      "rules_macro_f1": 1.0
+    },
+    "dialogue_answer_eval": {
+      "total": 203,
+      "support": {
+        "POSITIVE_OR_INFORMATIVE": 153,
+        "NEGATIVE_ANSWER": 43,
+        "UNCERTAIN": 7
+      },
+      "rules_accuracy": 0.2315,
+      "distilbert_accuracy": 0.9901,
+      "distilbert_macro_f1": 0.9446,
+      "distilbert_per_class_f1": {
+        "POSITIVE_OR_INFORMATIVE": 1.0,
+        "NEGATIVE_ANSWER": 0.9767,
+        "UNCERTAIN": 0.8571
+      },
+      "accuracy_95ci": [
+        0.9754,
+        1.0
+      ]
+    }
+  },
+  "synthetic_challenges": {
+    "provenance_label": "SYNTHETIC_CHALLENGE_COLLECTION_NOT_REAL_WORLD_CLINICAL",
+    "hard_negative_distinction": {
+      "passed": 11,
+      "total": 11
+    },
+    "assertion_challenge": {
+      "passed": 4,
+      "total": 8,
+      "details": [
+        {
+          "text": "I have no fever.",
+          "expected": "E_91=ABSENT",
+          "got": "E_91=ABSENT",
+          "passed": true
+        },
+        {
+          "text": "No fever or cough today.",
+          "expected": "E_201=ABSENT",
+          "got": "E_201=ABSENT",
+          "passed": true
+        },
+        {
+          "text": "I have fever, but no cough.",
+          "expected": "E_201=ABSENT",
+          "got": "E_201=ABSENT",
+          "passed": true
+        },
+        {
+          "text": "I cannot say I do not have a headache.",
+          "expected": "E_53=PRESENT",
+          "got": "E_53=ABSENT",
+          "passed": false
+        },
+        {
+          "text": "I don't think the headache is very severe.",
+          "expected": "E_53=PRESENT",
+          "got": "E_53=MISSED",
+          "passed": false
+        },
+        {
+          "text": "Pain is not in my left arm, it is in chest.",
+          "expected": "E_55=PRESENT",
+          "got": "E_55=MISSED",
+          "passed": false
+        },
+        {
+          "text": "Maybe mild nausea, I am unsure.",
+          "expected": "E_148=UNCERTAIN",
+          "got": "E_148=UNCERTAIN",
+          "passed": true
+        },
+        {
+          "text": "Fever without cough, headache present",
+          "expected": "E_53=PRESENT",
+          "got": "E_53=ABSENT",
+          "passed": false
+        }
+      ]
+    },
+    "experiencer_temporality_zero_leak": {
+      "safe_cases": 4,
+      "total": 5
+    },
+    "attribute_attachment": {
+      "passed": 1,
+      "total": 3
+    },
+    "safety_screening": {
+      "passed": 4,
+      "total": 6
+    },
+    "robustness_20": {
+      "no_crash": 20,
+      "total": 20
+    }
+  },
+  "confirmation_policies_and_sensitivity": {
+    "policies": {
+      "A_full_auto": {
+        "commit_precision": 0.9474,
+        "commit_recall": 0.8182,
+        "incorrect_commits": 5,
+        "confirmation_prompts_total": 0,
+        "top1_posterior_agreement": 0.625
+      },
+      "B_selective_auto": {
+        "commit_precision": 0.9474,
+        "commit_recall": 0.8182,
+        "incorrect_commits": 5,
+        "confirmation_prompts_total": 15,
+        "top1_posterior_agreement": 0.625
+      },
+      "C_confirm_first": {
+        "commit_precision": 1.0,
+        "commit_recall": 0.8261,
+        "incorrect_commits": 0,
+        "confirmation_prompts_total": 110,
+        "top1_posterior_agreement": 0.75
+      }
+    },
+    "error_sensitivity": {
+      "inject_false_positive_chest_pain": {
+        "jsd_bits": 0.0,
+        "next_question_changed": false,
+        "next_q_before": "E_130",
+        "next_q_after": "E_130"
+      },
+      "inject_false_negative_cough": {
+        "jsd_bits": 0.3396,
+        "next_question_changed": false,
+        "next_q_before": "E_130",
+        "next_q_after": "E_130"
+      },
+      "drop_headache_missing": {
+        "jsd_bits": 0.0454,
+        "next_question_changed": false,
+        "next_q_before": "E_130",
+        "next_q_after": "E_130"
+      }
+    }
+  },
+  "system_security_memory_offline": {
+    "memory": {
+      "backend_rss_mb": 771.23,
+      "worker_rss_mb": 5.53,
+      "combined_rss_mb": 776.76,
+      "worker_device": "cuda"
+    },
+    "security_and_license": {
+      "unrestricted_status_blocks_dense": true,
+      "extra_param_rejected_422": true,
+      "worker_missing_token_401": true,
+      "unrestricted_worker_blocks_ner_encode": true
+    },
+    "offline_e2e": {
+      "passed": true,
+      "outbound_attempts": 0
+    },
+    "concurrency_10_two_turn": {
+      "p50_ms": 227.96,
+      "p95_ms": 289.17,
+      "p99_ms": 293.36
+    }
+  }
+}

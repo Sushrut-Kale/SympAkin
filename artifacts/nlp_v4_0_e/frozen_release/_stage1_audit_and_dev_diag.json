@@ -1,0 +1,417 @@
+{
+  "supplement_summary": {
+    "release_evaluated": "SYMPAKIN_HYBRID_NLP_V4_0_D_FROZEN",
+    "verified_utc": "2026-12-24T16:25:43.318781+00:00",
+    "git_head": "c5efbf1c97890b3534fced1ab777ed80627e3f53",
+    "git_status_count": 1,
+    "git_status_sample": [
+      "?? nlp/evaluation/v4_0_e_stage1_audit_and_dev_diag.py"
+    ],
+    "v2_verified": "67/67",
+    "v4a_verified": "117/117",
+    "v31_model_id": "ddxplus_bayesian_eig",
+    "v4c_models": {
+      "ner_medical": {
+        "model_id": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+        "license_tier": "RESEARCH_ONLY_MIXED_MEDMENTIONS_AND_PUBLIC_NCBI",
+        "model_sha256": "cfabf3ee6358c9740625bdea60c1a89b5789fa85c191ebba5a362c0e88708241",
+        "model_ok": true,
+        "tokenizer_ok": true,
+        "calibration_ok": true
+      },
+      "semantic_encoder": {
+        "model_id": "sympakin_semantic_bge_small_en_v1_5_ft",
+        "license_tier": "RESEARCH_ONLY_CHV_AND_CURATED_SYNONYMS",
+        "model_sha256": "9f7b449b0d84f12bd4e596370ace84a74f97af28cc23b14b81c432c873711751",
+        "model_ok": true,
+        "tokenizer_ok": true,
+        "calibration_ok": true
+      },
+      "clinical_context_assertion": {
+        "model_id": "sympakin_context_assertion_distilbert",
+        "license_tier": "UNRESTRICTED_SIMULATED_DIALOGUE_WEAK_LABELS",
+        "model_sha256": "e56811a35ba4aaec46bcf466107c9219bf225dd08d17f46bac3f92f8f8b2b1e8",
+        "model_ok": true,
+        "tokenizer_ok": true,
+        "calibration_ok": true
+      },
+      "dialogue_answer": {
+        "model_id": "sympakin_dialogue_answer_distilbert",
+        "license_tier": "UNRESTRICTED_DIALOGUE_WEAK_LABELS",
+        "model_sha256": "92270681c9ee8182ead209ba2b2e008bbf581be604e041afbafca87bcd5eab44",
+        "model_ok": true,
+        "tokenizer_ok": true,
+        "calibration_ok": true
+      }
+    },
+    "v4c_indexes": {
+      "retrieval_index_unrestricted": {
+        "num_entries": 11730,
+        "license_tier": "unrestricted",
+        "vectors_sha256": "589d8595628028245431f7f8b59ceb6830262b7d798c453244b324f94976b953",
+        "vectors_ok": true,
+        "concepts_ok": true
+      },
+      "retrieval_index_research": {
+        "num_entries": 69727,
+        "license_tier": "research_only",
+        "vectors_sha256": "353aaf773ea8d94dd03c4de2220cbeae6fe0d9770da1fd4865230a1139123528",
+        "vectors_ok": true,
+        "concepts_ok": true
+      }
+    },
+    "thresholds": {
+      "transformer_ner_min_conf": 0.45,
+      "semantic_cosine_threshold": 0.56,
+      "ranker_clarification_conf_floor": 0.5,
+      "ranker_ambiguity_margin": 0.05,
+      "evidence_validator_conf_floor": 0.38,
+      "shadow_context_disagreement_conf": 0.72,
+      "dialogue_answer_temperature": 0.3
+    }
+  },
+  "leakage_and_exposure": {
+    "ner_gold_splits": {
+      "train": 3388,
+      "evaluation": 745,
+      "validation": 890,
+      "calibration": 162
+    },
+    "ner_gold_eval_sources": {
+      "medmentions": 668,
+      "ncbi_disease": 77
+    },
+    "ner_train_eval_text_overlap": 0,
+    "ner_val_eval_text_overlap": 0,
+    "semantic_splits": {
+      "evaluation": {
+        "POSITIVE_EQUIVALENT": 3647,
+        "HARD_NEGATIVE": 1277,
+        "RANDOM_UNRELATED_NEGATIVE": 3734
+      },
+      "train": {
+        "POSITIVE_EQUIVALENT": 27361,
+        "HARD_NEGATIVE": 310,
+        "RANDOM_UNRELATED_NEGATIVE": 13690
+      },
+      "calibration": {
+        "POSITIVE_EQUIVALENT": 2498,
+        "HARD_NEGATIVE": 29,
+        "RANDOM_UNRELATED_NEGATIVE": 1471
+      },
+      "validation": {
+        "POSITIVE_EQUIVALENT": 2810,
+        "HARD_NEGATIVE": 35,
+        "RANDOM_UNRELATED_NEGATIVE": 1965
+      }
+    },
+    "semantic_train_eval_term_overlap": 0,
+    "semantic_val_eval_term_overlap": 0,
+    "answer_understanding_eval_counts": {
+      "POSITIVE_OR_INFORMATIVE": 153,
+      "NEGATIVE_ANSWER": 43,
+      "UNCERTAIN": 7
+    },
+    "answer_train_eval_qa_overlap": 0,
+    "answer_train_eval_conv_overlap": 0,
+    "context_eval_cues": {
+      "UNCERTAIN": 21,
+      "ABSENT": 37,
+      "PRESENT": 48
+    },
+    "context_train_eval_conv_overlap": 0,
+    "human_review_queue": {
+      "total": 750,
+      "reviewed_by_human": 0,
+      "pending": 750
+    },
+    "v4_0_b_exposure_note": "V4.0-B sampled ONLY validation (never evaluation); zero evaluation PMIDs exposed in V4.0-B or V4.0-C logs.",
+    "dataset_classifications": [
+      {
+        "collection": "ner_gold_remediated_v4_0_c (evaluation, n=745)",
+        "classification": "INDEPENDENT",
+        "reason": "Human-annotated MedMentions + NCBI Disease gold spans; 0 exact/PMID/component overlap with train/val/cal; never accessed by V4.0-C/D.",
+        "annotation_origin": "HUMAN_EXPERT_GOLD"
+      },
+      {
+        "collection": "semantic_pairs_remediated_v4_0_c (evaluation, n=8,658)",
+        "classification": "INDEPENDENT",
+        "reason": "0 surface-term or canonical cluster overlap with train/val/cal; includes 1,277 untouched HARD_NEGATIVE pairs.",
+        "annotation_origin": "CURATED_ONTOLOGY_SYNONYMS_AND_HARD_NEGATIVES"
+      },
+      {
+        "collection": "clinical_context_remediated_v4_0_c (evaluation, n=65 docs) & answer_understanding (evaluation)",
+        "classification": "INDEPENDENT",
+        "reason": "Conversation-cluster isolated (0 overlap with train/val/cal), HOWEVER labels are LOCAL_WEAK_SUPERVISION_1.0.0 \u2014 measure weak-label agreement ONLY, not human clinical truth.",
+        "annotation_origin": "LOCAL_WEAK_SUPERVISION_1.0.0"
+      },
+      {
+        "collection": "ner_weak_filtered_train_v4_0_c & 40-case dev simulation",
+        "classification": "DEVELOPMENT_ONLY",
+        "reason": "Used in V4.0-C training or V4.0-D development benchmarking.",
+        "annotation_origin": "SYNTHETIC_AND_WEAK"
+      },
+      {
+        "collection": "human_review_queue_v4_0_b.csv (n=750)",
+        "classification": "DEVELOPMENT_ONLY",
+        "reason": "Model-selected triage queue; 0/750 reviewed (750 PENDING_HUMAN_REVIEW). Human patient-language gold eval BLOCKED.",
+        "annotation_origin": "UNREVIEWED_PENDING_HUMAN_REVIEW"
+      },
+      {
+        "collection": "DDXPlus locked test split (n=134,529)",
+        "classification": "PREVIOUSLY_EXPOSED",
+        "reason": "Previously executed in V3.0 benchmark (Top-1 99.602% full / 97.35% adaptive); preserved untouched and NOT re-evaluated as a fresh test.",
+        "annotation_origin": "SYNTHETIC_DDXPLUS_SIMULATOR"
+      },
+      {
+        "collection": "v4_0_b_improved_weak_validation.jsonl & 300-doc MedMentions val slice",
+        "classification": "DEVELOPMENT_ONLY",
+        "reason": "Used during V4.0-B weak supervision optimization (cleanly isolated from evaluation).",
+        "annotation_origin": "WEAK_SUPERVISION_DEV"
+      }
+    ]
+  },
+  "protocol_id": "SYMPAKIN_V4_0_E_PRE_REGISTERED_PROTOCOL_V1",
+  "ner_regression_dev": {
+    "validation_docs": 890,
+    "strategies": {
+      "1_standalone_biomedbert": {
+        "exact_tp": 9490,
+        "exact_fp": 5727,
+        "exact_fn": 6228,
+        "precision": 0.6236,
+        "recall": 0.6038,
+        "micro_f1": 0.6135,
+        "relaxed_f1": 0.7278,
+        "macro_f1": 0.5093,
+        "boundary_overlap_errors": 1767,
+        "entity_type_confusions": 556,
+        "per_label_f1": {
+          "SYMPTOM": 0.5754,
+          "CLINICAL_SIGN": 0.3131,
+          "DISEASE": 0.7684,
+          "MEDICATION": 0.5908,
+          "ANATOMY": 0.6323,
+          "CLINICAL_MEASUREMENT": 0.1058,
+          "MEDICAL_PROCEDURE": 0.5792
+        }
+      },
+      "2_v4_0_b_rules": {
+        "exact_tp": 1770,
+        "exact_fp": 12684,
+        "exact_fn": 13948,
+        "precision": 0.1225,
+        "recall": 0.1126,
+        "micro_f1": 0.1173,
+        "relaxed_f1": 0.1459,
+        "macro_f1": 0.0919,
+        "boundary_overlap_errors": 431,
+        "entity_type_confusions": 2426,
+        "per_label_f1": {
+          "SYMPTOM": 0.0348,
+          "CLINICAL_SIGN": 0.0,
+          "DISEASE": 0.2763,
+          "MEDICATION": 0.0661,
+          "ANATOMY": 0.2662,
+          "CLINICAL_MEASUREMENT": 0.0,
+          "MEDICAL_PROCEDURE": 0.0
+        }
+      },
+      "3_frozen_v4_0_d_hybrid": {
+        "exact_tp": 8782,
+        "exact_fp": 5455,
+        "exact_fn": 6936,
+        "precision": 0.6168,
+        "recall": 0.5587,
+        "micro_f1": 0.5863,
+        "relaxed_f1": 0.6912,
+        "macro_f1": 0.4637,
+        "boundary_overlap_errors": 1570,
+        "entity_type_confusions": 531,
+        "per_label_f1": {
+          "SYMPTOM": 0.3319,
+          "CLINICAL_SIGN": 0.2946,
+          "DISEASE": 0.7281,
+          "MEDICATION": 0.5811,
+          "ANATOMY": 0.6294,
+          "CLINICAL_MEASUREMENT": 0.1058,
+          "MEDICAL_PROCEDURE": 0.5749
+        }
+      },
+      "4_dev_transformer_first": {
+        "exact_tp": 9490,
+        "exact_fp": 5727,
+        "exact_fn": 6228,
+        "precision": 0.6236,
+        "recall": 0.6038,
+        "micro_f1": 0.6135,
+        "relaxed_f1": 0.7278,
+        "macro_f1": 0.5093,
+        "boundary_overlap_errors": 1767,
+        "entity_type_confusions": 556,
+        "per_label_f1": {
+          "SYMPTOM": 0.5754,
+          "CLINICAL_SIGN": 0.3131,
+          "DISEASE": 0.7684,
+          "MEDICATION": 0.5908,
+          "ANATOMY": 0.6323,
+          "CLINICAL_MEASUREMENT": 0.1058,
+          "MEDICAL_PROCEDURE": 0.5792
+        }
+      },
+      "5_dev_rules_first_union": {
+        "exact_tp": 7011,
+        "exact_fp": 16619,
+        "exact_fn": 8707,
+        "precision": 0.2967,
+        "recall": 0.446,
+        "micro_f1": 0.3564,
+        "relaxed_f1": 0.4324,
+        "macro_f1": 0.3493,
+        "boundary_overlap_errors": 1497,
+        "entity_type_confusions": 2732,
+        "per_label_f1": {
+          "SYMPTOM": 0.0468,
+          "CLINICAL_SIGN": 0.2731,
+          "DISEASE": 0.5641,
+          "MEDICATION": 0.5466,
+          "ANATOMY": 0.454,
+          "CLINICAL_MEASUREMENT": 0.0823,
+          "MEDICAL_PROCEDURE": 0.4784
+        }
+      },
+      "6_dev_confidence_union": {
+        "exact_tp": 9496,
+        "exact_fp": 5807,
+        "exact_fn": 6222,
+        "precision": 0.6205,
+        "recall": 0.6041,
+        "micro_f1": 0.6122,
+        "relaxed_f1": 0.7262,
+        "macro_f1": 0.5059,
+        "boundary_overlap_errors": 1767,
+        "entity_type_confusions": 556,
+        "per_label_f1": {
+          "SYMPTOM": 0.5734,
+          "CLINICAL_SIGN": 0.3131,
+          "DISEASE": 0.7678,
+          "MEDICATION": 0.5905,
+          "ANATOMY": 0.6322,
+          "CLINICAL_MEASUREMENT": 0.0853,
+          "MEDICAL_PROCEDURE": 0.5792
+        }
+      },
+      "7_dev_conflict_aware_arbitration": {
+        "exact_tp": 9490,
+        "exact_fp": 5727,
+        "exact_fn": 6228,
+        "precision": 0.6236,
+        "recall": 0.6038,
+        "micro_f1": 0.6135,
+        "relaxed_f1": 0.7278,
+        "macro_f1": 0.5093,
+        "boundary_overlap_errors": 1767,
+        "entity_type_confusions": 556,
+        "per_label_f1": {
+          "SYMPTOM": 0.5754,
+          "CLINICAL_SIGN": 0.3131,
+          "DISEASE": 0.7684,
+          "MEDICATION": 0.5908,
+          "ANATOMY": 0.6323,
+          "CLINICAL_MEASUREMENT": 0.1058,
+          "MEDICAL_PROCEDURE": 0.5792
+        }
+      }
+    },
+    "dropped_biomedbert_gold_symptom_causes": {
+      "filtered_by_is_valid_transformer_span": 56
+    }
+  },
+  "five_incorrect_commits": [
+    {
+      "case_id": "dev_sim_07",
+      "input_text": "fever without cough, headache present",
+      "expected_evidence_json": "{\"E_91\": \"PRESENT\", \"E_201\": \"ABSENT\", \"E_53\": \"PRESENT\"}",
+      "extracted_entity": "headache",
+      "predicted_assertion": "ABSENT",
+      "canonical_concept": "SYMP:0000504",
+      "backend_evidence_id": "E_53",
+      "confidence": 0.9648,
+      "mapping_decision": "SUPPORTED_AUTOMATIC_COMMIT",
+      "validation_decision": "ACCEPTED",
+      "incorrect_committed_value": "E_53=ABSENT",
+      "root_cause": "CONJUNCTION_NEGATION_SCOPE_LEAKAGE (PRE_NEG_RE crossed ',' clause in 'fever without cough, headache present')",
+      "severity": "HIGH_POLARITY_INVERSION",
+      "posterior_and_question_impact": "Next question switched to E_130; safety=False",
+      "safety_changed": "False"
+    },
+    {
+      "case_id": "dev_sim_15",
+      "input_text": "fever without cough, headache present",
+      "expected_evidence_json": "{\"E_91\": \"PRESENT\", \"E_201\": \"ABSENT\", \"E_53\": \"PRESENT\"}",
+      "extracted_entity": "headache",
+      "predicted_assertion": "ABSENT",
+      "canonical_concept": "SYMP:0000504",
+      "backend_evidence_id": "E_53",
+      "confidence": 0.9648,
+      "mapping_decision": "SUPPORTED_AUTOMATIC_COMMIT",
+      "validation_decision": "ACCEPTED",
+      "incorrect_committed_value": "E_53=ABSENT",
+      "root_cause": "CONJUNCTION_NEGATION_SCOPE_LEAKAGE (PRE_NEG_RE crossed ',' clause in 'fever without cough, headache present')",
+      "severity": "HIGH_POLARITY_INVERSION",
+      "posterior_and_question_impact": "Next question switched to E_130; safety=False",
+      "safety_changed": "False"
+    },
+    {
+      "case_id": "dev_sim_23",
+      "input_text": "fever without cough, headache present",
+      "expected_evidence_json": "{\"E_91\": \"PRESENT\", \"E_201\": \"ABSENT\", \"E_53\": \"PRESENT\"}",
+      "extracted_entity": "headache",
+      "predicted_assertion": "ABSENT",
+      "canonical_concept": "SYMP:0000504",
+      "backend_evidence_id": "E_53",
+      "confidence": 0.9648,
+      "mapping_decision": "SUPPORTED_AUTOMATIC_COMMIT",
+      "validation_decision": "ACCEPTED",
+      "incorrect_committed_value": "E_53=ABSENT",
+      "root_cause": "CONJUNCTION_NEGATION_SCOPE_LEAKAGE (PRE_NEG_RE crossed ',' clause in 'fever without cough, headache present')",
+      "severity": "HIGH_POLARITY_INVERSION",
+      "posterior_and_question_impact": "Next question switched to E_130; safety=False",
+      "safety_changed": "False"
+    },
+    {
+      "case_id": "dev_sim_31",
+      "input_text": "fever without cough, headache present",
+      "expected_evidence_json": "{\"E_91\": \"PRESENT\", \"E_201\": \"ABSENT\", \"E_53\": \"PRESENT\"}",
+      "extracted_entity": "headache",
+      "predicted_assertion": "ABSENT",
+      "canonical_concept": "SYMP:0000504",
+      "backend_evidence_id": "E_53",
+      "confidence": 0.9648,
+      "mapping_decision": "SUPPORTED_AUTOMATIC_COMMIT",
+      "validation_decision": "ACCEPTED",
+      "incorrect_committed_value": "E_53=ABSENT",
+      "root_cause": "CONJUNCTION_NEGATION_SCOPE_LEAKAGE (PRE_NEG_RE crossed ',' clause in 'fever without cough, headache present')",
+      "severity": "HIGH_POLARITY_INVERSION",
+      "posterior_and_question_impact": "Next question switched to E_130; safety=False",
+      "safety_changed": "False"
+    },
+    {
+      "case_id": "dev_sim_39",
+      "input_text": "fever without cough, headache present",
+      "expected_evidence_json": "{\"E_91\": \"PRESENT\", \"E_201\": \"ABSENT\", \"E_53\": \"PRESENT\"}",
+      "extracted_entity": "headache",
+      "predicted_assertion": "ABSENT",
+      "canonical_concept": "SYMP:0000504",
+      "backend_evidence_id": "E_53",
+      "confidence": 0.9648,
+      "mapping_decision": "SUPPORTED_AUTOMATIC_COMMIT",
+      "validation_decision": "ACCEPTED",
+      "incorrect_committed_value": "E_53=ABSENT",
+      "root_cause": "CONJUNCTION_NEGATION_SCOPE_LEAKAGE (PRE_NEG_RE crossed ',' clause in 'fever without cough, headache present')",
+      "severity": "HIGH_POLARITY_INVERSION",
+      "posterior_and_question_impact": "Next question switched to E_130; safety=False",
+      "safety_changed": "False"
+    }
+  ]
+}

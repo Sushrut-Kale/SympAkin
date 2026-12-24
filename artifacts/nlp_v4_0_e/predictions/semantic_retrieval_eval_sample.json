@@ -1,0 +1,352 @@
+[
+  {
+    "text_a": "my head hurts",
+    "gold_text_b": "headache",
+    "top1": "ache head",
+    "hit_rank": 6,
+    "abstained": false
+  },
+  {
+    "text_a": "my nose is blocked",
+    "gold_text_b": "nasal congestion",
+    "top1": "Fractured nose",
+    "hit_rank": null,
+    "abstained": true
+  },
+  {
+    "text_a": "trouble catching my breath",
+    "gold_text_b": "shortness of breath",
+    "top1": "Shortness of breath",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "throwing up blood",
+    "gold_text_b": "hematemesis",
+    "top1": "blood vomit",
+    "hit_rank": 5,
+    "abstained": false
+  },
+  {
+    "text_a": "coughing up blood",
+    "gold_text_b": "hemoptysis",
+    "top1": "coughing up blood",
+    "hit_rank": null,
+    "abstained": false
+  },
+  {
+    "text_a": "tummy ache",
+    "gold_text_b": "abdominal pain",
+    "top1": "abdominal discomfort",
+    "hit_rank": 3,
+    "abstained": true
+  },
+  {
+    "text_a": "stomach ache",
+    "gold_text_b": "abdominal pain",
+    "top1": "Abdominal pain",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "high temperature",
+    "gold_text_b": "fever",
+    "top1": "high temperature",
+    "hit_rank": 3,
+    "abstained": false
+  },
+  {
+    "text_a": "scratchy throat",
+    "gold_text_b": "sore throat",
+    "top1": "Feeling of lump in throat",
+    "hit_rank": null,
+    "abstained": false
+  },
+  {
+    "text_a": "loose stools",
+    "gold_text_b": "diarrhea",
+    "top1": "stools",
+    "hit_rank": null,
+    "abstained": true
+  },
+  {
+    "text_a": "stomach cramp",
+    "gold_text_b": "abdominal cramp",
+    "top1": "abdominal cramp",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "back pain",
+    "gold_text_b": "backache",
+    "top1": "Back pain",
+    "hit_rank": null,
+    "abstained": false
+  },
+  {
+    "text_a": "haemorrhagic gastroenteritis",
+    "gold_text_b": "hemorrhagic gastroenteritis",
+    "top1": "hemorrhagic gastroenteritis",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "arthralgia",
+    "gold_text_b": "joint pain",
+    "top1": "Arthralgia",
+    "hit_rank": null,
+    "abstained": false
+  },
+  {
+    "text_a": "arthromyalgia",
+    "gold_text_b": "joint pain",
+    "top1": "severe myalgia",
+    "hit_rank": null,
+    "abstained": true
+  },
+  {
+    "text_a": "intense back pain",
+    "gold_text_b": "severe backache",
+    "top1": "severe backache",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "intense join pain",
+    "gold_text_b": "severe joint pain",
+    "top1": "severe joint pain",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "lack of coordination",
+    "gold_text_b": "incoordination",
+    "top1": "Incoordination",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "loss of weight",
+    "gold_text_b": "weight loss",
+    "top1": "weight loss",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "infectious abortion",
+    "gold_text_b": "abortion",
+    "top1": "abortion",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "eye weakness",
+    "gold_text_b": "asthenopia",
+    "top1": "eye strain",
+    "hit_rank": 8,
+    "abstained": false
+  },
+  {
+    "text_a": "rapid eye fatigue",
+    "gold_text_b": "asthenopia",
+    "top1": "eye fatigue",
+    "hit_rank": 6,
+    "abstained": false
+  },
+  {
+    "text_a": "extremities weakness",
+    "gold_text_b": "limb weakness",
+    "top1": "limb weakness",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "loss of strength",
+    "gold_text_b": "asthenia",
+    "top1": "loss of strength",
+    "hit_rank": 3,
+    "abstained": false
+  },
+  {
+    "text_a": "a-fib",
+    "gold_text_b": "atrial fibrillation",
+    "top1": "fib",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "AFib",
+    "gold_text_b": "atrial fibrillation",
+    "top1": "afib",
+    "hit_rank": 2,
+    "abstained": false
+  },
+  {
+    "text_a": "auricular fibrillation",
+    "gold_text_b": "atrial fibrillation",
+    "top1": "auricular fibrillation",
+    "hit_rank": 3,
+    "abstained": false
+  },
+  {
+    "text_a": "blood in stool",
+    "gold_text_b": "bloody stool",
+    "top1": "blood in stool",
+    "hit_rank": 3,
+    "abstained": false
+  },
+  {
+    "text_a": "bronchioles inflammation",
+    "gold_text_b": "bronchiolitis",
+    "top1": "bronchiolitis",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "blocked nose",
+    "gold_text_b": "congestion",
+    "top1": "Nasal congestion",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "nasal blockage",
+    "gold_text_b": "congestion",
+    "top1": "nasal discharge",
+    "hit_rank": 3,
+    "abstained": true
+  },
+  {
+    "text_a": "nasal obstruction",
+    "gold_text_b": "congestion",
+    "top1": "Nasal congestion",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "stuffed up nose",
+    "gold_text_b": "congestion",
+    "top1": "Slender nose",
+    "hit_rank": null,
+    "abstained": true
+  },
+  {
+    "text_a": "stuffy nose",
+    "gold_text_b": "congestion",
+    "top1": "Slender nose",
+    "hit_rank": null,
+    "abstained": true
+  },
+  {
+    "text_a": "cutaneous abscess",
+    "gold_text_b": "dermal abscess",
+    "top1": "Cutaneous abscess",
+    "hit_rank": 3,
+    "abstained": false
+  },
+  {
+    "text_a": "dermal abscesses",
+    "gold_text_b": "dermal abscess",
+    "top1": "dermal abscess",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "skin abscess",
+    "gold_text_b": "dermal abscess",
+    "top1": "Cutaneous abscess",
+    "hit_rank": 2,
+    "abstained": true
+  },
+  {
+    "text_a": "subcutaneous abscess",
+    "gold_text_b": "dermal abscess",
+    "top1": "Subcutaneous abscess",
+    "hit_rank": 3,
+    "abstained": false
+  },
+  {
+    "text_a": "diplopia",
+    "gold_text_b": "double vision",
+    "top1": "Diplopia",
+    "hit_rank": 7,
+    "abstained": false
+  },
+  {
+    "text_a": "hepatic abscesses",
+    "gold_text_b": "hepatic abscess",
+    "top1": "hepatic abscess",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "hyperaemia",
+    "gold_text_b": "hyperemia",
+    "top1": "hyperaemia",
+    "hit_rank": null,
+    "abstained": false
+  },
+  {
+    "text_a": "hyperemic",
+    "gold_text_b": "hyperemia",
+    "top1": "hyperemia",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "hypoxaemia",
+    "gold_text_b": "hypoxemia",
+    "top1": "hypoxemia",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "painful lymph nodes",
+    "gold_text_b": "painful lymph glands",
+    "top1": "painful lymph glands",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "paralysed lips",
+    "gold_text_b": "lip paralysis",
+    "top1": "lip paralysis",
+    "hit_rank": 1,
+    "abstained": false
+  },
+  {
+    "text_a": "kidney abscess",
+    "gold_text_b": "renal abscess",
+    "top1": "Unusual kidney abscess",
+    "hit_rank": 2,
+    "abstained": true
+  },
+  {
+    "text_a": "perirenal abscess",
+    "gold_text_b": "renal abscess",
+    "top1": "Perinephric abscess",
+    "hit_rank": 2,
+    "abstained": true
+  },
+  {
+    "text_a": "runny nose",
+    "gold_text_b": "rhinorrhea",
+    "top1": "Rhinorrhea",
+    "hit_rank": 1,
+    "abstained": true
+  },
+  {
+    "text_a": "cervicalgia",
+    "gold_text_b": "neck symptom",
+    "top1": "cervicalgia",
+    "hit_rank": 2,
+    "abstained": false
+  },
+  {
+    "text_a": "gain of weight",
+    "gold_text_b": "weight gain",
+    "top1": "weight gain",
+    "hit_rank": 1,
+    "abstained": false
+  }
+]

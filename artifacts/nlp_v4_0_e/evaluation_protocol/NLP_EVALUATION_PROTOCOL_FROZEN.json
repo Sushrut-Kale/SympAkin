@@ -1,0 +1,47 @@
+{
+  "protocol_id": "SYMPAKIN_V4_0_E_PRE_REGISTERED_PROTOCOL_V1",
+  "frozen_utc": "2026-12-24T16:25:44.248520+00:00",
+  "evaluated_release": "SYMPAKIN_HYBRID_NLP_V4_0_D_FROZEN",
+  "frozen_models": {
+    "ner_medical": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+    "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
+    "clinical_context_assertion": "sympakin_context_assertion_distilbert",
+    "dialogue_answer": "sympakin_dialogue_answer_distilbert"
+  },
+  "frozen_thresholds": {
+    "transformer_ner_min_conf": 0.45,
+    "semantic_cosine_threshold": 0.56,
+    "ranker_clarification_conf_floor": 0.5,
+    "ranker_ambiguity_margin": 0.05,
+    "evidence_validator_conf_floor": 0.38,
+    "shadow_context_disagreement_conf": 0.72,
+    "dialogue_answer_temperature": 0.3
+  },
+  "single_pass_rule": "Evaluate frozen release ONCE on isolated evaluation splits; zero post-hoc threshold/weight tuning.",
+  "dataset_eval_hashes": {
+    "nlp/data/standardized/ner_gold_remediated_v4_0_c.jsonl": "a51cdfb2c3187120380fea7f18efdad4dc463261754e7413269061d263594b66",
+    "nlp/data/semantic_pairs/semantic_pairs_remediated_v4_0_c.jsonl": "545ea3cca4e54ebfb6aa88d79f579947ea3eb7ab345a42410a22bac0e9f1acff",
+    "nlp/data/semantic_pairs/ambiguous_pairs_cache.jsonl": "a67da02c530a63ef58edb895b8e0b3ea831ee702a5fcc62d72539ad88b127144",
+    "nlp/data/dialogue/answer_understanding_remediated_v4_0_c.jsonl": "445434e97a34ba9adb65d6f5cefa5bc4ecf9396586f48732a230ac290bff17fa",
+    "nlp/data/training/clinical_context_remediated_v4_0_c.jsonl": "3f08a8697a0619c7e9c48ecdd9c53a69c1c0e337928e61140c4053e83cba828f",
+    "nlp/data/training/clinical_attribute_remediated_v4_0_c.jsonl": "d722bed09164dcfbff4b8748fdb93bb0dd98504fc986e56ea29ca8ff78e5b356"
+  },
+  "eligible_independent_collections": {
+    "ner_gold_evaluation": 745,
+    "semantic_pairs_evaluation": 8658,
+    "dialogue_answer_evaluation_weak": 203,
+    "clinical_context_evaluation_weak_cues": 106
+  },
+  "acceptance_criteria": {
+    "no_critical_leakage": true,
+    "zero_safety_critical_wrong_auto_commits_challenge": true,
+    "auto_commit_precision_target_or_restrict": 0.98,
+    "zero_unauthorized_research_activation": true,
+    "zero_external_api_calls": true,
+    "aspirational_ner_f1": 0.8,
+    "aspirational_canonical_top1": 0.9,
+    "aspirational_canonical_top5": 0.95,
+    "aspirational_hard_neg_fp_max": 0.1,
+    "aspirational_ambiguity_min": 0.9
+  }
+}
