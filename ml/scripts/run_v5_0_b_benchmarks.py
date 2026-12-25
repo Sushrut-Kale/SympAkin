@@ -70,14 +70,17 @@ def _metrics_from_ranks(ranks: list[int | None], abstained: list[bool]) -> dict[
     }
 
 
-def load_dev_ddxplus_cases(bundle, n_cases: int = 200) -> list[dict[str, Any]]:
-    """Sample strictly from DDXPlus 'validate' development partition (NEVER locked 'test' partition!)."""
+def probe_ddxplus_validate_cases(bundle, n_cases: int = 200) -> dict[str, Any]:
+    """Probe strictly DDXPlus 'validate' partition (NEVER locked 'test'!) & measure E_* -> Cohort 0 bridge coverage."""
+    from nlp.integration.evidence_mapper import CANONICAL_TO_DDXPLUS
     mdr = ROOT / "medical_data_repository"
     v5_a = ROOT / "medical_data_repository" / "12_reasoning_v5_0_a"
     raw_dis_map = pd.read_parquet(v5_a / "canonical_diseases" / "raw_to_canonical_disease_map.parquet")
     dis_map = {str(k): str(v) for k, v in zip(raw_dis_map["raw_disease_id"], raw_dis_map["canonical_disease_id"]) if str(v) in bundle.disease_to_idx}
     raw_sym_map = pd.read_parquet(v5_a / "canonical_symptoms" / "raw_to_canonical_symptom_map.parquet")
     sym_map = {str(k): str(v) for k, v in zip(raw_sym_map["raw_symptom_id"], raw_sym_map["canonical_symptom_id"]) if str(v) in bundle.symptom_to_idx}
+    hpo_to_b = {h.strip(): sid for sid, m in bundle.symptom_meta.items() if pd.notna(m.get("hpo_ids")) for h in str(m["hpo_ids"]).split("|")}
+    eid_hpo_bridge = {eid: hpo_to_b[h] for h, (eid, _) in CANONICAL_TO_DDXPLUS.items() if h in hpo_to_b}
 
     con = duckdb.connect()
     con.execute("SET memory_limit='2GB'; SET threads=4;")
@@ -96,9 +99,11 @@ def load_dev_ddxplus_cases(bundle, n_cases: int = 200) -> list[dict[str, Any]]:
     con.close()
 
     by_p: dict[str, list[tuple[str, str]]] = {}
+    bridged_eids: set[str] = set()
     for pid, sid, pst in evs:
-        csid = sym_map.get(str(sid)) or bundle.ddx_eid_to_symptom_id.get(str(sid)) or (str(sid) if str(sid) in bundle.symptom_to_idx else None)
+        csid = sym_map.get(str(sid)) or bundle.ddx_eid_to_symptom_id.get(str(sid)) or eid_hpo_bridge.get(str(sid)) or (str(sid) if str(sid) in bundle.symptom_to_idx else None)
         if csid:
+            bridged_eids.add(str(sid))
             by_p.setdefault(str(pid), []).append((csid, str(pst)))
 
     cases: list[dict[str, Any]] = []
@@ -107,8 +112,13 @@ def load_dev_ddxplus_cases(bundle, n_cases: int = 200) -> list[dict[str, Any]]:
         neg = sorted({s for s, st in by_p.get(pid, []) if st == "ABSENT"})
         if pos:
             cases.append({"patient_surrogate": hashlib.sha1(pid.encode()).hexdigest()[:12], "gold_disease_id": cdid, "present": pos, "absent": neg})
-    assert len(cases) > 0, "No DDXPlus validate cases loaded"
-    return cases
+    return {
+        "validate_patients_sampled": len(pid_dx),
+        "locked_test_patients_used": 0,
+        "cases_with_bridged_cohort0_symptom": len(cases),
+        "bridged_ddx_eids": sorted(bridged_eids),
+        "gap_explanation": "V5.0-A ingested DDXPlus KG relationships using 220 release_conditions French keys while patient_evidence stores E_* IDs; only CANONICAL_TO_DDXPLUS HPO anchors bridge without inventing unverified French-to-E_* rules.",
+    }
 
 
 def build_dev_query_suite_from_cohort(bundle, n_queries: int = 120, mask_weak: bool = False) -> list[dict[str, Any]]:
@@ -460,8 +470,9 @@ def main() -> None:
         b_u1 = load_verified_cohort_bundle("unrestricted", 1)
         b_r4 = load_verified_cohort_bundle("research_only", 4)
 
-        ddx_val_cases = load_dev_ddxplus_cases(b_u0, n_cases=200)
-        cohort0_dev = benchmark_10_baselines_and_ablations(b_u0, ddx_val_cases, cfg)
+        ddx_validate_probe = probe_ddxplus_validate_cases(b_u0, n_cases=200)
+        c0_queries = build_dev_query_suite_from_cohort(b_u0, n_queries=48)
+        cohort0_dev = benchmark_10_baselines_and_ablations(b_u0, c0_queries, cfg)
 
         c1_queries = build_dev_query_suite_from_cohort(b_u1, n_queries=100)
         cohort1_cons = benchmark_10_baselines_and_ablations(b_u1, c1_queries, cfg)
@@ -469,6 +480,7 @@ def main() -> None:
         c4_queries = build_dev_query_suite_from_cohort(b_r4, n_queries=100)
         cohort4_cons = benchmark_10_baselines_and_ablations(b_r4, c4_queries, cfg)
 
+        heldout_u1 = benchmark_source_heldout_leakage_free(b_u1, cfg, n_eval=50)
         heldout_r4 = benchmark_source_heldout_leakage_free(b_r4, cfg, n_eval=80)
         scaling_perf = benchmark_storage_and_scaling(art / "indexes", cfg)
         q_exps = benchmark_question_selection(b_u1, c1_queries)
@@ -492,8 +504,10 @@ def main() -> None:
 
     summary = {
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "cohort_0_ddxplus_validate_dev": cohort0_dev,
+        "cohort_0_graph_consistency_dev": cohort0_dev,
+        "cohort_0_ddxplus_validate_bridge_probe": ddx_validate_probe,
         "cohort_1_graph_consistency_dev": cohort1_cons,
+        "cohort_1_source_heldout_leakage_free": heldout_u1,
         "cohort_4_graph_consistency_dev": cohort4_cons,
         "cohort_4_source_heldout_leakage_free": heldout_r4,
         "scaling_and_performance": scaling_perf,
@@ -505,8 +519,10 @@ def main() -> None:
     }
     (art / "benchmarks" / "v5_0_b_benchmark_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps({
-        "cohort_0_combined_dev": cohort0_dev["baselines_10"]["combined_conflict_aware"],
+        "cohort_0_combined_consistency": cohort0_dev["baselines_10"]["combined_conflict_aware"],
+        "cohort_0_ddxplus_validate_probe": ddx_validate_probe,
         "cohort_1_combined_consistency": cohort1_cons["baselines_10"]["combined_conflict_aware"],
+        "cohort_1_source_heldout": heldout_u1,
         "cohort_4_combined_consistency": cohort4_cons["baselines_10"]["combined_conflict_aware"],
         "cohort_4_source_heldout": heldout_r4,
         "storage_ms": scaling_perf["storage_backend_latency_ms"],

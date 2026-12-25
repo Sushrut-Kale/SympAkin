@@ -29,9 +29,11 @@ def generate_v5_0_b_docs(test_counts: dict[str, Any]) -> dict[str, Any]:
     discs = idx_sum["discrepancies"]
     nlp_c = idx_sum["nlp_compatibility"]
     bms = idx_sum["bundle_manifests"]
-    c0_dev = b_sum["cohort_0_ddxplus_validate_dev"]
+    c0_dev = b_sum["cohort_0_graph_consistency_dev"]
+    c0_ddx_probe = b_sum.get("cohort_0_ddxplus_validate_bridge_probe", {})
     c1_dev = b_sum["cohort_1_graph_consistency_dev"]
     c4_dev = b_sum["cohort_4_graph_consistency_dev"]
+    held1 = b_sum.get("cohort_1_source_heldout_leakage_free", {})
     held4 = b_sum["cohort_4_source_heldout_leakage_free"]
     sc = b_sum["scaling_and_performance"]
     q_exps = b_sum["question_selection_experiments"]
@@ -123,8 +125,10 @@ def generate_v5_0_b_docs(test_counts: dict[str, Any]) -> dict[str, Any]:
         "gates_blocked": g_blk,
         "indexed_bundles": {k: {"diseases": v["indexed_disease_count"], "symptoms": v["indexed_symptom_count"], "edges": v["dedup_edges_count"]} for k, v in bms.items()},
         "benchmarks": {
-            "cohort_0_ddxplus_validate_combined": c0_dev["baselines_10"]["combined_conflict_aware"],
+            "cohort_0_graph_consistency_combined": c0_dev["baselines_10"]["combined_conflict_aware"],
+            "cohort_0_ddxplus_validate_bridge_probe": c0_ddx_probe,
             "cohort_1_graph_consistency_combined": c1_dev["baselines_10"]["combined_conflict_aware"],
+            "cohort_1_source_heldout_leakage_free": held1,
             "cohort_4_graph_consistency_combined": c4_dev["baselines_10"]["combined_conflict_aware"],
             "cohort_4_source_heldout_leakage_free": held4,
         },

@@ -100,9 +100,11 @@ def load_verified_cohort_bundle(
     ddx_map: dict[str, str] = {}
     for s in symptom_meta.values():
         eids = s.get("ddxplus_evidence_ids")
-        if eids:
+        if eids is not None and pd.notna(eids):
             for e in str(eids).split("|"):
-                ddx_map[e] = str(s["canonical_symptom_id"])
+                e_clean = e.strip()
+                if e_clean and e_clean.lower() != "nan":
+                    ddx_map[e_clean] = str(s["canonical_symptom_id"])
 
     pos_csr = load_csr_no_pickle(bdir / "pos_assoc_csr.npz")
     excl_csr = load_csr_no_pickle(bdir / "excl_csr.npz")
