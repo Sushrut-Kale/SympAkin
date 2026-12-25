@@ -1,0 +1,315 @@
+{
+  "generated_utc": "2026-12-25T15:42:59Z",
+  "open_set_evaluation": {
+    "max_prob": {
+      "closed_set_abstention_false_reject_rate": 0.0,
+      "closed_set_selective_top1_accuracy": 0.998,
+      "ood_abstention_detection_rate": 0.0,
+      "ood_false_acceptance_rate": 1.0
+    },
+    "entropy": {
+      "closed_set_abstention_false_reject_rate": 0.0,
+      "closed_set_selective_top1_accuracy": 0.998,
+      "ood_abstention_detection_rate": 0.0,
+      "ood_false_acceptance_rate": 1.0
+    },
+    "margin": {
+      "closed_set_abstention_false_reject_rate": 0.002,
+      "closed_set_selective_top1_accuracy": 0.998,
+      "ood_abstention_detection_rate": 0.042,
+      "ood_false_acceptance_rate": 0.958
+    },
+    "coverage": {
+      "closed_set_abstention_false_reject_rate": 0.0,
+      "closed_set_selective_top1_accuracy": 0.998,
+      "ood_abstention_detection_rate": 1.0,
+      "ood_false_acceptance_rate": 0.0
+    },
+    "combined": {
+      "closed_set_abstention_false_reject_rate": 0.002,
+      "closed_set_selective_top1_accuracy": 0.998,
+      "ood_abstention_detection_rate": 1.0,
+      "ood_false_acceptance_rate": 0.0
+    }
+  },
+  "adaptive_questioning_isolated": {
+    "random": {
+      "q_1": {
+        "top1": 0.32,
+        "top3": 0.6133,
+        "mean_entropy": 2.7084
+      },
+      "q_3": {
+        "top1": 0.34,
+        "top3": 0.6533,
+        "mean_entropy": 2.5249
+      },
+      "q_5": {
+        "top1": 0.3867,
+        "top3": 0.6667,
+        "mean_entropy": 2.3823
+      },
+      "q_10": {
+        "top1": 0.4533,
+        "top3": 0.7133,
+        "mean_entropy": 2.0218
+      },
+      "q_15": {
+        "top1": 0.5267,
+        "top3": 0.72,
+        "mean_entropy": 1.8654
+      },
+      "q_20": {
+        "top1": 0.5533,
+        "top3": 0.7867,
+        "mean_entropy": 1.6425
+      }
+    },
+    "static": {
+      "q_1": {
+        "top1": 0.3267,
+        "top3": 0.6533,
+        "mean_entropy": 2.6623
+      },
+      "q_3": {
+        "top1": 0.3467,
+        "top3": 0.6667,
+        "mean_entropy": 2.5448
+      },
+      "q_5": {
+        "top1": 0.3933,
+        "top3": 0.6933,
+        "mean_entropy": 2.3476
+      },
+      "q_10": {
+        "top1": 0.5133,
+        "top3": 0.7733,
+        "mean_entropy": 1.9107
+      },
+      "q_15": {
+        "top1": 0.5333,
+        "top3": 0.78,
+        "mean_entropy": 1.8203
+      },
+      "q_20": {
+        "top1": 0.5733,
+        "top3": 0.78,
+        "mean_entropy": 1.6217
+      }
+    },
+    "frozen_v3_1_eig": {
+      "q_1": {
+        "top1": 0.4667,
+        "top3": 0.7533,
+        "mean_entropy": 2.0777
+      },
+      "q_3": {
+        "top1": 0.7067,
+        "top3": 0.8333,
+        "mean_entropy": 1.2414
+      },
+      "q_5": {
+        "top1": 0.8133,
+        "top3": 0.9333,
+        "mean_entropy": 0.7111
+      },
+      "q_10": {
+        "top1": 0.9533,
+        "top3": 0.9733,
+        "mean_entropy": 0.2069
+      },
+      "q_15": {
+        "top1": 0.9867,
+        "top3": 0.9933,
+        "mean_entropy": 0.0988
+      },
+      "q_20": {
+        "top1": 1.0,
+        "top3": 1.0,
+        "mean_entropy": 0.0608
+      }
+    },
+    "mixed_parent_nb_eig": {
+      "q_1": {
+        "top1": 0.4467,
+        "top3": 0.76,
+        "mean_entropy": 2.1384
+      },
+      "q_3": {
+        "top1": 0.68,
+        "top3": 0.7667,
+        "mean_entropy": 1.263
+      },
+      "q_5": {
+        "top1": 0.7867,
+        "top3": 0.9,
+        "mean_entropy": 0.8092
+      },
+      "q_10": {
+        "top1": 0.9467,
+        "top3": 0.9667,
+        "mean_entropy": 0.2778
+      },
+      "q_15": {
+        "top1": 0.9933,
+        "top3": 0.9933,
+        "mean_entropy": 0.102
+      },
+      "q_20": {
+        "top1": 0.9933,
+        "top3": 0.9933,
+        "mean_entropy": 0.0749
+      }
+    },
+    "coverage_aware": {
+      "q_1": {
+        "top1": 0.4467,
+        "top3": 0.76,
+        "mean_entropy": 2.1384
+      },
+      "q_3": {
+        "top1": 0.68,
+        "top3": 0.7667,
+        "mean_entropy": 1.263
+      },
+      "q_5": {
+        "top1": 0.7867,
+        "top3": 0.9,
+        "mean_entropy": 0.8092
+      },
+      "q_10": {
+        "top1": 0.9467,
+        "top3": 0.9667,
+        "mean_entropy": 0.2778
+      },
+      "q_15": {
+        "top1": 0.9933,
+        "top3": 0.9933,
+        "mean_entropy": 0.102
+      },
+      "q_20": {
+        "top1": 0.9933,
+        "top3": 0.9933,
+        "mean_entropy": 0.0749
+      }
+    }
+  },
+  "subgroups": {
+    "ddxplus_validate": {
+      "age_groups": {
+        "pediatric_lt18": {
+          "n": 935,
+          "top1": 0.9968,
+          "ece": 0.00304
+        },
+        "adult_18_64": {
+          "n": 3317,
+          "top1": 0.9973,
+          "ece": 0.00196
+        },
+        "elderly_ge65": {
+          "n": 748,
+          "top1": 0.9973,
+          "ece": 0.00348
+        }
+      },
+      "sex_groups": {
+        "F": {
+          "n": 2593,
+          "top1": 0.9985,
+          "ece": 0.00349
+        },
+        "M": {
+          "n": 2407,
+          "top1": 0.9958,
+          "ece": 0.0019
+        }
+      }
+    },
+    "nhamcs_validate": {
+      "age_groups": {
+        "pediatric_lt18": {
+          "n": 611,
+          "top1": 0.6285,
+          "ece": 0.13831
+        },
+        "adult_18_64": {
+          "n": 1990,
+          "top1": 0.8327,
+          "ece": 0.02794
+        },
+        "elderly_ge65": {
+          "n": 603,
+          "top1": 0.8176,
+          "ece": 0.03632
+        }
+      },
+      "sex_groups": {
+        "F": {
+          "n": 1718,
+          "top1": 0.7957,
+          "ece": 0.02739
+        },
+        "M": {
+          "n": 1486,
+          "top1": 0.7853,
+          "ece": 0.02555
+        }
+      }
+    }
+  },
+  "robustness": {
+    "ddxplus_validate": {
+      "n_cases": 500,
+      "label": "SYNTHETIC_ROBUSTNESS_EXPERIMENT_NOT_CLINICAL",
+      "baseline_top1": 0.998,
+      "mask_30pct_top1": 0.992,
+      "top1_drop_under_30pct_masking": 0.006,
+      "duplicate_indicator_max_prob_delta": 0.0,
+      "uniform_vs_empirical_prior_mean_maxprob_shift": 0.00105
+    },
+    "nhamcs_validate": {
+      "n_cases": 500,
+      "label": "SYNTHETIC_ROBUSTNESS_EXPERIMENT_NOT_CLINICAL",
+      "baseline_top1": 0.796,
+      "mask_30pct_top1": 0.84,
+      "top1_drop_under_30pct_masking": -0.044,
+      "duplicate_indicator_max_prob_delta": 0.0,
+      "uniform_vs_empirical_prior_mean_maxprob_shift": 0.37068
+    }
+  },
+  "performance": {
+    "ddx_cold_load_ms": 7.28,
+    "nhamcs_cold_load_ms": 2.49,
+    "ddx_warm_p50_ms": 0.24,
+    "ddx_warm_p95_ms": 0.4,
+    "ddx_warm_p99_ms": 0.57,
+    "nhamcs_warm_p50_ms": 0.24,
+    "nhamcs_warm_p95_ms": 0.31,
+    "model_sizes_kb": {
+      "ddxplus_lightgbm_v5c_booster.txt": 5090.35,
+      "ddxplus_lightgbm_v5c_meta.json": 6.77,
+      "ddxplus_logreg_v5c_meta.json": 6.78,
+      "ddxplus_logreg_v5c_weights.npz": 139.84,
+      "ddxplus_mixed_parent_nb_v5c_meta.json": 14.62,
+      "ddxplus_mixed_parent_nb_v5c_weights.npz": 229.71,
+      "namcs_ambulatory_nb_v5c_meta.json": 8.69,
+      "namcs_ambulatory_nb_v5c_weights.npz": 10.22,
+      "nhamcs_ed_lightgbm_v5c_booster.txt": 1525.7,
+      "nhamcs_ed_lightgbm_v5c_meta.json": 8.82,
+      "nhamcs_ed_logreg_v5c_meta.json": 8.82,
+      "nhamcs_ed_logreg_v5c_weights.npz": 33.42,
+      "nhamcs_ed_nb_v5c_meta.json": 8.88,
+      "nhamcs_ed_nb_v5c_weights.npz": 33.82,
+      "phenopacket_conditional_phenotype_v5c.json": 1419.79
+    },
+    "peak_rss_mb": 225.85
+  },
+  "offline_verification": {
+    "offline_ok": true,
+    "outbound_attempts": 0,
+    "external_api_calls": 0
+  },
+  "demonstrations_count": 26,
+  "benchmark_duration_s": 90.7
+}

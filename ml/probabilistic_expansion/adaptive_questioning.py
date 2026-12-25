@@ -7,7 +7,7 @@ from typing import Any
 import numpy as np
 from scipy import sparse
 
-from backend.app.inference.math_engine import shannon_entropy
+from backend.app.inference.math_engine import shannon_entropy_bits as shannon_entropy
 from ml.probabilistic_expansion.bayesian_model import stable_log_posterior
 from ml.probabilistic_expansion.categorical_model import MixedParentGatedDDXPlusNB
 

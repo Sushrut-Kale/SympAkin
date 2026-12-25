@@ -1,0 +1,782 @@
+[
+  {
+    "demo": "01_exact_ddxplus_mapping",
+    "res": {
+      "model_id": "ddxplus_mixed_parent_nb_v5c",
+      "model_version": "5.0.0-c",
+      "task_id": "TASK_DDXPLUS_49_CLOSED_SET",
+      "license_profile": "unrestricted",
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED",
+      "abstained": true,
+      "abstention_reason": "HIGH_UNCERTAINTY_ABSTAIN",
+      "open_set_status": "HIGH_UNCERTAINTY_ABSTAIN",
+      "entropy": 2.02508,
+      "max_probability": 0.27196,
+      "margin_top1_top2": 0.12177,
+      "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+      "observed_present_count": 2,
+      "observed_absent_count": 0,
+      "rejected_unconfirmed_count": 0,
+      "safety_notice": "INDEPENDENT_SAFETY_SCREENER_UNMODIFIED_RESEARCH_ONLY_PROBABILITIES",
+      "candidates": [
+        {
+          "class_id": "ICD10CM:J069",
+          "class_name": "URTI",
+          "probability": 0.271964,
+          "uncalibrated_probability": 0.248448,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 2,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:J029",
+          "class_name": "Viral pharyngitis",
+          "probability": 0.150189,
+          "uncalibrated_probability": 0.147433,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 2,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:J111",
+          "class_name": "Influenza",
+          "probability": 0.144554,
+          "uncalibrated_probability": 0.14256,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 2,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "MONDO:0005249",
+          "class_name": "Pneumonia",
+          "probability": 0.119309,
+          "uncalibrated_probability": 0.120431,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 2,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:J40",
+          "class_name": "Bronchitis",
+          "probability": 0.09621,
+          "uncalibrated_probability": 0.099679,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 2,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        }
+      ],
+      "latency_ms": 0.22
+    }
+  },
+  {
+    "demo": "02_composite_evidence_mapping",
+    "res": {
+      "model_id": "ddxplus_mixed_parent_nb_v5c",
+      "model_version": "5.0.0-c",
+      "task_id": "TASK_DDXPLUS_49_CLOSED_SET",
+      "license_profile": "unrestricted",
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED",
+      "abstained": true,
+      "abstention_reason": "HIGH_UNCERTAINTY_ABSTAIN",
+      "open_set_status": "HIGH_UNCERTAINTY_ABSTAIN",
+      "entropy": 2.4137,
+      "max_probability": 0.15714,
+      "margin_top1_top2": 0.01509,
+      "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+      "observed_present_count": 3,
+      "observed_absent_count": 0,
+      "rejected_unconfirmed_count": 0,
+      "safety_notice": "INDEPENDENT_SAFETY_SCREENER_UNMODIFIED_RESEARCH_ONLY_PROBABILITIES",
+      "candidates": [
+        {
+          "class_id": "MONDO:0005904",
+          "class_name": "pericarditis",
+          "probability": 0.157143,
+          "uncalibrated_probability": 0.146307,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "DIS_c875bf543dac6e50",
+          "class_name": "Possible NSTEMI / STEMI",
+          "probability": 0.142055,
+          "uncalibrated_probability": 0.133886,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:I200",
+          "class_name": "Unstable angina",
+          "probability": 0.131708,
+          "uncalibrated_probability": 0.125277,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:K223",
+          "class_name": "Boerhaave",
+          "probability": 0.115052,
+          "uncalibrated_probability": 0.11124,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:I209",
+          "class_name": "Stable angina",
+          "probability": 0.088914,
+          "uncalibrated_probability": 0.088694,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        }
+      ],
+      "latency_ms": 0.41
+    }
+  },
+  {
+    "demo": "03_categorical_value_mapping",
+    "res": {
+      "model_id": "ddxplus_mixed_parent_nb_v5c",
+      "model_version": "5.0.0-c",
+      "task_id": "TASK_DDXPLUS_49_CLOSED_SET",
+      "license_profile": "unrestricted",
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED",
+      "abstained": true,
+      "abstention_reason": "HIGH_UNCERTAINTY_ABSTAIN",
+      "open_set_status": "HIGH_UNCERTAINTY_ABSTAIN",
+      "entropy": 3.20108,
+      "max_probability": 0.10599,
+      "margin_top1_top2": 0.00271,
+      "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+      "observed_present_count": 3,
+      "observed_absent_count": 0,
+      "rejected_unconfirmed_count": 0,
+      "safety_notice": "INDEPENDENT_SAFETY_SCREENER_UNMODIFIED_RESEARCH_ONLY_PROBABILITIES",
+      "candidates": [
+        {
+          "class_id": "ICD10CM:J069",
+          "class_name": "URTI",
+          "probability": 0.105994,
+          "uncalibrated_probability": 0.09416,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:J029",
+          "class_name": "Viral pharyngitis",
+          "probability": 0.103288,
+          "uncalibrated_probability": 0.092044,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:G44009",
+          "class_name": "Cluster headache",
+          "probability": 0.055473,
+          "uncalibrated_probability": 0.053299,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:R600",
+          "class_name": "Localized edema",
+          "probability": 0.042891,
+          "uncalibrated_probability": 0.042514,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:B20",
+          "class_name": "HIV (initial infection)",
+          "probability": 0.041964,
+          "uncalibrated_probability": 0.041706,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 3,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        }
+      ],
+      "latency_ms": 0.26
+    }
+  },
+  {
+    "demo": "04_unmapped_evidence_safe",
+    "res": {
+      "model_id": "ddxplus_mixed_parent_nb_v5c",
+      "model_version": "5.0.0-c",
+      "task_id": "TASK_DDXPLUS_49_CLOSED_SET",
+      "license_profile": "unrestricted",
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED",
+      "abstained": true,
+      "abstention_reason": "UNSUPPORTED_OR_EMPTY_EVIDENCE",
+      "open_set_status": "UNSUPPORTED_OR_EMPTY_EVIDENCE",
+      "entropy": 3.69294,
+      "max_probability": 0.07161,
+      "margin_top1_top2": 0.00358,
+      "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+      "observed_present_count": 1,
+      "observed_absent_count": 0,
+      "rejected_unconfirmed_count": 0,
+      "safety_notice": "INDEPENDENT_SAFETY_SCREENER_UNMODIFIED_RESEARCH_ONLY_PROBABILITIES",
+      "candidates": [
+        {
+          "class_id": "ICD10CM:J069",
+          "class_name": "URTI",
+          "probability": 0.071608,
+          "uncalibrated_probability": 0.062856,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:J029",
+          "class_name": "Viral pharyngitis",
+          "probability": 0.068027,
+          "uncalibrated_probability": 0.060085,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:D649",
+          "class_name": "Anemia",
+          "probability": 0.054426,
+          "uncalibrated_probability": 0.049388,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:B20",
+          "class_name": "HIV (initial infection)",
+          "probability": 0.028751,
+          "uncalibrated_probability": 0.028186,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:R600",
+          "class_name": "Localized edema",
+          "probability": 0.027569,
+          "uncalibrated_probability": 0.027164,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        }
+      ],
+      "latency_ms": 0.53
+    }
+  },
+  {
+    "demo": "05_ambiguous_evidence_documented",
+    "ambiguous": [
+      {
+        "ddxplus_evidence_id": "E_53",
+        "original_source_key": "douleurxx",
+        "mapping_relationship": "GENERIC_PAIN_ANCHOR_REQUIRES_LOCATION_QUALIFIER"
+      },
+      {
+        "ddxplus_evidence_id": "E_148",
+        "original_source_key": "nausee",
+        "mapping_relationship": "ONE_TO_MANY_AMBIGUOUS_SYMPTOM"
+      }
+    ]
+  },
+  {
+    "demo": "06_sarcoidosis_identity_reconciliation",
+    "rows": [
+      {
+        "v3_class_index": 44,
+        "v3_disease_id": "MONDO:0008399",
+        "v3_canonical_name": "Sarcoidosis",
+        "v5_0_a_canonical_id": "CANDIS_a5a6aaa1fa839e",
+        "v5_0_a_preferred_name": "sarcoidosis, susceptibility to, 1",
+        "v5_0_a_concept_class": "DISTINCT_DISEASE",
+        "corrected_canonical_id": "CANDIS_6449c372dfbf5d",
+        "identity_status": "RECONCILED_SUSCEPTIBILITY_LOCUS_SEPARATED",
+        "note": "V5.0-A incorrectly bound MONDO:0008399 to genetic locus 'sarcoidosis, susceptibility to, 1' (CANDIS_a5a6aaa1fa839e); redirected translation layer to 'CANDIS_6449c372dfbf5d' ('sarcoidosis') while preserving V3.1 class 'MONDO:0008399'.",
+        "frozen_v3_id_preserved": true
+      }
+    ]
+  },
+  {
+    "demo": "07_positive_only_cohort_restriction",
+    "classifier_blocked": true,
+    "top_hpo_example": [
+      {
+        "hpo_id": "HP:0001263",
+        "hpo_name": "Global developmental delay",
+        "n_present": 230,
+        "n_explicit_absent": 0,
+        "n_observed_denominator": 230,
+        "cond_prob_present_given_observed": 0.9978,
+        "wilson_ci95": [
+          0.9836,
+          1.0
+        ]
+      },
+      {
+        "hpo_id": "HP:0001344",
+        "hpo_name": "Absent speech",
+        "n_present": 152,
+        "n_explicit_absent": 0,
+        "n_observed_denominator": 152,
+        "cond_prob_present_given_observed": 0.9967,
+        "wilson_ci95": [
+          0.9754,
+          1.0
+        ]
+      }
+    ]
+  },
+  {
+    "demo": "08_incompatible_source_rejection",
+    "ddx_vs_nhamcs": {
+      "source_a": "ddxplus",
+      "source_b": "nhamcs",
+      "compatibility_status": "INCOMPATIBLE",
+      "justification": "Synthetic 49 Canadian simulator (E_* truth) vs real US ED ICD10 billing & coarse NAMCS_RFV complaints."
+    }
+  },
+  {
+    "demo": "09_eligible_source_specific_nhamcs",
+    "res": {
+      "model_id": "nhamcs_ed_nb_v5c",
+      "model_version": "5.0.0-c",
+      "task_id": "TASK_NHAMCS_ED_FREQUENT_14",
+      "license_profile": "unrestricted",
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED",
+      "abstained": true,
+      "abstention_reason": "HIGH_UNCERTAINTY_ABSTAIN",
+      "open_set_status": "HIGH_UNCERTAINTY_ABSTAIN",
+      "entropy": 2.59385,
+      "max_probability": 0.11313,
+      "margin_top1_top2": 0.01386,
+      "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+      "observed_present_count": 1,
+      "observed_absent_count": 0,
+      "rejected_unconfirmed_count": 0,
+      "safety_notice": "INDEPENDENT_SAFETY_SCREENER_UNMODIFIED_RESEARCH_ONLY_PROBABILITIES",
+      "candidates": [
+        {
+          "class_id": "ICD10CM:I10",
+          "class_name": "Essential (primary) hypertension",
+          "probability": 0.113128,
+          "uncalibrated_probability": 0.131384,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Labels originate from unconfirmed ED billing/ICD10 encounter records; coarse NAMCS_RFV features yield modest discrimination.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10:M545",
+          "class_name": "Low back pain",
+          "probability": 0.099271,
+          "uncalibrated_probability": 0.109785,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Labels originate from unconfirmed ED billing/ICD10 encounter records; coarse NAMCS_RFV features yield modest discrimination.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10:M796",
+          "class_name": "Pain in limb",
+          "probability": 0.09389,
+          "uncalibrated_probability": 0.10169,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Labels originate from unconfirmed ED billing/ICD10 encounter records; coarse NAMCS_RFV features yield modest discrimination.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:U071",
+          "class_name": "COVID-19",
+          "probability": 0.080599,
+          "uncalibrated_probability": 0.082445,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Labels originate from unconfirmed ED billing/ICD10 encounter records; coarse NAMCS_RFV features yield modest discrimination.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10:M255",
+          "class_name": "Pain in joint",
+          "probability": 0.078352,
+          "uncalibrated_probability": 0.079302,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 0,
+          "limitations": [
+            "Labels originate from unconfirmed ED billing/ICD10 encounter records; coarse NAMCS_RFV features yield modest discrimination.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        }
+      ],
+      "latency_ms": 0.55
+    }
+  },
+  {
+    "demo": "10_explicit_absent_evidence",
+    "res": {
+      "model_id": "ddxplus_mixed_parent_nb_v5c",
+      "model_version": "5.0.0-c",
+      "task_id": "TASK_DDXPLUS_49_CLOSED_SET",
+      "license_profile": "unrestricted",
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED",
+      "abstained": true,
+      "abstention_reason": "HIGH_UNCERTAINTY_ABSTAIN",
+      "open_set_status": "HIGH_UNCERTAINTY_ABSTAIN",
+      "entropy": 1.88423,
+      "max_probability": 0.35304,
+      "margin_top1_top2": 0.15992,
+      "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+      "observed_present_count": 1,
+      "observed_absent_count": 2,
+      "rejected_unconfirmed_count": 0,
+      "safety_notice": "INDEPENDENT_SAFETY_SCREENER_UNMODIFIED_RESEARCH_ONLY_PROBABILITIES",
+      "candidates": [
+        {
+          "class_id": "ICD10CM:B20",
+          "class_name": "HIV (initial infection)",
+          "probability": 0.353041,
+          "uncalibrated_probability": 0.316696,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 2,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:J069",
+          "class_name": "URTI",
+          "probability": 0.193119,
+          "uncalibrated_probability": 0.186369,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 2,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:J029",
+          "class_name": "Viral pharyngitis",
+          "probability": 0.160151,
+          "uncalibrated_probability": 0.158097,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 2,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:H6690",
+          "class_name": "Acute otitis media",
+          "probability": 0.084481,
+          "uncalibrated_probability": 0.090114,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 2,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        },
+        {
+          "class_id": "ICD10CM:J040",
+          "class_name": "Acute laryngitis",
+          "probability": 0.066823,
+          "uncalibrated_probability": 0.073332,
+          "score_semantics": "CLOSED_SET_SOURCE_SPECIFIC_PROBABILITY_NOT_POPULATION_PREVALENCE",
+          "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+          "matched_evidence_count": 1,
+          "explicit_absent_count": 2,
+          "limitations": [
+            "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated.",
+            "Not clinically validated; safety screening remains independent."
+          ]
+        }
+      ],
+      "latency_ms": 0.27
+    }
+  },
+  {
+    "demo": "11_unknown_evidence_0_delta",
+    "top1_prob_diff": 0.0
+  },
+  {
+    "demo": "12_unconfirmed_evidence_rejection",
+    "rejected": 1,
+    "abstained": true
+  },
+  {
+    "demo": "13_duplicate_evidence_invariance",
+    "delta": 0.0
+  },
+  {
+    "demo": "14_prior_sensitivity",
+    "empirical_top1": "URTI",
+    "uniform_top1": "bronchiolitis"
+  },
+  {
+    "demo": "15_missingness_robustness",
+    "summary": {
+      "n_cases": 500,
+      "label": "SYNTHETIC_ROBUSTNESS_EXPERIMENT_NOT_CLINICAL",
+      "baseline_top1": 0.998,
+      "mask_30pct_top1": 0.992,
+      "top1_drop_under_30pct_masking": 0.006,
+      "duplicate_indicator_max_prob_delta": 0.0,
+      "uniform_vs_empirical_prior_mean_maxprob_shift": 0.00105
+    }
+  },
+  {
+    "demo": "16_calibrated_inference",
+    "calibrated_p": 0.271964,
+    "uncalibrated_p": 0.248448,
+    "T": 0.87889
+  },
+  {
+    "demo": "17_unsupported_disease_scope",
+    "unsupported_resp": "UNSUPPORTED_OR_EMPTY_EVIDENCE"
+  },
+  {
+    "demo": "18_open_set_abstention",
+    "empty_abstained": true,
+    "single_abstained": true
+  },
+  {
+    "demo": "19_model_specific_question_selection",
+    "next_q": {
+      "evidence_id": "E_129",
+      "score": 0.79501,
+      "score_type": "EXPECTED_INFORMATION_GAIN_BITS_OR_NATS"
+    }
+  },
+  {
+    "demo": "20_license_isolation",
+    "cross_license_blocked": true
+  },
+  {
+    "demo": "21_corrupted_artifact_rejection",
+    "tamper_rejected": true
+  },
+  {
+    "demo": "22_frozen_v3_1_preservation",
+    "v3_sha_ok": true
+  },
+  {
+    "demo": "23_offline_inference",
+    "offline_ok": true,
+    "outbound_attempts": 0
+  },
+  {
+    "demo": "24_model_registry_inspection",
+    "registered_models": 8,
+    "all_non_activated": true
+  },
+  {
+    "demo": "25_future_integration_contract",
+    "schema_name": "ProbabilisticInferenceResponse",
+    "safety_notice": "INDEPENDENT_SAFETY_SCREENER_UNMODIFIED_RESEARCH_ONLY_PROBABILITIES"
+  },
+  {
+    "demo": "26_clinical_vs_synthetic_subgroups",
+    "ddx_subgroups": {
+      "age_groups": {
+        "pediatric_lt18": {
+          "n": 935,
+          "top1": 0.9968,
+          "ece": 0.00304
+        },
+        "adult_18_64": {
+          "n": 3317,
+          "top1": 0.9973,
+          "ece": 0.00196
+        },
+        "elderly_ge65": {
+          "n": 748,
+          "top1": 0.9973,
+          "ece": 0.00348
+        }
+      },
+      "sex_groups": {
+        "F": {
+          "n": 2593,
+          "top1": 0.9985,
+          "ece": 0.00349
+        },
+        "M": {
+          "n": 2407,
+          "top1": 0.9958,
+          "ece": 0.0019
+        }
+      }
+    },
+    "nhamcs_subgroups": {
+      "age_groups": {
+        "pediatric_lt18": {
+          "n": 611,
+          "top1": 0.6285,
+          "ece": 0.13831
+        },
+        "adult_18_64": {
+          "n": 1990,
+          "top1": 0.8327,
+          "ece": 0.02794
+        },
+        "elderly_ge65": {
+          "n": 603,
+          "top1": 0.8176,
+          "ece": 0.03632
+        }
+      },
+      "sex_groups": {
+        "F": {
+          "n": 1718,
+          "top1": 0.7957,
+          "ece": 0.02739
+        },
+        "M": {
+          "n": 1486,
+          "top1": 0.7853,
+          "ece": 0.02555
+        }
+      }
+    }
+  }
+]
