@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
+import os
+import secrets
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -97,6 +100,8 @@ class AssessmentService:
         self.terminology = TerminologyResolver(meta_p)
         self.kg_retriever = KnowledgeGraphRetriever()
         self.safety = safety_screener if safety_screener is not None else SafetyScreener(initialized=True)
+        secret_src = os.environ.get("SYMPAKIN_PROPOSAL_HMAC_KEY") or settings.admin_key or secrets.token_hex(32)
+        self._proposal_hmac_secret: bytes = hashlib.sha256(f"sympakin-proposal-v5er:{secret_src}".encode("utf-8")).digest()
         self.sessions = SessionRepository(
             db_path=settings.session_db_path,
             ttl_seconds=settings.session_ttl_seconds,
@@ -617,6 +622,67 @@ class AssessmentService:
                     f"Invalid value '{value}' for {dtype}-type evidence '{eid}'. Permitted values: {poss}"
                 )
 
+    def _compute_proposal_integrity(self, prop: dict[str, Any]) -> tuple[str, str]:
+        """Compute deterministic canonical SHA-256 digest and server-keyed HMAC-SHA256 for proposal rows."""
+        canonical_payload = {
+            "proposal_id": prop["proposal_id"],
+            "session_id": prop["session_id"],
+            "assessment_id": prop.get("assessment_id", prop["session_id"]),
+            "conversation_id": prop.get("conversation_id"),
+            "session_revision": prop["session_revision"],
+            "proposal_version": prop.get("proposal_version", "5.0-e-r"),
+            "canonical_concept_id": prop.get("canonical_concept_id"),
+            "evidence_id": prop["evidence_id"],
+            "proposed_assertion": prop["proposed_assertion"],
+            "proposed_value": prop.get("proposed_value"),
+            "clinical_attributes": prop.get("clinical_attributes") or {},
+            "confidence": prop.get("confidence") or {},
+            "mapping_confidence": prop.get("mapping_confidence", 1.0),
+            "provenance": prop.get("provenance") or {},
+            "source_observation_ref": prop.get("source_observation_ref") or {},
+            "created_at": prop.get("created_at"),
+            "expires_at": prop.get("expires_at"),
+            "is_correction_proposal": bool(prop.get("is_correction_proposal", False)),
+            "supersedes_proposal_id": prop.get("supersedes_proposal_id"),
+            "supersedes_evidence_id": prop.get("supersedes_evidence_id"),
+        }
+        canon_bytes = json.dumps(canonical_payload, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
+        digest = hashlib.sha256(canon_bytes).hexdigest()
+        tag = hmac.new(self._proposal_hmac_secret, digest.encode("utf-8"), hashlib.sha256).hexdigest()
+        return digest, tag
+
+    def _finalize_server_proposal(self, prop: dict[str, Any]) -> dict[str, Any]:
+        prop.setdefault("assessment_id", prop["session_id"])
+        prop.setdefault("conversation_id", None)
+        prop.setdefault("proposal_version", "5.0-e-r")
+        prop.setdefault("source_observation_ref", prop.get("original_span") or {})
+        prop["canonical_observation"] = {
+            "evidence_id": prop["evidence_id"],
+            "canonical_concept_id": prop.get("canonical_concept_id", prop["evidence_id"]),
+            "presence_status": prop["proposed_assertion"],
+            "value": prop.get("proposed_value"),
+            "clinical_attributes": prop.get("clinical_attributes") or {},
+        }
+        digest, tag = self._compute_proposal_integrity(prop)
+        prop["proposal_digest"] = digest
+        prop["proposal_hmac"] = tag
+        return prop
+
+    def _verify_server_proposal(self, prop: dict[str, Any], expected_session_id: str, now_iso: str) -> None:
+        if prop.get("session_id") != expected_session_id or prop.get("assessment_id", prop.get("session_id")) != expected_session_id:
+            raise ValidationInputError(f"Proposal '{prop.get('proposal_id')}' does not belong to session '{expected_session_id}'.")
+        st = prop.get("status")
+        if st not in ("AWAITING_CONFIRMATION", "PROPOSED"):
+            raise ValidationInputError(f"Proposal '{prop.get('proposal_id')}' is no longer pending confirmation (status={st}).")
+        exp_at = str(prop.get("expires_at") or "")
+        if not exp_at or exp_at < now_iso:
+            raise ValidationInputError(f"Proposal '{prop.get('proposal_id')}' has expired.")
+        exp_digest, exp_hmac = self._compute_proposal_integrity(prop)
+        if not prop.get("proposal_digest") or not hmac.compare_digest(str(prop["proposal_digest"]), exp_digest):
+            raise ValidationInputError(f"Proposal '{prop.get('proposal_id')}' failed canonical digest verification.")
+        if prop.get("proposal_hmac") and not hmac.compare_digest(str(prop["proposal_hmac"]), exp_hmac):
+            raise ValidationInputError(f"Proposal '{prop.get('proposal_id')}' failed server HMAC authenticity verification.")
+
     def _build_proposals_from_nlp(
         self,
         session_id: str,
@@ -655,18 +721,20 @@ class AssessmentService:
             self._validate_ddxplus_observation(peid, pst, val)
             idx += 1
             seen_eids.add(peid)
-            proposals.append({
+            span_obj = {"text": ans_p.get("notes") or active_question.get("question_text", ""), "start": 0, "end": 0}
+            proposals.append(self._finalize_server_proposal({
                 "proposal_id": f"prop_r{session_revision}_{peid}_{idx}",
                 "session_id": session_id,
+                "assessment_id": session_id,
+                "conversation_id": session_id,
                 "session_revision": session_revision,
+                "proposal_version": "5.0-e-r",
                 "canonical_concept_id": peid,
                 "evidence_id": peid,
-                "original_span": {"text": ans_p.get("notes") or active_question.get("question_text", ""), "start": 0, "end": 0},
+                "original_span": span_obj,
+                "source_observation_ref": span_obj,
                 "proposed_assertion": pst,
                 "proposed_value": val,
-                "proposal_digest": hashlib.sha256(
-                    json.dumps({"id": f"prop_r{session_revision}_{peid}_{idx}", "sid": session_id, "rev": session_revision, "eid": peid, "pst": pst, "val": val}, sort_keys=True, default=str).encode("utf-8")
-                ).hexdigest(),
                 "clinical_attributes": {"from_active_question": True, "is_correction": bool(ans_p.get("is_correction", False))},
                 "confidence": {"dialogue": float(ans_p.get("dialogue_confidence", 0.90)), "overall": float(ans_p.get("dialogue_confidence", 0.90))},
                 "mapping_confidence": 1.0,
@@ -677,7 +745,7 @@ class AssessmentService:
                 "status": "AWAITING_CONFIRMATION",
                 "created_at": now_iso,
                 "expires_at": exp_iso,
-            })
+            }))
 
         for upd in nlp_out.get("accepted_evidence") or []:
             eid = str(upd["evidence_id"]).strip()
@@ -691,18 +759,20 @@ class AssessmentService:
             rt = routing_by_eid.get(eid, {})
             ent = entities_by_eid.get(eid, {})
             confs = rt.get("confidences") or {}
-            proposals.append({
+            span_obj = {"text": upd.get("source_observation") or ent.get("mention_text", ""), "start": ent.get("start"), "end": ent.get("end")}
+            proposals.append(self._finalize_server_proposal({
                 "proposal_id": f"prop_r{session_revision}_{eid}_{idx}",
                 "session_id": session_id,
+                "assessment_id": session_id,
+                "conversation_id": session_id,
                 "session_revision": session_revision,
+                "proposal_version": "5.0-e-r",
                 "canonical_concept_id": ent.get("canonical_id") or eid,
                 "evidence_id": eid,
-                "original_span": {"text": upd.get("source_observation") or ent.get("mention_text", ""), "start": ent.get("start"), "end": ent.get("end")},
+                "original_span": span_obj,
+                "source_observation_ref": span_obj,
                 "proposed_assertion": pst,
                 "proposed_value": val,
-                "proposal_digest": hashlib.sha256(
-                    json.dumps({"id": f"prop_r{session_revision}_{eid}_{idx}", "sid": session_id, "rev": session_revision, "eid": eid, "pst": pst, "val": val}, sort_keys=True, default=str).encode("utf-8")
-                ).hexdigest(),
                 "clinical_attributes": {
                     **(ent.get("attributes") or {}),
                     "temporality": ent.get("temporality", "CURRENT"),
@@ -721,7 +791,7 @@ class AssessmentService:
                 "status": "AWAITING_CONFIRMATION",
                 "created_at": now_iso,
                 "expires_at": exp_iso,
-            })
+            }))
 
         return proposals
 
@@ -1159,14 +1229,63 @@ class AssessmentService:
             resolved_eid, def_val = CANONICAL_TO_DDXPLUS[selected_concept_id]
             resolved_val = resolved_val or def_val
 
-        updates: list[tuple[str, str, Any, bool]] = []
-        if resolved_eid:
-            updates.append((resolved_eid.strip(), presence_status.upper(), resolved_val, False))
+        # Restrict clarification resolution strictly to candidates anchored to this clarification
+        allowed_cands = list(target_clar.get("candidate_concepts") or [])
+        allowed_cids = {str(c.get("canonical_id")) for c in allowed_cands if isinstance(c, dict) and c.get("canonical_id")}
+        allowed_eids = {str(c.get("backend_evidence_id")) for c in allowed_cands if isinstance(c, dict) and c.get("backend_evidence_id")}
+        for cid_a in list(allowed_cids):
+            if cid_a in CANONICAL_TO_DDXPLUS:
+                allowed_eids.add(CANONICAL_TO_DDXPLUS[cid_a][0])
+        if allowed_eids and resolved_eid and resolved_eid.strip() not in allowed_eids:
+            raise ValidationInputError(f"Clarification '{clarification_id}' cannot substitute unrelated evidence '{resolved_eid}'.")
+        if allowed_cids and selected_concept_id and selected_concept_id not in allowed_cids:
+            raise ValidationInputError(f"Clarification '{clarification_id}' cannot select unrelated concept '{selected_concept_id}'.")
 
+        existing_props = json.loads(json.dumps(payload.get("pending_proposals") or []))
+        new_proposals: list[dict[str, Any]] = []
+        if resolved_eid:
+            reid = resolved_eid.strip()
+            rpst = presence_status.upper()
+            self._validate_ddxplus_observation(reid, rpst, resolved_val)
+            from datetime import datetime, timedelta, timezone
+            now_dt = datetime.now(timezone.utc)
+            now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            exp_iso = (now_dt + timedelta(seconds=900)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for ep in existing_props:
+                if ep.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED") and ep.get("evidence_id") == reid:
+                    ep["status"] = "SUPERSEDED"
+            new_prop = self._finalize_server_proposal({
+                "proposal_id": f"prop_r{sess['revision'] + 1}_{reid}_clar1",
+                "session_id": session_id,
+                "assessment_id": session_id,
+                "conversation_id": session_id,
+                "session_revision": sess["revision"] + 1,
+                "proposal_version": "5.0-e-r",
+                "canonical_concept_id": selected_concept_id or reid,
+                "evidence_id": reid,
+                "original_span": {"text": target_clar.get("trigger_text", ""), "clarification_id": clarification_id},
+                "source_observation_ref": {"clarification_id": clarification_id, "trigger_text": target_clar.get("trigger_text", "")},
+                "proposed_assertion": rpst,
+                "proposed_value": resolved_val,
+                "clinical_attributes": {"temporality": "CURRENT", "experiencer": "PATIENT", "from_clarification": True},
+                "confidence": {"overall": 0.90},
+                "mapping_confidence": 0.95,
+                "model_version": {},
+                "provenance": {"source_dataset": "clarification_resolution", "extraction_method": "user_clarification_staged", "license_tier": payload.get("license_profile", "unrestricted")},
+                "ambiguity_status": "NONE",
+                "validation_status": "VALIDATED_PENDING_CONFIRMATION",
+                "status": "AWAITING_CONFIRMATION",
+                "created_at": now_iso,
+                "expires_at": exp_iso,
+            })
+            existing_props.append(new_prop)
+            new_proposals.append(new_prop)
+
+        active_props = [p for p in existing_props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
         return self._apply_atomic_nl_updates(
             session_id=session_id,
             sess=sess,
-            updates=updates,
+            updates=[],
             free_text_note=None,
             new_clarifications=[],
             asked_clar_keys_add=[asked_key],
@@ -1174,7 +1293,16 @@ class AssessmentService:
             increment_q=0,
             req_hash=req_hash,
             idempotency_key=idempotency_key,
-            extra_response={"resolved_clarification_id": clarification_id, "resolved_evidence_id": resolved_eid},
+            updated_proposals=existing_props,
+            extra_response={
+                "resolved_clarification_id": clarification_id,
+                "resolved_evidence_id": resolved_eid,
+                "committed_count": 0,
+                "confirmation_policy": "POLICY_C_CONFIRMATION_FIRST",
+                "confirmation_required": bool(active_props),
+                "pending_proposals": active_props,
+                "proposed_evidence": new_proposals,
+            },
         )
 
     def confirm_evidence_batch(
@@ -1202,105 +1330,180 @@ class AssessmentService:
             from backend.app.core.exceptions import OptimisticConcurrencyError
             raise OptimisticConcurrencyError(expected_revision)
 
-        from datetime import datetime, timezone
-        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        from datetime import datetime, timedelta, timezone
+        now_dt = datetime.now(timezone.utc)
+        now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        exp_iso = (now_dt + timedelta(seconds=900)).strftime("%Y-%m-%dT%H:%M:%SZ")
         payload = sess["payload"]
         props = json.loads(json.dumps(payload.get("pending_proposals") or []))
-        self._expire_stale_proposals(props)
         prop_by_id = {p["proposal_id"]: p for p in props}
+        observed_cur = dict(payload.get("observed_answers") or {})
 
         updates: list[tuple[str, str, Any, bool]] = []
         audit_entries: list[dict[str, Any]] = []
+        new_staged_corrections: list[dict[str, Any]] = []
         rejected_count = 0
-        corrected_count = 0
+        corrected_staged_count = 0
 
         if batch_action == "CONFIRM_ALL":
             if items:
                 raise ValidationInputError("CONFIRM_ALL batch_action cannot be combined with explicit items.")
             for p in props:
                 if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED"):
+                    self._verify_server_proposal(p, session_id, now_iso)
                     eid = str(p["evidence_id"]).strip()
                     pst = str(p["proposed_assertion"]).upper()
                     val = p.get("proposed_value")
                     self._validate_ddxplus_observation(eid, pst, val)
+                    is_corr = bool(p.get("is_correction_proposal", False))
                     p["status"] = "CONFIRMED"
-                    updates.append((eid, pst, val, False))
-                    audit_entries.append({"proposal_id": p["proposal_id"], "evidence_id": eid, "action": "CONFIRM_ALL", "final_assertion": pst, "timestamp": now_iso})
+                    updates.append((eid, pst, val, is_corr))
+                    audit_entries.append({
+                        "proposal_id": p["proposal_id"],
+                        "evidence_id": eid,
+                        "action": "CONFIRM_ALL",
+                        "final_assertion": pst,
+                        "is_correction_confirmed": is_corr,
+                        "supersedes_proposal_id": p.get("supersedes_proposal_id"),
+                        "timestamp": now_iso,
+                    })
         elif batch_action == "REJECT_ALL":
             if items:
                 raise ValidationInputError("REJECT_ALL batch_action cannot be combined with explicit items.")
             for p in props:
                 if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED"):
+                    self._verify_server_proposal(p, session_id, now_iso)
                     p["status"] = "REJECTED"
                     rejected_count += 1
                     audit_entries.append({"proposal_id": p["proposal_id"], "evidence_id": p["evidence_id"], "action": "REJECT_ALL", "timestamp": now_iso})
         else:
             if not items:
                 raise ValidationInputError("At least one item is required for PROCESS_ITEMS.")
-            for it in items:
-                act = str(it.get("action") or ("CORRECT" if it.get("is_correction") else "CONFIRM")).upper()
-                pid = it.get("proposal_id")
-                matched_p: dict[str, Any] | None = None
-                if pid:
-                    if pid not in prop_by_id:
+            seen_batch_pids: set[str] = set()
+            for idx_it, it in enumerate(items, 1):
+                if not isinstance(it, dict):
+                    raise ValidationInputError("Confirmation item must be a JSON object.")
+                act = str(it.get("action") or "").upper()
+                if act not in ("CONFIRM", "REJECT", "CORRECT"):
+                    raise ValidationInputError(f"Unsupported or missing confirmation action '{it.get('action')}'. Explicit action CONFIRM, REJECT, or CORRECT is required.")
+
+                if act == "CONFIRM":
+                    forbidden = set(it.keys()) - {"proposal_id", "action"}
+                    if forbidden:
+                        raise ValidationInputError(f"CONFIRM forbids immutable override fields: {sorted(forbidden)}. Use action='CORRECT' to stage a replacement.")
+                    pid = it.get("proposal_id")
+                    if not pid or pid not in prop_by_id:
                         raise ValidationInputError(f"Unknown proposal_id '{pid}'.")
+                    if pid in seen_batch_pids:
+                        raise ValidationInputError(f"Duplicate proposal_id '{pid}' in batch.")
+                    seen_batch_pids.add(pid)
                     matched_p = prop_by_id[pid]
-                    if matched_p.get("status") not in ("AWAITING_CONFIRMATION", "PROPOSED"):
-                        raise ValidationInputError(f"Proposal '{pid}' is no longer pending confirmation (status={matched_p.get('status')}).")
-                    expected_digest = hashlib.sha256(
-                        json.dumps({
-                            "id": matched_p["proposal_id"],
-                            "sid": matched_p.get("session_id"),
-                            "rev": matched_p.get("session_revision"),
-                            "eid": matched_p["evidence_id"],
-                            "pst": matched_p["proposed_assertion"],
-                            "val": matched_p.get("proposed_value"),
-                        }, sort_keys=True, default=str).encode("utf-8")
-                    ).hexdigest()
-                    if matched_p.get("proposal_digest") and matched_p["proposal_digest"] != expected_digest:
-                        raise ValidationInputError(f"Proposal '{pid}' failed integrity digest verification.")
-                    if act == "CONFIRM" and it.get("evidence_id") and str(it["evidence_id"]).strip() != matched_p["evidence_id"]:
-                        raise ValidationInputError(f"Proposal '{pid}' targets '{matched_p['evidence_id']}', not '{it['evidence_id']}'.")
-                elif it.get("evidence_id"):
-                    eid_key = str(it["evidence_id"]).strip()
-                    for cand_p in reversed(props):
-                        if cand_p.get("evidence_id") == eid_key and cand_p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED"):
-                            matched_p = cand_p
-                            break
-
-                if act == "REJECT":
-                    if matched_p is not None:
-                        matched_p["status"] = "REJECTED"
-                        audit_entries.append({"proposal_id": matched_p["proposal_id"], "evidence_id": matched_p["evidence_id"], "action": "REJECT", "timestamp": now_iso})
-                    else:
-                        eid_raw = str(it.get("evidence_id") or "").strip()
-                        if not eid_raw:
-                            raise ValidationInputError("REJECT action requires proposal_id or evidence_id.")
-                        audit_entries.append({"proposal_id": None, "evidence_id": eid_raw, "action": "REJECT", "timestamp": now_iso})
-                    rejected_count += 1
-                    continue
-
-                eid_raw = str(it.get("evidence_id") or (matched_p["evidence_id"] if matched_p else "")).strip()
-                pst_raw = str(it.get("presence_status") or (matched_p["proposed_assertion"] if matched_p else "")).upper()
-                val_raw = it.get("value") if it.get("value") is not None else (matched_p.get("proposed_value") if (matched_p and it.get("presence_status") is None) else None)
-                if not eid_raw or not pst_raw:
-                    raise ValidationInputError("Confirm/Correct action requires valid evidence_id and presence_status.")
-                self._validate_ddxplus_observation(eid_raw, pst_raw, val_raw)
-
-                is_corr = act == "CORRECT" or bool(it.get("is_correction", False))
-                if matched_p is not None:
-                    matched_p["status"] = "CORRECTED" if is_corr else "CONFIRMED"
+                    self._verify_server_proposal(matched_p, session_id, now_iso)
+                    eid_raw = str(matched_p["evidence_id"]).strip()
+                    pst_raw = str(matched_p["proposed_assertion"]).upper()
+                    val_raw = matched_p.get("proposed_value")
+                    self._validate_ddxplus_observation(eid_raw, pst_raw, val_raw)
+                    is_corr = bool(matched_p.get("is_correction_proposal", False))
+                    matched_p["status"] = "CONFIRMED"
+                    updates.append((eid_raw, pst_raw, val_raw, is_corr))
                     audit_entries.append({
-                        "proposal_id": matched_p["proposal_id"],
+                        "proposal_id": pid,
                         "evidence_id": eid_raw,
-                        "action": "CORRECT" if is_corr else "CONFIRM",
-                        "proposed_assertion": matched_p["proposed_assertion"],
+                        "action": "CONFIRM",
+                        "proposed_assertion": pst_raw,
                         "final_assertion": pst_raw,
+                        "is_correction_confirmed": is_corr,
+                        "supersedes_proposal_id": matched_p.get("supersedes_proposal_id"),
                         "timestamp": now_iso,
                     })
-                if is_corr:
-                    corrected_count += 1
-                updates.append((eid_raw, pst_raw, val_raw, is_corr))
+                elif act == "REJECT":
+                    forbidden = set(it.keys()) - {"proposal_id", "action", "reason"}
+                    if forbidden:
+                        raise ValidationInputError(f"REJECT forbids unexpected fields: {sorted(forbidden)}.")
+                    pid = it.get("proposal_id")
+                    if not pid or pid not in prop_by_id:
+                        raise ValidationInputError(f"Unknown proposal_id '{pid}'.")
+                    if pid in seen_batch_pids:
+                        raise ValidationInputError(f"Duplicate proposal_id '{pid}' in batch.")
+                    seen_batch_pids.add(pid)
+                    matched_p = prop_by_id[pid]
+                    self._verify_server_proposal(matched_p, session_id, now_iso)
+                    matched_p["status"] = "REJECTED"
+                    rejected_count += 1
+                    audit_entries.append({"proposal_id": pid, "evidence_id": matched_p["evidence_id"], "action": "REJECT", "reason": it.get("reason"), "timestamp": now_iso})
+                else:  # act == "CORRECT" -> Stage NEW server-owned corrected proposal requiring explicit confirmation!
+                    forbidden = set(it.keys()) - {"proposal_id", "evidence_id", "action", "presence_status", "value", "reason"}
+                    if forbidden:
+                        raise ValidationInputError(f"CORRECT forbids unexpected fields: {sorted(forbidden)}.")
+                    pid = it.get("proposal_id")
+                    eid_req = str(it.get("evidence_id") or "").strip() or None
+                    pst_new = str(it.get("presence_status") or "").upper()
+                    val_new = it.get("value")
+                    if not pst_new:
+                        raise ValidationInputError("CORRECT requires presence_status.")
+
+                    sup_pid: str | None = None
+                    if pid:
+                        if pid not in prop_by_id:
+                            raise ValidationInputError(f"Unknown proposal_id '{pid}'.")
+                        if pid in seen_batch_pids:
+                            raise ValidationInputError(f"Duplicate proposal_id '{pid}' in batch.")
+                        seen_batch_pids.add(pid)
+                        matched_p = prop_by_id[pid]
+                        self._verify_server_proposal(matched_p, session_id, now_iso)
+                        if eid_req and eid_req != matched_p["evidence_id"]:
+                            raise ValidationInputError(f"CORRECT target evidence_id '{eid_req}' mismatches proposal '{pid}' evidence_id '{matched_p['evidence_id']}'.")
+                        eid_target = str(matched_p["evidence_id"]).strip()
+                        matched_p["status"] = "SUPERSEDED_BY_CORRECTION"
+                        sup_pid = pid
+                    elif eid_req:
+                        # Must reference an existing confirmed observation or prior proposal (never unproposed arbitrary symptom)
+                        if eid_req not in observed_cur and not any(p.get("evidence_id") == eid_req for p in props):
+                            raise ValidationInputError(f"Cannot CORRECT unreferenced evidence_id '{eid_req}'.")
+                        eid_target = eid_req
+                    else:
+                        raise ValidationInputError("CORRECT requires proposal_id or existing evidence_id.")
+
+                    self._validate_ddxplus_observation(eid_target, pst_new, val_new)
+                    new_pid = f"prop_r{sess['revision'] + 1}_{eid_target}_corr{idx_it}"
+                    corr_prop = self._finalize_server_proposal({
+                        "proposal_id": new_pid,
+                        "session_id": session_id,
+                        "assessment_id": session_id,
+                        "conversation_id": session_id,
+                        "session_revision": sess["revision"] + 1,
+                        "proposal_version": "5.0-e-r",
+                        "canonical_concept_id": eid_target,
+                        "evidence_id": eid_target,
+                        "original_span": {"text": it.get("reason") or f"User correction for {eid_target}", "start": 0, "end": 0},
+                        "source_observation_ref": {"supersedes_proposal_id": sup_pid, "supersedes_evidence_id": eid_target},
+                        "proposed_assertion": pst_new,
+                        "proposed_value": val_new,
+                        "clinical_attributes": {"temporality": "CURRENT", "experiencer": "PATIENT", "is_correction_proposal": True},
+                        "confidence": {"overall": 1.0},
+                        "mapping_confidence": 1.0,
+                        "model_version": {},
+                        "provenance": {"source_dataset": "user_correction_staged", "extraction_method": "explicit_correction_workflow", "license_tier": payload.get("license_profile", "unrestricted")},
+                        "ambiguity_status": "NONE",
+                        "validation_status": "VALIDATED_PENDING_CONFIRMATION",
+                        "status": "AWAITING_CONFIRMATION",
+                        "is_correction_proposal": True,
+                        "supersedes_proposal_id": sup_pid,
+                        "supersedes_evidence_id": eid_target,
+                        "created_at": now_iso,
+                        "expires_at": exp_iso,
+                    })
+                    props.append(corr_prop)
+                    new_staged_corrections.append(corr_prop)
+                    corrected_staged_count += 1
+                    audit_entries.append({
+                        "proposal_id": new_pid,
+                        "supersedes_proposal_id": sup_pid,
+                        "evidence_id": eid_target,
+                        "action": "CORRECT_PROPOSED",
+                        "final_assertion": pst_new,
+                        "timestamp": now_iso,
+                    })
 
         active_props = [p for p in props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
         pending_q = payload.get("pending_question")
@@ -1321,7 +1524,9 @@ class AssessmentService:
             extra_response={
                 "confirmed_items_count": len(updates),
                 "rejected_items_count": rejected_count,
-                "corrected_items_count": corrected_count,
+                "corrected_items_count": corrected_staged_count,
+                "correction_confirmation_required": bool(new_staged_corrections),
+                "staged_correction_proposals": new_staged_corrections,
                 "pending_proposals": active_props,
             },
         )

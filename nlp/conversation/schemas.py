@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Literal
+from typing import Annotated, Any, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -127,13 +127,36 @@ class ConversationStartRequest(BaseModel):
     explicit_setting: Literal["ED", "AMBULATORY", "GENERAL"] | None = None
 
 
-class ProposalSelectionAction(BaseModel):
+class ConfirmProposalAction(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     proposal_id: str = Field(min_length=1, max_length=128)
-    action: Literal["CONFIRM", "REJECT", "CORRECT"] = "CONFIRM"
-    presence_status: Literal["PRESENT", "ABSENT", "UNKNOWN", "UNCERTAIN"] | None = None
+    action: Literal["CONFIRM"]
+
+
+class RejectProposalAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    proposal_id: str = Field(min_length=1, max_length=128)
+    action: Literal["REJECT"]
+    reason: str | None = Field(default=None, max_length=256)
+
+
+class CorrectProposalAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action: Literal["CORRECT"]
+    proposal_id: str | None = Field(default=None, min_length=1, max_length=128)
+    evidence_id: str | None = Field(default=None, min_length=1, max_length=64)
+    presence_status: Literal["PRESENT", "ABSENT", "UNKNOWN", "UNCERTAIN"]
     value: str | float | int | None = None
+    reason: str | None = Field(default=None, max_length=256)
+
+
+ProposalSelectionAction = Annotated[
+    Union[ConfirmProposalAction, RejectProposalAction, CorrectProposalAction],
+    Field(discriminator="action"),
+]
 
 
 class ConversationMessageRequest(BaseModel):

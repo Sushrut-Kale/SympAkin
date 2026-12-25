@@ -57,7 +57,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         corr_id = request.headers.get("X-Correlation-ID") or secrets.token_hex(8)
         request.state.correlation_id = corr_id
 
-        # Check Content-Length header AND streamed body size (prevents headerless/chunked bypass)
+        # Check Content-Length header AND true bounded streaming size (reject oversized stream without unbounded RAM buffering)
         cl = request.headers.get("content-length")
         if cl and cl.isdigit() and int(cl) > settings.max_body_bytes:
             return JSONResponse(
@@ -65,12 +65,17 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
                 content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Request body exceeds max_body_bytes limit."},
             )
         if request.method in ("POST", "PUT", "PATCH"):
-            raw_body = await request.body()
-            if len(raw_body) > settings.max_body_bytes:
-                return JSONResponse(
-                    status_code=413,
-                    content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Request body exceeds max_body_bytes limit."},
-                )
+            chunks: list[bytes] = []
+            total_bytes = 0
+            async for chunk in request.stream():
+                total_bytes += len(chunk)
+                if total_bytes > settings.max_body_bytes:
+                    return JSONResponse(
+                        status_code=413,
+                        content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Request body exceeds max_body_bytes limit."},
+                    )
+                chunks.append(chunk)
+            request._body = b"".join(chunks)
 
         client_ip = request.client.host if request.client else "unknown"
         try:

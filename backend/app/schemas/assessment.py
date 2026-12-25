@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Literal
+from typing import Annotated, Any, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -235,15 +235,36 @@ class ClarifyObservationRequest(BaseModel):
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
 
 
-class EvidenceConfirmItem(BaseModel):
+class ConfirmProposalItem(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    evidence_id: str | None = Field(default=None, min_length=1, max_length=64)
+    proposal_id: str = Field(min_length=1, max_length=128)
+    action: Literal["CONFIRM"]
+
+
+class RejectProposalItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    proposal_id: str = Field(min_length=1, max_length=128)
+    action: Literal["REJECT"]
+    reason: str | None = Field(default=None, max_length=256)
+
+
+class CorrectProposalItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action: Literal["CORRECT"]
     proposal_id: str | None = Field(default=None, min_length=1, max_length=128)
-    action: Literal["CONFIRM", "REJECT", "CORRECT"] = "CONFIRM"
-    presence_status: PresenceStatusLiteral | None = None
+    evidence_id: str | None = Field(default=None, min_length=1, max_length=64)
+    presence_status: PresenceStatusLiteral
     value: str | float | int | None = None
-    is_correction: bool = False
+    reason: str | None = Field(default=None, max_length=256)
+
+
+EvidenceConfirmItem = Annotated[
+    Union[ConfirmProposalItem, RejectProposalItem, CorrectProposalItem],
+    Field(discriminator="action"),
+]
 
 
 class ConfirmEvidenceBatchRequest(BaseModel):

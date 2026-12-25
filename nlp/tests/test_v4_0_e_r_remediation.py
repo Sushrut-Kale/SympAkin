@@ -131,7 +131,7 @@ def test_p0_confirmation_first_policy_c_and_safety_independence(tmp_path: Path) 
         assert eids["E_201"]["proposed_assertion"] == "ABSENT"
         assert eids["E_53"]["proposed_assertion"] == "PRESENT"
 
-        # 2. REJECT one proposal + CORRECT another + CONFIRM one in an atomic batch
+        # 2. REJECT one proposal + stage CORRECT on another + CONFIRM one in an atomic batch (Section 10 two-step confirmation for corrections)
         conf_res = client.post(
             f"/api/v1/assessment/{sid}/evidence-confirm",
             headers=hdr,
@@ -146,9 +146,23 @@ def test_p0_confirmation_first_policy_c_and_safety_independence(tmp_path: Path) 
         )
         assert conf_res.status_code == 200
         cd = conf_res.json()
-        assert cd["confirmed_items_count"] == 2  # E_91 confirmed + E_53 corrected
-        assert cd["rejected_items_count"] == 1  # E_201 rejected (must NOT enter observed_answers)
+        assert cd["confirmed_items_count"] == 1  # Only E_91 confirmed so far; E_53 correction staged pending explicit confirmation
+        assert cd["rejected_items_count"] == 1
         assert cd["corrected_items_count"] == 1
+        assert cd["correction_confirmation_required"] is True
+
+        # Confirm the newly staged server-owned corrected proposal for E_53
+        corr_pid = cd["staged_correction_proposals"][0]["proposal_id"]
+        conf_corr = client.post(
+            f"/api/v1/assessment/{sid}/evidence-confirm",
+            headers=hdr,
+            json={
+                "items": [{"proposal_id": corr_pid, "action": "CONFIRM"}],
+                "expected_revision": cd["revision"],
+            },
+        )
+        assert conf_corr.status_code == 200
+        assert conf_corr.json()["confirmed_items_count"] == 1
 
         st1 = client.get(f"/api/v1/assessment/{sid}/state", headers=hdr).json()
         assert st1["observed_evidence_count"] == 2
