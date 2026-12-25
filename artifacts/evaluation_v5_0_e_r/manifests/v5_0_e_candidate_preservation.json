@@ -1,0 +1,11 @@
+{
+  "candidate_id": "SYMPAKIN_MULTI_ENGINE_V5_0_E_EVALUATION_CANDIDATE",
+  "snapshot_dir": "artifacts/evaluation_v5_0_e/candidate_snapshot",
+  "total_expected": 163,
+  "exact_snapshot_matches": 162,
+  "all_exact": false,
+  "missing": [],
+  "mismatched": [
+    "ml/evaluation/v5_0_e/system_benchmarks_evaluator.py"
+  ]
+}
