@@ -1,0 +1,125 @@
+import React from "react";
+import { Monitor, Sliders } from "lucide-react";
+import { AppShell } from "@/components/AppShell";
+import { GraphicsQualityMode, usePreferencesStore } from "@/stores/preferencesStore";
+
+const QUALITY_OPTIONS: Array<{ mode: GraphicsQualityMode; label: string; desc: string }> = [
+  { mode: "AUTO", label: "Auto (Adaptive)", desc: "Targets smooth desktop frame rate with hysteresis fallback." },
+  { mode: "HIGH", label: "High Quality", desc: "Full doctor primary mesh, soft shadows, DPR up to 2x." },
+  { mode: "BALANCED", label: "Balanced", desc: "LOD1 character mesh, 512px shadow map, DPR up to 1.5x." },
+  { mode: "LOW", label: "Low Power", desc: "LOD2 mesh, shadows disabled, reduced animation cadence." },
+  { mode: "2D_FALLBACK", label: "2D Accessible View", desc: "Disables 3D WebGL entirely; preserves full clinical workflow." },
+];
+
+export const SettingsPage: React.FC = () => {
+  const {
+    qualityMode,
+    resolvedQualityTier,
+    reducedMotion,
+    textScale,
+    highContrast,
+    setQualityMode,
+    setReducedMotion,
+    setTextScale,
+    setHighContrast,
+  } = usePreferencesStore();
+
+  return (
+    <AppShell>
+      <div className="space-y-4">
+        <section className="hospital-card p-6 space-y-5" data-testid="settings-page">
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl bg-[#E8F4FC] p-2.5 text-[#2384B8]">
+              <Sliders className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold text-[#173C55]">Consultation &amp; Graphics Preferences</h1>
+              <p className="text-xs text-[#4D6879]">
+                Configure 3D quality tier, motion comfort, text scaling, and accessibility settings locally.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h2 className="text-sm font-bold text-[#173C55] flex items-center gap-2">
+              <Monitor className="h-4 w-4 text-[#2384B8]" />
+              <span>3D Graphics Quality Mode (Active tier: {resolvedQualityTier})</span>
+            </h2>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {QUALITY_OPTIONS.map((opt) => {
+                const active = qualityMode === opt.mode;
+                return (
+                  <button
+                    key={opt.mode}
+                    type="button"
+                    data-testid={`quality-btn-${opt.mode}`}
+                    onClick={() => setQualityMode(opt.mode)}
+                    className={`rounded-xl border p-3 text-left transition ${
+                      active
+                        ? "border-[#2384B8] bg-[#E8F4FC] text-[#173C55]"
+                        : "border-[#D9E7EF] bg-white text-[#203B4C] hover:bg-[#F5FAFE]"
+                    }`}
+                  >
+                    <div className="text-sm font-bold">{opt.label}</div>
+                    <p className="mt-1 text-xs text-[#4D6879]">{opt.desc}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 pt-2 border-t border-[#D9E7EF]">
+            <label className="flex items-start gap-3 rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={reducedMotion}
+                onChange={(e) => setReducedMotion(e.target.checked)}
+                data-testid="reduced-motion-toggle"
+                className="mt-1 h-4 w-4 accent-[#2384B8]"
+              />
+              <div>
+                <div className="text-sm font-semibold text-[#173C55]">Reduced Motion</div>
+                <p className="text-xs text-[#4D6879]">
+                  Disables automatic camera movement, micro-blinking, and crossfade delays.
+                </p>
+              </div>
+            </label>
+
+            <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 space-y-2">
+              <div className="text-sm font-semibold text-[#173C55]">Text Scale</div>
+              <div className="flex gap-2">
+                {([1, 1.15, 1.3] as const).map((sc) => (
+                  <button
+                    key={sc}
+                    type="button"
+                    onClick={() => setTextScale(sc)}
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold border ${
+                      textScale === sc
+                        ? "border-[#2384B8] bg-[#2384B8] text-white"
+                        : "border-[#D9E7EF] bg-white text-[#173C55]"
+                    }`}
+                  >
+                    {Math.round(sc * 100)}%
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <label className="flex items-start gap-3 rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={highContrast}
+                onChange={(e) => setHighContrast(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-[#2384B8]"
+              />
+              <div>
+                <div className="text-sm font-semibold text-[#173C55]">High-Contrast Borders</div>
+                <p className="text-xs text-[#4D6879]">Increases border crispness across cards and interactive controls.</p>
+              </div>
+            </label>
+          </div>
+        </section>
+      </div>
+    </AppShell>
+  );
+};

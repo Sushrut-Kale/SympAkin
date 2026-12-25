@@ -47,10 +47,13 @@ export default defineConfig({
     chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
-          "query-state": ["@tanstack/react-query", "zustand", "zod"],
-          "three-vendor": ["three", "@react-three/fiber", "@react-three/drei"],
+        manualChunks(id) {
+          if (id.includes("node_modules/three") || id.includes("@react-three")) return "three-vendor";
+          if (id.includes("node_modules/@tanstack") || id.includes("node_modules/zustand") || id.includes("node_modules/zod")) {
+            return "query-state";
+          }
+          if (id.includes("node_modules/react")) return "react-vendor";
+          return undefined;
         },
       },
     },

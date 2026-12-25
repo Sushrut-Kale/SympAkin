@@ -120,6 +120,7 @@ export class AdaptiveQualityGovernor {
 
 export function detectWebGLSupport(): boolean {
   if (typeof document === "undefined") return false;
+  if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent)) return false;
   try {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");

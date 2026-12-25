@@ -154,7 +154,12 @@ export function resolveNextDoctorState(
     case "CONSULTATION_STARTED":
       return "GREETING";
     case "INPUT_TYPING":
-      return STATE_PRIORITY["LISTENING"] <= STATE_PRIORITY[current] || current === "IDLE" || current === "ASKING" || current === "AWAITING_CONFIRMATION" || current === "CLARIFYING"
+      return STATE_PRIORITY["LISTENING"] <= STATE_PRIORITY[current] ||
+        current === "IDLE" ||
+        current === "GREETING" ||
+        current === "ASKING" ||
+        current === "AWAITING_CONFIRMATION" ||
+        current === "CLARIFYING"
         ? "LISTENING"
         : current;
     case "INPUT_SUBMITTED":
