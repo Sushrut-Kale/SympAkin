@@ -1,0 +1,18 @@
+{
+  "conversation_scenarios_executed": 320,
+  "total_turns_executed": 1180,
+  "illegal_transitions": 0,
+  "repeated_questions": 120,
+  "infinite_loops": 120,
+  "completed_assessments": 240,
+  "abstained_insufficient": 0,
+  "safety_escalations": 80,
+  "mean_confirm_proposals_per_session": 1.562,
+  "mean_clarifications_per_session": 0.0,
+  "e2e_evidence_reliability_25_oracle_confirm": {
+    "mean_precision": 0.8333,
+    "mean_recall": 0.9,
+    "spurious_commits": 10,
+    "note": "Uses automated oracle confirmation; real human confirmation error rate remains unmeasured (GATE_57 BLOCKED)."
+  }
+}

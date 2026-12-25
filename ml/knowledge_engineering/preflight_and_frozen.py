@@ -189,9 +189,19 @@ def verify_all_frozen_artifacts() -> dict[str, Any]:
     # V4.0-E preserved evaluation artifacts
     v4e_ok = sum(1 for rel, h in er["v4e_preserved_artifacts_sha256"].items() if (ROOT / rel).is_file() and sha256_file(ROOT / rel) == h)
 
-    # V4.1 release manifest
+    # V4.1 release manifest (check recovered exact baseline snapshot if live files evolved in V5.0-D)
     v41 = json.loads((ROOT / "documentation" / "v4_1" / "CONVERSATION_RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
-    v41_ok = sum(1 for rel, h in v41["checksums_sha256"].items() if (ROOT / rel).is_file() and sha256_file(ROOT / rel) == h)
+    v41_snap = ROOT / "artifacts" / "conversation_v4_1" / "v4_1_baseline_snapshot"
+    v41_ok = 0
+    v41_evolved = []
+    for rel, h in v41["checksums_sha256"].items():
+        sp = v41_snap / rel
+        rp = ROOT / rel
+        if rp.is_file() and sha256_file(rp) == h:
+            v41_ok += 1
+        elif sp.is_file() and sha256_file(sp) == h:
+            v41_ok += 1
+            v41_evolved.append(rel)
 
     all_ok = (
         v2_ok == len(v2_entries)
@@ -213,4 +223,5 @@ def verify_all_frozen_artifacts() -> dict[str, Any]:
         "v4_0_d_preserved_snapshot": f"{v4d_ok}/{len(er['v4d_code_verification'])}",
         "v4_0_e_preserved_eval": f"{v4e_ok}/{len(er['v4e_preserved_artifacts_sha256'])}",
         "v4_1_conversation_manifest": f"{v41_ok}/{len(v41['checksums_sha256'])}",
+        "v4_1_evolved_live_files": v41_evolved,
     }

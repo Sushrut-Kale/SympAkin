@@ -1,0 +1,74 @@
+{
+  "cold_startup_with_cuda_worker_ms": 13602.87,
+  "first_turn_nl_ms": 1176.26,
+  "warm_endpoint_latencies": {
+    "nlp_extract_start": {
+      "p50_ms": 178.21,
+      "p95_ms": 202.32,
+      "p99_ms": 224.76
+    },
+    "confirm_batch": {
+      "p50_ms": 11.96,
+      "p95_ms": 21.15,
+      "p99_ms": 21.49
+    },
+    "multi_engine_reasoning": {
+      "p50_ms": 107.31,
+      "p95_ms": 135.27,
+      "p99_ms": 135.33
+    },
+    "next_question": {
+      "p50_ms": 5.09,
+      "p95_ms": 7.48,
+      "p99_ms": 7.49
+    },
+    "engine_explanations": {
+      "p50_ms": 99.62,
+      "p95_ms": 109.78,
+      "p99_ms": 111.74
+    },
+    "research_summary": {
+      "p50_ms": 97.38,
+      "p95_ms": 105.76,
+      "p99_ms": 110.64
+    }
+  },
+  "concurrency_50": {
+    "errors": 0,
+    "wall_s": 1.325,
+    "throughput_sessions_per_sec": 37.75
+  },
+  "process_tree_memory": {
+    "main_pid": 32708,
+    "main_rss_mb": 1751.46,
+    "child_processes": [
+      {
+        "pid": 33276,
+        "name": "python.exe",
+        "rss_mb": 5.59
+      },
+      {
+        "pid": 23608,
+        "name": "python.exe",
+        "rss_mb": 1535.71
+      }
+    ],
+    "aggregate_process_tree_rss_mb": 3292.76,
+    "system_ram_total_gb": 15.71,
+    "system_ram_available_gb": 1.76,
+    "cpu_logical_cores": 28
+  },
+  "gpu_snapshot": {
+    "queried": true,
+    "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "vram_used_mb": 1384.0,
+    "vram_total_mb": 8151.0
+  },
+  "disk_footprint_mb": {
+    "models_v3": 0.34,
+    "nlp_v4_0_c": 4859.17,
+    "association_v5_0_b": 33.14,
+    "probabilistic_v5_0_c": 8.84,
+    "multi_engine_v5_0_d": 0.09
+  }
+}

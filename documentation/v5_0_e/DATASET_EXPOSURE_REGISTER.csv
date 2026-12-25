@@ -1,0 +1,52 @@
+dataset_id,version,original_split,current_split,records,unique_patients,license,training_exposure,calibration_exposure,development_exposure,previous_eval_exposure,fresh_independent_eligible,rationale
+ddxplus,V2_FROZEN,train,train_fit,923032,923032,unrestricted (CC-BY),True,False,True,False,False,V3.0 Bayesian & V5.0-C primary training split.
+ddxplus,V2_FROZEN,train,calibration,102570,102570,unrestricted (CC-BY),False,True,True,False,False,Temperature calibration & hyperparameter tuning partition.
+ddxplus,V2_FROZEN,validate,validate,132448,132448,unrestricted (CC-BY),False,False,True,True,False,"Development validation benchmarked in V3.0, V5.0-C, and V5.0-D."
+ddxplus,V2_FROZEN,test,locked_test_historically_exposed,134529,134529,unrestricted (CC-BY),False,False,False,True,False,"Historically evaluated once in V3.0 (Full Top-1=99.602%, Adaptive=97.35%); preserved without claiming fresh independence."
+agentclinic,V5_0_A_SPLITS,agentclinic_medqa,calibration,30,30,unrestricted,False,True,False,False,False,Assigned to non-evaluation split (calibration) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+agentclinic,V5_0_A_SPLITS,agentclinic_medqa,evaluation,40,40,unrestricted,False,False,False,False,True,Untouched ISOLATED_V5_PARTITION evaluation split reserved for open-set / challenge / research evaluation.
+agentclinic,V5_0_A_SPLITS,agentclinic_medqa,train,222,222,unrestricted,True,False,False,False,False,Assigned to non-evaluation split (train) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+agentclinic,V5_0_A_SPLITS,agentclinic_medqa,validation,30,30,unrestricted,False,False,True,False,False,Assigned to non-evaluation split (validation) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+mddial,V5_0_A_SPLITS,train,calibration,161,161,research_only,False,True,False,False,False,Blocked in V5.0-C (insufficient patient-level classes or exposed benchmark).
+mddial,V5_0_A_SPLITS,test,evaluation,235,235,research_only,False,False,False,True,False,Blocked in V5.0-C (insufficient patient-level classes or exposed benchmark).
+mddial,V5_0_A_SPLITS,train,train,1718,1718,research_only,True,False,False,False,False,Blocked in V5.0-C (insufficient patient-level classes or exposed benchmark).
+mimic_iv_ed_demo,V5_0_A_SPLITS,demo,calibration,43,9,research_only,False,True,False,False,False,Blocked in V5.0-C (insufficient patient-level classes or exposed benchmark).
+mimic_iv_ed_demo,V5_0_A_SPLITS,demo,evaluation,7,4,research_only,False,False,False,False,False,Blocked in V5.0-C (insufficient patient-level classes or exposed benchmark).
+mimic_iv_ed_demo,V5_0_A_SPLITS,demo,train,169,49,research_only,True,False,False,False,False,Blocked in V5.0-C (insufficient patient-level classes or exposed benchmark).
+mimic_iv_ed_demo,V5_0_A_SPLITS,demo,validation,3,2,research_only,False,False,True,False,False,Blocked in V5.0-C (insufficient patient-level classes or exposed benchmark).
+namcs,V5_0_A_SPLITS,2019,calibration,766,766,unrestricted,False,True,False,True,False,V5.0-C 70/10/20 deterministic hash overlapped V5.0-A validation+evaluation splits; treat as development/previously exposed.
+namcs,V5_0_A_SPLITS,2019,evaluation,816,816,unrestricted,False,False,False,True,False,V5.0-C 70/10/20 deterministic hash overlapped V5.0-A validation+evaluation splits; treat as development/previously exposed.
+namcs,V5_0_A_SPLITS,2019,train,5814,5814,unrestricted,True,False,False,False,False,Assigned to non-evaluation split (train) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+namcs,V5_0_A_SPLITS,2019,validation,854,854,unrestricted,False,False,True,True,False,V5.0-C 70/10/20 deterministic hash overlapped V5.0-A validation+evaluation splits; treat as development/previously exposed.
+nhamcs,V5_0_A_SPLITS,ed2021,calibration,1670,1670,unrestricted,False,True,False,True,False,V5.0-C 70/10/20 deterministic hash overlapped V5.0-A validation+evaluation splits; treat as development/previously exposed.
+nhamcs,V5_0_A_SPLITS,ed2021,evaluation,1595,1595,unrestricted,False,False,False,True,False,V5.0-C 70/10/20 deterministic hash overlapped V5.0-A validation+evaluation splits; treat as development/previously exposed.
+nhamcs,V5_0_A_SPLITS,ed2021,train,11318,11318,unrestricted,True,False,False,False,False,Assigned to non-evaluation split (train) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+nhamcs,V5_0_A_SPLITS,ed2021,validation,1624,1624,unrestricted,False,False,True,True,False,V5.0-C 70/10/20 deterministic hash overlapped V5.0-A validation+evaluation splits; treat as development/previously exposed.
+open_xddx,V5_0_A_SPLITS,full,calibration,55,55,unrestricted,False,True,False,False,False,Assigned to non-evaluation split (calibration) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+open_xddx,V5_0_A_SPLITS,full,evaluation,59,59,unrestricted,False,False,False,False,True,Untouched ISOLATED_V5_PARTITION evaluation split reserved for open-set / challenge / research evaluation.
+open_xddx,V5_0_A_SPLITS,full,train,401,401,unrestricted,True,False,False,False,False,Assigned to non-evaluation split (train) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+open_xddx,V5_0_A_SPLITS,full,validation,55,55,unrestricted,False,False,True,False,False,Assigned to non-evaluation split (validation) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+phenopacket_store,V5_0_A_SPLITS,full,calibration,1140,1140,unrestricted,False,True,False,True,False,Positive-only case series: fit_phenopacket_conditional_phenotype_model used >=50-case OMIMs across dataset; P(d|x) blocked.
+phenopacket_store,V5_0_A_SPLITS,full,evaluation,1128,1128,unrestricted,False,False,False,True,False,Positive-only case series: fit_phenopacket_conditional_phenotype_model used >=50-case OMIMs across dataset; P(d|x) blocked.
+phenopacket_store,V5_0_A_SPLITS,full,train,8041,8041,unrestricted,True,False,False,True,False,Positive-only case series: fit_phenopacket_conditional_phenotype_model used >=50-case OMIMs across dataset; P(d|x) blocked.
+phenopacket_store,V5_0_A_SPLITS,full,validation,1148,1148,unrestricted,False,False,True,True,False,Positive-only case series: fit_phenopacket_conditional_phenotype_model used >=50-case OMIMs across dataset; P(d|x) blocked.
+scin,V5_0_A_SPLITS,1.0.0,calibration,515,515,research_only,False,True,False,False,False,Assigned to non-evaluation split (calibration) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+scin,V5_0_A_SPLITS,1.0.0,evaluation,500,500,research_only,False,False,False,False,True,Untouched ISOLATED_V5_PARTITION evaluation split reserved for open-set / challenge / research evaluation.
+scin,V5_0_A_SPLITS,1.0.0,train,3539,3539,research_only,True,False,False,False,False,Assigned to non-evaluation split (train) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+scin,V5_0_A_SPLITS,1.0.0,validation,479,479,research_only,False,False,True,False,False,Assigned to non-evaluation split (validation) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+semigran_45,V5_0_A_SPLITS,eval,calibration,2,2,unrestricted,False,True,False,False,False,Assigned to non-evaluation split (calibration) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+semigran_45,V5_0_A_SPLITS,eval,evaluation,9,9,unrestricted,False,False,False,True,False,Assigned to non-evaluation split (evaluation) or exposed prior benchmark (EXPOSED_BENCHMARK).
+semigran_45,V5_0_A_SPLITS,eval,train,29,29,unrestricted,True,False,False,False,False,Assigned to non-evaluation split (train) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+semigran_45,V5_0_A_SPLITS,eval,validation,5,5,unrestricted,False,False,True,False,False,Assigned to non-evaluation split (validation) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+uci_dermatology,V5_0_A_SPLITS,full,calibration,32,32,research_only,False,True,False,False,False,Assigned to non-evaluation split (calibration) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+uci_dermatology,V5_0_A_SPLITS,full,evaluation,39,39,research_only,False,False,False,False,True,Untouched ISOLATED_V5_PARTITION evaluation split reserved for open-set / challenge / research evaluation.
+uci_dermatology,V5_0_A_SPLITS,full,train,259,259,research_only,True,False,False,False,False,Assigned to non-evaluation split (train) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+uci_dermatology,V5_0_A_SPLITS,full,validation,36,36,research_only,False,False,True,False,False,Assigned to non-evaluation split (validation) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+uci_z_alizadeh_sani,V5_0_A_SPLITS,full,calibration,27,27,unrestricted,False,True,False,False,False,Assigned to non-evaluation split (calibration) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+uci_z_alizadeh_sani,V5_0_A_SPLITS,full,evaluation,24,24,unrestricted,False,False,False,False,True,Untouched ISOLATED_V5_PARTITION evaluation split reserved for open-set / challenge / research evaluation.
+uci_z_alizadeh_sani,V5_0_A_SPLITS,full,train,221,221,unrestricted,True,False,False,False,False,Assigned to non-evaluation split (train) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+uci_z_alizadeh_sani,V5_0_A_SPLITS,full,validation,31,31,unrestricted,False,False,True,False,False,Assigned to non-evaluation split (validation) or exposed prior benchmark (ISOLATED_V5_PARTITION).
+ner_gold_remediated_v4_0_c,V4_0_C,test,evaluation,745,745,unrestricted/research,False,False,False,True,False,Evaluated in V4.0-E; preserved untouched since V4.0-E (valid regression check).
+semantic_pairs_remediated_v4_0_c,V4_0_C,test,evaluation,8658,8658,unrestricted/research,False,False,False,True,False,"Evaluated in V4.0-E; includes 1,277 hard negatives; regression-only."
+human_review_queue_v4_0_b,V4_0_B,queue,PENDING_HUMAN_REVIEW,750,750,research_only,False,False,False,False,False,0/750 items human-reviewed (all PENDING_HUMAN_REVIEW); GATE_57 BLOCKED.
+mz10_heldout_test_quarantine,V2_FROZEN,test,QUARANTINE,811,811,unverified_quarantine,False,False,False,False,False,Quarantined non-permissive corpus; strictly excluded from all evaluation and training.

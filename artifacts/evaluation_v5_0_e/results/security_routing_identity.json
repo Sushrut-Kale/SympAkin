@@ -1,0 +1,202 @@
+{
+  "confirmation_security": {
+    "bad_evidence_id_status": 422,
+    "confirm_with_overridden_polarity_status": 200,
+    "replay_confirmed_proposal_status": 422,
+    "cross_session_proposal_status": 422,
+    "unknown_proposal_status": 422,
+    "bypass_confirmation_rejected": true
+  },
+  "api_security_and_transactions": {
+    "models_no_admin": 403,
+    "models_with_admin": 200,
+    "reasoning_no_tok": 403,
+    "ledger_no_tok": 403,
+    "summary_no_tok": 403,
+    "explanations_no_tok": 403,
+    "ledger_ok": 200,
+    "summary_ok": 200,
+    "explanations_ok": 200,
+    "sqli_session_id": 404,
+    "traversal_session_id": 404,
+    "malformed_json": 422,
+    "oversized_body": 413,
+    "mode_injection": 422,
+    "license_injection": 422,
+    "idempotency_conflict_status": 409,
+    "delete_status": 200,
+    "get_after_delete_status": 404,
+    "openapi_path_count": 37,
+    "reasoning_paths_in_openapi": [
+      "/api/v1/assessment/{session_id}/engine-explanations",
+      "/api/v1/assessment/{session_id}/evidence-ledger",
+      "/api/v1/assessment/{session_id}/reasoning",
+      "/api/v1/assessment/{session_id}/research-summary",
+      "/api/v1/reasoning/capabilities",
+      "/api/v1/reasoning/models",
+      "/api/v1/reasoning/preview",
+      "/api/v1/reasoning/status"
+    ]
+  },
+  "routing_matrix": {
+    "LEGACY_BAYESIAN": {
+      "unrestricted_eligible": [
+        "ddxplus_bayesian_eig_v3"
+      ],
+      "unrestricted_license_blocked": [
+        "association_research_only_cohort_1",
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ],
+      "research_ed_eligible": [
+        "ddxplus_bayesian_eig_v3"
+      ]
+    },
+    "BAYESIAN_WITH_ASSOCIATION_SHADOW": {
+      "unrestricted_eligible": [
+        "association_unrestricted_cohort_4",
+        "ddxplus_bayesian_eig_v3"
+      ],
+      "unrestricted_license_blocked": [
+        "association_research_only_cohort_1",
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ],
+      "research_ed_eligible": [
+        "association_research_only_cohort_4",
+        "ddxplus_bayesian_eig_v3"
+      ]
+    },
+    "EXPANDED_ASSOCIATION_RESEARCH": {
+      "unrestricted_eligible": [
+        "association_unrestricted_cohort_4"
+      ],
+      "unrestricted_license_blocked": [
+        "association_research_only_cohort_1",
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ],
+      "research_ed_eligible": [
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ]
+    },
+    "DDXPLUS_MODEL_COMPARISON": {
+      "unrestricted_eligible": [
+        "ddxplus_bayesian_eig_v3",
+        "ddxplus_lightgbm_v5c",
+        "ddxplus_logreg_v5c",
+        "ddxplus_mixed_parent_nb_v5c"
+      ],
+      "unrestricted_license_blocked": [
+        "association_research_only_cohort_1",
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ],
+      "research_ed_eligible": [
+        "ddxplus_bayesian_eig_v3",
+        "ddxplus_lightgbm_v5c",
+        "ddxplus_logreg_v5c",
+        "ddxplus_mixed_parent_nb_v5c"
+      ]
+    },
+    "NHAMCS_ED_RESEARCH": {
+      "unrestricted_eligible": [
+        "nhamcs_ed_lightgbm_v5c",
+        "nhamcs_ed_logreg_v5c",
+        "nhamcs_ed_nb_v5c"
+      ],
+      "unrestricted_license_blocked": [
+        "association_research_only_cohort_1",
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ],
+      "research_ed_eligible": [
+        "nhamcs_ed_lightgbm_v5c",
+        "nhamcs_ed_logreg_v5c",
+        "nhamcs_ed_nb_v5c"
+      ]
+    },
+    "NAMCS_AMBULATORY_RESEARCH": {
+      "unrestricted_eligible": [
+        "namcs_ambulatory_nb_v5c"
+      ],
+      "unrestricted_license_blocked": [
+        "association_research_only_cohort_1",
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ],
+      "research_ed_eligible": []
+    },
+    "PHENOTYPE_EXPLORATION_RESEARCH": {
+      "unrestricted_eligible": [
+        "association_unrestricted_cohort_4",
+        "phenopacket_conditional_phenotype_v5c"
+      ],
+      "unrestricted_license_blocked": [
+        "association_research_only_cohort_1",
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ],
+      "research_ed_eligible": [
+        "association_research_only_cohort_4",
+        "phenopacket_conditional_phenotype_v5c"
+      ]
+    },
+    "MULTI_ENGINE_RESEARCH": {
+      "unrestricted_eligible": [
+        "association_unrestricted_cohort_4",
+        "ddxplus_bayesian_eig_v3",
+        "ddxplus_mixed_parent_nb_v5c",
+        "namcs_ambulatory_nb_v5c",
+        "nhamcs_ed_nb_v5c",
+        "phenopacket_conditional_phenotype_v5c"
+      ],
+      "unrestricted_license_blocked": [
+        "association_research_only_cohort_1",
+        "association_research_only_cohort_4",
+        "knowledge_graph_v5"
+      ],
+      "research_ed_eligible": [
+        "association_research_only_cohort_4",
+        "ddxplus_bayesian_eig_v3",
+        "ddxplus_mixed_parent_nb_v5c",
+        "knowledge_graph_v5",
+        "nhamcs_ed_nb_v5c",
+        "phenopacket_conditional_phenotype_v5c"
+      ]
+    }
+  },
+  "score_fusion_violations": 0,
+  "disease_identity_checks": {
+    "sarcoidosis": {
+      "canonical_disease_id": "CANDIS_6449c372dfbf5d",
+      "display_name": "Sarcoidosis",
+      "disease_type": "CONFIRMED_DISEASE_ENTITY"
+    },
+    "sarcoidosis_locus": {
+      "canonical_disease_id": "CANDIS_a5a6aaa1fa839e",
+      "display_name": "sarcoidosis, susceptibility to, 1",
+      "disease_type": "GENETIC_SUSCEPTIBILITY_LOCUS_EXCLUDED"
+    },
+    "primary_spontaneous_pneumothorax": {
+      "canonical_disease_id": "CANDIS_b3740b140bc81b",
+      "display_name": "Primary spontaneous pneumothorax",
+      "disease_type": "SPONTANEOUS_PNEUMOTHORAX_CLINICAL_ENTITY"
+    },
+    "other_ed_pool": {
+      "canonical_disease_id": "COMPARATOR::OTHER_ED_DIAGNOSIS",
+      "display_name": "Other ED",
+      "disease_type": "OTHER_COMPARATOR_POOL_NOT_INDIVIDUAL_DISEASE"
+    }
+  },
+  "defects_detected": [
+    {
+      "defect_id": "DEF_01",
+      "severity": "CRITICAL",
+      "component": "backend/app/services/assessment_service.py::confirm_evidence_batch",
+      "title": "action='CONFIRM' permits overriding server-proposed polarity/value without requiring action='CORRECT'",
+      "evidence": "Sent action=CONFIRM with overridden presence_status=ABSENT on proposal prop_r1_E_91_1 (proposed=PRESENT); server accepted HTTP 200 instead of rejecting polarity mutation under CONFIRM."
+    }
+  ]
+}

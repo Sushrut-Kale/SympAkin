@@ -1,0 +1,11 @@
+{
+  "implemented_rules_count": 4,
+  "urgent_regression_passed": 7,
+  "urgent_regression_total": 7,
+  "non_urgent_false_escalations": 0,
+  "historical_keyword_triggers_safety_note": true,
+  "family_keyword_triggers_safety_note": true,
+  "safety_survived_tampered_engine": true,
+  "explanation_entries_generated": 7,
+  "zero_fabricated_explanations_verified": true
+}

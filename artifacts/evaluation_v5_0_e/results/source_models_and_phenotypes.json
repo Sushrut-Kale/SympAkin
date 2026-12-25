@@ -1,0 +1,496 @@
+{
+  "ddxplus_v5c_development_metrics": {
+    "ddxplus_mixed_parent_nb_v5c": {
+      "model": "mixed_parent_gated_nb",
+      "n": 132448,
+      "top1": 0.99535,
+      "top3": 1.0,
+      "top5": 1.0,
+      "balanced_accuracy": 0.99433,
+      "macro_precision": 0.99516,
+      "macro_recall": 0.99433,
+      "macro_f1": 0.99466,
+      "macro_auroc_ovr": 0.99996,
+      "nll": 0.01161,
+      "brier": 0.00705,
+      "ece_15bins": 0.00093,
+      "train_s": 0.62,
+      "T": 0.87889
+    },
+    "ddxplus_logreg_v5c": {
+      "model": "logistic_regression_120k",
+      "n": 132448,
+      "top1": 0.99628,
+      "top3": 1.0,
+      "top5": 1.0,
+      "balanced_accuracy": 0.99512,
+      "macro_precision": 0.9965,
+      "macro_recall": 0.99512,
+      "macro_f1": 0.99554,
+      "macro_auroc_ovr": 0.99996,
+      "nll": 0.01097,
+      "brier": 0.00602,
+      "ece_15bins": 0.00058,
+      "train_s": 37.37,
+      "T": 0.79522,
+      "train_rows": 119997
+    },
+    "ddxplus_lightgbm_v5c": {
+      "model": "lightgbm_40trees_120k",
+      "n": 132448,
+      "top1": 0.98553,
+      "top3": 0.99002,
+      "top5": 0.99003,
+      "balanced_accuracy": 0.96484,
+      "macro_precision": 0.97567,
+      "macro_recall": 0.96484,
+      "macro_f1": 0.96808,
+      "macro_auroc_ovr": 0.97736,
+      "nll": 0.29156,
+      "brier": 0.02708,
+      "ece_15bins": 0.01109,
+      "train_s": 5.0,
+      "T": 0.77483,
+      "train_rows": 119997
+    }
+  },
+  "nhamcs_ed_evaluation": {
+    "n_validation": 3204,
+    "other_comparator_prevalence": 0.8505,
+    "note": "Exposed in V5.0-C validation (20% hash split overlapped V5.0-A validation+evaluation).",
+    "models": {
+      "nhamcs_ed_logreg_v5c": {
+        "model": "nhamcs_ed_logreg_v5c",
+        "n": 3204,
+        "top1": 0.84519,
+        "top3": 0.9666,
+        "top5": 0.98783,
+        "balanced_accuracy": 0.15091,
+        "macro_precision": 0.35555,
+        "macro_recall": 0.15091,
+        "macro_f1": 0.18583,
+        "macro_auroc_ovr": 0.90623,
+        "nll": 0.53056,
+        "brier": 0.23764,
+        "ece_15bins": 0.03039,
+        "bootstrap_ci": {
+          "unique_patient_groups": 3204,
+          "top1_mean": 0.8452,
+          "top1_ci95": [
+            0.8327,
+            0.8583
+          ]
+        },
+        "pediatric_lt18_top1": 0.8216,
+        "pediatric_lt18_n": 611,
+        "adult_ge18_top1": 0.8508,
+        "non_other_clinical_top1": 0.0939,
+        "selective_conf04_top1": 0.8477
+      },
+      "nhamcs_ed_lightgbm_v5c": {
+        "model": "nhamcs_ed_lightgbm_v5c",
+        "n": 3204,
+        "top1": 0.84488,
+        "top3": 0.96754,
+        "top5": 0.98814,
+        "balanced_accuracy": 0.14515,
+        "macro_precision": 0.27847,
+        "macro_recall": 0.14515,
+        "macro_f1": 0.17334,
+        "macro_auroc_ovr": 0.90479,
+        "nll": 0.53928,
+        "brier": 0.24063,
+        "ece_15bins": 0.02117,
+        "bootstrap_ci": {
+          "unique_patient_groups": 3204,
+          "top1_mean": 0.8449,
+          "top1_ci95": [
+            0.8295,
+            0.8577
+          ]
+        },
+        "pediatric_lt18_top1": 0.8183,
+        "pediatric_lt18_n": 611,
+        "adult_ge18_top1": 0.8511,
+        "non_other_clinical_top1": 0.0856,
+        "selective_conf04_top1": 0.8469
+      },
+      "nhamcs_ed_nb_v5c": {
+        "model": "nhamcs_ed_nb_v5c",
+        "n": 3204,
+        "top1": 0.79089,
+        "top3": 0.96192,
+        "top5": 0.98939,
+        "balanced_accuracy": 0.19404,
+        "macro_precision": 0.34088,
+        "macro_recall": 0.19404,
+        "macro_f1": 0.19934,
+        "macro_auroc_ovr": 0.89191,
+        "nll": 0.70015,
+        "brier": 0.31776,
+        "ece_15bins": 0.02253,
+        "bootstrap_ci": {
+          "unique_patient_groups": 3204,
+          "top1_mean": 0.7909,
+          "top1_ci95": [
+            0.7771,
+            0.8034
+          ]
+        }
+      }
+    }
+  },
+  "namcs_ambulatory_evaluation": {
+    "n_validation": 1663,
+    "serialized_models": [
+      "namcs_ambulatory_nb_v5c"
+    ],
+    "unsaved_experimental_comparators_not_in_registry": [
+      "namcs_logreg (evaluated only in V5.0-C benchmarks)"
+    ],
+    "namcs_ambulatory_nb_v5c": {
+      "model": "namcs_ambulatory_nb_v5c",
+      "n": 1663,
+      "top1": 0.93025,
+      "top3": 0.99699,
+      "top5": 1.0,
+      "balanced_accuracy": 0.33763,
+      "macro_precision": 0.37311,
+      "macro_recall": 0.33763,
+      "macro_f1": 0.34769,
+      "macro_auroc_ovr": 0.84217,
+      "nll": 0.23905,
+      "brier": 0.11084,
+      "ece_15bins": 0.01355,
+      "bootstrap_ci": {
+        "unique_patient_groups": 1663,
+        "top1_mean": 0.9302,
+        "top1_ci95": [
+          0.9176,
+          0.9399
+        ]
+      }
+    }
+  },
+  "phenopacket_verification": {
+    "supported_omim_count": 40,
+    "total_cases": 4197,
+    "disease_posterior_predict_rejected": true,
+    "wilson_ci_checked_features": 400,
+    "wilson_ci_bounds_valid_count": 400,
+    "sample_omim_query": {
+      "model_id": "phenopacket_conditional_phenotype_v5c",
+      "omim_id": "OMIM:154700",
+      "disease_name": "OMIM:154700",
+      "case_count": 51,
+      "is_classifier": false,
+      "score_semantics": "CONDITIONAL_PHENOTYPE_FREQUENCY_NOT_DISEASE_PROBABILITY",
+      "features": [
+        {
+          "hpo_id": "HP:0000768",
+          "hpo_name": "Pectus carinatum",
+          "n_present": 11,
+          "n_explicit_absent": 40,
+          "n_observed_denominator": 51,
+          "cond_prob_present_given_observed": 0.2212,
+          "wilson_ci95": [
+            0.1249,
+            0.3463
+          ]
+        },
+        {
+          "hpo_id": "HP:0001083",
+          "hpo_name": "Ectopia lentis",
+          "n_present": 38,
+          "n_explicit_absent": 12,
+          "n_observed_denominator": 50,
+          "cond_prob_present_given_observed": 0.7549,
+          "wilson_ci95": [
+            0.6259,
+            0.857
+          ]
+        },
+        {
+          "hpo_id": "HP:0000767",
+          "hpo_name": "Pectus excavatum",
+          "n_present": 9,
+          "n_explicit_absent": 41,
+          "n_observed_denominator": 50,
+          "cond_prob_present_given_observed": 0.1863,
+          "wilson_ci95": [
+            0.0977,
+            0.308
+          ]
+        },
+        {
+          "hpo_id": "HP:0004322",
+          "hpo_name": "Short stature",
+          "n_present": 0,
+          "n_explicit_absent": 50,
+          "n_observed_denominator": 50,
+          "cond_prob_present_given_observed": 0.0098,
+          "wilson_ci95": [
+            0.0,
+            0.0713
+          ]
+        },
+        {
+          "hpo_id": "HP:0030053",
+          "hpo_name": "Stiff skin",
+          "n_present": 0,
+          "n_explicit_absent": 50,
+          "n_observed_denominator": 50,
+          "cond_prob_present_given_observed": 0.0098,
+          "wilson_ci95": [
+            0.0,
+            0.0713
+          ]
+        },
+        {
+          "hpo_id": "HP:0002650",
+          "hpo_name": "Scoliosis",
+          "n_present": 22,
+          "n_explicit_absent": 27,
+          "n_observed_denominator": 49,
+          "cond_prob_present_given_observed": 0.45,
+          "wilson_ci95": [
+            0.3185,
+            0.5868
+          ]
+        },
+        {
+          "hpo_id": "HP:0001166",
+          "hpo_name": "Arachnodactyly",
+          "n_present": 39,
+          "n_explicit_absent": 9,
+          "n_observed_denominator": 48,
+          "cond_prob_present_given_observed": 0.8061,
+          "wilson_ci95": [
+            0.6806,
+            0.8981
+          ]
+        },
+        {
+          "hpo_id": "HP:0001382",
+          "hpo_name": "Joint hypermobility",
+          "n_present": 22,
+          "n_explicit_absent": 26,
+          "n_observed_denominator": 48,
+          "cond_prob_present_given_observed": 0.4592,
+          "wilson_ci95": [
+            0.3258,
+            0.5971
+          ]
+        },
+        {
+          "hpo_id": "HP:0002616",
+          "hpo_name": "Aortic root aneurysm",
+          "n_present": 34,
+          "n_explicit_absent": 12,
+          "n_observed_denominator": 46,
+          "cond_prob_present_given_observed": 0.734,
+          "wilson_ci95": [
+            0.5974,
+            0.844
+          ]
+        },
+        {
+          "hpo_id": "HP:0000218",
+          "hpo_name": "High palate",
+          "n_present": 20,
+          "n_explicit_absent": 25,
+          "n_observed_denominator": 45,
+          "cond_prob_present_given_observed": 0.4457,
+          "wilson_ci95": [
+            0.3094,
+            0.5882
+          ]
+        },
+        {
+          "hpo_id": "HP:0000268",
+          "hpo_name": "Dolichocephaly",
+          "n_present": 16,
+          "n_explicit_absent": 29,
+          "n_observed_denominator": 45,
+          "cond_prob_present_given_observed": 0.3587,
+          "wilson_ci95": [
+            0.2322,
+            0.5016
+          ]
+        },
+        {
+          "hpo_id": "HP:0001065",
+          "hpo_name": "Striae distensae",
+          "n_present": 9,
+          "n_explicit_absent": 36,
+          "n_observed_denominator": 45,
+          "cond_prob_present_given_observed": 0.2065,
+          "wilson_ci95": [
+            0.109,
+            0.3382
+          ]
+        },
+        {
+          "hpo_id": "HP:0000490",
+          "hpo_name": "Deeply set eye",
+          "n_present": 7,
+          "n_explicit_absent": 38,
+          "n_observed_denominator": 45,
+          "cond_prob_present_given_observed": 0.163,
+          "wilson_ci95": [
+            0.0775,
+            0.2878
+          ]
+        },
+        {
+          "hpo_id": "HP:0001634",
+          "hpo_name": "Mitral valve prolapse",
+          "n_present": 16,
+          "n_explicit_absent": 27,
+          "n_observed_denominator": 43,
+          "cond_prob_present_given_observed": 0.375,
+          "wilson_ci95": [
+            0.2438,
+            0.5214
+          ]
+        },
+        {
+          "hpo_id": "HP:0001519",
+          "hpo_name": "Disproportionate tall stature",
+          "n_present": 21,
+          "n_explicit_absent": 20,
+          "n_observed_denominator": 41,
+          "cond_prob_present_given_observed": 0.5119,
+          "wilson_ci95": [
+            0.3648,
+            0.6575
+          ]
+        },
+        {
+          "hpo_id": "HP:0000545",
+          "hpo_name": "Myopia",
+          "n_present": 23,
+          "n_explicit_absent": 15,
+          "n_observed_denominator": 38,
+          "cond_prob_present_given_observed": 0.6026,
+          "wilson_ci95": [
+            0.4472,
+            0.744
+          ]
+        },
+        {
+          "hpo_id": "HP:0001653",
+          "hpo_name": "Mitral regurgitation",
+          "n_present": 5,
+          "n_explicit_absent": 33,
+          "n_observed_denominator": 38,
+          "cond_prob_present_given_observed": 0.141,
+          "wilson_ci95": [
+            0.0575,
+            0.2733
+          ]
+        },
+        {
+          "hpo_id": "HP:0000541",
+          "hpo_name": "Retinal detachment",
+          "n_present": 1,
+          "n_explicit_absent": 37,
+          "n_observed_denominator": 38,
+          "cond_prob_present_given_observed": 0.0385,
+          "wilson_ci95": [
+            0.0047,
+            0.1349
+          ]
+        },
+        {
+          "hpo_id": "HP:0001377",
+          "hpo_name": "Limited elbow extension",
+          "n_present": 4,
+          "n_explicit_absent": 29,
+          "n_observed_denominator": 33,
+          "cond_prob_present_given_observed": 0.1324,
+          "wilson_ci95": [
+            0.0482,
+            0.2733
+          ]
+        },
+        {
+          "hpo_id": "HP:0001763",
+          "hpo_name": "Pes planus",
+          "n_present": 13,
+          "n_explicit_absent": 19,
+          "n_observed_denominator": 32,
+          "cond_prob_present_given_observed": 0.4091,
+          "wilson_ci95": [
+            0.2552,
+            0.5774
+          ]
+        },
+        {
+          "hpo_id": "HP:0000678",
+          "hpo_name": "Dental crowding",
+          "n_present": 11,
+          "n_explicit_absent": 21,
+          "n_observed_denominator": 32,
+          "cond_prob_present_given_observed": 0.3485,
+          "wilson_ci95": [
+            0.2041,
+            0.5169
+          ]
+        },
+        {
+          "hpo_id": "HP:0000023",
+          "hpo_name": "Inguinal hernia",
+          "n_present": 5,
+          "n_explicit_absent": 27,
+          "n_observed_denominator": 32,
+          "cond_prob_present_given_observed": 0.1667,
+          "wilson_ci95": [
+            0.0686,
+            0.3175
+          ]
+        },
+        {
+          "hpo_id": "HP:0000272",
+          "hpo_name": "Malar flattening",
+          "n_present": 2,
+          "n_explicit_absent": 30,
+          "n_observed_denominator": 32,
+          "cond_prob_present_given_observed": 0.0758,
+          "wilson_ci95": [
+            0.0173,
+            0.2015
+          ]
+        },
+        {
+          "hpo_id": "HP:0100719",
+          "hpo_name": "Lens coloboma",
+          "n_present": 1,
+          "n_explicit_absent": 31,
+          "n_observed_denominator": 32,
+          "cond_prob_present_given_observed": 0.0455,
+          "wilson_ci95": [
+            0.0055,
+            0.1574
+          ]
+        },
+        {
+          "hpo_id": "HP:0004933",
+          "hpo_name": "Ascending aortic dissection",
+          "n_present": 3,
+          "n_explicit_absent": 25,
+          "n_observed_denominator": 28,
+          "cond_prob_present_given_observed": 0.1207,
+          "wilson_ci95": [
+            0.0371,
+            0.272
+          ]
+        }
+      ],
+      "limitations": [
+        "Positive-only case series without general non-disease controls; CANNOT output P(disease | symptoms).",
+        "Conditional frequency denominator strictly includes explicit PRESENT + ABSENT HPO observations."
+      ]
+    }
+  }
+}

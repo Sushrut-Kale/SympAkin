@@ -1,0 +1,159 @@
+{
+  "crosswalk_definitions_total": 223,
+  "value_tokens_total": 764,
+  "bridge_classifications": {
+    "VERIFIED_EQUIVALENT": 162,
+    "PARTIAL_MAPPING": 31,
+    "VERIFIED_COMPOSITE": 15,
+    "VERIFIED_EXACT": 13,
+    "AMBIGUOUS": 2
+  },
+  "active_parent_500_validate": {
+    "checked": 3184,
+    "satisfied": 3070,
+    "consistency_rate": 0.9642,
+    "top_violations": [
+      [
+        "E_130->E_129",
+        11
+      ],
+      [
+        "E_131->E_129",
+        11
+      ],
+      [
+        "E_135->E_129",
+        11
+      ],
+      [
+        "E_133->E_129",
+        11
+      ],
+      [
+        "E_136->E_129",
+        11
+      ],
+      [
+        "E_132->E_129",
+        11
+      ],
+      [
+        "E_134->E_129",
+        11
+      ],
+      [
+        "E_152->E_151",
+        7
+      ],
+      [
+        "E_55->E_53",
+        5
+      ],
+      [
+        "E_54->E_53",
+        5
+      ]
+    ]
+  },
+  "ledger_states_and_isolation_ok": true,
+  "projection_matrix": {
+    "ddxplus_bayesian_eig_v3": {
+      "supported_count": 7,
+      "unsupported_count": 4,
+      "ambiguous_count": 1,
+      "partial_count": 2,
+      "explicit_negative_count": 1,
+      "eligible_targets": [
+        "E_131@V_10",
+        "E_201",
+        "E_48",
+        "E_53",
+        "E_66",
+        "E_7",
+        "E_91"
+      ],
+      "rejection_reasons": [
+        "NON_CURRENT_OR_NON_PATIENT:CURRENT:FAMILY",
+        "NON_CURRENT_OR_NON_PATIENT:PAST:PATIENT",
+        "NOT_IN_223_DDXPLUS_DEFINITIONS"
+      ],
+      "unsafe_partial_or_ambiguous_leaked": false
+    },
+    "ddxplus_mixed_parent_nb_v5c": {
+      "supported_count": 6,
+      "unsupported_count": 5,
+      "ambiguous_count": 1,
+      "partial_count": 2,
+      "explicit_negative_count": 1,
+      "eligible_targets": [
+        "E_201",
+        "E_48",
+        "E_53",
+        "E_66",
+        "E_7",
+        "E_91"
+      ],
+      "rejection_reasons": [
+        "NON_CURRENT_OR_NON_PATIENT:CURRENT:FAMILY",
+        "NON_CURRENT_OR_NON_PATIENT:PAST:PATIENT",
+        "NOT_IN_223_DDXPLUS_DEFINITIONS",
+        "PARENT_NOT_CONFIRMED_PRESENT:E_129"
+      ],
+      "unsafe_partial_or_ambiguous_leaked": false
+    },
+    "association_research_only_cohort_4": {
+      "supported_count": 5,
+      "unsupported_count": 6,
+      "ambiguous_count": 1,
+      "partial_count": 3,
+      "explicit_negative_count": 1,
+      "eligible_targets": [
+        "CANSYM_e38832e8f516cf",
+        "CANSYM_6c7863efb5e17e",
+        "CANSYM_115abd244f0812",
+        "CANSYM_70fc6e36997b9b",
+        "CANSYM_f35891a60626d9"
+      ],
+      "rejection_reasons": [
+        "AMBIGUOUS_CROSSWALK_BLOCKED_ON_SECONDARY_ENGINE",
+        "NON_ACTIVE_CONTEXT",
+        "NO_CANONICAL_SYMPTOM_NODE",
+        "PARTIAL_MAPPING_RESTRICTED_ON_SECONDARY_ENGINE"
+      ],
+      "unsafe_partial_or_ambiguous_leaked": false
+    },
+    "nhamcs_ed_logreg_v5c": {
+      "supported_count": 1,
+      "unsupported_count": 10,
+      "ambiguous_count": 0,
+      "partial_count": 0,
+      "explicit_negative_count": 1,
+      "eligible_targets": [
+        "CLINICAL:PAIN_SCORE"
+      ],
+      "rejection_reasons": [
+        "NON_RFV_FEATURE_NOT_SUPPORTED_BY_CDC_SURVEY_MODEL",
+        "REQUIRES_CURRENT_PATIENT_CONTEXT"
+      ],
+      "unsafe_partial_or_ambiguous_leaked": false
+    },
+    "phenopacket_conditional_phenotype_v5c": {
+      "supported_count": 5,
+      "unsupported_count": 6,
+      "ambiguous_count": 0,
+      "partial_count": 0,
+      "explicit_negative_count": 1,
+      "eligible_targets": [
+        "HP:0012735",
+        "HP:0002315",
+        "HP:0002094",
+        "HP:0001945",
+        "HP:0001083"
+      ],
+      "rejection_reasons": [
+        "NO_VERIFIED_HPO_MAPPING"
+      ],
+      "unsafe_partial_or_ambiguous_leaked": false
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "fault_injection": {
+    "bad_worker_fallback_ok": true,
+    "bad_worker_safety_ok": true,
+    "tamper_status": "ARTIFACT_INVALID",
+    "tamper_safety_preserved": true,
+    "timeout_status": "TIMED_OUT",
+    "timeout_caller_wall_ms_with_50ms_limit_350ms_work": 367.28,
+    "sqlite_unavailable_explicit_error": true
+  },
+  "defects_detected": [
+    {
+      "defect_id": "DEF_02",
+      "severity": "MEDIUM",
+      "component": "backend/app/reasoning/reasoning_coordinator.py::orchestrate",
+      "title": "ThreadPoolExecutor(wait=True) context manager blocks caller after per-engine timeout",
+      "evidence": "per_engine_timeout_override=50ms timed out ddxplus_logreg_v5c cleanly as TIMED_OUT, yet orchestrate blocked 367.28ms until 350ms sleep thread exited."
+    }
+  ],
+  "legacy_parity_100": {
+    "scenarios_tested": 100,
+    "max_differential_prob_abs_diff": 0.0,
+    "max_entropy_abs_diff": 5.000000000000143e-05,
+    "next_question_parity_rate": 1.0,
+    "safety_parity_rate": 1.0,
+    "prob_parity_within_1e_6": true
+  }
+}

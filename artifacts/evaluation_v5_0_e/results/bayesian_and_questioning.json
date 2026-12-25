@@ -1,0 +1,565 @@
+{
+  "validate_full_info": {
+    "n": 5000,
+    "top1": 0.9976,
+    "top1_ci95": [
+      0.9962,
+      0.9988
+    ],
+    "top3": 1.0,
+    "top5": 1.0,
+    "macro_precision": 0.99814,
+    "macro_recall": 0.99652,
+    "macro_f1": 0.99717,
+    "balanced_accuracy": 0.99652,
+    "mrr": 0.9988,
+    "nll": 0.00953,
+    "brier": 0.00541,
+    "ece_15bins": 0.00256,
+    "risk_coverage_curve": [
+      {
+        "threshold": 0.3,
+        "coverage": 1.0,
+        "abstention_rate": 0.0,
+        "selective_top1": 0.9976
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 1.0,
+        "abstention_rate": 0.0,
+        "selective_top1": 0.9976
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.994,
+        "abstention_rate": 0.006,
+        "selective_top1": 0.9984
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.9878,
+        "abstention_rate": 0.0122,
+        "selective_top1": 0.9988
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.9802,
+        "abstention_rate": 0.0198,
+        "selective_top1": 0.9998
+      }
+    ],
+    "lowest_recall_classes": [
+      {
+        "disease_id": "DIS_4c0a2835e62122d1",
+        "name": "Acute rhinosinusitis",
+        "support": 65,
+        "recall": 0.8462
+      },
+      {
+        "disease_id": "DIS_c875bf543dac6e50",
+        "name": "Possible NSTEMI / STEMI",
+        "support": 119,
+        "recall": 0.9916
+      },
+      {
+        "disease_id": "ICD10CM:J040",
+        "name": "Acute laryngitis",
+        "support": 120,
+        "recall": 0.9917
+      },
+      {
+        "disease_id": "ICD10CM:J069",
+        "name": "URTI",
+        "support": 326,
+        "recall": 1.0
+      },
+      {
+        "disease_id": "ICD10CM:J029",
+        "name": "Viral pharyngitis",
+        "support": 304,
+        "recall": 1.0
+      }
+    ],
+    "subgroups": {
+      "pediatric_lt18": {
+        "n": 899,
+        "top1": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "adult_18_to_64": {
+        "n": 3346,
+        "top1": 0.9964,
+        "ci95": [
+          0.9946,
+          0.9982
+        ]
+      },
+      "older_adult_ge65": {
+        "n": 755,
+        "top1": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "sex_male": {
+        "n": 2434,
+        "top1": 0.9975,
+        "ci95": [
+          0.9951,
+          0.9992
+        ]
+      },
+      "sex_female": {
+        "n": 2566,
+        "top1": 0.9977,
+        "ci95": [
+          0.9957,
+          0.9992
+        ]
+      }
+    }
+  },
+  "historical_locked_test_preserved": {
+    "note": "Full Top-1=0.99602, Adaptive Top-1=0.9735 (n=2000) preserved untouched"
+  },
+  "adaptive_questioning_paired": {
+    "n_patients": 500,
+    "budgets": {
+      "eig_hybrid": {
+        "1": {
+          "top1": 0.522,
+          "top1_ci95": [
+            0.476,
+            0.5641
+          ],
+          "top3": 0.75,
+          "top5": 0.836,
+          "macro_f1": 0.46742,
+          "mrr": 0.66323,
+          "nll": 1.27263,
+          "brier": 0.53858,
+          "ece": 0.04994,
+          "mean_questions": 1.0,
+          "median_questions": 1.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.478
+        },
+        "3": {
+          "top1": 0.736,
+          "top1_ci95": [
+            0.692,
+            0.77105
+          ],
+          "top3": 0.874,
+          "top5": 0.914,
+          "macro_f1": 0.67848,
+          "mrr": 0.81594,
+          "nll": 0.7081,
+          "brier": 0.2997,
+          "ece": 0.05119,
+          "mean_questions": 3.0,
+          "median_questions": 3.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.264
+        },
+        "5": {
+          "top1": 0.86,
+          "top1_ci95": [
+            0.832,
+            0.89
+          ],
+          "top3": 0.934,
+          "top5": 0.97,
+          "macro_f1": 0.79575,
+          "mrr": 0.90588,
+          "nll": 0.38249,
+          "brier": 0.16815,
+          "ece": 0.03234,
+          "mean_questions": 5.0,
+          "median_questions": 5.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.14
+        },
+        "10": {
+          "top1": 0.948,
+          "top1_ci95": [
+            0.92695,
+            0.96505
+          ],
+          "top3": 0.974,
+          "top5": 0.99,
+          "macro_f1": 0.87363,
+          "mrr": 0.96341,
+          "nll": 0.15787,
+          "brier": 0.06361,
+          "ece": 0.01511,
+          "mean_questions": 10.0,
+          "median_questions": 10.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.052
+        },
+        "15": {
+          "top1": 0.972,
+          "top1_ci95": [
+            0.958,
+            0.986
+          ],
+          "top3": 0.996,
+          "top5": 0.998,
+          "macro_f1": 0.89314,
+          "mrr": 0.98417,
+          "nll": 0.12453,
+          "brier": 0.05388,
+          "ece": 0.02039,
+          "mean_questions": 4.98,
+          "median_questions": 3.0,
+          "abstention_rate": 0.02,
+          "selective_risk": 0.02041
+        },
+        "20": {
+          "top1": 0.982,
+          "top1_ci95": [
+            0.96895,
+            0.992
+          ],
+          "top3": 0.998,
+          "top5": 1.0,
+          "macro_f1": 0.9001,
+          "mrr": 0.9905,
+          "nll": 0.08643,
+          "brier": 0.03574,
+          "ece": 0.00794,
+          "mean_questions": 5.14,
+          "median_questions": 3.0,
+          "abstention_rate": 0.004,
+          "selective_risk": 0.01807
+        },
+        "30": {
+          "top1": 0.984,
+          "top1_ci95": [
+            0.972,
+            0.994
+          ],
+          "top3": 1.0,
+          "top5": 1.0,
+          "macro_f1": 0.90178,
+          "mrr": 0.992,
+          "nll": 0.07634,
+          "brier": 0.03143,
+          "ece": 0.00411,
+          "mean_questions": 5.18,
+          "median_questions": 3.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.016
+        }
+      },
+      "static_freq": {
+        "1": {
+          "top1": 0.374,
+          "top1_ci95": [
+            0.33,
+            0.41
+          ],
+          "top3": 0.638,
+          "top5": 0.74,
+          "macro_f1": 0.31369,
+          "mrr": 0.53845,
+          "nll": 1.75675,
+          "brier": 0.67879,
+          "ece": 0.03036,
+          "mean_questions": 1.0,
+          "median_questions": 1.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.626
+        },
+        "3": {
+          "top1": 0.682,
+          "top1_ci95": [
+            0.63895,
+            0.71705
+          ],
+          "top3": 0.916,
+          "top5": 0.952,
+          "macro_f1": 0.56832,
+          "mrr": 0.79913,
+          "nll": 0.69634,
+          "brier": 0.36261,
+          "ece": 0.04332,
+          "mean_questions": 3.0,
+          "median_questions": 3.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.318
+        },
+        "5": {
+          "top1": 0.75,
+          "top1_ci95": [
+            0.71,
+            0.78505
+          ],
+          "top3": 0.956,
+          "top5": 0.98,
+          "macro_f1": 0.6437,
+          "mrr": 0.8515,
+          "nll": 0.51745,
+          "brier": 0.29145,
+          "ece": 0.02812,
+          "mean_questions": 5.0,
+          "median_questions": 5.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.25
+        },
+        "10": {
+          "top1": 0.836,
+          "top1_ci95": [
+            0.8,
+            0.862
+          ],
+          "top3": 0.98,
+          "top5": 0.998,
+          "macro_f1": 0.75701,
+          "mrr": 0.90802,
+          "nll": 0.34413,
+          "brier": 0.20625,
+          "ece": 0.02693,
+          "mean_questions": 10.0,
+          "median_questions": 10.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.164
+        },
+        "15": {
+          "top1": 0.904,
+          "top1_ci95": [
+            0.878,
+            0.928
+          ],
+          "top3": 0.988,
+          "top5": 0.998,
+          "macro_f1": 0.82081,
+          "mrr": 0.94583,
+          "nll": 0.19509,
+          "brier": 0.1165,
+          "ece": 0.02529,
+          "mean_questions": 15.0,
+          "median_questions": 15.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.096
+        },
+        "20": {
+          "top1": 0.906,
+          "top1_ci95": [
+            0.88095,
+            0.93105
+          ],
+          "top3": 0.988,
+          "top5": 0.998,
+          "macro_f1": 0.8239,
+          "mrr": 0.94683,
+          "nll": 0.19224,
+          "brier": 0.11446,
+          "ece": 0.02525,
+          "mean_questions": 20.0,
+          "median_questions": 20.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.094
+        },
+        "30": {
+          "top1": 0.952,
+          "top1_ci95": [
+            0.932,
+            0.97
+          ],
+          "top3": 1.0,
+          "top5": 1.0,
+          "macro_f1": 0.87361,
+          "mrr": 0.975,
+          "nll": 0.09097,
+          "brier": 0.05481,
+          "ece": 0.02943,
+          "mean_questions": 30.0,
+          "median_questions": 30.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.048
+        }
+      },
+      "random": {
+        "1": {
+          "top1": 0.39,
+          "top1_ci95": [
+            0.34295,
+            0.424
+          ],
+          "top3": 0.658,
+          "top5": 0.762,
+          "macro_f1": 0.3286,
+          "mrr": 0.5554,
+          "nll": 1.6757,
+          "brier": 0.65532,
+          "ece": 0.02957,
+          "mean_questions": 1.0,
+          "median_questions": 1.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.61
+        },
+        "3": {
+          "top1": 0.45,
+          "top1_ci95": [
+            0.41095,
+            0.48905
+          ],
+          "top3": 0.7,
+          "top5": 0.788,
+          "macro_f1": 0.37975,
+          "mrr": 0.60226,
+          "nll": 1.54499,
+          "brier": 0.61728,
+          "ece": 0.02727,
+          "mean_questions": 3.0,
+          "median_questions": 3.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.55
+        },
+        "5": {
+          "top1": 0.458,
+          "top1_ci95": [
+            0.418,
+            0.50105
+          ],
+          "top3": 0.722,
+          "top5": 0.83,
+          "macro_f1": 0.3935,
+          "mrr": 0.61575,
+          "nll": 1.44823,
+          "brier": 0.59055,
+          "ece": 0.05835,
+          "mean_questions": 5.0,
+          "median_questions": 5.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.542
+        },
+        "10": {
+          "top1": 0.554,
+          "top1_ci95": [
+            0.512,
+            0.59305
+          ],
+          "top3": 0.794,
+          "top5": 0.866,
+          "macro_f1": 0.48928,
+          "mrr": 0.69381,
+          "nll": 1.15826,
+          "brier": 0.49034,
+          "ece": 0.05035,
+          "mean_questions": 10.0,
+          "median_questions": 10.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.446
+        },
+        "15": {
+          "top1": 0.612,
+          "top1_ci95": [
+            0.57,
+            0.652
+          ],
+          "top3": 0.844,
+          "top5": 0.908,
+          "macro_f1": 0.56751,
+          "mrr": 0.74011,
+          "nll": 0.96278,
+          "brier": 0.41516,
+          "ece": 0.04706,
+          "mean_questions": 15.0,
+          "median_questions": 15.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.388
+        },
+        "20": {
+          "top1": 0.706,
+          "top1_ci95": [
+            0.664,
+            0.74105
+          ],
+          "top3": 0.898,
+          "top5": 0.944,
+          "macro_f1": 0.64153,
+          "mrr": 0.81058,
+          "nll": 0.71728,
+          "brier": 0.33024,
+          "ece": 0.04057,
+          "mean_questions": 20.0,
+          "median_questions": 20.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.294
+        },
+        "30": {
+          "top1": 0.798,
+          "top1_ci95": [
+            0.7659,
+            0.832
+          ],
+          "top3": 0.954,
+          "top5": 0.982,
+          "macro_f1": 0.70942,
+          "mrr": 0.87595,
+          "nll": 0.5011,
+          "brier": 0.24761,
+          "ece": 0.03514,
+          "mean_questions": 30.0,
+          "median_questions": 30.0,
+          "abstention_rate": 0.0,
+          "selective_risk": 0.202
+        }
+      }
+    },
+    "mcnemar_eig_vs_random_b10": {
+      "n_paired": 500,
+      "eig_top1": 0.948,
+      "random_top1": 0.554,
+      "paired_delta_top1": 0.394,
+      "eig_ci95": [
+        0.92695,
+        0.96505
+      ],
+      "random_ci95": [
+        0.512,
+        0.59305
+      ],
+      "disjoint_ci_significant": true
+    },
+    "parent_gated_v5c_comparison_100": {
+      "mixed_nb_full_top1": 0.97,
+      "mixed_nb_prereq_violations_step1": 0,
+      "association_question_duplicates": 0,
+      "association_questions_generated": 0
+    }
+  },
+  "robustness_perturbations": {
+    "clean_b10": {
+      "top1": 0.944,
+      "top3": 0.968,
+      "nll": 0.17274,
+      "ece": 0.01804
+    },
+    "noise_flip_10pct_b10": {
+      "top1": 0.704,
+      "top3": 0.836,
+      "nll": 2.53962,
+      "ece": 0.21276
+    },
+    "unknown_20pct_b10": {
+      "top1": 0.94,
+      "top3": 0.964,
+      "nll": 0.21768,
+      "ece": 0.04169
+    },
+    "combined_noise10_unk20_b10": {
+      "top1": 0.66,
+      "top3": 0.836,
+      "nll": 2.2308,
+      "ece": 0.20411
+    }
+  }
+}

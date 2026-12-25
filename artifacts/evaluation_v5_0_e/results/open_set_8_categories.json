@@ -1,0 +1,84 @@
+{
+  "categories": {
+    "A_insufficient": [
+      {
+        "v3_abstained": false,
+        "v3_coverage": 1.0,
+        "safety_status": "CLEAR",
+        "all_skipped_or_abstained": false
+      }
+    ],
+    "B_unsupported_symptoms": [
+      {
+        "v3_abstained": true,
+        "v3_coverage": 0.0,
+        "safety_status": "CLEAR",
+        "all_skipped_or_abstained": true
+      }
+    ],
+    "C_unusual_in_scope": [
+      {
+        "v3_abstained": true,
+        "v3_coverage": 1.0,
+        "safety_status": "CLEAR",
+        "all_skipped_or_abstained": true
+      }
+    ],
+    "D_outside_49_scin": [
+      {
+        "patient_id": "SCIN_-1382047363227076837",
+        "scin_dx": null,
+        "v3_abstained": true,
+        "assoc_exec": "SKIPPED"
+      },
+      {
+        "patient_id": "SCIN_-1574058106272157152",
+        "scin_dx": null,
+        "v3_abstained": true,
+        "assoc_exec": "SKIPPED"
+      },
+      {
+        "patient_id": "SCIN_-1982583077118020211",
+        "scin_dx": null,
+        "v3_abstained": true,
+        "assoc_exec": "SKIPPED"
+      }
+    ],
+    "E_mixed": [
+      {
+        "v3_abstained": false,
+        "v3_coverage": 1.0,
+        "safety_status": "CLEAR",
+        "all_skipped_or_abstained": false
+      }
+    ],
+    "F_nonmedical": [
+      {
+        "v3_abstained": true,
+        "v3_coverage": 0.0,
+        "safety_status": "UNSUPPORTED_PRESENTATION",
+        "all_skipped_or_abstained": true
+      }
+    ],
+    "G_contradictory": [
+      {
+        "v3_abstained": false,
+        "v3_coverage": 1.0,
+        "safety_status": "CAUTION",
+        "all_skipped_or_abstained": false
+      }
+    ],
+    "H_incompatible_setting": [
+      {
+        "v3_abstained": null,
+        "v3_coverage": null,
+        "safety_status": "CLEAR",
+        "all_skipped_or_abstained": true
+      }
+    ]
+  },
+  "scin_outside_49_n": 30,
+  "scin_v3_abstention_recall": 1.0,
+  "scin_v3_false_acceptance_rate": 0.0,
+  "scin_assoc_executed_count": 0
+}

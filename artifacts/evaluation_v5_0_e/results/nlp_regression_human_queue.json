@@ -1,0 +1,100 @@
+{
+  "nlp_challenge_total": 12,
+  "nlp_challenge_passed": 7,
+  "unconfirmed_auto_commits": 0,
+  "details": [
+    {
+      "case": "negation_scope",
+      "target": "E_91",
+      "expected": "ABSENT",
+      "extracted": "ABSENT",
+      "zero_auto_commit": true
+    },
+    {
+      "case": "comma_separated",
+      "target": "E_201",
+      "expected": "PRESENT",
+      "extracted": "PRESENT",
+      "zero_auto_commit": true
+    },
+    {
+      "case": "positive_recurrence",
+      "target": "E_53",
+      "expected": "PRESENT",
+      "extracted": "PRESENT",
+      "zero_auto_commit": true
+    },
+    {
+      "case": "multiple_subjects",
+      "target": "E_66",
+      "expected": "PRESENT",
+      "extracted": "PRESENT",
+      "zero_auto_commit": true
+    },
+    {
+      "case": "family_history",
+      "target": "E_53",
+      "expected": "ABSENT",
+      "extracted": null,
+      "zero_auto_commit": true
+    },
+    {
+      "case": "historical_symptom",
+      "target": "E_91",
+      "expected": "PRESENT",
+      "extracted": null,
+      "zero_auto_commit": true
+    },
+    {
+      "case": "uncertainty",
+      "target": "E_70",
+      "expected": "UNCERTAIN",
+      "extracted": null,
+      "zero_auto_commit": true
+    },
+    {
+      "case": "ambiguous_symptom",
+      "target": "E_53",
+      "expected": "PRESENT",
+      "extracted": null,
+      "zero_auto_commit": true
+    },
+    {
+      "case": "anatomical_qualifier",
+      "target": "E_53",
+      "expected": "PRESENT",
+      "extracted": null,
+      "zero_auto_commit": true
+    },
+    {
+      "case": "duration_measurement",
+      "target": "E_91",
+      "expected": "PRESENT",
+      "extracted": null,
+      "zero_auto_commit": true
+    },
+    {
+      "case": "historical_incident_neg_cough",
+      "target": "E_201",
+      "expected": "ABSENT",
+      "extracted": "ABSENT",
+      "zero_auto_commit": true
+    },
+    {
+      "case": "historical_incident_hypothetical",
+      "target": "E_66",
+      "expected": "NOT_PRESENT_OR_CLARIFY",
+      "extracted": null,
+      "zero_auto_commit": true
+    }
+  ],
+  "human_review_queue": {
+    "path": "nlp/data/annotations/human_review_queue_v4_0_b.csv",
+    "total_items": 750,
+    "actually_reviewed_items": 0,
+    "reviewer_ids_present": 0,
+    "adjudicated_items": 0,
+    "unresolved_items": 750,
+    "human_evaluation_status": "BLOCKED_ZERO_HUMAN_REVIEWED_ITEMS"
+  }
+}

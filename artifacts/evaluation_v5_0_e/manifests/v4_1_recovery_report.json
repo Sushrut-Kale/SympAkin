@@ -1,0 +1,235 @@
+{
+  "recovery_git_commit": "754e04f6543e21c4fd64ea456c55955395b3979d",
+  "snapshot_dir": "artifacts/conversation_v4_1/v4_1_baseline_snapshot",
+  "total_manifest_files": 31,
+  "exact_snapshot_matches": 31,
+  "all_recovered_exact": true,
+  "failed_recoveries": [],
+  "evolved_live_files_count": 5,
+  "evolved_live_files": [
+    "backend/app/api/v1/routes.py",
+    "backend/app/schemas/assessment.py",
+    "backend/app/services/assessment_service.py",
+    "nlp/conversation/conversation_engine.py",
+    "nlp/conversation/schemas.py"
+  ],
+  "files": [
+    {
+      "relative_path": "backend/app/api/v1/routes.py",
+      "expected_v4_1_sha256": "11f394c3206d02c3f99bc0b724531a1e11e6ac2c9b26b0806eab23d79d530ebe",
+      "recovered_snapshot_sha256": "11f394c3206d02c3f99bc0b724531a1e11e6ac2c9b26b0806eab23d79d530ebe",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": false
+    },
+    {
+      "relative_path": "backend/app/main.py",
+      "expected_v4_1_sha256": "cae20f97c7a43fed00b751ab1a88c7b565707bf309e2a429c1f19ec55b6ae89f",
+      "recovered_snapshot_sha256": "cae20f97c7a43fed00b751ab1a88c7b565707bf309e2a429c1f19ec55b6ae89f",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "backend/app/schemas/assessment.py",
+      "expected_v4_1_sha256": "aa2e60280123e8b16dbdd08dc777dca00f5ee9091659ae9c0bc5090a2827322a",
+      "recovered_snapshot_sha256": "aa2e60280123e8b16dbdd08dc777dca00f5ee9091659ae9c0bc5090a2827322a",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": false
+    },
+    {
+      "relative_path": "backend/app/services/assessment_service.py",
+      "expected_v4_1_sha256": "097aa0d2202bf81a8d6f1b0290b2d24aacd3d3cdd94d4010ab3df662f2b5674a",
+      "recovered_snapshot_sha256": "097aa0d2202bf81a8d6f1b0290b2d24aacd3d3cdd94d4010ab3df662f2b5674a",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": false
+    },
+    {
+      "relative_path": "nlp/attributes/attribute_extractor.py",
+      "expected_v4_1_sha256": "49f02faeafd928503b5900c8316ba565b298158c0bbb2a093505a988ed75015e",
+      "recovered_snapshot_sha256": "49f02faeafd928503b5900c8316ba565b298158c0bbb2a093505a988ed75015e",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/configs/v4_1_conversation_config.yaml",
+      "expected_v4_1_sha256": "d67e40a0c5c8c290f478291cbc2c1466c15a472f4d0e83fdbbe1a118cdf928e1",
+      "recovered_snapshot_sha256": "d67e40a0c5c8c290f478291cbc2c1466c15a472f4d0e83fdbbe1a118cdf928e1",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/__init__.py",
+      "expected_v4_1_sha256": "0b34aabd05b4713f4ad0ce55822dc3ab79cc488eb51a154c56dcd393f219540f",
+      "recovered_snapshot_sha256": "0b34aabd05b4713f4ad0ce55822dc3ab79cc488eb51a154c56dcd393f219540f",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/answer_interpreter.py",
+      "expected_v4_1_sha256": "8b64f318a0c960928b661fc7628d3259215487145443bf90c7b47174f8682ff1",
+      "recovered_snapshot_sha256": "8b64f318a0c960928b661fc7628d3259215487145443bf90c7b47174f8682ff1",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/clarification_manager.py",
+      "expected_v4_1_sha256": "c2818212e9d7dcf07b561750468f1ea2f5041e32963ae840a54f322e1d0822d6",
+      "recovered_snapshot_sha256": "c2818212e9d7dcf07b561750468f1ea2f5041e32963ae840a54f322e1d0822d6",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/cli.py",
+      "expected_v4_1_sha256": "8353f3e395ea28510226cc76848cec7cd9556c1d3f4a4d61f81eaa5bf4e5614e",
+      "recovered_snapshot_sha256": "8353f3e395ea28510226cc76848cec7cd9556c1d3f4a4d61f81eaa5bf4e5614e",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/confirmation_manager.py",
+      "expected_v4_1_sha256": "001c209fa25103c5e8140eb861e0941a34e406231ad6a1af33ce0857c51a5bcd",
+      "recovered_snapshot_sha256": "001c209fa25103c5e8140eb861e0941a34e406231ad6a1af33ce0857c51a5bcd",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/context_manager.py",
+      "expected_v4_1_sha256": "7012c908b88c2795de653e003e87e7e930a4a82eefded24b5bf25a9c1b814c75",
+      "recovered_snapshot_sha256": "7012c908b88c2795de653e003e87e7e930a4a82eefded24b5bf25a9c1b814c75",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/contradiction_resolver.py",
+      "expected_v4_1_sha256": "30d4e6a3969dd374fdb907e8fcbf9ab010eaa831f24b32d24fc6e5f2be30c3df",
+      "recovered_snapshot_sha256": "30d4e6a3969dd374fdb907e8fcbf9ab010eaa831f24b32d24fc6e5f2be30c3df",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/conversation_engine.py",
+      "expected_v4_1_sha256": "1c787dd7618e5e43d60fc400d3f101e3bb53985bf1c23cd051f45eff33b74a7f",
+      "recovered_snapshot_sha256": "1c787dd7618e5e43d60fc400d3f101e3bb53985bf1c23cd051f45eff33b74a7f",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": false
+    },
+    {
+      "relative_path": "nlp/conversation/conversation_memory.py",
+      "expected_v4_1_sha256": "10d2a967052edce00a911fd5c50e77903f5d9c6767c2a18cad483a3d153a8d56",
+      "recovered_snapshot_sha256": "10d2a967052edce00a911fd5c50e77903f5d9c6767c2a18cad483a3d153a8d56",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/conversation_metrics.py",
+      "expected_v4_1_sha256": "f56757b6015843307b456b8fb6f2b9fd53fdfec6b572fd95810f3a46464546c8",
+      "recovered_snapshot_sha256": "f56757b6015843307b456b8fb6f2b9fd53fdfec6b572fd95810f3a46464546c8",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/conversation_safety.py",
+      "expected_v4_1_sha256": "eaaa9c623f42e400e266fb6221302804140aad44609ce4f67542d031664a276b",
+      "recovered_snapshot_sha256": "eaaa9c623f42e400e266fb6221302804140aad44609ce4f67542d031664a276b",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/correction_handler.py",
+      "expected_v4_1_sha256": "2ec636ff888bf56605ff839ad12d48127e7ed9bfddfdb9ef3e0dcade559255ca",
+      "recovered_snapshot_sha256": "2ec636ff888bf56605ff839ad12d48127e7ed9bfddfdb9ef3e0dcade559255ca",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/dialogue_policy.py",
+      "expected_v4_1_sha256": "422435e2b2870b5faf452e64c581ba487911c180064e08b33c0bbe1a6972e2a2",
+      "recovered_snapshot_sha256": "422435e2b2870b5faf452e64c581ba487911c180064e08b33c0bbe1a6972e2a2",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/dialogue_state.py",
+      "expected_v4_1_sha256": "f9c3a3f959129c67226f25258889ed0f03918c4e572502ef3c0e18f244974668",
+      "recovered_snapshot_sha256": "f9c3a3f959129c67226f25258889ed0f03918c4e572502ef3c0e18f244974668",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/exceptions.py",
+      "expected_v4_1_sha256": "b59f5feee5bbbb759f9c83c39753735a32c0f9b50e9997ebd8793f7477f26a07",
+      "recovered_snapshot_sha256": "b59f5feee5bbbb759f9c83c39753735a32c0f9b50e9997ebd8793f7477f26a07",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/intent_classifier.py",
+      "expected_v4_1_sha256": "4c2a8b2dd79a9eb27968d1f2024e1f4e1a1eb0384bfce6f1d7e15d9cb8c06819",
+      "recovered_snapshot_sha256": "4c2a8b2dd79a9eb27968d1f2024e1f4e1a1eb0384bfce6f1d7e15d9cb8c06819",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/intent_router.py",
+      "expected_v4_1_sha256": "c181df0835503c89ff2e777fabf3fe09f95843206205f4a82c4745caefd23441",
+      "recovered_snapshot_sha256": "c181df0835503c89ff2e777fabf3fe09f95843206205f4a82c4745caefd23441",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/question_orchestrator.py",
+      "expected_v4_1_sha256": "9686cc3f7dd2dcb71f118fbda08e7d25c2992c56b68f12948b328dd586cdcca1",
+      "recovered_snapshot_sha256": "9686cc3f7dd2dcb71f118fbda08e7d25c2992c56b68f12948b328dd586cdcca1",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/reference_resolver.py",
+      "expected_v4_1_sha256": "9598de47ed548fbc32a8d539cd0f114bc091de23589423215d7bc03af7caed98",
+      "recovered_snapshot_sha256": "9598de47ed548fbc32a8d539cd0f114bc091de23589423215d7bc03af7caed98",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/response_generator.py",
+      "expected_v4_1_sha256": "ba0f60edf16f43c008830a28ef0ad15b2c29d685f32324532c6d739a8daf9014",
+      "recovered_snapshot_sha256": "ba0f60edf16f43c008830a28ef0ad15b2c29d685f32324532c6d739a8daf9014",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/response_templates.py",
+      "expected_v4_1_sha256": "5ff4808fc6e00fe642765646d94f18e60b940193ea7aba42b0e7e86da96b0491",
+      "recovered_snapshot_sha256": "5ff4808fc6e00fe642765646d94f18e60b940193ea7aba42b0e7e86da96b0491",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/conversation/schemas.py",
+      "expected_v4_1_sha256": "603e59a48f3600b88ca5ca43899bd3d75e3227fda25072c61de3b0e26def5dc4",
+      "recovered_snapshot_sha256": "603e59a48f3600b88ca5ca43899bd3d75e3227fda25072c61de3b0e26def5dc4",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": false
+    },
+    {
+      "relative_path": "nlp/conversation/state_machine.py",
+      "expected_v4_1_sha256": "a928118691af4d0608a300ce7623c82a1dc47e19bbc9d4e6b4b6bcab8a774870",
+      "recovered_snapshot_sha256": "a928118691af4d0608a300ce7623c82a1dc47e19bbc9d4e6b4b6bcab8a774870",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/integration/backend_adapter.py",
+      "expected_v4_1_sha256": "441053a61766fcb91e2a94a10b2a151de07a0d5ca19c8fcd54c5d91fd310d426",
+      "recovered_snapshot_sha256": "441053a61766fcb91e2a94a10b2a151de07a0d5ca19c8fcd54c5d91fd310d426",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    },
+    {
+      "relative_path": "nlp/integration/evidence_mapper.py",
+      "expected_v4_1_sha256": "8aa6051a56f65eade8b4d76880412e210b1bb1a69af0537c40a9074711d501b9",
+      "recovered_snapshot_sha256": "8aa6051a56f65eade8b4d76880412e210b1bb1a69af0537c40a9074711d501b9",
+      "snapshot_exact_match": true,
+      "live_file_unchanged_since_v4_1": true
+    }
+  ]
+}
