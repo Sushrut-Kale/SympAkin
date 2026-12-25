@@ -1,0 +1,133 @@
+{
+  "note": "Development comparison strictly on exposed DDXPlus validate split (locked test untouched); heuristic ranking only, not clinical accuracy.",
+  "bridge_summary": {
+    "total_definitions": 223,
+    "classification_counts": {
+      "VERIFIED_EQUIVALENT": 162,
+      "PARTIAL_MAPPING": 31,
+      "VERIFIED_EXACT": 13,
+      "AMBIGUOUS": 2,
+      "VERIFIED_COMPOSITE": 15
+    },
+    "coverage_by_bundle": {
+      "unrestricted_cohort_1": {
+        "pre_bridge_eids": 0,
+        "eligible_mapped_eids": 190,
+        "ambiguous_isolated": 2,
+        "partial_isolated": 31
+      },
+      "unrestricted_cohort_4": {
+        "pre_bridge_eids": 0,
+        "eligible_mapped_eids": 190,
+        "ambiguous_isolated": 2,
+        "partial_isolated": 31
+      },
+      "research_only_cohort_1": {
+        "pre_bridge_eids": 0,
+        "eligible_mapped_eids": 190,
+        "ambiguous_isolated": 2,
+        "partial_isolated": 31
+      },
+      "research_only_cohort_4": {
+        "pre_bridge_eids": 0,
+        "eligible_mapped_eids": 190,
+        "ambiguous_isolated": 2,
+        "partial_isolated": 31
+      }
+    }
+  },
+  "cohort_evaluations": {
+    "association_unrestricted_cohort_1": {
+      "n_target_matched_patients": 200,
+      "indexed_diseases": 158,
+      "pre_bridge_path": {
+        "abstention_rate": 1.0,
+        "recall_at_10": 0.0
+      },
+      "remediated_v5_0_e_r_path": {
+        "total_patient_observations": 3098,
+        "eligible_mapped_observations": 2699,
+        "unsupported_or_filtered_observations": 399,
+        "patient_observation_coverage_rate": 0.8712,
+        "candidate_retrieval_rate": 1.0,
+        "abstention_rate": 0.0,
+        "recall_at_1": 0.865,
+        "recall_at_5": 0.995,
+        "recall_at_10": 1.0,
+        "recall_at_20": 1.0,
+        "mrr": 0.925,
+        "ndcg_at_20": 0.9441,
+        "mean_latency_ms": 2.83
+      }
+    },
+    "association_unrestricted_cohort_4": {
+      "n_target_matched_patients": 200,
+      "indexed_diseases": 4535,
+      "pre_bridge_path": {
+        "abstention_rate": 1.0,
+        "recall_at_10": 0.0
+      },
+      "remediated_v5_0_e_r_path": {
+        "total_patient_observations": 3098,
+        "eligible_mapped_observations": 2699,
+        "unsupported_or_filtered_observations": 399,
+        "patient_observation_coverage_rate": 0.8712,
+        "candidate_retrieval_rate": 1.0,
+        "abstention_rate": 0.0,
+        "recall_at_1": 0.795,
+        "recall_at_5": 0.995,
+        "recall_at_10": 1.0,
+        "recall_at_20": 1.0,
+        "mrr": 0.8888,
+        "ndcg_at_20": 0.9173,
+        "mean_latency_ms": 5.02
+      }
+    },
+    "association_research_only_cohort_1": {
+      "n_target_matched_patients": 200,
+      "indexed_diseases": 200,
+      "pre_bridge_path": {
+        "abstention_rate": 1.0,
+        "recall_at_10": 0.0
+      },
+      "remediated_v5_0_e_r_path": {
+        "total_patient_observations": 3098,
+        "eligible_mapped_observations": 2699,
+        "unsupported_or_filtered_observations": 399,
+        "patient_observation_coverage_rate": 0.8712,
+        "candidate_retrieval_rate": 1.0,
+        "abstention_rate": 0.0,
+        "recall_at_1": 0.735,
+        "recall_at_5": 0.92,
+        "recall_at_10": 0.985,
+        "recall_at_20": 1.0,
+        "mrr": 0.8116,
+        "ndcg_at_20": 0.856,
+        "mean_latency_ms": 3.06
+      }
+    },
+    "association_research_only_cohort_4": {
+      "n_target_matched_patients": 200,
+      "indexed_diseases": 13079,
+      "pre_bridge_path": {
+        "abstention_rate": 1.0,
+        "recall_at_10": 0.0
+      },
+      "remediated_v5_0_e_r_path": {
+        "total_patient_observations": 3098,
+        "eligible_mapped_observations": 2699,
+        "unsupported_or_filtered_observations": 399,
+        "patient_observation_coverage_rate": 0.8712,
+        "candidate_retrieval_rate": 1.0,
+        "abstention_rate": 0.0,
+        "recall_at_1": 0.725,
+        "recall_at_5": 0.93,
+        "recall_at_10": 0.985,
+        "recall_at_20": 1.0,
+        "mrr": 0.8099,
+        "ndcg_at_20": 0.855,
+        "mean_latency_ms": 12.76
+      }
+    }
+  }
+}

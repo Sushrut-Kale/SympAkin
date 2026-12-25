@@ -1,0 +1,3632 @@
+{
+  "bridge_version": "5.0-e-r",
+  "frozen_v5_0_b_modified": false,
+  "total_ddxplus_definitions": 223,
+  "classification_counts": {
+    "VERIFIED_EQUIVALENT": 162,
+    "PARTIAL_MAPPING": 31,
+    "VERIFIED_EXACT": 13,
+    "AMBIGUOUS": 2,
+    "VERIFIED_COMPOSITE": 15
+  },
+  "coverage_by_bundle": {
+    "unrestricted_cohort_1": {
+      "pre_bridge_eids": 0,
+      "eligible_mapped_eids": 190,
+      "ambiguous_isolated": 2,
+      "partial_isolated": 31
+    },
+    "unrestricted_cohort_4": {
+      "pre_bridge_eids": 0,
+      "eligible_mapped_eids": 190,
+      "ambiguous_isolated": 2,
+      "partial_isolated": 31
+    },
+    "research_only_cohort_1": {
+      "pre_bridge_eids": 0,
+      "eligible_mapped_eids": 190,
+      "ambiguous_isolated": 2,
+      "partial_isolated": 31
+    },
+    "research_only_cohort_4": {
+      "pre_bridge_eids": 0,
+      "eligible_mapped_eids": 190,
+      "ambiguous_isolated": 2,
+      "partial_isolated": 31
+    }
+  },
+  "mappings": {
+    "E_0": {
+      "ddxplus_evidence_id": "E_0",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cf4bdaf7b1d7d8",
+        "CANSYM_f2aae3ae609572"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_f2aae3ae609572",
+        "unrestricted_cohort_4": "CANSYM_f2aae3ae609572",
+        "research_only_cohort_1": "CANSYM_f2aae3ae609572",
+        "research_only_cohort_4": "CANSYM_f2aae3ae609572"
+      }
+    },
+    "E_1": {
+      "ddxplus_evidence_id": "E_1",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_db6be3b1807f4c",
+        "CANSYM_11e610ca791243"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_11e610ca791243",
+        "unrestricted_cohort_4": "CANSYM_11e610ca791243",
+        "research_only_cohort_1": "CANSYM_11e610ca791243",
+        "research_only_cohort_4": "CANSYM_11e610ca791243"
+      }
+    },
+    "E_2": {
+      "ddxplus_evidence_id": "E_2",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7b9955e8e52cfe",
+        "CANSYM_f01be1c2cb64d4"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_f01be1c2cb64d4",
+        "unrestricted_cohort_4": "CANSYM_f01be1c2cb64d4",
+        "research_only_cohort_1": "CANSYM_f01be1c2cb64d4",
+        "research_only_cohort_4": "CANSYM_f01be1c2cb64d4"
+      }
+    },
+    "E_3": {
+      "ddxplus_evidence_id": "E_3",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_db049466147ece",
+        "CANSYM_ff98f2c5acaeb7"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ff98f2c5acaeb7",
+        "unrestricted_cohort_4": "CANSYM_ff98f2c5acaeb7",
+        "research_only_cohort_1": "CANSYM_ff98f2c5acaeb7",
+        "research_only_cohort_4": "CANSYM_ff98f2c5acaeb7"
+      }
+    },
+    "E_4": {
+      "ddxplus_evidence_id": "E_4",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_e47299476bd60b",
+        "CANSYM_ec8225e8798edc"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ec8225e8798edc",
+        "unrestricted_cohort_4": "CANSYM_ec8225e8798edc",
+        "research_only_cohort_1": "CANSYM_ec8225e8798edc",
+        "research_only_cohort_4": "CANSYM_ec8225e8798edc"
+      }
+    },
+    "E_5": {
+      "ddxplus_evidence_id": "E_5",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_f98dfdfd8533de",
+        "CANSYM_5a8301a7c8b651"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_5a8301a7c8b651",
+        "unrestricted_cohort_4": "CANSYM_5a8301a7c8b651",
+        "research_only_cohort_1": "CANSYM_5a8301a7c8b651",
+        "research_only_cohort_4": "CANSYM_5a8301a7c8b651"
+      }
+    },
+    "E_6": {
+      "ddxplus_evidence_id": "E_6",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0348d93918a569",
+        "CANSYM_dd0d1af1d31415"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_dd0d1af1d31415",
+        "unrestricted_cohort_4": "CANSYM_dd0d1af1d31415",
+        "research_only_cohort_1": "CANSYM_dd0d1af1d31415",
+        "research_only_cohort_4": "CANSYM_dd0d1af1d31415"
+      }
+    },
+    "E_7": {
+      "ddxplus_evidence_id": "E_7",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_59ceba2e067cee",
+        "CANSYM_4af0cc031f5a03"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_8": {
+      "ddxplus_evidence_id": "E_8",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_89f652e183df82",
+        "CANSYM_66f7835bacb3af"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_66f7835bacb3af",
+        "unrestricted_cohort_4": "CANSYM_66f7835bacb3af",
+        "research_only_cohort_1": "CANSYM_66f7835bacb3af",
+        "research_only_cohort_4": "CANSYM_66f7835bacb3af"
+      }
+    },
+    "E_9": {
+      "ddxplus_evidence_id": "E_9",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_92162e35a16475",
+        "CANSYM_b68d29961396b4"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b68d29961396b4",
+        "unrestricted_cohort_4": "CANSYM_b68d29961396b4",
+        "research_only_cohort_1": "CANSYM_b68d29961396b4",
+        "research_only_cohort_4": "CANSYM_b68d29961396b4"
+      }
+    },
+    "E_10": {
+      "ddxplus_evidence_id": "E_10",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0a80e6ee096139",
+        "CANSYM_b8b138a0cd07fb"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_11": {
+      "ddxplus_evidence_id": "E_11",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4379f2c5c2f135",
+        "CANSYM_2bfeeffe873a4c"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_12": {
+      "ddxplus_evidence_id": "E_12",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6b401b73486cc6",
+        "CANSYM_545752ec06f375"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_545752ec06f375",
+        "unrestricted_cohort_4": "CANSYM_545752ec06f375",
+        "research_only_cohort_1": "CANSYM_545752ec06f375",
+        "research_only_cohort_4": "CANSYM_545752ec06f375"
+      }
+    },
+    "E_13": {
+      "ddxplus_evidence_id": "E_13",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_79d9c7048627eb",
+        "CANSYM_3f3bc7b8219551"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_3f3bc7b8219551",
+        "unrestricted_cohort_4": "CANSYM_3f3bc7b8219551",
+        "research_only_cohort_1": "CANSYM_3f3bc7b8219551",
+        "research_only_cohort_4": "CANSYM_3f3bc7b8219551"
+      }
+    },
+    "E_14": {
+      "ddxplus_evidence_id": "E_14",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5beda5742f7194",
+        "CANSYM_2ef22bdc541067"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_2ef22bdc541067",
+        "unrestricted_cohort_4": "CANSYM_2ef22bdc541067",
+        "research_only_cohort_1": "CANSYM_2ef22bdc541067",
+        "research_only_cohort_4": "CANSYM_2ef22bdc541067"
+      }
+    },
+    "E_15": {
+      "ddxplus_evidence_id": "E_15",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_e338e9262959bf",
+        "CANSYM_d3e7f6a11b4b43"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_16": {
+      "ddxplus_evidence_id": "E_16",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_ac565f3be99612",
+        "CANSYM_ad245ec9ae37ed"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ad245ec9ae37ed",
+        "unrestricted_cohort_4": "CANSYM_ad245ec9ae37ed",
+        "research_only_cohort_1": "CANSYM_ad245ec9ae37ed",
+        "research_only_cohort_4": "CANSYM_ad245ec9ae37ed"
+      }
+    },
+    "E_17": {
+      "ddxplus_evidence_id": "E_17",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_8018cec465e65c",
+        "CANSYM_5a4d04dd0e8e71"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_18": {
+      "ddxplus_evidence_id": "E_18",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_13cf5c03c0880b",
+        "CANSYM_0518783a460097"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_0518783a460097",
+        "unrestricted_cohort_4": "CANSYM_0518783a460097",
+        "research_only_cohort_1": "CANSYM_0518783a460097",
+        "research_only_cohort_4": "CANSYM_0518783a460097"
+      }
+    },
+    "E_19": {
+      "ddxplus_evidence_id": "E_19",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7975d8ab7ad1f3",
+        "CANSYM_6ae8fb762ad26a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_6ae8fb762ad26a",
+        "unrestricted_cohort_4": "CANSYM_6ae8fb762ad26a",
+        "research_only_cohort_1": "CANSYM_6ae8fb762ad26a",
+        "research_only_cohort_4": "CANSYM_6ae8fb762ad26a"
+      }
+    },
+    "E_20": {
+      "ddxplus_evidence_id": "E_20",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b4789cc8283291",
+        "CANSYM_47dc384dfcf4b1"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_47dc384dfcf4b1",
+        "unrestricted_cohort_4": "CANSYM_47dc384dfcf4b1",
+        "research_only_cohort_1": "CANSYM_47dc384dfcf4b1",
+        "research_only_cohort_4": "CANSYM_47dc384dfcf4b1"
+      }
+    },
+    "E_21": {
+      "ddxplus_evidence_id": "E_21",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_c0f78e5b22974c",
+        "CANSYM_48b49e3a9e91c2"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_48b49e3a9e91c2",
+        "unrestricted_cohort_4": "CANSYM_48b49e3a9e91c2",
+        "research_only_cohort_1": "CANSYM_48b49e3a9e91c2",
+        "research_only_cohort_4": "CANSYM_48b49e3a9e91c2"
+      }
+    },
+    "E_22": {
+      "ddxplus_evidence_id": "E_22",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_349da4169c797a",
+        "CANSYM_17e0296768c0c0"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_17e0296768c0c0",
+        "unrestricted_cohort_4": "CANSYM_17e0296768c0c0",
+        "research_only_cohort_1": "CANSYM_17e0296768c0c0",
+        "research_only_cohort_4": "CANSYM_17e0296768c0c0"
+      }
+    },
+    "E_23": {
+      "ddxplus_evidence_id": "E_23",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_3c78093c1a0b76",
+        "CANSYM_83af3553d8ab79"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_83af3553d8ab79",
+        "unrestricted_cohort_4": "CANSYM_83af3553d8ab79",
+        "research_only_cohort_1": "CANSYM_83af3553d8ab79",
+        "research_only_cohort_4": "CANSYM_83af3553d8ab79"
+      }
+    },
+    "E_24": {
+      "ddxplus_evidence_id": "E_24",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_96d716d5f114f3",
+        "CANSYM_7a9d0fdbd22d35"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_7a9d0fdbd22d35",
+        "unrestricted_cohort_4": "CANSYM_7a9d0fdbd22d35",
+        "research_only_cohort_1": "CANSYM_7a9d0fdbd22d35",
+        "research_only_cohort_4": "CANSYM_7a9d0fdbd22d35"
+      }
+    },
+    "E_25": {
+      "ddxplus_evidence_id": "E_25",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_60d51d09870e24",
+        "CANSYM_43106b3eb9c983"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_43106b3eb9c983",
+        "unrestricted_cohort_4": "CANSYM_43106b3eb9c983",
+        "research_only_cohort_1": "CANSYM_43106b3eb9c983",
+        "research_only_cohort_4": "CANSYM_43106b3eb9c983"
+      }
+    },
+    "E_26": {
+      "ddxplus_evidence_id": "E_26",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_79fb947bcf37cb",
+        "CANSYM_3fd7ed4de8b2e8"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_3fd7ed4de8b2e8",
+        "unrestricted_cohort_4": "CANSYM_3fd7ed4de8b2e8",
+        "research_only_cohort_1": "CANSYM_3fd7ed4de8b2e8",
+        "research_only_cohort_4": "CANSYM_3fd7ed4de8b2e8"
+      }
+    },
+    "E_27": {
+      "ddxplus_evidence_id": "E_27",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_33280b4ca9c5a2",
+        "CANSYM_32f97b97e5ed9a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_32f97b97e5ed9a",
+        "unrestricted_cohort_4": "CANSYM_32f97b97e5ed9a",
+        "research_only_cohort_1": "CANSYM_32f97b97e5ed9a",
+        "research_only_cohort_4": "CANSYM_32f97b97e5ed9a"
+      }
+    },
+    "E_28": {
+      "ddxplus_evidence_id": "E_28",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b6fbb559c62619",
+        "CANSYM_a4b9f4bc101141"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a4b9f4bc101141",
+        "unrestricted_cohort_4": "CANSYM_a4b9f4bc101141",
+        "research_only_cohort_1": "CANSYM_a4b9f4bc101141",
+        "research_only_cohort_4": "CANSYM_a4b9f4bc101141"
+      }
+    },
+    "E_29": {
+      "ddxplus_evidence_id": "E_29",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_3f53b8e1575e05",
+        "CANSYM_fa048c76e2379d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_fa048c76e2379d",
+        "unrestricted_cohort_4": "CANSYM_fa048c76e2379d",
+        "research_only_cohort_1": "CANSYM_fa048c76e2379d",
+        "research_only_cohort_4": "CANSYM_fa048c76e2379d"
+      }
+    },
+    "E_30": {
+      "ddxplus_evidence_id": "E_30",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_c821d579c29f51",
+        "CANSYM_30203c0b3bae7d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_30203c0b3bae7d",
+        "unrestricted_cohort_4": "CANSYM_30203c0b3bae7d",
+        "research_only_cohort_1": "CANSYM_30203c0b3bae7d",
+        "research_only_cohort_4": "CANSYM_30203c0b3bae7d"
+      }
+    },
+    "E_31": {
+      "ddxplus_evidence_id": "E_31",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_aacf440c30be61",
+        "CANSYM_81dd540d8ab4a6"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_81dd540d8ab4a6",
+        "unrestricted_cohort_4": "CANSYM_81dd540d8ab4a6",
+        "research_only_cohort_1": "CANSYM_81dd540d8ab4a6",
+        "research_only_cohort_4": "CANSYM_81dd540d8ab4a6"
+      }
+    },
+    "E_32": {
+      "ddxplus_evidence_id": "E_32",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6426ddd11c0f78",
+        "CANSYM_21ca3e410ad484"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_21ca3e410ad484",
+        "unrestricted_cohort_4": "CANSYM_21ca3e410ad484",
+        "research_only_cohort_1": "CANSYM_21ca3e410ad484",
+        "research_only_cohort_4": "CANSYM_21ca3e410ad484"
+      }
+    },
+    "E_33": {
+      "ddxplus_evidence_id": "E_33",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_59c9174d892dc8",
+        "CANSYM_fb9c5dc3276d24"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_fb9c5dc3276d24",
+        "unrestricted_cohort_4": "CANSYM_fb9c5dc3276d24",
+        "research_only_cohort_1": "CANSYM_fb9c5dc3276d24",
+        "research_only_cohort_4": "CANSYM_fb9c5dc3276d24"
+      }
+    },
+    "E_34": {
+      "ddxplus_evidence_id": "E_34",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_3740b2d614cb84",
+        "CANSYM_8f3d39a8c23249"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_8f3d39a8c23249",
+        "unrestricted_cohort_4": "CANSYM_8f3d39a8c23249",
+        "research_only_cohort_1": "CANSYM_8f3d39a8c23249",
+        "research_only_cohort_4": "CANSYM_8f3d39a8c23249"
+      }
+    },
+    "E_35": {
+      "ddxplus_evidence_id": "E_35",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_d8abb4431ce7ab",
+        "CANSYM_728dc3e536750d"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_37": {
+      "ddxplus_evidence_id": "E_37",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cdb011ba626d78",
+        "CANSYM_2ca7d371c5cefc"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_2ca7d371c5cefc",
+        "unrestricted_cohort_4": "CANSYM_2ca7d371c5cefc",
+        "research_only_cohort_1": "CANSYM_2ca7d371c5cefc",
+        "research_only_cohort_4": "CANSYM_2ca7d371c5cefc"
+      }
+    },
+    "E_38": {
+      "ddxplus_evidence_id": "E_38",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_d0db07c5bfe320",
+        "CANSYM_cfaac239a7c45d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_cfaac239a7c45d",
+        "unrestricted_cohort_4": "CANSYM_cfaac239a7c45d",
+        "research_only_cohort_1": "CANSYM_cfaac239a7c45d",
+        "research_only_cohort_4": "CANSYM_cfaac239a7c45d"
+      }
+    },
+    "E_39": {
+      "ddxplus_evidence_id": "E_39",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4d902e084a4c01",
+        "CANSYM_5ddd50918cb98d",
+        "CANSYM_12aac99f8c7d3e",
+        "CANSYM_40d877b1a604d2"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_12aac99f8c7d3e",
+        "unrestricted_cohort_4": "CANSYM_12aac99f8c7d3e",
+        "research_only_cohort_1": "CANSYM_12aac99f8c7d3e",
+        "research_only_cohort_4": "CANSYM_12aac99f8c7d3e"
+      }
+    },
+    "E_40": {
+      "ddxplus_evidence_id": "E_40",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_f53f3ad028354e",
+        "CANSYM_2d946149b86284"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_41": {
+      "ddxplus_evidence_id": "E_41",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5570e55dc29f1d",
+        "CANSYM_7c82c7614b2438"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_42": {
+      "ddxplus_evidence_id": "E_42",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_efe96e788e35ff",
+        "CANSYM_c37d1b4c06fcbf"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_c37d1b4c06fcbf",
+        "unrestricted_cohort_4": "CANSYM_c37d1b4c06fcbf",
+        "research_only_cohort_1": "CANSYM_c37d1b4c06fcbf",
+        "research_only_cohort_4": "CANSYM_c37d1b4c06fcbf"
+      }
+    },
+    "E_43": {
+      "ddxplus_evidence_id": "E_43",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_04c1d572569e1f",
+        "CANSYM_4d87e16d84756a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_4d87e16d84756a",
+        "unrestricted_cohort_4": "CANSYM_4d87e16d84756a",
+        "research_only_cohort_1": "CANSYM_4d87e16d84756a",
+        "research_only_cohort_4": "CANSYM_4d87e16d84756a"
+      }
+    },
+    "E_44": {
+      "ddxplus_evidence_id": "E_44",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_f8bcec4048cb8b",
+        "CANSYM_c857311f68935e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_c857311f68935e",
+        "unrestricted_cohort_4": "CANSYM_c857311f68935e",
+        "research_only_cohort_1": "CANSYM_c857311f68935e",
+        "research_only_cohort_4": "CANSYM_c857311f68935e"
+      }
+    },
+    "E_45": {
+      "ddxplus_evidence_id": "E_45",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_896e20c2da3547",
+        "CANSYM_dab4ec168e92cc"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_dab4ec168e92cc",
+        "unrestricted_cohort_4": "CANSYM_dab4ec168e92cc",
+        "research_only_cohort_1": "CANSYM_dab4ec168e92cc",
+        "research_only_cohort_4": "CANSYM_dab4ec168e92cc"
+      }
+    },
+    "E_46": {
+      "ddxplus_evidence_id": "E_46",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b0977234bdc7b0",
+        "CANSYM_50fac5cf3c1113"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_50fac5cf3c1113",
+        "unrestricted_cohort_4": "CANSYM_50fac5cf3c1113",
+        "research_only_cohort_1": "CANSYM_50fac5cf3c1113",
+        "research_only_cohort_4": "CANSYM_50fac5cf3c1113"
+      }
+    },
+    "E_47": {
+      "ddxplus_evidence_id": "E_47",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_1821811d3487c5",
+        "CANSYM_689453a66c0389"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_689453a66c0389",
+        "unrestricted_cohort_4": "CANSYM_689453a66c0389",
+        "research_only_cohort_1": "CANSYM_689453a66c0389",
+        "research_only_cohort_4": "CANSYM_689453a66c0389"
+      }
+    },
+    "E_48": {
+      "ddxplus_evidence_id": "E_48",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_3907449e1d3975",
+        "CANSYM_72e6fdfce1414f"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_49": {
+      "ddxplus_evidence_id": "E_49",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_61e737bb8e2613",
+        "CANSYM_ec4a1413af249a"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_50": {
+      "ddxplus_evidence_id": "E_50",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_dd44a774b23e1f",
+        "CANSYM_4a89543372a06e",
+        "CANSYM_41be32ba605cc0"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_41be32ba605cc0",
+        "unrestricted_cohort_4": "CANSYM_4a89543372a06e",
+        "research_only_cohort_1": "CANSYM_4a89543372a06e",
+        "research_only_cohort_4": "CANSYM_4a89543372a06e"
+      }
+    },
+    "E_51": {
+      "ddxplus_evidence_id": "E_51",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_f221bd46e90b4f",
+        "CANSYM_d69b27c8e8d71d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d69b27c8e8d71d",
+        "unrestricted_cohort_4": "CANSYM_d69b27c8e8d71d",
+        "research_only_cohort_1": "CANSYM_d69b27c8e8d71d",
+        "research_only_cohort_4": "CANSYM_d69b27c8e8d71d"
+      }
+    },
+    "E_52": {
+      "ddxplus_evidence_id": "E_52",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a2108b6ed043d1",
+        "CANSYM_6e1430ba5f6b4e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_6e1430ba5f6b4e",
+        "unrestricted_cohort_4": "CANSYM_6e1430ba5f6b4e",
+        "research_only_cohort_1": "CANSYM_6e1430ba5f6b4e",
+        "research_only_cohort_4": "CANSYM_6e1430ba5f6b4e"
+      }
+    },
+    "E_53": {
+      "ddxplus_evidence_id": "E_53",
+      "bridge_classification": "AMBIGUOUS",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_2c4d318d2b741c",
+        "CANSYM_24906b0e850206",
+        "CANSYM_a723a7439e10c4"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_54": {
+      "ddxplus_evidence_id": "E_54",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_53",
+      "candidate_canonical_ids": [
+        "CANSYM_8484ccc43bd226",
+        "CANSYM_ee4313aa235b45"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ee4313aa235b45",
+        "unrestricted_cohort_4": "CANSYM_ee4313aa235b45",
+        "research_only_cohort_1": "CANSYM_ee4313aa235b45",
+        "research_only_cohort_4": "CANSYM_ee4313aa235b45"
+      }
+    },
+    "E_55": {
+      "ddxplus_evidence_id": "E_55",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_53",
+      "candidate_canonical_ids": [
+        "CANSYM_40f05f1673e49b",
+        "CANSYM_6d1d9257030c59",
+        "CANSYM_f019f7c1669385",
+        "CANSYM_d70f306946e116"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_6d1d9257030c59",
+        "unrestricted_cohort_4": "CANSYM_6d1d9257030c59",
+        "research_only_cohort_1": "CANSYM_6d1d9257030c59",
+        "research_only_cohort_4": "CANSYM_6d1d9257030c59"
+      }
+    },
+    "E_56": {
+      "ddxplus_evidence_id": "E_56",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_53",
+      "candidate_canonical_ids": [
+        "CANSYM_c6577a52f27461",
+        "CANSYM_5abf1adf3869ca"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_5abf1adf3869ca",
+        "unrestricted_cohort_4": "CANSYM_5abf1adf3869ca",
+        "research_only_cohort_1": "CANSYM_5abf1adf3869ca",
+        "research_only_cohort_4": "CANSYM_5abf1adf3869ca"
+      }
+    },
+    "E_57": {
+      "ddxplus_evidence_id": "E_57",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_53",
+      "candidate_canonical_ids": [
+        "CANSYM_ced049af55e9b8",
+        "CANSYM_0ca6d649e958d3"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_0ca6d649e958d3",
+        "unrestricted_cohort_4": "CANSYM_0ca6d649e958d3",
+        "research_only_cohort_1": "CANSYM_0ca6d649e958d3",
+        "research_only_cohort_4": "CANSYM_0ca6d649e958d3"
+      }
+    },
+    "E_58": {
+      "ddxplus_evidence_id": "E_58",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_53",
+      "candidate_canonical_ids": [
+        "CANSYM_5add1d7d5fefa0",
+        "CANSYM_cfd57226caa917"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_cfd57226caa917",
+        "unrestricted_cohort_4": "CANSYM_cfd57226caa917",
+        "research_only_cohort_1": "CANSYM_cfd57226caa917",
+        "research_only_cohort_4": "CANSYM_cfd57226caa917"
+      }
+    },
+    "E_59": {
+      "ddxplus_evidence_id": "E_59",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_53",
+      "candidate_canonical_ids": [
+        "CANSYM_44dda93326afe1",
+        "CANSYM_47dbd019af19c4"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_47dbd019af19c4",
+        "unrestricted_cohort_4": "CANSYM_47dbd019af19c4",
+        "research_only_cohort_1": "CANSYM_47dbd019af19c4",
+        "research_only_cohort_4": "CANSYM_47dbd019af19c4"
+      }
+    },
+    "E_60": {
+      "ddxplus_evidence_id": "E_60",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cc650e7bb491fa",
+        "CANSYM_86944e02813aa0"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_61": {
+      "ddxplus_evidence_id": "E_61",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_51d59b3ce96e36",
+        "CANSYM_30ab76147ea2ea"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_62": {
+      "ddxplus_evidence_id": "E_62",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a3c7a201860d7c",
+        "CANSYM_b1a283a616c833"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_63": {
+      "ddxplus_evidence_id": "E_63",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_e6133d4042d278",
+        "CANSYM_7cca9ba98490ad"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_7cca9ba98490ad",
+        "unrestricted_cohort_4": "CANSYM_7cca9ba98490ad",
+        "research_only_cohort_1": "CANSYM_7cca9ba98490ad",
+        "research_only_cohort_4": "CANSYM_7cca9ba98490ad"
+      }
+    },
+    "E_64": {
+      "ddxplus_evidence_id": "E_64",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_3ba87eb92e4c9b",
+        "CANSYM_300309526a0dc9"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_300309526a0dc9",
+        "unrestricted_cohort_4": "CANSYM_300309526a0dc9",
+        "research_only_cohort_1": "CANSYM_300309526a0dc9",
+        "research_only_cohort_4": "CANSYM_300309526a0dc9"
+      }
+    },
+    "E_65": {
+      "ddxplus_evidence_id": "E_65",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_3b680408ecb1c4",
+        "CANSYM_1620860f100f79"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_1620860f100f79",
+        "unrestricted_cohort_4": "CANSYM_1620860f100f79",
+        "research_only_cohort_1": "CANSYM_1620860f100f79",
+        "research_only_cohort_4": "CANSYM_1620860f100f79"
+      }
+    },
+    "E_66": {
+      "ddxplus_evidence_id": "E_66",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_115abd244f0812",
+        "CANSYM_a25c37644e2540",
+        "CANSYM_dd5b8f1f25d628"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a25c37644e2540",
+        "unrestricted_cohort_4": "CANSYM_a25c37644e2540",
+        "research_only_cohort_1": "CANSYM_a25c37644e2540",
+        "research_only_cohort_4": "CANSYM_a25c37644e2540"
+      }
+    },
+    "E_67": {
+      "ddxplus_evidence_id": "E_67",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_3ce839a58cf204",
+        "CANSYM_44bafe938b1dc3"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_44bafe938b1dc3",
+        "unrestricted_cohort_4": "CANSYM_44bafe938b1dc3",
+        "research_only_cohort_1": "CANSYM_44bafe938b1dc3",
+        "research_only_cohort_4": "CANSYM_44bafe938b1dc3"
+      }
+    },
+    "E_69": {
+      "ddxplus_evidence_id": "E_69",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cf2c3ec4802279",
+        "CANSYM_ffb2614b6b9e13"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ffb2614b6b9e13",
+        "unrestricted_cohort_4": "CANSYM_ffb2614b6b9e13",
+        "research_only_cohort_1": "CANSYM_ffb2614b6b9e13",
+        "research_only_cohort_4": "CANSYM_ffb2614b6b9e13"
+      }
+    },
+    "E_70": {
+      "ddxplus_evidence_id": "E_70",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_f1726622d84d9f",
+        "CANSYM_6ed35c5658ee62"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_6ed35c5658ee62",
+        "unrestricted_cohort_4": "CANSYM_6ed35c5658ee62",
+        "research_only_cohort_1": "CANSYM_6ed35c5658ee62",
+        "research_only_cohort_4": "CANSYM_6ed35c5658ee62"
+      }
+    },
+    "E_71": {
+      "ddxplus_evidence_id": "E_71",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b8d0d32d3e2b6a",
+        "CANSYM_2ed01fefc3d73c"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_72": {
+      "ddxplus_evidence_id": "E_72",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_797240b3a88cde",
+        "CANSYM_7e9c32f25ea6b6"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_7e9c32f25ea6b6",
+        "unrestricted_cohort_4": "CANSYM_7e9c32f25ea6b6",
+        "research_only_cohort_1": "CANSYM_7e9c32f25ea6b6",
+        "research_only_cohort_4": "CANSYM_7e9c32f25ea6b6"
+      }
+    },
+    "E_73": {
+      "ddxplus_evidence_id": "E_73",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_beeb15f559b3b4",
+        "CANSYM_b4225b3c165f06"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_74": {
+      "ddxplus_evidence_id": "E_74",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0d4c2f40b51ed9",
+        "CANSYM_3874f9de5af7ee"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_3874f9de5af7ee",
+        "unrestricted_cohort_4": "CANSYM_3874f9de5af7ee",
+        "research_only_cohort_1": "CANSYM_3874f9de5af7ee",
+        "research_only_cohort_4": "CANSYM_3874f9de5af7ee"
+      }
+    },
+    "E_75": {
+      "ddxplus_evidence_id": "E_75",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_222b77d84553df",
+        "CANSYM_a4efa12e4617ae"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a4efa12e4617ae",
+        "unrestricted_cohort_4": "CANSYM_a4efa12e4617ae",
+        "research_only_cohort_1": "CANSYM_a4efa12e4617ae",
+        "research_only_cohort_4": "CANSYM_a4efa12e4617ae"
+      }
+    },
+    "E_76": {
+      "ddxplus_evidence_id": "E_76",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_bbab8067dfeaae",
+        "CANSYM_a82556eb1b4254"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a82556eb1b4254",
+        "unrestricted_cohort_4": "CANSYM_a82556eb1b4254",
+        "research_only_cohort_1": "CANSYM_a82556eb1b4254",
+        "research_only_cohort_4": "CANSYM_a82556eb1b4254"
+      }
+    },
+    "E_77": {
+      "ddxplus_evidence_id": "E_77",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5710aba1d2396d",
+        "CANSYM_03c57c46da665a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_03c57c46da665a",
+        "unrestricted_cohort_4": "CANSYM_03c57c46da665a",
+        "research_only_cohort_1": "CANSYM_03c57c46da665a",
+        "research_only_cohort_4": "CANSYM_03c57c46da665a"
+      }
+    },
+    "E_78": {
+      "ddxplus_evidence_id": "E_78",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_19cb89d0c24ff5",
+        "CANSYM_a5a1b7095321c8",
+        "CANSYM_8c5a03117e8abb"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a5a1b7095321c8",
+        "unrestricted_cohort_4": "CANSYM_a5a1b7095321c8",
+        "research_only_cohort_1": "CANSYM_a5a1b7095321c8",
+        "research_only_cohort_4": "CANSYM_a5a1b7095321c8"
+      }
+    },
+    "E_79": {
+      "ddxplus_evidence_id": "E_79",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_afd5ceb4ada46b",
+        "CANSYM_5fa0e6a69118f5",
+        "CANSYM_f5adecb65d7c8b"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_5fa0e6a69118f5",
+        "unrestricted_cohort_4": "CANSYM_5fa0e6a69118f5",
+        "research_only_cohort_1": "CANSYM_5fa0e6a69118f5",
+        "research_only_cohort_4": "CANSYM_5fa0e6a69118f5"
+      }
+    },
+    "E_80": {
+      "ddxplus_evidence_id": "E_80",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_10b3ecbcf23669",
+        "CANSYM_10075a90f30add"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_10075a90f30add",
+        "unrestricted_cohort_4": "CANSYM_10075a90f30add",
+        "research_only_cohort_1": "CANSYM_10075a90f30add",
+        "research_only_cohort_4": "CANSYM_10075a90f30add"
+      }
+    },
+    "E_81": {
+      "ddxplus_evidence_id": "E_81",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0a63000464fd87",
+        "CANSYM_74498aa974cbdb"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_74498aa974cbdb",
+        "unrestricted_cohort_4": "CANSYM_74498aa974cbdb",
+        "research_only_cohort_1": "CANSYM_74498aa974cbdb",
+        "research_only_cohort_4": "CANSYM_74498aa974cbdb"
+      }
+    },
+    "E_82": {
+      "ddxplus_evidence_id": "E_82",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_029c88c8053aad",
+        "CANSYM_b13e9ee20bae47"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b13e9ee20bae47",
+        "unrestricted_cohort_4": "CANSYM_b13e9ee20bae47",
+        "research_only_cohort_1": "CANSYM_b13e9ee20bae47",
+        "research_only_cohort_4": "CANSYM_b13e9ee20bae47"
+      }
+    },
+    "E_83": {
+      "ddxplus_evidence_id": "E_83",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4b517084cf455d",
+        "CANSYM_b2be4a239cd614"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b2be4a239cd614",
+        "unrestricted_cohort_4": "CANSYM_b2be4a239cd614",
+        "research_only_cohort_1": "CANSYM_b2be4a239cd614",
+        "research_only_cohort_4": "CANSYM_b2be4a239cd614"
+      }
+    },
+    "E_84": {
+      "ddxplus_evidence_id": "E_84",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_fd3c567b6654c5",
+        "CANSYM_2615e7ab3c23fc"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_2615e7ab3c23fc",
+        "unrestricted_cohort_4": "CANSYM_2615e7ab3c23fc",
+        "research_only_cohort_1": "CANSYM_2615e7ab3c23fc",
+        "research_only_cohort_4": "CANSYM_2615e7ab3c23fc"
+      }
+    },
+    "E_86": {
+      "ddxplus_evidence_id": "E_86",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0171a111444fb5",
+        "CANSYM_245af9239ca9da"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_245af9239ca9da",
+        "unrestricted_cohort_4": "CANSYM_245af9239ca9da",
+        "research_only_cohort_1": "CANSYM_245af9239ca9da",
+        "research_only_cohort_4": "CANSYM_245af9239ca9da"
+      }
+    },
+    "E_87": {
+      "ddxplus_evidence_id": "E_87",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b4a4d1623130cd",
+        "CANSYM_0715aeac778e3a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_0715aeac778e3a",
+        "unrestricted_cohort_4": "CANSYM_0715aeac778e3a",
+        "research_only_cohort_1": "CANSYM_0715aeac778e3a",
+        "research_only_cohort_4": "CANSYM_0715aeac778e3a"
+      }
+    },
+    "E_88": {
+      "ddxplus_evidence_id": "E_88",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_d6a91e048e14df",
+        "CANSYM_7df92f191d677f",
+        "CANSYM_f3a1f4a0e520ab"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_7df92f191d677f",
+        "unrestricted_cohort_4": "CANSYM_7df92f191d677f",
+        "research_only_cohort_1": "CANSYM_7df92f191d677f",
+        "research_only_cohort_4": "CANSYM_7df92f191d677f"
+      }
+    },
+    "E_89": {
+      "ddxplus_evidence_id": "E_89",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_1c22cd60831189",
+        "CANSYM_3d8e6ee4e9267a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_3d8e6ee4e9267a",
+        "unrestricted_cohort_4": "CANSYM_3d8e6ee4e9267a",
+        "research_only_cohort_1": "CANSYM_3d8e6ee4e9267a",
+        "research_only_cohort_4": "CANSYM_3d8e6ee4e9267a"
+      }
+    },
+    "E_90": {
+      "ddxplus_evidence_id": "E_90",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_2ab2a77b1c2483",
+        "CANSYM_246f694e8303b6"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_246f694e8303b6",
+        "unrestricted_cohort_4": "CANSYM_246f694e8303b6",
+        "research_only_cohort_1": "CANSYM_246f694e8303b6",
+        "research_only_cohort_4": "CANSYM_246f694e8303b6"
+      }
+    },
+    "E_91": {
+      "ddxplus_evidence_id": "E_91",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_70fc6e36997b9b",
+        "CANSYM_2df9b4256c8039",
+        "CANSYM_ba3e829ce45d28"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_2df9b4256c8039",
+        "unrestricted_cohort_4": "CANSYM_2df9b4256c8039",
+        "research_only_cohort_1": "CANSYM_2df9b4256c8039",
+        "research_only_cohort_4": "CANSYM_2df9b4256c8039"
+      }
+    },
+    "E_92": {
+      "ddxplus_evidence_id": "E_92",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_503a83485b4178",
+        "CANSYM_c09940d46baa45",
+        "CANSYM_9d5227177f7df1",
+        "CANSYM_9f00ad08381628"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_9d5227177f7df1",
+        "unrestricted_cohort_4": "CANSYM_9d5227177f7df1",
+        "research_only_cohort_1": "CANSYM_9d5227177f7df1",
+        "research_only_cohort_4": "CANSYM_9d5227177f7df1"
+      }
+    },
+    "E_93": {
+      "ddxplus_evidence_id": "E_93",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_8c8a30078fa07a",
+        "CANSYM_58d0721134b042"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_58d0721134b042",
+        "unrestricted_cohort_4": "CANSYM_58d0721134b042",
+        "research_only_cohort_1": "CANSYM_58d0721134b042",
+        "research_only_cohort_4": "CANSYM_58d0721134b042"
+      }
+    },
+    "E_94": {
+      "ddxplus_evidence_id": "E_94",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_ed50d1e3dde564",
+        "CANSYM_a7fe3e1e58821f"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a7fe3e1e58821f",
+        "unrestricted_cohort_4": "CANSYM_a7fe3e1e58821f",
+        "research_only_cohort_1": "CANSYM_a7fe3e1e58821f",
+        "research_only_cohort_4": "CANSYM_a7fe3e1e58821f"
+      }
+    },
+    "E_95": {
+      "ddxplus_evidence_id": "E_95",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5c48d1edc5b7d0",
+        "CANSYM_399b2dc91b8998"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_399b2dc91b8998",
+        "unrestricted_cohort_4": "CANSYM_399b2dc91b8998",
+        "research_only_cohort_1": "CANSYM_399b2dc91b8998",
+        "research_only_cohort_4": "CANSYM_399b2dc91b8998"
+      }
+    },
+    "E_96": {
+      "ddxplus_evidence_id": "E_96",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_76893fc7b4da26",
+        "CANSYM_28fb7da01f4a96"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_28fb7da01f4a96",
+        "unrestricted_cohort_4": "CANSYM_28fb7da01f4a96",
+        "research_only_cohort_1": "CANSYM_28fb7da01f4a96",
+        "research_only_cohort_4": "CANSYM_28fb7da01f4a96"
+      }
+    },
+    "E_97": {
+      "ddxplus_evidence_id": "E_97",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_dacdf1858afab6",
+        "CANSYM_f73c64d6ae4759"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_f73c64d6ae4759",
+        "unrestricted_cohort_4": "CANSYM_f73c64d6ae4759",
+        "research_only_cohort_1": "CANSYM_f73c64d6ae4759",
+        "research_only_cohort_4": "CANSYM_f73c64d6ae4759"
+      }
+    },
+    "E_98": {
+      "ddxplus_evidence_id": "E_98",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4a2a02fbe57472",
+        "CANSYM_57c627d9745656"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_57c627d9745656",
+        "unrestricted_cohort_4": "CANSYM_57c627d9745656",
+        "research_only_cohort_1": "CANSYM_57c627d9745656",
+        "research_only_cohort_4": "CANSYM_57c627d9745656"
+      }
+    },
+    "E_99": {
+      "ddxplus_evidence_id": "E_99",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_add33f02fbae43",
+        "CANSYM_0eb520a6c9846a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_0eb520a6c9846a",
+        "unrestricted_cohort_4": "CANSYM_0eb520a6c9846a",
+        "research_only_cohort_1": "CANSYM_0eb520a6c9846a",
+        "research_only_cohort_4": "CANSYM_0eb520a6c9846a"
+      }
+    },
+    "E_100": {
+      "ddxplus_evidence_id": "E_100",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_22bf436f33d592",
+        "CANSYM_0dcf11727a4b76"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_0dcf11727a4b76",
+        "unrestricted_cohort_4": "CANSYM_0dcf11727a4b76",
+        "research_only_cohort_1": "CANSYM_0dcf11727a4b76",
+        "research_only_cohort_4": "CANSYM_0dcf11727a4b76"
+      }
+    },
+    "E_101": {
+      "ddxplus_evidence_id": "E_101",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_67c72b2fd621fc",
+        "CANSYM_c104e45567cd40"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_c104e45567cd40",
+        "unrestricted_cohort_4": "CANSYM_c104e45567cd40",
+        "research_only_cohort_1": "CANSYM_c104e45567cd40",
+        "research_only_cohort_4": "CANSYM_c104e45567cd40"
+      }
+    },
+    "E_102": {
+      "ddxplus_evidence_id": "E_102",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7c25e5cfad2be5",
+        "CANSYM_ce112056d365f1"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ce112056d365f1",
+        "unrestricted_cohort_4": "CANSYM_ce112056d365f1",
+        "research_only_cohort_1": "CANSYM_ce112056d365f1",
+        "research_only_cohort_4": "CANSYM_ce112056d365f1"
+      }
+    },
+    "E_103": {
+      "ddxplus_evidence_id": "E_103",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_d70db28fdcd02c",
+        "CANSYM_79a78df21a9fdf"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_79a78df21a9fdf",
+        "unrestricted_cohort_4": "CANSYM_79a78df21a9fdf",
+        "research_only_cohort_1": "CANSYM_79a78df21a9fdf",
+        "research_only_cohort_4": "CANSYM_79a78df21a9fdf"
+      }
+    },
+    "E_104": {
+      "ddxplus_evidence_id": "E_104",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4272798cd3c3df",
+        "CANSYM_cc5cdbe39d354b"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_105": {
+      "ddxplus_evidence_id": "E_105",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cac9e3879e9561",
+        "CANSYM_d903bdda7127f1"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d903bdda7127f1",
+        "unrestricted_cohort_4": "CANSYM_d903bdda7127f1",
+        "research_only_cohort_1": "CANSYM_d903bdda7127f1",
+        "research_only_cohort_4": "CANSYM_d903bdda7127f1"
+      }
+    },
+    "E_106": {
+      "ddxplus_evidence_id": "E_106",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a5a0d6fe1bdbab",
+        "CANSYM_338f1f1a9bc6cf"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_338f1f1a9bc6cf",
+        "unrestricted_cohort_4": "CANSYM_338f1f1a9bc6cf",
+        "research_only_cohort_1": "CANSYM_338f1f1a9bc6cf",
+        "research_only_cohort_4": "CANSYM_338f1f1a9bc6cf"
+      }
+    },
+    "E_107": {
+      "ddxplus_evidence_id": "E_107",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6b10f363580fd8",
+        "CANSYM_151e09748a24a4"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_151e09748a24a4",
+        "unrestricted_cohort_4": "CANSYM_151e09748a24a4",
+        "research_only_cohort_1": "CANSYM_151e09748a24a4",
+        "research_only_cohort_4": "CANSYM_151e09748a24a4"
+      }
+    },
+    "E_108": {
+      "ddxplus_evidence_id": "E_108",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4c2e545b2d1e01",
+        "CANSYM_6baa9e3642908e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_6baa9e3642908e",
+        "unrestricted_cohort_4": "CANSYM_6baa9e3642908e",
+        "research_only_cohort_1": "CANSYM_6baa9e3642908e",
+        "research_only_cohort_4": "CANSYM_6baa9e3642908e"
+      }
+    },
+    "E_109": {
+      "ddxplus_evidence_id": "E_109",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_652f5e70844b00",
+        "CANSYM_e75c0875c02fbd"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_e75c0875c02fbd",
+        "unrestricted_cohort_4": "CANSYM_e75c0875c02fbd",
+        "research_only_cohort_1": "CANSYM_e75c0875c02fbd",
+        "research_only_cohort_4": "CANSYM_e75c0875c02fbd"
+      }
+    },
+    "E_110": {
+      "ddxplus_evidence_id": "E_110",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a068a81445da84",
+        "CANSYM_05ddaefa87407b"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_05ddaefa87407b",
+        "unrestricted_cohort_4": "CANSYM_05ddaefa87407b",
+        "research_only_cohort_1": "CANSYM_05ddaefa87407b",
+        "research_only_cohort_4": "CANSYM_05ddaefa87407b"
+      }
+    },
+    "E_111": {
+      "ddxplus_evidence_id": "E_111",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a33ace576baf81",
+        "CANSYM_0ac4582dd04608"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_0ac4582dd04608",
+        "unrestricted_cohort_4": "CANSYM_0ac4582dd04608",
+        "research_only_cohort_1": "CANSYM_0ac4582dd04608",
+        "research_only_cohort_4": "CANSYM_0ac4582dd04608"
+      }
+    },
+    "E_112": {
+      "ddxplus_evidence_id": "E_112",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_9d315eccdb93c9",
+        "CANSYM_b42b9d5fe74940"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b42b9d5fe74940",
+        "unrestricted_cohort_4": "CANSYM_b42b9d5fe74940",
+        "research_only_cohort_1": "CANSYM_b42b9d5fe74940",
+        "research_only_cohort_4": "CANSYM_b42b9d5fe74940"
+      }
+    },
+    "E_113": {
+      "ddxplus_evidence_id": "E_113",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_8c2cf2ecdc67d9",
+        "CANSYM_41913c062aace2"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_41913c062aace2",
+        "unrestricted_cohort_4": "CANSYM_41913c062aace2",
+        "research_only_cohort_1": "CANSYM_41913c062aace2",
+        "research_only_cohort_4": "CANSYM_41913c062aace2"
+      }
+    },
+    "E_114": {
+      "ddxplus_evidence_id": "E_114",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_67d996ddab29e9"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_115": {
+      "ddxplus_evidence_id": "E_115",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b0021aad436c32",
+        "CANSYM_68ca7c6a27dd40"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_68ca7c6a27dd40",
+        "unrestricted_cohort_4": "CANSYM_68ca7c6a27dd40",
+        "research_only_cohort_1": "CANSYM_68ca7c6a27dd40",
+        "research_only_cohort_4": "CANSYM_68ca7c6a27dd40"
+      }
+    },
+    "E_116": {
+      "ddxplus_evidence_id": "E_116",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5ac9753a0154cf",
+        "CANSYM_59e0664468b9bd"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_59e0664468b9bd",
+        "unrestricted_cohort_4": "CANSYM_59e0664468b9bd",
+        "research_only_cohort_1": "CANSYM_59e0664468b9bd",
+        "research_only_cohort_4": "CANSYM_59e0664468b9bd"
+      }
+    },
+    "E_118": {
+      "ddxplus_evidence_id": "E_118",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_adc517f4916f3e",
+        "CANSYM_42b85da1f5486c"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_42b85da1f5486c",
+        "unrestricted_cohort_4": "CANSYM_42b85da1f5486c",
+        "research_only_cohort_1": "CANSYM_42b85da1f5486c",
+        "research_only_cohort_4": "CANSYM_42b85da1f5486c"
+      }
+    },
+    "E_119": {
+      "ddxplus_evidence_id": "E_119",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_55863600988c61",
+        "CANSYM_55b2d1c4a21fc7"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_55b2d1c4a21fc7",
+        "unrestricted_cohort_4": "CANSYM_55b2d1c4a21fc7",
+        "research_only_cohort_1": "CANSYM_55b2d1c4a21fc7",
+        "research_only_cohort_4": "CANSYM_55b2d1c4a21fc7"
+      }
+    },
+    "E_120": {
+      "ddxplus_evidence_id": "E_120",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a8b71dbfef589a",
+        "CANSYM_2ba202248c3e1f"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_2ba202248c3e1f",
+        "unrestricted_cohort_4": "CANSYM_2ba202248c3e1f",
+        "research_only_cohort_1": "CANSYM_2ba202248c3e1f",
+        "research_only_cohort_4": "CANSYM_2ba202248c3e1f"
+      }
+    },
+    "E_121": {
+      "ddxplus_evidence_id": "E_121",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_e2e30ea5b8af65",
+        "CANSYM_d39db95d027f16"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d39db95d027f16",
+        "unrestricted_cohort_4": "CANSYM_d39db95d027f16",
+        "research_only_cohort_1": "CANSYM_d39db95d027f16",
+        "research_only_cohort_4": "CANSYM_d39db95d027f16"
+      }
+    },
+    "E_123": {
+      "ddxplus_evidence_id": "E_123",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5be9a33abda153",
+        "CANSYM_99881f7929bc5e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_99881f7929bc5e",
+        "unrestricted_cohort_4": "CANSYM_99881f7929bc5e",
+        "research_only_cohort_1": "CANSYM_99881f7929bc5e",
+        "research_only_cohort_4": "CANSYM_99881f7929bc5e"
+      }
+    },
+    "E_124": {
+      "ddxplus_evidence_id": "E_124",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7cff564e4a17e9",
+        "CANSYM_445a794e0b9fa2"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_445a794e0b9fa2",
+        "unrestricted_cohort_4": "CANSYM_445a794e0b9fa2",
+        "research_only_cohort_1": "CANSYM_445a794e0b9fa2",
+        "research_only_cohort_4": "CANSYM_445a794e0b9fa2"
+      }
+    },
+    "E_125": {
+      "ddxplus_evidence_id": "E_125",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_29f505056b50f9",
+        "CANSYM_ee2f0ce307efea"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ee2f0ce307efea",
+        "unrestricted_cohort_4": "CANSYM_ee2f0ce307efea",
+        "research_only_cohort_1": "CANSYM_ee2f0ce307efea",
+        "research_only_cohort_4": "CANSYM_ee2f0ce307efea"
+      }
+    },
+    "E_126": {
+      "ddxplus_evidence_id": "E_126",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7f9c2949127bbc",
+        "CANSYM_6a822ad7ccdafb"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_127": {
+      "ddxplus_evidence_id": "E_127",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_1af4ccf387ac70",
+        "CANSYM_c0b45b6bc3f06d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_c0b45b6bc3f06d",
+        "unrestricted_cohort_4": "CANSYM_c0b45b6bc3f06d",
+        "research_only_cohort_1": "CANSYM_c0b45b6bc3f06d",
+        "research_only_cohort_4": "CANSYM_c0b45b6bc3f06d"
+      }
+    },
+    "E_128": {
+      "ddxplus_evidence_id": "E_128",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_77fec8277f64c6",
+        "CANSYM_cd880348ba562f"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_cd880348ba562f",
+        "unrestricted_cohort_4": "CANSYM_cd880348ba562f",
+        "research_only_cohort_1": "CANSYM_cd880348ba562f",
+        "research_only_cohort_4": "CANSYM_cd880348ba562f"
+      }
+    },
+    "E_129": {
+      "ddxplus_evidence_id": "E_129",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4d4b8ffb09e92e",
+        "CANSYM_d36c6bb12e5741",
+        "CANSYM_61fa1e2dc8ff7b"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d36c6bb12e5741",
+        "unrestricted_cohort_4": "CANSYM_d36c6bb12e5741",
+        "research_only_cohort_1": "CANSYM_d36c6bb12e5741",
+        "research_only_cohort_4": "CANSYM_d36c6bb12e5741"
+      }
+    },
+    "E_130": {
+      "ddxplus_evidence_id": "E_130",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_129",
+      "candidate_canonical_ids": [
+        "CANSYM_216ff9866370d6",
+        "CANSYM_9a456a81eb09d3"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_9a456a81eb09d3",
+        "unrestricted_cohort_4": "CANSYM_9a456a81eb09d3",
+        "research_only_cohort_1": "CANSYM_9a456a81eb09d3",
+        "research_only_cohort_4": "CANSYM_9a456a81eb09d3"
+      }
+    },
+    "E_131": {
+      "ddxplus_evidence_id": "E_131",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_129",
+      "candidate_canonical_ids": [
+        "CANSYM_e38832e8f516cf",
+        "CANSYM_a1f988593c3797"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a1f988593c3797",
+        "unrestricted_cohort_4": "CANSYM_a1f988593c3797",
+        "research_only_cohort_1": "CANSYM_a1f988593c3797",
+        "research_only_cohort_4": "CANSYM_a1f988593c3797"
+      }
+    },
+    "E_132": {
+      "ddxplus_evidence_id": "E_132",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_129",
+      "candidate_canonical_ids": [
+        "CANSYM_277bcaf5cea569",
+        "CANSYM_7ffe5bbd4b00a1"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_7ffe5bbd4b00a1",
+        "unrestricted_cohort_4": "CANSYM_7ffe5bbd4b00a1",
+        "research_only_cohort_1": "CANSYM_7ffe5bbd4b00a1",
+        "research_only_cohort_4": "CANSYM_7ffe5bbd4b00a1"
+      }
+    },
+    "E_133": {
+      "ddxplus_evidence_id": "E_133",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_129",
+      "candidate_canonical_ids": [
+        "CANSYM_5d3a026e128c3e",
+        "CANSYM_b063ecfe825f6e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b063ecfe825f6e",
+        "unrestricted_cohort_4": "CANSYM_b063ecfe825f6e",
+        "research_only_cohort_1": "CANSYM_b063ecfe825f6e",
+        "research_only_cohort_4": "CANSYM_b063ecfe825f6e"
+      }
+    },
+    "E_134": {
+      "ddxplus_evidence_id": "E_134",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_129",
+      "candidate_canonical_ids": [
+        "CANSYM_9fe04768f05118",
+        "CANSYM_d6d20c23c01686"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d6d20c23c01686",
+        "unrestricted_cohort_4": "CANSYM_d6d20c23c01686",
+        "research_only_cohort_1": "CANSYM_d6d20c23c01686",
+        "research_only_cohort_4": "CANSYM_d6d20c23c01686"
+      }
+    },
+    "E_135": {
+      "ddxplus_evidence_id": "E_135",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_129",
+      "candidate_canonical_ids": [
+        "CANSYM_0afb8697d8f3fe",
+        "CANSYM_04f9606666024e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_04f9606666024e",
+        "unrestricted_cohort_4": "CANSYM_04f9606666024e",
+        "research_only_cohort_1": "CANSYM_04f9606666024e",
+        "research_only_cohort_4": "CANSYM_04f9606666024e"
+      }
+    },
+    "E_136": {
+      "ddxplus_evidence_id": "E_136",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_129",
+      "candidate_canonical_ids": [
+        "CANSYM_1c60c98589abc3",
+        "CANSYM_d45ad9a856ebe5"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d45ad9a856ebe5",
+        "unrestricted_cohort_4": "CANSYM_d45ad9a856ebe5",
+        "research_only_cohort_1": "CANSYM_d45ad9a856ebe5",
+        "research_only_cohort_4": "CANSYM_d45ad9a856ebe5"
+      }
+    },
+    "E_137": {
+      "ddxplus_evidence_id": "E_137",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_00c43d0f2d5d40",
+        "CANSYM_89cdb2b14887b7"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_89cdb2b14887b7",
+        "unrestricted_cohort_4": "CANSYM_89cdb2b14887b7",
+        "research_only_cohort_1": "CANSYM_89cdb2b14887b7",
+        "research_only_cohort_4": "CANSYM_89cdb2b14887b7"
+      }
+    },
+    "E_138": {
+      "ddxplus_evidence_id": "E_138",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_06b538b08cc950",
+        "CANSYM_9dfa7620946965"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_9dfa7620946965",
+        "unrestricted_cohort_4": "CANSYM_9dfa7620946965",
+        "research_only_cohort_1": "CANSYM_9dfa7620946965",
+        "research_only_cohort_4": "CANSYM_9dfa7620946965"
+      }
+    },
+    "E_139": {
+      "ddxplus_evidence_id": "E_139",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6c2139aab14515",
+        "CANSYM_245a086b1e7b8f"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_245a086b1e7b8f",
+        "unrestricted_cohort_4": "CANSYM_245a086b1e7b8f",
+        "research_only_cohort_1": "CANSYM_245a086b1e7b8f",
+        "research_only_cohort_4": "CANSYM_245a086b1e7b8f"
+      }
+    },
+    "E_140": {
+      "ddxplus_evidence_id": "E_140",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7b3dbf441ef22c",
+        "CANSYM_7dc238a1b902b3",
+        "CANSYM_9349933e4a1c69"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_7dc238a1b902b3",
+        "unrestricted_cohort_4": "CANSYM_7dc238a1b902b3",
+        "research_only_cohort_1": "CANSYM_7dc238a1b902b3",
+        "research_only_cohort_4": "CANSYM_7dc238a1b902b3"
+      }
+    },
+    "E_141": {
+      "ddxplus_evidence_id": "E_141",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_2ef0e1dade9d6c",
+        "CANSYM_38ed0fb18833ca"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_38ed0fb18833ca",
+        "unrestricted_cohort_4": "CANSYM_38ed0fb18833ca",
+        "research_only_cohort_1": "CANSYM_38ed0fb18833ca",
+        "research_only_cohort_4": "CANSYM_38ed0fb18833ca"
+      }
+    },
+    "E_142": {
+      "ddxplus_evidence_id": "E_142",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_d2d3ea86262c4a",
+        "CANSYM_b3a02d86ad22e7"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b3a02d86ad22e7",
+        "unrestricted_cohort_4": "CANSYM_b3a02d86ad22e7",
+        "research_only_cohort_1": "CANSYM_b3a02d86ad22e7",
+        "research_only_cohort_4": "CANSYM_b3a02d86ad22e7"
+      }
+    },
+    "E_143": {
+      "ddxplus_evidence_id": "E_143",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_36423b3db58c29",
+        "CANSYM_dfbaa1f90b5f7a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_dfbaa1f90b5f7a",
+        "unrestricted_cohort_4": "CANSYM_dfbaa1f90b5f7a",
+        "research_only_cohort_1": "CANSYM_dfbaa1f90b5f7a",
+        "research_only_cohort_4": "CANSYM_dfbaa1f90b5f7a"
+      }
+    },
+    "E_144": {
+      "ddxplus_evidence_id": "E_144",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b80dbd467cd42a",
+        "CANSYM_658cab85f96c25",
+        "CANSYM_65d78f08bcfbe0"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_65d78f08bcfbe0",
+        "unrestricted_cohort_4": "CANSYM_658cab85f96c25",
+        "research_only_cohort_1": "CANSYM_658cab85f96c25",
+        "research_only_cohort_4": "CANSYM_658cab85f96c25"
+      }
+    },
+    "E_145": {
+      "ddxplus_evidence_id": "E_145",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0e70d850877493",
+        "CANSYM_d7b2a50a411858"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d7b2a50a411858",
+        "unrestricted_cohort_4": "CANSYM_d7b2a50a411858",
+        "research_only_cohort_1": "CANSYM_d7b2a50a411858",
+        "research_only_cohort_4": "CANSYM_d7b2a50a411858"
+      }
+    },
+    "E_146": {
+      "ddxplus_evidence_id": "E_146",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6fa7f8bc81f424",
+        "CANSYM_23ce47bfe2ef1a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_23ce47bfe2ef1a",
+        "unrestricted_cohort_4": "CANSYM_23ce47bfe2ef1a",
+        "research_only_cohort_1": "CANSYM_23ce47bfe2ef1a",
+        "research_only_cohort_4": "CANSYM_23ce47bfe2ef1a"
+      }
+    },
+    "E_147": {
+      "ddxplus_evidence_id": "E_147",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_32b3c13be54a1a",
+        "CANSYM_f008e9e7999f0a"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_148": {
+      "ddxplus_evidence_id": "E_148",
+      "bridge_classification": "AMBIGUOUS",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_9b1bc0dd94b7a9",
+        "CANSYM_159fc17dcce244",
+        "CANSYM_cc4d71eba3ec57",
+        "CANSYM_776a26c1a37bc2"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_149": {
+      "ddxplus_evidence_id": "E_149",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cbbe16ac4d8955",
+        "CANSYM_effc23dc4eb5c9"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_150": {
+      "ddxplus_evidence_id": "E_150",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_82b7314a90370a",
+        "CANSYM_98dd05146c79e3"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_98dd05146c79e3",
+        "unrestricted_cohort_4": "CANSYM_98dd05146c79e3",
+        "research_only_cohort_1": "CANSYM_98dd05146c79e3",
+        "research_only_cohort_4": "CANSYM_98dd05146c79e3"
+      }
+    },
+    "E_151": {
+      "ddxplus_evidence_id": "E_151",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_c49d09ad94a437",
+        "CANSYM_b2f8e7b4f78655",
+        "CANSYM_b12f6816f80a9d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b2f8e7b4f78655",
+        "unrestricted_cohort_4": "CANSYM_b2f8e7b4f78655",
+        "research_only_cohort_1": "CANSYM_b2f8e7b4f78655",
+        "research_only_cohort_4": "CANSYM_b2f8e7b4f78655"
+      }
+    },
+    "E_152": {
+      "ddxplus_evidence_id": "E_152",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": "E_151",
+      "candidate_canonical_ids": [
+        "CANSYM_da750ec27420fc",
+        "CANSYM_a048894cd084a4"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a048894cd084a4",
+        "unrestricted_cohort_4": "CANSYM_a048894cd084a4",
+        "research_only_cohort_1": "CANSYM_a048894cd084a4",
+        "research_only_cohort_4": "CANSYM_a048894cd084a4"
+      }
+    },
+    "E_153": {
+      "ddxplus_evidence_id": "E_153",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6a9428209c4ec5",
+        "CANSYM_d9fa7748752d73"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d9fa7748752d73",
+        "unrestricted_cohort_4": "CANSYM_d9fa7748752d73",
+        "research_only_cohort_1": "CANSYM_d9fa7748752d73",
+        "research_only_cohort_4": "CANSYM_d9fa7748752d73"
+      }
+    },
+    "E_154": {
+      "ddxplus_evidence_id": "E_154",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4010ad9605e27b",
+        "CANSYM_5cc2b8c33c8d2e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_5cc2b8c33c8d2e",
+        "unrestricted_cohort_4": "CANSYM_5cc2b8c33c8d2e",
+        "research_only_cohort_1": "CANSYM_5cc2b8c33c8d2e",
+        "research_only_cohort_4": "CANSYM_5cc2b8c33c8d2e"
+      }
+    },
+    "E_155": {
+      "ddxplus_evidence_id": "E_155",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_9e1facef660763",
+        "CANSYM_1c029a1c0ce337"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_1c029a1c0ce337",
+        "unrestricted_cohort_4": "CANSYM_1c029a1c0ce337",
+        "research_only_cohort_1": "CANSYM_1c029a1c0ce337",
+        "research_only_cohort_4": "CANSYM_1c029a1c0ce337"
+      }
+    },
+    "E_156": {
+      "ddxplus_evidence_id": "E_156",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_05b721a123bb2b",
+        "CANSYM_c5d3a1def1706d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_c5d3a1def1706d",
+        "unrestricted_cohort_4": "CANSYM_c5d3a1def1706d",
+        "research_only_cohort_1": "CANSYM_c5d3a1def1706d",
+        "research_only_cohort_4": "CANSYM_c5d3a1def1706d"
+      }
+    },
+    "E_157": {
+      "ddxplus_evidence_id": "E_157",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_96100f32e29d30",
+        "CANSYM_b4f831e84d1008"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b4f831e84d1008",
+        "unrestricted_cohort_4": "CANSYM_b4f831e84d1008",
+        "research_only_cohort_1": "CANSYM_b4f831e84d1008",
+        "research_only_cohort_4": "CANSYM_b4f831e84d1008"
+      }
+    },
+    "E_158": {
+      "ddxplus_evidence_id": "E_158",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_93071cc04f87d0",
+        "CANSYM_a14dc5b45b07f3"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a14dc5b45b07f3",
+        "unrestricted_cohort_4": "CANSYM_a14dc5b45b07f3",
+        "research_only_cohort_1": "CANSYM_a14dc5b45b07f3",
+        "research_only_cohort_4": "CANSYM_a14dc5b45b07f3"
+      }
+    },
+    "E_159": {
+      "ddxplus_evidence_id": "E_159",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_9e992bfeb4f116",
+        "CANSYM_f75cd26c18e284"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_f75cd26c18e284",
+        "unrestricted_cohort_4": "CANSYM_f75cd26c18e284",
+        "research_only_cohort_1": "CANSYM_f75cd26c18e284",
+        "research_only_cohort_4": "CANSYM_f75cd26c18e284"
+      }
+    },
+    "E_160": {
+      "ddxplus_evidence_id": "E_160",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_4601595b69c5ac",
+        "CANSYM_a863ca8c6accb6"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_161": {
+      "ddxplus_evidence_id": "E_161",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_649304eb79de91",
+        "CANSYM_d2d460a4b382c5"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d2d460a4b382c5",
+        "unrestricted_cohort_4": "CANSYM_d2d460a4b382c5",
+        "research_only_cohort_1": "CANSYM_d2d460a4b382c5",
+        "research_only_cohort_4": "CANSYM_d2d460a4b382c5"
+      }
+    },
+    "E_162": {
+      "ddxplus_evidence_id": "E_162",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a7638896631463",
+        "CANSYM_7b076bf07c88e0"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_7b076bf07c88e0",
+        "unrestricted_cohort_4": "CANSYM_7b076bf07c88e0",
+        "research_only_cohort_1": "CANSYM_7b076bf07c88e0",
+        "research_only_cohort_4": "CANSYM_7b076bf07c88e0"
+      }
+    },
+    "E_163": {
+      "ddxplus_evidence_id": "E_163",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b980b0f31dce65",
+        "CANSYM_3c2fc18ed392e8"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_3c2fc18ed392e8",
+        "unrestricted_cohort_4": "CANSYM_3c2fc18ed392e8",
+        "research_only_cohort_1": "CANSYM_3c2fc18ed392e8",
+        "research_only_cohort_4": "CANSYM_3c2fc18ed392e8"
+      }
+    },
+    "E_164": {
+      "ddxplus_evidence_id": "E_164",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_1768c92c69a20b",
+        "CANSYM_ed99158526ed22"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ed99158526ed22",
+        "unrestricted_cohort_4": "CANSYM_ed99158526ed22",
+        "research_only_cohort_1": "CANSYM_ed99158526ed22",
+        "research_only_cohort_4": "CANSYM_ed99158526ed22"
+      }
+    },
+    "E_165": {
+      "ddxplus_evidence_id": "E_165",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_896510a31e052e",
+        "CANSYM_4333c16e74fc17"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_4333c16e74fc17",
+        "unrestricted_cohort_4": "CANSYM_4333c16e74fc17",
+        "research_only_cohort_1": "CANSYM_4333c16e74fc17",
+        "research_only_cohort_4": "CANSYM_4333c16e74fc17"
+      }
+    },
+    "E_166": {
+      "ddxplus_evidence_id": "E_166",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a28e152b5e3c5b",
+        "CANSYM_1842c40d22b9cc"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_1842c40d22b9cc",
+        "unrestricted_cohort_4": "CANSYM_1842c40d22b9cc",
+        "research_only_cohort_1": "CANSYM_1842c40d22b9cc",
+        "research_only_cohort_4": "CANSYM_1842c40d22b9cc"
+      }
+    },
+    "E_167": {
+      "ddxplus_evidence_id": "E_167",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a9392d8c5baa6d",
+        "CANSYM_ad31c538e9c8a0"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_168": {
+      "ddxplus_evidence_id": "E_168",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_12c1285efbf1b2",
+        "CANSYM_05ecd2e5c20c80"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_05ecd2e5c20c80",
+        "unrestricted_cohort_4": "CANSYM_05ecd2e5c20c80",
+        "research_only_cohort_1": "CANSYM_05ecd2e5c20c80",
+        "research_only_cohort_4": "CANSYM_05ecd2e5c20c80"
+      }
+    },
+    "E_169": {
+      "ddxplus_evidence_id": "E_169",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_bc41a8d1b443ae",
+        "CANSYM_9f8011f493dac1"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_9f8011f493dac1",
+        "unrestricted_cohort_4": "CANSYM_9f8011f493dac1",
+        "research_only_cohort_1": "CANSYM_9f8011f493dac1",
+        "research_only_cohort_4": "CANSYM_9f8011f493dac1"
+      }
+    },
+    "E_170": {
+      "ddxplus_evidence_id": "E_170",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5145d4651fef21",
+        "CANSYM_8f9bf31cc9f1dc"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_8f9bf31cc9f1dc",
+        "unrestricted_cohort_4": "CANSYM_8f9bf31cc9f1dc",
+        "research_only_cohort_1": "CANSYM_8f9bf31cc9f1dc",
+        "research_only_cohort_4": "CANSYM_8f9bf31cc9f1dc"
+      }
+    },
+    "E_171": {
+      "ddxplus_evidence_id": "E_171",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_8ab79773e10d9b",
+        "CANSYM_87a52e1a771c6d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_87a52e1a771c6d",
+        "unrestricted_cohort_4": "CANSYM_87a52e1a771c6d",
+        "research_only_cohort_1": "CANSYM_87a52e1a771c6d",
+        "research_only_cohort_4": "CANSYM_87a52e1a771c6d"
+      }
+    },
+    "E_172": {
+      "ddxplus_evidence_id": "E_172",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cd999966863abd",
+        "CANSYM_3e1d596e27cb02"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_3e1d596e27cb02",
+        "unrestricted_cohort_4": "CANSYM_3e1d596e27cb02",
+        "research_only_cohort_1": "CANSYM_3e1d596e27cb02",
+        "research_only_cohort_4": "CANSYM_3e1d596e27cb02"
+      }
+    },
+    "E_173": {
+      "ddxplus_evidence_id": "E_173",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7c7d7695b2e067",
+        "CANSYM_021d25ec1f3e61",
+        "CANSYM_2117841d1ed7f4"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_2117841d1ed7f4",
+        "unrestricted_cohort_4": "CANSYM_021d25ec1f3e61",
+        "research_only_cohort_1": "CANSYM_2117841d1ed7f4",
+        "research_only_cohort_4": "CANSYM_021d25ec1f3e61"
+      }
+    },
+    "E_174": {
+      "ddxplus_evidence_id": "E_174",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_072aec45403318",
+        "CANSYM_249eb2beed7061"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_249eb2beed7061",
+        "unrestricted_cohort_4": "CANSYM_249eb2beed7061",
+        "research_only_cohort_1": "CANSYM_249eb2beed7061",
+        "research_only_cohort_4": "CANSYM_249eb2beed7061"
+      }
+    },
+    "E_175": {
+      "ddxplus_evidence_id": "E_175",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_dd0b268887be09",
+        "CANSYM_80a3bd89c1aea0"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_80a3bd89c1aea0",
+        "unrestricted_cohort_4": "CANSYM_80a3bd89c1aea0",
+        "research_only_cohort_1": "CANSYM_80a3bd89c1aea0",
+        "research_only_cohort_4": "CANSYM_80a3bd89c1aea0"
+      }
+    },
+    "E_176": {
+      "ddxplus_evidence_id": "E_176",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_ab70782800aeb9",
+        "CANSYM_68a35d7f96ffcb"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_68a35d7f96ffcb",
+        "unrestricted_cohort_4": "CANSYM_68a35d7f96ffcb",
+        "research_only_cohort_1": "CANSYM_68a35d7f96ffcb",
+        "research_only_cohort_4": "CANSYM_68a35d7f96ffcb"
+      }
+    },
+    "E_177": {
+      "ddxplus_evidence_id": "E_177",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_546590bd05a1fe",
+        "CANSYM_d67bfd97264ed8"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d67bfd97264ed8",
+        "unrestricted_cohort_4": "CANSYM_d67bfd97264ed8",
+        "research_only_cohort_1": "CANSYM_d67bfd97264ed8",
+        "research_only_cohort_4": "CANSYM_d67bfd97264ed8"
+      }
+    },
+    "E_178": {
+      "ddxplus_evidence_id": "E_178",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_9111f27b08b0c1",
+        "CANSYM_5d1254c571c402"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_5d1254c571c402",
+        "unrestricted_cohort_4": "CANSYM_5d1254c571c402",
+        "research_only_cohort_1": "CANSYM_5d1254c571c402",
+        "research_only_cohort_4": "CANSYM_5d1254c571c402"
+      }
+    },
+    "E_179": {
+      "ddxplus_evidence_id": "E_179",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7c9fc4bea86dc3",
+        "CANSYM_6965e250fe21c5"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_6965e250fe21c5",
+        "unrestricted_cohort_4": "CANSYM_6965e250fe21c5",
+        "research_only_cohort_1": "CANSYM_6965e250fe21c5",
+        "research_only_cohort_4": "CANSYM_6965e250fe21c5"
+      }
+    },
+    "E_180": {
+      "ddxplus_evidence_id": "E_180",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6abee811943d7e",
+        "CANSYM_143efc3a961887"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_143efc3a961887",
+        "unrestricted_cohort_4": "CANSYM_143efc3a961887",
+        "research_only_cohort_1": "CANSYM_143efc3a961887",
+        "research_only_cohort_4": "CANSYM_143efc3a961887"
+      }
+    },
+    "E_181": {
+      "ddxplus_evidence_id": "E_181",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_8a3e1847b81024",
+        "CANSYM_ddab502c497664",
+        "CANSYM_df7b959ae7ba68"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_df7b959ae7ba68",
+        "unrestricted_cohort_4": "CANSYM_ddab502c497664",
+        "research_only_cohort_1": "CANSYM_ddab502c497664",
+        "research_only_cohort_4": "CANSYM_ddab502c497664"
+      }
+    },
+    "E_182": {
+      "ddxplus_evidence_id": "E_182",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7beb467d1fb48c",
+        "CANSYM_77e603189fa9ac"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_77e603189fa9ac",
+        "unrestricted_cohort_4": "CANSYM_77e603189fa9ac",
+        "research_only_cohort_1": "CANSYM_77e603189fa9ac",
+        "research_only_cohort_4": "CANSYM_77e603189fa9ac"
+      }
+    },
+    "E_183": {
+      "ddxplus_evidence_id": "E_183",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0c3d732e916b56",
+        "CANSYM_cf072a051d260f"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_184": {
+      "ddxplus_evidence_id": "E_184",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_8a289cad5e25eb",
+        "CANSYM_13bc868be2e23c"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_185": {
+      "ddxplus_evidence_id": "E_185",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_231c8e966531f6",
+        "CANSYM_5387fcc0143a7a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_5387fcc0143a7a",
+        "unrestricted_cohort_4": "CANSYM_5387fcc0143a7a",
+        "research_only_cohort_1": "CANSYM_5387fcc0143a7a",
+        "research_only_cohort_4": "CANSYM_5387fcc0143a7a"
+      }
+    },
+    "E_186": {
+      "ddxplus_evidence_id": "E_186",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b5908ddc1fdfae",
+        "CANSYM_cf2ad1ba6f10de"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_cf2ad1ba6f10de",
+        "unrestricted_cohort_4": "CANSYM_cf2ad1ba6f10de",
+        "research_only_cohort_1": "CANSYM_cf2ad1ba6f10de",
+        "research_only_cohort_4": "CANSYM_cf2ad1ba6f10de"
+      }
+    },
+    "E_187": {
+      "ddxplus_evidence_id": "E_187",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_3db6dd62dc1f08",
+        "CANSYM_307f3235f2565a"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_307f3235f2565a",
+        "unrestricted_cohort_4": "CANSYM_307f3235f2565a",
+        "research_only_cohort_1": "CANSYM_307f3235f2565a",
+        "research_only_cohort_4": "CANSYM_307f3235f2565a"
+      }
+    },
+    "E_188": {
+      "ddxplus_evidence_id": "E_188",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_f05afe9bf5ddb0",
+        "CANSYM_40cc19a911c6f2"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_40cc19a911c6f2",
+        "unrestricted_cohort_4": "CANSYM_40cc19a911c6f2",
+        "research_only_cohort_1": "CANSYM_40cc19a911c6f2",
+        "research_only_cohort_4": "CANSYM_40cc19a911c6f2"
+      }
+    },
+    "E_189": {
+      "ddxplus_evidence_id": "E_189",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a4f69af52879ce",
+        "CANSYM_d081627be315d4"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d081627be315d4",
+        "unrestricted_cohort_4": "CANSYM_d081627be315d4",
+        "research_only_cohort_1": "CANSYM_d081627be315d4",
+        "research_only_cohort_4": "CANSYM_d081627be315d4"
+      }
+    },
+    "E_190": {
+      "ddxplus_evidence_id": "E_190",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cfbed18baebefd",
+        "CANSYM_01d45387f45340"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_01d45387f45340",
+        "unrestricted_cohort_4": "CANSYM_01d45387f45340",
+        "research_only_cohort_1": "CANSYM_01d45387f45340",
+        "research_only_cohort_4": "CANSYM_01d45387f45340"
+      }
+    },
+    "E_191": {
+      "ddxplus_evidence_id": "E_191",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_074f9c480b29e7",
+        "CANSYM_c652bfe805f114"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_192": {
+      "ddxplus_evidence_id": "E_192",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_dd3830d952ccd1",
+        "CANSYM_d5cc03925310ce"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d5cc03925310ce",
+        "unrestricted_cohort_4": "CANSYM_d5cc03925310ce",
+        "research_only_cohort_1": "CANSYM_d5cc03925310ce",
+        "research_only_cohort_4": "CANSYM_d5cc03925310ce"
+      }
+    },
+    "E_193": {
+      "ddxplus_evidence_id": "E_193",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_23d6e6b139c781",
+        "CANSYM_cc89df686e4a82"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_cc89df686e4a82",
+        "unrestricted_cohort_4": "CANSYM_cc89df686e4a82",
+        "research_only_cohort_1": "CANSYM_cc89df686e4a82",
+        "research_only_cohort_4": "CANSYM_cc89df686e4a82"
+      }
+    },
+    "E_194": {
+      "ddxplus_evidence_id": "E_194",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cdce6bac647542",
+        "CANSYM_e64e1485c17f84",
+        "CANSYM_9838fc756f989e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_e64e1485c17f84",
+        "unrestricted_cohort_4": "CANSYM_e64e1485c17f84",
+        "research_only_cohort_1": "CANSYM_e64e1485c17f84",
+        "research_only_cohort_4": "CANSYM_e64e1485c17f84"
+      }
+    },
+    "E_195": {
+      "ddxplus_evidence_id": "E_195",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_d20aebfbea6202",
+        "CANSYM_868b62e18cc32b"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_196": {
+      "ddxplus_evidence_id": "E_196",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_480590304aded5",
+        "CANSYM_341fdda5a27f89"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_341fdda5a27f89",
+        "unrestricted_cohort_4": "CANSYM_341fdda5a27f89",
+        "research_only_cohort_1": "CANSYM_341fdda5a27f89",
+        "research_only_cohort_4": "CANSYM_341fdda5a27f89"
+      }
+    },
+    "E_197": {
+      "ddxplus_evidence_id": "E_197",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_8376ee182145ba",
+        "CANSYM_c1f876469eb38b"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_c1f876469eb38b",
+        "unrestricted_cohort_4": "CANSYM_c1f876469eb38b",
+        "research_only_cohort_1": "CANSYM_c1f876469eb38b",
+        "research_only_cohort_4": "CANSYM_c1f876469eb38b"
+      }
+    },
+    "E_198": {
+      "ddxplus_evidence_id": "E_198",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_30127bdf993584",
+        "CANSYM_7deadeaf828256"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_199": {
+      "ddxplus_evidence_id": "E_199",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_7070c7494eff8c",
+        "CANSYM_4e13286be7747c"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_200": {
+      "ddxplus_evidence_id": "E_200",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_ae3d3ca2a709ef",
+        "CANSYM_a2c8a5ae88fea1"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_201": {
+      "ddxplus_evidence_id": "E_201",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6c7863efb5e17e",
+        "CANSYM_67b049c86c6fb3",
+        "CANSYM_0e83ed804c22b2"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_67b049c86c6fb3",
+        "unrestricted_cohort_4": "CANSYM_67b049c86c6fb3",
+        "research_only_cohort_1": "CANSYM_67b049c86c6fb3",
+        "research_only_cohort_4": "CANSYM_67b049c86c6fb3"
+      }
+    },
+    "E_202": {
+      "ddxplus_evidence_id": "E_202",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_77d056b8046e4a",
+        "CANSYM_9a7249a6366e6d"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_9a7249a6366e6d",
+        "unrestricted_cohort_4": "CANSYM_9a7249a6366e6d",
+        "research_only_cohort_1": "CANSYM_9a7249a6366e6d",
+        "research_only_cohort_4": "CANSYM_9a7249a6366e6d"
+      }
+    },
+    "E_203": {
+      "ddxplus_evidence_id": "E_203",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0c6d2da80c1a47",
+        "CANSYM_ac4baa7f74d053"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_ac4baa7f74d053",
+        "unrestricted_cohort_4": "CANSYM_ac4baa7f74d053",
+        "research_only_cohort_1": "CANSYM_ac4baa7f74d053",
+        "research_only_cohort_4": "CANSYM_ac4baa7f74d053"
+      }
+    },
+    "E_204": {
+      "ddxplus_evidence_id": "E_204",
+      "bridge_classification": "VERIFIED_COMPOSITE",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_2d779797d83c6c",
+        "CANSYM_e06a0311594d70"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_e06a0311594d70",
+        "unrestricted_cohort_4": "CANSYM_e06a0311594d70",
+        "research_only_cohort_1": "CANSYM_e06a0311594d70",
+        "research_only_cohort_4": "CANSYM_e06a0311594d70"
+      }
+    },
+    "E_205": {
+      "ddxplus_evidence_id": "E_205",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cd315658b0fe40",
+        "CANSYM_ec594fa01382ce",
+        "CANSYM_932dee41559ecb"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_932dee41559ecb",
+        "unrestricted_cohort_4": "CANSYM_932dee41559ecb",
+        "research_only_cohort_1": "CANSYM_932dee41559ecb",
+        "research_only_cohort_4": "CANSYM_932dee41559ecb"
+      }
+    },
+    "E_206": {
+      "ddxplus_evidence_id": "E_206",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b66f9eb7948c9c",
+        "CANSYM_fb14b84f553890"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_fb14b84f553890",
+        "unrestricted_cohort_4": "CANSYM_fb14b84f553890",
+        "research_only_cohort_1": "CANSYM_fb14b84f553890",
+        "research_only_cohort_4": "CANSYM_fb14b84f553890"
+      }
+    },
+    "E_207": {
+      "ddxplus_evidence_id": "E_207",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_38af7bd96c38ce",
+        "CANSYM_01856ad2dca681"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_208": {
+      "ddxplus_evidence_id": "E_208",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_990ce6d2526e05",
+        "CANSYM_33c130412d8cde"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_33c130412d8cde",
+        "unrestricted_cohort_4": "CANSYM_33c130412d8cde",
+        "research_only_cohort_1": "CANSYM_33c130412d8cde",
+        "research_only_cohort_4": "CANSYM_33c130412d8cde"
+      }
+    },
+    "E_209": {
+      "ddxplus_evidence_id": "E_209",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_64b65487edf2f1",
+        "CANSYM_402f018a0fec01"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_402f018a0fec01",
+        "unrestricted_cohort_4": "CANSYM_402f018a0fec01",
+        "research_only_cohort_1": "CANSYM_402f018a0fec01",
+        "research_only_cohort_4": "CANSYM_402f018a0fec01"
+      }
+    },
+    "E_210": {
+      "ddxplus_evidence_id": "E_210",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_8bbf948fa26de3",
+        "CANSYM_b8383dabd24c67"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b8383dabd24c67",
+        "unrestricted_cohort_4": "CANSYM_b8383dabd24c67",
+        "research_only_cohort_1": "CANSYM_b8383dabd24c67",
+        "research_only_cohort_4": "CANSYM_b8383dabd24c67"
+      }
+    },
+    "E_211": {
+      "ddxplus_evidence_id": "E_211",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_0ba059de62823d",
+        "CANSYM_7f01f08c14670e"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_7f01f08c14670e",
+        "unrestricted_cohort_4": "CANSYM_7f01f08c14670e",
+        "research_only_cohort_1": "CANSYM_7f01f08c14670e",
+        "research_only_cohort_4": "CANSYM_7f01f08c14670e"
+      }
+    },
+    "E_212": {
+      "ddxplus_evidence_id": "E_212",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_6a7f81b031e0fe",
+        "CANSYM_d1dff60323be6f"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_d1dff60323be6f",
+        "unrestricted_cohort_4": "CANSYM_d1dff60323be6f",
+        "research_only_cohort_1": "CANSYM_d1dff60323be6f",
+        "research_only_cohort_4": "CANSYM_d1dff60323be6f"
+      }
+    },
+    "E_213": {
+      "ddxplus_evidence_id": "E_213",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5e37e32137f1c4",
+        "CANSYM_123339baaa054c"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_123339baaa054c",
+        "unrestricted_cohort_4": "CANSYM_123339baaa054c",
+        "research_only_cohort_1": "CANSYM_123339baaa054c",
+        "research_only_cohort_4": "CANSYM_123339baaa054c"
+      }
+    },
+    "E_214": {
+      "ddxplus_evidence_id": "E_214",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_494e3b577bd58d",
+        "CANSYM_38639c0395a8eb"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_38639c0395a8eb",
+        "unrestricted_cohort_4": "CANSYM_38639c0395a8eb",
+        "research_only_cohort_1": "CANSYM_38639c0395a8eb",
+        "research_only_cohort_4": "CANSYM_38639c0395a8eb"
+      }
+    },
+    "E_215": {
+      "ddxplus_evidence_id": "E_215",
+      "bridge_classification": "VERIFIED_EXACT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_518f0315bc0bd0",
+        "CANSYM_3c7a03c8e5af60",
+        "CANSYM_4996df81150923"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_4996df81150923",
+        "unrestricted_cohort_4": "CANSYM_3c7a03c8e5af60",
+        "research_only_cohort_1": "CANSYM_3c7a03c8e5af60",
+        "research_only_cohort_4": "CANSYM_3c7a03c8e5af60"
+      }
+    },
+    "E_216": {
+      "ddxplus_evidence_id": "E_216",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_b4e68ff2657ffc",
+        "CANSYM_f1b140a046bd26"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_f1b140a046bd26",
+        "unrestricted_cohort_4": "CANSYM_f1b140a046bd26",
+        "research_only_cohort_1": "CANSYM_f1b140a046bd26",
+        "research_only_cohort_4": "CANSYM_f1b140a046bd26"
+      }
+    },
+    "E_217": {
+      "ddxplus_evidence_id": "E_217",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_9c86627a9feaed",
+        "CANSYM_48c023936b4446"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_48c023936b4446",
+        "unrestricted_cohort_4": "CANSYM_48c023936b4446",
+        "research_only_cohort_1": "CANSYM_48c023936b4446",
+        "research_only_cohort_4": "CANSYM_48c023936b4446"
+      }
+    },
+    "E_218": {
+      "ddxplus_evidence_id": "E_218",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_513562ce184c82",
+        "CANSYM_0499c57895c712"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_0499c57895c712",
+        "unrestricted_cohort_4": "CANSYM_0499c57895c712",
+        "research_only_cohort_1": "CANSYM_0499c57895c712",
+        "research_only_cohort_4": "CANSYM_0499c57895c712"
+      }
+    },
+    "E_219": {
+      "ddxplus_evidence_id": "E_219",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_d781f1749e80da",
+        "CANSYM_394e7e471c376f"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_394e7e471c376f",
+        "unrestricted_cohort_4": "CANSYM_394e7e471c376f",
+        "research_only_cohort_1": "CANSYM_394e7e471c376f",
+        "research_only_cohort_4": "CANSYM_394e7e471c376f"
+      }
+    },
+    "E_220": {
+      "ddxplus_evidence_id": "E_220",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_a6305faa078ae0",
+        "CANSYM_86c00600c0eb88"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_86c00600c0eb88",
+        "unrestricted_cohort_4": "CANSYM_86c00600c0eb88",
+        "research_only_cohort_1": "CANSYM_86c00600c0eb88",
+        "research_only_cohort_4": "CANSYM_86c00600c0eb88"
+      }
+    },
+    "E_221": {
+      "ddxplus_evidence_id": "E_221",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_d803a6e9f163a2",
+        "CANSYM_b3f4cae5793b83"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b3f4cae5793b83",
+        "unrestricted_cohort_4": "CANSYM_b3f4cae5793b83",
+        "research_only_cohort_1": "CANSYM_b3f4cae5793b83",
+        "research_only_cohort_4": "CANSYM_b3f4cae5793b83"
+      }
+    },
+    "E_222": {
+      "ddxplus_evidence_id": "E_222",
+      "bridge_classification": "PARTIAL_MAPPING",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_5bac6bdc660f61",
+        "CANSYM_b19d1fe8bce7ec"
+      ],
+      "isolated_on_secondary_engines": true,
+      "bundle_targets": {
+        "unrestricted_cohort_1": null,
+        "unrestricted_cohort_4": null,
+        "research_only_cohort_1": null,
+        "research_only_cohort_4": null
+      }
+    },
+    "E_223": {
+      "ddxplus_evidence_id": "E_223",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_9e3ffbbc13fe36",
+        "CANSYM_858a6ee3a22f39"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_858a6ee3a22f39",
+        "unrestricted_cohort_4": "CANSYM_858a6ee3a22f39",
+        "research_only_cohort_1": "CANSYM_858a6ee3a22f39",
+        "research_only_cohort_4": "CANSYM_858a6ee3a22f39"
+      }
+    },
+    "E_224": {
+      "ddxplus_evidence_id": "E_224",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_44c2b62c031031",
+        "CANSYM_b18295dd009d2b"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_b18295dd009d2b",
+        "unrestricted_cohort_4": "CANSYM_b18295dd009d2b",
+        "research_only_cohort_1": "CANSYM_b18295dd009d2b",
+        "research_only_cohort_4": "CANSYM_b18295dd009d2b"
+      }
+    },
+    "E_225": {
+      "ddxplus_evidence_id": "E_225",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_cbe57f3b687031",
+        "CANSYM_603ed6610c38eb"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_603ed6610c38eb",
+        "unrestricted_cohort_4": "CANSYM_603ed6610c38eb",
+        "research_only_cohort_1": "CANSYM_603ed6610c38eb",
+        "research_only_cohort_4": "CANSYM_603ed6610c38eb"
+      }
+    },
+    "E_226": {
+      "ddxplus_evidence_id": "E_226",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_dd834fde0c92f1",
+        "CANSYM_1d05608d1c76b9"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_1d05608d1c76b9",
+        "unrestricted_cohort_4": "CANSYM_1d05608d1c76b9",
+        "research_only_cohort_1": "CANSYM_1d05608d1c76b9",
+        "research_only_cohort_4": "CANSYM_1d05608d1c76b9"
+      }
+    },
+    "E_227": {
+      "ddxplus_evidence_id": "E_227",
+      "bridge_classification": "VERIFIED_EQUIVALENT",
+      "parent_evidence": NaN,
+      "candidate_canonical_ids": [
+        "CANSYM_68683c7fa28267",
+        "CANSYM_a83043e905f8cb"
+      ],
+      "isolated_on_secondary_engines": false,
+      "bundle_targets": {
+        "unrestricted_cohort_1": "CANSYM_a83043e905f8cb",
+        "unrestricted_cohort_4": "CANSYM_a83043e905f8cb",
+        "research_only_cohort_1": "CANSYM_a83043e905f8cb",
+        "research_only_cohort_4": "CANSYM_a83043e905f8cb"
+      }
+    }
+  }
+}

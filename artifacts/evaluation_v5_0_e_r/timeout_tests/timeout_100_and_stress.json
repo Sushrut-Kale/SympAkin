@@ -1,0 +1,38 @@
+{
+  "configured_deadline_ms": 50.0,
+  "underlying_work_ms": 350.0,
+  "sequential_repeats": 100,
+  "timed_out_status_count": 100,
+  "v3_bayesian_preserved_count": 100,
+  "p50_caller_latency_ms": 62.64,
+  "p95_caller_latency_ms": 64.21,
+  "p99_caller_latency_ms": 65.77,
+  "max_caller_latency_ms": 66.11,
+  "max_deadline_overshoot_ms": 16.11,
+  "all_below_100ms_target": true,
+  "no_caller_waited_350ms": true,
+  "concurrent_burst_12": {
+    "p95_ms": 65.47,
+    "max_ms": 65.52,
+    "statuses": [
+      "TIMED_OUT",
+      "TIMED_OUT",
+      "TIMED_OUT",
+      "TIMED_OUT",
+      "SHED_BACKPRESSURE",
+      "SHED_BACKPRESSURE",
+      "SHED_BACKPRESSURE",
+      "SHED_BACKPRESSURE",
+      "SHED_BACKPRESSURE",
+      "SHED_BACKPRESSURE",
+      "SHED_BACKPRESSURE",
+      "SHED_BACKPRESSURE"
+    ]
+  },
+  "late_results_discarded": 106,
+  "late_state_mutations": 0,
+  "threads_before": 5,
+  "threads_after_drain": 5,
+  "unbounded_worker_growth": 0,
+  "inflight_after_drain": 8
+}

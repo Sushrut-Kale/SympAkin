@@ -70,7 +70,7 @@ def run_confirmation_security_matrix_55() -> dict[str, Any]:
     with tempfile.TemporaryDirectory() as td:
         tp = Path(td)
         app, settings = _app_client(tp, "sec_matrix", max_body=8192)
-        with TestClient(app) as client:
+        with TestClient(app, raise_server_exceptions=False) as client:
             svc: AssessmentService = client.app.state.assessment_service
 
             # Helper to start clean NL session with fever, cough, chest pain

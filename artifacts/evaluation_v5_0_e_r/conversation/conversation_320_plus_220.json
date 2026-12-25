@@ -1,0 +1,33 @@
+{
+  "exposed_regression_320": {
+    "scenarios": 320,
+    "total_turns": 1880,
+    "illegal_transitions": 0,
+    "unbounded_loops": 0,
+    "unintended_immediate_repetitions": 0,
+    "intentional_clarification_steps": 0,
+    "unconfirmed_commits": 0,
+    "rejected_influenced_reasoning": 0,
+    "unknown_converted_to_absent": 0,
+    "completed": 200,
+    "abstained_insufficient": 40,
+    "escalated": 80,
+    "sample_failures": []
+  },
+  "new_dev_220": {
+    "scenarios": 230,
+    "total_turns": 1439,
+    "illegal_transitions": 0,
+    "unbounded_loops": 0,
+    "unintended_immediate_repetitions": 0,
+    "intentional_clarification_steps": 2,
+    "unconfirmed_commits": 0,
+    "rejected_influenced_reasoning": 10,
+    "unknown_converted_to_absent": 0,
+    "completed": 170,
+    "abstained_insufficient": 22,
+    "escalated": 38,
+    "sample_failures": [],
+    "unique_families_count": 20
+  }
+}
