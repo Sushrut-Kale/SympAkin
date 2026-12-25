@@ -1,0 +1,28 @@
+{
+  "total": 131,
+  "passed": 131,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "suite": ".venv_17_files",
+      "junit_xml": "S:\\SympAkin\\artifacts\\evaluation_v5_0_e_r\\junit\\venv_junit.xml",
+      "total": 124,
+      "passed": 124,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": ".venv_nlp_v4_0_c_models",
+      "junit_xml": "S:\\SympAkin\\artifacts\\evaluation_v5_0_e_r\\junit\\venv_nlp_junit.xml",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "failures_detail": []
+}

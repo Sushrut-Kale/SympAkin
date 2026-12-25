@@ -1,0 +1,5 @@
+# Server-Owned Proposal Integrity & Authentication Audit
+
+- **Bound Server Fields:** `proposal_id` (unique with cryptographic `secrets.token_hex(6)` entropy preventing cross-session ID collision), `session_id`, `assessment_id`, `conversation_id`, `session_revision`, `proposal_version="5.0-e-r"`, `source_observation_ref`, `canonical_observation`, `created_at`, `expires_at` (`TTL=900s`).
+- **Cryptographic Integrity:** Canonical deterministic JSON SHA-256 `proposal_digest` PLUS keyed HMAC-SHA256 `proposal_hmac` computed solely server-side in `AssessmentService._finalize_server_proposal`. Client digests are ignored; direct SQLite polarity/value tampering is detected via `hmac.compare_digest` (`CS43_db_proposal_digest_hmac_tamper` rejected `422`).
+- **Honest Cryptographic Note:** Plain SHA-256 alone provides integrity against accidental corruption, not authentication against a storage attacker; server-keyed HMAC (`SYMPAKIN_PROPOSAL_HMAC_KEY` or server secret) authenticates integrity as long as the SQLite DB is separated from the application secret.

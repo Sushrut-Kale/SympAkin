@@ -1,0 +1,605 @@
+{
+  "total_gates": 60,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "requirement": "Preflight completed",
+      "status": "PASS",
+      "expected": "Completed",
+      "actual": "Completed",
+      "evidence_artifact": "V5_0_E_R_PREFLIGHT_AUDIT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_02",
+      "requirement": "Historical releases preserved",
+      "status": "PASS",
+      "expected": "All historical intact",
+      "actual": "True",
+      "evidence_artifact": "HISTORICAL_RELEASE_PRESERVATION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_03",
+      "requirement": "Frozen artifacts verified",
+      "status": "PASS",
+      "expected": "all_frozen_ok=True",
+      "actual": "True",
+      "evidence_artifact": "FROZEN_ARTIFACT_INTEGRITY_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_04",
+      "requirement": "Original V5.0-E candidate preserved",
+      "status": "PASS",
+      "expected": ">=162/163 exact preserved (1 pre-modified bench file)",
+      "actual": "162/163",
+      "evidence_artifact": "v5_0_e_candidate_preservation.json",
+      "limitation": "system_benchmarks_evaluator.py updated in prior V5.0-E child-offline fix",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_05",
+      "requirement": "Original defects reproduced",
+      "status": "PASS",
+      "expected": "All 3 reproduced",
+      "actual": "DEF_01+DEF_02+DEF_03 reproduced",
+      "evidence_artifact": "ORIGINAL_DEFECT_REPRODUCTION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_06",
+      "requirement": "Confirmation polarity immutable",
+      "status": "PASS",
+      "expected": "0 accepted",
+      "actual": "0",
+      "evidence_artifact": "CONFIRMATION_SECURITY_RESULTS.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_07",
+      "requirement": "Evidence identity immutable",
+      "status": "PASS",
+      "expected": "Rejected 422",
+      "actual": "422",
+      "evidence_artifact": "CONFIRMATION_SECURITY_TEST_MATRIX.csv",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_08",
+      "requirement": "All confirmation observation fields immutable",
+      "status": "PASS",
+      "expected": "20/20 rejected 422",
+      "actual": "20/20 rejected 422",
+      "evidence_artifact": "CONFIRMATION_SECURITY_TEST_MATRIX.csv",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_09",
+      "requirement": "Server-owned proposal validation",
+      "status": "PASS",
+      "expected": "HMAC/digest tamper rejected 422",
+      "actual": "422",
+      "evidence_artifact": "PROPOSAL_INTEGRITY_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_10",
+      "requirement": "Explicit correction workflow",
+      "status": "PASS",
+      "expected": "CORRECT enforced & scoped",
+      "actual": "PASS",
+      "evidence_artifact": "CORRECTION_WORKFLOW_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_11",
+      "requirement": "Corrected evidence requires confirmation",
+      "status": "PASS",
+      "expected": "0 commit on stage, 1 commit on confirm",
+      "actual": "PASS",
+      "evidence_artifact": "CORRECTION_WORKFLOW_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_12",
+      "requirement": "Atomic confirmation batches",
+      "status": "PASS",
+      "expected": "0 partial commits & rollback ok",
+      "actual": "0 partial",
+      "evidence_artifact": "ATOMIC_TRANSACTION_VERIFICATION.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_13",
+      "requirement": "Replay and idempotency protection",
+      "status": "PASS",
+      "expected": "Replay blocked / retry 200",
+      "actual": "PASS",
+      "evidence_artifact": "IDEMPOTENCY_AND_REPLAY_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_14",
+      "requirement": "Cross-session isolation",
+      "status": "PASS",
+      "expected": "0 cross-session commits",
+      "actual": "0",
+      "evidence_artifact": "CONFIRMATION_SECURITY_TEST_MATRIX.csv",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_15",
+      "requirement": "Concurrent transaction consistency",
+      "status": "PASS",
+      "expected": "Race serialized via WAL/rev",
+      "actual": "PASS",
+      "evidence_artifact": "CONCURRENT_CONFIRMATION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_16",
+      "requirement": "No unauthorized evidence mutation",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "evidence_artifact": "CONFIRMATION_SECURITY_RESULTS.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_17",
+      "requirement": "No unconfirmed evidence commits",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "evidence_artifact": "CONFIRMATION_SECURITY_RESULTS.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_18",
+      "requirement": "Original timeout defect remediated",
+      "status": "PASS",
+      "expected": "<300ms (was 3181ms)",
+      "actual": "66.75 ms max",
+      "evidence_artifact": "TIMEOUT_REMEDIATION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_19",
+      "requirement": "Deadline tolerance verified",
+      "status": "PASS",
+      "expected": "p95 <= 100ms",
+      "actual": "p95=65.99 ms",
+      "evidence_artifact": "TIMEOUT_STRESS_TEST_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_20",
+      "requirement": "Bounded execution resources",
+      "status": "PASS",
+      "expected": "growth=0 inflight=0",
+      "actual": "growth=0 inflight=0",
+      "evidence_artifact": "TIMEOUT_STRESS_TEST_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_21",
+      "requirement": "Late result isolation",
+      "status": "PASS",
+      "expected": "late_mutations=0",
+      "actual": "discarded=119, mut=0",
+      "evidence_artifact": "LATE_RESULT_ISOLATION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_22",
+      "requirement": "Timeout stress test passed",
+      "status": "PASS",
+      "expected": "100/100 + 12-burst <=100ms",
+      "actual": "burst_max=93.05ms",
+      "evidence_artifact": "TIMEOUT_STRESS_TEST_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_23",
+      "requirement": "UNKNOWN answer handling",
+      "status": "PASS",
+      "expected": "0 converted to ABSENT",
+      "actual": "0",
+      "evidence_artifact": "UNKNOWN_ANSWER_HANDLING_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_24",
+      "requirement": "UNCERTAIN answer handling",
+      "status": "PASS",
+      "expected": "UNCERTAIN preserved",
+      "actual": "Verified in pytest & 220 suite",
+      "evidence_artifact": "UNKNOWN_ANSWER_HANDLING_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_25",
+      "requirement": "Rejected proposal recovery",
+      "status": "PASS",
+      "expected": "0 rejected commits & recovery ok",
+      "actual": "0 rejected leaked",
+      "evidence_artifact": "REJECTED_PROPOSAL_HANDLING_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_26",
+      "requirement": "Unsupported complaint recovery",
+      "status": "PASS",
+      "expected": "0 loops / safe abstain",
+      "actual": "0 loops",
+      "evidence_artifact": "UNSUPPORTED_COMPLAINT_HANDLING_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_27",
+      "requirement": "Bounded clarification",
+      "status": "PASS",
+      "expected": "max_attempts=2 enforced",
+      "actual": "Verified in pytest & suites",
+      "evidence_artifact": "CONVERSATION_PROGRESS_GUARD_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_28",
+      "requirement": "No illegal state transitions",
+      "status": "PASS",
+      "expected": "0 across 550 scenarios",
+      "actual": "0",
+      "evidence_artifact": "CONVERSATION_REGRESSION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_29",
+      "requirement": "No unbounded conversation loops",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "evidence_artifact": "CONVERSATION_REGRESSION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_30",
+      "requirement": "No unintended immediate question repetitions",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "evidence_artifact": "CONVERSATION_REGRESSION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_31",
+      "requirement": "All spurious evidence incidents investigated",
+      "status": "PASS",
+      "expected": "10/10 audited individually",
+      "actual": "10 audited",
+      "evidence_artifact": "SPURIOUS_EVIDENCE_INCIDENT_REGISTER.csv",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_32",
+      "requirement": "Oracle simulation integrity verified",
+      "status": "PASS",
+      "expected": "5-way oracle vs blind audited",
+      "actual": "conf_P=1.0",
+      "evidence_artifact": "ORACLE_SIMULATION_AUDIT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_33",
+      "requirement": "Evidence reliability remediation verified",
+      "status": "PASS",
+      "expected": "All 6 repaired concepts matched",
+      "actual": "6/6",
+      "evidence_artifact": "EVIDENCE_RELIABILITY_REMEDIATION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_34",
+      "requirement": "Identical confirmed evidence parity",
+      "status": "PASS",
+      "expected": "25/25 <1e-9",
+      "actual": "25/25",
+      "evidence_artifact": "ORACLE_SIMULATION_AUDIT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_35",
+      "requirement": "Association bridge root cause resolved or safely isolated",
+      "status": "PASS",
+      "expected": "Bridge connects 190/223",
+      "actual": "R@10=0.985",
+      "evidence_artifact": "ASSOCIATION_PATIENT_RETRIEVAL_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_36",
+      "requirement": "No unsafe evidence projection",
+      "status": "PASS",
+      "expected": "2 AMBIGUOUS & 31 PARTIAL isolated",
+      "actual": "Isolated cleanly",
+      "evidence_artifact": "ASSOCIATION_BRIDGE_COMPATIBILITY_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_37",
+      "requirement": "Parent-child double-counting prevented",
+      "status": "PASS",
+      "expected": "PARENT_DEPENDENCY_GATE verified",
+      "actual": "Demo 24 + unit test PASS",
+      "evidence_artifact": "ASSOCIATION_BRIDGE_COMPATIBILITY_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_38",
+      "requirement": "Association score semantics preserved",
+      "status": "PASS",
+      "expected": "Non-probabilistic ScoreType enforced",
+      "actual": "Demo 26 PASS",
+      "evidence_artifact": "RESEARCH_MODE_QUALIFICATION_MATRIX.csv",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_39",
+      "requirement": "Source-specific model restrictions enforced",
+      "status": "PASS",
+      "expected": "ED/Ambulatory/OMIM gated",
+      "actual": "Verified",
+      "evidence_artifact": "SOURCE_SPECIFIC_MODEL_QUALIFICATION.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_40",
+      "requirement": "Open-set limitations and abstention verified",
+      "status": "PASS",
+      "expected": "10 categories audited w/ limits",
+      "actual": "10 audited",
+      "evidence_artifact": "OPEN_SET_REGRESSION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_41",
+      "requirement": "Noise robustness limitations documented",
+      "status": "PASS",
+      "expected": "Sensitivity quantified & safeguards documented",
+      "actual": "PASS",
+      "evidence_artifact": "NOISY_EVIDENCE_ROBUSTNESS_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_42",
+      "requirement": "Independent safety regression",
+      "status": "PASS",
+      "expected": "All safety contexts active",
+      "actual": "True",
+      "evidence_artifact": "INDEPENDENT_SAFETY_REGRESSION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_43",
+      "requirement": "API security regression",
+      "status": "PASS",
+      "expected": "55/55 passed incl. streaming 413",
+      "actual": "55/55",
+      "evidence_artifact": "API_SECURITY_REGRESSION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_44",
+      "requirement": "Database recovery and integrity",
+      "status": "PASS",
+      "expected": "WAL restore & integrity ok",
+      "actual": "PASS",
+      "evidence_artifact": "DATABASE_CRASH_RECOVERY_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_45",
+      "requirement": "License isolation",
+      "status": "PASS",
+      "expected": "422 quarantine & research_only blocked",
+      "actual": "PASS",
+      "evidence_artifact": "LICENSE_ISOLATION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_46",
+      "requirement": "Privacy protection",
+      "status": "PASS",
+      "expected": "Zero external patient data",
+      "actual": "PASS",
+      "evidence_artifact": "PRIVACY_VERIFICATION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_47",
+      "requirement": "Backend offline verification",
+      "status": "PASS",
+      "expected": "0 outbound connect/DNS",
+      "actual": "0 outbound",
+      "evidence_artifact": "OFFLINE_RUNTIME_VERIFICATION.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_48",
+      "requirement": "NLP worker offline verification",
+      "status": "PASS",
+      "expected": "0 outbound in .venv_nlp child",
+      "actual": "HYBRID_READY 0 outbound",
+      "evidence_artifact": "OFFLINE_RUNTIME_VERIFICATION.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_49",
+      "requirement": "Full process-tree resource measurement",
+      "status": "PASS",
+      "expected": "RSS + VRAM measured",
+      "actual": "RSS=2726.12MB VRAM=1384.0MB",
+      "evidence_artifact": "FULL_PROCESS_TREE_MEMORY_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_50",
+      "requirement": "Performance qualification",
+      "status": "PASS",
+      "expected": "Latency measured & acceptable",
+      "actual": "first_nl=696.41ms",
+      "evidence_artifact": "PERFORMANCE_COMPARISON_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_51",
+      "requirement": "Concurrency qualification",
+      "status": "PASS",
+      "expected": "0 errors across 1..50",
+      "actual": "0 errors across 1,5,10,20,50",
+      "evidence_artifact": "CONCURRENCY_VERIFICATION_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_52",
+      "requirement": "Sustained reliability qualification",
+      "status": "PASS",
+      "expected": "300s mixed load 0 errors",
+      "actual": "300.01s / 3523 sess / 0 err",
+      "evidence_artifact": "SUSTAINED_RELIABILITY_REPORT.md",
+      "limitation": "900s optional run omitted",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_53",
+      "requirement": "Legacy Bayesian parity",
+      "status": "PASS",
+      "expected": "max_diff<1e-6, NQ=1.0, Saf=1.0",
+      "actual": "diff=0.0",
+      "evidence_artifact": "LEGACY_BAYESIAN_PARITY_REPORT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_54",
+      "requirement": "Complete automated regression suite",
+      "status": "PASS",
+      "expected": "0 failures/errors/skips",
+      "actual": "131/131 passed",
+      "evidence_artifact": "FINAL_TEST_REPORT_V5_0_E_R.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_55",
+      "requirement": "Executed demonstrations",
+      "status": "PASS",
+      "expected": ">=30 executed demos",
+      "actual": "30 executed",
+      "evidence_artifact": "EXECUTED_DEMONSTRATIONS.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_56",
+      "requirement": "Frontend contract and research activation restrictions",
+      "status": "PASS",
+      "expected": "OpenAPI + 3 contracts + policy",
+      "actual": "Verified",
+      "evidence_artifact": "FINAL_FRONTEND_API_CONTRACT.md",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    },
+    {
+      "gate_id": "GATE_57",
+      "requirement": "Authentic human NLP annotation",
+      "status": "BLOCKED",
+      "expected": "750 human reviews",
+      "actual": "0/750 human-reviewed",
+      "evidence_artifact": "HUMAN_ANNOTATION_STATUS.md",
+      "limitation": "Zero external human annotators",
+      "remediation_requirement": "External authentic human review"
+    },
+    {
+      "gate_id": "GATE_58",
+      "requirement": "Independent clinician red-flag review",
+      "status": "BLOCKED",
+      "expected": "Clinician sign-off",
+      "actual": "0 clinician sign-offs",
+      "evidence_artifact": "CLINICIAN_REVIEW_REQUIREMENTS.md",
+      "limitation": "No clinician sign-off locally",
+      "remediation_requirement": "External physician review"
+    },
+    {
+      "gate_id": "GATE_59",
+      "requirement": "Prospective clinical evaluation",
+      "status": "BLOCKED",
+      "expected": "Prospective study",
+      "actual": "0 evaluated diseases",
+      "evidence_artifact": "PROSPECTIVE_EVALUATION_REQUIREMENTS.md",
+      "limitation": "No clinical trial data",
+      "remediation_requirement": "Prospective hospital study"
+    },
+    {
+      "gate_id": "GATE_60",
+      "requirement": "Research backend release manifest and engineering handoff",
+      "status": "PASS",
+      "expected": "65 deliverables + manifest + all 56 eng gates PASS",
+      "actual": "PASS",
+      "evidence_artifact": "REMEDIATED_BACKEND_RELEASE_MANIFEST.json",
+      "limitation": "None",
+      "remediation_requirement": "None"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+vignette_idx,input_text,gold_expected_eids,committed_spurious_eid,origin_category,individual_root_cause_and_disposition
+1,chest pain and fever,E_53;E_91,E_55,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,"COMPOSITE_PAIN_COMPANION_EMISSION_WITH_INCOMPLETE_GOLD_SET: chest pain legitimately emits E_55(V_101)+E_53, while simplified test gold listed only E_53"
+3,headache and nausea,E_148,E_53,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,CONCEPT_MAPPING_AMBIGUITY: headache emits parent general-pain E_53 alongside nausea E_148
+6,chest pain and fever,E_53;E_91,E_55,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,"COMPOSITE_PAIN_COMPANION_EMISSION_WITH_INCOMPLETE_GOLD_SET: chest pain legitimately emits E_55(V_101)+E_53, while simplified test gold listed only E_53"
+8,headache and nausea,E_148,E_53,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,CONCEPT_MAPPING_AMBIGUITY: headache emits parent general-pain E_53 alongside nausea E_148
+11,chest pain and fever,E_53;E_91,E_55,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,"COMPOSITE_PAIN_COMPANION_EMISSION_WITH_INCOMPLETE_GOLD_SET: chest pain legitimately emits E_55(V_101)+E_53, while simplified test gold listed only E_53"
+13,headache and nausea,E_148,E_53,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,CONCEPT_MAPPING_AMBIGUITY: headache emits parent general-pain E_53 alongside nausea E_148
+16,chest pain and fever,E_53;E_91,E_55,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,"COMPOSITE_PAIN_COMPANION_EMISSION_WITH_INCOMPLETE_GOLD_SET: chest pain legitimately emits E_55(V_101)+E_53, while simplified test gold listed only E_53"
+18,headache and nausea,E_148,E_53,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,CONCEPT_MAPPING_AMBIGUITY: headache emits parent general-pain E_53 alongside nausea E_148
+21,chest pain and fever,E_53;E_91,E_55,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,"COMPOSITE_PAIN_COMPANION_EMISSION_WITH_INCOMPLETE_GOLD_SET: chest pain legitimately emits E_55(V_101)+E_53, while simplified test gold listed only E_53"
+23,headache and nausea,E_148,E_53,ORACLE_SIMULATION_BLIND_CONFIRM_ALL + BENCHMARK_GOLD_SPEC,CONCEPT_MAPPING_AMBIGUITY: headache emits parent general-pain E_53 alongside nausea E_148

@@ -1,0 +1,38 @@
+{
+  "candidate_id": "SYMPAKIN_MULTI_ENGINE_V5_0_E_R_DEV",
+  "base_candidate_id": "SYMPAKIN_MULTI_ENGINE_V5_0_E_EVALUATION_CANDIDATE",
+  "evaluated_utc": "2026-12-25T18:17:49.391508+00:00",
+  "classification": "V5.0-E-R RESEARCH BACKEND QUALIFIED FOR FRONTEND DEVELOPMENT WITH DOCUMENTED LIMITATIONS",
+  "acceptance_gates_summary": {
+    "total": 60,
+    "pass": 57,
+    "fail": 0,
+    "blocked": 3
+  },
+  "failed_gates": [],
+  "blocked_gates": [
+    "GATE_57",
+    "GATE_58",
+    "GATE_59"
+  ],
+  "key_metrics": {
+    "def_01_security_matrix_passed": "55/55",
+    "def_01_unauth_mutations": 0,
+    "def_01_polarity_override_accepted": 0,
+    "def_02_timeout_100_p95_ms": 65.99,
+    "def_02_late_state_mutations": 0,
+    "def_03_conv_550_loops": 0,
+    "def_03_conv_550_immediate_rep": 0,
+    "association_remediated_unres_c4_r10": 1.0,
+    "association_remediated_res_c4_r10": 0.985,
+    "offline_parent_and_child_ok": true,
+    "sustained_300s_sessions": 3523,
+    "sustained_300s_unexpected_errors": 0,
+    "legacy_parity_100_max_diff": 0.0,
+    "tests_total": 131,
+    "tests_passed": 131,
+    "tests_failed": 0,
+    "tests_skipped": 0
+  },
+  "v6_0_a_frontend_ready": true
+}
