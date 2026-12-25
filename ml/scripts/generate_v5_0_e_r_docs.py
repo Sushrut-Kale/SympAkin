@@ -246,12 +246,12 @@ Implemented `progress_guard` inside `nlp/conversation/dialogue_state.py` and `Co
         })
     _csv("SPURIOUS_EVIDENCE_INCIDENT_REGISTER.csv", list(inc_rows[0].keys()), inc_rows)
 
-    map_checks = "\n".join(f"| `{k}` | `{v['expected']}` | `{v['extracted']}` | `{v['matched']}` |" for k, v in ev_rel["remediated_evidence_mapper_checks"].items())
+    map_checks = "\n".join(f"| `{k}` | `{v['expected']}` | `{v['extracted']}` | `{v.get('routing', 'accepted_evidence')}` | `{v['matched']}` |" for k, v in ev_rel["remediated_evidence_mapper_checks"].items())
     _md("EVIDENCE_RELIABILITY_REMEDIATION_REPORT.md", "Evidence Reliability & Mapper Remediation Report", f"""
 Audited all target evidence IDs in `nlp/integration/evidence_mapper.py` against `ddxplus_metadata.json` and corrected mis-pointed DDXPlus question mappings that previously mapped respiratory/GI symptoms to antecedent lifestyle/GERD items (`wheezing` `E_215->E_214`, `diarrhea` `E_78->E_51`, `sore throat` `E_181->E_97`, `palpitations` `E_151->E_155`, `dizziness` `E_79->E_76`, `runny nose`/`nasal congestion` `E_173/144->E_181`, `chills` `E_50->E_94`).
 
-| Phrase | Verified Expected DDXPlus ID | Extracted | Matched |
-|---|---|---|---|
+| Phrase | Verified Expected DDXPlus ID | Extracted Direct | Routing | Matched |
+|---|---|---|---|---|
 {map_checks}
 """)
     o5 = ev_rel["remediated_oracle_5way"]
@@ -414,7 +414,7 @@ Open-set probing across 10 stress categories (preserving untouched evaluation sp
 {c_rows}
 """)
     _md("SUSTAINED_RELIABILITY_REPORT.md", "Sustained Mixed-Workload Reliability Report", f"""
-- **Actual Elapsed Duration:** **`{sust['duration_actual_seconds']} s`** (300s target mixed workload including NL extract, polarity-override attack verification, confirm, answer/unknown, reasoning summary, and delete; note 900s extended optional run omitted to fit execution turn bounds and reported honestly as `300.06s`).
+- **Actual Elapsed Duration:** **`{sust['duration_actual_seconds']} s`** (300s target mixed workload including NL extract, polarity-override attack verification, confirm, answer/unknown, reasoning summary, and delete; note 900s extended optional run omitted to fit execution turn bounds and reported honestly as `{sust['duration_actual_seconds']}s`).
 - **Sessions Cycled:** `{sust['sessions_cycled']:,}`
 - **Total Requests Executed:** `{sust['total_requests']:,}`
 - **Unexpected Errors:** **`{sust['unexpected_errors']}`**
@@ -520,7 +520,7 @@ Returns `staged_correction_proposals` requiring subsequent `CONFIRM`.
 4. **Source-Specific Encounter Skew:** NHAMCS `non_other_clinical_top1 = 0.0939` due to `85.05%` `OTHER_ED_DIAGNOSIS`; `namcs_logreg` unserialized.
 5. **CPython Native Thread Limit:** Cooperatively timed-out threads finish safely via `ThreadPoolExecutor` backpressure & late-result discard because OS threads cannot be forcibly killed in Python.
 6. **Cohort 0/2/3 Unregistered:** Only Cohorts 1 & 4 association bundles are active in `capability_registry.py`.
-7. **Sustained Run Scope:** Executed a real `300.06s` mixed workload (`0` unexpected errors); optional 900s extended stress omitted within session window.
+7. **Sustained Run Scope:** Executed a real `{sust['duration_actual_seconds']}s` mixed workload (`{sust['unexpected_errors']}` unexpected errors); optional 900s extended stress omitted within session window.
 8. **Fallback Rule NLP Nuances:** Without the `.venv_nlp` PyTorch worker active, rule-only fallback covers common clinical phrases cleanly but misses subtle multi-clause wording.
 """)
 
