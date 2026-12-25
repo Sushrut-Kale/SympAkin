@@ -1,0 +1,128 @@
+"""FastAPI application entrypoint with lifespan checksum verification, security headers, & centralized errors."""
+
+from __future__ import annotations
+
+import secrets
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from backend.app.api.v1.routes import router as v1_router
+from backend.app.config.settings import Settings, load_settings
+from backend.app.core.exceptions import SympAkinError
+from backend.app.observability.logger import get_audit_logger
+from backend.app.security.auth_and_limits import SlidingWindowRateLimiter
+from backend.app.services.assessment_service import AssessmentService
+from nlp.conversation.conversation_engine import ConversationEngine
+from nlp.conversation.exceptions import ConversationValidationError, IllegalDialogueTransitionError
+
+
+def create_app(settings_override: Settings | None = None) -> FastAPI:
+    settings = settings_override or load_settings()
+    logger = get_audit_logger()
+    rate_limiter = SlidingWindowRateLimiter(max_requests_per_minute=settings.rate_limit_per_minute)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.settings = settings
+        app.state.assessment_service = AssessmentService(settings)
+        app.state.conversation_engine = ConversationEngine(app.state.assessment_service)
+        logger.info("SympAkin V3+V4.1 backend initialized cleanly (dataset=%s)", settings.dataset_snapshot_version)
+        try:
+            yield
+        finally:
+            if hasattr(app.state, "assessment_service"):
+                app.state.assessment_service.shutdown()
+            logger.info("SympAkin V3 backend shutting down gracefully.")
+
+    app = FastAPI(
+        title="SympAkin V3 Adaptive Medical Assessment Research Backend",
+        version="3.0.0",
+        description="Research-only adaptive symptom assessment and differential inference API.",
+        lifespan=lifespan,
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.allowed_origins),
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "DELETE"],
+        allow_headers=["Content-Type", "X-Session-Token", "X-Admin-Key", "X-Correlation-ID"],
+    )
+
+    @app.middleware("http")
+    async def security_and_correlation_middleware(request: Request, call_next):
+        corr_id = request.headers.get("X-Correlation-ID") or secrets.token_hex(8)
+        request.state.correlation_id = corr_id
+
+        # Check Content-Length header AND streamed body size (prevents headerless/chunked bypass)
+        cl = request.headers.get("content-length")
+        if cl and cl.isdigit() and int(cl) > settings.max_body_bytes:
+            return JSONResponse(
+                status_code=413,
+                content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Request body exceeds max_body_bytes limit."},
+            )
+        if request.method in ("POST", "PUT", "PATCH"):
+            raw_body = await request.body()
+            if len(raw_body) > settings.max_body_bytes:
+                return JSONResponse(
+                    status_code=413,
+                    content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Request body exceeds max_body_bytes limit."},
+                )
+
+        client_ip = request.client.host if request.client else "unknown"
+        try:
+            rate_limiter.check(client_ip)
+        except SympAkinError as exc:
+            return JSONResponse(
+                status_code=exc.http_status,
+                content={"correlation_id": corr_id, "error_code": exc.code, "message": exc.message},
+            )
+
+        response = await call_next(request)
+        response.headers["X-Correlation-ID"] = corr_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        logger.info("corr_id=%s method=%s path=%s status=%s", corr_id, request.method, request.url.path, response.status_code)
+        return response
+
+    @app.exception_handler(SympAkinError)
+    async def sympakin_exception_handler(request: Request, exc: SympAkinError):
+        corr_id = getattr(request.state, "correlation_id", "unknown")
+        return JSONResponse(
+            status_code=exc.http_status,
+            content={"correlation_id": corr_id, "error_code": exc.code, "message": exc.message},
+        )
+
+    @app.exception_handler(IllegalDialogueTransitionError)
+    async def illegal_dialogue_transition_handler(request: Request, exc: IllegalDialogueTransitionError):
+        corr_id = getattr(request.state, "correlation_id", "unknown")
+        return JSONResponse(
+            status_code=409,
+            content={"correlation_id": corr_id, "error_code": "INVALID_DIALOGUE_TRANSITION", "message": str(exc)},
+        )
+
+    @app.exception_handler(ConversationValidationError)
+    async def conversation_validation_handler(request: Request, exc: ConversationValidationError):
+        corr_id = getattr(request.state, "correlation_id", "unknown")
+        return JSONResponse(
+            status_code=422,
+            content={"correlation_id": corr_id, "error_code": "INVALID_CONVERSATION_INPUT", "message": str(exc)},
+        )
+
+    @app.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception):
+        corr_id = getattr(request.state, "correlation_id", "unknown")
+        logger.error("corr_id=%s unhandled_error=%s", corr_id, type(exc).__name__)
+        return JSONResponse(
+            status_code=500,
+            content={"correlation_id": corr_id, "error_code": "INTERNAL_SERVER_ERROR", "message": "An unexpected internal server error occurred."},
+        )
+
+    app.include_router(v1_router)
+    return app
+
+
+app = create_app()

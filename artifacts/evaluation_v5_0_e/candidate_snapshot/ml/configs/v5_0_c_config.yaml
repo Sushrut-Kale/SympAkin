@@ -1,0 +1,63 @@
+schema_version: "5.0.0-c"
+release_version: "SYMPAKIN_PROBABILISTIC_V5_0_C_DEV"
+activation_status: "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+frozen_bayesian_engine: "ddxplus_bayesian_eig_v3"
+random_seed: 42
+
+artifacts_dir: "S:/SympAkin/artifacts/probabilistic_v5_0_c"
+docs_dir: "S:/SympAkin/documentation/v5_0_c"
+v5_0_a_dir: "S:/SympAkin/medical_data_repository/12_reasoning_v5_0_a"
+v5_0_b_dir: "S:/SympAkin/artifacts/association_v5_0_b"
+v5_0_b_docs: "S:/SympAkin/documentation/v5_0_b"
+mdr_dir: "S:/SympAkin/medical_data_repository"
+
+duckdb_memory_limit: "1GB"
+duckdb_threads: 2
+
+eligibility_thresholds: [50, 100, 250, 500, 1000]
+min_multiclass_train_cases: 100
+min_phenotype_profile_cases: 50
+
+forbidden_target_leakage_columns:
+  - "diagnosis_id"
+  - "diagnosis_name"
+  - "diagnosis_status"
+  - "diagnosis_confirmation_method"
+  - "triage_label"
+  - "discharge_disposition"
+  - "discharge_codes"
+  - "post_diagnosis_treatment"
+  - "billing_code"
+
+allowed_license_profiles:
+  - "unrestricted"
+  - "research_only"
+blocked_license_profiles:
+  - "unverified_quarantine"
+
+bayesian_params:
+  laplace_alpha: 1.0
+  laplace_beta: 1.0
+  dirichlet_alpha: 0.5
+  hierarchical_shrinkage_lambda: 10.0
+
+lightgbm_params:
+  n_estimators: 60
+  max_depth: 5
+  num_leaves: 23
+  learning_rate: 0.08
+  min_child_samples: 25
+  subsample: 0.85
+  colsample_bytree: 0.8
+  n_jobs: 4
+  random_state: 42
+  verbose: -1
+
+calibration_params:
+  ece_bins: 15
+  abstention_min_max_prob: 0.40
+  abstention_max_entropy: 2.20
+  abstention_min_margin: 0.12
+  abstention_min_coverage: 1
+
+adaptive_question_budgets: [1, 3, 5, 10, 15, 20]

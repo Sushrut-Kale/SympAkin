@@ -1,0 +1,88 @@
+schema_version: "1.0.0"
+snapshot_target: "SYMPAKIN_NLP_DATA_V4_0_A"
+
+medical_entities:
+  SYMPTOM:
+    description: "Patient-experienced manifestation or complaint (e.g., fever, nausea, headache)."
+    gold_sources: ["cadec (Symptom)", "medmentions (Sign_or_Symptom ST21pv mapped)"]
+    weak_sources: ["clinical_dialogues_rules", "ddxplus_symptom_lexicon"]
+  CLINICAL_SIGN:
+    description: "Clinician-observed finding or exam sign (e.g., CADEC Finding, Murmur)."
+    gold_sources: ["cadec (Finding)", "medmentions (Finding/Disease)"]
+    weak_sources: ["clinical_dialogues_rules"]
+  DISEASE:
+    description: "Diagnosed disease, disorder, syndrome, or pathological condition."
+    gold_sources: ["ncbi_disease (DiseaseClass/SpecificDisease/Modifier)", "cadec (Disease)", "medmentions (Disease_or_Syndrome)"]
+    weak_sources: ["disease_lexicon"]
+  MEDICATION:
+    description: "Pharmaceutical drug, active ingredient, or therapeutic compound."
+    gold_sources: ["cadec (Drug)", "medmentions (Pharmacologic_Substance)"]
+    weak_sources: []
+  ALLERGY:
+    description: "Hypersensitivity / drug or environmental allergy (e.g., ADR/allergy)."
+    gold_sources: ["cadec (ADR mapped contextually when allergy)"]
+    weak_sources: ["ddxplus_allergy_history_rules"]
+  ANATOMY:
+    description: "Body part, organ, tissue, or anatomical structure."
+    gold_sources: ["medmentions (Body_Location/Anatomical_Structure)"]
+    weak_sources: ["uberon_anatomy_lexicon"]
+  CLINICAL_MEASUREMENT:
+    description: "Vital sign, lab test name, or physiological measurement."
+    gold_sources: ["medmentions (Laboratory_or_Test_Result)"]
+    weak_sources: ["clinical_attribute_rules"]
+  MEDICAL_PROCEDURE:
+    description: "Diagnostic test, imaging study, or surgical/therapeutic procedure."
+    gold_sources: ["medmentions (Diagnostic_Procedure/Therapeutic_Procedure)"]
+    weak_sources: []
+  RISK_FACTOR:
+    description: "Epidemiological risk factor, lifestyle exposure, smoking, travel, medical history factor."
+    gold_sources: []
+    weak_sources: ["risk_factors_rules", "ddxplus_risk_history_questions"]
+
+clinical_attributes:
+  - SEVERITY
+  - DURATION
+  - FREQUENCY
+  - ONSET
+  - TEMPORAL_EXPRESSION
+  - TRIGGER
+  - RELIEVING_FACTOR
+  - AGGRAVATING_FACTOR
+  - LATERALITY
+  - ANATOMICAL_LOCATION
+  - MEASUREMENT_VALUE
+  - MEASUREMENT_UNIT
+
+context_indicators:
+  - NEGATION_CUE
+  - UNCERTAINTY_CUE
+  - EXPERIENCER_CUE
+  - HISTORICAL_CUE
+  - HYPOTHETICAL_CUE
+
+assertion_values:
+  - PRESENT
+  - ABSENT
+  - UNCERTAIN
+  - UNKNOWN
+  - NOT_ASKED
+  - NOT_APPLICABLE
+
+temporality_values:
+  - CURRENT
+  - HISTORICAL
+  - FUTURE
+  - HYPOTHETICAL
+  - UNKNOWN
+
+experiencer_values:
+  - PATIENT
+  - FAMILY_MEMBER
+  - OTHER_PERSON
+  - UNKNOWN
+
+supported_tagging_schemes:
+  - BIO
+  - BIOES
+  - CHAR_SPAN
+  - DISCONTINUOUS_CHAR_SPANS

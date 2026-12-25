@@ -1,0 +1,56 @@
+candidate_id: SYMPAKIN_MULTI_ENGINE_V5_0_E_R_DEV
+base_v5_0_e_candidate_id: SYMPAKIN_MULTI_ENGINE_V5_0_E_EVALUATION_CANDIDATE
+paths:
+  artifacts_dir: S:/SympAkin/artifacts/evaluation_v5_0_e_r
+  docs_dir: S:/SympAkin/documentation/v5_0_e_r
+  v5_0_e_snapshot_dir: S:/SympAkin/artifacts/evaluation_v5_0_e/candidate_snapshot
+  v5_0_e_manifest: S:/SympAkin/documentation/v5_0_e/EVALUATION_CANDIDATE_MANIFEST.json
+
+security:
+  confirmation_immutable_fields:
+    - evidence_id
+    - canonical_concept_id
+    - presence_status
+    - value
+    - multiselect_values
+    - severity
+    - duration
+    - frequency
+    - onset
+    - anatomy
+    - laterality
+    - experiencer
+    - temporality
+    - mapping_confidence
+    - evidence_confidence
+    - source_identity
+    - license_profile
+    - proposal_digest
+    - ownership
+    - session_id
+    - is_correction
+  proposal_ttl_seconds: 900
+  hmac_key_env: SYMPAKIN_PROPOSAL_HMAC_KEY
+
+timeout:
+  default_per_engine_seconds: 2.0
+  controlled_bench_deadline_seconds: 0.05
+  controlled_bench_work_seconds: 0.35
+  controlled_bench_p95_target_ms: 100.0
+  max_worker_threads: 4
+  max_queued_tasks_per_engine: 16
+
+conversation:
+  max_clarification_attempts: 2
+  max_consecutive_no_progress_turns: 2
+  max_total_unknown_skips_before_sufficiency_check: 6
+  enable_progress_guard: true
+
+benchmarks:
+  sustained_primary_seconds: 300
+  sustained_extended_seconds: 900
+  sustained_max_rss_mb: 5500.0
+  legacy_parity_cases: 100
+  confirmation_security_min_cases: 50
+  timeout_stress_repeats: 100
+  conversation_new_scenarios_min: 200

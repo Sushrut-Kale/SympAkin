@@ -1,0 +1,29 @@
+# SympAkin V3 Reproducibility & Engine Configuration
+version: "3.0.0"
+dataset_snapshot_version: "V2_FROZEN_2026_12_24"
+random_seed: 42
+ddxplus:
+  pathologies: 49
+  evidences: 223
+  splits:
+    train_limit: null # full official 1,025,602 train split
+    calibration_fraction_from_train: 0.10 # reserved deterministically from train for calibration
+    validate_limit: null # full official 132,448 validate split
+    test_locked: true # NEVER used during development/tuning/calibration
+questioning:
+  default_max_questions: 20
+  min_eig_threshold: 0.015
+  entropy_abstention_threshold: 2.8
+  confidence_abstention_threshold: 0.25
+  require_safety_screening: true
+backend:
+  host: "127.0.0.1"
+  port: 8000
+  session_ttl_seconds: 3600
+  max_body_bytes: 65536
+  rate_limit_per_minute: 120
+  session_db_path: "artifacts/sessions/sympakin_sessions.db"
+licensing:
+  allowed_default_tiers: ["unrestricted", "research_only"]
+  quarantined_excluded_by_default: true
+  restricted_excluded: true

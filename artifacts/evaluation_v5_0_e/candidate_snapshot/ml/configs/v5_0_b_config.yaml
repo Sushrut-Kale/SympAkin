@@ -1,0 +1,39 @@
+version: "5.0.0-b"
+engine_id: "sympakin_association_reasoner_v5_0_b"
+v5_0_a_dir: "S:/SympAkin/medical_data_repository/12_reasoning_v5_0_a"
+artifacts_dir: "S:/SympAkin/artifacts/association_v5_0_b"
+docs_dir: "S:/SympAkin/documentation/v5_0_b"
+
+cohorts:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+
+license_profiles:
+  - unrestricted
+  - research_only
+
+scoring:
+  retrieval_max_candidates: 500
+  idf_cap: 6.0
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  interval_mode: "conservative_midpoint" # conservative | midpoint | optimistic
+  negative_exclusion_penalty_weight: 0.50
+  conflict_conservative_penalty: 0.25
+  corroboration_bonus_per_lineage: 0.10
+  max_corroboration_bonus: 0.25
+
+abstention:
+  min_supported_positive_observations: 1
+  min_top_score: 0.15
+  min_top1_top2_margin_for_confident_ambig: 0.02
+  min_evidence_coverage_ratio: 0.25
+
+traversal:
+  max_depth: 2
+  max_nodes: 200
+
+activation_status: "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
