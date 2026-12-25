@@ -216,7 +216,7 @@ def main() -> None:
 
         # Run Chromium Quality Mode Performance Benchmark (HIGH, BALANCED, LOW + live browser RAM)
         perf_script = r"""
-import { chromium } from 'playwright';
+import { chromium } from '@playwright/test';
 import { execSync } from 'node:child_process';
 (async () => {
   const browser = await chromium.launch({
@@ -234,7 +234,8 @@ import { execSync } from 'node:child_process';
   for (const tier of ['HIGH', 'BALANCED', 'LOW']) {
     await page.goto('http://127.0.0.1:5173/settings');
     await page.getByTestId(`quality-btn-${tier}`).click();
-    await page.getByRole('link', { name: /Consultation Room/i }).click();
+    await page.goto('http://127.0.0.1:5173/consultation');
+    await page.waitForSelector('[data-testid="doctor-activity-badge"]', { timeout: 25000 });
     await page.waitForTimeout(3800);
     const sample = await page.evaluate(() => window.__SYMPAKIN_PERF__ || { fps: 0, frameTimeMs: 0, p95FrameTimeMs: 0, drawCalls: 0, triangles: 0, textures: 0, geometries: 0 });
     tiers[tier] = sample;
@@ -260,6 +261,8 @@ import { execSync } from 'node:child_process';
         perf_tmp.write_text(perf_script, encoding="utf-8")
         p_out = subprocess.run(["node", str(perf_tmp)], cwd=str(FE), capture_output=True, text=True, timeout=180)
         perf_tmp.unlink(missing_ok=True)
+        if p_out.returncode != 0:
+            print("Perf script stderr:", p_out.stderr[-800:])
         perf_data = {"first_doctor_render_ms": 0.0, "renderer_backend": "SwiftShader", "browser_rss_mb": 0.0, "quality_modes": {"HIGH": {}, "BALANCED": {}, "LOW": {}}}
         for line in p_out.stdout.splitlines():
             if line.startswith("PERF_JSON:"):
@@ -286,6 +289,8 @@ import { execSync } from 'node:child_process';
         (ART / "benchmarks").mkdir(parents=True, exist_ok=True)
         (ART / "benchmarks" / "frontend_performance_benchmark.json").write_text(json.dumps(bench, indent=2), encoding="utf-8")
         print("BENCHMARK SAVED:", json.dumps(bench, indent=2))
+        if pw_res.returncode != 0:
+            raise SystemExit(pw_res.returncode)
     finally:
         subprocess.run(["cmd", "/c", f"taskkill /PID {be_proc.pid} /T /F"], capture_output=True)
         subprocess.run(["cmd", "/c", f"taskkill /PID {fe_proc.pid} /T /F"], capture_output=True)

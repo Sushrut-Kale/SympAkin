@@ -1,0 +1,18 @@
+{
+  "measured_utc": "2026-12-25T19:35:19.551940+00:00",
+  "cold_usable_ms": 21292.41,
+  "first_doctor_render_ms": 0.0,
+  "renderer_backend": "SwiftShader",
+  "quality_modes": {
+    "HIGH": {},
+    "BALANCED": {},
+    "LOW": {}
+  },
+  "backend_tree_rss_mb": 3065.33,
+  "browser_rss_mb": 608.94,
+  "combined_rss_mb": 3674.27,
+  "gpu_vram_used_mb": 1384.0,
+  "gpu_vram_total_mb": 8151.0,
+  "external_requests_observed": 0,
+  "playwright_exit_code": 1
+}

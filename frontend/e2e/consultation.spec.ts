@@ -1,7 +1,9 @@
 import { test, expect, Page } from "@playwright/test";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SHOTS_DIR = path.resolve(__dirname, "../../artifacts/frontend_v6_0_a/screenshots");
 fs.mkdirSync(SHOTS_DIR, { recursive: true });
 
