@@ -64,6 +64,7 @@ export type EvidenceProposal = z.infer<typeof ProposalSchema>;
 
 export const PendingQuestionOptionSchema = z.union([
   z.string(),
+  z.number(),
   z
     .object({
       value: z.union([z.string(), z.number()]).optional(),

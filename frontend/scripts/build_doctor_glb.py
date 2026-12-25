@@ -168,7 +168,12 @@ def style_clothing_materials(clothes_objs: list[bpy.types.Object]) -> None:
             mesh.materials.append(mat_shirt)
 
 
-def make_textured_pbr_material(name: str, image_path: Path, roughness: float = 0.56) -> bpy.types.Material:
+def make_textured_pbr_material(
+    name: str,
+    image_path: Path,
+    roughness: float = 0.56,
+    tint: tuple[float, float, float, float] | None = None,
+) -> bpy.types.Material:
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -176,7 +181,16 @@ def make_textured_pbr_material(name: str, image_path: Path, roughness: float = 0
     tex = nt.nodes.new("ShaderNodeTexImage")
     tex.image = bpy.data.images.load(str(image_path), check_existing=True)
     if bsdf:
-        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        if tint is not None:
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            mix.blend_type = "MULTIPLY"
+            mix.inputs["Factor"].default_value = 1.0
+            mix.inputs[7].default_value = tint
+            nt.links.new(tex.outputs["Color"], mix.inputs[6])
+            nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+        else:
+            nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
         bsdf.inputs["Roughness"].default_value = roughness
         if "Alpha" in bsdf.inputs:
             bsdf.inputs["Alpha"].default_value = 1.0
@@ -381,10 +395,10 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
         chest_pitch: float = 0.0,
         head_pitch: float = 0.0,
         head_yaw: float = 0.0,
-        l_arm: tuple[float, float, float] = (-24.0, 36.0, 0.0),
-        r_arm: tuple[float, float, float] = (-24.0, -36.0, 0.0),
-        l_fore: tuple[float, float, float] = (-64.0, 0.0, -28.0),
-        r_fore: tuple[float, float, float] = (-64.0, 0.0, 28.0),
+        l_arm: tuple[float, float, float] = (-24.0, 52.0, 0.0),
+        r_arm: tuple[float, float, float] = (-24.0, -52.0, 0.0),
+        l_fore: tuple[float, float, float] = (-66.0, 0.0, -24.0),
+        r_fore: tuple[float, float, float] = (-66.0, 0.0, 24.0),
     ) -> None:
         # In world space (+X = character left, -Y = forward face direction, +Z = up):
         # Negative X rotation tilts -Z bone tail forward toward -Y!
@@ -421,20 +435,20 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
 
     specs = [
         ("IDLE_SEATED", 60, lambda f: apply_base_seated(f, chest_pitch=2.0 * math.sin(f * math.pi / 30.0), head_pitch=1.5 * math.sin(f * math.pi / 30.0))),
-        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_arm=(-30.0, -30.0, 0.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, 22.0))),
+        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_arm=(-30.0, -48.0, 0.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, 22.0))),
         ("LISTENING", 48, lambda f: apply_base_seated(f, chest_pitch=4.0, head_pitch=3.0 + 3.0 * math.sin(f * math.pi / 24.0), head_yaw=-4.0)),
         ("ATTENTIVE_NOD", 30, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=8.0 * math.sin(f * math.pi / 15.0))),
-        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=14.0, head_yaw=10.0, r_arm=(-30.0, -32.0, 0.0), r_fore=(-68.0, 0.0, 30.0 + 6.0 * math.sin(f * math.pi / 8.0)))),
-        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=15.0, head_yaw=8.0, l_arm=(-28.0, 32.0, 0.0), l_fore=(-68.0, 0.0, -28.0))),
-        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=9.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-26.0, -32.0, 0.0), r_fore=(-68.0, 0.0, 26.0))),
-        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-28.0, -30.0, 0.0), r_fore=(-70.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, 26.0))),
-        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-28.0, 30.0, 0.0), r_arm=(-28.0, -30.0, 0.0), l_fore=(-68.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, -24.0), r_fore=(-68.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, 24.0))),
-        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-27.0, -32.0, 0.0), r_fore=(-68.0, 0.0, 26.0))),
+        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=14.0, head_yaw=10.0, r_arm=(-30.0, -50.0, 0.0), r_fore=(-68.0, 0.0, 26.0 + 6.0 * math.sin(f * math.pi / 8.0)))),
+        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=15.0, head_yaw=8.0, l_arm=(-28.0, 50.0, 0.0), l_fore=(-68.0, 0.0, -24.0))),
+        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=9.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-26.0, -50.0, 0.0), r_fore=(-68.0, 0.0, 24.0))),
+        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-28.0, -48.0, 0.0), r_fore=(-70.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, 24.0))),
+        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-28.0, 48.0, 0.0), r_arm=(-28.0, -48.0, 0.0), l_fore=(-68.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, -22.0), r_fore=(-68.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, 22.0))),
+        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-27.0, -50.0, 0.0), r_fore=(-68.0, 0.0, 24.0))),
         ("WAITING_FOR_CONFIRMATION", 48, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=6.0, head_yaw=5.0)),
         ("ACKNOWLEDGING", 32, lambda f: apply_base_seated(f, chest_pitch=3.5, head_pitch=9.0 * math.sin(f * math.pi / 16.0))),
-        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-26.0, 32.0, 0.0), r_arm=(-26.0, -32.0, 0.0), l_fore=(-64.0, 0.0, -24.0), r_fore=(-64.0, 0.0, 24.0))),
+        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-26.0, 50.0, 0.0), r_arm=(-26.0, -50.0, 0.0), l_fore=(-64.0, 0.0, -22.0), r_fore=(-64.0, 0.0, 22.0))),
         ("SESSION_COMPLETE", 48, lambda f: apply_base_seated(f, chest_pitch=-1.0, head_pitch=5.0 * math.sin(f * math.pi / 24.0))),
-        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-30.0, -30.0, 0.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, 22.0))),
+        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-30.0, -48.0, 0.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, 22.0))),
     ]
 
     if not arm_obj.animation_data:
@@ -499,7 +513,7 @@ def main() -> None:
     loaded_objs: list[bpy.types.Object] = []
     clothes_objs: list[bpy.types.Object] = []
     asset_plan = [
-        ("Eyes", "eyes", ("high-poly.mhclo", "low-poly.mhclo"), True),
+        ("Eyes", "eyes", ("low-poly.mhclo", "high-poly.mhclo"), True),
         ("Teeth", "teeth", ("teeth_base.mhclo",), True),
         ("Eyebrows", "eyebrows", ("eyebrow002.mhclo", "eyebrow001.mhclo"), True),
         ("Eyelashes", "eyelashes", ("eyelashes01.mhclo",), True),
@@ -526,7 +540,12 @@ def main() -> None:
 
     skin_tex = find_asset_file("skins", ("middleage_lightskinned_male_diffuse.png",), exts=(".png",))
     if skin_tex:
-        skin_pbr = make_textured_pbr_material("Mat_Doctor_Skin_Color", skin_tex, roughness=0.56)
+        skin_pbr = make_textured_pbr_material(
+            "Mat_Doctor_Skin_Color",
+            skin_tex,
+            roughness=0.58,
+            tint=(1.0, 0.78, 0.65, 1.0),
+        )
         basemesh.data.materials.clear()
         basemesh.data.materials.append(skin_pbr)
         print("Applied opaque textured skin:", skin_tex.name)

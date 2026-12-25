@@ -39,6 +39,7 @@ test.describe("SympAkin V6.0-A Virtual Hospital Full E2E Consultation & Visual A
     await page.getByTestId("start-consultation-btn").click();
     await expect(page).toHaveURL(/\/consultation\/sess_/);
     await expect(page.getByTestId("doctor-activity-badge")).toBeVisible();
+    await expect(page.getByText(/[1-9]\d*,?\d* tris/)).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("doctor-activity-badge")).toHaveAttribute("data-doctor-state", /GREETING|IDLE/);
     await shot(page, "03_doctor_greeting.png");
 

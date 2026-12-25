@@ -58,8 +58,9 @@ export const AdaptiveQuestionCard: React.FC<AdaptiveQuestionCardProps> = ({
         <div className="space-y-2">
           <div className="flex flex-wrap gap-1.5">
             {options.map((opt, idx) => {
-              const label = typeof opt === "string" ? opt : opt.meaning || opt.label || String(opt.code ?? opt.value ?? idx);
-              const val = typeof opt === "string" ? opt : String(opt.value ?? opt.code ?? label);
+              const isPrim = typeof opt === "string" || typeof opt === "number";
+              const label = isPrim ? String(opt) : opt.meaning || opt.label || String(opt.code ?? opt.value ?? idx);
+              const val = isPrim ? String(opt) : String(opt.value ?? opt.code ?? label);
               const active = selectedChoice === val;
               return (
                 <button

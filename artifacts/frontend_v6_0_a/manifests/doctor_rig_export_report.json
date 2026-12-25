@@ -135,14 +135,14 @@
       0.094
     ],
     "farm_l": [
-      0.233,
-      -0.077,
-      -0.129
+      0.204,
+      -0.089,
+      -0.131
     ],
     "hand_l": [
-      0.441,
-      -0.192,
-      -0.108
+      0.323,
+      -0.246,
+      0.002
     ]
   },
   "meshes": [
@@ -155,6 +155,11 @@
       "name": "SympAkin_Doctor_Body.high-poly",
       "vertices": 197,
       "polygons": 300
+    },
+    {
+      "name": "SympAkin_Doctor_Body.teeth_base",
+      "vertices": 781,
+      "polygons": 1017
     },
     {
       "name": "SympAkin_Doctor_Body.eyebrow002",
@@ -184,7 +189,7 @@
     {
       "name": "Doctor_Stethoscope_Tube",
       "vertices": 94,
-      "polygons": 180
+      "polygons": 178
     },
     {
       "name": "Doctor_Stethoscope_Diaphragm",
@@ -197,6 +202,6 @@
       "polygons": 6
     }
   ],
-  "total_polygons_primary": 17478,
-  "primary_glb_bytes": 8258384
+  "total_polygons_primary": 18493,
+  "primary_glb_bytes": 8539868
 }
