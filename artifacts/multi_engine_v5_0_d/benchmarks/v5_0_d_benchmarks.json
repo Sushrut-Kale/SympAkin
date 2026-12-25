@@ -1,0 +1,574 @@
+{
+  "completed_utc": "2026-12-25T16:08:06Z",
+  "total_benchmark_seconds": 51.31,
+  "legacy_parity": {
+    "scenarios_tested": 25,
+    "max_differential_abs_diff": 0.0,
+    "max_entropy_abs_diff": 5.000000000032756e-05,
+    "next_question_parity_rate": 0.92,
+    "safety_parity_rate": 1.0,
+    "exact_parity_passed": false,
+    "details": [
+      {
+        "scenario": "acute_chest_fever",
+        "max_score_diff": 0.0,
+        "entropy_diff": 1e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "respiratory_cough_dyspnea",
+        "max_score_diff": 0.0,
+        "entropy_diff": 0.0,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "pediatric_rash_fever",
+        "max_score_diff": 0.0,
+        "entropy_diff": 1e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "categorical_pain_site_sev",
+        "max_score_diff": 0.0,
+        "entropy_diff": 5e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "explicit_negative_evidence",
+        "max_score_diff": 0.0,
+        "entropy_diff": 4e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "unknown_and_uncertain_ignored",
+        "max_score_diff": 0.0,
+        "entropy_diff": 3e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "gi_nausea_diarrhea",
+        "max_score_diff": 0.0,
+        "entropy_diff": 1e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "musculoskeletal_no_fever",
+        "max_score_diff": 0.0,
+        "entropy_diff": 4e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "anaphylaxis_wheeze",
+        "max_score_diff": 0.0,
+        "entropy_diff": 4e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "empty_age_unknown_sex",
+        "max_score_diff": 0.0,
+        "entropy_diff": 4e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "other_sex_handled",
+        "max_score_diff": 0.0,
+        "entropy_diff": 1e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "correction_flow_flip",
+        "max_score_diff": 0.0,
+        "entropy_diff": 1e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "multi_turn_five_answers",
+        "max_score_diff": 0.0,
+        "entropy_diff": 3e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "safety_escalation_red_flag",
+        "max_score_diff": 0.0,
+        "entropy_diff": 5e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "unrecognized_nonsense_complaint",
+        "max_score_diff": 0.0,
+        "entropy_diff": 1e-05,
+        "next_q_match": false,
+        "safety_match": true
+      },
+      {
+        "scenario": "geriatric_male_uti_abd",
+        "max_score_diff": 0.0,
+        "entropy_diff": 5e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "young_female_headache",
+        "max_score_diff": 0.0,
+        "entropy_diff": 4e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "smoker_risk_dyspnea",
+        "max_score_diff": 0.0,
+        "entropy_diff": 1e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "travel_fever_exposure",
+        "max_score_diff": 0.0,
+        "entropy_diff": 3e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "palpitations_dizzy",
+        "max_score_diff": 0.0,
+        "entropy_diff": 2e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "wheeze_asthma_like",
+        "max_score_diff": 0.0,
+        "entropy_diff": 1e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "epistaxis_bleeding",
+        "max_score_diff": 0.0,
+        "entropy_diff": 5e-05,
+        "next_q_match": false,
+        "safety_match": true
+      },
+      {
+        "scenario": "hemoptysis_cough",
+        "max_score_diff": 0.0,
+        "entropy_diff": 4e-05,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "edema_dyspnea",
+        "max_score_diff": 0.0,
+        "entropy_diff": 0.0,
+        "next_q_match": true,
+        "safety_match": true
+      },
+      {
+        "scenario": "skin_itching_rash",
+        "max_score_diff": 0.0,
+        "entropy_diff": 2e-05,
+        "next_q_match": true,
+        "safety_match": true
+      }
+    ]
+  },
+  "research_modes_comparison": {
+    "LEGACY_BAYESIAN": {
+      "license_profile": "unrestricted",
+      "vignettes_run": 12,
+      "mean_successful_engines": 0.33,
+      "latency_p50_ms": 2.54,
+      "latency_p95_ms": 5.09,
+      "latency_max_ms": 7.2,
+      "sample_outputs": [
+        {
+          "vignette": "v1_acs",
+          "successful_engines": [
+            "ddxplus_bayesian_eig_v3"
+          ],
+          "top_organized_candidate": "Pulmonary neoplasm",
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v4_marfan_rare",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v5_ed_triage",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        }
+      ]
+    },
+    "BAYESIAN_WITH_ASSOCIATION_SHADOW": {
+      "license_profile": "unrestricted",
+      "vignettes_run": 12,
+      "mean_successful_engines": 0.5,
+      "latency_p50_ms": 2.91,
+      "latency_p95_ms": 1698.17,
+      "latency_max_ms": 3756.52,
+      "sample_outputs": [
+        {
+          "vignette": "v1_acs",
+          "successful_engines": [
+            "ddxplus_bayesian_eig_v3"
+          ],
+          "top_organized_candidate": "Pulmonary neoplasm",
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v4_marfan_rare",
+          "successful_engines": [
+            "association_unrestricted_cohort_4"
+          ],
+          "top_organized_candidate": "Stickler syndrome",
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v5_ed_triage",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        }
+      ]
+    },
+    "EXPANDED_ASSOCIATION_RESEARCH": {
+      "license_profile": "unrestricted",
+      "vignettes_run": 12,
+      "mean_successful_engines": 0.17,
+      "latency_p50_ms": 1.65,
+      "latency_p95_ms": 9.71,
+      "latency_max_ms": 10.8,
+      "sample_outputs": [
+        {
+          "vignette": "v1_acs",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v4_marfan_rare",
+          "successful_engines": [
+            "association_unrestricted_cohort_4"
+          ],
+          "top_organized_candidate": "Stickler syndrome",
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v5_ed_triage",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        }
+      ]
+    },
+    "DDXPLUS_MODEL_COMPARISON": {
+      "license_profile": "research_only",
+      "vignettes_run": 12,
+      "mean_successful_engines": 0.83,
+      "latency_p50_ms": 63.81,
+      "latency_p95_ms": 72.15,
+      "latency_max_ms": 73.85,
+      "sample_outputs": [
+        {
+          "vignette": "v1_acs",
+          "successful_engines": [
+            "ddxplus_bayesian_eig_v3"
+          ],
+          "top_organized_candidate": "Pulmonary neoplasm",
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v4_marfan_rare",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v5_ed_triage",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        }
+      ]
+    },
+    "NHAMCS_ED_RESEARCH": {
+      "license_profile": "research_only",
+      "vignettes_run": 12,
+      "mean_successful_engines": 0.17,
+      "latency_p50_ms": 0.61,
+      "latency_p95_ms": 13.44,
+      "latency_max_ms": 28.7,
+      "sample_outputs": [
+        {
+          "vignette": "v1_acs",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v4_marfan_rare",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v5_ed_triage",
+          "successful_engines": [
+            "nhamcs_ed_lightgbm_v5c",
+            "nhamcs_ed_logreg_v5c"
+          ],
+          "top_organized_candidate": "Pain in joint",
+          "cross_engine_overlap": 0
+        }
+      ]
+    },
+    "NAMCS_AMBULATORY_RESEARCH": {
+      "license_profile": "research_only",
+      "vignettes_run": 12,
+      "mean_successful_engines": 0.0,
+      "latency_p50_ms": 0.57,
+      "latency_p95_ms": 2.71,
+      "latency_max_ms": 5.09,
+      "sample_outputs": [
+        {
+          "vignette": "v1_acs",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v4_marfan_rare",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v5_ed_triage",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        }
+      ]
+    },
+    "PHENOTYPE_EXPLORATION_RESEARCH": {
+      "license_profile": "research_only",
+      "vignettes_run": 12,
+      "mean_successful_engines": 0.75,
+      "latency_p50_ms": 2.46,
+      "latency_p95_ms": 4834.11,
+      "latency_max_ms": 10724.25,
+      "sample_outputs": [
+        {
+          "vignette": "v1_acs",
+          "successful_engines": [],
+          "top_organized_candidate": null,
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v4_marfan_rare",
+          "successful_engines": [
+            "association_research_only_cohort_4",
+            "phenopacket_conditional_phenotype_v5c"
+          ],
+          "top_organized_candidate": "classic homocystinuria",
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v5_ed_triage",
+          "successful_engines": [
+            "phenopacket_conditional_phenotype_v5c"
+          ],
+          "top_organized_candidate": "OMIM:256500",
+          "cross_engine_overlap": 0
+        }
+      ]
+    },
+    "MULTI_ENGINE_RESEARCH": {
+      "license_profile": "research_only",
+      "vignettes_run": 12,
+      "mean_successful_engines": 2.33,
+      "latency_p50_ms": 122.04,
+      "latency_p95_ms": 137.43,
+      "latency_max_ms": 141.97,
+      "sample_outputs": [
+        {
+          "vignette": "v1_acs",
+          "successful_engines": [
+            "ddxplus_bayesian_eig_v3",
+            "knowledge_graph_v5",
+            "phenopacket_conditional_phenotype_v5c"
+          ],
+          "top_organized_candidate": "Pulmonary neoplasm",
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v4_marfan_rare",
+          "successful_engines": [
+            "association_research_only_cohort_4",
+            "knowledge_graph_v5",
+            "phenopacket_conditional_phenotype_v5c"
+          ],
+          "top_organized_candidate": "classic homocystinuria",
+          "cross_engine_overlap": 0
+        },
+        {
+          "vignette": "v5_ed_triage",
+          "successful_engines": [
+            "knowledge_graph_v5",
+            "phenopacket_conditional_phenotype_v5c"
+          ],
+          "top_organized_candidate": "OMIM:256500",
+          "cross_engine_overlap": 0
+        }
+      ]
+    }
+  },
+  "concurrency": {
+    "concurrency_1": {
+      "requests_sessions": 1,
+      "errors": 0,
+      "error_details": [],
+      "wall_seconds": 0.064,
+      "throughput_sessions_per_sec": 15.67,
+      "latency_p50_ms": 62.9,
+      "latency_p95_ms": 62.9,
+      "latency_max_ms": 62.9
+    },
+    "concurrency_5": {
+      "requests_sessions": 5,
+      "errors": 0,
+      "error_details": [],
+      "wall_seconds": 0.104,
+      "throughput_sessions_per_sec": 48.18,
+      "latency_p50_ms": 61.04,
+      "latency_p95_ms": 95.41,
+      "latency_max_ms": 99.4
+    },
+    "concurrency_10": {
+      "requests_sessions": 10,
+      "errors": 0,
+      "error_details": [],
+      "wall_seconds": 0.235,
+      "throughput_sessions_per_sec": 42.57,
+      "latency_p50_ms": 126.55,
+      "latency_p95_ms": 196.23,
+      "latency_max_ms": 223.19
+    },
+    "concurrency_20": {
+      "requests_sessions": 20,
+      "errors": 0,
+      "error_details": [],
+      "wall_seconds": 1.087,
+      "throughput_sessions_per_sec": 18.39,
+      "latency_p50_ms": 247.05,
+      "latency_p95_ms": 963.01,
+      "latency_max_ms": 1077.45
+    },
+    "concurrency_50": {
+      "requests_sessions": 50,
+      "errors": 0,
+      "error_details": [],
+      "wall_seconds": 1.291,
+      "throughput_sessions_per_sec": 38.74,
+      "latency_p50_ms": 211.87,
+      "latency_p95_ms": 1047.51,
+      "latency_max_ms": 1247.48
+    },
+    "revision_lock_conflict_check": {
+      "first_update_status": 200,
+      "stale_revision_status": 409,
+      "conflict_blocked_409": true
+    }
+  },
+  "process_tree_memory": {
+    "worker_spawned": true,
+    "worker_health": {
+      "status": "HYBRID_READY",
+      "license_profile": "research_only",
+      "device": "cuda",
+      "uptime_seconds": 6.56,
+      "models": {
+        "ner_medical": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+        "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
+        "clinical_context_assertion": "sympakin_context_assertion_distilbert",
+        "dialogue_answer": "sympakin_dialogue_answer_distilbert"
+      },
+      "error": null
+    },
+    "nlp_inference_mode": {
+      "ner_model": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+      "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
+      "context_policy": "v4_0_b_rules_primary+distilbert_shadow",
+      "dialogue_model": "sympakin_dialogue_answer_distilbert"
+    },
+    "baseline_rss_mb": 2777.85,
+    "active_main_rss_mb": 2818.42,
+    "active_child_processes": [
+      {
+        "pid": 31456,
+        "name": "python.exe",
+        "rss_mb": 5.59
+      },
+      {
+        "pid": 30672,
+        "name": "python.exe",
+        "rss_mb": 1616.85
+      }
+    ],
+    "active_aggregate_process_tree_rss_mb": 4440.86,
+    "post_shutdown_child_processes": 0,
+    "lru_cache_bounded_size": true,
+    "loader_status": {
+      "cached_association_bundles": [
+        "unrestricted_cohort_4",
+        "research_only_cohort_1",
+        "research_only_cohort_4"
+      ],
+      "cached_probabilistic_models": [
+        "ddxplus_mixed_parent_nb_v5c",
+        "phenopacket_conditional_phenotype_v5c"
+      ],
+      "max_cached_association_bundles": 3
+    },
+    "gpu_snapshot": {
+      "queried": true,
+      "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vram_used_mb": 1386.0,
+      "vram_total_mb": 8151.0
+    },
+    "system_ram_total_gb": 15.71,
+    "system_ram_available_gb": 1.95
+  },
+  "fault_injection_and_security": {
+    "tamper_isolated_failed_status": "ELIGIBLE",
+    "tamper_healthy_v3_status": "ABSTAINED",
+    "tamper_safety_preserved": false,
+    "timeout_graceful_handled": false,
+    "license_block_status": "ELIGIBLE",
+    "score_fusion_strictly_blocked": true,
+    "worker_down_rule_fallback_ok": true,
+    "pending_proposals_not_confirmed_in_ledger": true,
+    "confirmation_bypass_rejected": true,
+    "offline_zero_outbound_sockets": false,
+    "outbound_socket_attempts": 0
+  },
+  "demonstrations_count": 45
+}

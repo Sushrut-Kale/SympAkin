@@ -47,7 +47,7 @@ class BoundedRuntimeArtifactManager:
             if key in self._assoc_cache:
                 self._assoc_cache.move_to_end(key)
                 return self._assoc_cache[key]
-            eng = AssociationReasoningEngine.load_engine(license_profile=license_profile, cohort=int(cohort))
+            eng = AssociationReasoningEngine.load_engine(profile=license_profile, cohort=int(cohort))
             self._assoc_cache[key] = eng
             while len(self._assoc_cache) > self._max_assoc:
                 self._assoc_cache.popitem(last=False)

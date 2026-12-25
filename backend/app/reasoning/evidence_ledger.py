@@ -101,25 +101,38 @@ def build_ledger_from_session_payload(
     if include_pending:
         for p in pending_props:
             if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED"):
-                eid = str(p.get("evidence_id") or p.get("canonical_id") or "UNMAPPED")
+                eid = str(p.get("evidence_id") or p.get("canonical_concept_id") or p.get("canonical_id") or "UNMAPPED")
                 pst = str(p.get("proposed_assertion") or "UNKNOWN").upper()
+                attrs = p.get("clinical_attributes") if isinstance(p.get("clinical_attributes"), dict) else {}
+                span = p.get("original_span") if isinstance(p.get("original_span"), dict) else {}
+                conf_raw = p.get("mapping_confidence", p.get("confidence", 0.5))
+                if isinstance(conf_raw, dict):
+                    conf_val = float(conf_raw.get("overall", conf_raw.get("evidence_mapping", 0.5)))
+                else:
+                    conf_val = float(conf_raw if conf_raw is not None else 0.5)
+                prov_raw = p.get("provenance")
+                prov_str = (
+                    f"{prov_raw.get('extraction_method', 'hybrid_nlp')}:{prov_raw.get('source_dataset', 'nlp')}"
+                    if isinstance(prov_raw, dict)
+                    else str(p.get("extractor_source") or prov_raw or "nlp_proposal")
+                )
                 active_entries.append(
                     CanonicalEvidenceObservation(
                         observation_id=str(p.get("proposal_id") or f"PROP_{hashlib.sha1(eid.encode()).hexdigest()[:10]}"),
                         session_id=session_id,
-                        canonical_concept_id=str(p.get("canonical_id") or eid),
+                        canonical_concept_id=str(p.get("canonical_concept_id") or p.get("canonical_id") or eid),
                         original_source_concept=eid,
                         evidence_state=EvidenceState(pst) if pst in EvidenceState._value2member_map_ else EvidenceState.UNKNOWN,
-                        original_text_span=p.get("trigger_text"),
+                        original_text_span=p.get("trigger_text") or span.get("text"),
                         confirmation_status="PENDING",
-                        experiencer=str(p.get("experiencer") or "PATIENT"),
-                        temporality=str(p.get("temporality") or "CURRENT"),
-                        anatomical_location=p.get("anatomical_location"),
-                        laterality=p.get("laterality"),
-                        severity=p.get("severity"),
-                        duration=p.get("duration"),
-                        provenance=str(p.get("extractor_source") or "nlp_proposal"),
-                        mapping_reliability=float(p.get("confidence", 0.5)),
+                        experiencer=str(attrs.get("experiencer") or p.get("experiencer") or "PATIENT"),
+                        temporality=str(attrs.get("temporality") or p.get("temporality") or "CURRENT"),
+                        anatomical_location=attrs.get("anatomical_location") or p.get("anatomical_location"),
+                        laterality=attrs.get("laterality") or p.get("laterality"),
+                        severity=attrs.get("severity") or p.get("severity"),
+                        duration=attrs.get("duration") or p.get("duration"),
+                        provenance=prov_str,
+                        mapping_reliability=conf_val,
                         source_license=lic,
                         model_compatibility=[],
                         creation_revision=revision,

@@ -1,0 +1,607 @@
+[
+  {
+    "demo_id": "D01_LEGACY_CHEST_FEVER",
+    "research_mode": "LEGACY_BAYESIAN",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+    "latency_ms": 2.63
+  },
+  {
+    "demo_id": "D02_LEGACY_DYSPNEA",
+    "research_mode": "LEGACY_BAYESIAN",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+    "latency_ms": 2.1
+  },
+  {
+    "demo_id": "D03_LEGACY_NEGATIVE_ONLY",
+    "research_mode": "LEGACY_BAYESIAN",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+    "latency_ms": 2.19
+  },
+  {
+    "demo_id": "D04_LEGACY_CATEGORICAL_PAIN",
+    "research_mode": "LEGACY_BAYESIAN",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "ddxplus_bayesian_eig_v3": "PSVT"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 2.28
+  },
+  {
+    "demo_id": "D05_LEGACY_UNKNOWN_EVIDENCE",
+    "research_mode": "LEGACY_BAYESIAN",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+    "latency_ms": 1.96
+  },
+  {
+    "demo_id": "D06_SHADOW_CHEST_PAIN",
+    "research_mode": "BAYESIAN_WITH_ASSOCIATION_SHADOW",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
+    "latency_ms": 2.88
+  },
+  {
+    "demo_id": "D07_SHADOW_COPD_WHEEZE",
+    "research_mode": "BAYESIAN_WITH_ASSOCIATION_SHADOW",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "ddxplus_bayesian_eig_v3": "GERD"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 2.68
+  },
+  {
+    "demo_id": "D08_SHADOW_RASH_PRURITUS",
+    "research_mode": "BAYESIAN_WITH_ASSOCIATION_SHADOW",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
+    "latency_ms": 2.63
+  },
+  {
+    "demo_id": "D09_SHADOW_GI_NAUSEA",
+    "research_mode": "BAYESIAN_WITH_ASSOCIATION_SHADOW",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
+    "latency_ms": 2.56
+  },
+  {
+    "demo_id": "D10_SHADOW_RED_FLAG",
+    "research_mode": "BAYESIAN_WITH_ASSOCIATION_SHADOW",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": true,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "SAFETY_INTERRUPTION",
+    "latency_ms": 2.69
+  },
+  {
+    "demo_id": "D11_EXPANDED_ASSOC_UNRES",
+    "research_mode": "EXPANDED_ASSOCIATION_RESEARCH",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
+    "latency_ms": 1.59
+  },
+  {
+    "demo_id": "D12_EXPANDED_ASSOC_RESEARCH",
+    "research_mode": "EXPANDED_ASSOCIATION_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "knowledge_graph_v5": null
+    },
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "NO_ELIGIBLE_QUESTIONS_REMAINING",
+    "latency_ms": 107.72
+  },
+  {
+    "demo_id": "D13_EXPANDED_HP_NEURO",
+    "research_mode": "EXPANDED_ASSOCIATION_RESEARCH",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": true,
+    "successful_engines": {
+      "association_unrestricted_cohort_4": "folinic acid-responsive seizures"
+    },
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "SAFETY_INTERRUPTION",
+    "latency_ms": 14.36
+  },
+  {
+    "demo_id": "D14_EXPANDED_HP_OCULAR",
+    "research_mode": "EXPANDED_ASSOCIATION_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "association_research_only_cohort_4": "progeroid and marfanoid aspect-lipodystrophy syndrome",
+      "knowledge_graph_v5": "aneurysm-osteoarthritis syndrome"
+    },
+    "next_question_source": "association_research_only_cohort_4",
+    "next_question_tier": "ASSOCIATION_EXPLORATION",
+    "stopping_reason": null,
+    "latency_ms": 118.75
+  },
+  {
+    "demo_id": "D15_EXPANDED_ABSTAIN_EMPTY",
+    "research_mode": "EXPANDED_ASSOCIATION_RESEARCH",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "NO_CONFIRMED_CURRENT_PATIENT_POSITIVE_SYMPTOMS",
+    "latency_ms": 1.68
+  },
+  {
+    "demo_id": "D16_DDX_COMP_ACUTE_COUGH",
+    "research_mode": "DDXPLUS_MODEL_COMPARISON",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "ddxplus_bayesian_eig_v3": "URTI",
+      "ddxplus_lightgbm_v5c": "Tuberculosis",
+      "ddxplus_logreg_v5c": "Tuberculosis"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 58.46
+  },
+  {
+    "demo_id": "D17_DDX_COMP_ANAPHYLAXIS",
+    "research_mode": "DDXPLUS_MODEL_COMPARISON",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "ddxplus_bayesian_eig_v3": "Systemic lupus erythematosus",
+      "ddxplus_lightgbm_v5c": "GERD"
+    },
+    "next_question_source": "ddxplus_mixed_parent_nb_v5c",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 61.72
+  },
+  {
+    "demo_id": "D18_DDX_COMP_PNEUMOTHORAX",
+    "research_mode": "DDXPLUS_MODEL_COMPARISON",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+    "latency_ms": 61.86
+  },
+  {
+    "demo_id": "D19_DDX_COMP_LICENSE_BLOCKED",
+    "research_mode": "DDXPLUS_MODEL_COMPARISON",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "ddxplus_lightgbm_v5c": "Tuberculosis",
+      "ddxplus_logreg_v5c": "Tuberculosis"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 60.79
+  },
+  {
+    "demo_id": "D20_DDX_COMP_OOD_ABORT",
+    "research_mode": "DDXPLUS_MODEL_COMPARISON",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+    "latency_ms": 60.4
+  },
+  {
+    "demo_id": "D21_ED_CHEST_PAIN",
+    "research_mode": "NHAMCS_ED_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "ED",
+    "safety_escalated": false,
+    "successful_engines": {
+      "nhamcs_ed_lightgbm_v5c": "Other ED encounter diagnosis (comparator pool)",
+      "nhamcs_ed_logreg_v5c": "Other ED encounter diagnosis (comparator pool)"
+    },
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "NO_ELIGIBLE_QUESTIONS_REMAINING",
+    "latency_ms": 27.37
+  },
+  {
+    "demo_id": "D22_ED_FEVER_RESP",
+    "research_mode": "NHAMCS_ED_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "ED",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "Missing required NAMCS_RFV or CLINICAL:PAIN_SCORE ED intake features (will not infer ED class from DDX E_* alone).",
+    "latency_ms": 1.59
+  },
+  {
+    "demo_id": "D23_ED_PEDIATRIC",
+    "research_mode": "NHAMCS_ED_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "ED",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "Missing required NAMCS_RFV or CLINICAL:PAIN_SCORE ED intake features (will not infer ED class from DDX E_* alone).",
+    "latency_ms": 1.19
+  },
+  {
+    "demo_id": "D24_ED_WRONG_SETTING_BLOCKED",
+    "research_mode": "NHAMCS_ED_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "AMBULATORY",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "Missing required NAMCS_RFV or CLINICAL:PAIN_SCORE ED intake features (will not infer ED class from DDX E_* alone).",
+    "latency_ms": 0.95
+  },
+  {
+    "demo_id": "D25_ED_UNRESTRICTED_BLOCKED",
+    "research_mode": "NHAMCS_ED_RESEARCH",
+    "license_profile": "unrestricted",
+    "explicit_setting": "ED",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "RESEARCH_ONLY_BLOCKED_IN_UNRESTRICTED_SESSION:research_only",
+    "latency_ms": 0.97
+  },
+  {
+    "demo_id": "D26_AMB_HEADACHE",
+    "research_mode": "NAMCS_AMBULATORY_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "AMBULATORY",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "Missing required NAMCS_RFV ambulatory features.",
+    "latency_ms": 0.94
+  },
+  {
+    "demo_id": "D27_AMB_BACK_PAIN",
+    "research_mode": "NAMCS_AMBULATORY_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "AMBULATORY",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "HIGH_UNCERTAINTY_ABSTAIN",
+    "latency_ms": 2.97
+  },
+  {
+    "demo_id": "D28_AMB_FEVER_COUGH",
+    "research_mode": "NAMCS_AMBULATORY_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "AMBULATORY",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "Missing required NAMCS_RFV ambulatory features.",
+    "latency_ms": 1.21
+  },
+  {
+    "demo_id": "D29_AMB_WRONG_SETTING_BLOCKED",
+    "research_mode": "NAMCS_AMBULATORY_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "ED",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "Missing required NAMCS_RFV ambulatory features.",
+    "latency_ms": 0.85
+  },
+  {
+    "demo_id": "D30_AMB_UNRESTRICTED_BLOCKED",
+    "research_mode": "NAMCS_AMBULATORY_RESEARCH",
+    "license_profile": "unrestricted",
+    "explicit_setting": "AMBULATORY",
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "RESEARCH_ONLY_BLOCKED_IN_UNRESTRICTED_SESSION:research_only",
+    "latency_ms": 0.99
+  },
+  {
+    "demo_id": "D31_PHENO_MARFAN",
+    "research_mode": "PHENOTYPE_EXPLORATION_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "association_research_only_cohort_4": "progeroid and marfanoid aspect-lipodystrophy syndrome",
+      "phenopacket_conditional_phenotype_v5c": "OMIM:154700"
+    },
+    "next_question_source": "association_research_only_cohort_4",
+    "next_question_tier": "ASSOCIATION_EXPLORATION",
+    "stopping_reason": null,
+    "latency_ms": 20.91
+  },
+  {
+    "demo_id": "D32_PHENO_ATAXIA_SEIZURE",
+    "research_mode": "PHENOTYPE_EXPLORATION_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "association_research_only_cohort_4": "developmental and epileptic encephalopathy, 45",
+      "phenopacket_conditional_phenotype_v5c": "OMIM:612164"
+    },
+    "next_question_source": "association_research_only_cohort_4",
+    "next_question_tier": "ASSOCIATION_EXPLORATION",
+    "stopping_reason": null,
+    "latency_ms": 24.36
+  },
+  {
+    "demo_id": "D33_PHENO_NO_HPO_ABSTAIN",
+    "research_mode": "PHENOTYPE_EXPLORATION_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": null,
+    "next_question_tier": null,
+    "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
+    "latency_ms": 3.11
+  },
+  {
+    "demo_id": "D34_PHENO_UNRES_BLOCKED",
+    "research_mode": "PHENOTYPE_EXPLORATION_RESEARCH",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "association_unrestricted_cohort_4": "classic homocystinuria",
+      "phenopacket_conditional_phenotype_v5c": "OMIM:154700"
+    },
+    "next_question_source": "association_unrestricted_cohort_4",
+    "next_question_tier": "ASSOCIATION_EXPLORATION",
+    "stopping_reason": null,
+    "latency_ms": 15.26
+  },
+  {
+    "demo_id": "D35_MULTI_CHEST_FEVER",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "ddxplus_bayesian_eig_v3": "Pneumonia",
+      "ddxplus_mixed_parent_nb_v5c": "Pneumonia",
+      "knowledge_graph_v5": null,
+      "phenopacket_conditional_phenotype_v5c": "OMIM:256500"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 145.75
+  },
+  {
+    "demo_id": "D36_MULTI_ED_SETTING",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "ED",
+    "safety_escalated": false,
+    "successful_engines": {
+      "knowledge_graph_v5": null,
+      "phenopacket_conditional_phenotype_v5c": "OMIM:256500"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 120.24
+  },
+  {
+    "demo_id": "D37_MULTI_AMB_SETTING",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": "AMBULATORY",
+    "safety_escalated": false,
+    "successful_engines": {
+      "knowledge_graph_v5": null,
+      "phenopacket_conditional_phenotype_v5c": "OMIM:617140"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 123.86
+  },
+  {
+    "demo_id": "D38_MULTI_RARE_MIXED",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "association_research_only_cohort_4": "progeroid and marfanoid aspect-lipodystrophy syndrome",
+      "knowledge_graph_v5": "aneurysm-osteoarthritis syndrome",
+      "phenopacket_conditional_phenotype_v5c": "OMIM:154700"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 138.51
+  },
+  {
+    "demo_id": "D39_MULTI_CHILD_PREREQ",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "knowledge_graph_v5": null
+    },
+    "next_question_source": "ddxplus_mixed_parent_nb_v5c",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 87.34
+  },
+  {
+    "demo_id": "D40_MULTI_SARCOID_DEDUP",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "ddxplus_bayesian_eig_v3": "Pneumonia",
+      "ddxplus_mixed_parent_nb_v5c": "Pneumonia",
+      "knowledge_graph_v5": null,
+      "phenopacket_conditional_phenotype_v5c": "OMIM:256500"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 125.76
+  },
+  {
+    "demo_id": "D41_MULTI_ALL_NEGATIVE",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "ddxplus_bayesian_eig_v3": "Allergic sinusitis",
+      "knowledge_graph_v5": null
+    },
+    "next_question_source": "ddxplus_mixed_parent_nb_v5c",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 126.22
+  },
+  {
+    "demo_id": "D42_MULTI_RED_FLAG",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "knowledge_graph_v5": null
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 87.76
+  },
+  {
+    "demo_id": "D43_MULTI_UNRES_RESTRICTED",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "unrestricted",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {},
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
+    "latency_ms": 16.95
+  },
+  {
+    "demo_id": "D44_MULTI_PENDING_ISOLATED",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "knowledge_graph_v5": null
+    },
+    "next_question_source": "confirmation_first_gate",
+    "next_question_tier": "PENDING_PROPOSAL_CONFIRMATION",
+    "stopping_reason": null,
+    "latency_ms": 88.56
+  },
+  {
+    "demo_id": "D45_MULTI_SMOKER_COPD",
+    "research_mode": "MULTI_ENGINE_RESEARCH",
+    "license_profile": "research_only",
+    "explicit_setting": null,
+    "safety_escalated": false,
+    "successful_engines": {
+      "knowledge_graph_v5": null,
+      "phenopacket_conditional_phenotype_v5c": "OMIM:256500"
+    },
+    "next_question_source": "ddxplus_bayesian_eig_v3",
+    "next_question_tier": "BAYESIAN_EIG",
+    "stopping_reason": null,
+    "latency_ms": 125.96
+  }
+]
