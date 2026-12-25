@@ -222,6 +222,31 @@ def style_hair_eyebrows_eyes(loaded_objs: list[bpy.types.Object]) -> None:
             obj.data.materials.clear()
             obj.data.materials.append(mat_teeth)
 
+    # Also add subtle glossy dark-brown pupils centered on both eyes so gaze is unmistakable
+    eye_obj = next((o for o in loaded_objs if o and "low-poly" in o.name.lower() or (o and o.name.lower().endswith(".high-poly"))), None)
+    if eye_obj and eye_obj.type == "MESH":
+        verts = eye_obj.data.vertices
+        ys = [v.co.y for v in verts]
+        front_y = min(ys)
+        xs = [v.co.x for v in verts]
+        zs = [v.co.z for v in verts]
+        cx_l = sum(v.co.x for v in verts if v.co.x > 0) / max(1, sum(1 for v in verts if v.co.x > 0))
+        cx_r = sum(v.co.x for v in verts if v.co.x < 0) / max(1, sum(1 for v in verts if v.co.x < 0))
+        cz = sum(zs) / max(1, len(zs))
+        mat_iris = make_pbr_material("Mat_Doctor_Iris", (0.12, 0.08, 0.05, 1.0), roughness=0.10)
+        mat_sclera = make_pbr_material("Mat_Doctor_Sclera", (0.94, 0.94, 0.95, 1.0), roughness=0.18)
+        eye_obj.data.materials.clear()
+        eye_obj.data.materials.append(mat_sclera)
+        eye_obj.data.materials.append(mat_iris)
+        for poly in eye_obj.data.polygons:
+            c = sum((verts[vi].co for vi in poly.vertices), Vector((0.0, 0.0, 0.0))) / len(poly.vertices)
+            cx = cx_l if c.x > 0 else cx_r
+            dist_center = math.hypot(c.x - cx, c.z - cz)
+            if c.y < front_y + 0.0045 and dist_center < 0.0068:
+                poly.material_index = 1
+            else:
+                poly.material_index = 0
+
 
 def delete_makehuman_helpers(basemesh: bpy.types.Object) -> int:
     """Permanently delete HelperGeometry & JointCubes vertices and remove the Hide helpers MASK modifier."""
@@ -314,23 +339,23 @@ def find_bone(arm_obj: bpy.types.Object, candidates: tuple[str, ...]) -> str | N
 def add_stethoscope_and_badge(arm_obj: bpy.types.Object) -> None:
     chest_name = find_bone(arm_obj, ("spine01", "spine02", "spine03", "chest"))
 
-    # Draped clinical stethoscope collar (snug around lab coat collar)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.092, minor_radius=0.008, location=(0.0, 0.008, 1.355))
+    # Draped clinical stethoscope collar resting snugly on coat collar/shoulders
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.088, minor_radius=0.0075, location=(0.0, 0.015, 1.315))
     tube = bpy.context.active_object
     tube.name = "Doctor_Stethoscope_Tube"
-    tube.rotation_euler = Euler((math.radians(76), 0.0, 0.0), "XYZ")
-    tube.scale = (1.02, 1.22, 1.0)
+    tube.rotation_euler = Euler((math.radians(46), 0.0, 0.0), "XYZ")
+    tube.scale = (1.02, 1.24, 1.0)
     tube.data.materials.append(make_pbr_material("Mat_Stethoscope", (0.09, 0.23, 0.34, 1.0), roughness=0.40, metallic=0.15))
 
     # Brushed steel diaphragm resting cleanly on right chest lapel
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.020, depth=0.008, location=(-0.072, -0.145, 1.245))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.018, depth=0.007, location=(-0.072, -0.142, 1.215))
     bell = bpy.context.active_object
     bell.name = "Doctor_Stethoscope_Diaphragm"
     bell.rotation_euler = Euler((math.radians(82), 0.0, math.radians(10)), "XYZ")
     bell.data.materials.append(make_pbr_material("Mat_Stethoscope_Steel", (0.76, 0.81, 0.86, 1.0), roughness=0.25, metallic=0.85))
 
     # Hospital Research ID badge on left coat lapel
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.118, -0.142, 1.255))
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.118, -0.142, 1.225))
     badge = bpy.context.active_object
     badge.name = "Doctor_Research_ID_Badge"
     badge.scale = (0.052, 0.006, 0.034)
@@ -395,10 +420,10 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
         chest_pitch: float = 0.0,
         head_pitch: float = 0.0,
         head_yaw: float = 0.0,
-        l_arm: tuple[float, float, float] = (-24.0, 52.0, 0.0),
-        r_arm: tuple[float, float, float] = (-24.0, -52.0, 0.0),
-        l_fore: tuple[float, float, float] = (-66.0, 0.0, -24.0),
-        r_fore: tuple[float, float, float] = (-66.0, 0.0, 24.0),
+        l_arm: tuple[float, float, float] = (-22.0, 68.0, 0.0),
+        r_arm: tuple[float, float, float] = (-22.0, -68.0, 0.0),
+        l_fore: tuple[float, float, float] = (-68.0, 0.0, -24.0),
+        r_fore: tuple[float, float, float] = (-68.0, 0.0, 24.0),
     ) -> None:
         # In world space (+X = character left, -Y = forward face direction, +Z = up):
         # Negative X rotation tilts -Z bone tail forward toward -Y!
@@ -435,20 +460,20 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
 
     specs = [
         ("IDLE_SEATED", 60, lambda f: apply_base_seated(f, chest_pitch=2.0 * math.sin(f * math.pi / 30.0), head_pitch=1.5 * math.sin(f * math.pi / 30.0))),
-        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_arm=(-30.0, -48.0, 0.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, 22.0))),
+        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_arm=(-28.0, -62.0, 0.0), r_fore=(-78.0 + 12.0 * math.sin(f * math.pi / 22.5), 0.0, 20.0))),
         ("LISTENING", 48, lambda f: apply_base_seated(f, chest_pitch=4.0, head_pitch=3.0 + 3.0 * math.sin(f * math.pi / 24.0), head_yaw=-4.0)),
         ("ATTENTIVE_NOD", 30, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=8.0 * math.sin(f * math.pi / 15.0))),
-        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=14.0, head_yaw=10.0, r_arm=(-30.0, -50.0, 0.0), r_fore=(-68.0, 0.0, 26.0 + 6.0 * math.sin(f * math.pi / 8.0)))),
-        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=15.0, head_yaw=8.0, l_arm=(-28.0, 50.0, 0.0), l_fore=(-68.0, 0.0, -24.0))),
-        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=9.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-26.0, -50.0, 0.0), r_fore=(-68.0, 0.0, 24.0))),
-        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-28.0, -48.0, 0.0), r_fore=(-70.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, 24.0))),
-        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-28.0, 48.0, 0.0), r_arm=(-28.0, -48.0, 0.0), l_fore=(-68.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, -22.0), r_fore=(-68.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, 22.0))),
-        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-27.0, -50.0, 0.0), r_fore=(-68.0, 0.0, 24.0))),
+        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=12.0, head_yaw=10.0, r_arm=(-28.0, -64.0, 0.0), r_fore=(-70.0, 0.0, 26.0 + 6.0 * math.sin(f * math.pi / 8.0)))),
+        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=12.0, head_yaw=8.0, l_arm=(-26.0, 64.0, 0.0), l_fore=(-70.0, 0.0, -24.0))),
+        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=8.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-26.0, -64.0, 0.0), r_fore=(-70.0, 0.0, 24.0))),
+        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-26.0, -62.0, 0.0), r_fore=(-72.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, 24.0))),
+        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-26.0, 62.0, 0.0), r_arm=(-26.0, -62.0, 0.0), l_fore=(-70.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, -22.0), r_fore=(-70.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, 22.0))),
+        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-26.0, -64.0, 0.0), r_fore=(-70.0, 0.0, 24.0))),
         ("WAITING_FOR_CONFIRMATION", 48, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=6.0, head_yaw=5.0)),
         ("ACKNOWLEDGING", 32, lambda f: apply_base_seated(f, chest_pitch=3.5, head_pitch=9.0 * math.sin(f * math.pi / 16.0))),
-        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-26.0, 50.0, 0.0), r_arm=(-26.0, -50.0, 0.0), l_fore=(-64.0, 0.0, -22.0), r_fore=(-64.0, 0.0, 22.0))),
+        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-24.0, 64.0, 0.0), r_arm=(-24.0, -64.0, 0.0), l_fore=(-66.0, 0.0, -22.0), r_fore=(-66.0, 0.0, 22.0))),
         ("SESSION_COMPLETE", 48, lambda f: apply_base_seated(f, chest_pitch=-1.0, head_pitch=5.0 * math.sin(f * math.pi / 24.0))),
-        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-30.0, -48.0, 0.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, 22.0))),
+        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-28.0, -62.0, 0.0), r_fore=(-78.0 + 12.0 * math.sin(f * math.pi / 22.5), 0.0, 20.0))),
     ]
 
     if not arm_obj.animation_data:
@@ -563,6 +588,11 @@ def main() -> None:
 
     removed_helpers = delete_makehuman_helpers(basemesh)
     print(f"Removed {removed_helpers} MakeHuman helper/joint vertices cleanly; body verts={len(basemesh.data.vertices)}")
+
+    # Slightly recess hidden chest skin covered by the lab coat so no skin clips through coat lapels
+    for v in basemesh.data.vertices:
+        if abs(v.co.x) < 0.16 and v.co.y < -0.02 and 0.90 < v.co.z < 1.38:
+            v.co.y += 0.008
 
     morph_names = add_facial_shape_keys(basemesh)
     add_stethoscope_and_badge(arm_obj)

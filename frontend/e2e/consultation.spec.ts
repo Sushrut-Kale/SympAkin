@@ -165,7 +165,7 @@ test.describe("SympAkin V6.0-A Virtual Hospital Full E2E Consultation & Visual A
     await expect(page.getByTestId("fallback-2d-panel")).toBeVisible({ timeout: 15_000 });
     await shot(page, "16_2d_fallback.png");
 
-    await page.getByRole("link", { name: /Body Map/i }).click();
+    await page.getByRole("link", { name: /Body Map/i }).first().click();
     await expect(page.getByTestId("body-map-foundation-card")).toBeVisible();
     await shot(page, "18_body_map_integration_foundation.png");
 
