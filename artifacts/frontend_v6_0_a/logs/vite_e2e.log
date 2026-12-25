@@ -3,7 +3,6 @@
 > vite --host 127.0.0.1 --port 5173 --strictPort --port 5173
 
 
-  [32m[1mVITE[22m v8.4.6[39m  [2mready in [0m[1m288[22m[2m[0m ms[22m
+  [32m[1mVITE[22m v8.4.6[39m  [2mready in [0m[1m282[22m[2m[0m ms[22m
 
   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
-[2m1:14:48 am[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mdependency optimized: [33mthree/examples/jsm/utils/SkeletonUtils.js[32m[39m

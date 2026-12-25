@@ -1,6 +1,6 @@
 {
   "registry_version": "6.0-a",
-  "generated_utc": "2026-12-25T19:44:24.959292+00:00",
+  "generated_utc": "2026-12-25T19:49:14.148517+00:00",
   "assets": [
     {
       "asset_id": "mh_eyebrows01",
@@ -192,7 +192,7 @@
       "download_date": "2026-12-25",
       "original_filename": "doctor_primary.glb",
       "local_filename": "frontend/public/assets/characters/doctor/models/doctor_primary.glb",
-      "sha256": "36e160a4280144d05c0c660a94ba4493d5d14c17eaaab10e02c13a07ca202384",
+      "sha256": "80fb01ee311d6f8ef1c167333db3a5a6e1a47bf075f071e79573961026776541",
       "modifications": "Blender 5.3.1 headless build & optimization.",
       "redistribution_permissions": "Public domain CC0-1.0; unrestricted local serving.",
       "attribution_requirements": "Optional credit to MakeHuman Community."
@@ -207,7 +207,7 @@
       "download_date": "2026-12-25",
       "original_filename": "doctor_lod1.glb",
       "local_filename": "frontend/public/assets/characters/doctor/models/doctor_lod1.glb",
-      "sha256": "249a777bf7d3336368bae6549023f00710d30ce4e8483e86d89a6e0de314742b",
+      "sha256": "34baf39bba0824e7604813235e52e909a084066e6c61a76c91d53a2eaea7199a",
       "modifications": "Blender 5.3.1 headless build & optimization.",
       "redistribution_permissions": "Public domain CC0-1.0; unrestricted local serving.",
       "attribution_requirements": "Optional credit to MakeHuman Community."
@@ -222,7 +222,7 @@
       "download_date": "2026-12-25",
       "original_filename": "doctor_lod2.glb",
       "local_filename": "frontend/public/assets/characters/doctor/models/doctor_lod2.glb",
-      "sha256": "31c165b511ea3cae76c03d8c6006b408d73023e849907fc2a6c6ad0bcef6d7d4",
+      "sha256": "a74d0e91e8b9ff3a019359f3545db2b198f176154b6aea8581b4ec341224a572",
       "modifications": "Blender 5.3.1 headless build & optimization.",
       "redistribution_permissions": "Public domain CC0-1.0; unrestricted local serving.",
       "attribution_requirements": "Optional credit to MakeHuman Community."

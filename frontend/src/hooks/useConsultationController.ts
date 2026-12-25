@@ -140,17 +140,17 @@ export function useConsultationController() {
 
   const sendMessage = useCallback(
     async (message: string, proposalActions?: ProposalActionItem[], displayPatientText = true) => {
-      if (!sessionId || !sessionToken || requestPending) return null;
+      if (!sessionId || !sessionToken || useSessionStore.getState().requestPending) return null;
       const trimmed = message.trim();
       if (!trimmed) return null;
-      setRequestPending(true);
+      useSessionStore.getState().setRequestPending(true);
       setLastError(null);
       dispatchDoctor({ type: "INPUT_SUBMITTED" });
       try {
         dispatchDoctor({ type: "NLP_REQUEST_ACTIVE" });
         const turn = await sympakinApi.sendConversationMessage(sessionId, sessionToken, {
           message: trimmed,
-          expected_revision: revision,
+          expected_revision: useSessionStore.getState().revision,
           idempotency_key: mkIdemKey("msg"),
           proposal_actions: proposalActions,
         });
@@ -173,16 +173,15 @@ export function useConsultationController() {
 
   const confirmProposalsViaBackend = useCallback(
     async (items: ProposalActionItem[], batchAction: "PROCESS_ITEMS" | "CONFIRM_ALL" | "REJECT_ALL" = "PROCESS_ITEMS") => {
-      if (!sessionId || !sessionToken || requestPending) return null;
-      setRequestPending(true);
+      if (!sessionId || !sessionToken || useSessionStore.getState().requestPending) return null;
+      useSessionStore.getState().setRequestPending(true);
       setLastError(null);
-      dispatchDoctor({ type: "PROCESSING" as never }); // safely transitions via NLP_REQUEST_ACTIVE
       dispatchDoctor({ type: "NLP_REQUEST_ACTIVE" });
       try {
         const res = await sympakinApi.confirmEvidenceBatch(sessionId, sessionToken, {
           items,
           batch_action: batchAction,
-          expected_revision: revision,
+          expected_revision: useSessionStore.getState().revision,
           idempotency_key: mkIdemKey("conf"),
         });
         // Refresh full dialogue view & ledger cleanly from authoritative backend
@@ -254,7 +253,7 @@ export function useConsultationController() {
     if (!sessionId || !sessionToken || requestPending) return;
     setRequestPending(true);
     try {
-      const turn = await sympakinApi.pauseConversation(sessionId, sessionToken, revision, mkIdemKey("pause"));
+      const turn = await sympakinApi.pauseConversation(sessionId, sessionToken, useSessionStore.getState().revision, mkIdemKey("pause"));
       recordTurnResponse(turn, null);
       dispatchDoctor({ type: "SESSION_PAUSED" }, { isPaused: true });
     } catch (err) {
@@ -269,7 +268,7 @@ export function useConsultationController() {
     if (!sessionId || !sessionToken || requestPending) return;
     setRequestPending(true);
     try {
-      const turn = await sympakinApi.resumeConversation(sessionId, sessionToken, revision, mkIdemKey("resume"));
+      const turn = await sympakinApi.resumeConversation(sessionId, sessionToken, useSessionStore.getState().revision, mkIdemKey("resume"));
       recordTurnResponse(turn, null);
       dispatchDoctor({ type: "SESSION_RESUMED" });
       syncDoctorFromTurn(turn);
@@ -285,7 +284,7 @@ export function useConsultationController() {
     if (!sessionId || !sessionToken || requestPending) return;
     setRequestPending(true);
     try {
-      const turn = await sympakinApi.finishConversation(sessionId, sessionToken, revision, mkIdemKey("finish"));
+      const turn = await sympakinApi.finishConversation(sessionId, sessionToken, useSessionStore.getState().revision, mkIdemKey("finish"));
       recordTurnResponse(turn, null);
       dispatchDoctor({ type: "SESSION_COMPLETED" }, { isCompleted: true });
       navigate(`/assessment/${encodeURIComponent(sessionId)}`);

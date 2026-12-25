@@ -106,23 +106,60 @@ def style_clothing_materials(clothes_objs: list[bpy.types.Object]) -> None:
             continue
 
         if "suit" in nm or "jacket" in nm:
+            import bmesh
+
             mesh.materials.clear()
             mesh.materials.append(mat_coat)
             mesh.materials.append(mat_pants)
             mesh.materials.append(mat_shirt)
             mesh.materials.append(mat_tie)
             verts = mesh.vertices
+
+            # Split connected topological mesh islands cleanly so trousers never zig-zag against coat hem
+            bm = bmesh.new()
+            bm.from_mesh(mesh)
+            bm.verts.ensure_lookup_table()
+            bm.faces.ensure_lookup_table()
+            visited = set()
+            islands: list[tuple[float, float, set[int]]] = []
+            for f in bm.faces:
+                if f.index in visited:
+                    continue
+                stack = [f]
+                comp_faces: set[int] = set()
+                min_z = 999.0
+                max_z = -999.0
+                while stack:
+                    cur = stack.pop()
+                    if cur.index in visited:
+                        continue
+                    visited.add(cur.index)
+                    comp_faces.add(cur.index)
+                    for v in cur.verts:
+                        min_z = min(min_z, v.co.z)
+                        max_z = max(max_z, v.co.z)
+                        for lf in v.link_faces:
+                            if lf.index not in visited:
+                                stack.append(lf)
+                islands.append((min_z, max_z, comp_faces))
+            bm.free()
+
+            trouser_faces: set[int] = set()
+            for min_z, _max_z, comp_faces in islands:
+                if min_z < 0.35:
+                    trouser_faces.update(comp_faces)
+
             for poly in mesh.polygons:
                 center = sum((verts[vi].co for vi in poly.vertices), Vector((0.0, 0.0, 0.0))) / len(poly.vertices)
-                if center.z < 0.77:
-                    poly.material_index = 1  # dark trousers
+                if poly.index in trouser_faces:
+                    poly.material_index = 1  # dark slate trousers (full clean leg geometry)
                 elif abs(center.x) < 0.068 and center.z > 1.18 and center.y < -0.065:
                     if abs(center.x) < 0.022 and center.z < 1.37:
                         poly.material_index = 3  # clinical blue tie
                     else:
                         poly.material_index = 2  # pale blue dress shirt
                 else:
-                    poly.material_index = 0  # white lab coat
+                    poly.material_index = 0  # clean hospital white lab coat
         elif "pant" in nm or "trouser" in nm:
             mesh.materials.clear()
             mesh.materials.append(mat_pants)
@@ -131,8 +168,32 @@ def style_clothing_materials(clothes_objs: list[bpy.types.Object]) -> None:
             mesh.materials.append(mat_shirt)
 
 
+def make_textured_pbr_material(name: str, image_path: Path, roughness: float = 0.56) -> bpy.types.Material:
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(image_path), check_existing=True)
+    if bsdf:
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = roughness
+        if "Alpha" in bsdf.inputs:
+            bsdf.inputs["Alpha"].default_value = 1.0
+    if hasattr(mat, "blend_method"):
+        mat.blend_method = "OPAQUE"
+    return mat
+
+
 def style_hair_eyebrows_eyes(loaded_objs: list[bpy.types.Object]) -> None:
     mat_hair = make_pbr_material("Mat_Doctor_Hair", (0.08, 0.06, 0.05, 1.0), roughness=0.58)
+    mat_teeth = make_pbr_material("Mat_Doctor_Teeth", (0.92, 0.90, 0.86, 1.0), roughness=0.32)
+    eye_tex = find_asset_file("eyes", ("brown_eye_02.png",), exts=(".png",))
+    mat_eyes = (
+        make_textured_pbr_material("Mat_Doctor_BrownEyes", eye_tex, roughness=0.14)
+        if eye_tex
+        else make_pbr_material("Mat_Doctor_BrownEyes", (0.24, 0.16, 0.11, 1.0), roughness=0.18)
+    )
     for obj in loaded_objs:
         if not obj or obj.type != "MESH":
             continue
@@ -140,8 +201,12 @@ def style_hair_eyebrows_eyes(loaded_objs: list[bpy.types.Object]) -> None:
         if any(k in nm for k in ("hair", "short", "eyebrow", "eyelash")):
             obj.data.materials.clear()
             obj.data.materials.append(mat_hair)
-        elif "eye" in nm and not obj.data.materials:
-            obj.data.materials.append(make_pbr_material("Mat_Doctor_Eyes", (0.24, 0.16, 0.11, 1.0), roughness=0.18))
+        elif "eye" in nm:
+            obj.data.materials.clear()
+            obj.data.materials.append(mat_eyes)
+        elif "teeth" in nm:
+            obj.data.materials.clear()
+            obj.data.materials.append(mat_teeth)
 
 
 def delete_makehuman_helpers(basemesh: bpy.types.Object) -> int:
@@ -235,23 +300,23 @@ def find_bone(arm_obj: bpy.types.Object, candidates: tuple[str, ...]) -> str | N
 def add_stethoscope_and_badge(arm_obj: bpy.types.Object) -> None:
     chest_name = find_bone(arm_obj, ("spine01", "spine02", "spine03", "chest"))
 
-    # Draped clinical stethoscope collar (in chest space around neck)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.118, minor_radius=0.0085, location=(0.0, 0.012, 1.385))
+    # Draped clinical stethoscope collar (snug around lab coat collar)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.092, minor_radius=0.008, location=(0.0, 0.008, 1.355))
     tube = bpy.context.active_object
     tube.name = "Doctor_Stethoscope_Tube"
-    tube.rotation_euler = Euler((math.radians(66), 0.0, 0.0), "XYZ")
-    tube.scale = (1.02, 1.24, 1.0)
+    tube.rotation_euler = Euler((math.radians(76), 0.0, 0.0), "XYZ")
+    tube.scale = (1.02, 1.22, 1.0)
     tube.data.materials.append(make_pbr_material("Mat_Stethoscope", (0.09, 0.23, 0.34, 1.0), roughness=0.40, metallic=0.15))
 
-    # Brushed steel diaphragm hanging on front lapel
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.021, depth=0.009, location=(0.075, -0.145, 1.255))
+    # Brushed steel diaphragm resting cleanly on right chest lapel
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.020, depth=0.008, location=(-0.072, -0.145, 1.245))
     bell = bpy.context.active_object
     bell.name = "Doctor_Stethoscope_Diaphragm"
-    bell.rotation_euler = Euler((math.radians(82), 0.0, math.radians(-10)), "XYZ")
+    bell.rotation_euler = Euler((math.radians(82), 0.0, math.radians(10)), "XYZ")
     bell.data.materials.append(make_pbr_material("Mat_Stethoscope_Steel", (0.76, 0.81, 0.86, 1.0), roughness=0.25, metallic=0.85))
 
     # Hospital Research ID badge on left coat lapel
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.115, -0.142, 1.285))
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.118, -0.142, 1.255))
     badge = bpy.context.active_object
     badge.name = "Doctor_Research_ID_Badge"
     badge.scale = (0.052, 0.006, 0.034)
@@ -316,10 +381,10 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
         chest_pitch: float = 0.0,
         head_pitch: float = 0.0,
         head_yaw: float = 0.0,
-        l_arm: tuple[float, float, float] = (-22.0, 0.0, -10.0),
-        r_arm: tuple[float, float, float] = (-22.0, 0.0, 10.0),
-        l_fore: tuple[float, float, float] = (-58.0, 0.0, 22.0),
-        r_fore: tuple[float, float, float] = (-58.0, 0.0, -22.0),
+        l_arm: tuple[float, float, float] = (-24.0, 36.0, 0.0),
+        r_arm: tuple[float, float, float] = (-24.0, -36.0, 0.0),
+        l_fore: tuple[float, float, float] = (-64.0, 0.0, -28.0),
+        r_fore: tuple[float, float, float] = (-64.0, 0.0, 28.0),
     ) -> None:
         # In world space (+X = character left, -Y = forward face direction, +Z = up):
         # Negative X rotation tilts -Z bone tail forward toward -Y!
@@ -356,20 +421,20 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
 
     specs = [
         ("IDLE_SEATED", 60, lambda f: apply_base_seated(f, chest_pitch=2.0 * math.sin(f * math.pi / 30.0), head_pitch=1.5 * math.sin(f * math.pi / 30.0))),
-        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=5.0 * math.sin(f * math.pi / 45.0), r_arm=(-34.0, 0.0, 18.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, -14.0))),
+        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_arm=(-30.0, -30.0, 0.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, 22.0))),
         ("LISTENING", 48, lambda f: apply_base_seated(f, chest_pitch=4.0, head_pitch=3.0 + 3.0 * math.sin(f * math.pi / 24.0), head_yaw=-4.0)),
         ("ATTENTIVE_NOD", 30, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=8.0 * math.sin(f * math.pi / 15.0))),
-        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=14.0, head_yaw=10.0, r_arm=(-36.0, 0.0, 10.0), r_fore=(-68.0, 0.0, -18.0 + 7.0 * math.sin(f * math.pi / 8.0)))),
-        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=15.0, head_yaw=8.0, l_arm=(-34.0, 0.0, -12.0), l_fore=(-68.0, 0.0, 14.0))),
-        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=9.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-32.0, 0.0, 12.0), r_fore=(-70.0, 0.0, -10.0))),
-        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-34.0, 0.0, 16.0), r_fore=(-72.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, -12.0))),
-        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-34.0, 0.0, -16.0), r_arm=(-34.0, 0.0, 16.0), l_fore=(-70.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, 14.0), r_fore=(-70.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, -14.0))),
-        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-33.0, 0.0, 15.0), r_fore=(-70.0, 0.0, -12.0))),
+        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=14.0, head_yaw=10.0, r_arm=(-30.0, -32.0, 0.0), r_fore=(-68.0, 0.0, 30.0 + 6.0 * math.sin(f * math.pi / 8.0)))),
+        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=15.0, head_yaw=8.0, l_arm=(-28.0, 32.0, 0.0), l_fore=(-68.0, 0.0, -28.0))),
+        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=9.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-26.0, -32.0, 0.0), r_fore=(-68.0, 0.0, 26.0))),
+        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-28.0, -30.0, 0.0), r_fore=(-70.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, 26.0))),
+        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-28.0, 30.0, 0.0), r_arm=(-28.0, -30.0, 0.0), l_fore=(-68.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, -24.0), r_fore=(-68.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, 24.0))),
+        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-27.0, -32.0, 0.0), r_fore=(-68.0, 0.0, 26.0))),
         ("WAITING_FOR_CONFIRMATION", 48, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=6.0, head_yaw=5.0)),
         ("ACKNOWLEDGING", 32, lambda f: apply_base_seated(f, chest_pitch=3.5, head_pitch=9.0 * math.sin(f * math.pi / 16.0))),
-        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-32.0, 0.0, -14.0), r_arm=(-32.0, 0.0, 14.0), l_fore=(-66.0, 0.0, 16.0), r_fore=(-66.0, 0.0, -16.0))),
+        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-26.0, 32.0, 0.0), r_arm=(-26.0, -32.0, 0.0), l_fore=(-64.0, 0.0, -24.0), r_fore=(-64.0, 0.0, 24.0))),
         ("SESSION_COMPLETE", 48, lambda f: apply_base_seated(f, chest_pitch=-1.0, head_pitch=5.0 * math.sin(f * math.pi / 24.0))),
-        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-34.0, 0.0, 18.0), r_fore=(-78.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, -14.0))),
+        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-30.0, -30.0, 0.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, 22.0))),
     ]
 
     if not arm_obj.animation_data:
@@ -435,6 +500,7 @@ def main() -> None:
     clothes_objs: list[bpy.types.Object] = []
     asset_plan = [
         ("Eyes", "eyes", ("high-poly.mhclo", "low-poly.mhclo"), True),
+        ("Teeth", "teeth", ("teeth_base.mhclo",), True),
         ("Eyebrows", "eyebrows", ("eyebrow002.mhclo", "eyebrow001.mhclo"), True),
         ("Eyelashes", "eyelashes", ("eyelashes01.mhclo",), True),
         ("Hair", "hair", ("short02.mhclo", "short01.mhclo", "short03.mhclo"), True),
@@ -458,13 +524,20 @@ def main() -> None:
                     clothes_objs.append(obj)
                 print(f"Loaded {atype}: {p.name} -> {obj.name}")
 
-    skin_mat = find_asset_file("skins", ("middleage_caucasian_male.mhmat", "young_caucasian_male.mhmat"), exts=(".mhmat",))
-    if skin_mat:
-        try:
-            HumanService.set_character_skin(str(skin_mat), basemesh, skin_type="GAMEENGINE", material_instances=False)
-            print("Applied skin:", skin_mat.name)
-        except Exception as exc:
-            print("WARN set_character_skin:", exc)
+    skin_tex = find_asset_file("skins", ("middleage_lightskinned_male_diffuse.png",), exts=(".png",))
+    if skin_tex:
+        skin_pbr = make_textured_pbr_material("Mat_Doctor_Skin_Color", skin_tex, roughness=0.56)
+        basemesh.data.materials.clear()
+        basemesh.data.materials.append(skin_pbr)
+        print("Applied opaque textured skin:", skin_tex.name)
+    else:
+        skin_mat = find_asset_file("skins", ("middleage_caucasian_male.mhmat", "young_caucasian_male.mhmat"), exts=(".mhmat",))
+        if skin_mat:
+            try:
+                HumanService.set_character_skin(str(skin_mat), basemesh, skin_type="GAMEENGINE", material_instances=False)
+                print("Applied skin:", skin_mat.name)
+            except Exception as exc:
+                print("WARN set_character_skin:", exc)
 
     style_clothing_materials(clothes_objs)
     style_hair_eyebrows_eyes(loaded_objs)

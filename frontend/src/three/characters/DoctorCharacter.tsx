@@ -169,15 +169,6 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
         }
       }
     }
-
-    // 3. Subtle gaze / head orientation toward patient vs tablet
-    if (headBoneRef.current && !reducedMotion) {
-      const spec = DOCTOR_STATE_CLIP_MAP[animationState] ?? DOCTOR_STATE_CLIP_MAP.IDLE;
-      const targetPitch = spec.gazeTarget === "TABLET" ? 0.20 : 0.0;
-      const targetYaw = spec.gazeTarget === "TABLET" ? 0.14 : spec.gazeTarget === "DESK_SCREEN" ? -0.24 : 0.0;
-      headBoneRef.current.rotation.x = THREE.MathUtils.lerp(headBoneRef.current.rotation.x, targetPitch, dt * 4);
-      headBoneRef.current.rotation.y = THREE.MathUtils.lerp(headBoneRef.current.rotation.y, targetYaw, dt * 4);
-    }
   });
 
   return (

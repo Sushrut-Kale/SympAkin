@@ -51,7 +51,7 @@ const ReceptionBackdropGroup: React.FC = () => {
 const ReceptionCameraLookAt: React.FC = () => {
   const { camera } = useThree();
   useEffect(() => {
-    camera.lookAt(0, 0.92, -0.75);
+    camera.lookAt(0, 1.0, -1.0);
   }, [camera]);
   return null;
 };
@@ -74,7 +74,7 @@ export const ReceptionPreviewCanvas: React.FC = () => {
 
   return (
     <div className="h-[280px] w-full overflow-hidden rounded-2xl border border-[#D9E7EF] bg-[#EEF6FC] lg:h-[340px]">
-      <Canvas camera={{ position: [0.35, 1.38, 1.85], fov: 40 }} dpr={[1, 1.5]}>
+      <Canvas camera={{ position: [1.05, 1.55, 3.05], fov: 42 }} dpr={[1, 1.5]}>
         <color attach="background" args={["#EEF6FC"]} />
         <ReceptionCameraLookAt />
         <hemisphereLight args={["#FFFFFF", "#DCE8F0", 0.9]} />

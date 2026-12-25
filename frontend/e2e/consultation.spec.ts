@@ -103,8 +103,10 @@ test.describe("SympAkin V6.0-A Virtual Hospital Full E2E Consultation & Visual A
     await expect(page.getByTestId("adaptive-question-card")).toBeVisible({ timeout: 15_000 });
     await shot(page, "07_doctor_asking_question.png");
     await page.getByTestId("q-answer-unknown").click();
+    await expect(page.getByText(/Rev 6 ·/)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId("adaptive-question-card")).toBeVisible({ timeout: 15_000 });
     await page.getByTestId("q-answer-uncertain").click();
+    await expect(page.getByText(/Rev 7 ·/)).toBeVisible({ timeout: 15_000 });
 
     // 8. Two-Step Correction Staging & Confirmation via Confirmed Notes Panel -> E_91 PRESENT->ABSENT->CONFIRM
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -114,6 +116,7 @@ test.describe("SympAkin V6.0-A Virtual Hospital Full E2E Consultation & Visual A
       await e91Row.getByRole("button", { name: /Stage Correction/i }).click();
       await expect(page.getByTestId("pending-proposals-panel")).toBeVisible({ timeout: 15_000 });
       await page.getByTestId("confirm-btn-E_91").click();
+      await expect(page.getByText(/Rev 9 ·/)).toBeVisible({ timeout: 15_000 });
     }
 
     // 9. Pause & Resume
