@@ -144,6 +144,39 @@ def style_hair_eyebrows_eyes(loaded_objs: list[bpy.types.Object]) -> None:
             obj.data.materials.append(make_pbr_material("Mat_Doctor_Eyes", (0.24, 0.16, 0.11, 1.0), roughness=0.18))
 
 
+def delete_makehuman_helpers(basemesh: bpy.types.Object) -> int:
+    """Permanently delete HelperGeometry & JointCubes vertices and remove the Hide helpers MASK modifier."""
+    import bmesh
+
+    for m in list(basemesh.modifiers):
+        if m.type == "MASK":
+            basemesh.modifiers.remove(m)
+
+    target_vg_indices = {
+        vg.index for vg in basemesh.vertex_groups
+        if vg.name in ("HelperGeometry", "JointCubes") or vg.name.startswith("helper-") or vg.name.startswith("joint-")
+    }
+    if not target_vg_indices:
+        return 0
+
+    bpy.context.view_layer.objects.active = basemesh
+    bm = bmesh.new()
+    bm.from_mesh(basemesh.data)
+    dlayer = bm.verts.layers.deform.active
+    to_del = []
+    if dlayer:
+        for v in bm.verts:
+            if any(g in target_vg_indices for g in v[dlayer].keys()):
+                to_del.append(v)
+    removed = len(to_del)
+    if to_del:
+        bmesh.ops.delete(bm, geom=to_del, context="VERTS")
+        bm.to_mesh(basemesh.data)
+        basemesh.data.update()
+    bm.free()
+    return removed
+
+
 def add_facial_shape_keys(basemesh: bpy.types.Object) -> list[str]:
     """Create anatomical morph targets on the baked basemesh."""
     bpy.context.view_layer.objects.active = basemesh
@@ -436,6 +469,9 @@ def main() -> None:
     style_clothing_materials(clothes_objs)
     style_hair_eyebrows_eyes(loaded_objs)
 
+    removed_helpers = delete_makehuman_helpers(basemesh)
+    print(f"Removed {removed_helpers} MakeHuman helper/joint vertices cleanly; body verts={len(basemesh.data.vertices)}")
+
     morph_names = add_facial_shape_keys(basemesh)
     add_stethoscope_and_badge(arm_obj)
     clips, pose_check = create_seated_animation_clips(arm_obj)
@@ -458,11 +494,16 @@ def main() -> None:
 
     primary_bytes = export_glb(OUT_DIR / "doctor_primary.glb")
 
-    for lod_name, ratio in (("doctor_lod1.glb", 0.60), ("doctor_lod2.glb", 0.35)):
+    for lod_name, ratio in (("doctor_lod1.glb", 0.55), ("doctor_lod2.glb", 0.30)):
         for obj in bpy.context.scene.objects:
-            if obj.type == "MESH" and len(obj.data.polygons) > 300:
+            if obj.type == "MESH" and len(obj.data.polygons) > 250 and not obj.data.shape_keys:
+                bpy.context.view_layer.objects.active = obj
                 mod = obj.modifiers.get("SympAkin_LOD") or obj.modifiers.new("SympAkin_LOD", "DECIMATE")
                 mod.ratio = ratio
+                try:
+                    bpy.ops.object.modifier_apply(modifier=mod.name)
+                except Exception:
+                    pass
         export_glb(OUT_DIR / lod_name)
 
     mesh_stats = [

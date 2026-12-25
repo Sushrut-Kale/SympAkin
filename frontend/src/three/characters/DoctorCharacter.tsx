@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { useAnimations, useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
 import {
   DOCTOR_STATE_CLIP_MAP,
   DoctorAnimationState,
@@ -40,9 +41,9 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
   const reducedMotion = usePreferencesStore((s) => s.reducedMotion);
   const activeViseme = useVoiceStore((s) => s.activeViseme);
 
-  // Clone scene cleanly on load to guarantee isolated AnimationMixer & material ownership
+  // Clone scene via SkeletonUtils so SkinnedMesh skeletons rebind cleanly to cloned animated bones
   const modelScene = useMemo(() => {
-    const root = gltf.scene.clone(true);
+    const root = cloneSkeleton(gltf.scene);
     root.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
         obj.castShadow = quality.shadows;
@@ -74,6 +75,7 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
     });
     headBoneRef.current = foundHead;
     morphMeshesRef.current = morphs;
+    currentClipRef.current = null;
     setAssetStatus("READY", `Loaded ${glbUrl.split("/").pop()} (${names.length} clips)`);
 
     return () => {

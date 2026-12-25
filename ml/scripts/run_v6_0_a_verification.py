@@ -152,15 +152,20 @@ def main() -> None:
     env_be["HF_HUB_OFFLINE"] = "1"
     env_be["TRANSFORMERS_OFFLINE"] = "1"
 
+    log_dir = ART / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    be_log = (log_dir / "backend_e2e.log").open("w", encoding="utf-8")
+    fe_log = (log_dir / "vite_e2e.log").open("w", encoding="utf-8")
+
     t_start = time.perf_counter()
     be_proc = subprocess.Popen(
         [str(ROOT / ".venv/Scripts/python.exe"), "-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000"],
-        cwd=str(ROOT), env=env_be, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        cwd=str(ROOT), env=env_be, stdout=be_log, stderr=subprocess.STDOUT,
     )
     fe_proc = subprocess.Popen(
         ["npm.cmd", "run", "dev", "--", "--port", "5173"],
         cwd=str(FE), env={**os.environ, "SYMPAKIN_BACKEND_URL": "http://127.0.0.1:8000"},
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        stdout=fe_log, stderr=subprocess.STDOUT,
     )
 
     try:

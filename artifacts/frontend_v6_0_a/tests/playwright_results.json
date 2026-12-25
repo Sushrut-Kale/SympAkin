@@ -134,23 +134,41 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 2,
+                      "status": "timedOut",
+                      "duration": 121487,
                       "error": {
-                        "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\sushr\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1260\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
-                        "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\sushr\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1260\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                        "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
                       },
                       "errors": [
                         {
-                          "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\sushr\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1260\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                          "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts",
+                            "column": 21,
+                            "line": 86
+                          },
+                          "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('confirm-all-proposals-btn')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" data-testid=\"confirm-all-proposals-btn\" class=\"rounded-xl bg-[#2384B8] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1B6E9B] disabled:opacity-50\">Confirm All (2)</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    134 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m        - element is not enabled\u001b[22m\n\u001b[2m      - retrying click action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n\n  84 |     const confAll = page.getByTestId(\"confirm-all-proposals-btn\");\n  85 |     if (await confAll.isVisible()) {\n> 86 |       await confAll.click();\n     |                     ^\n  87 |     } else {\n  88 |       // Confirm any single leftover proposal (e.g., E_55)\n  89 |       const leftover = page.locator('[data-testid^=\"confirm-btn-\"]').first();\n    at S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts:86:21"
                         }
                       ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-25T19:35:18.401Z",
+                      "startTime": "2026-12-25T19:37:05.890Z",
                       "annotations": [],
                       "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "S:\\SympAkin\\frontend\\test-results\\consultation-SympAkin-V6-0-eb47d-ers-captures-18-screenshots\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "S:\\SympAkin\\frontend\\test-results\\consultation-SympAkin-V6-0-eb47d-ers-captures-18-screenshots\\video.webm"
+                        },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
@@ -183,28 +201,62 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 2,
+                      "duration": 17648,
                       "error": {
-                        "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\sushr\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1260\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
-                        "stack": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\sushr\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1260\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('worker-degraded-banner')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('worker-degraded-banner') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('worker-degraded-banner')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('worker-degraded-banner')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('worker-degraded-banner') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('worker-degraded-banner')\u001b[22m\n\n    at S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts:179:62",
+                        "location": {
+                          "file": "S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts",
+                          "column": 62,
+                          "line": 179
+                        },
+                        "snippet": " \u001b[90m 177 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 178 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m\"start-consultation-btn\"\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 179 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m\"worker-degraded-banner\"\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m15_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 180 |\u001b[39m\n \u001b[90m 181 |\u001b[39m     \u001b[90m// Simulate 409 stale revision conflict -> verify recovery banner & Sync State button works cleanly\u001b[39m\n \u001b[90m 182 |\u001b[39m     \u001b[36mlet\u001b[39m injected409 \u001b[33m=\u001b[39m \u001b[36mfalse\u001b[39m\u001b[33m;\u001b[39m"
                       },
                       "errors": [
                         {
-                          "message": "Error: browserType.launch: Executable doesn't exist at C:\\Users\\sushr\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1260\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                          "location": {
+                            "file": "S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts",
+                            "column": 62,
+                            "line": 179
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('worker-degraded-banner')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('worker-degraded-banner') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('worker-degraded-banner')\u001b[22m\n\n\n  177 |     await page.goto(\"/\");\n  178 |     await page.getByTestId(\"start-consultation-btn\").click();\n> 179 |     await expect(page.getByTestId(\"worker-degraded-banner\")).toBeVisible({ timeout: 15_000 });\n      |                                                              ^\n  180 |\n  181 |     // Simulate 409 stale revision conflict -> verify recovery banner & Sync State button works cleanly\n  182 |     let injected409 = false;\n    at S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts:179:62"
+                        },
+                        {
+                          "location": {
+                            "file": "S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts",
+                            "column": 32,
+                            "line": 172
+                          },
+                          "message": "Error: \"route.fetch: Test ended.\nCall log:\n\u001b[2m  - → POST http://127.0.0.1:5173/api/v1/conversation/start\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - accept-language: en-US\u001b[22m\n\u001b[2m    - origin: http://127.0.0.1:5173\u001b[22m\n\u001b[2m    - referer: http://127.0.0.1:5173/\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - sec-ch-ua: \"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"\u001b[22m\n\u001b[2m    - sec-ch-ua-mobile: ?0\u001b[22m\n\u001b[2m    - sec-ch-ua-platform: \"Windows\"\u001b[22m\n\u001b[2m    - x-correlation-id: 809a6b3fb1094ec4\u001b[22m\n\u001b[2m    - content-length: 111\u001b[22m\n\" while running route callback.\nConsider awaiting `await page.unrouteAll({ behavior: 'ignoreErrors' })`\nbefore the end of the test to ignore remaining routes in flight.\n\n  170 |     // Worker degraded mode flag reflected visibly\n  171 |     await page.route(\"**/api/v1/conversation/start\", async (route) => {\n> 172 |       const resp = await route.fetch();\n      |                                ^\n  173 |       const body = await resp.json();\n  174 |       body.degraded_mode = true;\n  175 |       await route.fulfill({ status: 200, contentType: \"application/json\", body: JSON.stringify(body) });\n    at S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts:172:32"
                         }
                       ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-25T19:35:18.912Z",
+                      "startTime": "2026-12-25T19:39:24.560Z",
                       "annotations": [],
                       "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "S:\\SympAkin\\frontend\\test-results\\consultation-SympAkin-V6-0-dc2fd-backend-unavailable-cleanly\\test-failed-1.png"
+                        },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
                           "path": "S:\\SympAkin\\frontend\\test-results\\consultation-SympAkin-V6-0-dc2fd-backend-unavailable-cleanly\\error-context.md"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "S:\\SympAkin\\frontend\\test-results\\consultation-SympAkin-V6-0-dc2fd-backend-unavailable-cleanly\\video.webm"
                         }
-                      ]
+                      ],
+                      "errorLocation": {
+                        "file": "S:\\SympAkin\\frontend\\e2e\\consultation.spec.ts",
+                        "column": 62,
+                        "line": 179
+                      }
                     }
                   ],
                   "status": "unexpected"
@@ -222,8 +274,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-25T19:35:17.805Z",
-    "duration": 1167.9920000000002,
+    "startTime": "2026-12-25T19:37:05.347Z",
+    "duration": 157249.405,
     "expected": 0,
     "skipped": 0,
     "unexpected": 2,

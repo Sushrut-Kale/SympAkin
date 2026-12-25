@@ -1,5 +1,5 @@
-import React, { useMemo } from "react";
-import { Canvas } from "@react-three/fiber";
+import React, { useEffect, useMemo } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { detectWebGLSupport } from "@/three/performance/PerformanceController";
 import { usePreferencesStore } from "@/stores/preferencesStore";
@@ -48,6 +48,14 @@ const ReceptionBackdropGroup: React.FC = () => {
   );
 };
 
+const ReceptionCameraLookAt: React.FC = () => {
+  const { camera } = useThree();
+  useEffect(() => {
+    camera.lookAt(0, 0.92, -0.75);
+  }, [camera]);
+  return null;
+};
+
 export const ReceptionPreviewCanvas: React.FC = () => {
   const qualityMode = usePreferencesStore((s) => s.qualityMode);
   const canRender = detectWebGLSupport() && qualityMode !== "2D_FALLBACK";
@@ -66,8 +74,9 @@ export const ReceptionPreviewCanvas: React.FC = () => {
 
   return (
     <div className="h-[280px] w-full overflow-hidden rounded-2xl border border-[#D9E7EF] bg-[#EEF6FC] lg:h-[340px]">
-      <Canvas camera={{ position: [0.4, 1.45, 2.2], fov: 40 }} dpr={[1, 1.5]}>
+      <Canvas camera={{ position: [0.35, 1.38, 1.85], fov: 40 }} dpr={[1, 1.5]}>
         <color attach="background" args={["#EEF6FC"]} />
+        <ReceptionCameraLookAt />
         <hemisphereLight args={["#FFFFFF", "#DCE8F0", 0.9]} />
         <directionalLight position={[2.5, 3.5, 2.5]} intensity={1.3} color="#FFFDF9" />
         <ReceptionBackdropGroup />

@@ -1,17 +1,41 @@
 {
-  "measured_utc": "2026-12-25T19:35:19.551940+00:00",
-  "cold_usable_ms": 21292.41,
-  "first_doctor_render_ms": 0.0,
-  "renderer_backend": "SwiftShader",
+  "measured_utc": "2026-12-25T19:40:00.139339+00:00",
+  "cold_usable_ms": 19246.25,
+  "first_doctor_render_ms": 725.78,
+  "renderer_backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "quality_modes": {
-    "HIGH": {},
-    "BALANCED": {},
-    "LOW": {}
+    "HIGH": {
+      "fps": 7.5,
+      "frameTimeMs": 133.96,
+      "p95FrameTimeMs": 585.4,
+      "drawCalls": 64,
+      "triangles": 161928,
+      "textures": 5,
+      "geometries": 39
+    },
+    "BALANCED": {
+      "fps": 7.8,
+      "frameTimeMs": 127.75,
+      "p95FrameTimeMs": 821.7,
+      "drawCalls": 64,
+      "triangles": 161928,
+      "textures": 5,
+      "geometries": 39
+    },
+    "LOW": {
+      "fps": 7.8,
+      "frameTimeMs": 128.68,
+      "p95FrameTimeMs": 171.4,
+      "drawCalls": 64,
+      "triangles": 161928,
+      "textures": 5,
+      "geometries": 39
+    }
   },
-  "backend_tree_rss_mb": 3065.33,
-  "browser_rss_mb": 608.94,
-  "combined_rss_mb": 3674.27,
-  "gpu_vram_used_mb": 1384.0,
+  "backend_tree_rss_mb": 2117.07,
+  "browser_rss_mb": 1766.82,
+  "combined_rss_mb": 3883.89,
+  "gpu_vram_used_mb": 1386.0,
   "gpu_vram_total_mb": 8151.0,
   "external_requests_observed": 0,
   "playwright_exit_code": 1

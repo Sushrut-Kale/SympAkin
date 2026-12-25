@@ -8,7 +8,7 @@ const SHOTS_DIR = path.resolve(__dirname, "../../artifacts/frontend_v6_0_a/scree
 fs.mkdirSync(SHOTS_DIR, { recursive: true });
 
 async function shot(page: Page, name: string) {
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(180);
   await page.screenshot({ path: path.join(SHOTS_DIR, name), fullPage: false });
 }
 
@@ -80,15 +80,20 @@ test.describe("SympAkin V6.0-A Virtual Hospital Full E2E Consultation & Visual A
     const rejectChest = page.getByTestId("reject-btn-E_53");
     if (await rejectChest.isVisible()) {
       await rejectChest.click();
+      await expect(rejectChest).toBeHidden({ timeout: 15_000 });
     }
     const confAll = page.getByTestId("confirm-all-proposals-btn");
     if (await confAll.isVisible()) {
+      await expect(confAll).toBeEnabled({ timeout: 15_000 });
       await confAll.click();
+      await expect(confAll).toBeHidden({ timeout: 15_000 });
     } else {
       // Confirm any single leftover proposal (e.g., E_55)
       const leftover = page.locator('[data-testid^="confirm-btn-"]').first();
       if (await leftover.isVisible()) {
+        await expect(leftover).toBeEnabled({ timeout: 15_000 });
         await leftover.click();
+        await expect(leftover).toBeHidden({ timeout: 15_000 });
       }
     }
     await shot(page, "09_confirmed_observations.png");
