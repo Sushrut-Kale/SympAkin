@@ -12,7 +12,6 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import psutil
-from sklearn.metrics import average_precision_score, roc_auc_score
 
 ROOT = Path("S:/SympAkin")
 if str(ROOT) not in sys.path:
@@ -28,7 +27,7 @@ from ml.probabilistic_expansion.categorical_model import (
 )
 from ml.probabilistic_expansion.configuration import ensure_v5_0_c_dirs, load_v5_0_c_config, sha256_file, write_clean_json
 from ml.probabilistic_expansion.discriminative_model import NativeLightGBMModel, SparseLinearLogitModel
-from ml.probabilistic_expansion.evaluation import evaluate_full_metrics
+from ml.probabilistic_expansion.evaluation import binary_auroc, binary_pr_auc, evaluate_full_metrics
 from ml.probabilistic_expansion.feature_harmonizer import build_cdc_encounter_dataset
 from ml.probabilistic_expansion.hierarchical_model import HierarchicalShrunkNB
 from ml.probabilistic_expansion.model_registry import build_probabilistic_model_registry
@@ -209,8 +208,8 @@ def main() -> None:
         binary_targets[cls_code] = {
             "val_positives": int(np.sum(yb)),
             "val_total": int(len(yb)),
-            "auroc": round(float(roc_auc_score(yb, pb)), 4),
-            "pr_auc": round(float(average_precision_score(yb, pb)), 4),
+            "auroc": round(binary_auroc(yb, pb), 4),
+            "pr_auc": round(binary_pr_auc(yb, pb), 4),
         }
 
     # =========================================================================

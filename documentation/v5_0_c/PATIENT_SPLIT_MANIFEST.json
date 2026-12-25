@@ -1,0 +1,36 @@
+{
+  "ddxplus": {
+    "train_fit": 923032,
+    "calibration": 102570,
+    "validate": 132448,
+    "locked_test_untouched": 134529
+  },
+  "nhamcs": {
+    "train_rows": 11318,
+    "calibration_rows": 1610,
+    "validation_rows": 3204,
+    "unique_train_patients": 11318,
+    "unique_cal_patients": 1610,
+    "unique_val_patients": 3204,
+    "cross_split_patient_overlap": 0
+  },
+  "namcs": {
+    "train_rows": 5810,
+    "calibration_rows": 748,
+    "validation_rows": 1663,
+    "unique_train_patients": 5810,
+    "unique_cal_patients": 748,
+    "unique_val_patients": 1663,
+    "cross_split_patient_overlap": 0
+  },
+  "phenopacket_store": {
+    "positive_only_omims_ge50": 40
+  },
+  "mddial": {
+    "status": "BLOCKED_INSUFFICIENT_TRAIN_CASES_LT_50_AND_UNVERIFIED_LICENSE"
+  },
+  "mimic_iv_ed_demo": {
+    "status": "BLOCKED_ONLY_64_UNIQUE_PATIENTS"
+  },
+  "unverified_quarantine_excluded": true
+}

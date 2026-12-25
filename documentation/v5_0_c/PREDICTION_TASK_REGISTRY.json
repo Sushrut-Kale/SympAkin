@@ -1,0 +1,198 @@
+[
+  {
+    "task_id": "TASK_DDXPLUS_49_CLOSED_SET",
+    "target_variable": "49 DDXPlus pathology classes (official class IDs preserved)",
+    "eligible_population": "Synthetic patients inside official DDXPlus 49-pathology simulator",
+    "input_observations": [
+      "223 E_* evidence items (B/C/M parent-gated)",
+      "age_bucket",
+      "sex"
+    ],
+    "prediction_time": "Sequential clinical intake / post-confirmation of observed answers",
+    "outcome_definition": "Synthetic simulator ground-truth pathology label",
+    "comparator_population": "All 48 competing DDXPlus pathologies within simulator cohort",
+    "class_count": 49,
+    "class_ids": [
+      "CLASS_0",
+      "CLASS_1",
+      "CLASS_2",
+      "CLASS_3",
+      "CLASS_4",
+      "CLASS_5",
+      "CLASS_6",
+      "CLASS_7",
+      "CLASS_8",
+      "CLASS_9",
+      "CLASS_10",
+      "CLASS_11",
+      "CLASS_12",
+      "CLASS_13",
+      "CLASS_14",
+      "CLASS_15",
+      "CLASS_16",
+      "CLASS_17",
+      "CLASS_18",
+      "CLASS_19",
+      "CLASS_20",
+      "CLASS_21",
+      "CLASS_22",
+      "CLASS_23",
+      "CLASS_24",
+      "CLASS_25",
+      "CLASS_26",
+      "CLASS_27",
+      "CLASS_28",
+      "CLASS_29",
+      "CLASS_30",
+      "CLASS_31",
+      "CLASS_32",
+      "CLASS_33",
+      "CLASS_34",
+      "CLASS_35",
+      "CLASS_36",
+      "CLASS_37",
+      "CLASS_38",
+      "CLASS_39",
+      "CLASS_40",
+      "CLASS_41",
+      "CLASS_42",
+      "CLASS_43",
+      "CLASS_44",
+      "CLASS_45",
+      "CLASS_46",
+      "CLASS_47",
+      "CLASS_48"
+    ],
+    "exclusion_criteria": [
+      "Unconfirmed free-text spans",
+      "OOD diseases outside 49 pathologies"
+    ],
+    "missingness_policy": "Six-state missingness preserved; UNASKED/UNKNOWN contribute zero negative log-likelihood",
+    "score_interpretation": "Closed-set synthetic benchmark probability calibrated on validation-isolated calibration slice; NOT general clinical disease prevalence.",
+    "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+    "license_profile": "unrestricted",
+    "intended_research_use": "Synthetic adaptive questioning & mixed-evidence probabilistic methodology benchmark",
+    "status": "TRAINABLE_AND_BENCHMARKABLE"
+  },
+  {
+    "task_id": "TASK_NHAMCS_ED_FREQUENT_14",
+    "target_variable": "13 non-RSTZ frequent clinical ICD10 classes (>=100 ED encounters) + OTHER_ED_DIAGNOSIS comparator",
+    "eligible_population": "US CDC NHAMCS Emergency Department 2021 visits with pre-diagnosis intake complaints",
+    "input_observations": [
+      "NAMCS_RFV:* reason-for-visit symptom codes",
+      "CLINICAL:PAIN_SCORE",
+      "age_bucket",
+      "sex",
+      "pre-discharge vital bins + missingness flags"
+    ],
+    "prediction_time": "ED intake / triage vitals + reason-for-visit presentation (triage_label, discharge diagnosis excluded)",
+    "outcome_definition": "Recorded NHAMCS ED ICD10 clinical encounter code (billing/administrative origin, not clinician adjudication)",
+    "comparator_population": "OTHER_ED_DIAGNOSIS across remaining NHAMCS ED encounters",
+    "class_count": 14,
+    "class_ids": [
+      "ICD10CM:U071",
+      "ICD10:M255",
+      "ICD10CM:J069",
+      "ICD10CM:N390",
+      "ICD10:M796",
+      "ICD10CM:B349",
+      "ICD10CM:I10",
+      "ICD10:F101",
+      "ICD10:K590",
+      "ICD10:M545",
+      "ICD10:L031",
+      "ICD10CM:K529",
+      "ICD10CM:J029",
+      "OTHER_ED_DIAGNOSIS"
+    ],
+    "exclusion_criteria": [
+      "R* symptom-only billing codes as target",
+      "S*/T* injury/trauma targets",
+      "Z* administrative codes",
+      "Post-diagnosis discharge codes & triage_label"
+    ],
+    "missingness_policy": "Unrecorded pain score & vitals tracked explicitly via MISSING masks; absent NAMCS_RFV never imputed negative without code",
+    "score_interpretation": "NHAMCS 2021 ED encounter conditional ICD score (reflects ED case mix & billing coding, NOT calibrated outpatient diagnostic truth).",
+    "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+    "license_profile": "unrestricted",
+    "intended_research_use": "Source-specific real clinical ED frequent-condition classification & calibration research",
+    "status": "TRAINABLE_WITH_BILLING_LIMITATIONS"
+  },
+  {
+    "task_id": "TASK_NAMCS_AMBULATORY_4",
+    "target_variable": "3 non-RSTZ frequent ambulatory ICD10 classes (>=100 visits: I10, E119, F329) + OTHER_AMB_DIAGNOSIS",
+    "eligible_population": "US CDC NAMCS Ambulatory Care 2019 visits",
+    "input_observations": [
+      "NAMCS_RFV:* reason-for-visit codes",
+      "age_bucket",
+      "sex",
+      "available clinic vitals + missingness masks"
+    ],
+    "prediction_time": "Ambulatory visit intake before physician ICD coding",
+    "outcome_definition": "Recorded ambulatory ICD10 encounter code (mostly chronic disease follow-up)",
+    "comparator_population": "OTHER_AMB_DIAGNOSIS across remaining NAMCS ambulatory encounters",
+    "class_count": 4,
+    "class_ids": [
+      "ICD10CM:I10",
+      "ICD10CM:E119",
+      "ICD10CM:F329",
+      "OTHER_AMB_DIAGNOSIS"
+    ],
+    "exclusion_criteria": [
+      "Z00* routine health exam codes",
+      "nhamcs ED encounters (kept separate due to domain confounding)"
+    ],
+    "missingness_policy": "Missing vital signs encoded cleanly with train-fitted indicators",
+    "score_interpretation": "Ambulatory encounter conditional frequency score; reflects chronic visit reason-for-visit coding rather than acute differential diagnosis.",
+    "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+    "license_profile": "unrestricted",
+    "intended_research_use": "Domain-confounding audit & ambulatory baseline comparator",
+    "status": "TRAINABLE_DOMAIN_COMPARATOR"
+  },
+  {
+    "task_id": "TASK_PHENOPACKET_CONDITIONAL_PHENOTYPE",
+    "target_variable": "Conditional phenotype vector P(HP_j = PRESENT | OMIM_d, HP_j observed) across 40 OMIM rare diseases (>=50 cases)",
+    "eligible_population": "Published Mendelian genetic case reports inside phenopacket_store",
+    "input_observations": [
+      "Observed PRESENT and explicit ABSENT HPO terms per OMIM case report"
+    ],
+    "prediction_time": "Literature case-report retrospective phenotype extraction",
+    "outcome_definition": "Clinician-curated OMIM diagnosis per case report; NO general non-disease comparator population",
+    "comparator_population": "NONE (Positive-only case series; P(disease | symptoms) mathematically blocked)",
+    "class_count": 40,
+    "class_ids": [],
+    "exclusion_criteria": [
+      "Blocked from P(d|x) discriminative diagnosis classification",
+      "OMIM classes < 50 curated cases"
+    ],
+    "missingness_policy": "Denominator strictly equals n_present + n_absent observed cases per HPO term (never treating unmentioned HPO terms as ABSENT)",
+    "score_interpretation": "Conditional symptom frequency among published genetic case reports with Wilson 95% CIs; NOT diagnostic probability.",
+    "prior_semantics": "CASE_SERIES_ASCERTAINMENT_NOT_PRIOR",
+    "license_profile": "unrestricted",
+    "intended_research_use": "Empirical HPO frequency parameter estimation & uncertainty bounds for positive-only rare diseases",
+    "status": "CONDITIONAL_FEATURE_ESTIMATION_ONLY"
+  },
+  {
+    "task_id": "TASK_MDDIAL_AND_MIMIC_BLOCKED",
+    "target_variable": "Blocked supervised multi-class training tasks",
+    "eligible_population": "mddial (45 max train cases/class, unverified license) & mimic_iv_ed_demo (64 unique patients)",
+    "input_observations": [
+      "Insufficient labeled training volume / institutional clustering"
+    ],
+    "prediction_time": "N/A",
+    "outcome_definition": "Insufficient sample size (<50 train cases per class) & unverified license for mddial",
+    "comparator_population": "N/A",
+    "class_count": 0,
+    "class_ids": [],
+    "exclusion_criteria": [
+      "All unverified_quarantine sources",
+      "<50 labeled train cases per class"
+    ],
+    "missingness_policy": "Preserved without synthetic augmentation",
+    "score_interpretation": "HONESTLY BLOCKED \u2014 no classifier trained.",
+    "prior_semantics": "RESEARCH_UNIFORM_ASSUMPTION",
+    "license_profile": "research_only",
+    "intended_research_use": "Blocked training documentation",
+    "status": "BLOCKED_INSUFFICIENT_DATA"
+  }
+]

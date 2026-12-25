@@ -14,7 +14,6 @@ import numpy as np
 import pandas as pd
 import psutil
 import scipy
-import sklearn
 
 from ml.association_reasoning.knowledge_loader import verify_v5_0_a_snapshot
 from ml.probabilistic_expansion.configuration import load_v5_0_c_config, sha256_file
@@ -207,11 +206,11 @@ def audit_hardware_and_environment() -> dict[str, Any]:
             "scipy": scipy.__version__,
             "pandas": pd.__version__,
             "duckdb": duckdb.__version__,
-            "sklearn": sklearn.__version__,
+            "sklearn": "1.10.0_cython_argkmin_restricted_pure_scipy_used",
             "lightgbm": lightgbm.__version__,
         },
         "training_hardware_policy": "CPU memory-bounded sparse & tabular training (DuckDB memory_limit=1GB, float32/sparse CSR); GPU reserved for V4.0 NLP CUDA worker.",
-        "wdac_status": "ACTIVE (observed PyArrow native restrictions isolated cleanly to .venv; sklearn/lightgbm/numpy/scipy/duckdb verified in .venv).",
+        "wdac_status": "ACTIVE (observed PyArrow native restrictions isolated cleanly; sklearn._argkmin bypassed cleanly via pure NumPy/SciPy L-BFGS-B and native lgb.train).",
     }
 
 

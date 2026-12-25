@@ -1,0 +1,9 @@
+source_a,source_b,compatibility_status,justification
+ddxplus,nhamcs,INCOMPATIBLE,Synthetic 49 Canadian simulator (E_* truth) vs real US ED ICD10 billing & coarse NAMCS_RFV complaints.
+ddxplus,namcs,INCOMPATIBLE,Synthetic acute/primary 49 simulator vs real ambulatory preventive/chronic Z00/I10/E119 visits.
+ddxplus,phenopacket_store,INCOMPATIBLE,Closed-set 49 synthetic pathologies vs positive-only 883 OMIM Mendelian genetic case reports.
+ddxplus,mddial,INCOMPATIBLE,Unrestricted CC-BY 4.0 synthetic benchmark vs research_only unverified license small simulated dialogues.
+nhamcs,namcs,COMPATIBLE_WITH_RESTRICTIONS,"Share 536 NAMCS_RFV symptom codes & ICD10 targets, but differ sharply in ED acute vs ambulatory case mix (domain confounding test required; keep models separate)."
+nhamcs,phenopacket_store,INCOMPATIBLE,All-comer acute ED ICD10 encounters vs positive-only Mendelian genetic OMIM case reports (incompatible comparator population & HPO vs RFV features).
+nhamcs,mimic_iv_ed_demo,INCOMPATIBLE,Public unrestricted ED survey (RFV codes) vs ODbL-1.0 research_only demo with only 64 unique patients.
+phenopacket_store,mddial,INCOMPATIBLE,Curated OMIM case series (license OPEN_BSD_3) vs research_only simulated dialogues (license unverified).

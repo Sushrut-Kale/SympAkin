@@ -5,9 +5,33 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-from sklearn.metrics import roc_auc_score
+from scipy import sparse, stats
 
 from ml.baselines.evaluate_baselines import compute_ece, multiclass_brier_nll, multiclass_classification_metrics, topk_acc
+
+
+def binary_auroc(y_true: np.ndarray, y_score: np.ndarray) -> float:
+    yb = np.asarray(y_true, dtype=np.int32)
+    ys = np.asarray(y_score, dtype=np.float64)
+    n1 = int(np.sum(yb == 1))
+    n0 = int(np.sum(yb == 0))
+    if n1 == 0 or n0 == 0:
+        return 0.5
+    ranks = stats.rankdata(ys)
+    return float((np.sum(ranks[yb == 1]) - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+
+
+def binary_pr_auc(y_true: np.ndarray, y_score: np.ndarray) -> float:
+    yb = np.asarray(y_true, dtype=np.int32)
+    ys = np.asarray(y_score, dtype=np.float64)
+    n1 = int(np.sum(yb == 1))
+    if n1 == 0:
+        return 0.0
+    order = np.argsort(-ys, kind="mergesort")
+    y_sorted = yb[order]
+    tp = np.cumsum(y_sorted)
+    prec = tp / np.arange(1, len(y_sorted) + 1)
+    return float(np.sum(prec * y_sorted) / n1)
 from ml.probabilistic_expansion.bayesian_model import stable_log_posterior
 
 
@@ -48,9 +72,9 @@ def evaluate_full_metrics(
     try:
         present_cls = np.unique(y_true)
         if len(present_cls) == k and k > 2:
-            auroc = round(float(roc_auc_score(y_true, probs, multi_class="ovr", average="macro")), 5)
+            auroc = round(float(np.mean([binary_auroc((y_true == c).astype(np.int32), probs[:, c]) for c in range(k)])), 5)
         elif k == 2 and len(present_cls) == 2:
-            auroc = round(float(roc_auc_score(y_true, probs[:, 1])), 5)
+            auroc = round(binary_auroc(y_true, probs[:, 1]), 5)
         else:
             auroc = None
     except Exception:
