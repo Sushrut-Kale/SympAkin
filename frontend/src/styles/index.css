@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+:root {
+  --bg-primary: #F5FAFE;
+  --surface-white: #FFFFFF;
+  --surface-soft-blue: #E8F4FC;
+  --sky-blue: #65B6DF;
+  --action-blue: #2384B8;
+  --action-blue-hover: #1B6E9B;
+  --navy: #173C55;
+  --text-primary: #203B4C;
+  --text-secondary: #4D6879;
+  --border-subtle: #D9E7EF;
+  --confirmed: #276E57;
+  --uncertain: #8F651C;
+  --emergency: #B42318;
+  --text-scale: 1;
+}
+
+html {
+  font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: calc(16px * var(--text-scale));
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+*:focus-visible {
+  outline: 2px solid #2384B8;
+  outline-offset: 2px;
+}
+
+.hospital-card {
+  background: #FFFFFF;
+  border: 1px solid #D9E7EF;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(23, 60, 85, 0.05);
+}
