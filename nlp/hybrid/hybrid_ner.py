@@ -33,7 +33,7 @@ class HybridEntitySpan:
 
 def _is_valid_transformer_span(text: str, conf: float, min_conf: float) -> bool:
     t = text.strip().lower()
-    if not t or len(t) < 3 or conf < min_conf:
+    if not t or len(t) < 2 or conf < min_conf:
         return False
     if t in STOPWORDS or t in NOISE_BLOCKLIST or t.isdigit():
         return False
@@ -62,39 +62,12 @@ def run_hybrid_ner(
     transformer_model_id: str = "NONE",
     transformer_min_conf: float = 0.45,
 ) -> tuple[list[HybridEntitySpan], list[SpellingCandidate]]:
-    """Reconcile deterministic rule spans and BiomedBERT NER predictions with exact-match priority."""
+    """Reconcile BiomedBERT NER & deterministic rules via conflict-aware arbitration (no SYMPTOM regression)."""
     rule_spans, spell_fixes = recognize_entities(norm, index, spell_checker, cfg)
 
-    hybrid_list: list[HybridEntitySpan] = []
-    # High-precision curated sources safe to combine additively alongside BiomedBERT
-    curated_high_prec_sources = {"ddxplus_curated_alias", "curated_core", "pattern_allergy", "pattern_risk", "pattern_measurement"}
-
-    def _is_high_precision_rule(sp: RawEntitySpan) -> bool:
-        is_short_patient_utterance = len(norm.original_text) <= 220
-        src = sp.candidates[0].source_dataset.lower() if sp.candidates else ""
-        if transformer_entities:
-            # Exact-span corroboration always boosts confidence
-            for te in transformer_entities:
-                ts, te_end = int(te["start"]), int(te["end"])
-                if abs(sp.orig_start - ts) <= 1 and abs(sp.orig_end - te_end) <= 1 and te.get("label") == sp.entity_type:
-                    return src != "chv"
-            # Additive curated/pattern recall on conversational patient inputs (<= 220 chars)
-            if is_short_patient_utterance:
-                return (
-                    sp.extraction_method.startswith("pattern_")
-                    or sp.entity_type in ("ALLERGY", "RISK_FACTOR", "CLINICAL_MEASUREMENT")
-                    or src in curated_high_prec_sources
-                )
-            return False
-        return True
-
-    for sp in rule_spans:
-        if transformer_entities is not None and not _is_high_precision_rule(sp):
-            continue
-        is_pattern = sp.extraction_method.startswith("pattern_")
-        method = "rule_pattern" if is_pattern else ("fuzzy_spelling_recovery" if sp.extraction_method == "fuzzy_spelling_recovery" else "rule_trie")
-        prov = sp.candidates[0].source_dataset if sp.candidates else "curated_rule"
-        hybrid_list.append(
+    # Unrestricted or fallback mode: preserve deterministic V4.0-B spans directly
+    if transformer_entities is None:
+        return [
             HybridEntitySpan(
                 orig_start=sp.orig_start,
                 orig_end=sp.orig_end,
@@ -103,66 +76,143 @@ def run_hybrid_ner(
                 orig_text=sp.orig_text,
                 norm_text=sp.norm_text,
                 entity_type=sp.entity_type,
-                detection_method=method,
+                detection_method=(
+                    "rule_pattern"
+                    if sp.extraction_method.startswith("pattern_")
+                    else ("fuzzy_spelling_recovery" if sp.extraction_method == "fuzzy_spelling_recovery" else "rule_trie")
+                ),
                 model_version="v4_0_b_rules",
-                source_provenance=prov,
+                source_provenance=sp.candidates[0].source_dataset if sp.candidates else "curated_rule",
                 entity_detection_confidence=round(float(sp.heuristic_score), 4),
                 entity_type_confidence=round(float(sp.heuristic_score), 4),
                 rule_span=sp,
                 spelling_fix=sp.spelling_fix,
             )
+            for sp in rule_spans
+        ], spell_fixes
+
+    # Conflict-aware / transformer-first hybrid arbitration (V4.0-E-R P1 fix)
+    hybrid_list: list[HybridEntitySpan] = []
+    curated_high_prec_sources = {"ddxplus_curated_alias", "curated_core", "pattern_allergy", "pattern_risk", "pattern_measurement"}
+    is_short_patient_utterance = len(norm.original_text) <= 220
+
+    # 1. Start with all valid BiomedBERT spans without dropping or truncating them on partial overlaps
+    for te in transformer_entities:
+        t_start = int(te["start"])
+        t_end = int(te["end"])
+        t_lbl = str(te["label"])
+        t_conf = float(te.get("confidence", 0.0))
+        t_txt = norm.original_text[t_start:t_end] if 0 <= t_start < t_end <= len(norm.original_text) else str(te.get("text", ""))
+        if not _is_valid_transformer_span(t_txt, t_conf, transformer_min_conf):
+            continue
+        ns, ne = _map_orig_to_norm_bounds(norm, t_start, t_end)
+        hybrid_list.append(
+            HybridEntitySpan(
+                orig_start=t_start,
+                orig_end=t_end,
+                norm_start=ns,
+                norm_end=ne,
+                orig_text=t_txt,
+                norm_text=t_txt.strip().lower(),
+                entity_type=t_lbl,
+                detection_method="transformer_biomedbert",
+                model_version=transformer_model_id,
+                source_provenance="biomedbert_ner_v4_0_c",
+                entity_detection_confidence=round(t_conf, 4),
+                entity_type_confidence=round(t_conf, 4),
+            )
         )
 
-    # Reconcile transformer predictions (if enabled under permitted profile)
-    if transformer_entities:
-        for te in transformer_entities:
-            t_start = int(te["start"])
-            t_end = int(te["end"])
-            t_lbl = str(te["label"])
-            t_conf = float(te.get("confidence", 0.0))
-            t_txt = norm.original_text[t_start:t_end] if 0 <= t_start < t_end <= len(norm.original_text) else str(te.get("text", ""))
-            if not _is_valid_transformer_span(t_txt, t_conf, transformer_min_conf):
-                continue
+    # 2. Arbitrate deterministic rule spans cleanly without biomedical SYMPTOM F1 clobbering
+    for sp in rule_spans:
+        is_pattern = sp.extraction_method.startswith("pattern_")
+        src = sp.candidates[0].source_dataset.lower() if sp.candidates else ""
+        is_curated_patient_rule = (
+            is_pattern
+            or sp.extraction_method == "fuzzy_spelling_recovery"
+            or sp.entity_type in ("ALLERGY", "RISK_FACTOR", "CLINICAL_MEASUREMENT")
+            or src in curated_high_prec_sources
+        )
+        method = "rule_pattern" if is_pattern else ("fuzzy_spelling_recovery" if sp.extraction_method == "fuzzy_spelling_recovery" else "rule_trie")
+        prov = sp.candidates[0].source_dataset if sp.candidates else "curated_rule"
 
-            exact_hits = [
-                h for h in hybrid_list
-                if abs(h.orig_start - t_start) <= 1 and abs(h.orig_end - t_end) <= 1
-            ]
-            partial_hits = [
-                h for h in hybrid_list
-                if h not in exact_hits and max(h.orig_start, t_start) < min(h.orig_end, t_end)
-            ]
-            if exact_hits:
-                for h in exact_hits:
-                    h.detection_method = "hybrid_agreed"
-                    h.model_version = f"v4_0_b_rules+{transformer_model_id}"
-                    h.entity_detection_confidence = round(max(h.entity_detection_confidence, t_conf), 4)
-                    if t_lbl != h.entity_type and t_lbl not in h.alternative_types:
-                        h.alternative_types.append(t_lbl)
-            elif not partial_hits:
-                ns, ne = _map_orig_to_norm_bounds(norm, t_start, t_end)
+        exact_hits = [h for h in hybrid_list if abs(h.orig_start - sp.orig_start) <= 1 and abs(h.orig_end - sp.orig_end) <= 1]
+        if exact_hits:
+            for h in exact_hits:
+                h.detection_method = "hybrid_agreed"
+                h.model_version = f"v4_0_b_rules+{transformer_model_id}"
+                h.entity_detection_confidence = round(max(h.entity_detection_confidence, float(sp.heuristic_score)), 4)
+                if h.rule_span is None:
+                    h.rule_span = sp
+                if h.spelling_fix is None:
+                    h.spelling_fix = sp.spelling_fix
+                if sp.entity_type != h.entity_type and sp.entity_type not in h.alternative_types:
+                    # Explicit pattern domains (ALLERGY/RISK_FACTOR/CLINICAL_MEASUREMENT) or curated DDXPlus terms refine type
+                    if is_pattern:
+                        h.alternative_types.append(h.entity_type)
+                        h.entity_type = sp.entity_type
+                    else:
+                        h.alternative_types.append(sp.entity_type)
+            continue
+
+        partial_hits = [h for h in hybrid_list if max(h.orig_start, sp.orig_start) < min(h.orig_end, sp.orig_end)]
+        if partial_hits:
+            # On short patient utterances, allow exact multi-word curated symptom phrase (e.g., "chest pain")
+            # to supersede a strict anatomical sub-span (e.g., "chest") cleanly.
+            strict_anatomical_subspans = (
+                is_short_patient_utterance
+                and is_curated_patient_rule
+                and sp.entity_type == "SYMPTOM"
+                and all(
+                    h.entity_type == "ANATOMY" and h.orig_start >= sp.orig_start and h.orig_end <= sp.orig_end and (h.orig_end - h.orig_start) < (sp.orig_end - sp.orig_start)
+                    for h in partial_hits
+                )
+            )
+            if strict_anatomical_subspans:
+                alt_types = sorted({h.entity_type for h in partial_hits if h.entity_type != sp.entity_type})
+                for h in partial_hits:
+                    hybrid_list.remove(h)
                 hybrid_list.append(
                     HybridEntitySpan(
-                        orig_start=t_start,
-                        orig_end=t_end,
-                        norm_start=ns,
-                        norm_end=ne,
-                        orig_text=t_txt,
-                        norm_text=t_txt.strip().lower(),
-                        entity_type=t_lbl,
-                        detection_method="transformer_biomedbert",
-                        model_version=transformer_model_id,
-                        source_provenance="biomedbert_ner_v4_0_c",
-                        entity_detection_confidence=round(t_conf, 4),
-                        entity_type_confidence=round(t_conf, 4),
+                        orig_start=sp.orig_start,
+                        orig_end=sp.orig_end,
+                        norm_start=sp.norm_start,
+                        norm_end=sp.norm_end,
+                        orig_text=sp.orig_text,
+                        norm_text=sp.norm_text,
+                        entity_type=sp.entity_type,
+                        detection_method="hybrid_agreed",
+                        model_version=f"v4_0_b_rules+{transformer_model_id}",
+                        source_provenance=prov,
+                        entity_detection_confidence=round(float(sp.heuristic_score), 4),
+                        entity_type_confidence=round(float(sp.heuristic_score), 4),
+                        rule_span=sp,
+                        alternative_types=alt_types,
+                        spelling_fix=sp.spelling_fix,
                     )
                 )
-            else:
-                # Partial overlap between BiomedBERT and high-precision curated rule: keep curated rule & record alt
-                for h in partial_hits:
-                    if t_lbl != h.entity_type and t_lbl not in h.alternative_types:
-                        h.alternative_types.append(t_lbl)
+            continue
 
-    # Final overlap & sort cleanup preserving longest curated / highest-priority non-overlapping spans
+        # Non-overlapping rule additions: pattern rules globally; curated patient phrases/spelling recovery on short inputs
+        if is_pattern or (is_short_patient_utterance and is_curated_patient_rule):
+            hybrid_list.append(
+                HybridEntitySpan(
+                    orig_start=sp.orig_start,
+                    orig_end=sp.orig_end,
+                    norm_start=sp.norm_start,
+                    norm_end=sp.norm_end,
+                    orig_text=sp.orig_text,
+                    norm_text=sp.norm_text,
+                    entity_type=sp.entity_type,
+                    detection_method=method,
+                    model_version="v4_0_b_rules",
+                    source_provenance=prov,
+                    entity_detection_confidence=round(float(sp.heuristic_score), 4),
+                    entity_type_confidence=round(float(sp.heuristic_score), 4),
+                    rule_span=sp,
+                    spelling_fix=sp.spelling_fix,
+                )
+            )
+
     hybrid_list.sort(key=lambda x: (x.orig_start, -(x.orig_end - x.orig_start), -LABEL_PRIORITY.get(x.entity_type, 0)))
     return hybrid_list, spell_fixes
