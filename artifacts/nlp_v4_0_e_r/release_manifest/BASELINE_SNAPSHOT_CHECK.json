@@ -1,0 +1,219 @@
+{
+  "candidate_version": "SYMPAKIN_NLP_V4_0_E_R_DEV",
+  "stage": "STAGE_1_BASELINE_PRESERVATION",
+  "verified_utc": "2026-12-25T09:28:51.799587+00:00",
+  "git_head": "763ede2964bb7fad08dd8de465b070a01f6a0c0f",
+  "git_status_count": 1,
+  "v2_verified": "67/67",
+  "v4a_verified": "117/117",
+  "v31_model_id": "ddxplus_bayesian_eig",
+  "v4c_models": {
+    "ner_medical": {
+      "model_id": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+      "license_tier": "RESEARCH_ONLY_MIXED_MEDMENTIONS_AND_PUBLIC_NCBI",
+      "model_sha256": "cfabf3ee6358c9740625bdea60c1a89b5789fa85c191ebba5a362c0e88708241",
+      "model_ok": true,
+      "tokenizer_ok": true,
+      "calibration_ok": true
+    },
+    "semantic_encoder": {
+      "model_id": "sympakin_semantic_bge_small_en_v1_5_ft",
+      "license_tier": "RESEARCH_ONLY_CHV_AND_CURATED_SYNONYMS",
+      "model_sha256": "9f7b449b0d84f12bd4e596370ace84a74f97af28cc23b14b81c432c873711751",
+      "model_ok": true,
+      "tokenizer_ok": true,
+      "calibration_ok": true
+    },
+    "clinical_context_assertion": {
+      "model_id": "sympakin_context_assertion_distilbert",
+      "license_tier": "UNRESTRICTED_SIMULATED_DIALOGUE_WEAK_LABELS",
+      "model_sha256": "e56811a35ba4aaec46bcf466107c9219bf225dd08d17f46bac3f92f8f8b2b1e8",
+      "model_ok": true,
+      "tokenizer_ok": true,
+      "calibration_ok": true
+    },
+    "dialogue_answer": {
+      "model_id": "sympakin_dialogue_answer_distilbert",
+      "license_tier": "UNRESTRICTED_DIALOGUE_WEAK_LABELS",
+      "model_sha256": "92270681c9ee8182ead209ba2b2e008bbf581be604e041afbafca87bcd5eab44",
+      "model_ok": true,
+      "tokenizer_ok": true,
+      "calibration_ok": true
+    }
+  },
+  "v4c_indexes": {
+    "retrieval_index_unrestricted": {
+      "num_entries": 11730,
+      "license_tier": "unrestricted",
+      "vectors_sha256": "589d8595628028245431f7f8b59ceb6830262b7d798c453244b324f94976b953",
+      "vectors_ok": true,
+      "concepts_ok": true
+    },
+    "retrieval_index_research": {
+      "num_entries": 69727,
+      "license_tier": "research_only",
+      "vectors_sha256": "353aaf773ea8d94dd03c4de2220cbeae6fe0d9770da1fd4865230a1139123528",
+      "vectors_ok": true,
+      "concepts_ok": true
+    }
+  },
+  "v4d_snapshot_dir": "artifacts/nlp_v4_0_e_r/v4_0_d_baseline_snapshot",
+  "v4d_snapshot_exact_matches": 20,
+  "v4d_snapshot_total": 20,
+  "v4d_code_verification": {
+    "nlp/hybrid/hybrid_pipeline.py": {
+      "expected_v4_0_d_sha256": "6f50edd056fc2c1a0a8fd0e4618f43b45b48848aac30de6da8a962611e00f39d",
+      "snapshot_sha256": "6f50edd056fc2c1a0a8fd0e4618f43b45b48848aac30de6da8a962611e00f39d",
+      "live_pre_edit_sha256": "6f50edd056fc2c1a0a8fd0e4618f43b45b48848aac30de6da8a962611e00f39d",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/hybrid/hybrid_ner.py": {
+      "expected_v4_0_d_sha256": "6926349fe2debb2d7326b93ca3a8256c7fc0cefc5afa5aa0bd986edbf52d1125",
+      "snapshot_sha256": "6926349fe2debb2d7326b93ca3a8256c7fc0cefc5afa5aa0bd986edbf52d1125",
+      "live_pre_edit_sha256": "6926349fe2debb2d7326b93ca3a8256c7fc0cefc5afa5aa0bd986edbf52d1125",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/hybrid/multichannel_retriever.py": {
+      "expected_v4_0_d_sha256": "3e48ff4b35ba79900db6107b75aa083b64da3f04f525c5fc60097330a0eb877a",
+      "snapshot_sha256": "3e48ff4b35ba79900db6107b75aa083b64da3f04f525c5fc60097330a0eb877a",
+      "live_pre_edit_sha256": "3e48ff4b35ba79900db6107b75aa083b64da3f04f525c5fc60097330a0eb877a",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/hybrid/candidate_ranker.py": {
+      "expected_v4_0_d_sha256": "69c5664b128ce7ee90ac272ca5aea7a36ba84724a8a1ff9a70b82f332662ae8c",
+      "snapshot_sha256": "69c5664b128ce7ee90ac272ca5aea7a36ba84724a8a1ff9a70b82f332662ae8c",
+      "live_pre_edit_sha256": "69c5664b128ce7ee90ac272ca5aea7a36ba84724a8a1ff9a70b82f332662ae8c",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/hybrid/context_clarification_router.py": {
+      "expected_v4_0_d_sha256": "a6a6e2469c746816fcb03e69a94bf8813866d717845af44150b15338a2266dd7",
+      "snapshot_sha256": "a6a6e2469c746816fcb03e69a94bf8813866d717845af44150b15338a2266dd7",
+      "live_pre_edit_sha256": "a6a6e2469c746816fcb03e69a94bf8813866d717845af44150b15338a2266dd7",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/hybrid/license_policy.py": {
+      "expected_v4_0_d_sha256": "fb91a853429da3047c5365c019e24b5aaf8e90c8f5870dd3feccc0c689fa5c7a",
+      "snapshot_sha256": "fb91a853429da3047c5365c019e24b5aaf8e90c8f5870dd3feccc0c689fa5c7a",
+      "live_pre_edit_sha256": "fb91a853429da3047c5365c019e24b5aaf8e90c8f5870dd3feccc0c689fa5c7a",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/entity_recognition/ner_engine.py": {
+      "expected_v4_0_d_sha256": "03c214b806620ff75f31299486e36c14d681792b826ba7374637acd4ecc63ca0",
+      "snapshot_sha256": "03c214b806620ff75f31299486e36c14d681792b826ba7374637acd4ecc63ca0",
+      "live_pre_edit_sha256": "03c214b806620ff75f31299486e36c14d681792b826ba7374637acd4ecc63ca0",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/entity_linking/linker.py": {
+      "expected_v4_0_d_sha256": "68b261848d6fd65e0f359f54f9355b698ebfbbf4ebc59bd54439f19ef76342b9",
+      "snapshot_sha256": "68b261848d6fd65e0f359f54f9355b698ebfbbf4ebc59bd54439f19ef76342b9",
+      "live_pre_edit_sha256": "68b261848d6fd65e0f359f54f9355b698ebfbbf4ebc59bd54439f19ef76342b9",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/context/context_resolver.py": {
+      "expected_v4_0_d_sha256": "2a84da799afdbdf1e061a37327ce5db2d97761501a2512a18a2cf6eba15b45dc",
+      "snapshot_sha256": "2a84da799afdbdf1e061a37327ce5db2d97761501a2512a18a2cf6eba15b45dc",
+      "live_pre_edit_sha256": "2a84da799afdbdf1e061a37327ce5db2d97761501a2512a18a2cf6eba15b45dc",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/attributes/attribute_extractor.py": {
+      "expected_v4_0_d_sha256": "f827f8afbba87f419dbd3d20a17e8f06f2400c0c75ee791a810e7f05f6007d8e",
+      "snapshot_sha256": "f827f8afbba87f419dbd3d20a17e8f06f2400c0c75ee791a810e7f05f6007d8e",
+      "live_pre_edit_sha256": "f827f8afbba87f419dbd3d20a17e8f06f2400c0c75ee791a810e7f05f6007d8e",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/dialogue/answer_parser.py": {
+      "expected_v4_0_d_sha256": "87c094a837875d305f2b60b15c5706118fb7c821b0f4720943a2707260ee408a",
+      "snapshot_sha256": "87c094a837875d305f2b60b15c5706118fb7c821b0f4720943a2707260ee408a",
+      "live_pre_edit_sha256": "87c094a837875d305f2b60b15c5706118fb7c821b0f4720943a2707260ee408a",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/integration/evidence_mapper.py": {
+      "expected_v4_0_d_sha256": "3e20fb49b6c408d6af7f98e294fa3b6a6bd3a4e301071bee93788249f5a9bb06",
+      "snapshot_sha256": "3e20fb49b6c408d6af7f98e294fa3b6a6bd3a4e301071bee93788249f5a9bb06",
+      "live_pre_edit_sha256": "3e20fb49b6c408d6af7f98e294fa3b6a6bd3a4e301071bee93788249f5a9bb06",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/integration/evidence_validator.py": {
+      "expected_v4_0_d_sha256": "9e145e99ebaf696de06fe2899751c509940314ac95bf7747a206787c2556ff85",
+      "snapshot_sha256": "9e145e99ebaf696de06fe2899751c509940314ac95bf7747a206787c2556ff85",
+      "live_pre_edit_sha256": "9e145e99ebaf696de06fe2899751c509940314ac95bf7747a206787c2556ff85",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/safety/language_safety_bridge.py": {
+      "expected_v4_0_d_sha256": "c630b49a48cca630b9d09f78f004348e4bf2365e4ca1157318258973450e2e10",
+      "snapshot_sha256": "c630b49a48cca630b9d09f78f004348e4bf2365e4ca1157318258973450e2e10",
+      "live_pre_edit_sha256": "c630b49a48cca630b9d09f78f004348e4bf2365e4ca1157318258973450e2e10",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/worker/nlp_worker_server.py": {
+      "expected_v4_0_d_sha256": "be0cc9a150b95b11c80afa057dbd40e20ac1a88f62e5d31cd56e90b1bb0aa319",
+      "snapshot_sha256": "be0cc9a150b95b11c80afa057dbd40e20ac1a88f62e5d31cd56e90b1bb0aa319",
+      "live_pre_edit_sha256": "be0cc9a150b95b11c80afa057dbd40e20ac1a88f62e5d31cd56e90b1bb0aa319",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "nlp/worker/worker_client.py": {
+      "expected_v4_0_d_sha256": "5eacb33f45672bbbcb034818e47dae33360db12f30ebf59b94167728b6acdf60",
+      "snapshot_sha256": "5eacb33f45672bbbcb034818e47dae33360db12f30ebf59b94167728b6acdf60",
+      "live_pre_edit_sha256": "5eacb33f45672bbbcb034818e47dae33360db12f30ebf59b94167728b6acdf60",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "backend/app/services/assessment_service.py": {
+      "expected_v4_0_d_sha256": "d2dc7777c87925e3092f1fcf159fb8b60118834a00c52f833400f41184f830ee",
+      "snapshot_sha256": "d2dc7777c87925e3092f1fcf159fb8b60118834a00c52f833400f41184f830ee",
+      "live_pre_edit_sha256": "d2dc7777c87925e3092f1fcf159fb8b60118834a00c52f833400f41184f830ee",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "backend/app/api/v1/routes.py": {
+      "expected_v4_0_d_sha256": "599ae7aa0e16dae49b045ad4703e66841a588b26e33e3273644a4c46d6a8d0e8",
+      "snapshot_sha256": "599ae7aa0e16dae49b045ad4703e66841a588b26e33e3273644a4c46d6a8d0e8",
+      "live_pre_edit_sha256": "599ae7aa0e16dae49b045ad4703e66841a588b26e33e3273644a4c46d6a8d0e8",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "backend/app/safety/screener.py": {
+      "expected_v4_0_d_sha256": "1a61cfc6335660a2580f5a104a0678e228ac87760347f27f8993c0bcad4a2869",
+      "snapshot_sha256": "1a61cfc6335660a2580f5a104a0678e228ac87760347f27f8993c0bcad4a2869",
+      "live_pre_edit_sha256": "1a61cfc6335660a2580f5a104a0678e228ac87760347f27f8993c0bcad4a2869",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    },
+    "backend/app/knowledge_graph/retriever.py": {
+      "expected_v4_0_d_sha256": "dab1c4cec08e63d28b213f3b6f7d2dd656dabf360e378b9a5e7d2ae9e554cffa",
+      "snapshot_sha256": "dab1c4cec08e63d28b213f3b6f7d2dd656dabf360e378b9a5e7d2ae9e554cffa",
+      "live_pre_edit_sha256": "dab1c4cec08e63d28b213f3b6f7d2dd656dabf360e378b9a5e7d2ae9e554cffa",
+      "snapshot_exact_match": true,
+      "live_unmodified_at_stage1": true
+    }
+  },
+  "v4e_preserved_artifacts_sha256": {
+    "artifacts/nlp_v4_0_e/predictions/ner_evaluation_predictions.jsonl": "bf1456a98804ee1aa89d2e6ac4683d41e37451a9aad4f9b2e6c2374d61dcdb9b",
+    "documentation/v4_0_e/FINAL_NLP_STATUS_V4_0_E.json": "109f3524c1d6a650f63cfed9876957fdaaebfb2ceed93083bebf41d831b501a6",
+    "documentation/v4_0_e/NLP_ACCEPTANCE_GATES_V4_0_E.json": "df0ded2915bf52d6d3bdecbcff9a6045d524b8bb5ef0771e3264565b1bf145c8",
+    "documentation/v4_0_e/INCORRECT_EVIDENCE_COMMIT_REGISTER.csv": "cac92016e112eca5d736508fcc0b007af650059a1169e16726bdaffeebd4ce41"
+  },
+  "eval_data_locks_sha256": {
+    "nlp/data/standardized/ner_gold_remediated_v4_0_c.jsonl": "a51cdfb2c3187120380fea7f18efdad4dc463261754e7413269061d263594b66",
+    "nlp/data/semantic_pairs/semantic_pairs_remediated_v4_0_c.jsonl": "545ea3cca4e54ebfb6aa88d79f579947ea3eb7ab345a42410a22bac0e9f1acff",
+    "nlp/data/semantic_pairs/ambiguous_pairs_cache.jsonl": "a67da02c530a63ef58edb895b8e0b3ea831ee702a5fcc62d72539ad88b127144",
+    "nlp/data/dialogue/answer_understanding_remediated_v4_0_c.jsonl": "445434e97a34ba9adb65d6f5cefa5bc4ecf9396586f48732a230ac290bff17fa",
+    "nlp/data/training/clinical_context_remediated_v4_0_c.jsonl": "3f08a8697a0619c7e9c48ecdd9c53a69c1c0e337928e61140c4053e83cba828f",
+    "nlp/data/training/clinical_attribute_remediated_v4_0_c.jsonl": "d722bed09164dcfbff4b8748fdb93bb0dd98504fc986e56ea29ca8ff78e5b356"
+  }
+}
