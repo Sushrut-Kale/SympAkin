@@ -7,6 +7,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from backend.app.reasoning.schemas import ResearchMode
+
 
 class AssessmentState(str, Enum):
     CREATED = "CREATED"
@@ -80,6 +82,9 @@ class StartAssessmentRequest(BaseModel):
     chief_complaint: str = Field(min_length=1, max_length=300)
     max_questions: int | None = Field(default=None, ge=1, le=30)
     include_kg_context: bool = True
+    research_mode: ResearchMode = Field(default=ResearchMode.LEGACY_BAYESIAN)
+    license_profile: Literal["unrestricted", "research_only"] = "unrestricted"
+    explicit_setting: Literal["ED", "AMBULATORY", "GENERAL"] | None = None
 
 
 class QuestionPayload(BaseModel):
@@ -204,6 +209,9 @@ class StartNLAssessmentRequest(BaseModel):
     chief_complaint_text: str = Field(min_length=1, max_length=4096)
     max_questions: int | None = Field(default=None, ge=1, le=30)
     include_kg_context: bool = True
+    research_mode: ResearchMode = Field(default=ResearchMode.LEGACY_BAYESIAN)
+    license_profile: Literal["unrestricted", "research_only"] = "unrestricted"
+    explicit_setting: Literal["ED", "AMBULATORY", "GENERAL"] | None = None
 
 
 class SubmitNLAnswerRequest(BaseModel):
@@ -245,3 +253,17 @@ class ConfirmEvidenceBatchRequest(BaseModel):
     batch_action: Literal["PROCESS_ITEMS", "CONFIRM_ALL", "REJECT_ALL"] = "PROCESS_ITEMS"
     expected_revision: int | None = Field(default=None, ge=1)
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
+
+
+class ReasoningPreviewRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    age: float | None = Field(default=None, ge=0.0, le=120.0)
+    sex: Literal["M", "F", "OTHER", "UNKNOWN"] | None = None
+    chief_complaint: str = Field(default="", max_length=2000)
+    observed_answers: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    research_mode: ResearchMode = Field(default=ResearchMode.LEGACY_BAYESIAN)
+    license_profile: Literal["unrestricted", "research_only"] = "unrestricted"
+    association_cohort: int = Field(default=4, ge=0, le=4)
+    explicit_setting: Literal["ED", "AMBULATORY", "GENERAL"] | None = None
+    top_k: int = Field(default=10, ge=1, le=50)

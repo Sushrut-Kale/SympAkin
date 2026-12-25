@@ -8,6 +8,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from backend.app.reasoning.schemas import ResearchMode
+
 
 class DialogueState(str, Enum):
     SESSION_INITIALIZED = "SESSION_INITIALIZED"
@@ -120,6 +122,9 @@ class ConversationStartRequest(BaseModel):
     initial_message: str | None = Field(default=None, min_length=1, max_length=4096)
     max_questions: int | None = Field(default=None, ge=1, le=30)
     include_kg_context: bool = True
+    research_mode: ResearchMode = Field(default=ResearchMode.LEGACY_BAYESIAN)
+    license_profile: Literal["unrestricted", "research_only"] = "unrestricted"
+    explicit_setting: Literal["ED", "AMBULATORY", "GENERAL"] | None = None
 
 
 class ProposalSelectionAction(BaseModel):

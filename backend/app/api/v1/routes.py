@@ -11,6 +11,7 @@ from backend.app.schemas.assessment import (
     DifferentialResponse,
     FinishAssessmentResponse,
     NLPExtractRequest,
+    ReasoningPreviewRequest,
     SessionStateResponse,
     StartAssessmentRequest,
     StartAssessmentResponse,
@@ -102,6 +103,9 @@ def assessment_start(req: StartAssessmentRequest, svc: AssessmentService = Depen
         chief_complaint=req.chief_complaint,
         max_questions=req.max_questions,
         include_kg_context=req.include_kg_context,
+        research_mode=req.research_mode.value,
+        license_profile=req.license_profile,
+        explicit_setting=req.explicit_setting,
     )
 
 
@@ -198,6 +202,9 @@ def assessment_start_nl(req: StartNLAssessmentRequest, svc: AssessmentService = 
         chief_complaint_text=req.chief_complaint_text,
         max_questions=req.max_questions,
         include_kg_context=req.include_kg_context,
+        research_mode=req.research_mode.value,
+        license_profile=req.license_profile,
+        explicit_setting=req.explicit_setting,
     )
 
 
@@ -280,6 +287,9 @@ def conversation_start(req: ConversationStartRequest, eng: ConversationEngine = 
         initial_message=req.initial_message,
         max_questions=req.max_questions,
         include_kg_context=req.include_kg_context,
+        research_mode=req.research_mode.value,
+        license_profile=req.license_profile,
+        explicit_setting=req.explicit_setting,
     )
 
 
@@ -379,3 +389,103 @@ def conversation_delete(
     eng: ConversationEngine = Depends(get_conversation_engine),
 ):
     return eng.delete(session_id, token)
+
+
+# --- V5.0-D Multi-Engine Reasoning Orchestration Endpoints ---
+
+
+@router.get("/api/v1/reasoning/status")
+def reasoning_status(svc: AssessmentService = Depends(get_service)):
+    return svc.get_reasoning_status()
+
+
+@router.get("/api/v1/reasoning/capabilities")
+def reasoning_capabilities(svc: AssessmentService = Depends(get_service)):
+    return svc.get_reasoning_capabilities()
+
+
+@router.get("/api/v1/reasoning/models")
+def reasoning_models(
+    svc: AssessmentService = Depends(get_service),
+    x_admin_key: str | None = Header(default=None, alias="X-Admin-Key"),
+):
+    verify_admin_key(x_admin_key, svc.settings.admin_key)
+    return svc.get_reasoning_models()
+
+
+@router.post("/api/v1/reasoning/preview")
+def reasoning_preview(req: ReasoningPreviewRequest, svc: AssessmentService = Depends(get_service)):
+    return svc.preview_reasoning(
+        age=req.age,
+        sex=req.sex,
+        chief_complaint=req.chief_complaint,
+        observed_answers=req.observed_answers,
+        research_mode=req.research_mode.value,
+        license_profile=req.license_profile,
+        association_cohort=req.association_cohort,
+        explicit_setting=req.explicit_setting,
+        top_k=req.top_k,
+    )
+
+
+@router.get("/api/v1/assessment/{session_id}/reasoning")
+def assessment_reasoning(
+    session_id: str,
+    cohort: int | None = None,
+    setting: str | None = None,
+    top_k: int = 10,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.get_session_reasoning(
+        session_id=session_id,
+        session_token=token,
+        association_cohort=cohort,
+        explicit_setting=setting,
+        top_k=max(1, min(top_k, 50)),
+    )
+
+
+@router.get("/api/v1/assessment/{session_id}/evidence-ledger")
+def assessment_evidence_ledger(
+    session_id: str,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.get_session_evidence_ledger(session_id, token)
+
+
+@router.get("/api/v1/assessment/{session_id}/research-summary")
+def assessment_research_summary(
+    session_id: str,
+    cohort: int | None = None,
+    setting: str | None = None,
+    top_k: int = 10,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.get_session_research_summary(
+        session_id=session_id,
+        session_token=token,
+        association_cohort=cohort,
+        explicit_setting=setting,
+        top_k=max(1, min(top_k, 50)),
+    )
+
+
+@router.get("/api/v1/assessment/{session_id}/engine-explanations")
+def assessment_engine_explanations(
+    session_id: str,
+    cohort: int | None = None,
+    setting: str | None = None,
+    top_k: int = 10,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.get_session_engine_explanations(
+        session_id=session_id,
+        session_token=token,
+        association_cohort=cohort,
+        explicit_setting=setting,
+        top_k=max(1, min(top_k, 50)),
+    )

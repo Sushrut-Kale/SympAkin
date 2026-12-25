@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -71,7 +72,15 @@ def main() -> None:
     out_str = json.dumps(sanitize_json(payload), indent=2)
     if args.export_json:
         Path(args.export_json).write_text(out_str, encoding="utf-8")
-    print(out_str)
+    try:
+        print(out_str, flush=True)
+    except BrokenPipeError:
+        import os
+        try:
+            sys.stdout.close()
+        except Exception:
+            pass
+        os._exit(0)
 
 
 if __name__ == "__main__":

@@ -101,6 +101,8 @@ class AssessmentService:
             db_path=settings.session_db_path,
             ttl_seconds=settings.session_ttl_seconds,
         )
+        self._reasoning_coordinator: Any | None = None
+        self._coord_lock = __import__("threading").Lock()
         self._owns_worker = False
         if nlp_pipeline is not None:
             self.nlp_pipeline = nlp_pipeline
@@ -130,6 +132,15 @@ class AssessmentService:
     def shutdown(self) -> None:
         if self._owns_worker and getattr(self.nlp_pipeline, "worker_client", None) is not None:
             self.nlp_pipeline.worker_client.shutdown()
+
+    @property
+    def reasoning_coordinator(self):
+        if self._reasoning_coordinator is None:
+            with self._coord_lock:
+                if self._reasoning_coordinator is None:
+                    from backend.app.reasoning.reasoning_coordinator import ReasoningCoordinator
+                    self._reasoning_coordinator = ReasoningCoordinator(self)
+        return self._reasoning_coordinator
 
     def _assert_transition(self, cur: AssessmentState, target: AssessmentState) -> None:
         if target not in ALLOWED_TRANSITIONS[cur]:
@@ -196,7 +207,17 @@ class AssessmentService:
         chief_complaint: str,
         max_questions: int | None = None,
         include_kg_context: bool = True,
+        research_mode: str = "LEGACY_BAYESIAN",
+        license_profile: str = "unrestricted",
+        explicit_setting: str | None = None,
     ) -> dict[str, Any]:
+        from backend.app.reasoning.license_guard import validate_session_license
+        from backend.app.reasoning.schemas import ResearchMode
+        try:
+            rm = ResearchMode(str(getattr(research_mode, "value", research_mode)))
+            lic = validate_session_license(license_profile)
+        except Exception as exc:
+            raise ValidationInputError(str(exc)) from exc
         try:
             self.safety.verify_available()
         except SafetySubsystemError as exc:
@@ -270,6 +291,9 @@ class AssessmentService:
             "stopping_reason": stopping_reason,
             "abstained": abstained,
             "safety_screen": asdict(safety_res),
+            "research_mode": rm.value,
+            "license_profile": lic,
+            "explicit_setting": explicit_setting,
         }
 
         sid, token, meta = self.sessions.create_session(
@@ -364,6 +388,13 @@ class AssessmentService:
         if is_correction and was_observed:
             lp = self._initial_log_posterior(payload["age"], payload["sex"], observed)
             q_asked = int(payload["questions_asked"])
+            payload.setdefault("proposal_audit_log", []).append({
+                "proposal_id": None,
+                "evidence_id": eid,
+                "action": "CORRECT",
+                "final_assertion": pst_upper,
+                "timestamp": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            })
         else:
             lp = np.asarray(payload["log_posterior"], dtype=np.float64)
             lp = lp + self._delta_for_observation(eid, pst_upper, value)
@@ -633,6 +664,9 @@ class AssessmentService:
                 "original_span": {"text": ans_p.get("notes") or active_question.get("question_text", ""), "start": 0, "end": 0},
                 "proposed_assertion": pst,
                 "proposed_value": val,
+                "proposal_digest": hashlib.sha256(
+                    json.dumps({"id": f"prop_r{session_revision}_{peid}_{idx}", "sid": session_id, "rev": session_revision, "eid": peid, "pst": pst, "val": val}, sort_keys=True, default=str).encode("utf-8")
+                ).hexdigest(),
                 "clinical_attributes": {"from_active_question": True, "is_correction": bool(ans_p.get("is_correction", False))},
                 "confidence": {"dialogue": float(ans_p.get("dialogue_confidence", 0.90)), "overall": float(ans_p.get("dialogue_confidence", 0.90))},
                 "mapping_confidence": 1.0,
@@ -666,6 +700,9 @@ class AssessmentService:
                 "original_span": {"text": upd.get("source_observation") or ent.get("mention_text", ""), "start": ent.get("start"), "end": ent.get("end")},
                 "proposed_assertion": pst,
                 "proposed_value": val,
+                "proposal_digest": hashlib.sha256(
+                    json.dumps({"id": f"prop_r{session_revision}_{eid}_{idx}", "sid": session_id, "rev": session_revision, "eid": eid, "pst": pst, "val": val}, sort_keys=True, default=str).encode("utf-8")
+                ).hexdigest(),
                 "clinical_attributes": {
                     **(ent.get("attributes") or {}),
                     "temporality": ent.get("temporality", "CURRENT"),
@@ -719,9 +756,19 @@ class AssessmentService:
         max_questions: int | None = None,
         include_kg_context: bool = True,
         confirmation_mode: str = "confirm_first",
+        research_mode: str = "LEGACY_BAYESIAN",
+        license_profile: str = "unrestricted",
+        explicit_setting: str | None = None,
     ) -> dict[str, Any]:
         if confirmation_mode != "confirm_first":
             raise ValidationInputError("POLICY_C_CONFIRMATION_FIRST is mandatory; alternative confirmation_mode bypasses are prohibited.")
+        from backend.app.reasoning.license_guard import validate_session_license
+        from backend.app.reasoning.schemas import ResearchMode
+        try:
+            rm = ResearchMode(str(getattr(research_mode, "value", research_mode)))
+            lic = validate_session_license(license_profile)
+        except Exception as exc:
+            raise ValidationInputError(str(exc)) from exc
         try:
             self.safety.verify_available()
         except SafetySubsystemError as exc:
@@ -815,6 +862,9 @@ class AssessmentService:
             "safety_screen": asdict(safety_res),
             "pending_clarifications": pending_clars,
             "asked_clarification_keys": [],
+            "research_mode": rm.value,
+            "license_profile": lic,
+            "explicit_setting": explicit_setting,
         }
 
         sid, token, meta = self.sessions.create_session(
@@ -1197,6 +1247,20 @@ class AssessmentService:
                     matched_p = prop_by_id[pid]
                     if matched_p.get("status") not in ("AWAITING_CONFIRMATION", "PROPOSED"):
                         raise ValidationInputError(f"Proposal '{pid}' is no longer pending confirmation (status={matched_p.get('status')}).")
+                    expected_digest = hashlib.sha256(
+                        json.dumps({
+                            "id": matched_p["proposal_id"],
+                            "sid": matched_p.get("session_id"),
+                            "rev": matched_p.get("session_revision"),
+                            "eid": matched_p["evidence_id"],
+                            "pst": matched_p["proposed_assertion"],
+                            "val": matched_p.get("proposed_value"),
+                        }, sort_keys=True, default=str).encode("utf-8")
+                    ).hexdigest()
+                    if matched_p.get("proposal_digest") and matched_p["proposal_digest"] != expected_digest:
+                        raise ValidationInputError(f"Proposal '{pid}' failed integrity digest verification.")
+                    if act == "CONFIRM" and it.get("evidence_id") and str(it["evidence_id"]).strip() != matched_p["evidence_id"]:
+                        raise ValidationInputError(f"Proposal '{pid}' targets '{matched_p['evidence_id']}', not '{it['evidence_id']}'.")
                 elif it.get("evidence_id"):
                     eid_key = str(it["evidence_id"]).strip()
                     for cand_p in reversed(props):
@@ -1261,3 +1325,155 @@ class AssessmentService:
                 "pending_proposals": active_props,
             },
         )
+
+    # --- V5.0-D Multi-Engine Orchestration & Research Endpoints ---
+
+    def get_reasoning_status(self) -> dict[str, Any]:
+        coord = self.reasoning_coordinator
+        return {
+            "release_id": coord.cfg["release_id"],
+            "default_research_mode": coord.cfg["default_research_mode"],
+            "activation_policy": coord.cfg["activation_policy"],
+            "registered_engines_count": len(coord.capabilities),
+            "default_active_engines": [eid for eid, sp in coord.capabilities.items() if sp.default_active],
+            "runtime_artifacts": coord.loader.status_summary(),
+            "offline_only": True,
+        }
+
+    def get_reasoning_capabilities(self) -> dict[str, Any]:
+        coord = self.reasoning_coordinator
+        return {eid: sp.model_dump(mode="json") for eid, sp in sorted(coord.capabilities.items())}
+
+    def get_reasoning_models(self) -> dict[str, Any]:
+        coord = self.reasoning_coordinator
+        return {
+            "models": [sp.model_dump(mode="json") for _, sp in sorted(coord.capabilities.items())],
+            "runtime_loader": coord.loader.status_summary(),
+        }
+
+    def preview_reasoning(
+        self,
+        age: float | None,
+        sex: str | None,
+        chief_complaint: str,
+        observed_answers: dict[str, dict[str, Any]],
+        research_mode: str = "LEGACY_BAYESIAN",
+        license_profile: str = "unrestricted",
+        association_cohort: int = 4,
+        explicit_setting: str | None = None,
+        top_k: int = 10,
+    ) -> dict[str, Any]:
+        payload = {
+            "age": age,
+            "sex": sex,
+            "chief_complaint": chief_complaint,
+            "free_texts": [chief_complaint] if chief_complaint else [],
+            "observed_answers": observed_answers,
+            "pending_proposals": [],
+            "pending_clarifications": [],
+            "proposal_audit_log": [],
+            "question_history": [],
+            "questions_asked": 0,
+            "max_questions": self.settings.default_max_questions,
+            "research_mode": str(getattr(research_mode, "value", research_mode)),
+            "license_profile": license_profile,
+            "explicit_setting": explicit_setting,
+        }
+        res = self.reasoning_coordinator.orchestrate(
+            session_id="preview_stateless",
+            session_payload=payload,
+            revision=1,
+            research_mode=payload["research_mode"],
+            license_profile=license_profile,
+            association_cohort=association_cohort,
+            explicit_setting=explicit_setting,
+            top_k=top_k,
+        )
+        return res["orchestration"].model_dump(mode="json")
+
+    def get_session_reasoning(
+        self,
+        session_id: str,
+        session_token: str,
+        association_cohort: int | None = None,
+        explicit_setting: str | None = None,
+        top_k: int = 10,
+    ) -> dict[str, Any]:
+        sess = self.sessions.get_session(session_id, session_token)
+        payload = sess["payload"]
+        res = self.reasoning_coordinator.orchestrate(
+            session_id=session_id,
+            session_payload=payload,
+            revision=sess["revision"],
+            research_mode=payload.get("research_mode", "LEGACY_BAYESIAN"),
+            license_profile=payload.get("license_profile", "unrestricted"),
+            association_cohort=association_cohort,
+            explicit_setting=explicit_setting if explicit_setting is not None else payload.get("explicit_setting"),
+            top_k=top_k,
+        )
+        return res["orchestration"].model_dump(mode="json")
+
+    def get_session_evidence_ledger(self, session_id: str, session_token: str) -> dict[str, Any]:
+        from backend.app.reasoning.evidence_ledger import build_ledger_from_session_payload, ledger_confirmed_only
+        sess = self.sessions.get_session(session_id, session_token)
+        ledger = build_ledger_from_session_payload(session_id, sess["payload"], revision=sess["revision"], include_pending=True)
+        confirmed = ledger_confirmed_only(ledger)
+        return {
+            "session_id": session_id,
+            "revision": sess["revision"],
+            "confirmed_count": len(confirmed),
+            "total_ledger_records": len(ledger),
+            "entries": [o.model_dump(mode="json") for o in ledger],
+        }
+
+    def get_session_research_summary(
+        self,
+        session_id: str,
+        session_token: str,
+        association_cohort: int | None = None,
+        explicit_setting: str | None = None,
+        top_k: int = 10,
+    ) -> dict[str, Any]:
+        sess = self.sessions.get_session(session_id, session_token)
+        payload = sess["payload"]
+        res = self.reasoning_coordinator.orchestrate(
+            session_id=session_id,
+            session_payload=payload,
+            revision=sess["revision"],
+            research_mode=payload.get("research_mode", "LEGACY_BAYESIAN"),
+            license_profile=payload.get("license_profile", "unrestricted"),
+            association_cohort=association_cohort,
+            explicit_setting=explicit_setting if explicit_setting is not None else payload.get("explicit_setting"),
+            top_k=top_k,
+        )
+        return res["summary"].model_dump(mode="json")
+
+    def get_session_engine_explanations(
+        self,
+        session_id: str,
+        session_token: str,
+        association_cohort: int | None = None,
+        explicit_setting: str | None = None,
+        top_k: int = 10,
+    ) -> dict[str, Any]:
+        sess = self.sessions.get_session(session_id, session_token)
+        payload = sess["payload"]
+        res = self.reasoning_coordinator.orchestrate(
+            session_id=session_id,
+            session_payload=payload,
+            revision=sess["revision"],
+            research_mode=payload.get("research_mode", "LEGACY_BAYESIAN"),
+            license_profile=payload.get("license_profile", "unrestricted"),
+            association_cohort=association_cohort,
+            explicit_setting=explicit_setting if explicit_setting is not None else payload.get("explicit_setting"),
+            top_k=top_k,
+        )
+        orch = res["orchestration"]
+        return {
+            "session_id": session_id,
+            "revision": sess["revision"],
+            "research_mode": orch.research_mode.value,
+            "explanations": orch.explanations,
+            "cross_engine_analysis": orch.cross_engine_analysis,
+            "organized_candidates": [c.model_dump(mode="json") for c in orch.organized_candidates],
+        }

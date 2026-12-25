@@ -140,7 +140,14 @@ class ConversationEngine:
         initial_message: str | None = None,
         max_questions: int | None = None,
         include_kg_context: bool = True,
+        research_mode: str = "LEGACY_BAYESIAN",
+        license_profile: str = "unrestricted",
+        explicit_setting: str | None = None,
     ) -> dict[str, Any]:
+        from backend.app.reasoning.license_guard import validate_session_license
+        from backend.app.reasoning.schemas import ResearchMode
+        rm = ResearchMode(str(getattr(research_mode, "value", research_mode)))
+        lic = validate_session_license(license_profile)
         try:
             self.svc.safety.verify_available()
         except SafetySubsystemError as exc:
@@ -175,6 +182,9 @@ class ConversationEngine:
             "pending_clarifications": [],
             "asked_clarification_keys": [],
             "conversation": conv_meta,
+            "research_mode": rm.value,
+            "license_profile": lic,
+            "explicit_setting": explicit_setting,
         }
 
         sid, tok, meta = self.svc.sessions.create_session(
@@ -879,7 +889,10 @@ class ConversationEngine:
 
     def get_summary(self, session_id: str, session_token: str) -> dict[str, Any]:
         sess = self.svc.sessions.get_session(session_id, session_token)
-        return build_structured_summary_payload(sess, self.svc.evidence_questions)
+        out = build_structured_summary_payload(sess, self.svc.evidence_questions)
+        if sess["payload"].get("research_mode", "LEGACY_BAYESIAN") != "LEGACY_BAYESIAN":
+            out["multi_engine_research_summary"] = self.svc.get_session_research_summary(session_id, session_token)
+        return out
 
     def get_history(self, session_id: str, session_token: str) -> dict[str, Any]:
         sess = self.svc.sessions.get_session(session_id, session_token)
