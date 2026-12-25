@@ -171,7 +171,7 @@ def test_association_bridge_and_evidence_mapper_accuracy(er_client):
         assert exp_eid in clar_eids
 
     # Pre-warm Cohort 4 index (cold Parquet load ~10s exceeds 5s per-engine default SLA; warm inference <20ms)
-    svc.reasoning_coordinator.loader.load_association_bundle(4, True)
+    svc.reasoning_coordinator.loader.get_association_engine(license_profile="research_only", cohort=4)
     # Association adapter projects verified E_91 + E_201 without AMBIGUOUS E_53 or PARTIAL E_7
     pr = client.post(
         "/api/v1/reasoning/preview",
