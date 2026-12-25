@@ -135,14 +135,14 @@
       0.094
     ],
     "farm_l": [
-      0.204,
+      0.14,
       -0.089,
-      -0.131
+      -0.132
     ],
     "hand_l": [
-      0.323,
-      -0.246,
-      0.002
+      0.303,
+      -0.241,
+      -0.047
     ]
   },
   "meshes": [
@@ -152,9 +152,9 @@
       "polygons": 13378
     },
     {
-      "name": "SympAkin_Doctor_Body.high-poly",
-      "vertices": 197,
-      "polygons": 300
+      "name": "SympAkin_Doctor_Body.low-poly",
+      "vertices": 96,
+      "polygons": 86
     },
     {
       "name": "SympAkin_Doctor_Body.teeth_base",
@@ -202,6 +202,6 @@
       "polygons": 6
     }
   ],
-  "total_polygons_primary": 18493,
-  "primary_glb_bytes": 8539868
+  "total_polygons_primary": 18279,
+  "primary_glb_bytes": 8476208
 }
