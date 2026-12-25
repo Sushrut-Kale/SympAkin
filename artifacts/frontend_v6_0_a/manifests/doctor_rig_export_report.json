@@ -2,23 +2,6 @@
   "rig_name": "default",
   "bone_count": 163,
   "morph_targets": [
-    "$md-$as-$fe-$yn",
-    "$md-$as-$ma-$yn",
-    "$md-$as-$ma-old",
-    "$md-$ca-$fe-$yn",
-    "$md-$ca-$ma-$yn",
-    "$md-$ca-$ma-old",
-    "$md-$af-$fe-$yn",
-    "$md-$af-$ma-$yn",
-    "$md-$af-$ma-old",
-    "$md-universal-$fe-$yn-$av$mu-$av$wg",
-    "$md-universal-$fe-old-$av$mu-$av$wg",
-    "$md-universal-$ma-$yn-min$mu-$av$wg",
-    "$md-universal-$ma-$yn-$av$mu-min$wg",
-    "$md-universal-$ma-$yn-$av$mu-$av$wg",
-    "$md-universal-$ma-old-min$mu-$av$wg",
-    "$md-universal-$ma-old-$av$mu-$av$wg",
-    "$md-$ma-$yn-$av$mu-$av$wg-max$hg",
     "eyeBlinkLeft",
     "eyeBlinkRight",
     "jawOpen",
@@ -110,6 +93,58 @@
       "duration_seconds": 1.5
     }
   ],
+  "seated_pose_world_check": {
+    "root": [
+      0.0,
+      0.068,
+      0.52
+    ],
+    "spine": [
+      0.0,
+      0.026,
+      -0.274
+    ],
+    "chest": [
+      0.0,
+      0.013,
+      -0.132
+    ],
+    "head": [
+      -0.0,
+      -0.02,
+      0.29
+    ],
+    "thigh_l": [
+      0.101,
+      -0.005,
+      -0.362
+    ],
+    "calf_l": [
+      0.17,
+      -0.393,
+      -0.343
+    ],
+    "foot_l": [
+      0.208,
+      -0.39,
+      -0.749
+    ],
+    "uarm_l": [
+      0.17,
+      -0.006,
+      0.094
+    ],
+    "farm_l": [
+      0.317,
+      -0.107,
+      -0.07
+    ],
+    "hand_l": [
+      0.483,
+      -0.229,
+      0.052
+    ]
+  },
   "meshes": [
     {
       "name": "SympAkin_Doctor_Body",
@@ -117,9 +152,44 @@
       "polygons": 18486
     },
     {
+      "name": "SympAkin_Doctor_Body.high-poly",
+      "vertices": 1064,
+      "polygons": 1020
+    },
+    {
+      "name": "SympAkin_Doctor_Body.eyebrow002",
+      "vertices": 124,
+      "polygons": 96
+    },
+    {
+      "name": "SympAkin_Doctor_Body.eyelashes01",
+      "vertices": 250,
+      "polygons": 184
+    },
+    {
+      "name": "SympAkin_Doctor_Body.short02",
+      "vertices": 1755,
+      "polygons": 1672
+    },
+    {
+      "name": "SympAkin_Doctor_Body.male_elegantsuit01",
+      "vertices": 7613,
+      "polygons": 7478
+    },
+    {
+      "name": "SympAkin_Doctor_Body.shoes03",
+      "vertices": 2222,
+      "polygons": 2064
+    },
+    {
       "name": "Doctor_Stethoscope_Tube",
       "vertices": 576,
       "polygons": 576
+    },
+    {
+      "name": "Doctor_Stethoscope_Diaphragm",
+      "vertices": 64,
+      "polygons": 34
     },
     {
       "name": "Doctor_Research_ID_Badge",
@@ -127,6 +197,6 @@
       "polygons": 6
     }
   ],
-  "total_polygons_primary": 19068,
-  "primary_glb_bytes": 10193740
+  "total_polygons_primary": 31616,
+  "primary_glb_bytes": 8976276
 }

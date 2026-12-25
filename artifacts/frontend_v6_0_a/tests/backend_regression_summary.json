@@ -1,0 +1,25 @@
+{
+  "total": 134,
+  "passed": 134,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "suite": "backend_ml_nlp_venv",
+      "total": 127,
+      "passed": 127,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "nlp_models_venv_nlp",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

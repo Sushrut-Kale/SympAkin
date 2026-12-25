@@ -50,7 +50,12 @@ def find_asset_file(subdir: str, preferred_tokens: tuple[str, ...], exts: tuple[
     for tok in preferred_tokens:
         tok_low = tok.lower()
         for c in candidates:
-            if tok_low in c.as_posix().lower():
+            if c.name.lower() == tok_low:
+                return c
+    for tok in preferred_tokens:
+        tok_low = tok.lower()
+        for c in candidates:
+            if f"/{tok_low}" in c.as_posix().lower() or c.parent.name.lower() == tok_low:
                 return c
     return candidates[0] if candidates else None
 
@@ -195,7 +200,7 @@ def find_bone(arm_obj: bpy.types.Object, candidates: tuple[str, ...]) -> str | N
 
 
 def add_stethoscope_and_badge(arm_obj: bpy.types.Object) -> None:
-    chest_name = find_bone(arm_obj, ("spine02", "spine03", "spine_02", "chest"))
+    chest_name = find_bone(arm_obj, ("spine01", "spine02", "spine03", "chest"))
 
     # Draped clinical stethoscope collar (in chest space around neck)
     bpy.ops.mesh.primitive_torus_add(major_radius=0.118, minor_radius=0.0085, location=(0.0, 0.012, 1.385))
@@ -248,14 +253,15 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
 
     bmap = {
         "root": find_bone(arm_obj, ("root", "hips", "pelvis")),
-        "spine": find_bone(arm_obj, ("spine01", "spine02", "spine")),
-        "chest": find_bone(arm_obj, ("spine03", "spine04", "chest")),
+        "spine": find_bone(arm_obj, ("spine04", "spine05", "spine")),
+        "chest": find_bone(arm_obj, ("spine02", "spine01", "chest")),
         "neck": find_bone(arm_obj, ("neck01", "neck02", "neck")),
         "head": find_bone(arm_obj, ("head",)),
         "thigh_l": find_bone(arm_obj, ("upperleg01.l", "thigh.l", "thigh_l")),
         "thigh_r": find_bone(arm_obj, ("upperleg01.r", "thigh.r", "thigh_r")),
         "calf_l": find_bone(arm_obj, ("lowerleg01.l", "shin.l", "calf_l")),
         "calf_r": find_bone(arm_obj, ("lowerleg01.r", "shin.r", "calf_r")),
+        "foot_l": find_bone(arm_obj, ("foot.l",)),
         "uarm_l": find_bone(arm_obj, ("upperarm01.l", "upperarm_l")),
         "uarm_r": find_bone(arm_obj, ("upperarm01.r", "upperarm_r")),
         "farm_l": find_bone(arm_obj, ("lowerarm01.l", "lowerarm_l")),
@@ -277,10 +283,10 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
         chest_pitch: float = 0.0,
         head_pitch: float = 0.0,
         head_yaw: float = 0.0,
-        l_arm: tuple[float, float, float] = (-28.0, 0.0, -8.0),
-        r_arm: tuple[float, float, float] = (-28.0, 0.0, 8.0),
-        l_fore: tuple[float, float, float] = (-56.0, 0.0, 14.0),
-        r_fore: tuple[float, float, float] = (-56.0, 0.0, -14.0),
+        l_arm: tuple[float, float, float] = (-22.0, 0.0, -10.0),
+        r_arm: tuple[float, float, float] = (-22.0, 0.0, 10.0),
+        l_fore: tuple[float, float, float] = (-58.0, 0.0, 22.0),
+        r_fore: tuple[float, float, float] = (-58.0, 0.0, -22.0),
     ) -> None:
         # In world space (+X = character left, -Y = forward face direction, +Z = up):
         # Negative X rotation tilts -Z bone tail forward toward -Y!
@@ -291,7 +297,7 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
 
         if bmap["root"]:
             rb = arm_obj.pose.bones[bmap["root"]]
-            rb.location = Vector((0.0, 0.0, -0.41))
+            rb.location = rb.bone.matrix_local.to_3x3().inverted() @ Vector((0.0, 0.0, -0.41))
             rb.keyframe_insert(data_path="location", frame=frame)
             set_world_rot(bmap["root"], 0.0, 0.0, 0.0, frame)
 
@@ -355,7 +361,7 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
     bpy.context.view_layer.update()
 
     pose_check: dict[str, list[float]] = {}
-    for k in ("root", "head", "thigh_l", "calf_l", "uarm_l", "farm_l", "hand_l"):
+    for k in ("root", "spine", "chest", "head", "thigh_l", "calf_l", "foot_l", "uarm_l", "farm_l", "hand_l"):
         bn = bmap.get(k)
         if bn and bn in arm_obj.pose.bones:
             pos = arm_obj.matrix_world @ arm_obj.pose.bones[bn].head
@@ -400,7 +406,7 @@ def main() -> None:
         ("Eyelashes", "eyelashes", ("eyelashes01.mhclo",), True),
         ("Hair", "hair", ("short02.mhclo", "short01.mhclo", "short03.mhclo"), True),
         ("Clothes", "clothes", ("male_elegantsuit01.mhclo", "toigo_male_suit_tie_and_jacket.mhclo", "male_worksuit01.mhclo"), False),
-        ("Clothes", "clothes", ("shoes03.mhclo", "shoes01.mhclo"), True),
+        ("Clothes", "clothes", ("shoes03.mhclo", "shoes01.mhclo"), False),
     ]
     for atype, subdir, tokens, is_hair_eye in asset_plan:
         p = find_asset_file(subdir, tokens, exts=(".mhclo",))
