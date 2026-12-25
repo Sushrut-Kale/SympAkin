@@ -1,0 +1,229 @@
+{
+  "$defs": {
+    "EvidenceState": {
+      "enum": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "title": "EvidenceState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "observation_id": {
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "canonical_concept_id": {
+      "title": "Canonical Concept Id",
+      "type": "string"
+    },
+    "original_source_concept": {
+      "title": "Original Source Concept",
+      "type": "string"
+    },
+    "evidence_state": {
+      "$ref": "#/$defs/EvidenceState"
+    },
+    "original_text_span": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Text Span"
+    },
+    "confirmation_status": {
+      "title": "Confirmation Status",
+      "type": "string"
+    },
+    "experiencer": {
+      "default": "PATIENT",
+      "title": "Experiencer",
+      "type": "string"
+    },
+    "temporality": {
+      "default": "CURRENT",
+      "title": "Temporality",
+      "type": "string"
+    },
+    "anatomical_location": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Anatomical Location"
+    },
+    "laterality": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Laterality"
+    },
+    "severity": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Severity"
+    },
+    "duration": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration"
+    },
+    "frequency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frequency"
+    },
+    "onset": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Onset"
+    },
+    "trigger": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trigger"
+    },
+    "measurement_value": {
+      "anyOf": [
+        {},
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Measurement Value"
+    },
+    "measurement_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Measurement Unit"
+    },
+    "provenance": {
+      "title": "Provenance",
+      "type": "string"
+    },
+    "mapping_reliability": {
+      "default": 1.0,
+      "title": "Mapping Reliability",
+      "type": "number"
+    },
+    "source_license": {
+      "default": "unrestricted",
+      "title": "Source License",
+      "type": "string"
+    },
+    "model_compatibility": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Model Compatibility",
+      "type": "array"
+    },
+    "creation_revision": {
+      "default": 0,
+      "title": "Creation Revision",
+      "type": "integer"
+    },
+    "correction_revision": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Correction Revision"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "supersession_status": {
+      "default": "ACTIVE",
+      "title": "Supersession Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "observation_id",
+    "session_id",
+    "canonical_concept_id",
+    "original_source_concept",
+    "evidence_state",
+    "confirmation_status",
+    "provenance",
+    "timestamp"
+  ],
+  "title": "CanonicalEvidenceObservation",
+  "type": "object"
+}

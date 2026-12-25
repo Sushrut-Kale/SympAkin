@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import csv
 import json
 import sys
@@ -24,7 +25,7 @@ from backend.app.reasoning.schemas import CanonicalEvidenceObservation, Evidence
 
 def verify_frozen_manifests() -> dict[str, Any]:
     """Verify checksums of frozen V2, V3.1, V4.0-C/D, V4.1, V5.0-A, V5.0-B, and V5.0-C artifacts without modification."""
-    v3_model_p = ROOT / "artifacts" / "models" / "ddxplus_bayesian_eig_v3" / "model_arrays.npz"
+    v3_model_p = ROOT / "artifacts" / "models" / "ddxplus_bayesian_eig_v3" / "model_weights.npz"
     v3_sha_actual = sha256_file(v3_model_p)
     v3_sha_expected = "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462"
 
@@ -83,7 +84,7 @@ def verify_frozen_manifests() -> dict[str, Any]:
     return {
         "verified_utc": datetime.now(timezone.utc).isoformat(),
         "v3_bayesian_model": {
-            "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_arrays.npz",
+            "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
             "expected_sha256": v3_sha_expected,
             "actual_sha256": v3_sha_actual,
             "checksum_match": v3_sha_actual == v3_sha_expected,
@@ -113,7 +114,7 @@ def reconcile_v5_0_c_discrepancies() -> list[dict[str, Any]]:
 
     # Recompute exact parent-child consistency across 200 distinct validate patients
     rel_ev = json.loads((ROOT / "medical_data_repository" / "02_raw" / "adaptive_questioning" / "ddxplus" / "figshare" / "release_evidences.json").read_text(encoding="utf-8"))
-    val_df = pd.read_parquet(ROOT / "medical_data_repository" / "04_standardized" / "ddxplus_validate_patients.parquet", columns=["patient_id", "evidences"])
+    val_csv = ROOT / "medical_data_repository" / "03_extracted" / "ddxplus" / "figshare" / "release_validate_patients" / "release_validate_patients"
     parent_map = {str(k): str(v.get("code_question")) for k, v in rel_ev.items() if v.get("code_question") and str(v.get("code_question")) != str(k)}
     active_parent_map = {k: p for k, p in parent_map.items() if p in rel_ev}
     omitted_parents = sorted({p for p in parent_map.values() if p not in rel_ev})
@@ -121,31 +122,33 @@ def reconcile_v5_0_c_discrepancies() -> list[dict[str, Any]]:
     raw_total = raw_ok = act_total = act_ok = 0
     seen_sets: set[tuple[str, ...]] = set()
     sampled = 0
-    for row in val_df.itertuples(index=False):
-        evs_base = {str(e).split("_@_")[0] for e in row.evidences}
-        key = tuple(sorted(evs_base))
-        if key in seen_sets:
-            continue
-        seen_sets.add(key)
-        sampled += 1
-        for e in evs_base:
-            if e in parent_map:
-                raw_total += 1
-                if parent_map[e] in evs_base:
-                    raw_ok += 1
-            if e in active_parent_map:
-                act_total += 1
-                if active_parent_map[e] in evs_base:
-                    act_ok += 1
-        if sampled >= 200:
-            break
+    with val_csv.open("r", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            evs_list = ast.literal_eval(row["EVIDENCES"])
+            evs_base = {str(e).split("_@_")[0] for e in evs_list}
+            key = tuple(sorted(evs_base))
+            if key in seen_sets:
+                continue
+            seen_sets.add(key)
+            sampled += 1
+            for e in evs_base:
+                if e in parent_map:
+                    raw_total += 1
+                    if parent_map[e] in evs_base:
+                        raw_ok += 1
+                if e in active_parent_map:
+                    act_total += 1
+                    if active_parent_map[e] in evs_base:
+                        act_ok += 1
+            if sampled >= 200:
+                break
 
-    sarcoid_canon = resolve_disease_identity("MONDO:0008399", "Sarcoidosis")
-    other_ed_canon = resolve_disease_identity("OTHER_ED_DIAGNOSIS", "Other pooled ED diagnoses")
-    other_amb_canon = resolve_disease_identity("OTHER_AMB_DIAGNOSIS", "Other pooled ambulatory diagnoses")
+    sarcoid_canon = resolve_disease_identity("MONDO:0008399", "ddxplus_bayesian_eig_v3", "Sarcoidosis")
+    other_ed_canon = resolve_disease_identity("OTHER_ED_DIAGNOSIS", "nhamcs_ed_logreg_v5c", "Other pooled ED diagnoses")
+    other_amb_canon = resolve_disease_identity("OTHER_AMB_DIAGNOSIS", "namcs_ambulatory_nb_v5c", "Other pooled ambulatory diagnoses")
 
     model_ids_on_disk = [m["model_id"] for m in v5c_reg["models"]]
-    mq_counts = {str(k): int(v) for k, v in cw["mapping_quality"].value_counts().items()}
+    mq_counts = {str(k): int(v) for k, v in cw["bridge_classification"].value_counts().items()}
 
     discrepancies = [
         {
@@ -179,7 +182,7 @@ def reconcile_v5_0_c_discrepancies() -> list[dict[str, Any]]:
             "discrepancy_id": "DISC_04",
             "topic": "OTHER_ED_DIAGNOSIS / OTHER_AMB_DIAGNOSIS residual pooled classes",
             "reported_in_v5_0_c": "Class 13 (NHAMCS ED) and Class 3 (NAMCS AMBULATORY) residual buckets",
-            "verified_reality": f"Both resolve via resolve_disease_identity to {other_ed_canon['identity_status']} (pooling heterogeneous unmodeled ICD chapters).",
+            "verified_reality": f"Both resolve via resolve_disease_identity to {other_ed_canon['disease_type']} (pooling heterogeneous unmodeled ICD chapters).",
             "severity": "MEDIUM",
             "v5_0_d_remediation": "disease_identity.py flags both as comparator pools; candidate_organizer emits explicit comparator_pool_warning.",
             "status": "RECONCILED_AND_REMEDIATED",
@@ -188,7 +191,7 @@ def reconcile_v5_0_c_discrepancies() -> list[dict[str, Any]]:
             "discrepancy_id": "DISC_05",
             "topic": "MONDO:0008399 Sarcoidosis locus split (CANDIS_a5a6aaa1fa839e vs CANDIS_6449c372dfbf5d)",
             "reported_in_v5_0_c": "2 anomalies detected in ddxplus_49_disease_identity_bridge.parquet",
-            "verified_reality": f"resolve_disease_identity maps MONDO:0008399 -> {sarcoid_canon['canonical_id']} ({sarcoid_canon['display_name']}) and isolates CANDIS_a5a6aaa1fa839e susceptibility locus.",
+            "verified_reality": f"resolve_disease_identity maps MONDO:0008399 -> {sarcoid_canon['canonical_disease_id']} ({sarcoid_canon['display_name']}) and isolates CANDIS_a5a6aaa1fa839e susceptibility locus.",
             "severity": "HIGH",
             "v5_0_d_remediation": "candidate_organizer deduplicates canonical identities cleanly using resolved canonical_id rather than V5.0-A locus collision.",
             "status": "RECONCILED_AND_REMEDIATED",
@@ -217,7 +220,7 @@ def reconcile_v5_0_c_discrepancies() -> list[dict[str, Any]]:
             "reported_in_v5_0_c": "V5.0-B heuristics operate over 200 (Cohort 1) to 13,079 (Cohort 4) concepts",
             "verified_reality": "Association scores are uncalibrated weighted KG scores; must NEVER be fused or rescaled into disease probabilities.",
             "severity": "CRITICAL",
-            "v5_0_d_remediation": "score_semantics.assert_no_incompatible_score_fusion rejects any attempt to mix incompatible ScoreTypes.",
+            "v5_0_d_remediation": "score_semantics.validate_no_incompatible_score_combination rejects any attempt to mix incompatible ScoreTypes.",
             "status": "RECONCILED_STRICT_SEGREGATION",
         },
         {
@@ -334,16 +337,15 @@ def main() -> None:
     for eid, spec in sorted(caps.items()):
         elig_rows.append({
             "engine_id": eid,
-            "engine_family": spec.engine_family,
+            "model_id": spec.model_id,
+            "prediction_task": spec.prediction_task,
             "score_type": spec.score_type.value,
             "supported_disease_count": spec.supported_disease_count,
             "population_scope": spec.population_scope,
+            "clinical_setting": spec.clinical_setting,
             "license": spec.license,
-            "supports_differential": spec.supports_differential,
-            "supports_question_selection": spec.supports_question_selection,
-            "default_active": spec.default_active,
+            "activation_status": spec.activation_status,
             "evaluation_status": spec.evaluation_status,
-            "required_modes": ";".join(m.value for m in spec.required_research_modes),
         })
     elig_csv = art / "manifests" / "engine_eligibility_matrix.csv"
     with elig_csv.open("w", encoding="utf-8", newline="") as fh:

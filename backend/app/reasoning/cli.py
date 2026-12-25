@@ -94,13 +94,14 @@ def main() -> None:
             [
                 {
                     "engine_id": eid,
-                    "family": spec.engine_family,
+                    "prediction_task": spec.prediction_task,
                     "score_type": spec.score_type.value,
                     "supported_disease_count": spec.supported_disease_count,
                     "license": spec.license,
                     "population_scope": spec.population_scope,
+                    "clinical_setting": spec.clinical_setting,
                     "evaluation_status": spec.evaluation_status,
-                    "default_active": spec.default_active,
+                    "activation_status": spec.activation_status,
                 }
                 for eid, spec in sorted(caps.items())
             ],
@@ -122,7 +123,7 @@ def main() -> None:
         _safe_print_json(
             {
                 "evidence_crosswalk_rows": len(cw),
-                "mapping_quality_counts": {str(k): int(v) for k, v in cw["mapping_quality"].value_counts().items()},
+                "mapping_quality_counts": {str(k): int(v) for k, v in cw["bridge_classification"].value_counts().items()},
                 "active_parent_evidence_rows": int(cw["parent_evidence"].notna().sum()),
                 "disease_bridge_rows": len(dis),
                 "identity_status_counts": {str(k): int(v) for k, v in dis["identity_status"].value_counts().items()},

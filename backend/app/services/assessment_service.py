@@ -1335,7 +1335,7 @@ class AssessmentService:
             "default_research_mode": coord.cfg["default_research_mode"],
             "activation_policy": coord.cfg["activation_policy"],
             "registered_engines_count": len(coord.capabilities),
-            "default_active_engines": [eid for eid, sp in coord.capabilities.items() if sp.default_active],
+            "default_active_engines": [eid for eid, sp in coord.capabilities.items() if sp.activation_status == "DEFAULT_ACTIVE"],
             "runtime_artifacts": coord.loader.status_summary(),
             "offline_only": True,
         }

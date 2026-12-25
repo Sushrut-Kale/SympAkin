@@ -1,0 +1,155 @@
+[
+  {
+    "discrepancy_id": "DISC_01",
+    "topic": "DDXPlus parent_child_consistency=0.3705 (1163/3139) in V5.0-C benchmark",
+    "reported_in_v5_0_c": "1163/3139 = 0.3705",
+    "verified_reality": "200 distinct validate patients yield raw=1321/1412 (0.9356) and active-parent=1321/1372 (0.9628); omitted code_question IDs=['E_117', 'E_122', 'E_36', 'E_68', 'E_85']. V5.0-C 3139 included ungrouped observation repeats & omitted parent keys.",
+    "severity": "HIGH",
+    "v5_0_d_remediation": "Built evidence_dependency_graph.py from active crosswalk parents (14 active edges); enforces Tier-4 prerequisite gating in question_coordinator & prevents child+parent double-counting.",
+    "status": "RECONCILED_AND_REMEDIATED"
+  },
+  {
+    "discrepancy_id": "DISC_02",
+    "topic": "NAMCS logistic regression benchmarked vs only Naive Bayes serialized",
+    "reported_in_v5_0_c": "namcs_logreg Top-1 reported in MODEL_BASELINE_COMPARISON.md alongside namcs_nb",
+    "verified_reality": "PROBABILISTIC_MODEL_REGISTRY.json contains only 8 saved models; NAMCS has namcs_ambulatory_nb_v5c only (namcs_logreg not saved).",
+    "severity": "MEDIUM",
+    "v5_0_d_remediation": "capability_registry.py registers ONLY actual serialized model artifacts present on disk (namcs_ambulatory_nb_v5c).",
+    "status": "RECONCILED_ACCURATE_REGISTRY"
+  },
+  {
+    "discrepancy_id": "DISC_03",
+    "topic": "NHAMCS standalone binary U071/F101 classifiers vs 14-class probability slices",
+    "reported_in_v5_0_c": "U071 AUROC=0.9038 & F101 AUROC=0.9710 listed in binary evaluation summary",
+    "verified_reality": "Binary AUROCs were evaluated on column slices of 14-class nhamcs_ed_logreg_v5c; standalone binary models are not separate files on disk.",
+    "severity": "MEDIUM",
+    "v5_0_d_remediation": "capability_registry & score_semantics expose 14-class NHAMCS ED models transparently with explicit SOURCE_SPECIFIC_CLASS_PROBABILITY and 13 clinical + 1 residual bucket.",
+    "status": "RECONCILED_TRANSPARENT_METADATA"
+  },
+  {
+    "discrepancy_id": "DISC_04",
+    "topic": "OTHER_ED_DIAGNOSIS / OTHER_AMB_DIAGNOSIS residual pooled classes",
+    "reported_in_v5_0_c": "Class 13 (NHAMCS ED) and Class 3 (NAMCS AMBULATORY) residual buckets",
+    "verified_reality": "Both resolve via resolve_disease_identity to OTHER_COMPARATOR_POOL_NOT_INDIVIDUAL_DISEASE (pooling heterogeneous unmodeled ICD chapters).",
+    "severity": "MEDIUM",
+    "v5_0_d_remediation": "disease_identity.py flags both as comparator pools; candidate_organizer emits explicit comparator_pool_warning.",
+    "status": "RECONCILED_AND_REMEDIATED"
+  },
+  {
+    "discrepancy_id": "DISC_05",
+    "topic": "MONDO:0008399 Sarcoidosis locus split (CANDIS_a5a6aaa1fa839e vs CANDIS_6449c372dfbf5d)",
+    "reported_in_v5_0_c": "2 anomalies detected in ddxplus_49_disease_identity_bridge.parquet",
+    "verified_reality": "resolve_disease_identity maps MONDO:0008399 -> CANDIS_6449c372dfbf5d (Sarcoidosis) and isolates CANDIS_a5a6aaa1fa839e susceptibility locus.",
+    "severity": "HIGH",
+    "v5_0_d_remediation": "candidate_organizer deduplicates canonical identities cleanly using resolved canonical_id rather than V5.0-A locus collision.",
+    "status": "RECONCILED_AND_REMEDIATED"
+  },
+  {
+    "discrepancy_id": "DISC_06",
+    "topic": "DDXPlus 223 evidence bridge PARTIAL_MAPPING (31) and AMBIGUOUS (2) entries",
+    "reported_in_v5_0_c": "{'VERIFIED_EQUIVALENT': 162, 'PARTIAL_MAPPING': 31, 'VERIFIED_COMPOSITE': 15, 'VERIFIED_EXACT': 13, 'AMBIGUOUS': 2}",
+    "verified_reality": "Exact counts on disk: {'VERIFIED_EQUIVALENT': 162, 'PARTIAL_MAPPING': 31, 'VERIFIED_COMPOSITE': 15, 'VERIFIED_EXACT': 13, 'AMBIGUOUS': 2}; 4.5% validate observation ambiguity rate when projecting to external terminology.",
+    "severity": "HIGH",
+    "v5_0_d_remediation": "evidence_projection.py explicitly downgrades PARTIAL_MAPPING and blocks AMBIGUOUS entries from downstream engines unless exact native E_* applies.",
+    "status": "RECONCILED_AND_REMEDIATED"
+  },
+  {
+    "discrepancy_id": "DISC_07",
+    "topic": "Phenopacket conditional phenotype frequencies vs calibrated disease probabilities",
+    "reported_in_v5_0_c": "40 OMIM disorders >= 50 cases (positive-only conditional P(HPO|OMIM))",
+    "verified_reality": "phenopacket_conditional_phenotype_v5c lacks healthy control background prevalence and calibrated posterior normalization.",
+    "severity": "CRITICAL",
+    "v5_0_d_remediation": "Assigned ScoreType.CONDITIONAL_PHENOTYPE_FREQUENCY; strictly segregated from probabilities & association heuristics.",
+    "status": "RECONCILED_STRICT_SEGREGATION"
+  },
+  {
+    "discrepancy_id": "DISC_08",
+    "topic": "Association relevance scores vs calibrated closed-set probabilities",
+    "reported_in_v5_0_c": "V5.0-B heuristics operate over 200 (Cohort 1) to 13,079 (Cohort 4) concepts",
+    "verified_reality": "Association scores are uncalibrated weighted KG scores; must NEVER be fused or rescaled into disease probabilities.",
+    "severity": "CRITICAL",
+    "v5_0_d_remediation": "score_semantics.validate_no_incompatible_score_combination rejects any attempt to mix incompatible ScoreTypes.",
+    "status": "RECONCILED_STRICT_SEGREGATION"
+  },
+  {
+    "discrepancy_id": "DISC_09",
+    "topic": "NHAMCS ED vs NAMCS Ambulatory severe domain confounding (AUROC=0.9984)",
+    "reported_in_v5_0_c": "validation_domain_prediction_auroc=0.9984 across 300 harmonized features",
+    "verified_reality": "Unified clinical classifier merging is blocked scientifically because clinical site/setting artifacts dominate disease signal.",
+    "severity": "HIGH",
+    "v5_0_d_remediation": "engine_router isolates NHAMCS_ED_RESEARCH and NAMCS_AMBULATORY_RESEARCH; MULTI_ENGINE_RESEARCH skips setting-specific models unless explicit_setting matches.",
+    "status": "RECONCILED_ROUTING_GATED"
+  },
+  {
+    "discrepancy_id": "DISC_10",
+    "topic": "V5.0-C CLI BrokenPipeError exit code 1 when piped in PowerShell",
+    "reported_in_v5_0_c": "Exit code 1 observed when running python -m ml.probabilistic_expansion.cli ... | Select-Object -First 20",
+    "verified_reality": "PowerShell closes stdout pipe early causing unhandled Python BrokenPipeError on print().",
+    "severity": "LOW",
+    "v5_0_d_remediation": "Fixed BrokenPipeError handling in ml/probabilistic_expansion/cli.py and implemented safe stdout handling in backend/app/reasoning/cli.py.",
+    "status": "FIXED_IN_V5_0_D"
+  },
+  {
+    "discrepancy_id": "DISC_11",
+    "topic": "V5.0-C subsampled training (119,997 rows) vs full 923,032-row training splits",
+    "reported_in_v5_0_c": "logreg_120k and lightgbm_40trees_120k trained on 119,997 stratified rows; mixed_parent_nb trained on full 923,032 rows",
+    "verified_reality": "Model metadata preserves exact train_rows and calibration temperatures cleanly; V3.1 Bayesian remains default.",
+    "severity": "LOW",
+    "v5_0_d_remediation": "Capability specs expose exact training_split_size and restrict V5.0-C models to research_only DDXPLUS_MODEL_COMPARISON.",
+    "status": "RECONCILED_PRESERVED"
+  },
+  {
+    "discrepancy_id": "DISC_12",
+    "topic": "V5.0-C OOD max_prob failure (0.0 detection) vs coverage-gated OOD detection (1.0)",
+    "reported_in_v5_0_c": "open_set_evaluation.max_prob.ood_abstention_detection_rate=0.0 vs coverage=1.0",
+    "verified_reality": "Standard closed-set posteriors remain confident even when 0 input features map into the engine schema.",
+    "severity": "CRITICAL",
+    "v5_0_d_remediation": "engine_router and stopping_policy mandate feature-coverage abstention BEFORE trusting closed-set posteriors when projected eligible features == 0.",
+    "status": "RECONCILED_AND_REMEDIATED"
+  },
+  {
+    "discrepancy_id": "DISC_13",
+    "topic": "License mixing risk (research_only models vs unrestricted endpoints)",
+    "reported_in_v5_0_c": "Cohort 4 (13,079 diseases) and V5.0-C models carry research_only license profile",
+    "verified_reality": "Unrestricted sessions must only execute unrestricted models/cohorts (V3.1 Bayesian + unrestricted Cohort 1/4).",
+    "severity": "HIGH",
+    "v5_0_d_remediation": "license_guard + engine_router enforce fail-closed INELIGIBLE_LICENSE blocking of research_only engines on unrestricted sessions.",
+    "status": "RECONCILED_AND_ENFORCED"
+  },
+  {
+    "discrepancy_id": "DISC_14",
+    "topic": "658 susceptibility loci & non-clinical gene entities in V5.0-A/V5.0-B disease catalog",
+    "reported_in_v5_0_c": "susceptibility_loci_in_catalog=658",
+    "verified_reality": "OMIM genetic susceptibility entries exist in raw terminology; must not be presented as clinical differential diagnoses.",
+    "severity": "MEDIUM",
+    "v5_0_d_remediation": "disease_identity.resolve_disease_identity detects and separates susceptibility loci from active clinical diagnoses.",
+    "status": "RECONCILED_AND_FLAGGED"
+  },
+  {
+    "discrepancy_id": "DISC_15",
+    "topic": "Pending unconfirmed NLP proposals vs confirmed patient evidence isolation",
+    "reported_in_v5_0_c": "Policy C Confirmation-First from V4.0-E-R / V4.1",
+    "verified_reality": "Reasoning engines must never ingest unconfirmed PENDING NLP proposals or REJECTED/SUPERSEDED revisions.",
+    "severity": "CRITICAL",
+    "v5_0_d_remediation": "evidence_ledger separates ACTIVE+CONFIRMED from PENDING/SUPERSEDED/REJECTED; ReasoningCoordinator passes ONLY ledger_confirmed_only() to engines.",
+    "status": "RECONCILED_AND_ENFORCED"
+  },
+  {
+    "discrepancy_id": "DISC_16",
+    "topic": "Statistical eligibility threshold sensitivity (50->121 vs 100->74 vs 250->56)",
+    "reported_in_v5_0_c": "{'50': 121, '100': 74, '250': 56, '500': 48, '1000': 47}",
+    "verified_reality": "Only datasets meeting exact sample threshold AND symptom support + license gates became trained probabilistic models.",
+    "severity": "LOW",
+    "v5_0_d_remediation": "EngineEligibilityMatrix preserves exact eligibility vs non-deployment rationale.",
+    "status": "RECONCILED"
+  },
+  {
+    "discrepancy_id": "DISC_17",
+    "topic": "Human review (0/750), clinician red-flag review, and prospective clinical evaluation status",
+    "reported_in_v5_0_c": "GATE_49, GATE_50, GATE_51 strictly BLOCKED",
+    "verified_reality": "Verified intact: 0 fabricated annotations, 0 fabricated clinician approvals, 0 clinical diagnosis claims.",
+    "severity": "CRITICAL",
+    "v5_0_d_remediation": "Preserved as GATE_57, GATE_58, GATE_59 strictly BLOCKED in V5_0_D_ACCEPTANCE_GATES.json.",
+    "status": "PRESERVED_BLOCKED"
+  }
+]

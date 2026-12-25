@@ -1,0 +1,90 @@
+{
+  "completed_utc": "2026-12-25T16:02:43.927785+00:00",
+  "duration_s": 0.81,
+  "frozen_verification": {
+    "verified_utc": "2026-12-25T16:02:43.125128+00:00",
+    "v3_bayesian_model": {
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
+      "expected_sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+      "actual_sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+      "checksum_match": true
+    },
+    "manifests": {
+      "v2_dataset_manifest": {
+        "exists": true,
+        "path": "documentation/DATASET_VERSION_MANIFEST.json",
+        "sha256": "28848747e3bc102b3bc73d9da2ec94fe453e8921327273894bf76cd38aca2662"
+      },
+      "v2_split_manifest": {
+        "exists": true,
+        "path": "documentation/DATA_SPLIT_MANIFEST.json",
+        "sha256": "4ff2d0211520438ef44c83208a131141db63566977e8317fe1c311455041c92c"
+      },
+      "v4_0_d_hybrid_nlp": {
+        "exists": true,
+        "path": "documentation/v4_0_d/HYBRID_NLP_RELEASE_MANIFEST.json",
+        "sha256": "84de928bf1f1ec92b5249fc88a291e4eb3f776d1143325eb9077744daa3edacf"
+      },
+      "v4_1_conversation": {
+        "exists": true,
+        "path": "documentation/v4_1/CONVERSATION_RELEASE_MANIFEST.json",
+        "sha256": "825e8e902870c37ee9b66c8b8a5d57500d1d56dabacd213149ccb5e0d6fdd973"
+      },
+      "v5_0_a_dataset": {
+        "exists": true,
+        "path": "documentation/v5_0_a/REASONING_DATASET_MANIFEST.json",
+        "sha256": "36ea3cd214dc07f9bf816b644edf22addc3592629b00250a4e4f3aec86e2feb1"
+      },
+      "v5_0_a_split": {
+        "exists": true,
+        "path": "documentation/v5_0_a/REASONING_SPLIT_MANIFEST.json",
+        "sha256": "a5b8f9052dfd5ef0e936a99d57183b7c249ccf7d953ef7cee94d4086f42cdbf6"
+      },
+      "v5_0_b_association": {
+        "exists": true,
+        "path": "documentation/v5_0_b/ASSOCIATION_RELEASE_MANIFEST.json",
+        "sha256": "3d1207d1879cc13e4207daa12fee70dea9a45f7908fe63c0dcf237bdc509e289"
+      },
+      "v5_0_c_crosswalk": {
+        "exists": true,
+        "path": "documentation/v5_0_c/DDXPLUS_EVIDENCE_CROSSWALK_MANIFEST.json",
+        "sha256": "bd49fae3be1bec9026358864bfb2a69972b471a7552653d5245c34e9b83c68e9"
+      },
+      "v5_0_c_patient_splits": {
+        "exists": true,
+        "path": "documentation/v5_0_c/PATIENT_SPLIT_MANIFEST.json",
+        "sha256": "f81c665cbf9590b350246d39c51d46c12ed4333d542f507db67cd4506c20f325"
+      },
+      "v5_0_c_probabilistic": {
+        "exists": true,
+        "path": "documentation/v5_0_c/PROBABILISTIC_RELEASE_MANIFEST.json",
+        "sha256": "ed60079640a859f3aba8c50e5fb20e923f576c6b77a406b08785b2f6378a29fd"
+      }
+    },
+    "v5_0_c_model_artifacts": [],
+    "v5_0_b_bundles": [],
+    "bridges": {
+      "evidence_crosswalk_sha256": "35c264f48718f0c4993714cb1d0419cd6663823644dbca87faf9949315f1741d",
+      "disease_bridge_sha256": "3cf80619d4d4084972a2710f61ac9383b7ac840814a1a21951461be8e0785eb4"
+    },
+    "all_frozen_ok": true
+  },
+  "discrepancies_reconciled": 17,
+  "registered_engines_count": 14,
+  "engine_ids": [
+    "association_research_only_cohort_1",
+    "association_research_only_cohort_4",
+    "association_unrestricted_cohort_1",
+    "association_unrestricted_cohort_4",
+    "ddxplus_bayesian_eig_v3",
+    "ddxplus_lightgbm_v5c",
+    "ddxplus_logreg_v5c",
+    "ddxplus_mixed_parent_nb_v5c",
+    "knowledge_graph_v5",
+    "namcs_ambulatory_nb_v5c",
+    "nhamcs_ed_lightgbm_v5c",
+    "nhamcs_ed_logreg_v5c",
+    "nhamcs_ed_nb_v5c",
+    "phenopacket_conditional_phenotype_v5c"
+  ]
+}

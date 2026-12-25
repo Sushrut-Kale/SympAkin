@@ -11,6 +11,7 @@ import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -24,39 +25,30 @@ if str(ROOT) not in sys.path:
 
 from backend.app.config.settings import load_settings
 from backend.app.core.exceptions import ValidationInputError
-from backend.app.domain.bayesian import apply_temperature_scaling_log_probs, shannon_entropy_bits
-from backend.app.domain.question_policy import filter_eligible_evidences, select_next_question_eig
 from backend.app.main import create_app
 from backend.app.reasoning.configuration import ensure_v5_0_d_dirs, load_v5_0_d_config, sanitize_json, write_clean_json
 from backend.app.reasoning.evidence_ledger import build_ledger_from_session_payload, ledger_confirmed_only
 from backend.app.reasoning.evidence_projection import project_ledger_for_engine
 from backend.app.reasoning.reasoning_coordinator import ReasoningCoordinator
 from backend.app.reasoning.runtime_monitor import snapshot_process_tree_memory
-from backend.app.reasoning.schemas import ResearchMode, RoutingStatus
-from backend.app.reasoning.score_semantics import ScoreCompatibilityError, assert_no_incompatible_score_fusion
+from backend.app.reasoning.schemas import ResearchMode, RoutingStatus, ScoreType
+from backend.app.reasoning.score_semantics import validate_no_incompatible_score_combination
 from backend.app.services.assessment_service import AssessmentService
-from nlp.hybrid.local_worker_client import LocalNLPWorkerClient, WorkerUnavailableError
-from nlp.hybrid.pipeline import HybridMedicalNLPPipeline
+from nlp.hybrid.hybrid_pipeline import HybridMedicalNLPPipeline
+from nlp.worker.worker_client import LocalNLPWorkerClient, WorkerUnavailableError
 
 
 def _fresh_settings(tmp_dir: Path, license_profile: str = "unrestricted", auto_spawn_worker: bool = False):
     base = load_settings()
-    return base.__class__(
-        model_dir=base.model_dir,
-        dataset_snapshot_version=base.dataset_snapshot_version,
+    return replace(
+        base,
         session_db_path=tmp_dir / f"bench_sessions_{license_profile}.sqlite3",
         session_ttl_seconds=3600,
         admin_key="bench-admin-secret-key",
         rate_limit_per_minute=10000,
-        max_body_bytes=base.max_body_bytes,
-        allowed_origins=base.allowed_origins,
         default_max_questions=15,
-        min_eig_threshold=base.min_eig_threshold,
-        confidence_abstention_threshold=base.confidence_abstention_threshold,
-        entropy_abstention_threshold=base.entropy_abstention_threshold,
         nlp_license_profile=license_profile,
         nlp_worker_url=None,
-        nlp_worker_token=base.nlp_worker_token,
         nlp_auto_spawn_worker=auto_spawn_worker,
     )
 
@@ -119,7 +111,7 @@ def run_legacy_parity_suite(svc: AssessmentService, coord: ReasoningCoordinator)
 
         v3_out = orch["engine_outputs"]["ddxplus_bayesian_eig_v3"]
         leg_map = {c["disease_id"]: float(c["calibrated_benchmark_score"]) for c in leg_diff["candidates"]}
-        v3_map = {c["canonical_id"]: float(c["score_value"]) for c in v3_out["candidates"]}
+        v3_map = {c["raw_class_id"]: float(c["score_value"]) for c in v3_out["candidates"]}
         case_diff = max([abs(leg_map[k] - v3_map.get(k, -1.0)) for k in leg_map] or [0.0])
         max_score_diff = max(max_score_diff, case_diff)
 
@@ -216,7 +208,7 @@ def run_modes_comparison(svc: AssessmentService, coord: ReasoningCoordinator) ->
             )
             orch = res["orchestration"]
             lats.append(orch.latency_ms)
-            ok_engs = [eid for eid, eo in orch.engine_outputs.items() if eo.execution_status == "SUCCESS"]
+            ok_engs = [eid for eid, eo in orch.engine_outputs.items() if eo.execution_status == "EXECUTED"]
             eng_runs.append(len(ok_engs))
             if vig["id"] in ("v1_acs", "v4_marfan_rare", "v5_ed_triage"):
                 top_examples.append({
@@ -421,8 +413,8 @@ def run_fault_injection_and_security(tmp_dir: Path) -> dict[str, Any]:
         # 4. Incompatible score fusion blocker
         fusion_blocked = False
         try:
-            assert_no_incompatible_score_fusion(["CLOSED_SET_MODEL_PROBABILITY", "ASSOCIATION_RELEVANCE_SCORE"])
-        except ScoreCompatibilityError:
+            validate_no_incompatible_score_combination([ScoreType.CLOSED_SET_MODEL_PROBABILITY, ScoreType.ASSOCIATION_RELEVANCE_SCORE])
+        except ValueError:
             fusion_blocked = True
 
         # 5. NLP worker down fallback to rules while keeping Policy C intact
@@ -463,7 +455,7 @@ def run_fault_injection_and_security(tmp_dir: Path) -> dict[str, Any]:
             "tamper_isolated_failed_status": tamper_eo.eligibility_status.value,
             "tamper_healthy_v3_status": v3_tamper_eo.execution_status,
             "tamper_safety_preserved": bool(res_tamper["orchestration"].safety_screen["escalation_required"]),
-            "timeout_graceful_handled": any(eo.execution_status in ("TIMED_OUT", "SUCCESS") for eo in res_to["orchestration"].engine_outputs.values()),
+            "timeout_graceful_handled": any(eo.execution_status in ("TIMED_OUT", "EXECUTED") for eo in res_to["orchestration"].engine_outputs.values()),
             "license_block_status": lic_eo.eligibility_status.value,
             "score_fusion_strictly_blocked": fusion_blocked,
             "worker_down_rule_fallback_ok": bool(fb_res.get("accepted_evidence") or fb_res.get("extracted_entities")),
@@ -540,7 +532,7 @@ def run_45_demonstrations(svc: AssessmentService, coord: ReasoningCoordinator) -
         }
         res = coord.orchestrate(did, payload, 1, research_mode=mode_s, license_profile=lic, explicit_setting=setting, top_k=3)
         orch = res["orchestration"]
-        succ = {eid: eo.candidates[0].display_name if eo.candidates else None for eid, eo in orch.engine_outputs.items() if eo.execution_status == "SUCCESS"}
+        succ = {eid: eo.candidates[0].display_name if eo.candidates else None for eid, eo in orch.engine_outputs.items() if eo.execution_status == "EXECUTED"}
         demos.append({
             "demo_id": did,
             "research_mode": mode_s,
