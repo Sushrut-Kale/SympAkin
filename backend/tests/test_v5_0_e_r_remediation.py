@@ -150,14 +150,28 @@ def test_def03_unknown_uncertain_rejected_unsupported_progress(er_client):
 
 
 def test_association_bridge_and_evidence_mapper_accuracy(er_client):
+    from nlp.integration.evidence_mapper import CANONICAL_TO_DDXPLUS, SURFACE_TO_DDXPLUS
     client, _ = er_client
     svc = client.app.state.assessment_service
-    # Fixed clinical evidence IDs (not alcohol/smoking/worse after eating!)
-    for phr, exp_eid in (("wheezing", "E_214"), ("diarrhea", "E_51"), ("sore throat", "E_97"), ("palpitations", "E_155")):
+    # Direct accepted clinical evidence IDs (not alcohol/smoking/worse after eating!)
+    for phr, exp_eid in (("wheezing", "E_214"), ("diarrhea", "E_51"), ("palpitations", "E_155"), ("chills", "E_94")):
         out = svc.nlp_pipeline.analyze(f"I have {phr}")
         eids = {u["evidence_id"] for u in out.get("accepted_evidence") or []}
         assert exp_eid in eids
+    # Clarification-routed synonyms keep verified DDXPlus targets cleanly
+    for phr, exp_eid in (("sore throat", "E_97"), ("runny nose", "E_181")):
+        out = svc.nlp_pipeline.analyze(f"I have {phr}")
+        assert SURFACE_TO_DDXPLUS[phr][0] == exp_eid
+        clar_eids = {
+            CANONICAL_TO_DDXPLUS[opt["concept_id"]][0]
+            for cl in (out.get("clarification_requests") or [])
+            for opt in (cl.get("options") or [])
+            if isinstance(opt, dict) and opt.get("concept_id") in CANONICAL_TO_DDXPLUS
+        }
+        assert exp_eid in clar_eids
 
+    # Pre-warm Cohort 4 index (cold Parquet load ~10s exceeds 5s per-engine default SLA; warm inference <20ms)
+    svc.reasoning_coordinator.loader.load_association_bundle(4, True)
     # Association adapter projects verified E_91 + E_201 without AMBIGUOUS E_53 or PARTIAL E_7
     pr = client.post(
         "/api/v1/reasoning/preview",

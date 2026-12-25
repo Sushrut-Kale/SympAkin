@@ -162,8 +162,14 @@ def test_fastapi_nl_endpoints_atomic_commits_clarify_idempotency_and_concurrency
         bad_auth = client.post(f"/api/v1/assessment/{sid}/answer-nl", headers={"X-Session-Token": "wrong"}, json={"user_text": "nausea"})
         assert bad_auth.status_code in (401, 403)
 
-        # Atomic batch confirm + clarify loop guard
-        conf_r = client.post(f"/api/v1/assessment/{sid}/evidence-confirm", headers=headers, json={"items": [{"evidence_id": "E_78", "presence_status": "ABSENT"}], "expected_revision": rev2})
+        # Unproposed raw item is rejected under Policy C + DEF_01 immutability (422)
+        bad_conf_r = client.post(f"/api/v1/assessment/{sid}/evidence-confirm", headers=headers, json={"items": [{"evidence_id": "E_78", "presence_status": "ABSENT"}], "expected_revision": rev2})
+        assert bad_conf_r.status_code == 422
+
+        # Atomic batch confirm on server-owned pending_proposals from ans_r returns 200
+        staged_pids = [p["proposal_id"] for p in ans_r.json().get("pending_proposals") or []]
+        assert staged_pids
+        conf_r = client.post(f"/api/v1/assessment/{sid}/evidence-confirm", headers=headers, json={"items": [{"proposal_id": pid, "action": "CONFIRM"} for pid in staged_pids], "expected_revision": rev2})
         assert conf_r.status_code == 200
 
 

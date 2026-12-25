@@ -58,12 +58,21 @@ def run_v41_evidence_parity_audit(worker_client: Any = None) -> dict[str, Any]:
     for idx, (text_desc, gold) in enumerate(PARITY_VIGNETTES, 1):
         first_eid = next(k for k, v in gold.items() if v == "PRESENT")
         sa = svc_a.start_assessment(35, "F", init_sym_map.get(first_eid, "fever"), max_questions=6, include_kg_context=False)
-        ra = svc_a.confirm_evidence_batch(
-            sa["session_id"],
-            sa["session_token"],
-            items=[{"evidence_id": k, "presence_status": v, "value": ("V_187" if k == "E_55" and v == "PRESENT" else None)} for k, v in gold.items()],
-            expected_revision=sa["revision"],
-        )
+        cur_rev_a = sa["revision"]
+        already_a = {x["evidence_id"] for x in sa.get("mapped_initial_evidence") or []}
+        ra = sa
+        for k, v in gold.items():
+            ra = svc_a.submit_answer(
+                sa["session_id"],
+                sa["session_token"],
+                k,
+                v,
+                value=("V_187" if k == "E_55" and v == "PRESENT" else None),
+                expected_revision=cur_rev_a,
+                is_correction=(k in already_a),
+            )
+            cur_rev_a = ra["revision"]
+            already_a.add(k)
         obs_a = svc_a.sessions.get_session(sa["session_id"], sa["session_token"])["payload"]["observed_answers"]
         p_a = apply_temperature_scaling_log_probs(svc_a._initial_log_posterior(35, "F", obs_a), svc_a.temperature)
         da = svc_a.get_differential(sa["session_id"], sa["session_token"], top_k=1)["candidates"][0]

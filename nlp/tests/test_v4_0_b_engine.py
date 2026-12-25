@@ -161,9 +161,10 @@ def test_safety_bridge_and_backend_manual_vs_nlp_parity(nlp_pipeline: MedicalNLP
         expected_revision=s_nlp["revision"], idempotency_key="turn1",
     )
     assert res_nlp_1["committed_count"] == 0  # Policy C never auto-commits!
+    e91_p1 = next(p for p in res_nlp_1["backend_responses"][-1]["pending_proposals"] if p["evidence_id"] == "E_91")
     c1 = svc.confirm_evidence_batch(
         s_nlp["session_id"], s_nlp["session_token"],
-        items=[{"evidence_id": "E_91", "presence_status": "ABSENT"}],
+        items=[{"proposal_id": e91_p1["proposal_id"], "action": "CONFIRM"}],
         expected_revision=res_nlp_1["backend_responses"][-1]["revision"],
     )
     res_nlp_2 = adapter.apply_answer_turn(
@@ -172,9 +173,10 @@ def test_safety_bridge_and_backend_manual_vs_nlp_parity(nlp_pipeline: MedicalNLP
         expected_revision=c1["revision"], idempotency_key="turn2",
     )
     assert res_nlp_2["committed_count"] == 0
+    e91_p2 = next(p for p in res_nlp_2["backend_responses"][-1]["pending_proposals"] if p["evidence_id"] == "E_91")
     _ = svc.confirm_evidence_batch(
         s_nlp["session_id"], s_nlp["session_token"],
-        items=[{"evidence_id": "E_91", "presence_status": "PRESENT", "action": "CORRECT", "is_correction": True}],
+        items=[{"proposal_id": e91_p2["proposal_id"], "action": "CONFIRM"}],
         expected_revision=res_nlp_2["backend_responses"][-1]["revision"],
     )
     d_nlp = svc.get_differential(s_nlp["session_id"], s_nlp["session_token"], top_k=3)
