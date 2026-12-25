@@ -33,12 +33,14 @@ class HybridEntitySpan:
 
 def _is_valid_transformer_span(text: str, conf: float, min_conf: float) -> bool:
     t = text.strip().lower()
-    if not t or len(t) < 2 or conf < min_conf:
+    if not t or conf < min_conf:
         return False
-    if t in STOPWORDS or t in NOISE_BLOCKLIST or t.isdigit():
+    # Reject bare punctuation / single-character WordPiece noise while preserving all biomedical tokens
+    if len(t) == 1 and t not in ("m", "f"):
         return False
-    # Reject bare punctuation fragments from WordPiece subwords
-    if not re.search(r"[a-z]{2,}", t):
+    if not re.search(r"[a-z0-9]", t):
+        return False
+    if re.fullmatch(r"[\W_]+", t):
         return False
     return True
 
@@ -147,8 +149,8 @@ def run_hybrid_ner(
                 if h.spelling_fix is None:
                     h.spelling_fix = sp.spelling_fix
                 if sp.entity_type != h.entity_type and sp.entity_type not in h.alternative_types:
-                    # Explicit pattern domains (ALLERGY/RISK_FACTOR/CLINICAL_MEASUREMENT) or curated DDXPlus terms refine type
-                    if is_pattern:
+                    # Only promote explicit ALLERGY / RISK_FACTOR rule patterns that BiomedBERT wasn't trained on
+                    if is_pattern and sp.entity_type in ("ALLERGY", "RISK_FACTOR"):
                         h.alternative_types.append(h.entity_type)
                         h.entity_type = sp.entity_type
                     else:
