@@ -1,14 +1,13 @@
 """Headless Blender 5.3 + MPFB2 Builder for SympAkin Rigged CC0 Adult Doctor (Primary + LOD1 + LOD2).
 
 Run:
-  "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" --background --python-exit-code 1 --python frontend/scripts/build_doctor_glb.py
+  "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" --background --python-exit-code 1 --python S:/SympAkin/frontend/scripts/build_doctor_glb.py
 """
 
 from __future__ import annotations
 
 import json
 import math
-import os
 from pathlib import Path
 
 import bpy
@@ -31,65 +30,117 @@ def clear_scene() -> None:
         bpy.data.materials.remove(mat, do_unlink=True)
 
 
-def find_first_asset(subdir: str, preferred_tokens: tuple[str, ...]) -> Path | None:
+def find_asset_file(subdir: str, preferred_tokens: tuple[str, ...], exts: tuple[str, ...] = (".mhclo", ".mhmat")) -> Path | None:
     from bl_ext.user_default.mpfb.services.locationservice import LocationService
-    root = Path(LocationService.get_mpfb_data(subdir))
-    if not root.exists():
-        return None
-    candidates = sorted(list(root.rglob("*.mhclo")) + list(root.rglob("*.mhmat")))
+
+    search_roots: list[Path] = []
+    for getter in (LocationService.get_user_data, LocationService.get_mpfb_data):
+        try:
+            p = Path(getter(subdir))
+            if p.exists() and p not in search_roots:
+                search_roots.append(p)
+        except Exception:
+            pass
+
+    candidates: list[Path] = []
+    for root in search_roots:
+        for ext in exts:
+            candidates.extend(sorted(root.rglob(f"*{ext}")))
+
     for tok in preferred_tokens:
+        tok_low = tok.lower()
         for c in candidates:
-            if tok.lower() in c.as_posix().lower():
+            if tok_low in c.as_posix().lower():
                 return c
     return candidates[0] if candidates else None
 
 
 def find_rig_name() -> str:
     from bl_ext.user_default.mpfb.services.locationservice import LocationService
-    # Check both user mpfb data & extension bundled mpfb data!
-    for root_dir in (
-        Path(LocationService.get_mpfb_data("rigs")) / "standard",
-        Path(LocationService.get_mpfb_data("rigs")),
-    ):
-        if root_dir.exists():
-            for cand in ("default", "game_engine", "cmu_mb", "mixamo"):
-                for hit in root_dir.rglob(f"rig.{cand}.json"):
-                    return cand
-            for f in sorted(root_dir.rglob("rig.*.json")):
-                return f.stem.replace("rig.", "")
+
+    for getter in (LocationService.get_user_data, LocationService.get_mpfb_data):
+        for sub in ("rigs/standard", "rigs"):
+            try:
+                root = Path(getter(sub))
+            except Exception:
+                continue
+            if root.exists():
+                for cand in ("default", "game_engine", "cmu_mb"):
+                    if list(root.rglob(f"rig.{cand}.json")):
+                        return cand
     return "default"
 
 
-def style_clothing_materials(objs: list[bpy.types.Object]) -> None:
-    for obj in objs:
+def make_pbr_material(name: str, rgba: tuple[float, float, float, float], roughness: float = 0.65, metallic: float = 0.0) -> bpy.types.Material:
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    if bsdf:
+        bsdf.inputs["Base Color"].default_value = rgba
+        bsdf.inputs["Roughness"].default_value = roughness
+        if "Metallic" in bsdf.inputs:
+            bsdf.inputs["Metallic"].default_value = metallic
+    return mat
+
+
+def style_clothing_materials(clothes_objs: list[bpy.types.Object]) -> None:
+    mat_coat = make_pbr_material("Mat_Doctor_WhiteCoat", (0.94, 0.96, 0.985, 1.0), roughness=0.68)
+    mat_shirt = make_pbr_material("Mat_Doctor_SkyShirt", (0.72, 0.86, 0.95, 1.0), roughness=0.62)
+    mat_tie = make_pbr_material("Mat_Doctor_ClinicalTie", (0.14, 0.44, 0.64, 1.0), roughness=0.48)
+    mat_pants = make_pbr_material("Mat_Doctor_SlateTrousers", (0.12, 0.17, 0.23, 1.0), roughness=0.74)
+    mat_shoes = make_pbr_material("Mat_Doctor_DressShoes", (0.07, 0.08, 0.10, 1.0), roughness=0.36)
+
+    for obj in clothes_objs:
+        if not obj or obj.type != "MESH":
+            continue
         nm = obj.name.lower()
-        mat = bpy.data.materials.new(name=f"Mat_{obj.name}")
-        mat.use_nodes = True
-        bsdf = mat.node_tree.nodes.get("Principled BSDF")
-        if bsdf:
-            if any(k in nm for k in ("suit", "coat", "blazer", "jacket")):
-                # Clean hospital white medical lab coat
-                bsdf.inputs["Base Color"].default_value = (0.94, 0.96, 0.98, 1.0)
-                bsdf.inputs["Roughness"].default_value = 0.72
-            elif "shirt" in nm:
-                # Crisp pale hospital blue dress shirt
-                bsdf.inputs["Base Color"].default_value = (0.76, 0.88, 0.96, 1.0)
-                bsdf.inputs["Roughness"].default_value = 0.65
-            elif any(k in nm for k in ("pant", "trouser", "jean", "slack")):
-                # Deep slate clinical trousers
-                bsdf.inputs["Base Color"].default_value = (0.11, 0.16, 0.22, 1.0)
-                bsdf.inputs["Roughness"].default_value = 0.76
-            elif "shoe" in nm:
-                bsdf.inputs["Base Color"].default_value = (0.07, 0.08, 0.10, 1.0)
-                bsdf.inputs["Roughness"].default_value = 0.35
-            else:
-                continue
-        obj.data.materials.clear()
-        obj.data.materials.append(mat)
+        mesh = obj.data
+        if "shoe" in nm:
+            mesh.materials.clear()
+            mesh.materials.append(mat_shoes)
+            continue
+
+        if "suit" in nm or "jacket" in nm:
+            mesh.materials.clear()
+            mesh.materials.append(mat_coat)
+            mesh.materials.append(mat_pants)
+            mesh.materials.append(mat_shirt)
+            mesh.materials.append(mat_tie)
+            verts = mesh.vertices
+            for poly in mesh.polygons:
+                center = sum((verts[vi].co for vi in poly.vertices), Vector((0.0, 0.0, 0.0))) / len(poly.vertices)
+                if center.z < 0.77:
+                    poly.material_index = 1  # dark trousers
+                elif abs(center.x) < 0.068 and center.z > 1.18 and center.y < -0.065:
+                    if abs(center.x) < 0.022 and center.z < 1.37:
+                        poly.material_index = 3  # clinical blue tie
+                    else:
+                        poly.material_index = 2  # pale blue dress shirt
+                else:
+                    poly.material_index = 0  # white lab coat
+        elif "pant" in nm or "trouser" in nm:
+            mesh.materials.clear()
+            mesh.materials.append(mat_pants)
+        elif "shirt" in nm:
+            mesh.materials.clear()
+            mesh.materials.append(mat_shirt)
+
+
+def style_hair_eyebrows_eyes(loaded_objs: list[bpy.types.Object]) -> None:
+    mat_hair = make_pbr_material("Mat_Doctor_Hair", (0.08, 0.06, 0.05, 1.0), roughness=0.58)
+    for obj in loaded_objs:
+        if not obj or obj.type != "MESH":
+            continue
+        nm = obj.name.lower()
+        if any(k in nm for k in ("hair", "short", "eyebrow", "eyelash")):
+            obj.data.materials.clear()
+            obj.data.materials.append(mat_hair)
+        elif "eye" in nm and not obj.data.materials:
+            obj.data.materials.append(make_pbr_material("Mat_Doctor_Eyes", (0.24, 0.16, 0.11, 1.0), roughness=0.18))
 
 
 def add_facial_shape_keys(basemesh: bpy.types.Object) -> list[str]:
-    """Create anatomical morph targets on the basemesh relative to head height."""
+    """Create anatomical morph targets on the baked basemesh."""
     bpy.context.view_layer.objects.active = basemesh
     if not basemesh.data.shape_keys:
         basemesh.shape_key_add(name="Basis", from_mix=False)
@@ -97,15 +148,12 @@ def add_facial_shape_keys(basemesh: bpy.types.Object) -> list[str]:
     verts = basemesh.data.vertices
     zs = [v.co.z for v in verts]
     max_z = max(zs)
-    # Approximate facial landmarks in MakeHuman metric basemesh coordinates (facing +Y before export or +Z up):
-    # Check facing axis dynamically via nose protrusion!
     top_verts = [v.co for v in verts if v.co.z > max_z - 0.24]
     y_max = max(c.y for c in top_verts)
     y_min = min(c.y for c in top_verts)
     forward_sign = 1.0 if abs(y_max) >= abs(y_min) else -1.0
     front_y = y_max if forward_sign > 0 else y_min
 
-    # Eye height approx max_z - 0.115m, mouth height approx max_z - 0.175m
     eye_z = max_z - 0.115
     brow_z = max_z - 0.095
     mouth_z = max_z - 0.175
@@ -117,19 +165,19 @@ def add_facial_shape_keys(basemesh: bpy.types.Object) -> list[str]:
             if delta is not None:
                 sk.data[i].co = v.co + delta
 
-    make_key("eyeBlinkLeft", lambda c: Vector((0.0, 0.0, -0.009)) if (c.x > 0.014 and c.x < 0.055 and abs(c.z - (eye_z + 0.006)) < 0.014 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
-    make_key("eyeBlinkRight", lambda c: Vector((0.0, 0.0, -0.009)) if (c.x < -0.014 and c.x > -0.055 and abs(c.z - (eye_z + 0.006)) < 0.014 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
-    make_key("jawOpen", lambda c: Vector((0.0, -0.002 * forward_sign, -0.014)) if (c.z < mouth_z and c.z > max_z - 0.245 and abs(c.x) < 0.055 and (c.y * forward_sign) > (abs(front_y) - 0.085)) else None)
-    make_key("mouthSmile", lambda c: Vector((0.003 * (1 if c.x > 0 else -1), -0.002 * forward_sign, 0.004)) if (abs(c.z - mouth_z) < 0.016 and abs(c.x) > 0.014 and abs(c.x) < 0.045 and (c.y * forward_sign) > (abs(front_y) - 0.065)) else None)
+    make_key("eyeBlinkLeft", lambda c: Vector((0.0, 0.0, -0.009)) if (0.014 < c.x < 0.055 and abs(c.z - (eye_z + 0.006)) < 0.014 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
+    make_key("eyeBlinkRight", lambda c: Vector((0.0, 0.0, -0.009)) if (-0.055 < c.x < -0.014 and abs(c.z - (eye_z + 0.006)) < 0.014 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
+    make_key("jawOpen", lambda c: Vector((0.0, -0.002 * forward_sign, -0.014)) if (max_z - 0.245 < c.z < mouth_z and abs(c.x) < 0.055 and (c.y * forward_sign) > (abs(front_y) - 0.085)) else None)
+    make_key("mouthSmile", lambda c: Vector((0.003 * (1 if c.x > 0 else -1), -0.002 * forward_sign, 0.004)) if (abs(c.z - mouth_z) < 0.016 and 0.014 < abs(c.x) < 0.045 and (c.y * forward_sign) > (abs(front_y) - 0.065)) else None)
     make_key("browInnerUp", lambda c: Vector((0.0, 0.0, 0.006)) if (abs(c.z - brow_z) < 0.015 and abs(c.x) < 0.032 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
-    make_key("browDownLeft", lambda c: Vector((0.0, 0.0, -0.005)) if (abs(c.z - brow_z) < 0.015 and c.x > 0.008 and c.x < 0.055 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
-    make_key("browDownRight", lambda c: Vector((0.0, 0.0, -0.005)) if (abs(c.z - brow_z) < 0.015 and c.x < -0.008 and c.x > -0.055 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
-    make_key("eyeLookInLeft", lambda c: Vector((-0.002, 0.0, 0.0)) if (c.x > 0.014 and c.x < 0.050 and abs(c.z - eye_z) < 0.012) else None)
-    make_key("eyeLookOutRight", lambda c: Vector((-0.002, 0.0, 0.0)) if (c.x < -0.014 and c.x > -0.050 and abs(c.z - eye_z) < 0.012) else None)
-    make_key("viseme_aa", lambda c: Vector((0.0, 0.0, -0.012)) if (c.z < mouth_z + 0.003 and c.z > max_z - 0.23 and abs(c.x) < 0.04) else None)
+    make_key("browDownLeft", lambda c: Vector((0.0, 0.0, -0.005)) if (abs(c.z - brow_z) < 0.015 and 0.008 < c.x < 0.055 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
+    make_key("browDownRight", lambda c: Vector((0.0, 0.0, -0.005)) if (abs(c.z - brow_z) < 0.015 and -0.055 < c.x < -0.008 and (c.y * forward_sign) > (abs(front_y) - 0.075)) else None)
+    make_key("eyeLookInLeft", lambda c: Vector((-0.002, 0.0, 0.0)) if (0.014 < c.x < 0.050 and abs(c.z - eye_z) < 0.012) else None)
+    make_key("eyeLookOutRight", lambda c: Vector((-0.002, 0.0, 0.0)) if (-0.050 < c.x < -0.014 and abs(c.z - eye_z) < 0.012) else None)
+    make_key("viseme_aa", lambda c: Vector((0.0, 0.0, -0.012)) if (max_z - 0.23 < c.z < mouth_z + 0.003 and abs(c.x) < 0.04) else None)
     make_key("viseme_oh", lambda c: Vector((-0.003 * (1 if c.x > 0 else -1), 0.003 * forward_sign, -0.006)) if (abs(c.z - mouth_z) < 0.016 and abs(c.x) < 0.036) else None)
-    make_key("viseme_ee", lambda c: Vector((0.004 * (1 if c.x > 0 else -1), 0.0, 0.002)) if (abs(c.z - mouth_z) < 0.012 and abs(c.x) > 0.012 and abs(c.x) < 0.042) else None)
-    make_key("viseme_sil", lambda c: Vector((0.0, 0.0, 0.0)) if False else None)
+    make_key("viseme_ee", lambda c: Vector((0.004 * (1 if c.x > 0 else -1), 0.0, 0.002)) if (abs(c.z - mouth_z) < 0.012 and 0.012 < abs(c.x) < 0.042) else None)
+    make_key("viseme_sil", lambda c: None)
 
     return [k.name for k in basemesh.data.shape_keys.key_blocks if k.name != "Basis"]
 
@@ -146,118 +194,143 @@ def find_bone(arm_obj: bpy.types.Object, candidates: tuple[str, ...]) -> str | N
     return None
 
 
-def add_medical_coat_collar_and_stethoscope(arm_obj: bpy.types.Object) -> None:
-    """Attach a crisp hospital white doctor coat overlay, pocket ID badge, and dark-navy stethoscope to chest bone cleanly."""
-    chest_name = find_bone(arm_obj, ("spine02", "spine_02", "spine.002", "chest", "upperchest", "spine2"))
-    # Clean stethoscope torus + chestpiece parented to armature chest bone
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.115, minor_radius=0.0085, location=(0.0, 0.02, 1.38))
+def add_stethoscope_and_badge(arm_obj: bpy.types.Object) -> None:
+    chest_name = find_bone(arm_obj, ("spine02", "spine03", "spine_02", "chest"))
+
+    # Draped clinical stethoscope collar (in chest space around neck)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.118, minor_radius=0.0085, location=(0.0, 0.012, 1.385))
     tube = bpy.context.active_object
     tube.name = "Doctor_Stethoscope_Tube"
-    tube.rotation_euler = Euler((math.radians(68), 0.0, 0.0), "XYZ")
-    tube.scale = (1.05, 1.18, 1.0)
-    steth_mat = bpy.data.materials.new("Mat_Stethoscope")
-    steth_mat.use_nodes = True
-    bsdf = steth_mat.node_tree.nodes.get("Principled BSDF")
-    if bsdf:
-        bsdf.inputs["Base Color"].default_value = (0.09, 0.23, 0.33, 1.0)
-        bsdf.inputs["Roughness"].default_value = 0.42
-    tube.data.materials.append(steth_mat)
+    tube.rotation_euler = Euler((math.radians(66), 0.0, 0.0), "XYZ")
+    tube.scale = (1.02, 1.24, 1.0)
+    tube.data.materials.append(make_pbr_material("Mat_Stethoscope", (0.09, 0.23, 0.34, 1.0), roughness=0.40, metallic=0.15))
 
-    # Medical ID badge on left coat lapel
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.11, -0.145, 1.28))
+    # Brushed steel diaphragm hanging on front lapel
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.021, depth=0.009, location=(0.075, -0.145, 1.255))
+    bell = bpy.context.active_object
+    bell.name = "Doctor_Stethoscope_Diaphragm"
+    bell.rotation_euler = Euler((math.radians(82), 0.0, math.radians(-10)), "XYZ")
+    bell.data.materials.append(make_pbr_material("Mat_Stethoscope_Steel", (0.76, 0.81, 0.86, 1.0), roughness=0.25, metallic=0.85))
+
+    # Hospital Research ID badge on left coat lapel
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.115, -0.142, 1.285))
     badge = bpy.context.active_object
     badge.name = "Doctor_Research_ID_Badge"
-    badge.scale = (0.055, 0.006, 0.036)
-    bmat = bpy.data.materials.new("Mat_ID_Badge")
-    bmat.use_nodes = True
-    bbsdf = bmat.node_tree.nodes.get("Principled BSDF")
-    if bbsdf:
-        bbsdf.inputs["Base Color"].default_value = (0.40, 0.71, 0.87, 1.0)
-        bbsdf.inputs["Roughness"].default_value = 0.35
-    badge.data.materials.append(bmat)
+    badge.scale = (0.052, 0.006, 0.034)
+    badge.data.materials.append(make_pbr_material("Mat_ID_Badge", (0.40, 0.71, 0.87, 1.0), roughness=0.35))
 
-    for obj in (tube, badge):
+    for obj in (tube, bell, badge):
         bpy.ops.object.select_all(action="DESELECT")
         obj.select_set(True)
         bpy.context.view_layer.objects.active = arm_obj
         if chest_name:
+            # Parent preserving world transform cleanly via matrix_parent_inverse
+            pbone = arm_obj.pose.bones[chest_name]
             obj.parent = arm_obj
             obj.parent_type = "BONE"
             obj.parent_bone = chest_name
+            bone_world = arm_obj.matrix_world @ pbone.matrix
+            obj.matrix_parent_inverse = bone_world.inverted()
 
 
-def create_seated_animation_clips(arm_obj: bpy.types.Object) -> list[dict[str, object]]:
-    """Author 15 deterministic seated clinical consultation skeletal animation clips + bake to NLA tracks."""
+def world_rot_bone_euler(arm_obj: bpy.types.Object, pb: bpy.types.PoseBone, world_rx: float, world_ry: float, world_rz: float) -> Euler:
+    """Convert desired world-space XYZ delta angles (degrees) into the bone's local pose rotation_euler."""
+    desired_world = Euler((math.radians(world_rx), math.radians(world_ry), math.radians(world_rz)), "XYZ").to_matrix()
+    bone_rest_3 = pb.bone.matrix_local.to_3x3()
+    local_3 = bone_rest_3.inverted() @ desired_world @ bone_rest_3
+    return local_3.to_euler("XYZ")
+
+
+def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[str, object]], dict[str, list[float]]]:
+    """Author 15 deterministic seated clinical consultation skeletal animations in exact local bone coordinates."""
     bpy.context.view_layer.objects.active = arm_obj
     bpy.ops.object.mode_set(mode="POSE")
 
     bmap = {
-        "hips": find_bone(arm_obj, ("hips", "pelvis", "root")),
-        "spine": find_bone(arm_obj, ("spine01", "spine_01", "spine.001", "spine")),
-        "chest": find_bone(arm_obj, ("spine02", "spine_02", "spine.002", "chest", "spine03")),
-        "neck": find_bone(arm_obj, ("neck01", "neck_01", "neck")),
+        "root": find_bone(arm_obj, ("root", "hips", "pelvis")),
+        "spine": find_bone(arm_obj, ("spine01", "spine02", "spine")),
+        "chest": find_bone(arm_obj, ("spine03", "spine04", "chest")),
+        "neck": find_bone(arm_obj, ("neck01", "neck02", "neck")),
         "head": find_bone(arm_obj, ("head",)),
-        "thigh_l": find_bone(arm_obj, ("thigh_l", "upperleg01.l", "thigh.l", "upleg_l")),
-        "thigh_r": find_bone(arm_obj, ("thigh_r", "upperleg01.r", "thigh.r", "upleg_r")),
-        "calf_l": find_bone(arm_obj, ("calf_l", "lowerleg01.l", "shin.l", "lowerleg_l")),
-        "calf_r": find_bone(arm_obj, ("calf_r", "lowerleg01.r", "shin.r", "lowerleg_r")),
-        "uarm_l": find_bone(arm_obj, ("upperarm_l", "upperarm01.l", "upper_arm.l")),
-        "uarm_r": find_bone(arm_obj, ("upperarm_r", "upperarm01.r", "upper_arm.r")),
-        "farm_l": find_bone(arm_obj, ("lowerarm_l", "lowerarm01.l", "forearm.l")),
-        "farm_r": find_bone(arm_obj, ("lowerarm_r", "lowerarm01.r", "forearm.r")),
-        "hand_l": find_bone(arm_obj, ("hand_l", "wrist.l", "hand.l")),
-        "hand_r": find_bone(arm_obj, ("hand_r", "wrist.r", "hand.r")),
+        "thigh_l": find_bone(arm_obj, ("upperleg01.l", "thigh.l", "thigh_l")),
+        "thigh_r": find_bone(arm_obj, ("upperleg01.r", "thigh.r", "thigh_r")),
+        "calf_l": find_bone(arm_obj, ("lowerleg01.l", "shin.l", "calf_l")),
+        "calf_r": find_bone(arm_obj, ("lowerleg01.r", "shin.r", "calf_r")),
+        "uarm_l": find_bone(arm_obj, ("upperarm01.l", "upperarm_l")),
+        "uarm_r": find_bone(arm_obj, ("upperarm01.r", "upperarm_r")),
+        "farm_l": find_bone(arm_obj, ("lowerarm01.l", "lowerarm_l")),
+        "farm_r": find_bone(arm_obj, ("lowerarm01.r", "lowerarm_r")),
+        "hand_l": find_bone(arm_obj, ("wrist.l", "hand.l", "hand_l")),
+        "hand_r": find_bone(arm_obj, ("wrist.r", "hand.r", "hand_r")),
     }
 
-    def set_rot(bname: str | None, rx: float, ry: float, rz: float, frame: int) -> None:
+    def set_world_rot(bname: str | None, rx: float, ry: float, rz: float, frame: int) -> None:
         if not bname or bname not in arm_obj.pose.bones:
             return
         pb = arm_obj.pose.bones[bname]
         pb.rotation_mode = "XYZ"
-        pb.rotation_euler = Euler((math.radians(rx), math.radians(ry), math.radians(rz)), "XYZ")
+        pb.rotation_euler = world_rot_bone_euler(arm_obj, pb, rx, ry, rz)
         pb.keyframe_insert(data_path="rotation_euler", frame=frame)
 
-    def apply_base_seated(frame: int, chest_pitch=0.0, head_pitch=0.0, head_yaw=0.0, l_arm=(42, 0, -18), r_arm=(42, 0, 18), l_fore=(-62, 0, 14), r_fore=(-62, 0, -14)) -> None:
+    def apply_base_seated(
+        frame: int,
+        chest_pitch: float = 0.0,
+        head_pitch: float = 0.0,
+        head_yaw: float = 0.0,
+        l_arm: tuple[float, float, float] = (-28.0, 0.0, -8.0),
+        r_arm: tuple[float, float, float] = (-28.0, 0.0, 8.0),
+        l_fore: tuple[float, float, float] = (-56.0, 0.0, 14.0),
+        r_fore: tuple[float, float, float] = (-56.0, 0.0, -14.0),
+    ) -> None:
+        # In world space (+X = character left, -Y = forward face direction, +Z = up):
+        # Negative X rotation tilts -Z bone tail forward toward -Y!
         for pb in arm_obj.pose.bones:
             pb.rotation_mode = "XYZ"
             pb.rotation_euler = Euler((0.0, 0.0, 0.0), "XYZ")
-        # Drop pelvis smoothly into chair height (~0.45m off floor)
-        if bmap["hips"]:
-            hb = arm_obj.pose.bones[bmap["hips"]]
-            hb.location = Vector((0.0, 0.0, -0.44))
-            hb.keyframe_insert(data_path="location", frame=frame)
-            set_rot(bmap["hips"], 0.0, 0.0, 0.0, frame)
-        set_rot(bmap["thigh_l"], -82.0, 0.0, 4.0, frame)
-        set_rot(bmap["thigh_r"], -82.0, 0.0, -4.0, frame)
-        set_rot(bmap["calf_l"], 84.0, 0.0, 0.0, frame)
-        set_rot(bmap["calf_r"], 84.0, 0.0, 0.0, frame)
-        set_rot(bmap["spine"], 2.0, 0.0, 0.0, frame)
-        set_rot(bmap["chest"], chest_pitch, 0.0, 0.0, frame)
-        set_rot(bmap["neck"], 2.0, 0.0, 0.0, frame)
-        set_rot(bmap["head"], head_pitch, head_yaw, 0.0, frame)
-        set_rot(bmap["uarm_l"], *l_arm, frame)
-        set_rot(bmap["uarm_r"], *r_arm, frame)
-        set_rot(bmap["farm_l"], *l_fore, frame)
-        set_rot(bmap["farm_r"], *r_fore, frame)
-        set_rot(bmap["hand_l"], 0.0, 0.0, 0.0, frame)
-        set_rot(bmap["hand_r"], 0.0, 0.0, 0.0, frame)
+            pb.location = Vector((0.0, 0.0, 0.0))
+
+        if bmap["root"]:
+            rb = arm_obj.pose.bones[bmap["root"]]
+            rb.location = Vector((0.0, 0.0, -0.41))
+            rb.keyframe_insert(data_path="location", frame=frame)
+            set_world_rot(bmap["root"], 0.0, 0.0, 0.0, frame)
+
+        # Thighs horizontal forward (-88 deg around X); calves straight down (+88 deg relative back to vertical)
+        set_world_rot(bmap["thigh_l"], -88.0, 0.0, 4.0, frame)
+        set_world_rot(bmap["thigh_r"], -88.0, 0.0, -4.0, frame)
+        set_world_rot(bmap["calf_l"], 86.0, 0.0, 0.0, frame)
+        set_world_rot(bmap["calf_r"], 86.0, 0.0, 0.0, frame)
+
+        # Upright seated torso & calm clinician posture
+        set_world_rot(bmap["spine"], -2.0, 0.0, 0.0, frame)
+        set_world_rot(bmap["chest"], -chest_pitch, 0.0, 0.0, frame)
+        set_world_rot(bmap["neck"], -1.5, 0.0, 0.0, frame)
+        set_world_rot(bmap["head"], -head_pitch, 0.0, head_yaw, frame)
+
+        # Arms forward resting smoothly above consultation desk (~0.78m height)
+        set_world_rot(bmap["uarm_l"], *l_arm, frame)
+        set_world_rot(bmap["uarm_r"], *r_arm, frame)
+        set_world_rot(bmap["farm_l"], *l_fore, frame)
+        set_world_rot(bmap["farm_r"], *r_fore, frame)
+        set_world_rot(bmap["hand_l"], 0.0, 0.0, 0.0, frame)
+        set_world_rot(bmap["hand_r"], 0.0, 0.0, 0.0, frame)
 
     specs = [
         ("IDLE_SEATED", 60, lambda f: apply_base_seated(f, chest_pitch=2.0 * math.sin(f * math.pi / 30.0), head_pitch=1.5 * math.sin(f * math.pi / 30.0))),
-        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=5.0 * math.sin(f * math.pi / 45.0), r_arm=(32.0, -10.0, 30.0), r_fore=(-85.0 + 18.0 * math.sin(f * math.pi / 22.5), 0.0, -12.0))),
-        ("LISTENING", 48, lambda f: apply_base_seated(f, chest_pitch=4.0, head_pitch=3.0 + 3.5 * math.sin(f * math.pi / 24.0), head_yaw=-3.0)),
+        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=5.0 * math.sin(f * math.pi / 45.0), r_arm=(-34.0, 0.0, 18.0), r_fore=(-76.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, -14.0))),
+        ("LISTENING", 48, lambda f: apply_base_seated(f, chest_pitch=4.0, head_pitch=3.0 + 3.0 * math.sin(f * math.pi / 24.0), head_yaw=-4.0)),
         ("ATTENTIVE_NOD", 30, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=8.0 * math.sin(f * math.pi / 15.0))),
-        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=14.0, head_yaw=10.0, r_arm=(38.0, 0.0, 12.0), r_fore=(-76.0, 0.0, -18.0 + 7.0 * math.sin(f * math.pi / 8.0)), l_arm=(46.0, 0.0, -16.0), l_fore=(-66.0, 0.0, 14.0))),
-        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=16.0, head_yaw=8.0, l_arm=(40.0, 0.0, -14.0), l_fore=(-72.0, 0.0, 12.0))),
-        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=10.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(35.0, 0.0, 14.0), r_fore=(-78.0, 0.0, -10.0))),
-        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(36.0, -6.0, 22.0), r_fore=(-78.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, -10.0))),
-        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(36.0, 6.0, -24.0), r_arm=(36.0, -6.0, 24.0), l_fore=(-76.0 + 10.0 * math.sin(f * math.pi / 16.0), 0.0, 16.0), r_fore=(-76.0 - 10.0 * math.sin(f * math.pi / 16.0), 0.0, -16.0))),
-        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(35.0, 0.0, 20.0), r_fore=(-76.0, 0.0, -12.0))),
-        ("WAITING_FOR_CONFIRMATION", 48, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=6.0, head_yaw=5.0, l_arm=(42.0, 0.0, -16.0), l_fore=(-66.0, 0.0, 14.0), r_arm=(42.0, 0.0, 16.0), r_fore=(-66.0, 0.0, -14.0))),
+        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=14.0, head_yaw=10.0, r_arm=(-36.0, 0.0, 10.0), r_fore=(-68.0, 0.0, -18.0 + 7.0 * math.sin(f * math.pi / 8.0)))),
+        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=15.0, head_yaw=8.0, l_arm=(-34.0, 0.0, -12.0), l_fore=(-68.0, 0.0, 14.0))),
+        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=9.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-32.0, 0.0, 12.0), r_fore=(-70.0, 0.0, -10.0))),
+        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-34.0, 0.0, 16.0), r_fore=(-72.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, -12.0))),
+        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-34.0, 0.0, -16.0), r_arm=(-34.0, 0.0, 16.0), l_fore=(-70.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, 14.0), r_fore=(-70.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, -14.0))),
+        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-33.0, 0.0, 15.0), r_fore=(-70.0, 0.0, -12.0))),
+        ("WAITING_FOR_CONFIRMATION", 48, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=6.0, head_yaw=5.0)),
         ("ACKNOWLEDGING", 32, lambda f: apply_base_seated(f, chest_pitch=3.5, head_pitch=9.0 * math.sin(f * math.pi / 16.0))),
-        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(38.0, 0.0, -18.0), r_arm=(38.0, 0.0, 18.0), l_fore=(-74.0, 0.0, 18.0), r_fore=(-74.0, 0.0, -18.0))),
-        ("SESSION_COMPLETE", 48, lambda f: apply_base_seated(f, chest_pitch=-1.0, head_pitch=5.0 * math.sin(f * math.pi / 24.0), l_arm=(40.0, 0.0, -20.0), r_arm=(40.0, 0.0, 20.0))),
-        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(32.0, -8.0, 28.0), r_fore=(-84.0 + 16.0 * math.sin(f * math.pi / 22.5), 0.0, -14.0))),
+        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-32.0, 0.0, -14.0), r_arm=(-32.0, 0.0, 14.0), l_fore=(-66.0, 0.0, 16.0), r_fore=(-66.0, 0.0, -16.0))),
+        ("SESSION_COMPLETE", 48, lambda f: apply_base_seated(f, chest_pitch=-1.0, head_pitch=5.0 * math.sin(f * math.pi / 24.0))),
+        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-34.0, 0.0, 18.0), r_fore=(-78.0 + 14.0 * math.sin(f * math.pi / 22.5), 0.0, -14.0))),
     ]
 
     if not arm_obj.animation_data:
@@ -276,13 +349,26 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> list[dict[str, o
         strip.action_frame_end = length
         clip_meta.append({"name": clip_name, "frames": length, "duration_seconds": round(length / 30.0, 2)})
 
+    # Leave IDLE_SEATED frame 1 applied & inspect world pose joints
+    arm_obj.animation_data.action = bpy.data.actions["IDLE_SEATED"]
+    bpy.context.scene.frame_set(1)
+    bpy.context.view_layer.update()
+
+    pose_check: dict[str, list[float]] = {}
+    for k in ("root", "head", "thigh_l", "calf_l", "uarm_l", "farm_l", "hand_l"):
+        bn = bmap.get(k)
+        if bn and bn in arm_obj.pose.bones:
+            pos = arm_obj.matrix_world @ arm_obj.pose.bones[bn].head
+            pose_check[k] = [round(pos.x, 3), round(pos.y, 3), round(pos.z, 3)]
+
     bpy.ops.object.mode_set(mode="OBJECT")
-    return clip_meta
+    return clip_meta, pose_check
 
 
 def main() -> None:
     clear_scene()
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
+    from bl_ext.user_default.mpfb.services.targetservice import TargetService
 
     basemesh = HumanService.create_human(
         mask_helpers=True,
@@ -290,51 +376,66 @@ def main() -> None:
         extra_vertex_groups=False,
         feet_on_ground=True,
         scale=0.1,
-        macro_detail_dict={"gender": 0.9, "age": 0.58, "muscle": 0.45, "weight": 0.48, "height": 0.55, "proportions": 0.5, "race": {"african": 0.15, "asian": 0.35, "caucasian": 0.50}},
+        macro_detail_dict={
+            "gender": 0.92,
+            "age": 0.56,
+            "muscle": 0.48,
+            "weight": 0.46,
+            "height": 0.56,
+            "proportions": 0.50,
+            "race": {"african": 0.15, "asian": 0.35, "caucasian": 0.50},
+        },
     )
     basemesh.name = "SympAkin_Doctor_Body"
-
-    # Load realistic CC0 body parts & clinical attire
-    loaded_assets = []
-    for atype, subdir, tokens in [
-        ("Eyes", "eyes", ("high-poly", "low-poly", "eye")),
-        ("Eyebrows", "eyebrows", ("eyebrow002", "eyebrow")),
-        ("Eyelashes", "eyelashes", ("eyelashes01", "eyelashes")),
-        ("Hair", "hair", ("short", "male", "hair")),
-        ("Clothes", "clothes", ("shirt",)),
-        ("Clothes", "clothes", ("pant", "slack", "trouser")),
-        ("Clothes", "clothes", ("suit", "blazer", "coat", "jacket")),
-        ("Clothes", "clothes", ("shoe",)),
-    ]:
-        p = find_first_asset(subdir, tokens)
-        if p:
-            obj = HumanService.add_mhclo_asset(str(p), basemesh, asset_type=atype, subdiv_levels=0, set_up_rigging=False)
-            loaded_assets.append(obj)
-
-    skin_mat = find_first_asset("skins", ("middleage_caucasian_male", "young_caucasian_male", "skin"))
-    if skin_mat:
-        try:
-            HumanService.set_character_skin(str(skin_mat), basemesh)
-        except Exception as exc:
-            print("WARN set_character_skin:", exc)
-
-    clothes_objs = [o for o in loaded_assets if o and any(k in o.name.lower() for k in ("suit", "coat", "blazer", "jacket", "shirt", "pant", "trouser", "shoe"))]
-    style_clothing_materials(clothes_objs)
-
-    morph_names = add_facial_shape_keys(basemesh)
+    TargetService.bake_targets(basemesh)
 
     rig_name = find_rig_name()
     arm_obj = HumanService.add_builtin_rig(basemesh, rig_name, import_weights=True)
-    for o in loaded_assets:
-        if o:
-            o.parent = arm_obj
-    add_medical_coat_collar_and_stethoscope(arm_obj)
-    clips = create_seated_animation_clips(arm_obj)
 
-    # Rotate doctor +Y -> +Z if MakeHuman defaults -Y forward (check nose facing)
+    loaded_objs: list[bpy.types.Object] = []
+    clothes_objs: list[bpy.types.Object] = []
+    asset_plan = [
+        ("Eyes", "eyes", ("high-poly.mhclo", "low-poly.mhclo"), True),
+        ("Eyebrows", "eyebrows", ("eyebrow002.mhclo", "eyebrow001.mhclo"), True),
+        ("Eyelashes", "eyelashes", ("eyelashes01.mhclo",), True),
+        ("Hair", "hair", ("short02.mhclo", "short01.mhclo", "short03.mhclo"), True),
+        ("Clothes", "clothes", ("male_elegantsuit01.mhclo", "toigo_male_suit_tie_and_jacket.mhclo", "male_worksuit01.mhclo"), False),
+        ("Clothes", "clothes", ("shoes03.mhclo", "shoes01.mhclo"), True),
+    ]
+    for atype, subdir, tokens, is_hair_eye in asset_plan:
+        p = find_asset_file(subdir, tokens, exts=(".mhclo",))
+        if p:
+            obj = HumanService.add_mhclo_asset(
+                str(p),
+                basemesh,
+                asset_type=atype,
+                subdiv_levels=0,
+                set_up_rigging=True,
+                interpolate_weights=True,
+            )
+            if obj:
+                loaded_objs.append(obj)
+                if not is_hair_eye:
+                    clothes_objs.append(obj)
+                print(f"Loaded {atype}: {p.name} -> {obj.name}")
+
+    skin_mat = find_asset_file("skins", ("middleage_caucasian_male.mhmat", "young_caucasian_male.mhmat"), exts=(".mhmat",))
+    if skin_mat:
+        try:
+            HumanService.set_character_skin(str(skin_mat), basemesh, skin_type="GAMEENGINE", material_instances=False)
+            print("Applied skin:", skin_mat.name)
+        except Exception as exc:
+            print("WARN set_character_skin:", exc)
+
+    style_clothing_materials(clothes_objs)
+    style_hair_eyebrows_eyes(loaded_objs)
+
+    morph_names = add_facial_shape_keys(basemesh)
+    add_stethoscope_and_badge(arm_obj)
+    clips, pose_check = create_seated_animation_clips(arm_obj)
+
     bpy.context.scene.render.fps = 30
 
-    # Export Primary + LOD1 + LOD2
     def export_glb(path: Path) -> int:
         bpy.ops.export_scene.gltf(
             filepath=str(path),
@@ -351,7 +452,6 @@ def main() -> None:
 
     primary_bytes = export_glb(OUT_DIR / "doctor_primary.glb")
 
-    # Apply decimate ratios cleanly for LOD1 & LOD2 while preserving skins + morphs where supported
     for lod_name, ratio in (("doctor_lod1.glb", 0.60), ("doctor_lod2.glb", 0.35)):
         for obj in bpy.context.scene.objects:
             if obj.type == "MESH" and len(obj.data.polygons) > 300:
@@ -361,13 +461,15 @@ def main() -> None:
 
     mesh_stats = [
         {"name": o.name, "vertices": len(o.data.vertices), "polygons": len(o.data.polygons)}
-        for o in bpy.context.scene.objects if o.type == "MESH"
+        for o in bpy.context.scene.objects
+        if o.type == "MESH"
     ]
     report = {
         "rig_name": rig_name,
         "bone_count": len(arm_obj.data.bones),
         "morph_targets": morph_names,
         "animation_clips": clips,
+        "seated_pose_world_check": pose_check,
         "meshes": mesh_stats,
         "total_polygons_primary": sum(m["polygons"] for m in mesh_stats),
         "primary_glb_bytes": primary_bytes,

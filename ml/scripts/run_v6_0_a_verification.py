@@ -199,7 +199,7 @@ def main() -> None:
 
         # Run Playwright E2E + 18 screenshots + WebM video
         pw_res = subprocess.run(
-            ["npx.cmd", "playwright", "test", "--reporter=json"],
+            ["npx.cmd", "playwright", "test"],
             cwd=str(FE), env={**os.environ, "SYMPAKIN_E2E_URL": "http://127.0.0.1:5173"},
             capture_output=True, text=True, timeout=300,
         )

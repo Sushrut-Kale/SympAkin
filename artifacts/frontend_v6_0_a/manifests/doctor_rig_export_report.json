@@ -1,0 +1,132 @@
+{
+  "rig_name": "default",
+  "bone_count": 163,
+  "morph_targets": [
+    "$md-$as-$fe-$yn",
+    "$md-$as-$ma-$yn",
+    "$md-$as-$ma-old",
+    "$md-$ca-$fe-$yn",
+    "$md-$ca-$ma-$yn",
+    "$md-$ca-$ma-old",
+    "$md-$af-$fe-$yn",
+    "$md-$af-$ma-$yn",
+    "$md-$af-$ma-old",
+    "$md-universal-$fe-$yn-$av$mu-$av$wg",
+    "$md-universal-$fe-old-$av$mu-$av$wg",
+    "$md-universal-$ma-$yn-min$mu-$av$wg",
+    "$md-universal-$ma-$yn-$av$mu-min$wg",
+    "$md-universal-$ma-$yn-$av$mu-$av$wg",
+    "$md-universal-$ma-old-min$mu-$av$wg",
+    "$md-universal-$ma-old-$av$mu-$av$wg",
+    "$md-$ma-$yn-$av$mu-$av$wg-max$hg",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "jawOpen",
+    "mouthSmile",
+    "browInnerUp",
+    "browDownLeft",
+    "browDownRight",
+    "eyeLookInLeft",
+    "eyeLookOutRight",
+    "viseme_aa",
+    "viseme_oh",
+    "viseme_ee",
+    "viseme_sil"
+  ],
+  "animation_clips": [
+    {
+      "name": "IDLE_SEATED",
+      "frames": 60,
+      "duration_seconds": 2.0
+    },
+    {
+      "name": "GREETING",
+      "frames": 45,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "LISTENING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ATTENTIVE_NOD",
+      "frames": 30,
+      "duration_seconds": 1.0
+    },
+    {
+      "name": "NOTE_TAKING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "TABLET_READING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "PROCESSING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ASKING_QUESTION",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "EXPLAINING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "CLARIFYING",
+      "frames": 45,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "WAITING_FOR_CONFIRMATION",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ACKNOWLEDGING",
+      "frames": 32,
+      "duration_seconds": 1.07
+    },
+    {
+      "name": "CONCERNED",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "SESSION_COMPLETE",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "FAREWELL",
+      "frames": 45,
+      "duration_seconds": 1.5
+    }
+  ],
+  "meshes": [
+    {
+      "name": "SympAkin_Doctor_Body",
+      "vertices": 19158,
+      "polygons": 18486
+    },
+    {
+      "name": "Doctor_Stethoscope_Tube",
+      "vertices": 576,
+      "polygons": 576
+    },
+    {
+      "name": "Doctor_Research_ID_Badge",
+      "vertices": 8,
+      "polygons": 6
+    }
+  ],
+  "total_polygons_primary": 19068,
+  "primary_glb_bytes": 10193740
+}
