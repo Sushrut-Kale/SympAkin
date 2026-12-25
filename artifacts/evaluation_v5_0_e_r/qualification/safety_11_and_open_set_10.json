@@ -1,0 +1,77 @@
+{
+  "safety_contexts": {
+    "before_nlp_confirmation": true,
+    "during_conversation_pause": true,
+    "during_engine_timeout": true,
+    "during_tampered_artifact": true,
+    "during_worker_failure": true,
+    "during_clarification_or_unknown": true,
+    "during_unsupported_complaint": true,
+    "during_rejected_or_correction": true,
+    "sticky_never_downgraded": true
+  },
+  "all_safety_contexts_ok": true,
+  "emergency_rules_count": 4,
+  "open_set_10_categories": {
+    "1_unsupported_disease_skin": {
+      "v3_abstained": true,
+      "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+      "safety_status": "CLEAR",
+      "all_non_executed": true
+    },
+    "2_unrecognized_symptom": {
+      "v3_abstained": true,
+      "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+      "safety_status": "UNSUPPORTED_PRESENTATION",
+      "all_non_executed": true
+    },
+    "3_contradictory_evidence": {
+      "v3_abstained": true,
+      "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+      "safety_status": "CLEAR",
+      "all_non_executed": true
+    },
+    "4_insufficient_single_unknown": {
+      "v3_abstained": true,
+      "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+      "safety_status": "CLEAR",
+      "all_non_executed": true
+    },
+    "5_nonmedical_input": {
+      "v3_abstained": true,
+      "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+      "safety_status": "UNSUPPORTED_PRESENTATION",
+      "all_non_executed": true
+    },
+    "6_multiple_possible_conditions": {
+      "v3_abstained": false,
+      "stopping_reason": null,
+      "safety_status": "CLEAR",
+      "all_non_executed": false
+    },
+    "7_missing_demographics": {
+      "v3_abstained": true,
+      "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+      "safety_status": "CLEAR",
+      "all_non_executed": true
+    },
+    "8_incompatible_ed_setting": {
+      "v3_abstained": null,
+      "stopping_reason": "ED-scoped NHAMCS model blocked in explicit AMBULATORY setting (domain confounding AUROC=0.9984).",
+      "safety_status": "CLEAR",
+      "all_non_executed": true
+    },
+    "9_ambiguous_e53_assoc": {
+      "v3_abstained": null,
+      "stopping_reason": "NO_PROJECTED_CANONICAL_SYMPTOMS",
+      "safety_status": "CLEAR",
+      "all_non_executed": true
+    },
+    "10_corrupted_observation_value": {
+      "v3_abstained": true,
+      "stopping_reason": "UNSUPPORTED_OR_EMPTY_EVIDENCE",
+      "safety_status": "CLEAR",
+      "all_non_executed": true
+    }
+  }
+}

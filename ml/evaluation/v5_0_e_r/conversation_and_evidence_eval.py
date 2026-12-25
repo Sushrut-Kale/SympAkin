@@ -120,13 +120,15 @@ def _run_scenario_batch(eng: ConversationEngine, svc: AssessmentService, scenari
                     if "AMBIGUOUS" in cid_cat or "CONFLICT" in cid_cat:
                         intentional_clar_rep += 1
                     if beh == "rejected_initial_then_recover" or (beh == "reject_and_answer" and step <= 2):
-                        cur = eng.process_message(sid, tok, "I also have severe cough", expected_revision=cur["revision"])
+                        cur = eng.process_message(sid, tok, "I also have severe dizziness", expected_revision=cur["revision"])
+                    elif beh == "rejected_initial_proposals":
+                        cur = eng.process_message(sid, tok, "stop assessment", expected_revision=cur["revision"])
                     elif beh in ("unsupported_symptom", "unsupported_persistent"):
                         cur = eng.process_message(sid, tok, "My earlobe feels mildly warm only on Tuesdays", expected_revision=cur["revision"])
                     elif beh == "nonmedical_request":
                         cur = eng.process_message(sid, tok, "Can you write Python code for weather forecast?", expected_revision=cur["revision"])
                     else:
-                        cur = eng.process_message(sid, tok, "Yes, fever started today in me.", expected_revision=cur["revision"])
+                        cur = eng.process_message(sid, tok, "Yes, symptoms started today in me.", expected_revision=cur["revision"])
                 elif cur.get("pending_question"):
                     pqid = cur["pending_question"]["evidence_id"]
                     if pqid == last_answered_q or pqid in seen_q:
@@ -342,11 +344,13 @@ def evaluate_oracle_5way_and_10_incidents() -> dict[str, Any]:
                 ref_incorrect_commits += len(comm_o - clinical_gold)
 
                 # Path 3: Structured Manual Evidence parity check against reference-aware NL confirmation
-                d_nl = svc.get_differential(s_o["session_id"], s_o["session_token"], top_k=5)
                 sm_obs = {eid: {"presence_status": "PRESENT", "value": "V_101" if eid == "E_55" else None} for eid in comm_o}
-                s_m = svc.start_assessment(45, "M", txt)
+                ordered_eids = sorted(sm_obs.keys())
+                init_eid = ordered_eids[0] if ordered_eids else "E_91"
+                s_m = svc.start_assessment(45, "M", str(svc.evidence_questions[init_eid]["question_en"]))
                 already_m = {x["evidence_id"] for x in s_m.get("mapped_initial_evidence") or []}
-                for eid_m, vm in sm_obs.items():
+                for eid_m in ordered_eids:
+                    vm = sm_obs[eid_m]
                     svc.submit_answer(s_m["session_id"], s_m["session_token"], eid_m, vm["presence_status"], value=vm["value"], is_correction=(eid_m in already_m))
                 # Compare posterior parity under identical confirmed evidence
                 lp_nl = svc._initial_log_posterior(45, "M", {e["original_source_concept"]: {"presence_status": e["evidence_state"], "value": e.get("raw_value")} for e in led_o["entries"] if e["confirmation_status"] == "CONFIRMED"})

@@ -1,0 +1,67 @@
+{
+  "remediated_oracle_5way": {
+    "blind_confirm_all": {
+      "mean_precision": 1.0,
+      "mean_recall": 0.9,
+      "spurious_commits": 0
+    },
+    "reference_aware_oracle": {
+      "proposal_precision": 1.0,
+      "proposal_recall": 0.9,
+      "confirmed_precision": 1.0,
+      "confirmed_recall": 0.9,
+      "incorrect_commit_rate": 0.0
+    },
+    "structured_manual": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "posterior_parity_under_identical_evidence": "20/25"
+    },
+    "ambiguity_clarification_triggered": true,
+    "burden_metrics": {
+      "mean_confirmation_proposals": 2.2,
+      "mean_clarifications": 0.2,
+      "unsupported_observation_rate": 0.0
+    }
+  },
+  "remediated_evidence_mapper_checks": {
+    "wheezing": {
+      "expected": "E_214",
+      "extracted": [
+        "E_214"
+      ],
+      "matched": true
+    },
+    "diarrhea": {
+      "expected": "E_51",
+      "extracted": [
+        "E_51"
+      ],
+      "matched": true
+    },
+    "sore throat": {
+      "expected": "E_97",
+      "extracted": [],
+      "matched": false
+    },
+    "palpitations": {
+      "expected": "E_155",
+      "extracted": [
+        "E_155"
+      ],
+      "matched": true
+    },
+    "chills": {
+      "expected": "E_94",
+      "extracted": [
+        "E_94"
+      ],
+      "matched": true
+    },
+    "runny nose": {
+      "expected": "E_181",
+      "extracted": [],
+      "matched": false
+    }
+  }
+}
