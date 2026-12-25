@@ -69,6 +69,38 @@ def test_p0_negation_scope_and_experiencer_challenge_suite() -> None:
     assert by_eid == {"E_91": "PRESENT", "E_201": "ABSENT", "E_53": "PRESENT"}
 
 
+def test_p0_confirmation_bypass_rejected_everywhere(tmp_path: Path) -> None:
+    from backend.app.core.exceptions import ValidationInputError
+    cfg = replace(load_settings(), session_db_path=tmp_path / "bypass.db", nlp_license_profile="unrestricted", nlp_auto_spawn_worker=False)
+    app = create_app(cfg)
+    with TestClient(app) as client:
+        # API rejects confirmation_mode override and extra hidden fields with HTTP 422
+        r_bad = client.post("/api/v1/assessment/start-nl", json={
+            "age": 30, "sex": "F",
+            "chief_complaint_text": "I have fever",
+            "confirmation_mode": "auto_commit_legacy",
+        })
+        assert r_bad.status_code == 422
+
+        s = client.post("/api/v1/assessment/start-nl", json={
+            "age": 30, "sex": "F",
+            "chief_complaint_text": "I have fever",
+        }).json()
+        r_bad2 = client.post(
+            f"/api/v1/assessment/{s['session_id']}/answer-nl",
+            headers={"X-Session-Token": s["session_token"]},
+            json={"user_text": "cough", "confirmation_mode": "auto_commit_legacy"},
+        )
+        assert r_bad2.status_code == 422
+
+    svc = AssessmentService(cfg)
+    with pytest.raises(ValidationInputError):
+        svc.start_assessment_nl(30, "F", "fever", confirmation_mode="auto_commit_legacy")
+    s_ok = svc.start_assessment_nl(30, "F", "fever")
+    with pytest.raises(ValidationInputError):
+        svc.submit_answer_nl(s_ok["session_id"], s_ok["session_token"], "cough", confirmation_mode="auto_commit_legacy")
+
+
 def test_p0_confirmation_first_policy_c_and_safety_independence(tmp_path: Path) -> None:
     cfg = replace(load_settings(), session_db_path=tmp_path / "er_polc.db", nlp_license_profile="unrestricted", nlp_auto_spawn_worker=False)
     app = create_app(cfg)

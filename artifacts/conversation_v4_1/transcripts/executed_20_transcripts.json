@@ -1,0 +1,470 @@
+[
+  {
+    "transcript_id": "01_straightforward",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have a fever.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "02_multi_symptom",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have a fever, dry cough, and nausea.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\n- You have nausea.\nIs this correct?\n\nNote: 'dry cough' was recognized and recorded as an unsupported observation outside the 49-condition Bayes"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?"
+      },
+      {
+        "command": "/summary",
+        "confirmed_present_count": 2
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete.\n\nNote: 'dry cough' was recognized and recorded as an unsu"
+      }
+    ]
+  },
+  {
+    "transcript_id": "03_negated",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "fever without cough, headache present",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\n- You do NOT have cough.\n- You have headache.\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "04_ambiguous_dizziness",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I feel dizzy.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have dizzy.\nIs this correct?"
+      },
+      {
+        "user": "Other / Not sure",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have dizzy.\nIs this correct?"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "05_anatomical_localization",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have abdominal pain.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have abdominal pain.\n- You have abdominal pain (belly).\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "06_duration_correction",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "Headache for two days.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have Headache.\nIs this correct?"
+      },
+      {
+        "user": "I meant two weeks, not two days.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "Please tell me your main symptoms or reason for seeking medical information today."
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "07_severity_correction",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "Severe headache.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have Severe headache.\nIs this correct?"
+      },
+      {
+        "user": "Actually it is mild, not severe.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "Noted updated details ({'severity': 'mild'}) for 'Severe headache'; please confirm below."
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "08_additional_during_answer",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have a fever.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "No, but I have diarrhea.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- Regarding \"What color is the rash?\" -> ABSENT.\n- You have diarrhea.\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "Are you experiencing pain anywhere related to why you are seeking care?"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "09_family_history",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "My mother has asthma, and I have a cough.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have cough.\nIs this correct?\n\nNote: 'asthma' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (no"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "How would you describe what the pain feels like (for example sharp, burning, heavy, or cramping)? (Options include: NA, heartbreaking, haunting, tedious, sensitive, a knife stroke)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete.\n\nNote: 'asthma' was recognized and recorded as an unsuppo"
+      }
+    ]
+  },
+  {
+    "transcript_id": "10_historical_symptom",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I had a bad cough last week, but it went away completely.",
+        "state": "AWAITING_INITIAL_COMPLAINT",
+        "assistant": "Please tell me your main symptoms or reason for seeking medical information today.\n\nNote: 'completely, cough' was recognized and recorded as an unsupported observation outside the "
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete.\n\nNote: 'completely, cough' was recognized and recorded as"
+      }
+    ]
+  },
+  {
+    "transcript_id": "11_uncertain_symptom",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "Maybe a mild fever, I am not sure.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- mild fever is currently uncertain.\nIs this correct?"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "12_contradictory_evidence",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have a fever.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "No fever.",
+        "state": "RESOLVING_CONTRADICTION",
+        "assistant": "Earlier this was recorded as present, and now you mention absent. Has this changed since earlier, or should I update the record?"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "13_question_explanation",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have headache.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have headache.\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "Why are you asking this?",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "Reason for asking: Maximizes expected Shannon entropy reduction (EIG=0.7615 bits) over 32 plausible pathologies."
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "14_skipped_question",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have headache.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have headache.\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "I prefer not to answer that.",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "Okay, we will skip that question and mark it as unknown.\n\nDo your lesions peel off? (Options include: N, Y)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "15_unsupported_symptom",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "My fingernails feel brittle and yellowed and I have fever.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\nIs this correct?"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "16_emergency_interruption",
+    "final_state": "ESCALATION_REQUIRED",
+    "turns": [
+      {
+        "user": "I have mild cough.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have cough.\nIs this correct?"
+      },
+      {
+        "user": "Crushing chest pain and unable to breathe.",
+        "state": "ESCALATION_REQUIRED",
+        "assistant": "URGENT SAFETY NOTICE: Your description includes potential emergency warning signs. Please seek immediate emergency medical care or call your local emergency number right away. (Tri"
+      }
+    ]
+  },
+  {
+    "transcript_id": "17_pause_and_resume",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have sore throat.",
+        "state": "AWAITING_CLARIFICATION",
+        "assistant": "Could you specify more precisely what you mean by 'sore throat' (Pharyngalgia vs throat pain vs Do you have a sore throat?)?"
+      },
+      {
+        "user": "/pause",
+        "state": "ASSESSMENT_PAUSED",
+        "assistant": "Your assessment has been paused cleanly. Say 'resume' whenever you are ready to continue."
+      },
+      {
+        "user": "/resume",
+        "state": "AWAITING_CLARIFICATION",
+        "assistant": "Welcome back. Resuming your assessment.\n\nWelcome back. We have resumed your assessment right where you left off."
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_INITIAL_COMPLAINT",
+        "assistant": "Please tell me your main symptoms or reason for seeking medical information today.\n\nNote: 'all' was recognized and recorded as an unsupported observation outside the 49-condition B"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete.\n\nNote: 'all' was recognized and recorded as an unsupporte"
+      }
+    ]
+  },
+  {
+    "transcript_id": "18_worker_degraded_fallback",
+    "final_state": "SESSION_TERMINATED",
+    "degraded_verified": true,
+    "turns": [
+      {
+        "user": "I have fever and cough.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "degraded_mode": true,
+        "assistant": "I understood that:\n- You have fever.\nIs this correct?\n\nNote: 'and cough' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model "
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "degraded_mode": false,
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "degraded_mode": false,
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete.\n\nNote: 'and cough' was recognized and recorded as an unsu"
+      }
+    ]
+  },
+  {
+    "transcript_id": "19_insufficient_information",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "Hello",
+        "state": "AWAITING_INITIAL_COMPLAINT",
+        "assistant": "Hello. I am the SympAkin research symptom assessment assistant. Please describe the symptoms you are currently experiencing in your own words."
+      },
+      {
+        "user": "The weather is sunny.",
+        "state": "AWAITING_INITIAL_COMPLAINT",
+        "assistant": "I can only assist with symptom assessment and medical questions within the SympAkin research scope."
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
+      }
+    ]
+  },
+  {
+    "transcript_id": "20_assessment_completion",
+    "final_state": "SESSION_TERMINATED",
+    "turns": [
+      {
+        "user": "I have runny nose and sore throat.",
+        "state": "AWAITING_CLARIFICATION",
+        "assistant": "Could you specify more precisely what you mean by 'runny nose' (Rhinorrhea vs Do you have a burning sensation that starts in your stomach then goes up into your throat, and can be "
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_INITIAL_COMPLAINT",
+        "assistant": "Please tell me your main symptoms or reason for seeking medical information today.\n\nNote: 'all' was recognized and recorded as an unsupported observation outside the 49-condition B"
+      },
+      {
+        "user": "no",
+        "state": "AWAITING_INITIAL_COMPLAINT",
+        "assistant": "I could not recognize specific symptoms from that message. Could you describe what physical symptoms you are feeling?\n\nPlease tell me your main symptoms or reason for seeking medic"
+      },
+      {
+        "user": "confirm all",
+        "state": "AWAITING_INITIAL_COMPLAINT",
+        "assistant": "Please tell me your main symptoms or reason for seeking medical information today.\n\nNote: 'all' was recognized and recorded as an unsupported observation outside the 49-condition B"
+      },
+      {
+        "user": "/finish",
+        "state": "SESSION_TERMINATED",
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete.\n\nNote: 'all' was recognized and recorded as an unsupporte"
+      }
+    ]
+  }
+]

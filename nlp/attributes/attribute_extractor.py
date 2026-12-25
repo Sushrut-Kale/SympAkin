@@ -139,3 +139,31 @@ def attach_clinical_attributes(
         meas_obj = {"value": val_f, "unit": norm_u, "original_unit": raw_u}
         if tgt is not None:
             tgt.attributes["measurement"] = meas_obj
+
+
+def extract_clause_attributes(text: str) -> dict[str, Any]:
+    """Extract normalized clinical attributes from an utterance/clause using existing regex extractors."""
+    attrs: dict[str, Any] = {}
+    if m := DURATION_RE.search(text):
+        num_raw = m.group(1) or m.group(3)
+        unit_raw = m.group(2) or m.group(4)
+        attrs["duration"] = {
+            "value": _norm_num(num_raw) if num_raw else None,
+            "unit": _norm_unit(unit_raw) if unit_raw else None,
+            "text": m.group(0),
+        }
+    if m := ONSET_RE.search(text):
+        attrs["onset"] = m.group(0)
+    if m := SEVERITY_RE.search(text):
+        attrs["severity"] = m.group(0).lower()
+    if m := FREQ_RE.search(text):
+        attrs["frequency"] = m.group(0).lower()
+    if m := LATERALITY_RE.search(text):
+        attrs["laterality"] = "left" if "left" in m.group(0).lower() else ("right" if "right" in m.group(0).lower() else "bilateral")
+    if m := ANAT_LOC_RE.search(text):
+        attrs["body_location"] = m.group(0).lower()
+    if m := MEAS_RE.search(text):
+        raw_u = m.group(2).strip()
+        norm_u = "degF" if "f" in raw_u.lower() else ("degC" if "c" in raw_u.lower() else raw_u)
+        attrs["measurement"] = {"value": float(m.group(1)), "unit": norm_u, "original_unit": raw_u}
+    return attrs

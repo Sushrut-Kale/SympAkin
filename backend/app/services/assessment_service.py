@@ -720,6 +720,8 @@ class AssessmentService:
         include_kg_context: bool = True,
         confirmation_mode: str = "confirm_first",
     ) -> dict[str, Any]:
+        if confirmation_mode != "confirm_first":
+            raise ValidationInputError("POLICY_C_CONFIRMATION_FIRST is mandatory; alternative confirmation_mode bypasses are prohibited.")
         try:
             self.safety.verify_available()
         except SafetySubsystemError as exc:
@@ -740,35 +742,19 @@ class AssessmentService:
             proposed_safety_map[eid] = {"presence_status": pst, "value": val}
 
         proposals = self._build_proposals_from_nlp(sid, 1, nlp_out, active_question=None)
-        policy_label = "POLICY_C_CONFIRMATION_FIRST" if confirmation_mode == "confirm_first" else "POLICY_A_AUTO_COMMIT_LEGACY"
-
-        if confirmation_mode == "auto_commit_legacy":
-            observed_answers = dict(proposed_safety_map)
-            for eid, info in observed_answers.items():
-                mapped_initial.append({"evidence_id": eid, "presence_status": info["presence_status"], "value": info.get("value"), "source": "hybrid_nlp"})
-            for p in proposals:
-                p["status"] = "CONFIRMED"
-
-        top_conf = 1.0 if proposed_safety_map else 0.0
-        if confirmation_mode == "auto_commit_legacy" and not observed_answers and not nlp_out.get("clarification_requests"):
-            matches = self.terminology.resolve_ddxplus_evidence(chief_complaint_text, top_k=3)
-            if matches and float(matches[0]["confidence"]) >= 0.65:
-                top_conf = float(matches[0]["confidence"])
-                observed_answers[matches[0]["evidence_id"]] = {"presence_status": "PRESENT", "value": None}
-                mapped_initial.extend(matches[:1])
+        policy_label = "POLICY_C_CONFIRMATION_FIRST"
 
         lp = self._initial_log_posterior(age, sex, observed_answers)
         probs = apply_temperature_scaling_log_probs(lp, self.temperature)
         entropy_bits = shannon_entropy_bits(probs)
 
         # Independent safety screen inspects raw complaint text AND unconfirmed proposed red-flag evidence immediately!
-        safety_observed = observed_answers if confirmation_mode == "auto_commit_legacy" else proposed_safety_map
         try:
             safety_res = self.safety.screen(
                 free_text_inputs=[chief_complaint_text],
-                observed_answers=safety_observed,
+                observed_answers=proposed_safety_map,
                 posterior_probs=probs,
-                mapped_initial_confidence=top_conf if confirmation_mode == "auto_commit_legacy" else 1.0,
+                mapped_initial_confidence=1.0,
             )
         except SafetySubsystemError as exc:
             raise SafetySubsystemUnavailableError(str(exc)) from exc
@@ -994,9 +980,11 @@ class AssessmentService:
         idempotency_key: str | None = None,
         confirmation_mode: str = "confirm_first",
     ) -> dict[str, Any]:
+        if confirmation_mode != "confirm_first":
+            raise ValidationInputError("POLICY_C_CONFIRMATION_FIRST is mandatory; alternative confirmation_mode bypasses are prohibited.")
         sess = self.sessions.get_session(session_id, session_token)
         req_hash = hashlib.sha256(
-            json.dumps({"user_text": user_text, "preview_only": bool(preview_only), "confirmation_mode": confirmation_mode}, sort_keys=True).encode("utf-8")
+            json.dumps({"user_text": user_text, "preview_only": bool(preview_only), "confirmation_mode": "confirm_first"}, sort_keys=True).encode("utf-8")
         ).hexdigest()
         if idempotency_key and not preview_only:
             cached = self.sessions.check_idempotency(session_id, idempotency_key, request_hash=req_hash)
@@ -1035,7 +1023,7 @@ class AssessmentService:
                 "session_id": session_id,
                 "preview_only": True,
                 "revision": sess["revision"],
-                "confirmation_policy": "POLICY_C_CONFIRMATION_FIRST" if confirmation_mode == "confirm_first" else "POLICY_A_AUTO_COMMIT_LEGACY",
+                "confirmation_policy": "POLICY_C_CONFIRMATION_FIRST",
                 "proposed_updates": [{"evidence_id": e, "presence_status": s, "value": v, "is_correction": c} for e, s, v, c in proposed],
                 "nlp_preview": nlp_out,
             }
@@ -1052,34 +1040,7 @@ class AssessmentService:
             if ep.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED") and ep.get("evidence_id") in new_eids:
                 ep["status"] = "SUPERSEDED"
 
-        if confirmation_mode == "auto_commit_legacy":
-            for p in new_proposals:
-                p["status"] = "CONFIRMED"
-            existing_props.extend(new_proposals)
-            inc_q = 1 if (pending_q and any(e == pending_q["evidence_id"] for e, _, _, _ in proposed)) else 0
-            return self._apply_atomic_nl_updates(
-                session_id=session_id,
-                sess=sess,
-                updates=proposed,
-                free_text_note=user_text,
-                new_clarifications=new_clars,
-                asked_clar_keys_add=[f"{c['reason']}:{c['trigger_text'].lower()}" for c in new_clars],
-                clear_clar_id=None,
-                increment_q=inc_q,
-                req_hash=req_hash,
-                idempotency_key=idempotency_key,
-                updated_proposals=existing_props,
-                extra_response={
-                    "nlp_preview": nlp_out,
-                    "committed_count": len(proposed),
-                    "confirmation_policy": "POLICY_A_AUTO_COMMIT_LEGACY",
-                    "confirmation_required": False,
-                    "pending_proposals": [],
-                    "proposed_evidence": [],
-                },
-            )
-
-        # Policy C (Confirmation-First DEFAULT): Stage proposals atomically, run SafetyScreener, ZERO Bayesian state mutation!
+        # Policy C (Confirmation-First MANDATORY): Stage proposals atomically, run SafetyScreener, ZERO Bayesian state mutation!
         existing_props.extend(new_proposals)
         active_props = [p for p in existing_props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
         proposed_safety_map = {e: {"presence_status": s, "value": v} for e, s, v, _ in proposed}

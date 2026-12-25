@@ -21,12 +21,26 @@ from backend.app.schemas.assessment import (
 )
 from backend.app.security.auth_and_limits import verify_admin_key
 from backend.app.services.assessment_service import AssessmentService
+from nlp.conversation.conversation_engine import ConversationEngine
+from nlp.conversation.schemas import (
+    ConversationActionRequest,
+    ConversationMessageRequest,
+    ConversationStartRequest,
+)
 
 router = APIRouter()
 
 
 def get_service(request: Request) -> AssessmentService:
     return request.app.state.assessment_service
+
+
+def get_conversation_engine(request: Request) -> ConversationEngine:
+    eng = getattr(request.app.state, "conversation_engine", None)
+    if eng is None:
+        eng = ConversationEngine(request.app.state.assessment_service)
+        request.app.state.conversation_engine = eng
+    return eng
 
 
 def require_session_token(x_session_token: str | None = Header(default=None, alias="X-Session-Token")) -> str:
@@ -248,3 +262,120 @@ def assessment_evidence_confirm(
         expected_revision=req.expected_revision,
         idempotency_key=req.idempotency_key,
     )
+
+
+# --- V4.1 Offline Conversational Intelligence Endpoints ---
+
+
+@router.get("/api/v1/conversation/status")
+def conversation_status(eng: ConversationEngine = Depends(get_conversation_engine)):
+    return eng.status()
+
+
+@router.post("/api/v1/conversation/start")
+def conversation_start(req: ConversationStartRequest, eng: ConversationEngine = Depends(get_conversation_engine)):
+    return eng.start_conversation(
+        age=req.age,
+        sex=req.sex,
+        initial_message=req.initial_message,
+        max_questions=req.max_questions,
+        include_kg_context=req.include_kg_context,
+    )
+
+
+@router.post("/api/v1/conversation/{session_id}/message")
+def conversation_message(
+    session_id: str,
+    req: ConversationMessageRequest,
+    token: str = Depends(require_session_token),
+    eng: ConversationEngine = Depends(get_conversation_engine),
+):
+    return eng.process_message(
+        session_id=session_id,
+        session_token=token,
+        message=req.message,
+        expected_revision=req.expected_revision,
+        idempotency_key=req.idempotency_key,
+        proposal_actions=[a.model_dump() for a in req.proposal_actions] if req.proposal_actions else None,
+    )
+
+
+@router.get("/api/v1/conversation/{session_id}/state")
+def conversation_state(
+    session_id: str,
+    token: str = Depends(require_session_token),
+    eng: ConversationEngine = Depends(get_conversation_engine),
+):
+    return eng.get_state(session_id, token)
+
+
+@router.get("/api/v1/conversation/{session_id}/summary")
+def conversation_summary(
+    session_id: str,
+    token: str = Depends(require_session_token),
+    eng: ConversationEngine = Depends(get_conversation_engine),
+):
+    return eng.get_summary(session_id, token)
+
+
+@router.get("/api/v1/conversation/{session_id}/history")
+def conversation_history(
+    session_id: str,
+    token: str = Depends(require_session_token),
+    eng: ConversationEngine = Depends(get_conversation_engine),
+):
+    return eng.get_history(session_id, token)
+
+
+@router.post("/api/v1/conversation/{session_id}/pause")
+def conversation_pause(
+    session_id: str,
+    req: ConversationActionRequest | None = None,
+    token: str = Depends(require_session_token),
+    eng: ConversationEngine = Depends(get_conversation_engine),
+):
+    return eng.pause(
+        session_id,
+        token,
+        expected_revision=req.expected_revision if req else None,
+        idempotency_key=req.idempotency_key if req else None,
+    )
+
+
+@router.post("/api/v1/conversation/{session_id}/resume")
+def conversation_resume(
+    session_id: str,
+    req: ConversationActionRequest | None = None,
+    token: str = Depends(require_session_token),
+    eng: ConversationEngine = Depends(get_conversation_engine),
+):
+    return eng.resume(
+        session_id,
+        token,
+        expected_revision=req.expected_revision if req else None,
+        idempotency_key=req.idempotency_key if req else None,
+    )
+
+
+@router.post("/api/v1/conversation/{session_id}/finish")
+def conversation_finish(
+    session_id: str,
+    req: ConversationActionRequest | None = None,
+    token: str = Depends(require_session_token),
+    eng: ConversationEngine = Depends(get_conversation_engine),
+):
+    return eng.finish(
+        session_id,
+        token,
+        expected_revision=req.expected_revision if req else None,
+        idempotency_key=req.idempotency_key if req else None,
+    )
+
+
+@router.delete("/api/v1/conversation/{session_id}")
+def conversation_delete(
+    session_id: str,
+    token: str = Depends(require_session_token),
+    eng: ConversationEngine = Depends(get_conversation_engine),
+):
+    return eng.delete(session_id, token)

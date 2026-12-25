@@ -1,0 +1,16 @@
+{
+  "provenance": "SYNTHETIC_DEV_ORACLE_CONFIRMATION_SIM",
+  "vignettes": 20,
+  "mode_a_manual_structured": {
+    "top1_reference": 1.0
+  },
+  "mode_b_v4_0_e_r_nl": {
+    "posterior_top1_agreement_with_manual": 0.8
+  },
+  "mode_c_v4_1_conversation": {
+    "posterior_top1_agreement_with_manual": 0.8,
+    "mean_top1_prob_abs_diff": 0.179121,
+    "next_question_agreement_with_manual": 0.6,
+    "unconfirmed_commits_before_user_action": 0
+  }
+}

@@ -15,6 +15,8 @@ from backend.app.core.exceptions import SympAkinError
 from backend.app.observability.logger import get_audit_logger
 from backend.app.security.auth_and_limits import SlidingWindowRateLimiter
 from backend.app.services.assessment_service import AssessmentService
+from nlp.conversation.conversation_engine import ConversationEngine
+from nlp.conversation.exceptions import ConversationValidationError, IllegalDialogueTransitionError
 
 
 def create_app(settings_override: Settings | None = None) -> FastAPI:
@@ -26,7 +28,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         app.state.settings = settings
         app.state.assessment_service = AssessmentService(settings)
-        logger.info("SympAkin V3 backend initialized cleanly (dataset=%s)", settings.dataset_snapshot_version)
+        app.state.conversation_engine = ConversationEngine(app.state.assessment_service)
+        logger.info("SympAkin V3+V4.1 backend initialized cleanly (dataset=%s)", settings.dataset_snapshot_version)
         try:
             yield
         finally:
@@ -91,6 +94,22 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         return JSONResponse(
             status_code=exc.http_status,
             content={"correlation_id": corr_id, "error_code": exc.code, "message": exc.message},
+        )
+
+    @app.exception_handler(IllegalDialogueTransitionError)
+    async def illegal_dialogue_transition_handler(request: Request, exc: IllegalDialogueTransitionError):
+        corr_id = getattr(request.state, "correlation_id", "unknown")
+        return JSONResponse(
+            status_code=409,
+            content={"correlation_id": corr_id, "error_code": "INVALID_DIALOGUE_TRANSITION", "message": str(exc)},
+        )
+
+    @app.exception_handler(ConversationValidationError)
+    async def conversation_validation_handler(request: Request, exc: ConversationValidationError):
+        corr_id = getattr(request.state, "correlation_id", "unknown")
+        return JSONResponse(
+            status_code=422,
+            content={"correlation_id": corr_id, "error_code": "INVALID_CONVERSATION_INPUT", "message": str(exc)},
         )
 
     @app.exception_handler(Exception)

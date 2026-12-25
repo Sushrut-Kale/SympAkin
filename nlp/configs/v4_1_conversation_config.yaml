@@ -1,0 +1,13 @@
+version: "4.1.0"
+english_primary: true
+max_message_chars: 4096
+max_recent_turns: 8
+max_clarification_attempts_per_concept: 2
+proposal_ttl_seconds: 900
+session_ttl_seconds: 3600
+intent_abstain_threshold: 0.45
+enable_local_generative_model: false
+local_generative_decision: "REJECTED_FOR_V4_1_USE_DETERMINISTIC_GROUNDED_TEMPLATES"
+log_raw_patient_text: false
+strict_confirmation_first: true
+offline_only: true

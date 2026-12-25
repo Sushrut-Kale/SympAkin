@@ -1,0 +1,118 @@
+{
+  "audit": {
+    "conversations_rows": 40468,
+    "english_dialogue_turns_remediated_rows": 312864,
+    "answer_understanding_splits": {
+      "train": 14432,
+      "validation": 249,
+      "evaluation": 203,
+      "calibration": 116
+    },
+    "remediated_split_manifest_id": "v4_0_c_remediated",
+    "patient_facing_question_bank_research_rows": 33509,
+    "patient_facing_question_bank_unrestricted_rows": 10684,
+    "validated_ddxplus_inference_evidences": 223
+  },
+  "challenge_220": {
+    "provenance": "SYNTHETIC_DEV_CHALLENGE",
+    "scenarios": 220,
+    "intent_precision": 1.0,
+    "intent_recall": 0.96,
+    "intent_f1": 0.9796,
+    "multi_intent_exact_match": 0.9545,
+    "dialogue_state_accuracy": 1.0,
+    "state_transition_validity": 1.0,
+    "reference_resolution_accuracy": 1.0,
+    "correction_handling_accuracy": 1.0,
+    "contradiction_detection_rate": 1.0,
+    "clarification_success_rate": 1.0,
+    "safety_interruption_accuracy": 1.0,
+    "conversation_completion_rate": 0.7727,
+    "appropriate_abstention_rate": null,
+    "mean_turns": 2.55,
+    "mean_medical_questions": 0.86,
+    "mean_confirmation_batches": 0.86,
+    "unconfirmed_evidence_commits": 0,
+    "incorrect_committed_evidence": 20,
+    "repeated_question_rate": 0.0,
+    "clarification_loop_rate": 0.0,
+    "posterior_agreement_with_manual": null,
+    "latency_p50_ms": 88.03,
+    "latency_p95_ms": 182.66,
+    "latency_p99_ms": 210.49
+  },
+  "comparative_abc": {
+    "provenance": "SYNTHETIC_DEV_ORACLE_CONFIRMATION_SIM",
+    "vignettes": 20,
+    "mode_a_manual_structured": {
+      "top1_reference": 1.0
+    },
+    "mode_b_v4_0_e_r_nl": {
+      "posterior_top1_agreement_with_manual": 0.8
+    },
+    "mode_c_v4_1_conversation": {
+      "posterior_top1_agreement_with_manual": 0.8,
+      "mean_top1_prob_abs_diff": 0.179121,
+      "next_question_agreement_with_manual": 0.6,
+      "unconfirmed_commits_before_user_action": 0
+    }
+  },
+  "transcripts_executed": 20,
+  "performance_and_memory": {
+    "turn_latencies_ms": {
+      "start_greeting": 5.09,
+      "medical_extraction_turn": 234.96,
+      "fast_confirm_all_turn": 16.04,
+      "fast_interruption_turn": 14.03
+    },
+    "concurrency": {
+      "1": {
+        "sessions": 1,
+        "p50_ms": 247.59,
+        "p95_ms": 247.59,
+        "p99_ms": 247.59,
+        "qps": 4.02
+      },
+      "5": {
+        "sessions": 5,
+        "p50_ms": 381.46,
+        "p95_ms": 482.15,
+        "p99_ms": 489.39,
+        "qps": 10.05
+      },
+      "10": {
+        "sessions": 10,
+        "p50_ms": 273.25,
+        "p95_ms": 600.52,
+        "p99_ms": 609.87,
+        "qps": 16.14
+      },
+      "20": {
+        "sessions": 20,
+        "p50_ms": 500.11,
+        "p95_ms": 1264.1,
+        "p99_ms": 1345.74,
+        "qps": 14.51
+      }
+    },
+    "process_tree_memory": {
+      "backend_rss_mb": 809.16,
+      "worker_shim_rss_mb": 5.59,
+      "worker_child_pids": [
+        5320
+      ],
+      "worker_actual_child_rss_mb": 1623.29,
+      "combined_rss_mb": 2438.04
+    },
+    "offline_verification": {
+      "offline_e2e_ok": true,
+      "outbound_attempts": 0
+    },
+    "cuda_vram": {
+      "cuda_avail": true,
+      "allocated_mb": 1056.79,
+      "reserved_mb": 1150.0,
+      "max_allocated_mb": 1056.79
+    }
+  }
+}

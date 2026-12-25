@@ -147,7 +147,7 @@ def test_safety_bridge_and_backend_manual_vs_nlp_parity(nlp_pipeline: MedicalNLP
     svc = AssessmentService(settings)
     adapter = BackendNLPAdapter(nlp_pipeline)
 
-    # Session A: Manual structured start + E_201 PRESENT + E_91 ABSENT -> correction E_91 PRESENT
+    # Session A: Manual structured start + E_91 ABSENT -> correction E_91 PRESENT
     s_man = svc.start_assessment(age=35, sex="M", chief_complaint="headache", include_kg_context=False)
     r_man_1 = svc.submit_answer(s_man["session_id"], s_man["session_token"], "E_91", "ABSENT", expected_revision=s_man["revision"])
     r_man_2 = svc.submit_answer(s_man["session_id"], s_man["session_token"], "E_91", "PRESENT", expected_revision=r_man_1["revision"], is_correction=True)
@@ -156,14 +156,14 @@ def test_safety_bridge_and_backend_manual_vs_nlp_parity(nlp_pipeline: MedicalNLP
     # Session B: Equivalent NLP free-text extraction & confirmation-first proposal confirmation + correction via BackendNLPAdapter
     s_nlp = svc.start_assessment(age=35, sex="M", chief_complaint="headache", include_kg_context=False)
     res_nlp_1 = adapter.apply_answer_turn(
-        svc, s_nlp["session_id"], s_nlp["session_token"], "No",
-        active_question={"evidence_id": "E_91", "data_type": "B"},
+        svc, s_nlp["session_id"], s_nlp["session_token"], "I do not have a fever",
+        active_question=None,
         expected_revision=s_nlp["revision"], idempotency_key="turn1",
     )
     assert res_nlp_1["committed_count"] == 0  # Policy C never auto-commits!
     c1 = svc.confirm_evidence_batch(
         s_nlp["session_id"], s_nlp["session_token"],
-        items=[], batch_action="CONFIRM_ALL",
+        items=[{"evidence_id": "E_91", "presence_status": "ABSENT"}],
         expected_revision=res_nlp_1["backend_responses"][-1]["revision"],
     )
     res_nlp_2 = adapter.apply_answer_turn(
