@@ -1,0 +1,973 @@
+{
+  "frozen_verification": {
+    "v5_0_a_verified": "40/40",
+    "v5_0_a_all_ok": true,
+    "v5_0_a_mismatches": [],
+    "historical_v2_to_v4_1": {
+      "all_verified": true,
+      "v2_frozen": "67/67",
+      "v3_1_bayesian_model": true,
+      "v4_0_a_nlp": "117/117",
+      "v4_0_c_models": {
+        "ner_medical": true,
+        "semantic_encoder": true,
+        "clinical_context_assertion": true,
+        "dialogue_answer": true
+      },
+      "v4_0_c_indexes": {
+        "retrieval_index_unrestricted": true,
+        "retrieval_index_research": true
+      },
+      "v4_0_d_preserved_snapshot": "20/20",
+      "v4_0_e_preserved_eval": "4/4",
+      "v4_1_conversation_manifest": "31/31"
+    },
+    "all_frozen_ok": true
+  },
+  "discrepancies": [
+    {
+      "discrepancy_id": "DISC_01",
+      "topic": "Excluded concept subcategory sum (63,934 reported vs 61,883)",
+      "v5_0_a_measured": "valid=89,966 + excluded=61883 = 151849 (0 class overlap)",
+      "status": "RECONCILED_ZERO_OVERLAP",
+      "resolution": "Actual mutually exclusive excluded subclasses sum exactly to 61,883; prior 63,934 arose from pre-dedup intermediate counts."
+    },
+    {
+      "discrepancy_id": "DISC_02",
+      "topic": "Qualitative frequency categories inside quantitative table (522,748)",
+      "v5_0_a_measured": "empirical_ratios=103817, frequency_intervals=237074, qualitative_categories=180969, synthetic_cpt=888",
+      "status": "REMEDIATED_IN_V5_0_B",
+      "resolution": "V5.0-B strictly isolates 180,969 qualitative categories (QUALITATIVE_CATEGORY_ONLY) and 888 synthetic CPT placeholders from measured numerical ratios."
+    },
+    {
+      "discrepancy_id": "DISC_03",
+      "topic": "V4.1 20 conversational parity vignettes vs 5 unique patterns",
+      "v5_0_a_measured": "20 vignettes = 5 unique scenarios repeated x4; identical-evidence max_abs_diff = 0.0 (<1e-6), next-question parity = 1.0",
+      "status": "RECONCILED",
+      "resolution": "Verified all 20 benchmark entries trace deterministically to the 5 unique NLP vignette families with zero inference defects."
+    },
+    {
+      "discrepancy_id": "DISC_04",
+      "topic": "124-case alcohol abuse in TIER_A1 vs 250-case sensitivity",
+      "v5_0_a_measured": "TIER_A1 count=51 (min_cases=124, default threshold=100); >=250 valid non-A1 count=1",
+      "status": "RECONCILED",
+      "resolution": "statistical_eligibility.py applied min_cases=100 (passing 124-case alcohol abuse); threshold 250 also included 'Essential hypertension' (424 cases, 0 symptoms -> TIER_C)."
+    },
+    {
+      "discrepancy_id": "DISC_05",
+      "topic": "Patient counts & labeled cases across 6 qualified supervised sources",
+      "v5_0_a_measured": "sources=9, total_cases=1638577, total_labeled_dx=1635085, total_unique_patients=1548050",
+      "status": "RECONCILED",
+      "resolution": "mddial has 2,114 cases (699 labeled diagnoses); mimic_iv_ed_demo has 222 encounters across 64 unique patients; ddxplus stores only positive evidence rows sparsely."
+    },
+    {
+      "discrepancy_id": "DISC_06",
+      "topic": "239,459 independently corroborated pairs vs mirrored KG aggregators",
+      "v5_0_a_measured": "v5_0_a_naive=239459, v5_0_b_true_upstream=1472",
+      "status": "CRITICAL_REMEDIATION_IN_V5_0_B",
+      "resolution": "Over 96% of 239,459 pairs were Monarch/PrimeKG/Hetionet mirroring HPO/Orphanet. V5.0-B lineage_deduplicator collapses these to true upstream clinical families."
+    },
+    {
+      "discrepancy_id": "DISC_07",
+      "topic": "Catalog entities (151,849) vs clinically distinct diagnosable diseases",
+      "v5_0_a_measured": "catalog=151849, valid_targets=89966, with_relationships=14204, cohort_4=13079",
+      "status": "RECONCILED",
+      "resolution": "Catalog entities are terminology entries, not diagnosable targets. Cohort 0 (49) had 1 susceptibility locus split ('sarcoidosis, susceptibility to, 1', 0 edges; main Sarcoidosis is in TIER_A1)."
+    }
+  ],
+  "nlp_compatibility": {
+    "surface_ddxplus_entries_checked": 32,
+    "aligned_to_v5_canonical": 32,
+    "canonical_to_ddxplus_hpo_mapped": 18,
+    "known_v4_1_discrepancy_recommendations": [
+      {
+        "issue": "nausea and vomiting compound span",
+        "v4_1_behavior": "Extracted as 1 unsupported phrase instead of splitting to E_148/HP:0002018 + HP:0002013",
+        "v5_0_b_recommendation": "Decompose compound coordinate symptom phrases cautiously only when explicitly linked cleanly; preserve nausea vs vomiting distinction in V5 canonical registry."
+      },
+      {
+        "issue": "sore throat multi-ontology ambiguity",
+        "v4_1_behavior": "Matches HP:0033050 / SYMP:0000505 / C0031350 -> clarification before E_181 commit",
+        "v5_0_b_recommendation": "Link verified HP:0033050/SYMP:0000505 equivalence cleanly for V5.0-D after ambiguity review."
+      },
+      {
+        "issue": "runny nose ambiguity",
+        "v4_1_behavior": "Triggers multi-candidate clarification before E_173 commit",
+        "v5_0_b_recommendation": "Bind HP:0031417 -> E_173 cleanly while preserving GERD symptom wording exclusions."
+      },
+      {
+        "issue": "abdominal pain assertion disagreement",
+        "v4_1_behavior": "Assertion transformer predicted ABSENT after comma negation clause -> safe clarification",
+        "v5_0_b_recommendation": "Retain confirmation-first disagreement clarification; clause-scoped context remains safety gate."
+      }
+    ],
+    "sample_compatibility_matrix": [
+      {
+        "surface_or_phrase": "abdominal pain",
+        "ddxplus_evidence_id": "E_55",
+        "ddxplus_value_code": "V_187",
+        "v5_canonical_symptom_id": "CANSYM_30b8242e10fb8f",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "blocked nose",
+        "ddxplus_evidence_id": "E_144",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_b80dbd467cd42a",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "breathe normally",
+        "ddxplus_evidence_id": "E_66",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_115abd244f0812",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "chest pain",
+        "ddxplus_evidence_id": "E_55",
+        "ddxplus_value_code": "V_101",
+        "v5_canonical_symptom_id": "CANSYM_b842ea437ea328",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "cough",
+        "ddxplus_evidence_id": "E_201",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_935e3d51aaa0a4",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "coughing",
+        "ddxplus_evidence_id": "E_201",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_6c7863efb5e17e",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "diarrhea",
+        "ddxplus_evidence_id": "E_78",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_0cc6ec311555f4",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "difficulty breathing",
+        "ddxplus_evidence_id": "E_66",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_115abd244f0812",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "dizziness",
+        "ddxplus_evidence_id": "E_79",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_75795227b3043a",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "epigastric pain",
+        "ddxplus_evidence_id": "E_55",
+        "ddxplus_value_code": "V_197",
+        "v5_canonical_symptom_id": "CANSYM_de681d629a0269",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "fatigue",
+        "ddxplus_evidence_id": "E_88",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_eea28ec0e1b7c3",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "fever",
+        "ddxplus_evidence_id": "E_91",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_7ea22909168bef",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "forehead pain",
+        "ddxplus_evidence_id": "E_55",
+        "ddxplus_value_code": "V_89",
+        "v5_canonical_symptom_id": "CANSYM_40f05f1673e49b",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "headache",
+        "ddxplus_evidence_id": "E_53",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_a8ae088048e36f",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "left shoulder pain",
+        "ddxplus_evidence_id": "E_55",
+        "ddxplus_value_code": "V_195",
+        "v5_canonical_symptom_id": "CANSYM_40f05f1673e49b",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "nasal congestion",
+        "ddxplus_evidence_id": "E_144",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_d45a93850a5814",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "nausea",
+        "ddxplus_evidence_id": "E_148",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_2e2b0813384919",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "nose is blocked",
+        "ddxplus_evidence_id": "E_144",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_b80dbd467cd42a",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "palpitations",
+        "ddxplus_evidence_id": "E_151",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_b2f8e7b4f78655",
+        "mapping_status": "ALIGNED"
+      },
+      {
+        "surface_or_phrase": "rash",
+        "ddxplus_evidence_id": "E_129",
+        "ddxplus_value_code": null,
+        "v5_canonical_symptom_id": "CANSYM_887b4cd78d8ece",
+        "mapping_status": "ALIGNED"
+      }
+    ]
+  },
+  "bundle_manifests": {
+    "unrestricted_cohort_0": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "unrestricted_cohort_0",
+      "cohort": 0,
+      "license_profile": "unrestricted",
+      "created_utc": "2026-12-25T13:17:16.425656+00:00",
+      "requested_candidate_count": 49,
+      "indexed_disease_count": 48,
+      "excluded_no_permitted_edges_count": 1,
+      "indexed_symptom_count": 308,
+      "raw_permitted_edges": 1054,
+      "dedup_edges_count": 962,
+      "pos_nnz": 961,
+      "excl_nnz": 0,
+      "conflict_nnz": 0,
+      "permitted_questions_count": 9,
+      "build_seconds": 0.407,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 765,
+          "sha256": "f0c0a81844b123d44706a6e4856a7e5f44ec5f71ef4807a3c7d5cfaef7dccae9"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 64743,
+          "sha256": "bad623ab28bcbff3603225ccbc32ccc0ac5392c65c577f334d419ec5bed75682"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 765,
+          "sha256": "f0c0a81844b123d44706a6e4856a7e5f44ec5f71ef4807a3c7d5cfaef7dccae9"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 2273,
+          "sha256": "93fffbab2d0b73da4f5667f4a93ff7531a00810ba2f8a3e26fc70df44c46395b"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 2271,
+          "sha256": "62689e1b9a088437ae08137042ea23c1da23fe74c472dde616cbbfd364989fb5"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 16632,
+          "sha256": "62e13d30bcc6a0bd274995d3943063986814adc11b26014c3894b3de10487a17"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 26918,
+          "sha256": "a7f177b46b0e836da2f76b0263a324a1873ca32b27748cf555db8c69149d53a6"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 2151,
+          "sha256": "370e8e573d3bbf195bbf3eed541500a840160abc6b61d00f359518452b8e4767"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 14568,
+          "sha256": "92eaf36d7c3e90548269898e4d4d10b72e429660acef9e15c64fc08ba06e7868"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 2279,
+          "sha256": "b99104f3f4077240b7aa786f878122eee5b1cc6bbd233332268926abee6d22fd"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 796,
+          "sha256": "81eb788033f3be9014ef01b4cea5439e24a95f264618cd083f3271e73dabd444"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 2207,
+          "sha256": "2a6d24b6e48f1425b5a5897df13abc6619789f0fa72eb3a7c1f8b88490ad6f63"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 2308,
+          "sha256": "983b941c9b2ab493da6c0300dc9fc266ba100b22e6d848f16245c5d8e2d67b04"
+        }
+      }
+    },
+    "unrestricted_cohort_1": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "unrestricted_cohort_1",
+      "cohort": 1,
+      "license_profile": "unrestricted",
+      "created_utc": "2026-12-25T13:17:17.036084+00:00",
+      "requested_candidate_count": 200,
+      "indexed_disease_count": 158,
+      "excluded_no_permitted_edges_count": 42,
+      "indexed_symptom_count": 1954,
+      "raw_permitted_edges": 7997,
+      "dedup_edges_count": 4496,
+      "pos_nnz": 4487,
+      "excl_nnz": 8,
+      "conflict_nnz": 6,
+      "permitted_questions_count": 56,
+      "build_seconds": 0.606,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 813,
+          "sha256": "de4a47033ffec1634b34464518554e25d9be8c52365493840d5e3e21ab977858"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 218145,
+          "sha256": "10c9ec50780d62b62016770c72836ea58a407049049249ba6c29b2ebfa862ce5"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 824,
+          "sha256": "9fdb18432d9e6e38d2a637c75ebbb7f8a7f5e88b2fe15b9854011f2c3a3c83ba"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 10284,
+          "sha256": "ca2bfade2ff89cb68139c7b141a5ffd2b0369879a46ec747d8b8ee0035e70aae"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 10328,
+          "sha256": "439cf98bf3405fc0e5525cd327ee8f24a162c6b2fc424345706a1fec20d64a1e"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 23145,
+          "sha256": "a4888c7d489da03b765ef173fbac3cdc6c19095a4cc5a703efbb3cbe0235e6d9"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 110217,
+          "sha256": "05b2767d99983fefc9c063eee55c92f7484db28378c2fa8e107e42622d738e48"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 8802,
+          "sha256": "2549d9d1e7971e4741e505095dddc557eb2f66a7be9642493c270748f82802e3"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 17623,
+          "sha256": "22f4c035be9a10e84ea28b8a9ce545f06c234cf31a0293bd011d2c3cb43704a5"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 10334,
+          "sha256": "226ce0c5539654ad9ed18195c8b18e6c55596c94684656e4da66878df732cbc9"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 1098,
+          "sha256": "d843512a8c1b18c0309547dbc0a437213352d373f310f6912f91231004c08e15"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 8933,
+          "sha256": "ecfca52b6f3fddf5e32fa073ed20c15a3c89e58dfcc22ba673dc41cba5bbe2e7"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 6607,
+          "sha256": "6bf4ab5aa200b47b16ab2ff44e8f2237a53b04f217b3a70fba72e13fc75db072"
+        }
+      }
+    },
+    "unrestricted_cohort_2": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "unrestricted_cohort_2",
+      "cohort": 2,
+      "license_profile": "unrestricted",
+      "created_utc": "2026-12-25T13:17:18.292394+00:00",
+      "requested_candidate_count": 500,
+      "indexed_disease_count": 399,
+      "excluded_no_permitted_edges_count": 101,
+      "indexed_symptom_count": 3584,
+      "raw_permitted_edges": 23074,
+      "dedup_edges_count": 12223,
+      "pos_nnz": 12189,
+      "excl_nnz": 33,
+      "conflict_nnz": 13,
+      "permitted_questions_count": 70,
+      "build_seconds": 1.247,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 858,
+          "sha256": "157cd39497ea027bf2bcf9aba4ed54dff76da9325a203cc8b14f675b3ede218f"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 515792,
+          "sha256": "8a2c054a0e95f475d8d5fb8595e418ebe7d3ed1479e154acc6070f0c1c407634"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 946,
+          "sha256": "ed9ba2a1dc99bf05a79f3541603772d68a6cdd4c01f388884d50f9284cd14a1a"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 27561,
+          "sha256": "66517dea85804c9a6e6ad8323d0cc1c11c6fcbc702bcd745476dd92910de7cf3"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 27702,
+          "sha256": "225c105a4c4615fe7bd7816910684eb6eb33d974f92e228821fc3f1ad7de4071"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 34512,
+          "sha256": "5277207eebcc29a68b1bbde3669aab968061975dfda44f8e12171dde4733491a"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 192418,
+          "sha256": "6eb5069d44285221c752ab48d468d3696765d40291bc18467fa8871ce68204c3"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 23255,
+          "sha256": "8f129c3486b64a18b779b902acc3e945f065c9e01c59c613da08e4ea6325aeb1"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 18649,
+          "sha256": "263afca4b332a49da9c368195baa2667d783406f924828af2c99ba0ec1a01354"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 27712,
+          "sha256": "1f7e4a3ca6e005238dd99b8d28f4a2780d5e9e0aff9d24915f75ae5cf4392894"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 1744,
+          "sha256": "ad9d0209682506dba38b44c82472a2d647873b1d94589b50d2f1a617b1fa6e26"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 23483,
+          "sha256": "91d9fa8f7cfb358130a95c8e99b71bc0c5d36b90451267fbb68a218d6b66e0c5"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 12961,
+          "sha256": "4bea5176c8448d1036da012710a5f69bbd6e5eba8a4eca12c73f92cfacc59fea"
+        }
+      }
+    },
+    "unrestricted_cohort_3": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "unrestricted_cohort_3",
+      "cohort": 3,
+      "license_profile": "unrestricted",
+      "created_utc": "2026-12-25T13:17:20.609308+00:00",
+      "requested_candidate_count": 1000,
+      "indexed_disease_count": 777,
+      "excluded_no_permitted_edges_count": 223,
+      "indexed_symptom_count": 4960,
+      "raw_permitted_edges": 46096,
+      "dedup_edges_count": 24051,
+      "pos_nnz": 23977,
+      "excl_nnz": 73,
+      "conflict_nnz": 24,
+      "permitted_questions_count": 70,
+      "build_seconds": 2.299,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 920,
+          "sha256": "1ac5fc86024eef2775eb0db8f0fc1461d11426fb87a96743912664ca6cf31f5f"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 954690,
+          "sha256": "07fe726716de1e16356e24fd7dfd1b2b4ceac38c55b3b585930547877592e678"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 1129,
+          "sha256": "a67d88f4b08566365163cc699a2c8c3d98b3aef87b8c00e3d11d2abd3ed61072"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 53606,
+          "sha256": "97ea24575cf573131ef952a2149f3a7249b01c3f67605246db5f7083c991d3ef"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 53876,
+          "sha256": "591b88099ef2cdcb8c1a8e94c91d813a9266a97f19c698adad5597bf2bc0d842"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 50984,
+          "sha256": "75da0479e2bd9eca1386e07a56aa45d9ccc0902a1dc2865f2b4ab30fe2869b8d"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 263143,
+          "sha256": "1f7bd2d398c3e8aaf107646410530f9fdc1a205301303467aa7c7d2145171eb7"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 44939,
+          "sha256": "fb0a62ad20109a6713c8091b3b0fd10bebd57fb00fcf92653140f45e2c86b894"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 18649,
+          "sha256": "263afca4b332a49da9c368195baa2667d783406f924828af2c99ba0ec1a01354"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 53803,
+          "sha256": "ebe8881ee0d89489dd9edce96709cf5fc264a0d32edb0799936ddb975d9acf37"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 2515,
+          "sha256": "d6c0b96f9767050ab7f00d8e82b92bb25cb67a976890b8e74746c70371095ed0"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 45217,
+          "sha256": "67860f4612f7bd18c596e5e4ee5449617b5421b912b138f2f269802a642f8dae"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 18562,
+          "sha256": "ef9e3b3a01f3998d5300e5fa325c3a412da8de4e6cd6ccf7e6cf29cea1bbda5d"
+        }
+      }
+    },
+    "unrestricted_cohort_4": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "unrestricted_cohort_4",
+      "cohort": 4,
+      "license_profile": "unrestricted",
+      "created_utc": "2026-12-25T13:17:31.558853+00:00",
+      "requested_candidate_count": 13079,
+      "indexed_disease_count": 4535,
+      "excluded_no_permitted_edges_count": 8544,
+      "indexed_symptom_count": 8966,
+      "raw_permitted_edges": 233785,
+      "dedup_edges_count": 121483,
+      "pos_nnz": 120745,
+      "excl_nnz": 737,
+      "conflict_nnz": 71,
+      "permitted_questions_count": 75,
+      "build_seconds": 10.913,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 1182,
+          "sha256": "9cac515b556d2931e8698e5f9e7931c5f02c8559ec53a3808be4ec69ccbe5150"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 4154105,
+          "sha256": "de77bafffc6652b14fb1a597a0dacd8c59375f3fce680c5846c367ce3453957c"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 3287,
+          "sha256": "4ac6c708e8516e135f6674d8d77a4deecf07ddeb0cac33233af7b24dc9de8403"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 269889,
+          "sha256": "4da5d1afc2f107910ea7a8b86a6f461b702ef9a5f8cef3c058fb8d4f95638591"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 271318,
+          "sha256": "c907d2d362ff5378bf4394f3ea84a790132595f3b13222716fbc95475cd006ba"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 215612,
+          "sha256": "3ddd6d35d56ffd44945fddb9ed680f80da05d599a201dc12202a212d2c9d1e4a"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 475383,
+          "sha256": "0c8b3aa6ab7a2f80d814f7b125869fff1e0939c198f351c1b8d60f72dc4c1b39"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 225694,
+          "sha256": "e89a41ceaa7e31b970e1d5af5f9f77865b0cf71610bfa88e2a8ae92bc462d2b3"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 19041,
+          "sha256": "9d6206a11fc9117972c2c8084aa7bd8478e633040dc68b69f092bc6d1c346fca"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 271370,
+          "sha256": "507e03cfcdf64907d34906db46964b723d9f9788d26c576205ea4931b2f27c39"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 8453,
+          "sha256": "3ba3b73e2b7a86a999cd82d9ab5fb9c20fe56b9f864ab78ea6f1d52afcd404c4"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 226880,
+          "sha256": "a681ffcbc35f50a84eaefaf14490e17bb6e8a3529ad2acd683eef9708021bf3c"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 43314,
+          "sha256": "a16557d6ae8eb5fa84fa508b2be26085d3d38ab0be38aadcb3b8f0b5acb2fe18"
+        }
+      }
+    },
+    "research_only_cohort_0": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "research_only_cohort_0",
+      "cohort": 0,
+      "license_profile": "research_only",
+      "created_utc": "2026-12-25T13:17:32.065078+00:00",
+      "requested_candidate_count": 49,
+      "indexed_disease_count": 48,
+      "excluded_no_permitted_edges_count": 1,
+      "indexed_symptom_count": 654,
+      "raw_permitted_edges": 1798,
+      "dedup_edges_count": 1438,
+      "pos_nnz": 1376,
+      "excl_nnz": 0,
+      "conflict_nnz": 0,
+      "permitted_questions_count": 155,
+      "build_seconds": 0.35,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 765,
+          "sha256": "e3db4d2b70ce8e0ad457f131e4006f2aa2b1bec9a1b5b9f389e92c5865db0644"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 100174,
+          "sha256": "baa45acab7dc2f7b8b276106265821ec95ed75273cec3ce63458b7175a2320a9"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 765,
+          "sha256": "e3db4d2b70ce8e0ad457f131e4006f2aa2b1bec9a1b5b9f389e92c5865db0644"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 2933,
+          "sha256": "ac5443412b2eb9e619716e0c4c83f09c730183d9172aa2c829402931c36d5fb5"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 2933,
+          "sha256": "d004bcbacade12219d4e4f45bb0239fa5d8ca1f8bf75d9fda21f120c33464a4a"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 16632,
+          "sha256": "62e13d30bcc6a0bd274995d3943063986814adc11b26014c3894b3de10487a17"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 47434,
+          "sha256": "2fbff2e9b690b909f06641749fac2daf86f000cec1ef43115378a56dad2c0fc2"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 3023,
+          "sha256": "bd805e477e6a3a6b0d8c838999e0b762087a6637baa7bad1ad9df10734b61ae8"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 22185,
+          "sha256": "3c38d1c702cb79e12072ebacdc287c4d1e9f2a6d10663473684901ee10da4d6a"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 3598,
+          "sha256": "940385c5dc8ffc899fb5028fddd3c95995e1e289ac5414b576e16f02f886bea5"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 956,
+          "sha256": "5c35935803ac2f49f19041d34cc001b84e336e310b0624235eec42b5c085c4f5"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 3346,
+          "sha256": "4c58a08f8cec0388801f9aed5f0884a79fd1d8f7efd76620cf00c441aef3e25f"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 2758,
+          "sha256": "a1863ddd632a155c6f90837cd311d5d01b754ed8477ed43d0ea9ea17dbbb853c"
+        }
+      }
+    },
+    "research_only_cohort_1": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "research_only_cohort_1",
+      "cohort": 1,
+      "license_profile": "research_only",
+      "created_utc": "2026-12-25T13:17:33.251652+00:00",
+      "requested_candidate_count": 200,
+      "indexed_disease_count": 200,
+      "excluded_no_permitted_edges_count": 0,
+      "indexed_symptom_count": 3213,
+      "raw_permitted_edges": 25898,
+      "dedup_edges_count": 8718,
+      "pos_nnz": 8592,
+      "excl_nnz": 33,
+      "conflict_nnz": 14,
+      "permitted_questions_count": 198,
+      "build_seconds": 1.182,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 860,
+          "sha256": "1f7fdc0ea247b129d6ea5f78136fd5fb15ddd65c2605b7843cf2bb9c97e01eac"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 462889,
+          "sha256": "6e866d9564cf7fcc2c5fabf80ededf3d71a101159fa58ddedd1aa6ed8480332c"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 953,
+          "sha256": "60a81e7a919b7aae2fb8ce4e67004d79fb6ab586c4f1f220276276b490159167"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 16254,
+          "sha256": "b82e63e66ed2e0a90b008c4bd79e94111be8cf94b40de9dd7b8adfac4c700a86"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 16251,
+          "sha256": "2a88845d971677bf99fd1993fa960c033ff686e252099228a506891f77a08485"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 25341,
+          "sha256": "ea1d3b4cbebd605116e9a1553bad3f15fbb9d79cef0de4e7f4b51d8cc85f01b1"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 180377,
+          "sha256": "8fb1ac6a9eef9315d2fc4d2173b3ce20b764da549de517eb3a7699c30c43b821"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 16304,
+          "sha256": "8664d990564a142b48a22b50f21110eefb7a36326dbdbd1c39fc115a024d39eb"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 24507,
+          "sha256": "6c79f6ab9f731521080e5e0621a8b86435fb1e94d97d816d15a9c416247207e5"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 22039,
+          "sha256": "63f09ce46884572ab6e5a5ab775122e9f8532a284070c0a8ff5f134d002f6a46"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 1539,
+          "sha256": "795a50e97a0211d2ea130bfd72d2e0cca552737602ac191eb1dde8ec1b8a037f"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 17621,
+          "sha256": "ce0350b66c968cf051953d9af3448b5765cf99f2bf02e9624bdb61d15c9c8591"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 10451,
+          "sha256": "e9c2cf581c5be2490fe1a9dfc3ac32e559fb90d5c1ccdb99f92d6ead8251d9e5"
+        }
+      }
+    },
+    "research_only_cohort_2": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "research_only_cohort_2",
+      "cohort": 2,
+      "license_profile": "research_only",
+      "created_utc": "2026-12-25T13:17:36.202110+00:00",
+      "requested_candidate_count": 500,
+      "indexed_disease_count": 500,
+      "excluded_no_permitted_edges_count": 0,
+      "indexed_symptom_count": 5373,
+      "raw_permitted_edges": 74447,
+      "dedup_edges_count": 22868,
+      "pos_nnz": 22542,
+      "excl_nnz": 90,
+      "conflict_nnz": 41,
+      "permitted_questions_count": 210,
+      "build_seconds": 2.938,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 984,
+          "sha256": "aa02789fae648f46e78ab34def8229f9b664c1b2d64f85938d0156b5c2721e54"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 1110034,
+          "sha256": "e9cfb7a24b2efd06de0e61267840a219d8f0c0631c5964e69f4e496e60980093"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 1226,
+          "sha256": "c42d05aa6efadce227bd5a61670ca9b49feb74a6c78fe88365a0b26d9e47e051"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 42070,
+          "sha256": "4c24eb0f9a04cbfba5e394e262b843d188e265027f94dadbec1996ef030fe07d"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 42078,
+          "sha256": "600adf413bd15f449bb55ed5ad355f925a8a7dc0a8e0db9084a9944811467392"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 39477,
+          "sha256": "cbbe171e04b45c87cd87eefb3b46c7d99ee7583cfb086e3d594b83c306fcde08"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 296464,
+          "sha256": "08b52ab7524767d48449ab1fdc3bfe89e3a48ae34039466c9a7dcfd0a3f95719"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 41998,
+          "sha256": "4295b6c2e2e8dfdfc16125aaccee5dc693fc719e4daa2b0d57959f3a0ad76a54"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 25292,
+          "sha256": "b0ef2696b7ed535b3435d5f4023413f464368efeeacf7e9e7e0c30a5a13fddfe"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 57141,
+          "sha256": "9a9f998ada30afb6bdfcdffbdd976020df97b2aad6eac4c8cb5924cbf90f63d7"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 2692,
+          "sha256": "a0407175e5430c4e0716b1126947db2e62e5564d4f8837b5ce1ee2cb649e2b7d"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 45327,
+          "sha256": "f33288b2f0199556c4f6f512b18769af1564b23ef0aa5ca341649dd990cf4819"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 19047,
+          "sha256": "3deeb737dbea4dc989c77d06ca757fe4f9264ec8fcfd9067770027a3af438329"
+        }
+      }
+    },
+    "research_only_cohort_3": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "research_only_cohort_3",
+      "cohort": 3,
+      "license_profile": "research_only",
+      "created_utc": "2026-12-25T13:17:43.307760+00:00",
+      "requested_candidate_count": 1000,
+      "indexed_disease_count": 1000,
+      "excluded_no_permitted_edges_count": 0,
+      "indexed_symptom_count": 7328,
+      "raw_permitted_edges": 153727,
+      "dedup_edges_count": 46108,
+      "pos_nnz": 45590,
+      "excl_nnz": 196,
+      "conflict_nnz": 83,
+      "permitted_questions_count": 214,
+      "build_seconds": 7.06,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 1175,
+          "sha256": "47adf61001328e8d9ad2cb095f868e25745595c9d53785551751b4cd55e4cf75"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 2106166,
+          "sha256": "5a3114cb1e65089eb35ef58f027adbbacb591a40b0ed29f6382b740e7cc09449"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 1632,
+          "sha256": "6349d17490f822db5eef92a66ad9be82587fcbead666ee03f76fb465551faedb"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 83308,
+          "sha256": "83d7e8a6fcb9df80c68cf328c7fad0bcafa69a5d4a564f7d592c5865dfa12935"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 83321,
+          "sha256": "8710c7f601b05661b6718a85bc7ccdf9f6803b8faa29ca5a5f070b9d2eb4763d"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 61460,
+          "sha256": "f98efdef47052c065e004876e4f5cf593a8f0f82cd1f173a6d1f65c2ac59ebf5"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 405305,
+          "sha256": "f78b39ae0778c2d20d411e302e738e1999188cade40ceccfecdbc37be5467ab8"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 83232,
+          "sha256": "2c17f0c3fb7af290e4eb373f756f39acc0212e778caddbb902116f666a4b4959"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 25537,
+          "sha256": "62e6ce033fe76d01626cd4bcf77c845cdb242c093cfdfb09938bfb9ebfd7c8ef"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 114004,
+          "sha256": "1a116d5572380979f21a0299210dad19f620345ff3eaa56c843eeeaa23f9da8e"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 4132,
+          "sha256": "8c089b2dd676c59ec20e13325a7df38793809973ad3f2988beb40100da093233"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 89422,
+          "sha256": "11b042d145fe3f1ba11157cc98eef7584109e4e93c63992075ad3149c9bb47ab"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 27669,
+          "sha256": "e61a8ad1697a2b094ef7f3928eff7e40d38d4c93d17b42da46951c3732d36fe4"
+        }
+      }
+    },
+    "research_only_cohort_4": {
+      "schema_version": "5.0.0-b",
+      "bundle_id": "research_only_cohort_4",
+      "cohort": 4,
+      "license_profile": "research_only",
+      "created_utc": "2026-12-25T13:18:18.919462+00:00",
+      "requested_candidate_count": 13079,
+      "indexed_disease_count": 13079,
+      "excluded_no_permitted_edges_count": 0,
+      "indexed_symptom_count": 14808,
+      "raw_permitted_edges": 889568,
+      "dedup_edges_count": 355977,
+      "pos_nnz": 352856,
+      "excl_nnz": 1730,
+      "conflict_nnz": 430,
+      "permitted_questions_count": 225,
+      "build_seconds": 35.522,
+      "files": {
+        "conflict_csr.npz": {
+          "size_bytes": 2636,
+          "sha256": "40f97f362e6cef041c003a2a68c2945af07e3052b7e9ca698c3b303695cea789"
+        },
+        "dedup_edges.parquet": {
+          "size_bytes": 14357123,
+          "sha256": "b2d86aa5eaf43109a3647c8c1d7d9c5f782afb56eed468d661e96bd68e2de390"
+        },
+        "excl_csr.npz": {
+          "size_bytes": 6740,
+          "sha256": "442e1f527d3af815968dbbc1707f8bf0243db85fac0976248de5fe531af78765"
+        },
+        "freq_hi_csr.npz": {
+          "size_bytes": 676518,
+          "sha256": "0814ad25bac273b2090d898ea0859eb19c4fa095d0392ce9ad35457cad56f96a"
+        },
+        "freq_lo_csr.npz": {
+          "size_bytes": 676628,
+          "sha256": "73075cf9c846c7f26ba5b24e2bd49b3e348d0aae7a7e0ee3cb1ffb6d99824c65"
+        },
+        "indexed_diseases.parquet": {
+          "size_bytes": 597523,
+          "sha256": "38208621b6e4739771630592ca52fc2a517a07c402543b2ed2da12f5790c6400"
+        },
+        "indexed_symptoms.parquet": {
+          "size_bytes": 856196,
+          "sha256": "ca7cb713a095bdcad91b91b22155b02369b8d0f2c2192b73c002cf9a30d1853e"
+        },
+        "lin_csr.npz": {
+          "size_bytes": 671671,
+          "sha256": "9247c625c04eae57506041790005be8eb643c552a571e73fece2bf52d3c07ef4"
+        },
+        "permitted_questions.parquet": {
+          "size_bytes": 26264,
+          "sha256": "7b69d32b84a9166283eb838f5636db46522165de22e7f6bc07ca3de53816482d"
+        },
+        "pos_assoc_csr.npz": {
+          "size_bytes": 884290,
+          "sha256": "8fcc6b412b7b46ec3d8a26009e33be7508f70d7776ed5f783f3cbb48089e6bad"
+        },
+        "q_cov_csr.npz": {
+          "size_bytes": 26105,
+          "sha256": "316006727eb69b0ded07fe6397963bd92c04abcf0910df0180e9dba52c2c3862"
+        },
+        "qual_csr.npz": {
+          "size_bytes": 707071,
+          "sha256": "c731e762e3d3f5b3a17fa21c2fca09754ae6fee15de6b8de49c0593d164a410a"
+        },
+        "symptom_weights.npz": {
+          "size_bytes": 80641,
+          "sha256": "d3aefd273c257d460fdda03dc00426fc2f2896f74c7336d63c2d871ada7bdceb"
+        }
+      }
+    }
+  },
+  "total_index_footprint_bytes": 34628137,
+  "total_index_footprint_mb": 33.02,
+  "build_total_seconds": 74.33,
+  "peak_rss_mb": 2193.53
+}
