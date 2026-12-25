@@ -59,7 +59,7 @@ def run_legacy_parity_suite(svc: AssessmentService, coord: ReasoningCoordinator)
         {"name": "acute_chest_fever", "age": 54, "sex": "M", "cc": "chest pain", "steps": [("E_91", "PRESENT", None), ("E_53", "PRESENT", None)]},
         {"name": "respiratory_cough_dyspnea", "age": 66, "sex": "F", "cc": "shortness of breath", "steps": [("E_201", "PRESENT", None), ("E_66", "PRESENT", None), ("E_91", "ABSENT", None)]},
         {"name": "pediatric_rash_fever", "age": 6, "sex": "M", "cc": "fever", "steps": [("E_129", "PRESENT", None), ("E_91", "PRESENT", None)]},
-        {"name": "categorical_pain_site_sev", "age": 48, "sex": "M", "cc": "chest pain", "steps": [("E_55", "PRESENT", "V_161"), ("E_56", "PRESENT", "8"), ("E_59", "PRESENT", "8")]},
+        {"name": "categorical_pain_site_sev", "age": 48, "sex": "M", "cc": "chest pain", "steps": [("E_55", "PRESENT", "V_123"), ("E_56", "PRESENT", "8"), ("E_59", "PRESENT", "8")]},
         {"name": "explicit_negative_evidence", "age": 30, "sex": "F", "cc": "headache", "steps": [("E_91", "ABSENT", None), ("E_66", "ABSENT", None), ("E_201", "ABSENT", None)]},
         {"name": "unknown_and_uncertain_ignored", "age": 40, "sex": "M", "cc": "cough", "steps": [("E_91", "UNKNOWN", None), ("E_66", "UNCERTAIN", None)]},
         {"name": "gi_nausea_diarrhea", "age": 25, "sex": "F", "cc": "nausea", "steps": [("E_48", "PRESENT", None), ("E_148", "PRESENT", None)]},
@@ -153,7 +153,7 @@ def run_legacy_parity_suite(svc: AssessmentService, coord: ReasoningCoordinator)
 def run_modes_comparison(svc: AssessmentService, coord: ReasoningCoordinator) -> dict[str, Any]:
     """Benchmark all 8 research modes across 12 clinical/research scenarios measuring routing, agreement & latency."""
     vignettes = [
-        {"id": "v1_acs", "age": 58, "sex": "M", "cc": "chest pain", "obs": {"E_53": "PRESENT", "E_55": ("PRESENT", "V_161"), "E_66": "PRESENT", "E_91": "ABSENT"}},
+        {"id": "v1_acs", "age": 58, "sex": "M", "cc": "chest pain", "obs": {"E_53": "PRESENT", "E_55": ("PRESENT", "V_123"), "E_66": "PRESENT", "E_91": "ABSENT"}},
         {"id": "v2_pneumonia", "age": 45, "sex": "F", "cc": "fever cough dyspnea", "obs": {"E_91": "PRESENT", "E_201": "PRESENT", "E_66": "PRESENT"}},
         {"id": "v3_asthma", "age": 16, "sex": "M", "cc": "wheezing shortness of breath", "obs": {"E_215": "PRESENT", "E_66": "PRESENT", "E_91": "ABSENT"}},
         {"id": "v4_marfan_rare", "age": 20, "sex": "M", "cc": "tall stature lens dislocation chest pain", "obs": {"HP:0001083": "PRESENT", "HP:0001166": "PRESENT", "E_53": "PRESENT"}},
@@ -474,7 +474,7 @@ def run_45_demonstrations(svc: AssessmentService, coord: ReasoningCoordinator) -
         ("D01_LEGACY_CHEST_FEVER", "LEGACY_BAYESIAN", "unrestricted", None, 54, "M", "chest pain fever", {"E_53": "PRESENT", "E_91": "PRESENT"}),
         ("D02_LEGACY_DYSPNEA", "LEGACY_BAYESIAN", "unrestricted", None, 65, "F", "shortness of breath", {"E_66": "PRESENT", "E_201": "PRESENT"}),
         ("D03_LEGACY_NEGATIVE_ONLY", "LEGACY_BAYESIAN", "unrestricted", None, 32, "M", "headache", {"E_91": "ABSENT", "E_53": "ABSENT"}),
-        ("D04_LEGACY_CATEGORICAL_PAIN", "LEGACY_BAYESIAN", "unrestricted", None, 49, "M", "chest pain", {"E_53": "PRESENT", "E_55": ("PRESENT", "V_161"), "E_56": ("PRESENT", "8")}),
+        ("D04_LEGACY_CATEGORICAL_PAIN", "LEGACY_BAYESIAN", "unrestricted", None, 49, "M", "chest pain", {"E_53": "PRESENT", "E_55": ("PRESENT", "V_123"), "E_56": ("PRESENT", "8")}),
         ("D05_LEGACY_UNKNOWN_EVIDENCE", "LEGACY_BAYESIAN", "unrestricted", None, 40, "F", "cough", {"E_201": "UNKNOWN"}),
         ("D06_SHADOW_CHEST_PAIN", "BAYESIAN_WITH_ASSOCIATION_SHADOW", "unrestricted", None, 52, "M", "chest pain fever", {"E_53": "PRESENT", "E_91": "PRESENT"}),
         ("D07_SHADOW_COPD_WHEEZE", "BAYESIAN_WITH_ASSOCIATION_SHADOW", "unrestricted", None, 67, "M", "wheezing cough", {"E_215": "PRESENT", "E_201": "PRESENT"}),

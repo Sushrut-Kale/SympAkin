@@ -97,7 +97,7 @@ def coordinate_questions(
                     question_id=f"PREREQ_{par0}",
                     canonical_evidence_target=par0,
                     question_text=str(rec.get("english_label") or f"Prerequisite check for {par0}"),
-                    answer_schema={"data_type": str(rec.get("data_type") or "B"), "possible_values": list(rec.get("possible_values") or [])},
+                    answer_schema={"data_type": str(rec.get("data_type") or "B"), "possible_values": list(rec["possible_values"]) if rec.get("possible_values") is not None else []},
                     source_engine="evidence_dependency_resolver",
                     priority_tier=QuestionPriorityTier.REQUIRED_PREREQUISITE,
                     question_utility_type=qp.question_utility_type,
@@ -121,7 +121,8 @@ def coordinate_questions(
         # Canonical bridge equivalence check for dedup
         canon_equiv = norm_tgt
         if norm_tgt in cw_lk["by_eid"]:
-            cids = cw_lk["by_eid"][norm_tgt].get("canonical_symptom_ids") or []
+            raw_cs = cw_lk["by_eid"][norm_tgt].get("canonical_symptom_ids")
+            cids = list(raw_cs) if raw_cs is not None else []
             if len(cids) > 0:
                 canon_equiv = str(cids[0])
         is_answered_or_blocked = (

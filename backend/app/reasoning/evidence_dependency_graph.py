@@ -24,17 +24,22 @@ def load_ddxplus_crosswalk_lookup() -> dict[str, Any]:
     child_to_parent: dict[str, str] = {}
 
     for rec in cw_df.to_dict("records"):
+        for arr_k in ("canonical_symptom_ids", "canonical_concept_ids", "possible_values"):
+            raw_v = rec.get(arr_k)
+            if raw_v is None or (isinstance(raw_v, float) and pd.isna(raw_v)):
+                rec[arr_k] = []
+            else:
+                rec[arr_k] = [x for x in list(raw_v)]
         eid = str(rec["ddxplus_evidence_id"])
         by_eid[eid] = rec
         par = rec.get("parent_evidence")
-        if par and pd.notna(par):
+        if par is not None and pd.notna(par):
             pstr = str(par)
             child_to_parent[eid] = pstr
             parent_to_children.setdefault(pstr, []).append(eid)
-        csids = rec.get("canonical_symptom_ids")
-        if csids is not None:
-            for cs in list(csids):
-                by_csid.setdefault(str(cs), []).append(rec)
+        csids = rec["canonical_symptom_ids"]
+        for cs in csids:
+            by_csid.setdefault(str(cs), []).append(rec)
 
     tokens = set(val_df["token"].astype(str).tolist())
     return {

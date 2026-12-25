@@ -44,8 +44,9 @@ def _load_canonical_symptom_bridge() -> dict[str, str]:
     # Authoritative DDXPlus bridge links
     cw_lk = load_ddxplus_crosswalk_lookup()
     for eid, rec in cw_lk["by_eid"].items():
-        if eid not in lk and rec.get("canonical_symptom_ids"):
-            lk[eid] = str(rec["canonical_symptom_ids"][0])
+        csids = rec.get("canonical_symptom_ids")
+        if eid not in lk and csids is not None and len(csids) > 0:
+            lk[eid] = str(csids[0])
     return lk
 
 
@@ -185,7 +186,8 @@ def project_ledger_for_engine(
         elif engine_id == "phenopacket_conditional_phenotype_v5c":
             hpo = src if src.startswith("HP:") else None
             if not hpo and src in cw_lk["by_eid"]:
-                cids = cw_lk["by_eid"][src].get("canonical_concept_ids") or []
+                raw_cids = cw_lk["by_eid"][src].get("canonical_concept_ids")
+                cids = list(raw_cids) if raw_cids is not None else []
                 hpo = next((str(x) for x in cids if str(x).startswith("HP:")), None)
             if hpo and hpo not in seen_targets:
                 seen_targets.add(hpo)

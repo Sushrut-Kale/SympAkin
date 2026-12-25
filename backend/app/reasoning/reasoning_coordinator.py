@@ -64,7 +64,8 @@ class ReasoningCoordinator:
     ) -> dict[str, Any]:
         """Run complete 13-step deterministic multi-engine assessment preserving legacy & safety invariants."""
         t0 = time.perf_counter()
-        mode = ResearchMode(str(research_mode or session_payload.get("research_mode") or ResearchMode.LEGACY_BAYESIAN.value))
+        raw_mode = research_mode or session_payload.get("research_mode") or ResearchMode.LEGACY_BAYESIAN.value
+        mode = raw_mode if isinstance(raw_mode, ResearchMode) else ResearchMode(str(getattr(raw_mode, "value", raw_mode)))
         lic = validate_session_license(str(license_profile or session_payload.get("license_profile") or "unrestricted"))
         cohort = int(association_cohort if association_cohort is not None else self.default_assoc_cohort)
         timeout = float(per_engine_timeout_override if per_engine_timeout_override is not None else self.timeout_s)

@@ -191,7 +191,7 @@ def test_correction_supersession_and_unknown_not_absent(tmp_client):
 def test_partial_and_ambiguous_projection_and_parent_child_gating():
     # E_55 is a child of E_53; E_53 absent -> child feature gated as not eligible in projection!
     payload = {
-        "observed_answers": {"E_55": {"presence_status": "PRESENT", "value": "V_161"}},
+        "observed_answers": {"E_55": {"presence_status": "PRESENT", "value": "V_123"}},
         "pending_proposals": [],
         "proposal_audit_log": [],
         "license_profile": "research_only",
