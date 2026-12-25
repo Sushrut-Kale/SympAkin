@@ -262,8 +262,8 @@ def reconcile_v5_0_c_discrepancies() -> list[dict[str, Any]]:
         {
             "discrepancy_id": "DISC_13",
             "topic": "License mixing risk (research_only models vs unrestricted endpoints)",
-            "reported_in_v5_0_c": "Cohort 4 (13,079 diseases) and V5.0-C models carry research_only license profile",
-            "verified_reality": "Unrestricted sessions must only execute unrestricted models/cohorts (V3.1 Bayesian + unrestricted Cohort 1/4).",
+            "reported_in_v5_0_c": "Cohort 4 (13,079 diseases) and KG context carry research_only license profile while public-domain/CC-BY models carry unrestricted",
+            "verified_reality": "Capability registry confirms association_research_only_cohort_1, association_research_only_cohort_4, and knowledge_graph_v5 require research_only license; V3.1 + V5.0-C models + association_unrestricted cohorts carry unrestricted license.",
             "severity": "HIGH",
             "v5_0_d_remediation": "license_guard + engine_router enforce fail-closed INELIGIBLE_LICENSE blocking of research_only engines on unrestricted sessions.",
             "status": "RECONCILED_AND_ENFORCED",

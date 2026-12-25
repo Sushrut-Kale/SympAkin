@@ -106,6 +106,7 @@ def execute_v5c_probabilistic_adapter(
 
     # Discriminative LogReg / LightGBM DDXPlus models were trained on complete sparse intake vectors -> guard sparse single-cue queries!
     if model_id in ("ddxplus_logreg_v5c", "ddxplus_lightgbm_v5c"):
+        loader._check_fault(model_id)
         sha = entry["artifact_checksums"]["weights_sha256"]
         cls_obj = SparseLinearLogitModel if "logreg" in model_id else NativeLightGBMModel
         mdl = cls_obj.load(models_dir, model_id, verify_sha=sha)
@@ -159,6 +160,7 @@ def execute_v5c_probabilistic_adapter(
 
     # NHAMCS LogReg / LightGBM
     if model_id in ("nhamcs_ed_logreg_v5c", "nhamcs_ed_lightgbm_v5c"):
+        loader._check_fault(model_id)
         sha = entry["artifact_checksums"]["weights_sha256"]
         cls_obj = SparseLinearLogitModel if "logreg" in model_id else NativeLightGBMModel
         mdl = cls_obj.load(models_dir, model_id, verify_sha=sha)

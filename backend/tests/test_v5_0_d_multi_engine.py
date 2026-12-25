@@ -91,13 +91,14 @@ def test_license_boundary_blocks_research_only_under_unrestricted(tmp_client):
             "sex": "M",
             "chief_complaint": "cough fever",
             "observed_answers": {"E_91": {"presence_status": "PRESENT", "value": None}},
-            "research_mode": "DDXPLUS_MODEL_COMPARISON",
+            "research_mode": "MULTI_ENGINE_RESEARCH",
             "license_profile": "unrestricted",
         },
     )
     assert r.status_code == 200
     body = r.json()
-    assert body["engine_outputs"]["ddxplus_logreg_v5c"]["eligibility_status"] == RoutingStatus.INELIGIBLE_LICENSE.value
+    assert body["engine_outputs"]["knowledge_graph_v5"]["eligibility_status"] == RoutingStatus.INELIGIBLE_LICENSE.value
+    assert body["engine_outputs"]["association_research_only_cohort_4"]["eligibility_status"] == RoutingStatus.INELIGIBLE_LICENSE.value
     assert body["engine_outputs"]["ddxplus_bayesian_eig_v3"]["execution_status"] == "EXECUTED"
 
 

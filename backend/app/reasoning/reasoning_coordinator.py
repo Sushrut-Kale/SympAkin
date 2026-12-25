@@ -75,11 +75,15 @@ class ReasoningCoordinator:
         confirmed = ledger_confirmed_only(ledger)
 
         # Step 2: Independent safety screening unconditionally (independent of model engines!)
+        mapped_init = list(session_payload.get("mapped_initial_evidence") or [])
+        obs_dict = dict(session_payload.get("observed_answers") or {})
+        mapped_conf = float(mapped_init[0].get("confidence", 1.0)) if mapped_init else (1.0 if obs_dict else 0.0)
         safety_res = run_independent_safety_screen(
             self.svc.safety,
             free_texts=list(session_payload.get("free_texts") or []),
-            observed_answers=dict(session_payload.get("observed_answers") or {}),
+            observed_answers=obs_dict,
             prior_safety_screen=session_payload.get("safety_screen"),
+            mapped_confidence=mapped_conf,
         )
 
         # Step 3: Project CONFIRMED observations per engine & compute engineering coverage
@@ -228,6 +232,9 @@ class ReasoningCoordinator:
             ledger=ledger,
             engine_proposals=q_proposals,
         )
+        if mode == ResearchMode.LEGACY_BAYESIAN and session_payload.get("stopping_reason") is not None and session_payload.get("pending_question") is None:
+            q_coord["next_question"] = None
+            q_coord["reason"] = f"LEGACY_STOPPING_PRESERVED:{session_payload.get('stopping_reason')}"
 
         # Step 8: Stopping & abstention evaluation
         stop_info = determine_stopping_and_abstention(

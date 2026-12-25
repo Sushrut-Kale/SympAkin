@@ -1,8 +1,8 @@
 {
-  "completed_utc": "2026-12-25T16:02:43.927785+00:00",
-  "duration_s": 0.81,
+  "completed_utc": "2026-12-25T16:09:15.542294+00:00",
+  "duration_s": 0.79,
   "frozen_verification": {
-    "verified_utc": "2026-12-25T16:02:43.125128+00:00",
+    "verified_utc": "2026-12-25T16:09:14.766390+00:00",
     "v3_bayesian_model": {
       "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
       "expected_sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",

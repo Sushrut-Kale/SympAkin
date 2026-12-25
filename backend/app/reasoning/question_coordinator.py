@@ -34,6 +34,13 @@ def coordinate_questions(
             "deduplicated_count": 0,
             "reason": "TIER_1_URGENT_SAFETY_ESCALATION_ACTIVE",
         }
+    if safety_res.get("status") == "UNSUPPORTED_PRESENTATION":
+        return {
+            "next_question": None,
+            "candidates": [],
+            "deduplicated_count": 0,
+            "reason": "UNSUPPORTED_PRESENTATION_ABSTAIN",
+        }
 
     confirmed = ledger_confirmed_only(ledger)
     answered_targets = {obs.original_source_concept for obs in confirmed} | {obs.canonical_concept_id for obs in confirmed}

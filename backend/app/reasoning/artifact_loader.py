@@ -37,7 +37,11 @@ class BoundedRuntimeArtifactManager:
 
     def _check_fault(self, engine_id: str) -> None:
         if engine_id in self._forced_failures:
-            raise self._forced_failures[engine_id]
+            flt = self._forced_failures[engine_id]
+            if callable(flt):
+                flt()
+            else:
+                raise flt
 
     def get_association_engine(self, license_profile: str, cohort: int) -> AssociationReasoningEngine:
         eid = f"association_{license_profile}_cohort_{int(cohort)}"

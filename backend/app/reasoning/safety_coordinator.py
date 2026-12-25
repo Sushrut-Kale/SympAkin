@@ -36,4 +36,7 @@ def run_independent_safety_screen(
         res["status"] = prior_safety_screen.get("status", "URGENT_ESCALATION")
         res["triggered_rules"] = list(prior_safety_screen.get("triggered_rules", []))
         res["warnings"] = list(dict.fromkeys(list(res.get("warnings", [])) + ["Prior urgent safety escalation retained independently across proposal rejection or update."]))
+    elif prior_safety_screen and prior_safety_screen.get("status") == "UNSUPPORTED_PRESENTATION" and not observed_answers:
+        res["status"] = "UNSUPPORTED_PRESENTATION"
+        res["ood_detected"] = True
     return res

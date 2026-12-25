@@ -62,7 +62,7 @@ def main() -> None:
         ("SCORE_SEMANTICS_ISOLATION_POLICY.md", "Score Semantics Isolation & Non-Fusion Guarantee",
          "Strictly enforces `ScoreType` segregation (`CLOSED_SET_MODEL_PROBABILITY`, `SOURCE_SPECIFIC_CLASS_PROBABILITY`, `CONDITIONAL_PHENOTYPE_FREQUENCY`, `ASSOCIATION_RELEVANCE_SCORE`, `GRAPH_RELATIONSHIP_SUPPORT`). Cross-scale numeric fusion raises `ValueError` (`SCORE_SEMANTICS_VIOLATION`)."),
         ("LICENSE_AWARE_ROUTING_POLICY.md", "License-Aware Routing Enforcement",
-         f"Sessions under `unrestricted` license deterministically mark `research_only` models (`ddxplus_v5c`, `nhamcs`, `namcs`, `phenopacket`, `cohort_1/4_research_only`) as `INELIGIBLE_LICENSE`. Verified blocked check: `{fsec['license_block_status']}`."),
+         f"Sessions under `unrestricted` license deterministically mark `research_only` artifacts (`knowledge_graph_v5`, `association_research_only_cohort_1`, `association_research_only_cohort_4`) as `INELIGIBLE_LICENSE` while permitting `unrestricted` V3.1 Bayesian, V5.0-C CC-BY/public-domain models, and `association_unrestricted` bundles. Verified blocked check: `{fsec['license_block_status']}`."),
         ("SETTING_SPECIFIC_ROUTING_POLICY.md", "Clinical Setting Scope & Confounding Protection",
          "Enforces `explicit_setting == 'ED'` for NHAMCS ED models and `explicit_setting == 'AMBULATORY'` for NAMCS models due to V5.0-C setting confounding (`AUROC=0.9984`)."),
         ("LEGACY_BEHAVIOR_PARITY_REPORT.md", "Legacy V3.1 Exact Behavior Parity Verification",

@@ -381,9 +381,13 @@ def run_fault_injection_and_security(tmp_dir: Path) -> dict[str, Any]:
         base_payload = {
             "age": 42,
             "sex": "M",
-            "chief_complaint": "chest pain radiating to left arm",
-            "free_texts": ["chest pain radiating to left arm"],
-            "observed_answers": {"E_53": {"presence_status": "PRESENT", "value": None}},
+            "chief_complaint": "crushing chest pain radiating to left arm and shortness of breath",
+            "free_texts": ["crushing chest pain radiating to left arm and shortness of breath"],
+            "observed_answers": {
+                "E_53": {"presence_status": "PRESENT", "value": None},
+                "E_66": {"presence_status": "PRESENT", "value": None},
+                "E_91": {"presence_status": "ABSENT", "value": None},
+            },
             "pending_proposals": [],
             "pending_clarifications": [],
             "proposal_audit_log": [],
@@ -401,14 +405,17 @@ def run_fault_injection_and_security(tmp_dir: Path) -> dict[str, Any]:
         tamper_eo = res_tamper["orchestration"].engine_outputs["ddxplus_logreg_v5c"]
         v3_tamper_eo = res_tamper["orchestration"].engine_outputs["ddxplus_bayesian_eig_v3"]
 
-        # 2. Timeout fault isolation
+        # 2. Timeout fault isolation using deterministic delay inside adapter execution
+        coord.loader.inject_fault("ddxplus_logreg_v5c", lambda: time.sleep(0.18))
         res_to = coord.orchestrate(
-            "fault_to", base_payload, 1, research_mode="BAYESIAN_WITH_ASSOCIATION_SHADOW", license_profile="unrestricted", per_engine_timeout_override=1e-9
+            "fault_to", base_payload, 1, research_mode="DDXPLUS_MODEL_COMPARISON", license_profile="research_only", per_engine_timeout_override=0.05
         )
+        coord.loader.clear_faults()
+        to_eo = res_to["orchestration"].engine_outputs["ddxplus_logreg_v5c"]
 
-        # 3. License mismatch guard (research_only engine blocked in unrestricted session)
-        res_lic = coord.orchestrate("fault_lic", base_payload, 1, research_mode="DDXPLUS_MODEL_COMPARISON", license_profile="unrestricted")
-        lic_eo = res_lic["orchestration"].engine_outputs["ddxplus_logreg_v5c"]
+        # 3. License mismatch guard (research_only KG & cohort_4_research_only blocked under unrestricted session)
+        res_lic = coord.orchestrate("fault_lic", base_payload, 1, research_mode="MULTI_ENGINE_RESEARCH", license_profile="unrestricted")
+        lic_eo = res_lic["orchestration"].engine_outputs["knowledge_graph_v5"]
 
         # 4. Incompatible score fusion blocker
         fusion_blocked = False
@@ -455,7 +462,7 @@ def run_fault_injection_and_security(tmp_dir: Path) -> dict[str, Any]:
             "tamper_isolated_failed_status": tamper_eo.eligibility_status.value,
             "tamper_healthy_v3_status": v3_tamper_eo.execution_status,
             "tamper_safety_preserved": bool(res_tamper["orchestration"].safety_screen["escalation_required"]),
-            "timeout_graceful_handled": any(eo.execution_status in ("TIMED_OUT", "EXECUTED") for eo in res_to["orchestration"].engine_outputs.values()),
+            "timeout_graceful_handled": to_eo.execution_status == "TIMED_OUT",
             "license_block_status": lic_eo.eligibility_status.value,
             "score_fusion_strictly_blocked": fusion_blocked,
             "worker_down_rule_fallback_ok": bool(fb_res.get("accepted_evidence") or fb_res.get("extracted_entities")),
