@@ -609,8 +609,9 @@ class ConversationEngine:
                         raise ValidationInputError("CORRECT requires proposal_id or existing evidence_id.")
                     self.svc._validate_ddxplus_observation(eid, pst_new, val_new)
                     from datetime import timedelta as _td
+                    import secrets as _secrets
                     corr_exp_iso = (datetime.now(timezone.utc) + _td(seconds=int(self.cfg.get("proposal_ttl_seconds", 900)))).strftime("%Y-%m-%dT%H:%M:%SZ")
-                    new_pid = f"prop_r{sess['revision'] + 1}_{eid}_corr{idx_item}"
+                    new_pid = f"prop_r{sess['revision'] + 1}_{eid}_corr{idx_item}_{_secrets.token_hex(6)}"
                     corr_prop = self.svc._finalize_server_proposal({
                         "proposal_id": new_pid,
                         "session_id": session_id,

@@ -1,10 +1,10 @@
 {
   "total_cases": 55,
-  "passed_cases": 54,
-  "failed_cases": 1,
+  "passed_cases": 55,
+  "failed_cases": 0,
   "unauthorized_evidence_mutations": 0,
   "unconfirmed_evidence_commits": 0,
-  "cross_session_commits": 1,
+  "cross_session_commits": 0,
   "partial_invalid_batch_commits": 0,
   "confirmation_polarity_override_accepted": 0,
   "cases": [
@@ -504,12 +504,12 @@
       "case_id": "CS42_cross_session_proposal_blocked",
       "category": "cross_session",
       "expected": "REJECT",
-      "actual_status": 200,
+      "actual_status": 422,
       "obs_count_before": 0,
       "obs_count_after": 0,
       "rev_before": 1,
       "rev_after": 1,
-      "passed": false,
+      "passed": true,
       "detail": ""
     },
     {

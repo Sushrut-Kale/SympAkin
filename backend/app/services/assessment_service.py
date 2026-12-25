@@ -724,8 +724,9 @@ class AssessmentService:
             idx += 1
             seen_eids.add(peid)
             span_obj = {"text": ans_p.get("notes") or active_question.get("question_text", ""), "start": 0, "end": 0}
+            pid_u = f"prop_r{session_revision}_{peid}_{idx}_{secrets.token_hex(6)}"
             proposals.append(self._finalize_server_proposal({
-                "proposal_id": f"prop_r{session_revision}_{peid}_{idx}",
+                "proposal_id": pid_u,
                 "session_id": session_id,
                 "assessment_id": session_id,
                 "conversation_id": session_id,
@@ -762,8 +763,9 @@ class AssessmentService:
             ent = entities_by_eid.get(eid, {})
             confs = rt.get("confidences") or {}
             span_obj = {"text": upd.get("source_observation") or ent.get("mention_text", ""), "start": ent.get("start"), "end": ent.get("end")}
+            pid_u2 = f"prop_r{session_revision}_{eid}_{idx}_{secrets.token_hex(6)}"
             proposals.append(self._finalize_server_proposal({
-                "proposal_id": f"prop_r{session_revision}_{eid}_{idx}",
+                "proposal_id": pid_u2,
                 "session_id": session_id,
                 "assessment_id": session_id,
                 "conversation_id": session_id,
@@ -1257,7 +1259,7 @@ class AssessmentService:
                 if ep.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED") and ep.get("evidence_id") == reid:
                     ep["status"] = "SUPERSEDED"
             new_prop = self._finalize_server_proposal({
-                "proposal_id": f"prop_r{sess['revision'] + 1}_{reid}_clar1",
+                "proposal_id": f"prop_r{sess['revision'] + 1}_{reid}_clar1_{secrets.token_hex(6)}",
                 "session_id": session_id,
                 "assessment_id": session_id,
                 "conversation_id": session_id,
@@ -1467,7 +1469,7 @@ class AssessmentService:
                         raise ValidationInputError("CORRECT requires proposal_id or existing evidence_id.")
 
                     self._validate_ddxplus_observation(eid_target, pst_new, val_new)
-                    new_pid = f"prop_r{sess['revision'] + 1}_{eid_target}_corr{idx_it}"
+                    new_pid = f"prop_r{sess['revision'] + 1}_{eid_target}_corr{idx_it}_{secrets.token_hex(6)}"
                     corr_prop = self._finalize_server_proposal({
                         "proposal_id": new_pid,
                         "session_id": session_id,

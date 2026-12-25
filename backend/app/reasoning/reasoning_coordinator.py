@@ -286,6 +286,11 @@ class ReasoningCoordinator:
                 cancelled_queued = fut.cancel()
                 dec = submitted[fut]
                 eid = dec.engine_id
+                if cancelled_queued:
+                    with self._pool_lock:
+                        cur_c = self._inflight_counts.get(eid, 0)
+                        if cur_c > 0:
+                            self._inflight_counts[eid] = cur_c - 1
                 spec = self.capabilities[eid]
                 engine_outputs[eid] = EngineExecutionOutput(
                     engine_id=eid,

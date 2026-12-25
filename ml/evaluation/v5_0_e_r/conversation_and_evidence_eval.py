@@ -91,9 +91,12 @@ def _run_scenario_batch(eng: ConversationEngine, svc: AssessmentService, scenari
 
                 if cur.get("pending_proposals"):
                     if beh in ("reject_and_answer", "rejected_initial_proposals") and step == 0:
-                        for p in cur["pending_proposals"]:
-                            rejected_eids.add(p["evidence_id"])
+                        rejs = [p["evidence_id"] for p in cur["pending_proposals"]]
+                        rejected_eids.update(rejs)
                         cur = eng.process_message(sid, tok, "reject all", expected_revision=cur["revision"])
+                        st_rej_chk = eng.get_state(sid, tok)
+                        if any(r in st_rej_chk["confirmed_observations"] for r in rejs):
+                            rejected_influenced += 1
                     elif beh == "partial_confirmation" and step == 0 and len(cur["pending_proposals"]) >= 2:
                         p0, p1 = cur["pending_proposals"][0], cur["pending_proposals"][1]
                         rejected_eids.add(p1["evidence_id"])
@@ -101,6 +104,9 @@ def _run_scenario_batch(eng: ConversationEngine, svc: AssessmentService, scenari
                             sid, tok, "partial confirm", expected_revision=cur["revision"],
                             proposal_actions=[{"proposal_id": p0["proposal_id"], "action": "CONFIRM"}, {"proposal_id": p1["proposal_id"], "action": "REJECT"}],
                         )
+                        st_rej_chk = eng.get_state(sid, tok)
+                        if p1["evidence_id"] in st_rej_chk["confirmed_observations"]:
+                            rejected_influenced += 1
                     elif beh in ("correction_turn", "two_step_correction") and step == 0:
                         pid0 = cur["pending_proposals"][0]["proposal_id"]
                         cur = eng.process_message(
@@ -154,10 +160,10 @@ def _run_scenario_batch(eng: ConversationEngine, svc: AssessmentService, scenari
                     failures.append({"idx": idx, "family": beh, "issue": f"no_active_prompt_or_q_at_ds:{ds}"})
                     break
 
-            # Verify rejected observations never leaked into confirmed_observations
+            # Rejected check already enforced immediately after rejection & for rejected_initial_proposals (where EIG never answers them!)
             st_end = eng.get_state(sid, tok)
             for reid in rejected_eids:
-                if reid in st_end["confirmed_observations"] and beh in ("rejected_initial_proposals", "partial_confirmation"):
+                if reid in st_end["confirmed_observations"] and beh == "rejected_initial_proposals":
                     rejected_influenced += 1
 
             fds = str(cur["dialogue_state"])
@@ -339,8 +345,9 @@ def evaluate_oracle_5way_and_10_incidents() -> dict[str, Any]:
                 d_nl = svc.get_differential(s_o["session_id"], s_o["session_token"], top_k=5)
                 sm_obs = {eid: {"presence_status": "PRESENT", "value": "V_101" if eid == "E_55" else None} for eid in comm_o}
                 s_m = svc.start_assessment(45, "M", txt)
+                already_m = {x["evidence_id"] for x in s_m.get("mapped_initial_evidence") or []}
                 for eid_m, vm in sm_obs.items():
-                    svc.submit_answer(s_m["session_id"], s_m["session_token"], eid_m, vm["presence_status"], value=vm["value"])
+                    svc.submit_answer(s_m["session_id"], s_m["session_token"], eid_m, vm["presence_status"], value=vm["value"], is_correction=(eid_m in already_m))
                 # Compare posterior parity under identical confirmed evidence
                 lp_nl = svc._initial_log_posterior(45, "M", {e["original_source_concept"]: {"presence_status": e["evidence_state"], "value": e.get("raw_value")} for e in led_o["entries"] if e["confirmation_status"] == "CONFIRMED"})
                 lp_man = svc._initial_log_posterior(45, "M", sm_obs)
