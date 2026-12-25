@@ -1,7 +1,7 @@
 """Headless Blender 5.3 + MPFB2 Builder for SympAkin Rigged CC0 Adult Doctor (Primary + LOD1 + LOD2).
 
 Run:
-  "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --python frontend/scripts/build_doctor_glb.py
+  "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" --background --python-exit-code 1 --python frontend/scripts/build_doctor_glb.py
 """
 
 from __future__ import annotations
@@ -23,15 +23,20 @@ MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)
 
 
 def clear_scene() -> None:
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+    for obj in list(bpy.data.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+    for mesh in list(bpy.data.meshes):
+        bpy.data.meshes.remove(mesh, do_unlink=True)
+    for mat in list(bpy.data.materials):
+        bpy.data.materials.remove(mat, do_unlink=True)
 
 
 def find_first_asset(subdir: str, preferred_tokens: tuple[str, ...]) -> Path | None:
-    from mpfb.services.locationservice import LocationService
+    from bl_ext.user_default.mpfb.services.locationservice import LocationService
     root = Path(LocationService.get_mpfb_data(subdir))
     if not root.exists():
         return None
-    candidates = list(root.rglob("*.mhclo")) + list(root.rglob("*.mhmat"))
+    candidates = sorted(list(root.rglob("*.mhclo")) + list(root.rglob("*.mhmat")))
     for tok in preferred_tokens:
         for c in candidates:
             if tok.lower() in c.as_posix().lower():
@@ -40,14 +45,19 @@ def find_first_asset(subdir: str, preferred_tokens: tuple[str, ...]) -> Path | N
 
 
 def find_rig_name() -> str:
-    from mpfb.services.locationservice import LocationService
-    std_dir = Path(LocationService.get_mpfb_data("rigs")) / "standard"
-    for cand in ("default", "game_engine", "cmu_mb", "mixamo"):
-        if (std_dir / f"rig.{cand}.json").is_file():
-            return cand
-    for f in sorted(std_dir.glob("rig.*.json")):
-        return f.stem.replace("rig.", "")
-    raise RuntimeError(f"No standard MPFB rig found in {std_dir}")
+    from bl_ext.user_default.mpfb.services.locationservice import LocationService
+    # Check both user mpfb data & extension bundled mpfb data!
+    for root_dir in (
+        Path(LocationService.get_mpfb_data("rigs")) / "standard",
+        Path(LocationService.get_mpfb_data("rigs")),
+    ):
+        if root_dir.exists():
+            for cand in ("default", "game_engine", "cmu_mb", "mixamo"):
+                for hit in root_dir.rglob(f"rig.{cand}.json"):
+                    return cand
+            for f in sorted(root_dir.rglob("rig.*.json")):
+                return f.stem.replace("rig.", "")
+    return "default"
 
 
 def style_clothing_materials(objs: list[bpy.types.Object]) -> None:
@@ -272,7 +282,7 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> list[dict[str, o
 
 def main() -> None:
     clear_scene()
-    from mpfb.services.humanservice import HumanService
+    from bl_ext.user_default.mpfb.services.humanservice import HumanService
 
     basemesh = HumanService.create_human(
         mask_helpers=True,

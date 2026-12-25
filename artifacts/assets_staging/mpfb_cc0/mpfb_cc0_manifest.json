@@ -1,0 +1,74 @@
+[
+  {
+    "zip": "eyebrows01_cc0.zip",
+    "bytes": 11477790,
+    "sha256": "5425891dce613bef85c7117f7843cd49d57d1fb28127e76d77d2a2eaccb4fe78",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "eyelashes01_cc0.zip",
+    "bytes": 3493692,
+    "sha256": "b7b5eb97cfb930d93e8c067885801443bcab2dcbbe6c2c2cfff7ad87992077e8",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "hair01_cc0.zip",
+    "bytes": 227775853,
+    "sha256": "49445d69848a313ec41a9970f6a0fe4bcf925c9f1c6ef40a76f119c2e07940c9",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "makehuman_system_assets_cc0.zip",
+    "bytes": 280737770,
+    "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "pants01_cc0.zip",
+    "bytes": 21908723,
+    "sha256": "e4e0ec60db34f279be291a83cfd7b342a7c5cf09bb7676682a5f39f4f6ac4ad9",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "shirts01_cc0.zip",
+    "bytes": 24479483,
+    "sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "shoes01_cc0.zip",
+    "bytes": 82953569,
+    "sha256": "ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "skins01_cc0.zip",
+    "bytes": 104227958,
+    "sha256": "7495ab99287053bd19ff1636114e64b608994d9f7437fea6cc75ea387f96dba9",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "suits01_cc0.zip",
+    "bytes": 42624017,
+    "sha256": "2b1d8676f3863b188e9eea98c1d8f234543d54c440e791d92b819f8ee1861f19",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "suits02_cc0.zip",
+    "bytes": 192511027,
+    "sha256": "437f4d7ab92b698c1fb1047e7d62b22c11f195b2473e936118661dc8e6b7eb7a",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "system_eye_materials01_cc0.zip",
+    "bytes": 14310685,
+    "sha256": "acad4636c08ff96ac8a27775cfa071052c8cba9b21e0029b649bdd6ec7aeb332",
+    "license": "CC0-1.0"
+  },
+  {
+    "zip": "system_hair_materials01_cc0.zip",
+    "bytes": 86848462,
+    "sha256": "bfdbbf3407a7877e2ad5bee211310709b51cc6203e73c90bbb2adf71375848fe",
+    "license": "CC0-1.0"
+  }
+]
