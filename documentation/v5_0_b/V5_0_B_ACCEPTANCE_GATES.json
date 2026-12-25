@@ -1,0 +1,334 @@
+{
+  "phase": "SYMPAKIN_V5_0_B",
+  "evaluated_utc": "2026-12-25T13:35:09.919736+00:00",
+  "gates_total": 54,
+  "gates_passed": 51,
+  "gates_failed": 0,
+  "gates_blocked": 3,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "V5.0-A discrepancies investigated",
+      "status": "PASS",
+      "evidence": "7 discrepancies reconciled in V5_0_A_DISCREPANCY_REGISTER.csv"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "Critical data integrity issues resolved or affected records excluded",
+      "status": "PASS",
+      "evidence": "Separated 180,969 qualitative frequency categories; collapsed KG aggregator mirroring onto true upstream families"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "Historical frozen artifacts preserved",
+      "status": "PASS",
+      "evidence": "{\"v5_0_a_verified\": \"40/40\", \"v5_0_a_all_ok\": true, \"v5_0_a_mismatches\": [], \"historical_v2_to_v4_1\": {\"all_verified\": true, \"v2_frozen\": \"67/67\", \"v3_1_bayesian_model\": true, \"v4_0_a_nlp\": \"117/117\", \"v4_0_c_models\": {\"ner_medical\": true, \"semantic_encoder\": true, \"clinical_context_assertion\": true, \"dialogue_answer\": true}, \"v4_0_c_indexes\": {\"retrieval_index_unrestricted\": true, \"retrieval_index_research\": true}, \"v4_0_d_preserved_snapshot\": \"20/20\", \"v4_0_e_preserved_eval\": \"4/4\", \"v4_1_conversation_manifest\": \"31/31\"}, \"all_frozen_ok\": true}"
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "Reasoning eligibility policy enforced",
+      "status": "PASS",
+      "evidence": "5 separate capabilities enforced; non-disease & unresolved entries excluded from ranking"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "Canonical evidence input validated",
+      "status": "PASS",
+      "evidence": "ConfirmedEvidenceItem Pydantic schema enforces 6-value presence & rejects raw NLP weights"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "Confirmation-first behavior preserved",
+      "status": "PASS",
+      "evidence": "Unconfirmed/historical/family evidence excluded from ranking; zero session mutation"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "Knowledge graph loading operational",
+      "status": "PASS",
+      "evidence": "Verified V5.0-A Parquet & schema checksums before indexing"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "License profiles isolated",
+      "status": "PASS",
+      "evidence": "Separate unrestricted (4535 dis) vs research_only (13079 dis)"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "Quarantine data excluded",
+      "status": "PASS",
+      "evidence": "unverified_quarantine rejected at license_policy & bundle load checks"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "Disease cohorts validated",
+      "status": "PASS",
+      "evidence": "{\"unrestricted_cohort_0\": 48, \"unrestricted_cohort_1\": 158, \"unrestricted_cohort_2\": 399, \"unrestricted_cohort_3\": 777, \"unrestricted_cohort_4\": 4535, \"research_only_cohort_0\": 48, \"research_only_cohort_1\": 200, \"research_only_cohort_2\": 500, \"research_only_cohort_3\": 1000, \"research_only_cohort_4\": 13079}"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "Inverted index operational",
+      "status": "PASS",
+      "evidence": "sym_to_edges & dis_to_edges verified across all 10 bundles"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "Sparse retrieval operational",
+      "status": "PASS",
+      "evidence": "CSR vs dict vs DuckDB latencies (ms): {\"scipy_csr_sparse\": 0.722, \"python_dict_inverted\": 0.007, \"duckdb_parquet_scan\": 20.704}"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Candidate retrieval benchmarked",
+      "status": "PASS",
+      "evidence": "{\"union\": {\"recall_at_50\": 1.0, \"recall_at_200\": 1.0, \"mean_candidates\": 29.0}, \"intersection\": {\"recall_at_50\": 1.0, \"recall_at_200\": 1.0, \"mean_candidates\": 1.5}, \"weighted_overlap\": {\"recall_at_50\": 1.0, \"recall_at_200\": 1.0, \"mean_candidates\": 29.0}, \"idf_weighted\": {\"recall_at_50\": 1.0, \"recall_at_200\": 1.0, \"mean_candidates\": 29.0}, \"frequency_aware\": {\"recall_at_50\": 1.0, \"recall_at_200\": 1.0, \"mean_candidates\": 29.0}, \"source_quality_aware\": {\"recall_at_50\": 1.0, \"recall_at_200\": 1.0, \"mean_candidates\": 29.0}, \"combined\": {\"recall_at_50\": 1.0, \"recall_at_200\": 1.0, \"mean_candidates\": 29.0}}"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Evidence specificity weighting documented",
+      "status": "PASS",
+      "evidence": "Raw, IDF, capped IDF (cap=6.0), and smoothed IDF implemented & ablated"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Frequency evidence semantics preserved",
+      "status": "PASS",
+      "evidence": "Separated measured ratio vs interval vs qualitative vs binary edge"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Frequency intervals handled without fabricated probabilities",
+      "status": "PASS",
+      "evidence": "Conservative/midpoint/optimistic heuristic bounds preserved without point-probability claims"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "Source quality weighting evaluated",
+      "status": "PASS",
+      "evidence": "Quality-weighted vs unweighted ablation benchmarked cleanly"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "Source lineage deduplication verified",
+      "status": "PASS",
+      "evidence": "Monarch/PrimeKG/Hetionet phenotype edges deduplicated onto true upstream clinical families"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Positive evidence scoring operational",
+      "status": "PASS",
+      "evidence": "Bounded weighted specificity + relevance formulation active across all cohorts"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "Negative and missing evidence distinguished",
+      "status": "PASS",
+      "evidence": "Missing sparse entries never penalized as ABSENT; obligate & KB exclusions conservative"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "Medical conflicts handled transparently",
+      "status": "PASS",
+      "evidence": "450 conflict pairs loaded; flagged with conservative uncertainty penalty without averaging"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "Candidate ranking operational",
+      "status": "PASS",
+      "evidence": "10 methods compared; Cohort 0 dev combined Top-5=1.0"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "Association scores never presented as disease probabilities",
+      "status": "PASS",
+      "evidence": "Explicit AssociationScoreType enums & no softmax normalization"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "Evidence coverage measured",
+      "status": "PASS",
+      "evidence": "Per-query & per-candidate EvidenceCoverageReport emitted on every call"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Open-set handling operational",
+      "status": "PASS",
+      "evidence": "6 structured OpenSetStatus values verified across empty/unsupported/ambiguous inputs"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "Abstention evaluated",
+      "status": "PASS",
+      "evidence": "Pre/post-abstention accuracy tracked (Cohort 0 selective_top5=1.0)"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "Graph traversal bounded and semantically valid",
+      "status": "PASS",
+      "evidence": "bounded_traverse_disease_neighborhood capped at depth<=2, nodes<=200"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "Ontology equivalence rules enforced",
+      "status": "PASS",
+      "evidence": "Parent family symptoms never blindly propagated to every subtype"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Grounded explanations operational",
+      "status": "PASS",
+      "evidence": "Deterministic templates with conflict/tier limitations emitted per candidate"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "Explanation provenance verified",
+      "status": "PASS",
+      "evidence": "validate_explanation_provenance passed across all demonstrations & tests"
+    },
+    {
+      "gate_id": "GATE_31",
+      "title": "Experimental association question selection operational",
+      "status": "PASS",
+      "evidence": "ASSOCIATION_DISCRIMINATION_SCORE active without falsely labeling Bayesian EIG"
+    },
+    {
+      "gate_id": "GATE_32",
+      "title": "Question eligibility enforced",
+      "status": "PASS",
+      "evidence": "Strictly filters PATIENT_ANSWERABLE questions; rejects lab/imaging/clinician prompts"
+    },
+    {
+      "gate_id": "GATE_33",
+      "title": "NLP compatibility audited",
+      "status": "PASS",
+      "evidence": "Audited 32 surface entries & all V4.1 gaps"
+    },
+    {
+      "gate_id": "GATE_34",
+      "title": "Independent safety behavior preserved",
+      "status": "PASS",
+      "evidence": "Safety warning emitted; V4.1 independent SafetyScreener untouched"
+    },
+    {
+      "gate_id": "GATE_35",
+      "title": "Evaluation protocol defined",
+      "status": "PASS",
+      "evidence": "Separated DDXPlus validate dev, graph consistency, and source-held-out benchmarks; locked test untouched"
+    },
+    {
+      "gate_id": "GATE_36",
+      "title": "Leakage prevention verified",
+      "status": "PASS",
+      "evidence": "Source-held-out Top-10=0.85, MRR=0.726 with shared-lineage mirrors stripped"
+    },
+    {
+      "gate_id": "GATE_37",
+      "title": "Baseline comparisons executed",
+      "status": "PASS",
+      "evidence": "All 10 baselines benchmarked across Cohorts 0, 1, and 4"
+    },
+    {
+      "gate_id": "GATE_38",
+      "title": "Cohort scaling experiments executed",
+      "status": "PASS",
+      "evidence": "{\"unrestricted_cohort_0\": 4.68, \"unrestricted_cohort_1\": 5.49, \"unrestricted_cohort_2\": 6.02, \"unrestricted_cohort_3\": 6.4, \"unrestricted_cohort_4\": 6.82, \"research_only_cohort_0\": 6.14, \"research_only_cohort_1\": 6.86, \"research_only_cohort_2\": 6.99, \"research_only_cohort_3\": 7.34, \"research_only_cohort_4\": 8.15}"
+    },
+    {
+      "gate_id": "GATE_39",
+      "title": "Ablation experiments executed",
+      "status": "PASS",
+      "evidence": "{\"full_model\": {\"n\": 48, \"recall_retrieved\": 1.0, \"top1\": 0.875, \"top3\": 0.9792, \"top5\": 1.0, \"top10\": 1.0, \"top20\": 1.0, \"mrr\": 0.9278, \"mrr_ci95\": [0.8604, 0.9775], \"ndcg_at_10\": 0.9461, \"abstention_rate\": 0.0, \"selective_top5_accuracy\": 1.0}, \"no_idf\": {\"n\": 48, \"recall_retrieved\": 1.0, \"top1\": 0.875, \"top3\": 0.9792, \"top5\": 1.0, \"top10\": 1.0, \"top20\": 1.0, \"mrr\": 0.9278, \"mrr_ci95\": [0.8604, 0.9775], \"ndcg_at_10\": 0.9461, \"abstention_rate\": 0.0, \"selective_top5_accuracy\": 1.0}, \"no_frequency\": {\"n\": 48, \"recall_retrieved\": 1.0, \"top1\": 0.875, \"top3\": 0.9792, \"top5\": 1.0, \"top10\": 1.0, \"top20\": 1.0, \"mrr\": 0.9278, \"mrr_ci95\": [0.8604, 0.9775], \"ndcg_at_10\": 0.9461, \"abstention_rate\": 0.0, \"selective_top5_accuracy\": 1.0}, \"no_source_quality\": {\"n\": 48, \"recall_retrieved\": 1.0, \"top1\": 0.875, \"top3\": 0.9792, \"top5\": 1.0, \"top10\": 1.0, \"top20\": 1.0, \"mrr\": 0.9278, \"mrr_ci95\": [0.8604, 0.9775], \"ndcg_at_10\": 0.9461, \"abstention_rate\": 0.0, \"selective_top5_accuracy\": 1.0}, \"no_negative_evidence\": {\"n\": 48, \"recall_retrieved\": 1.0, \"top1\": 0.875, \"top3\": 0.9792, \"top5\": 1.0, \"top10\": 1.0, \"top20\": 1.0, \"mrr\": 0.9278, \"mrr_ci95\": [0.8604, 0.9775], \"ndcg_at_10\": 0.9461, \"abstention_rate\": 0.0, \"selective_top5_accuracy\": 1.0}, \"no_conflict_penalty\": {\"n\": 48, \"recall_retrieved\": 1.0, \"top1\": 0.875, \"top3\": 0.9792, \"top5\": 1.0, \"top10\": 1.0, \"top20\": 1.0, \"mrr\": 0.9278, \"mrr_ci95\": [0.8604, 0.9775], \"ndcg_at_10\": 0.9461, \"abstention_rate\": 0.0, \"selective_top5_accuracy\": 1.0}, \"no_coverage_bonus\": {\"n\": 48, \"recall_retrieved\": 1.0, \"top1\": 0.875, \"top3\": 0.9792, \"top5\": 1.0, \"top10\": 1.0, \"top20\": 1.0, \"mrr\": 0.9278, \"mrr_ci95\": [0.8604, 0.9775], \"ndcg_at_10\": 0.9461, \"abstention_rate\": 0.0, \"selective_top5_accuracy\": 1.0}}"
+    },
+    {
+      "gate_id": "GATE_40",
+      "title": "Robustness and invariance tests passed",
+      "status": "PASS",
+      "evidence": "Duplicate evidence/source/reorder invariants verified (<1e-9 delta)"
+    },
+    {
+      "gate_id": "GATE_41",
+      "title": "Local research CLI operational",
+      "status": "PASS",
+      "evidence": "ml.association_reasoning.cli supports status, inspect, rank, explain, suggest-question, conflicts"
+    },
+    {
+      "gate_id": "GATE_42",
+      "title": "Safe artifact serialization verified",
+      "status": "PASS",
+      "evidence": "CSR matrices serialized strictly numeric allow_pickle=False + Parquet + SHA256 verification"
+    },
+    {
+      "gate_id": "GATE_43",
+      "title": "Engine registry operational",
+      "status": "PASS",
+      "evidence": "10 engines registered as RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "gate_id": "GATE_44",
+      "title": "Performance and memory measured",
+      "status": "PASS",
+      "evidence": "Index footprint=33.02 MB, peak_rss=2596.8 MB"
+    },
+    {
+      "gate_id": "GATE_45",
+      "title": "Concurrency verified",
+      "status": "PASS",
+      "evidence": "50-thread Cohort 4 deterministic=True, QPS=73.99"
+    },
+    {
+      "gate_id": "GATE_46",
+      "title": "Security and privacy checks completed",
+      "status": "PASS",
+      "evidence": "Pydantic extra='forbid', bounded traversal, checksum verification, zero patient PII retention"
+    },
+    {
+      "gate_id": "GATE_47",
+      "title": "Offline execution verified",
+      "status": "PASS",
+      "evidence": "outbound_attempts=0, external_api_calls=0"
+    },
+    {
+      "gate_id": "GATE_48",
+      "title": "Historical regression tests executed",
+      "status": "PASS",
+      "evidence": "{\"total_collected\": 99, \"total_passed\": 99, \"total_failed\": 0, \"total_skipped\": 0, \"venv_suite\": {\"passed\": 92, \"failed\": 0, \"skipped\": 0, \"files\": 12}, \"venv_nlp_suite\": {\"passed\": 7, \"failed\": 0, \"skipped\": 0, \"files\": 1}, \"per_file\": {\"medical_data_repository/10_tests/test_repository.py\": 20, \"ml/tests/test_math_and_ml.py\": 7, \"ml/tests/test_v5_0_a_knowledge_engineering.py\": 5, \"ml/tests/test_v5_0_b_association_reasoning.py\": 5, \"backend/tests/test_backend_api_security.py\": 5, \"backend/tests/test_v3_1_hardening.py\": 12, \"nlp/tests/test_nlp_data_pipeline.py\": 7, \"nlp/tests/test_v4_0_b_engine.py\": 6, \"nlp/tests/test_v4_0_c_models.py\": 7, \"nlp/tests/test_v4_0_d_hybrid.py\": 7, \"nlp/tests/test_v4_0_e_evaluation_and_safety.py\": 7, \"nlp/tests/test_v4_0_e_r_remediation.py\": 6, \"nlp/tests/test_v4_1_conversation.py\": 5}}"
+    },
+    {
+      "gate_id": "GATE_49",
+      "title": "Research demonstrations executed",
+      "status": "PASS",
+      "evidence": "26 demonstrations executed & serialized"
+    },
+    {
+      "gate_id": "GATE_50",
+      "title": "No unauthorized production activation",
+      "status": "PASS",
+      "evidence": "association_engines_activated_in_sessions=False"
+    },
+    {
+      "gate_id": "GATE_51",
+      "title": "Fresh human-reviewed patient-language evaluation available",
+      "status": "BLOCKED",
+      "evidence": "0/750 human-reviewed turns in human_review_queue_v4_0_b.csv"
+    },
+    {
+      "gate_id": "GATE_52",
+      "title": "Clinician safety review available",
+      "status": "BLOCKED",
+      "evidence": "backend/app/safety/screener.py EMERGENCY_RED_FLAG_RULES remain REQUIRES_CLINICIAN_REVIEW"
+    },
+    {
+      "gate_id": "GATE_53",
+      "title": "Independent clinical association reasoning qualification available",
+      "status": "BLOCKED",
+      "evidence": "Cohorts 1-4 consist predominantly of rare diseases without independent clinical evaluation cohorts"
+    },
+    {
+      "gate_id": "GATE_54",
+      "title": "Versioned release and V5.0-C handoff prepared",
+      "status": "PASS",
+      "evidence": "ASSOCIATION_RELEASE_MANIFEST.json + V5_0_C_PROBABILISTIC_EXPANSION_HANDOFF.md written"
+    }
+  ]
+}

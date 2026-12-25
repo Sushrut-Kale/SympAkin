@@ -1,0 +1,519 @@
+[
+  {
+    "demo_id": "01_single_common_symptom",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "02_multiple_compatible_symptoms",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_02a9cd9ad219e9",
+        "name": "47,XYY syndrome",
+        "score": 0.38366,
+        "provenance_traces": 2
+      },
+      {
+        "disease_id": "CANDIS_07141bad6f857a",
+        "name": "Biemond syndrome type 2",
+        "score": 0.27518,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.260004,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "03_overlapping_candidates",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.371761,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_02a9cd9ad219e9",
+        "name": "47,XYY syndrome",
+        "score": 0.325439,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_09fbe3f187da47",
+        "name": "chromosome 18q deletion syndrome",
+        "score": 0.325439,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "04_rare_symptom",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "05_explicit_negative_symptom",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "06_unknown_symptom",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "07_unconfirmed_evidence_rejection",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "INSUFFICIENT_EVIDENCE",
+    "abstained": true,
+    "abstention_reason": "NO_CONFIRMED_CURRENT_PATIENT_POSITIVE_SYMPTOMS",
+    "top_candidates": [],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "08_historical_symptom_exclusion",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "INSUFFICIENT_EVIDENCE",
+    "abstained": true,
+    "abstention_reason": "NO_CONFIRMED_CURRENT_PATIENT_POSITIVE_SYMPTOMS",
+    "top_candidates": [],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "09_family_history_handling",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "INSUFFICIENT_EVIDENCE",
+    "abstained": true,
+    "abstention_reason": "NO_CONFIRMED_CURRENT_PATIENT_POSITIVE_SYMPTOMS",
+    "top_candidates": [],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "10_contradictory_observations",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "11_unsupported_disease_scope",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "UNSUPPORTED_EVIDENCE",
+    "abstained": true,
+    "abstention_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
+    "top_candidates": [],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "12_ambiguous_symptom_narrow_margin",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "AMBIGUOUS_CANDIDATES",
+    "abstained": false,
+    "abstention_reason": "CLOSE_CANDIDATE_SEPARATION_MARGIN_0.0",
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_02a9cd9ad219e9",
+        "name": "47,XYY syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_09fbe3f187da47",
+        "name": "chromosome 18q deletion syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_0099c1cd27f19d",
+        "name": "DeSanto-Shinawi syndrome due to WAC point mutation",
+        "score": 0.51168,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "13_source_conflict_pair",
+    "cohort": "COHORT_4",
+    "license_profile": "research_only",
+    "open_set_status": "AMBIGUOUS_CANDIDATES",
+    "abstained": false,
+    "abstention_reason": "CLOSE_CANDIDATE_SEPARATION_MARGIN_0.0",
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_0000c7f6decaf2",
+        "name": "intellectual developmental disorder, autosomal dominant 71, with behavioral abnormalities",
+        "score": 0.922,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_004bf3613464e1",
+        "name": "Coffin-Siris syndrome 10",
+        "score": 0.922,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_00bfb6f0291185",
+        "name": "intellectual developmental disorder, autosomal dominant 33",
+        "score": 0.922,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "14_frequency_interval_explanation",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_07141bad6f857a",
+        "name": "Biemond syndrome type 2",
+        "score": 0.407801,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.385399,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_0b299cc6d81a0c",
+        "name": "cryptorchidism-arachnodactyly-intellectual disability syndrome",
+        "score": 0.311801,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "15_duplicate_evidence_invariance",
+    "score_diff": 0.0,
+    "abstained": false
+  },
+  {
+    "demo_id": "16_duplicate_source_invariance",
+    "dedup_len_single": 1,
+    "dedup_len_with_mirror": 1,
+    "abstained": false
+  },
+  {
+    "demo_id": "17_unrestricted_profile",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "18_research_only_profile",
+    "cohort": "COHORT_1",
+    "license_profile": "research_only",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.69818,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "19_cohort_1_ranking",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_07141bad6f857a",
+        "name": "Biemond syndrome type 2",
+        "score": 0.407801,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.385399,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_0b299cc6d81a0c",
+        "name": "cryptorchidism-arachnodactyly-intellectual disability syndrome",
+        "score": 0.311801,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "20_cohort_2_ranking",
+    "cohort": "COHORT_2",
+    "license_profile": "unrestricted",
+    "open_set_status": "AMBIGUOUS_CANDIDATES",
+    "abstained": false,
+    "abstention_reason": "CLOSE_CANDIDATE_SEPARATION_MARGIN_0.0",
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_07141bad6f857a",
+        "name": "Biemond syndrome type 2",
+        "score": 0.398562,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_18d985079c51bf",
+        "name": "penoscrotal transposition",
+        "score": 0.398562,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_1f817211f96b6f",
+        "name": "leukomelanoderma, infantilism, impaired intellectual development, hypodontia, hypotrichosis",
+        "score": 0.398562,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "21_cohort_3_ranking",
+    "cohort": "COHORT_3",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_2ed6ceddd3a3b8",
+        "name": "Waardenburg syndrome",
+        "score": 0.532587,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.397667,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_22930ead58029a",
+        "name": "neurofibromatosis type 1",
+        "score": 0.397667,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "22_cohort_4_ranking",
+    "cohort": "COHORT_4",
+    "license_profile": "unrestricted",
+    "open_set_status": "AMBIGUOUS_CANDIDATES",
+    "abstained": false,
+    "abstention_reason": "CLOSE_CANDIDATE_SEPARATION_MARGIN_0.0",
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_2ed6ceddd3a3b8",
+        "name": "Waardenburg syndrome",
+        "score": 0.527047,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_3f23460e61904d",
+        "name": "Peripheral demyelinating neuropathy-central dysmyelinating leukodystrophy-Waardenburg syndrome-Hirschsprung disease",
+        "score": 0.527047,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_f12f99883279d9",
+        "name": "Waardenburg syndrome type 1",
+        "score": 0.527047,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {}
+  },
+  {
+    "demo_id": "23_question_selection",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "ASSOCIATION_RESULTS_AVAILABLE",
+    "abstained": false,
+    "abstention_reason": null,
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_070bc1dd9200ec",
+        "name": "night blindness-skeletal anomalies-dysmorphism syndrome",
+        "score": 0.6972,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "24_abstention_empty",
+    "cohort": "COHORT_1",
+    "license_profile": "unrestricted",
+    "open_set_status": "INSUFFICIENT_EVIDENCE",
+    "abstained": true,
+    "abstention_reason": "NO_CONFIRMED_CURRENT_PATIENT_POSITIVE_SYMPTOMS",
+    "top_candidates": [],
+    "suggested_questions": 0,
+    "extra": {}
+  },
+  {
+    "demo_id": "25_corrupted_artifact_rejection",
+    "tamper_rejected": true,
+    "abstained": false
+  },
+  {
+    "demo_id": "26_explicit_kb_exclusion_bonus_check",
+    "cohort": "COHORT_4",
+    "license_profile": "research_only",
+    "open_set_status": "AMBIGUOUS_CANDIDATES",
+    "abstained": false,
+    "abstention_reason": "CLOSE_CANDIDATE_SEPARATION_MARGIN_0.0",
+    "top_candidates": [
+      {
+        "disease_id": "CANDIS_7b6879b865b2bd",
+        "name": "Gaucher disease type 1",
+        "score": 0.78482,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_d2efa606b2b70a",
+        "name": "Gaucher disease",
+        "score": 0.78482,
+        "provenance_traces": 1
+      },
+      {
+        "disease_id": "CANDIS_9f90139f49cf4a",
+        "name": "Gaucher disease perinatal lethal",
+        "score": 0.69818,
+        "provenance_traces": 1
+      }
+    ],
+    "suggested_questions": 5,
+    "extra": {
+      "checked_excluded_disease": "CANDIS_001826412e2f4f"
+    }
+  }
+]

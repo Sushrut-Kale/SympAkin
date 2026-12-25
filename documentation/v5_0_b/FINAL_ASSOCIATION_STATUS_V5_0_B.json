@@ -1,0 +1,212 @@
+{
+  "phase": "SYMPAKIN_V5_0_B",
+  "classification": "V5.0-B ASSOCIATION ENGINE OPERATIONAL WITH DOCUMENTED LIMITATIONS",
+  "gates_total": 54,
+  "gates_passed": 51,
+  "gates_failed": 0,
+  "gates_blocked": 3,
+  "indexed_bundles": {
+    "unrestricted_cohort_0": {
+      "diseases": 48,
+      "symptoms": 308,
+      "edges": 962
+    },
+    "unrestricted_cohort_1": {
+      "diseases": 158,
+      "symptoms": 1954,
+      "edges": 4496
+    },
+    "unrestricted_cohort_2": {
+      "diseases": 399,
+      "symptoms": 3584,
+      "edges": 12223
+    },
+    "unrestricted_cohort_3": {
+      "diseases": 777,
+      "symptoms": 4960,
+      "edges": 24051
+    },
+    "unrestricted_cohort_4": {
+      "diseases": 4535,
+      "symptoms": 8966,
+      "edges": 121483
+    },
+    "research_only_cohort_0": {
+      "diseases": 48,
+      "symptoms": 654,
+      "edges": 1438
+    },
+    "research_only_cohort_1": {
+      "diseases": 200,
+      "symptoms": 3213,
+      "edges": 8718
+    },
+    "research_only_cohort_2": {
+      "diseases": 500,
+      "symptoms": 5373,
+      "edges": 22868
+    },
+    "research_only_cohort_3": {
+      "diseases": 1000,
+      "symptoms": 7328,
+      "edges": 46108
+    },
+    "research_only_cohort_4": {
+      "diseases": 13079,
+      "symptoms": 14808,
+      "edges": 355977
+    }
+  },
+  "benchmarks": {
+    "cohort_0_graph_consistency_combined": {
+      "n": 48,
+      "recall_retrieved": 1.0,
+      "top1": 0.875,
+      "top3": 0.9792,
+      "top5": 1.0,
+      "top10": 1.0,
+      "top20": 1.0,
+      "mrr": 0.9278,
+      "mrr_ci95": [
+        0.8604,
+        0.9775
+      ],
+      "ndcg_at_10": 0.9461,
+      "abstention_rate": 0.0,
+      "selective_top5_accuracy": 1.0
+    },
+    "cohort_0_ddxplus_validate_bridge_probe": {
+      "validate_patients_sampled": 200,
+      "locked_test_patients_used": 0,
+      "cases_with_bridged_cohort0_symptom": 134,
+      "bridged_ddx_eids": [
+        "E_201",
+        "E_66",
+        "E_88",
+        "E_91"
+      ],
+      "gap_explanation": "V5.0-A ingested DDXPlus KG relationships using 220 release_conditions French keys while patient_evidence stores E_* IDs; only CANONICAL_TO_DDXPLUS HPO anchors bridge without inventing unverified French-to-E_* rules."
+    },
+    "cohort_1_graph_consistency_combined": {
+      "n": 100,
+      "recall_retrieved": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "top5": 1.0,
+      "top10": 1.0,
+      "top20": 1.0,
+      "mrr": 1.0,
+      "mrr_ci95": [
+        1.0,
+        1.0
+      ],
+      "ndcg_at_10": 1.0,
+      "abstention_rate": 0.0,
+      "selective_top5_accuracy": 1.0
+    },
+    "cohort_1_source_heldout_leakage_free": {
+      "n": 5,
+      "recall_retrieved": 1.0,
+      "top1": 0.8,
+      "top3": 1.0,
+      "top5": 1.0,
+      "top10": 1.0,
+      "top20": 1.0,
+      "mrr": 0.9,
+      "mrr_ci95": [
+        0.7,
+        1.0
+      ],
+      "ndcg_at_10": 0.9262,
+      "abstention_rate": 0.0,
+      "selective_top5_accuracy": 1.0
+    },
+    "cohort_4_graph_consistency_combined": {
+      "n": 100,
+      "recall_retrieved": 1.0,
+      "top1": 0.64,
+      "top3": 0.83,
+      "top5": 0.85,
+      "top10": 0.91,
+      "top20": 0.96,
+      "mrr": 0.7412,
+      "mrr_ci95": [
+        0.681,
+        0.8113
+      ],
+      "ndcg_at_10": 0.7788,
+      "abstention_rate": 0.0,
+      "selective_top5_accuracy": 0.85
+    },
+    "cohort_4_source_heldout_leakage_free": {
+      "n": 80,
+      "recall_retrieved": 1.0,
+      "top1": 0.65,
+      "top3": 0.7625,
+      "top5": 0.8125,
+      "top10": 0.85,
+      "top20": 0.925,
+      "mrr": 0.726,
+      "mrr_ci95": [
+        0.653,
+        0.7979
+      ],
+      "ndcg_at_10": 0.7503,
+      "abstention_rate": 0.0,
+      "selective_top5_accuracy": 0.8125
+    }
+  },
+  "performance": {
+    "index_footprint_mb": 33.02,
+    "peak_rss_mb": 2596.8,
+    "storage_ms": {
+      "scipy_csr_sparse": 0.722,
+      "python_dict_inverted": 0.007,
+      "duckdb_parquet_scan": 20.704
+    },
+    "concurrency_50_qps": 73.99
+  },
+  "offline": {
+    "offline_ok": true,
+    "outbound_attempts": 0,
+    "external_api_calls": 0
+  },
+  "tests": {
+    "total_collected": 99,
+    "total_passed": 99,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "venv_suite": {
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "files": 12
+    },
+    "venv_nlp_suite": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "files": 1
+    },
+    "per_file": {
+      "medical_data_repository/10_tests/test_repository.py": 20,
+      "ml/tests/test_math_and_ml.py": 7,
+      "ml/tests/test_v5_0_a_knowledge_engineering.py": 5,
+      "ml/tests/test_v5_0_b_association_reasoning.py": 5,
+      "backend/tests/test_backend_api_security.py": 5,
+      "backend/tests/test_v3_1_hardening.py": 12,
+      "nlp/tests/test_nlp_data_pipeline.py": 7,
+      "nlp/tests/test_v4_0_b_engine.py": 6,
+      "nlp/tests/test_v4_0_c_models.py": 7,
+      "nlp/tests/test_v4_0_d_hybrid.py": 7,
+      "nlp/tests/test_v4_0_e_evaluation_and_safety.py": 7,
+      "nlp/tests/test_v4_0_e_r_remediation.py": 6,
+      "nlp/tests/test_v4_1_conversation.py": 5
+    }
+  },
+  "external_blockers": [
+    "GATE_51: 0/750 human-reviewed turns in human_review_queue_v4_0_b.csv",
+    "GATE_52: Clinician sign-off pending on EMERGENCY_RED_FLAG_RULES",
+    "GATE_53: Cohorts 1-4 lack independent clinical patient evaluation cohorts beyond V3.1 DDXPlus + sparse ED/phenopacket dev sets"
+  ]
+}

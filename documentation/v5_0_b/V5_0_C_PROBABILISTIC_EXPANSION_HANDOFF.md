@@ -1,0 +1,2 @@
+# V5.0-C Probabilistic Expansion Feasibility & Handoff
+Only `51` `TIER_A1` diseases currently have sufficient labeled patient cohorts for supervised probabilistic training (`49` DDXPlus baseline + Sarcoidosis + `COVID-19` `454` + `alcohol abuse` `124`). Cohorts 1-4 (`10,969` `TIER_A2` + `2,059` `TIER_B`) lack patient-level training cohorts and true population priors (`0`), limiting V5.0-C to patient-supported conditions or explicitly bounded semi-quantitative research.

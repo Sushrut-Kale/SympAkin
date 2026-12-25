@@ -1,0 +1,124 @@
+{
+  "release_version": "SYMPAKIN_ASSOCIATION_V5_0_B_DEV",
+  "classification": "V5.0-B ASSOCIATION ENGINE OPERATIONAL WITH DOCUMENTED LIMITATIONS",
+  "created_utc": "2026-12-25T13:35:09.919752+00:00",
+  "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED",
+  "code_checksums_sha256": {
+    "ml/configs/v5_0_b_config.yaml": "b839e22bffb09333e644ee74f1756884e0fee4563b75e13ddeb8fb96179ce383",
+    "ml/association_reasoning/__init__.py": "cb60146db537531d5c668b6585e77e3ea4cd918814a4db9bd0daaad6c7e27f9d",
+    "ml/association_reasoning/abstention_policy.py": "94b8aeee957da4b97fbd5cf6c8aa316ac9b8946c8e717cc3006b27821ce3b782",
+    "ml/association_reasoning/association_scorer.py": "b8b729b711cc9a4da3825887b1502b3a1c4995e30fa447bc2056cec6918e7371",
+    "ml/association_reasoning/candidate_index.py": "ff3e3ba1ada0a94b64783f2e9a905b90b5f105e570df35a9a7b43c2fc44696dc",
+    "ml/association_reasoning/candidate_ranker.py": "88fe48875ec971022f3af8044168ddad53f32be0577f3176547c8577d5f50e57",
+    "ml/association_reasoning/candidate_retriever.py": "c353be4d1f9e5dfaba37a70f5b24b27d7408be95c891f25bfea6852282e5a4f3",
+    "ml/association_reasoning/cli.py": "2e6d49a8fd73650bc5eeeb8aff99a38b006edf910fa6501bf93b8d3c2fe8034a",
+    "ml/association_reasoning/configuration.py": "9d027bc69c4d4e342c14eeecf6cb04aa1e20abadc677354c5bf1bcb06aab2955",
+    "ml/association_reasoning/conflict_resolver.py": "4c692fdbdfe704cf2c655b90459856a5fed12098239c2a690d3261d299ea62dc",
+    "ml/association_reasoning/coverage_estimator.py": "4895025e1e66d4420c4dd4aebeb58848f22e3c1a2f06a4701b434cedc665f262",
+    "ml/association_reasoning/evidence_normalizer.py": "731a09b03be6726100785f9313aadcb762d9bbd468d8599cad63c06033baf05c",
+    "ml/association_reasoning/evidence_specificity.py": "c5bbd34ae25527aa4c7a82d777df37034a55f21d8b3ec1ad3debc9fec0c5c21e",
+    "ml/association_reasoning/explanation_generator.py": "93d6b9ea146979e4155a61075594174e23328fbcbc8ad13d8b1968546fb81739",
+    "ml/association_reasoning/frequency_interpreter.py": "358b921207de145f764f2809b5869ceaf914af13e32e3fef282338db9a345f43",
+    "ml/association_reasoning/graph_store.py": "ee0b54ab377f676d112781ef61b9ee392871b7b3a295169e940c0275f7f2c652",
+    "ml/association_reasoning/knowledge_loader.py": "f81873b52c6edfa6e8d6e8b6289a06a9c20e221046b7783d0dba9e8c313f41fd",
+    "ml/association_reasoning/license_policy.py": "d4ee2d05abbf90471ab8c5aeffde773e9b2a78d0cb3bff36a8ba903d7602625c",
+    "ml/association_reasoning/lineage_deduplicator.py": "8459dfc6116cb0655d525961bfd96f178b1458991dea3e2fcda3381e97759658",
+    "ml/association_reasoning/negative_evidence.py": "87cd05c4d8814ae5eb04027354d1132f3f0056c694db9af51adfb9deb4b8fb77",
+    "ml/association_reasoning/question_selector.py": "9d38180c92236d7bac2f8313636ed3a0350db39c30670952e968e938cbcfa7ba",
+    "ml/association_reasoning/reasoning_engine.py": "3a5cd9c699c317f8bbfbcefa6ebd69d9c9f87a7f72b5cafaa387b24ee26c42ad",
+    "ml/association_reasoning/registry.py": "1561906b12b6244a218d7f7216e030222d762fc2dc9dd8ed25354c7b3df491a8",
+    "ml/association_reasoning/schemas.py": "eb8e5d3e2f9ea8f98d491e569e8872a9cc60eb83822417a87330b7f93e55b2da",
+    "ml/association_reasoning/source_quality.py": "aa2f09e8c4d204871783bffc991bf2ee77054d0901e2a39385cd7e5cff1c5926",
+    "ml/association_reasoning/sparse_index.py": "3020a014d97e5cfe018b9ff93f4fe5142c2356536e5a74d7114a62f3c360e992",
+    "ml/association_reasoning/uncertainty_estimator.py": "bf11d6d0617b92a82648f8d5c0340ef475e40a95838a7573baaf2f038eeda006",
+    "ml/scripts/build_v5_0_b_indexes.py": "5321db1f0dca91cc0d12a869a8f8975c9ca55b758e2617920b392c8eb13104c4",
+    "ml/scripts/run_v5_0_b_benchmarks.py": "482c18446065d27c276cb75841bcaffe44e93faa94b89cb241c0df3166b1641e",
+    "ml/scripts/generate_v5_0_b_docs.py": "3080bcd4dbcb16a753a547c9d82b3772d6fde362030ea57b8c1c70fa0e5fa7d5",
+    "ml/tests/test_v5_0_b_association_reasoning.py": "a0e6078fda2bb6d29703f576ed4f9f42671c024ddf96682b1f0f5ba61669bb13"
+  },
+  "bundle_manifests": {
+    "unrestricted_cohort_0": {
+      "indexed_diseases": 48,
+      "indexed_symptoms": 308,
+      "dedup_edges": 962
+    },
+    "unrestricted_cohort_1": {
+      "indexed_diseases": 158,
+      "indexed_symptoms": 1954,
+      "dedup_edges": 4496
+    },
+    "unrestricted_cohort_2": {
+      "indexed_diseases": 399,
+      "indexed_symptoms": 3584,
+      "dedup_edges": 12223
+    },
+    "unrestricted_cohort_3": {
+      "indexed_diseases": 777,
+      "indexed_symptoms": 4960,
+      "dedup_edges": 24051
+    },
+    "unrestricted_cohort_4": {
+      "indexed_diseases": 4535,
+      "indexed_symptoms": 8966,
+      "dedup_edges": 121483
+    },
+    "research_only_cohort_0": {
+      "indexed_diseases": 48,
+      "indexed_symptoms": 654,
+      "dedup_edges": 1438
+    },
+    "research_only_cohort_1": {
+      "indexed_diseases": 200,
+      "indexed_symptoms": 3213,
+      "dedup_edges": 8718
+    },
+    "research_only_cohort_2": {
+      "indexed_diseases": 500,
+      "indexed_symptoms": 5373,
+      "dedup_edges": 22868
+    },
+    "research_only_cohort_3": {
+      "indexed_diseases": 1000,
+      "indexed_symptoms": 7328,
+      "dedup_edges": 46108
+    },
+    "research_only_cohort_4": {
+      "indexed_diseases": 13079,
+      "indexed_symptoms": 14808,
+      "dedup_edges": 355977
+    }
+  },
+  "tests": {
+    "total_collected": 99,
+    "total_passed": 99,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "venv_suite": {
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "files": 12
+    },
+    "venv_nlp_suite": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "files": 1
+    },
+    "per_file": {
+      "medical_data_repository/10_tests/test_repository.py": 20,
+      "ml/tests/test_math_and_ml.py": 7,
+      "ml/tests/test_v5_0_a_knowledge_engineering.py": 5,
+      "ml/tests/test_v5_0_b_association_reasoning.py": 5,
+      "backend/tests/test_backend_api_security.py": 5,
+      "backend/tests/test_v3_1_hardening.py": 12,
+      "nlp/tests/test_nlp_data_pipeline.py": 7,
+      "nlp/tests/test_v4_0_b_engine.py": 6,
+      "nlp/tests/test_v4_0_c_models.py": 7,
+      "nlp/tests/test_v4_0_d_hybrid.py": 7,
+      "nlp/tests/test_v4_0_e_evaluation_and_safety.py": 7,
+      "nlp/tests/test_v4_0_e_r_remediation.py": 6,
+      "nlp/tests/test_v4_1_conversation.py": 5
+    }
+  }
+}
