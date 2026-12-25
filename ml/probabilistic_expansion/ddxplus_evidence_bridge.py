@@ -123,7 +123,7 @@ def build_ddxplus_evidence_crosswalk(cfg: dict[str, Any] | None = None) -> dict[
         dt = str(eobj.get("data_type", "B"))
         is_ant = bool(eobj.get("is_antecedent", False))
         cq = str(eobj.get("code_question") or eid)
-        parent_ev = cq if cq != eid else None
+        parent_ev = cq if (cq != eid and cq in evs) else None
         q_fr = str(eobj.get("question_fr") or "")
         q_en = str(eobj.get("question_en") or "")
         pvals = [str(v) for v in (eobj.get("possible-values") or [])]
