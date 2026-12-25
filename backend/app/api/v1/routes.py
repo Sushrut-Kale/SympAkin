@@ -184,7 +184,6 @@ def assessment_start_nl(req: StartNLAssessmentRequest, svc: AssessmentService = 
         chief_complaint_text=req.chief_complaint_text,
         max_questions=req.max_questions,
         include_kg_context=req.include_kg_context,
-        confirmation_mode=req.confirmation_mode,
     )
 
 
@@ -202,7 +201,6 @@ def assessment_answer_nl(
         preview_only=req.preview_only,
         expected_revision=req.expected_revision,
         idempotency_key=req.idempotency_key,
-        confirmation_mode=req.confirmation_mode,
     )
 
 

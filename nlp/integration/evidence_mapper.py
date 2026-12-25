@@ -15,7 +15,7 @@ CANONICAL_TO_DDXPLUS: dict[str, tuple[str, str | None]] = {
     "HP:0002094": ("E_66", None),    # Shortness of breath / Dyspnea
     "HP:0100749": ("E_55", "V_101"), # Chest pain -> E_55 chest V_101 (+ companion E_53 pain)
     "HP:0002315": ("E_53", None),    # Headache -> general pain presence E_53
-    "HP:0002027": ("E_53", None),    # Abdominal / stomach pain
+    "HP:0002027": ("E_55", "V_187"), # Abdominal / stomach pain -> E_55 belly V_187 (+ companion E_53 pain)
     "DDXPLUS:SHOULDER_PAIN": ("E_53", None),
     "CURATED:REGIONAL_PAIN": ("E_53", None),
     "HP:0002018": ("E_148", None),   # Nausea
@@ -58,8 +58,12 @@ SURFACE_TO_DDXPLUS: dict[str, tuple[str, str | None]] = {
     "palpitations": ("E_151", None),
     "rash": ("E_129", None),
     "skin rash": ("E_129", None),
-    "abdominal pain": ("E_53", None),
-    "stomach pain": ("E_53", None),
+    "abdominal pain": ("E_55", "V_187"),
+    "stomach pain": ("E_55", "V_187"),
+    "epigastric pain": ("E_55", "V_197"),
+    "forehead pain": ("E_55", "V_89"),
+    "right shoulder pain": ("E_55", "V_194"),
+    "left shoulder pain": ("E_55", "V_195"),
     "shoulder hurts": ("E_53", None),
 }
 

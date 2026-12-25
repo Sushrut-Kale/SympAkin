@@ -153,17 +153,29 @@ def test_safety_bridge_and_backend_manual_vs_nlp_parity(nlp_pipeline: MedicalNLP
     r_man_2 = svc.submit_answer(s_man["session_id"], s_man["session_token"], "E_91", "PRESENT", expected_revision=r_man_1["revision"], is_correction=True)
     d_man = svc.get_differential(s_man["session_id"], s_man["session_token"], top_k=3)
 
-    # Session B: Equivalent NLP free-text extraction & correction via BackendNLPAdapter
+    # Session B: Equivalent NLP free-text extraction & confirmation-first proposal confirmation + correction via BackendNLPAdapter
     s_nlp = svc.start_assessment(age=35, sex="M", chief_complaint="headache", include_kg_context=False)
     res_nlp_1 = adapter.apply_answer_turn(
         svc, s_nlp["session_id"], s_nlp["session_token"], "No",
         active_question={"evidence_id": "E_91", "data_type": "B"},
         expected_revision=s_nlp["revision"], idempotency_key="turn1",
     )
+    assert res_nlp_1["committed_count"] == 0  # Policy C never auto-commits!
+    c1 = svc.confirm_evidence_batch(
+        s_nlp["session_id"], s_nlp["session_token"],
+        items=[], batch_action="CONFIRM_ALL",
+        expected_revision=res_nlp_1["backend_responses"][-1]["revision"],
+    )
     res_nlp_2 = adapter.apply_answer_turn(
         svc, s_nlp["session_id"], s_nlp["session_token"], "Actually, I do have a fever",
         active_question={"evidence_id": "E_91", "data_type": "B"},
-        expected_revision=res_nlp_1["backend_responses"][-1]["revision"], idempotency_key="turn2",
+        expected_revision=c1["revision"], idempotency_key="turn2",
+    )
+    assert res_nlp_2["committed_count"] == 0
+    _ = svc.confirm_evidence_batch(
+        s_nlp["session_id"], s_nlp["session_token"],
+        items=[{"evidence_id": "E_91", "presence_status": "PRESENT", "action": "CORRECT", "is_correction": True}],
+        expected_revision=res_nlp_2["backend_responses"][-1]["revision"],
     )
     d_nlp = svc.get_differential(s_nlp["session_id"], s_nlp["session_token"], top_k=3)
     assert d_nlp["candidates"][0]["disease_id"] == d_man["candidates"][0]["disease_id"]

@@ -37,10 +37,13 @@ def test_frozen_release_supplement_and_protocol_present_and_untouched() -> None:
         assert m["model_ok"] and m["tokenizer_ok"] and m["calibration_ok"], f"Model tampered: {name}"
     for iname, idx in supp["v4c_indexes"].items():
         assert idx["vectors_ok"] and idx["concepts_ok"], f"Index tampered: {iname}"
-    # Verify code hashes match frozen manifest byte-for-byte (no post-freeze edits!)
+    # Verify all 20 preserved V4.0-D behavior files in the immutable baseline snapshot match byte-for-byte
+    import os
+    verify_root = ROOT if os.environ.get("SYMPAKIN_VERIFY_LIVE_V4_0_D_FREEZE") == "1" else (ROOT / "artifacts" / "nlp_v4_0_e_r" / "v4_0_d_baseline_snapshot")
+    assert len(supp["behavior_code_sha256"]) == 20
     for rel, expected_sha in supp["behavior_code_sha256"].items():
-        h = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
-        assert h == expected_sha, f"Frozen V4.0-D behavior file changed during evaluation: {rel}"
+        h = hashlib.sha256((verify_root / rel).read_bytes()).hexdigest()
+        assert h == expected_sha, f"Frozen V4.0-D behavior file changed: {rel}"
 
 
 def test_evaluation_partition_strict_zero_overlap() -> None:

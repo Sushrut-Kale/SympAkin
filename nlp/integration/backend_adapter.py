@@ -54,59 +54,20 @@ class BackendNLPAdapter:
         expected_revision: int | None = None,
         idempotency_key: str | None = None,
     ) -> dict[str, Any]:
-        """Submit ONLY validated, high-confidence, unambiguous updates to V3.1 AssessmentService."""
+        """Stage NL answer & extracted observations STRICTLY as pending proposals (zero auto-commit bypass)."""
         preview = self.preview_extraction(user_text, active_question=active_question)
-        nlp_dict = preview["nlp_output"]
-        ans_parse = nlp_dict.get("answer_parse") or {}
-
-        # If structured answer was parsed against an active_question, submit it first via AssessmentService
-        responses: list[dict[str, Any]] = []
-        cur_rev = expected_revision
-        if active_question and ans_parse.get("presence_status"):
-            eid = active_question["evidence_id"]
-            st = ans_parse["presence_status"]
-            val = ans_parse.get("value")
-            is_corr = bool(ans_parse.get("is_correction", False))
-            r = assessment_service.submit_answer(
-                session_id=session_id,
-                session_token=session_token,
-                evidence_id=eid,
-                presence_status=st,
-                value=val,
-                free_text_note=user_text,
-                expected_revision=cur_rev,
-                idempotency_key=f"{idempotency_key}:active" if idempotency_key else None,
-                is_correction=is_corr,
-            )
-            responses.append(r)
-            cur_rev = r["revision"]
-
-        # Submit additional non-conflicting validated observations if session is still QUESTION_PENDING
-        for idx, upd in enumerate(preview["committable_updates"]):
-            if active_question and upd["evidence_id"] == active_question["evidence_id"]:
-                continue
-            if responses and responses[-1]["state"] != "QUESTION_PENDING":
-                break
-            try:
-                r = assessment_service.submit_answer(
-                    session_id=session_id,
-                    session_token=session_token,
-                    evidence_id=upd["evidence_id"],
-                    presence_status=upd["presence_status"],
-                    value=upd["value"],
-                    free_text_note=None,
-                    expected_revision=cur_rev,
-                    idempotency_key=f"{idempotency_key}:extra:{idx}" if idempotency_key else None,
-                    is_correction=bool(ans_parse.get("is_correction", False)),
-                )
-                responses.append(r)
-                cur_rev = r["revision"]
-            except Exception:
-                # Duplicate or terminal-state rejections do not crash batch extra symptoms
-                break
-
+        resp = assessment_service.submit_answer_nl(
+            session_id=session_id,
+            session_token=session_token,
+            user_text=user_text,
+            preview_only=False,
+            expected_revision=expected_revision,
+            idempotency_key=idempotency_key,
+        )
         return {
             "preview": preview,
-            "committed_count": len(responses),
-            "backend_responses": responses,
+            "committed_count": 0,
+            "confirmation_required": bool(resp.get("confirmation_required")),
+            "pending_proposals": resp.get("pending_proposals", []),
+            "backend_responses": [resp],
         }

@@ -204,7 +204,6 @@ class StartNLAssessmentRequest(BaseModel):
     chief_complaint_text: str = Field(min_length=1, max_length=4096)
     max_questions: int | None = Field(default=None, ge=1, le=30)
     include_kg_context: bool = True
-    confirmation_mode: Literal["confirm_first", "auto_commit_legacy"] = "confirm_first"
 
 
 class SubmitNLAnswerRequest(BaseModel):
@@ -214,7 +213,6 @@ class SubmitNLAnswerRequest(BaseModel):
     preview_only: bool = False
     expected_revision: int | None = Field(default=None, ge=1)
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
-    confirmation_mode: Literal["confirm_first", "auto_commit_legacy"] = "confirm_first"
 
 
 class ClarifyObservationRequest(BaseModel):
