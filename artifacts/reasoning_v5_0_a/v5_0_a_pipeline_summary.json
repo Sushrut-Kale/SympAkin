@@ -1,0 +1,1192 @@
+{
+  "snapshot_id": "SYMPAKIN_REASONING_DATA_V5_0_A",
+  "generated_utc": "2026-12-25T12:46:01.196020+00:00",
+  "parity": {
+    "worker_enabled": true,
+    "vignettes_evaluated": 5,
+    "e2e_top1_agreement": 0.8,
+    "e2e_next_question_agreement": 0.6,
+    "e2e_mean_top1_score_abs_diff": 0.179121,
+    "identical_confirmed_max_abs_prob_diff": 0.0,
+    "identical_confirmed_parity_lt_1e_6": true,
+    "identical_confirmed_next_question_parity": 1.0,
+    "inference_defect_found": false,
+    "vignettes": [
+      {
+        "vignette_index": 1,
+        "text": "headache and fever and cough",
+        "manual_evidence": {
+          "E_91": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_201": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_53": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "pending_proposals_turn0": [
+          {
+            "evidence_id": "E_53",
+            "assertion": "PRESENT",
+            "value": null
+          },
+          {
+            "evidence_id": "E_91",
+            "assertion": "PRESENT",
+            "value": null
+          },
+          {
+            "evidence_id": "E_201",
+            "assertion": "PRESENT",
+            "value": null
+          }
+        ],
+        "clarification_turn0": null,
+        "unsupported_turn0": [],
+        "conversational_committed": {
+          "E_53": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_91": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_201": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "missing_from_conversational": [],
+        "e2e_manual_top1": "ICD10CM:J069",
+        "e2e_manual_score": 0.271285,
+        "e2e_conv_top1": "ICD10CM:J069",
+        "e2e_conv_score": 0.271285,
+        "e2e_next_q_manual": "E_130",
+        "e2e_next_q_conv": "E_130",
+        "e2e_max_posterior_diff": 0.0,
+        "identical_evidence_max_posterior_diff": 0.0,
+        "identical_evidence_next_q_manual": "E_130",
+        "identical_evidence_next_q_conv": "E_130",
+        "root_cause": "EXACT_PARITY"
+      },
+      {
+        "vignette_index": 2,
+        "text": "shortness of breath and wheezing and cough",
+        "manual_evidence": {
+          "E_66": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_215": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_201": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "pending_proposals_turn0": [
+          {
+            "evidence_id": "E_66",
+            "assertion": "PRESENT",
+            "value": null
+          },
+          {
+            "evidence_id": "E_215",
+            "assertion": "PRESENT",
+            "value": null
+          },
+          {
+            "evidence_id": "E_201",
+            "assertion": "PRESENT",
+            "value": null
+          }
+        ],
+        "clarification_turn0": null,
+        "unsupported_turn0": [],
+        "conversational_committed": {
+          "E_66": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_215": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_201": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "missing_from_conversational": [],
+        "e2e_manual_top1": "DIS_e3f71de91010559d",
+        "e2e_manual_score": 0.136835,
+        "e2e_conv_top1": "DIS_e3f71de91010559d",
+        "e2e_conv_score": 0.136835,
+        "e2e_next_q_manual": "E_54",
+        "e2e_next_q_conv": "E_54",
+        "e2e_max_posterior_diff": 0.0,
+        "identical_evidence_max_posterior_diff": 0.0,
+        "identical_evidence_next_q_manual": "E_54",
+        "identical_evidence_next_q_conv": "E_54",
+        "root_cause": "EXACT_PARITY"
+      },
+      {
+        "vignette_index": 3,
+        "text": "nausea and vomiting and diarrhea",
+        "manual_evidence": {
+          "E_148": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_78": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "pending_proposals_turn0": [
+          {
+            "evidence_id": "E_78",
+            "assertion": "PRESENT",
+            "value": null
+          }
+        ],
+        "clarification_turn0": null,
+        "unsupported_turn0": [
+          "nausea and vomiting"
+        ],
+        "conversational_committed": {
+          "E_78": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "missing_from_conversational": [
+          "E_148"
+        ],
+        "e2e_manual_top1": "ICD10CM:I200",
+        "e2e_manual_score": 0.343882,
+        "e2e_conv_top1": "ICD10CM:I200",
+        "e2e_conv_score": 0.123521,
+        "e2e_next_q_manual": "E_105",
+        "e2e_next_q_conv": "E_201",
+        "e2e_max_posterior_diff": 0.246867,
+        "identical_evidence_max_posterior_diff": 0.0,
+        "identical_evidence_next_q_manual": "E_105",
+        "identical_evidence_next_q_conv": "E_105",
+        "root_cause": "NLP_MULTIWORD_COMPOUND_SPAN_GAP: 'nausea and vomiting' extracted as single combined phrase without split mapping to E_148"
+      },
+      {
+        "vignette_index": 4,
+        "text": "sore throat and runny nose and fever",
+        "manual_evidence": {
+          "E_91": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_181": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_173": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "pending_proposals_turn0": [
+          {
+            "evidence_id": "E_91",
+            "assertion": "PRESENT",
+            "value": null
+          }
+        ],
+        "clarification_turn0": "AMBIGUOUS_UNDERSPECIFIED_CONCEPT",
+        "unsupported_turn0": [],
+        "conversational_committed": {
+          "E_91": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "missing_from_conversational": [
+          "E_173",
+          "E_181"
+        ],
+        "e2e_manual_top1": "ICD10CM:J069",
+        "e2e_manual_score": 0.231791,
+        "e2e_conv_top1": "ICD10CM:J069",
+        "e2e_conv_score": 0.202741,
+        "e2e_next_q_manual": "E_130",
+        "e2e_next_q_conv": "E_130",
+        "e2e_max_posterior_diff": 0.10932,
+        "identical_evidence_max_posterior_diff": 0.0,
+        "identical_evidence_next_q_manual": "E_130",
+        "identical_evidence_next_q_conv": "E_130",
+        "root_cause": "ENTITY_LINKING_MULTI_ONTOLOGY_AMBIGUITY_AND_CONFIRM_POLICY: 'sore throat' & 'runny nose' triggered AMBIGUOUS_SYMPTOM clarification before 1-turn oracle confirm-all"
+      },
+      {
+        "vignette_index": 5,
+        "text": "fever without cough, abdominal pain present",
+        "manual_evidence": {
+          "E_91": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_201": {
+            "presence_status": "ABSENT",
+            "value": null
+          },
+          "E_55": {
+            "presence_status": "PRESENT",
+            "value": "V_187"
+          },
+          "E_53": {
+            "presence_status": "PRESENT",
+            "value": null
+          }
+        },
+        "pending_proposals_turn0": [
+          {
+            "evidence_id": "E_91",
+            "assertion": "PRESENT",
+            "value": null
+          },
+          {
+            "evidence_id": "E_201",
+            "assertion": "ABSENT",
+            "value": null
+          }
+        ],
+        "clarification_turn0": "CONTEXT_ASSERTION_DISAGREEMENT",
+        "unsupported_turn0": [],
+        "conversational_committed": {
+          "E_91": {
+            "presence_status": "PRESENT",
+            "value": null
+          },
+          "E_201": {
+            "presence_status": "ABSENT",
+            "value": null
+          }
+        },
+        "missing_from_conversational": [
+          "E_53",
+          "E_55"
+        ],
+        "e2e_manual_top1": "DIS_67a7adb5900e38a2",
+        "e2e_manual_score": 0.890299,
+        "e2e_conv_top1": "ICD10CM:B20",
+        "e2e_conv_score": 0.244106,
+        "e2e_next_q_manual": "E_152",
+        "e2e_next_q_conv": "E_130",
+        "e2e_max_posterior_diff": 0.827063,
+        "identical_evidence_max_posterior_diff": 0.0,
+        "identical_evidence_next_q_manual": "E_152",
+        "identical_evidence_next_q_conv": "E_152",
+        "root_cause": "ASSERTION_DISAGREEMENT_AND_CONFIRM_POLICY: assertion transformer predicted ABSENT vs rule PRESENT on 'abdominal pain' after 'without cough,', withholding E_55/E_53 into clarification"
+      }
+    ]
+  },
+  "frozen_artifacts": {
+    "all_verified": false,
+    "v2_frozen": "67/67",
+    "v3_1_bayesian_model": true,
+    "v4_0_a_nlp": "117/117",
+    "v4_0_c_models": {
+      "ner_medical": true,
+      "semantic_encoder": true,
+      "clinical_context_assertion": true,
+      "dialogue_answer": true
+    },
+    "v4_0_c_indexes": {
+      "retrieval_index_unrestricted": true,
+      "retrieval_index_research": true
+    },
+    "v4_0_d_preserved_snapshot": "0/20",
+    "v4_0_e_preserved_eval": "4/4",
+    "v4_1_conversation_manifest": "31/31"
+  },
+  "reconciliation": {
+    "source_mentions_count": 203,
+    "canonical_sources_count": 147,
+    "duplicate_registry_rows": 54,
+    "download_status_counts": {
+      "DOWNLOADED_AND_VERIFIED": 102,
+      "CREDENTIALING_REQUIRED": 21,
+      "AUTHENTICATION_REQUIRED": 5,
+      "LICENSE_ACCEPTANCE_REQUIRED": 5,
+      "SOURCE_UNAVAILABLE": 4,
+      "METADATA_ONLY": 3,
+      "MANUAL_ACTION_REQUIRED": 3,
+      "NOT_A_DOWNLOADABLE_DATASET": 2,
+      "DUPLICATE_ALIAS": 1,
+      "PARTIALLY_DOWNLOADED": 1
+    },
+    "processing_status_counts": {
+      "STANDARDIZED_AND_INTEGRATED": 70,
+      "NOT_STARTED": 44,
+      "EXTRACTED_AND_PROFILED_REFERENCE_ONLY": 32,
+      "EXTRACTED_AND_PROFILED": 1
+    },
+    "downloaded_and_verified_count": 102,
+    "partially_downloaded_count": 1,
+    "integrated_contributing_sources_in_parquet": 97,
+    "duckdb_registered_views": 38,
+    "historical_v2_summary_totals": {
+      "total_integrated_records": 47673054,
+      "research_ready_core_provenance": 44267405,
+      "adaptive_patient_facing_questions": 33509,
+      "v2_eligibility_rows": 153348,
+      "v2_eligibility_tiers": {
+        "TIER B": 13652,
+        "TIER A": 5281,
+        "TIER C": 132316,
+        "TIER D": 2099
+      }
+    },
+    "verified_tier_counts": {
+      "unrestricted": {
+        "anatomy_uberon.parquet": 15047,
+        "differential_diagnoses.parquet": 11864708,
+        "disease_prevalence.parquet": 3099,
+        "disease_symptom_relations.parquet": 238911,
+        "diseases.parquet": 58233,
+        "encounters.parquet": 1344417,
+        "medical_entity_mappings.parquet": 379274,
+        "patient_evidence.parquet": 25984885,
+        "patients.parquet": 1344417,
+        "question_answers.parquet": 182728,
+        "questions.parquet": 282669,
+        "record_provenance.parquet": 41871391,
+        "risk_factors.parquet": 137298,
+        "symptoms.parquet": 11452,
+        "triage_evidence.parquet": 10589
+      },
+      "research_only": {
+        "differential_diagnoses.parquet": 8094,
+        "disease_symptom_relations.parquet": 886403,
+        "diseases.parquet": 124501,
+        "encounters.parquet": 305406,
+        "medical_entity_mappings.parquet": 356205,
+        "patient_evidence.parquet": 31693,
+        "patients.parquet": 305406,
+        "question_answers.parquet": 8241,
+        "questions.parquet": 433,
+        "record_provenance.parquet": 2396014,
+        "risk_factors.parquet": 163233,
+        "symptoms.parquet": 46074,
+        "triage_evidence.parquet": 131623
+      },
+      "unverified_quarantine": {
+        "disease_symptom_relations.parquet": 10938,
+        "diseases.parquet": 777,
+        "encounters.parquet": 313916,
+        "medical_entity_mappings.parquet": 1910,
+        "patient_evidence.parquet": 1519798,
+        "patients.parquet": 313916,
+        "question_answers.parquet": 86117,
+        "questions.parquet": 89329,
+        "record_provenance.parquet": 3405649,
+        "symptoms.parquet": 1498
+      }
+    },
+    "verified_research_ready_core_counts": {
+      "differential_diagnoses.parquet": 11872802,
+      "disease_research_eligibility.parquet": 153348,
+      "disease_symptom_relations.parquet": 1125314,
+      "diseases.parquet": 182734,
+      "patient_evidence.parquet": 26016578,
+      "prevalence.parquet": 3099,
+      "question_answers.parquet": 190969,
+      "questions.parquet": 283102,
+      "record_provenance.parquet": 44267405,
+      "risk_factors.parquet": 300531,
+      "symptoms.parquet": 57526,
+      "triage_evidence.parquet": 142212
+    },
+    "patient_evidence_presence_by_tier": {
+      "unrestricted": {
+        "UNKNOWN": 221,
+        "PRESENT": 25731965,
+        "ABSENT": 252699
+      },
+      "research_only": {
+        "PRESENT": 27075,
+        "ABSENT": 3118,
+        "UNCERTAIN": 1500
+      },
+      "unverified_quarantine": {
+        "ABSENT": 8254,
+        "UNCERTAIN": 6365,
+        "PRESENT": 1505179
+      }
+    },
+    "reconciled_absent_total_all_tiers": 264071,
+    "reconciled_absent_unrestricted_plus_research": 255817,
+    "reconciled_absent_quarantine_only": 8254,
+    "kb_excluded_by_tier": {
+      "unrestricted": 1487,
+      "research_only": 3845,
+      "unverified_quarantine": 0
+    },
+    "reconciled_kb_excluded_total": 5332,
+    "relation_sources_by_tier": {
+      "unrestricted": 3,
+      "research_only": 7,
+      "unverified_quarantine": 10
+    }
+  },
+  "source_audit": {
+    "total_canonical_sources": 147,
+    "suitability_counts": {
+      "RESTRICTED_OR_UNAVAILABLE": 40,
+      "MEDICAL_EXPLANATION": 39,
+      "UNSUITABLE_FOR_MEDICAL_REASONING": 29,
+      "EVALUATION_ONLY": 7,
+      "PATIENT_LEVEL_SUPERVISED_LEARNING": 7,
+      "CLINICAL_TERMINOLOGY": 6,
+      "ONTOLOGY_HIERARCHY": 5,
+      "QUANTITATIVE_STATISTICAL_EVIDENCE": 4,
+      "KNOWLEDGE_GRAPH": 4,
+      "DISEASE_SYMPTOM_ASSOCIATION": 3,
+      "SYNTHETIC_PATIENT_SUPERVISED_LEARNING": 2,
+      "QUESTION_GENERATION": 1
+    },
+    "evidence_origin_counts": {
+      "UNKNOWN_ORIGIN": 61,
+      "WEAKLY_EXTRACTED_RELATIONSHIP": 37,
+      "REAL_CLINICAL_OBSERVATION": 13,
+      "SYNTHETIC_PATIENT_OBSERVATION": 8,
+      "CURATED_CLINICAL_ASSOCIATION": 8,
+      "ONTOLOGY_RELATIONSHIP": 5,
+      "PUBLISHED_STATISTICAL_ESTIMATE": 4,
+      "KNOWLEDGE_GRAPH_ASSOCIATION": 4,
+      "TERMINOLOGY_MAPPING": 4,
+      "LITERATURE_EXTRACTED_RELATIONSHIP": 3
+    },
+    "license_profile_counts": {
+      "unverified_quarantine": 61,
+      "restricted_blocked": 38,
+      "unrestricted": 30,
+      "research_only": 18
+    },
+    "patient_sources_integrated": 22,
+    "patient_sources_supervised_usable": 9
+  },
+  "diseases": {
+    "raw_rows_unrestricted_plus_research": 182734,
+    "quarantined_raw_disease_rows_excluded": 777,
+    "canonical_disease_entities_total": 151849,
+    "canonical_unrestricted_count": 34642,
+    "canonical_research_only_count": 117207,
+    "valid_disease_targets": 89966,
+    "excluded_non_disease_concepts": 61883,
+    "concept_class_breakdown": {
+      "DISTINCT_DISEASE": 67126,
+      "INJURY": 25482,
+      "PROCEDURE": 16539,
+      "SYNDROME": 11542,
+      "DISEASE_SUBTYPE": 11298,
+      "DISEASE_FAMILY": 9738,
+      "NON_DISEASE_CONCEPT": 6872,
+      "CLINICAL_FINDING": 985,
+      "COMPLICATION": 896,
+      "RISK_FACTOR": 856,
+      "HISTORICAL_CONDITION": 446,
+      "SYMPTOM": 69
+    },
+    "ddxplus_baseline_mapped": 49,
+    "ambiguous_disease_review_queue_count": 16717,
+    "clinical_category_counts": {
+      "Other / Unclassified": 28393,
+      "Rare diseases": 17135,
+      "Neurological": 6339,
+      "Musculoskeletal": 5722,
+      "Ophthalmological": 4255,
+      "Endocrine and metabolic": 3489,
+      "Reproductive health": 3015,
+      "Cardiovascular": 2964,
+      "Gastrointestinal": 2864,
+      "Infectious": 2499,
+      "Dermatological": 2272,
+      "Hematological": 2111,
+      "Pediatric conditions": 1964,
+      "Renal and urinary": 1747,
+      "Ear, nose and throat": 1690,
+      "Respiratory": 1667,
+      "Immune and inflammatory": 1323,
+      "Mental health": 517
+    }
+  },
+  "symptoms": {
+    "raw_rows_unrestricted_plus_research": 57526,
+    "quarantined_raw_symptom_rows_excluded": 1498,
+    "canonical_symptom_entities_total": 26370,
+    "canonical_unrestricted_count": 2106,
+    "canonical_research_only_count": 24264,
+    "evidence_type_breakdown": {
+      "SUBJECTIVE_SYMPTOM": 25363,
+      "CLINICAL_SIGN": 374,
+      "MEDICAL_HISTORY": 207,
+      "LAB_OR_MEASUREMENT": 206,
+      "RISK_FACTOR": 114,
+      "MEDICATION_EXPOSURE": 33,
+      "ALLERGY": 33,
+      "FAMILY_HISTORY": 22,
+      "IMAGING_FINDING": 18
+    },
+    "ambiguous_symptom_review_queue_count": 432,
+    "unsafe_conflation_guards_kept_distinct": {
+      "dizziness_vs_vertigo": 50,
+      "nausea_vs_vomiting": 31,
+      "fatigue_vs_weakness": 170,
+      "chest pain_vs_chest pressure": 51,
+      "breathlessness_vs_nasal congestion": 31,
+      "headache_vs_migraine": 67,
+      "abdominal pain_vs_nausea": 96,
+      "fever_vs_body temperature": 49,
+      "left_vs_right": 470,
+      "current_vs_historical": 179
+    }
+  },
+  "crosswalks": {
+    "disease_crosswalk_rows": 1220470,
+    "disease_crosswalk_by_relationship": {
+      "EQUIVALENT_MATCH": 799637,
+      "RELATED_TO": 271935,
+      "EXACT_MATCH": 143815,
+      "UNMAPPED": 5055,
+      "NARROWER_THAN": 28
+    },
+    "disease_crosswalk_by_vocabulary": {
+      "SNOMED_CT": 152139,
+      "DOID": 152009,
+      "ORPHA": 151932,
+      "UMLS": 151925,
+      "ICD10": 151863,
+      "MONDO": 151849,
+      "MESH": 151849,
+      "DDXPLUS": 151849,
+      "SOURCE_LOCAL": 5055
+    },
+    "symptom_crosswalk_rows": 133401,
+    "symptom_crosswalk_by_relationship": {
+      "EQUIVALENT_MATCH": 111221,
+      "EXACT_MATCH": 20644,
+      "UNMAPPED": 1536
+    },
+    "symptom_crosswalk_by_vocabulary": {
+      "SNOMED_CT": 26378,
+      "MESH": 26377,
+      "HPO": 26370,
+      "UMLS": 26370,
+      "DDXPLUS": 26370,
+      "SOURCE_LOCAL": 1536
+    }
+  },
+  "relationships": {
+    "raw_permitted_relations_scanned": 1125314,
+    "normalized_unique_relations": 937021,
+    "duplicate_relations_collapsed": 188293,
+    "quarantined_relations_isolated": 10938,
+    "unrestricted_normalized_relations": 226,
+    "research_only_normalized_relations": 936795,
+    "unmapped_disease_endpoints": 349,
+    "unmapped_symptom_endpoints": 9,
+    "relationship_type_counts": {
+      "HAS_SYMPTOM": 412177,
+      "ASSOCIATED_WITH": 411510,
+      "MAY_PRESENT_WITH": 100116,
+      "HAS_CLINICAL_SIGN": 6798,
+      "EXPLICITLY_EXCLUDED": 4133,
+      "HAS_LAB_FINDING": 1510,
+      "HAS_IMAGING_FINDING": 416,
+      "HAS_RISK_FACTOR": 361
+    },
+    "evidence_polarity_counts": {
+      "PRESENT": 932888,
+      "ABSENT": 4133
+    },
+    "evidence_origin_counts": {
+      "PUBLISHED_STATISTICAL_ESTIMATE": 512405,
+      "KNOWLEDGE_GRAPH_ASSOCIATION": 402770,
+      "CURATED_CLINICAL_ASSOCIATION": 10305,
+      "LITERATURE_EXTRACTED_RELATIONSHIP": 10132,
+      "SYNTHETIC_PATIENT_OBSERVATION": 888,
+      "WEAKLY_EXTRACTED_RELATIONSHIP": 521
+    },
+    "conflicting_relationships_detected": 444,
+    "conflict_type_counts": {
+      "EVIDENCE_POLARITY_CONFLICT": 428,
+      "LARGE_FREQUENCY_DISCREPANCY": 16
+    },
+    "independently_corroborated_pairs": 238770,
+    "shared_lineage_non_independent_pairs": 20232
+  },
+  "quantitative": {
+    "total_normalized_relations": 937021,
+    "quantitative_usable_relations": 522969,
+    "quantitative_by_category": {
+      "NO_QUANTITATIVE_EVIDENCE_BINARY_EDGE": 402770,
+      "FREQUENCY_BAND_INTERVAL": 237168,
+      "QUALITATIVE_FREQUENCY_CATEGORY": 180208,
+      "EMPIRICAL_CASE_SERIES_RATIO": 104705,
+      "ASSOCIATION_SCORE_ONLY": 10132,
+      "SYNTHETIC_CPT_LIKELIHOOD_IN_MODEL": 888,
+      "NO_QUANTITATIVE_EVIDENCE": 629,
+      "SAMPLE_PROPORTION_UNVERIFIED_POPULATION": 521
+    },
+    "who_gho_prevalence_measurement_types": [
+      "WHO_GHO_INDICATOR_DEFINITION"
+    ],
+    "prior_availability_breakdown": {
+      "UNKNOWN_PRIOR": 150505,
+      "CLINICAL_SETTING_SAMPLE_FREQUENCY": 1299,
+      "SYNTHETIC_SIMULATOR_CLASS_DIST": 35,
+      "RESEARCH_DATASET_CLASS_FREQUENCY": 10
+    },
+    "true_population_prevalence_diseases": 0
+  },
+  "patient_datasets": {
+    "total_patient_sources": 22,
+    "qualified_supervised_sources": 6,
+    "qualified_supervised_source_names": [
+      "phenopacket_store",
+      "namcs",
+      "nhamcs",
+      "ddxplus",
+      "mddial",
+      "mimic_iv_ed_demo"
+    ],
+    "qualified_total_cases": 1330829,
+    "real_patient_cases_permitted_tiers": 40032,
+    "real_patient_cases_with_usable_dx_and_ev": 24679,
+    "synthetic_patient_cases_permitted_tiers": 1295015,
+    "quarantined_patient_cases": 313916,
+    "diseases_with_usable_patient_data": 1442,
+    "harmonized_schema": {
+      "schema_version": "5.0.0-a",
+      "materialization_policy": "VIEW_AND_STREAMING_BACKED_ZERO_DUPLICATION",
+      "canonical_fields": [
+        "internal_patient_record_id",
+        "surrogate_patient_id",
+        "source_dataset_id",
+        "canonical_disease_id",
+        "disease_target_status",
+        "canonical_symptom_observations",
+        "original_symptom_observations",
+        "presence_status_6val",
+        "clinical_attributes",
+        "demographic_attributes",
+        "temporal_context",
+        "clinical_setting",
+        "evidence_origin",
+        "split_assignment",
+        "license_profile",
+        "provenance_reference"
+      ]
+    }
+  },
+  "eligibility": {
+    "total_canonical_diseases_profiled": 151849,
+    "tier_counts": {
+      "TIER_C": 131475,
+      "TIER_A2": 14637,
+      "TIER_D": 3589,
+      "TIER_B": 2097,
+      "TIER_A1": 51
+    },
+    "tier_counts_unrestricted": {
+      "TIER_C": 32241,
+      "TIER_D": 1734,
+      "TIER_B": 352,
+      "TIER_A2": 303,
+      "TIER_A1": 12
+    },
+    "tier_counts_research_only": {
+      "TIER_C": 99234,
+      "TIER_A2": 14334,
+      "TIER_D": 1855,
+      "TIER_B": 1745,
+      "TIER_A1": 39
+    },
+    "case_threshold_sensitivity": {
+      "50": 86,
+      "100": 61,
+      "250": 51,
+      "500": 48,
+      "1000": 47
+    },
+    "patient_level_eligible_a1": 51,
+    "quantitative_only_eligible_a2": 14637,
+    "association_only_eligible_b": 2097,
+    "kg_only_c": 131475,
+    "insufficient_d": 3589,
+    "open_set_outside_49_association_diseases": 16736,
+    "clinical_category_by_tier": {
+      "Cardiovascular": {
+        "TIER_A1": 8,
+        "TIER_A2": 312,
+        "TIER_B": 62,
+        "TIER_C": 2501,
+        "TIER_D": 81
+      },
+      "Dermatological": {
+        "TIER_A1": 0,
+        "TIER_A2": 279,
+        "TIER_B": 30,
+        "TIER_C": 1923,
+        "TIER_D": 40
+      },
+      "Ear, nose and throat": {
+        "TIER_A1": 1,
+        "TIER_A2": 259,
+        "TIER_B": 25,
+        "TIER_C": 1341,
+        "TIER_D": 64
+      },
+      "Endocrine and metabolic": {
+        "TIER_A1": 0,
+        "TIER_A2": 998,
+        "TIER_B": 73,
+        "TIER_C": 2370,
+        "TIER_D": 48
+      },
+      "Gastrointestinal": {
+        "TIER_A1": 4,
+        "TIER_A2": 271,
+        "TIER_B": 60,
+        "TIER_C": 2474,
+        "TIER_D": 55
+      },
+      "Hematological": {
+        "TIER_A1": 1,
+        "TIER_A2": 268,
+        "TIER_B": 42,
+        "TIER_C": 1771,
+        "TIER_D": 29
+      },
+      "Immune and inflammatory": {
+        "TIER_A1": 2,
+        "TIER_A2": 265,
+        "TIER_B": 41,
+        "TIER_C": 950,
+        "TIER_D": 65
+      },
+      "Infectious": {
+        "TIER_A1": 6,
+        "TIER_A2": 199,
+        "TIER_B": 23,
+        "TIER_C": 2242,
+        "TIER_D": 29
+      },
+      "Mental health": {
+        "TIER_A1": 2,
+        "TIER_A2": 62,
+        "TIER_B": 8,
+        "TIER_C": 429,
+        "TIER_D": 16
+      },
+      "Musculoskeletal": {
+        "TIER_A1": 1,
+        "TIER_A2": 705,
+        "TIER_B": 114,
+        "TIER_C": 4790,
+        "TIER_D": 112
+      },
+      "Neurological": {
+        "TIER_A1": 4,
+        "TIER_A2": 1803,
+        "TIER_B": 193,
+        "TIER_C": 4116,
+        "TIER_D": 223
+      },
+      "Ophthalmological": {
+        "TIER_A1": 0,
+        "TIER_A2": 455,
+        "TIER_B": 78,
+        "TIER_C": 3598,
+        "TIER_D": 124
+      },
+      "Other / Unclassified": {
+        "TIER_A1": 3,
+        "TIER_A2": 2688,
+        "TIER_B": 633,
+        "TIER_C": 22742,
+        "TIER_D": 2327
+      },
+      "Pediatric conditions": {
+        "TIER_A1": 0,
+        "TIER_A2": 389,
+        "TIER_B": 70,
+        "TIER_C": 1408,
+        "TIER_D": 97
+      },
+      "Rare diseases": {
+        "TIER_A1": 0,
+        "TIER_A2": 5181,
+        "TIER_B": 542,
+        "TIER_C": 11412,
+        "TIER_D": 0
+      },
+      "Renal and urinary": {
+        "TIER_A1": 0,
+        "TIER_A2": 229,
+        "TIER_B": 56,
+        "TIER_C": 1346,
+        "TIER_D": 116
+      },
+      "Reproductive health": {
+        "TIER_A1": 0,
+        "TIER_A2": 104,
+        "TIER_B": 15,
+        "TIER_C": 2765,
+        "TIER_D": 131
+      },
+      "Respiratory": {
+        "TIER_A1": 19,
+        "TIER_A2": 170,
+        "TIER_B": 32,
+        "TIER_C": 1414,
+        "TIER_D": 32
+      }
+    }
+  },
+  "cohorts": {
+    "cohort_0": {
+      "count": 49,
+      "tiers": {
+        "TIER_A1": 48,
+        "TIER_A2": 1
+      },
+      "licenses": {
+        "research_only": 37,
+        "unrestricted": 12
+      },
+      "clinical_categories": 11,
+      "with_patient_cases": 48,
+      "with_quantitative_evidence": 49
+    },
+    "cohort_1": {
+      "count": 200,
+      "tiers": {
+        "TIER_A2": 149,
+        "TIER_A1": 51
+      },
+      "licenses": {
+        "unrestricted": 161,
+        "research_only": 39
+      },
+      "clinical_categories": 17,
+      "with_patient_cases": 52,
+      "with_quantitative_evidence": 199
+    },
+    "cohort_2": {
+      "count": 500,
+      "tiers": {
+        "TIER_A2": 449,
+        "TIER_A1": 51
+      },
+      "licenses": {
+        "unrestricted": 315,
+        "research_only": 185
+      },
+      "clinical_categories": 18,
+      "with_patient_cases": 55,
+      "with_quantitative_evidence": 499
+    },
+    "cohort_3": {
+      "count": 1000,
+      "tiers": {
+        "TIER_A2": 949,
+        "TIER_A1": 51
+      },
+      "licenses": {
+        "research_only": 685,
+        "unrestricted": 315
+      },
+      "clinical_categories": 18,
+      "with_patient_cases": 55,
+      "with_quantitative_evidence": 999
+    },
+    "cohort_4": {
+      "count": 16785,
+      "tiers": {
+        "TIER_A2": 14637,
+        "TIER_B": 2097,
+        "TIER_A1": 51
+      },
+      "licenses": {
+        "research_only": 16118,
+        "unrestricted": 667
+      },
+      "clinical_categories": 18,
+      "with_patient_cases": 179,
+      "with_quantitative_evidence": 14714
+    },
+    "recommended_first_expansion_cohort": "COHORT_1_QUANT_FIRST_EXPANSION (for V5.0-B quantitative/association ranking; strictly separate from V3.1 49-pathology patient-level Bayesian CPT model)"
+  },
+  "questions": {
+    "core_questions_raw_total": 283102,
+    "excluded_non_patient_facing_questions": 371651,
+    "patient_facing_questions_audited": 33509,
+    "duplicate_normalized_questions": 126,
+    "linked_to_canonical_symptom": 33498,
+    "question_evidence_disease_mappings": 40655,
+    "diseases_with_mapped_questions": 5406,
+    "answerability_breakdown": {
+      "PATIENT_ANSWERABLE": 33474,
+      "CLINICIAN_OBSERVED_FINDING": 22,
+      "IMAGING_DEPENDENT_FINDING": 7,
+      "LAB_DEPENDENT_FINDING": 6
+    },
+    "question_type_breakdown": {
+      "Other clinically relevant questions": 19406,
+      "Symptom presence": 3456,
+      "Symptom duration": 2205,
+      "Medication history": 1495,
+      "Risk factors": 1108,
+      "Medical history": 938,
+      "Associated symptoms": 846,
+      "Symptom onset": 628,
+      "Symptom progression": 591,
+      "Chief complaint": 461,
+      "Allergies": 440,
+      "Demographics": 332,
+      "Family history": 325,
+      "Pain severity": 314,
+      "Pain characteristics": 264,
+      "Travel history": 208,
+      "Symptom location": 200,
+      "Exposure history": 149,
+      "Emergency warning signs": 111,
+      "Symptom absence": 32
+    },
+    "ddxplus_validated_questions": 223
+  },
+  "knowledge_graph": {
+    "graph_nodes": 226782,
+    "graph_edges": 1122012,
+    "node_type_counts": {
+      "DISEASE": 89966,
+      "NON_DISEASE_CONCEPT": 61883,
+      "QUESTION": 33498,
+      "SYMPTOM": 25625,
+      "ANATOMY": 15047,
+      "CLINICAL_SIGN": 392,
+      "CLINICAL_MEASUREMENT": 206,
+      "RISK_FACTOR": 114,
+      "MEDICATION": 33,
+      "DISEASE_CATEGORY": 18
+    },
+    "edge_type_counts": {
+      "HAS_SYMPTOM": 412176,
+      "ASSOCIATED_WITH": 411157,
+      "IN_CLINICAL_CATEGORY": 151849,
+      "MAY_PRESENT_WITH": 100114,
+      "ASKED_BY_QUESTION": 33498,
+      "HAS_CLINICAL_SIGN": 6798,
+      "EXPLICITLY_EXCLUDED": 4133,
+      "HAS_LAB_FINDING": 1510,
+      "HAS_IMAGING_FINDING": 416,
+      "HAS_RISK_FACTOR": 361
+    },
+    "unrestricted_nodes": 62497,
+    "unrestricted_edges": 45552,
+    "duckdb_path": "S:\\SympAkin\\medical_data_repository\\12_reasoning_v5_0_a\\graph_exports\\medical_reasoning_kg_v5_0_a.duckdb",
+    "export_duration_s": 16.49
+  },
+  "splits_and_leakage": {
+    "patient_split_rows_written": 44889,
+    "source_split_summary": {
+      "ddxplus": {
+        "train": 1025602,
+        "test": 134529,
+        "validate": 132448
+      },
+      "phenopacket_store": {
+        "train": 8041,
+        "calibration": 1140,
+        "validation": 1148,
+        "evaluation": 1128
+      },
+      "nhamcs": {
+        "train": 11318,
+        "calibration": 1670,
+        "validation": 1624,
+        "evaluation": 1595
+      },
+      "namcs": {
+        "train": 5814,
+        "calibration": 766,
+        "validation": 854,
+        "evaluation": 816
+      },
+      "open_xddx": {
+        "train": 401,
+        "calibration": 55,
+        "validation": 55,
+        "evaluation": 59
+      },
+      "agentclinic": {
+        "train": 222,
+        "calibration": 30,
+        "validation": 30,
+        "evaluation": 40
+      },
+      "semigran_45": {
+        "train": 29,
+        "calibration": 2,
+        "validation": 5,
+        "evaluation": 9
+      },
+      "uci_z_alizadeh_sani": {
+        "train": 221,
+        "calibration": 27,
+        "validation": 31,
+        "evaluation": 24
+      },
+      "scin": {
+        "train": 3539,
+        "calibration": 515,
+        "validation": 479,
+        "evaluation": 500
+      },
+      "mddial": {
+        "train": 1682,
+        "calibration": 197,
+        "validation": 0,
+        "evaluation": 235
+      },
+      "mimic_iv_ed_demo": {
+        "train": 169,
+        "calibration": 43,
+        "validation": 3,
+        "evaluation": 7
+      },
+      "uci_dermatology": {
+        "train": 259,
+        "calibration": 32,
+        "validation": 36,
+        "evaluation": 39
+      }
+    },
+    "leakage_findings": {
+      "ddxplus_official_splits": {
+        "train": 1025602,
+        "test": 134529,
+        "validate": 132448
+      },
+      "ddxplus_test_exposed_preserved": true,
+      "phenopacket_store_evidence_signature_uniqueness": {
+        "patients_with_ev": 11457,
+        "unique_signatures": 10343
+      },
+      "nhamcs_evidence_signature_uniqueness": {
+        "patients_with_ev": 16193,
+        "unique_signatures": 8816
+      },
+      "namcs_evidence_signature_uniqueness": {
+        "patients_with_ev": 8242,
+        "unique_signatures": 3535
+      }
+    },
+    "privacy_pii_sample_hits": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "url": 0
+    },
+    "human_review_eval_blocker_preserved": "0/750 human-reviewed turns in human_review_queue_v4_0_b.csv"
+  },
+  "quality_validation": {
+    "all_quality_checks_passed": true,
+    "checks": {
+      "unique_canonical_disease_ids": {
+        "passed": true,
+        "count": 151849
+      },
+      "unique_canonical_symptom_ids": {
+        "passed": true,
+        "count": 26370
+      },
+      "relationship_disease_ref_integrity": {
+        "passed": true,
+        "orphan_count": 0
+      },
+      "relationship_symptom_ref_integrity": {
+        "passed": true,
+        "orphan_count": 0
+      },
+      "non_disease_targets_excluded": {
+        "passed": true,
+        "leaks": 0
+      },
+      "valid_relationship_semantics": {
+        "passed": true,
+        "unexpected": []
+      },
+      "valid_probability_and_bound_ranges": {
+        "passed": true,
+        "out_of_range": 0
+      },
+      "quarantine_and_license_isolation": {
+        "passed": true,
+        "quarantine_leaks": 0,
+        "research_leaks_in_unrestricted": 0
+      },
+      "cohort_0_baseline_49": {
+        "passed": true,
+        "count": 49
+      },
+      "patient_split_unique_ids": {
+        "passed": true,
+        "count": 44889
+      }
+    }
+  },
+  "performance": {
+    "total_duration_s": 283.2,
+    "stage_durations_s": {
+      "stage01_v41_parity": 7.481,
+      "stage02_frozen_artifacts": 6.366,
+      "stage03_repository_reconciliation": 0.883,
+      "stage04_source_audit": 0.569,
+      "stage05_canonical_diseases": 15.77,
+      "stage06_canonical_symptoms": 2.307,
+      "stage07_ontology_crosswalks": 13.215,
+      "stage08_relationship_normalization": 87.311,
+      "stage09_quantitative_qualification": 35.659,
+      "stage10_patient_qualification": 6.448,
+      "stage11_statistical_eligibility": 13.612,
+      "stage14_candidate_cohorts": 0.285,
+      "stage15_question_mappings": 4.433,
+      "stage16_knowledge_graph_export": 16.594,
+      "stage17_splits_and_leakage": 0.98,
+      "stage18_quality_validation": 2.492,
+      "stage20_query_bench": 0.485
+    },
+    "peak_rss_mb": 2061.65,
+    "export_footprint_mb": 150.24,
+    "query_latencies_ms": {
+      "eligible_respiratory": 97.83,
+      "quantitative_availability": 101.85,
+      "patient_cases_top25": 90.29,
+      "cohort_0": 69.06,
+      "cohort_1": 59.77,
+      "question_coverage": 62.27
+    }
+  },
+  "offline_verification": {
+    "offline_ok": true,
+    "outbound_attempts": 0,
+    "external_api_calls": 0
+  }
+}

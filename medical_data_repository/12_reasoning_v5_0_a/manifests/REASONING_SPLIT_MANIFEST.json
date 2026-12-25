@@ -1,0 +1,100 @@
+{
+  "manifest_version": "5.0.0-a",
+  "created_utc": "2026-12-25T12:46:01.193152+00:00",
+  "split_strategy": "OFFICIAL_PRESERVED_PLUS_GROUPED_PATIENT_70_10_10_10",
+  "ddxplus_test_exposed_preserved": true,
+  "human_eval_blocker": "0/750 human-reviewed turns in human_review_queue_v4_0_b.csv",
+  "source_splits": {
+    "ddxplus": {
+      "train": 1025602,
+      "test": 134529,
+      "validate": 132448
+    },
+    "phenopacket_store": {
+      "train": 8041,
+      "calibration": 1140,
+      "validation": 1148,
+      "evaluation": 1128
+    },
+    "nhamcs": {
+      "train": 11318,
+      "calibration": 1670,
+      "validation": 1624,
+      "evaluation": 1595
+    },
+    "namcs": {
+      "train": 5814,
+      "calibration": 766,
+      "validation": 854,
+      "evaluation": 816
+    },
+    "open_xddx": {
+      "train": 401,
+      "calibration": 55,
+      "validation": 55,
+      "evaluation": 59
+    },
+    "agentclinic": {
+      "train": 222,
+      "calibration": 30,
+      "validation": 30,
+      "evaluation": 40
+    },
+    "semigran_45": {
+      "train": 29,
+      "calibration": 2,
+      "validation": 5,
+      "evaluation": 9
+    },
+    "uci_z_alizadeh_sani": {
+      "train": 221,
+      "calibration": 27,
+      "validation": 31,
+      "evaluation": 24
+    },
+    "scin": {
+      "train": 3539,
+      "calibration": 515,
+      "validation": 479,
+      "evaluation": 500
+    },
+    "mddial": {
+      "train": 1682,
+      "calibration": 197,
+      "validation": 0,
+      "evaluation": 235
+    },
+    "mimic_iv_ed_demo": {
+      "train": 169,
+      "calibration": 43,
+      "validation": 3,
+      "evaluation": 7
+    },
+    "uci_dermatology": {
+      "train": 259,
+      "calibration": 32,
+      "validation": 36,
+      "evaluation": 39
+    }
+  },
+  "leakage_findings": {
+    "ddxplus_official_splits": {
+      "train": 1025602,
+      "test": 134529,
+      "validate": 132448
+    },
+    "ddxplus_test_exposed_preserved": true,
+    "phenopacket_store_evidence_signature_uniqueness": {
+      "patients_with_ev": 11457,
+      "unique_signatures": 10343
+    },
+    "nhamcs_evidence_signature_uniqueness": {
+      "patients_with_ev": 16193,
+      "unique_signatures": 8816
+    },
+    "namcs_evidence_signature_uniqueness": {
+      "patients_with_ev": 8242,
+      "unique_signatures": 3535
+    }
+  }
+}

@@ -1,0 +1,46 @@
+version: "5.0.0-a"
+snapshot_id: "SYMPAKIN_REASONING_DATA_V5_0_A"
+root_dir: "S:/SympAkin"
+mdr_dir: "S:/SympAkin/medical_data_repository"
+output_dir: "S:/SympAkin/medical_data_repository/12_reasoning_v5_0_a"
+artifacts_dir: "S:/SympAkin/artifacts/reasoning_v5_0_a"
+docs_dir: "S:/SympAkin/documentation/v5_0_a"
+
+duckdb:
+  memory_limit: "4GB"
+  threads: 8
+  preserve_insertion_order: false
+
+license_profiles:
+  - unrestricted
+  - research_only
+  - unverified_quarantine
+
+sensitivity_case_thresholds:
+  - 50
+  - 100
+  - 250
+  - 500
+  - 1000
+
+default_min_cases_probabilistic_tier_a1: 100
+default_min_independent_patients_a1: 50
+default_min_symptoms_a1: 3
+default_min_quant_relations_a2: 3
+default_min_assoc_relations_b: 3
+
+splits:
+  train: 0.70
+  calibration: 0.10
+  validation: 0.10
+  evaluation: 0.10
+  seed: 42
+
+cohort_targets:
+  cohort_1_max: 200
+  cohort_2_max: 500
+  cohort_3_max: 1000
+
+privacy_audit:
+  pii_regex_checks_enabled: true
+  sample_rows_per_table: 25000

@@ -1,0 +1,170 @@
+{
+  "snapshot_id": "SYMPAKIN_REASONING_DATA_V5_0_A",
+  "version": "5.0.0-a",
+  "created_utc": "2026-12-25T12:46:01.193076+00:00",
+  "total_exported_files": 40,
+  "total_footprint_bytes": 157540592,
+  "total_footprint_mb": 150.24,
+  "files": {
+    "medical_data_repository/12_reasoning_v5_0_a/canonical_diseases/canonical_disease_registry.parquet": {
+      "size_bytes": 7464209,
+      "sha256": "ec9286408d5de5c2184b097e01eafab246c9b49ad1225840ddd7800b5ce8fd35"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/canonical_diseases/raw_to_canonical_disease_map.parquet": {
+      "size_bytes": 3496881,
+      "sha256": "ee466833d37b2892b9facd40d4a31980666bb08079847c49f77a270d10090d39"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/canonical_diseases/unrestricted/canonical_disease_registry.parquet": {
+      "size_bytes": 1931177,
+      "sha256": "6a2fb9dffd3c52d09c97073ece790235eb6550a4e066b167ed067411ddb4a21a"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/canonical_symptoms/canonical_symptom_registry.parquet": {
+      "size_bytes": 1442893,
+      "sha256": "a628029431217cae9dfc51457c52317ca5854fbf5051d72a19ad83431a4f94cf"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/canonical_symptoms/raw_to_canonical_symptom_map.parquet": {
+      "size_bytes": 738523,
+      "sha256": "d21e37725ebf9697d60b5f12e6ab19fd03dfc4e1733fe7d79297a142eb45f6fd"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/canonical_symptoms/unrestricted/canonical_symptom_registry.parquet": {
+      "size_bytes": 111201,
+      "sha256": "503355b0d724f4a6e334506456a636ec559af27a7e236d5124045cc863a26028"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/cohorts/cohort_0_baseline.parquet": {
+      "size_bytes": 24409,
+      "sha256": "d2f6479921eacaf039e98475e8f0cfbf30d281567d0a92fe9a7446fb299e3238"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/cohorts/cohort_1_candidates.parquet": {
+      "size_bytes": 32310,
+      "sha256": "a1443ee0ed7b4d7689c920348af29df6f0b9be77dcc47f14e65105f1134ec294"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/cohorts/cohort_2_candidates.parquet": {
+      "size_bytes": 46851,
+      "sha256": "431eb9aed493f9dab5dae19ede3cfd5d78921923447bc0766a5ee2ad88541b4d"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/cohorts/cohort_3_candidates.parquet": {
+      "size_bytes": 69439,
+      "sha256": "01529e84bed7cdf6be15b570dac7367fbbd8e311b83b904d5c146c9780751086"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/cohorts/cohort_4_candidates.parquet": {
+      "size_bytes": 734398,
+      "sha256": "9b91e74d0675d5406134bba979f083ca5d318a7c649619c4ba17bfe73188f57a"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/crosswalks/disease_ontology_crosswalk.parquet": {
+      "size_bytes": 24407246,
+      "sha256": "3d75ba1b8a6d9cd05e7b98f2370ad1f46c17111096351511dde7497b147ecbbe"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/crosswalks/symptom_ontology_crosswalk.parquet": {
+      "size_bytes": 3016741,
+      "sha256": "8cab18a2160d3d20296dbca0bda9f85728a2c5f05d579a8a9457c0f42be18dcd"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/crosswalks/unrestricted/disease_ontology_crosswalk.parquet": {
+      "size_bytes": 5905607,
+      "sha256": "d92704a3a35e79ac4017178ecb1137ff60c79b8a43c09eb1c14f03d18d1b9326"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/crosswalks/unrestricted/symptom_ontology_crosswalk.parquet": {
+      "size_bytes": 282365,
+      "sha256": "031d5e50a5049a151740963267c716b4041a9f95a734897e66ba3a481b790c67"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/eligibility/disease_coverage_registry.parquet": {
+      "size_bytes": 4903004,
+      "sha256": "bfc774beb7fce4f7794cc65ecaa468ffffb3afcce9b7ae98b733d9bc26bfe960"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/eligibility/disease_statistical_eligibility.parquet": {
+      "size_bytes": 4997340,
+      "sha256": "0f8e5800faa5e60c3e822fa0284239adea33aa506b54cd39a27ca182766cf786"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/eligibility/unrestricted/disease_coverage_registry.parquet": {
+      "size_bytes": 1176655,
+      "sha256": "ea6c4e8c542d92cc7efdc4cad1036f0588fb8c085d016e85a235ffc7ce0c8e4d"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/graph_exports/graph_edges.parquet": {
+      "size_bytes": 24628478,
+      "sha256": "a1e5443cdfd7faca888116a6ebad924f4e2164d87a79485065f6d7255178b564"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/graph_exports/graph_nodes.parquet": {
+      "size_bytes": 9138554,
+      "sha256": "3f4c4bb4b4df7ef873ba229d56595bd8781cd14dede4f492b6df70c57a967983"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/graph_exports/medical_reasoning_kg_v5_0_a.duckdb": {
+      "size_bytes": 274432,
+      "sha256": "42d99f80976ede539fa216963d9def37abcc6716c6b9d91fdec9cd80f03a7096"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/graph_exports/unrestricted/graph_edges.parquet": {
+      "size_bytes": 1557117,
+      "sha256": "0f4987ed8810963d131a33f21de86f661cc0ae56eeb39e4c87dc589550685288"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/graph_exports/unrestricted/graph_nodes.parquet": {
+      "size_bytes": 2588989,
+      "sha256": "d8f127e386b145f2d8b946103e058383bc3512964797ef2992f100d2b840df54"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/patient_cases/disease_patient_case_summary.parquet": {
+      "size_bytes": 48120,
+      "sha256": "3f426eadfd60b83cc1bf9b3f5e8ec87b8f58d0f1ceff8906f67bbc569a2788ed"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/patient_cases/patient_dataset_qualification.parquet": {
+      "size_bytes": 15803,
+      "sha256": "d8735c5f25687b96c87b46848fe4224e912b5640be624946785c5769d6b5470b"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/quantitative_evidence/disease_prior_availability.parquet": {
+      "size_bytes": 4695256,
+      "sha256": "f7dfd6da2ac2d54eb5bad57cb29b4a62882378ab4b4d34f97efef2497217907a"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/quantitative_evidence/quantitative_medical_evidence.parquet": {
+      "size_bytes": 11575061,
+      "sha256": "4782dc492f2705b31717ed1090f30eb2d58fdc1cc7bbc56ac538f7f1b5f56ae5"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/quarantine/quarantined_disease_symptom_relations.parquet": {
+      "size_bytes": 459862,
+      "sha256": "bd94b19b12b51fa3f298c2d4f79c6d3538dbcf630b1961b8773476dcc136c1d1"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/question_mappings/expanded_question_registry.parquet": {
+      "size_bytes": 2660479,
+      "sha256": "8c664430b3a36ac9fa89b02c5afd6fb8fb4b37b4cd659187ac69b3bc4fd28324"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/question_mappings/question_evidence_mappings.parquet": {
+      "size_bytes": 852149,
+      "sha256": "9b982ac6d70242b0b96d4a2f2990fc9fe3d361d97d9bbaa0106752ee9fdbd6e4"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/question_mappings/unrestricted/expanded_question_registry.parquet": {
+      "size_bytes": 937933,
+      "sha256": "b48d747d58f8c1fb277deefff588633e3e4d02d31324e4d6881a6352885fc70c"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/registries/patient_case_source_registry.parquet": {
+      "size_bytes": 10530,
+      "sha256": "6fe391f8da3a9c427aca1ee801e4962124fe32661fbc0773bc4a7854425e2a86"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/registries/source_lineage_registry.parquet": {
+      "size_bytes": 9363,
+      "sha256": "530780cf4caaa643fccda7be8bd20f7723504f639315d40ba4da8c097d31b0ac"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/relationships/disease_symptom_relationships.parquet": {
+      "size_bytes": 30495444,
+      "sha256": "4dcec294d49b4d03cbbfc7ba8859427755b96558024491054174c465feec6705"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/relationships/unrestricted/disease_symptom_relationships.parquet": {
+      "size_bytes": 28371,
+      "sha256": "d6d6a1fa8a79b86ea9ba1d190ae8fd06a6a1f8d14ade874680885f7b1383b141"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/review_queues/ambiguous_disease_review_queue.parquet": {
+      "size_bytes": 1201057,
+      "sha256": "e83498b3c75968798dacea05d0d5488d16407880d3be178d23328c9624408840"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/review_queues/ambiguous_symptom_review_queue.parquet": {
+      "size_bytes": 34027,
+      "sha256": "e70030cf540df7e2f46fb9c7344b242043d1e165202e6ec22f89a660b427bf51"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/review_queues/conflicting_relationship_review_queue.parquet": {
+      "size_bytes": 29042,
+      "sha256": "9a381fed2f09ecf30b9d1100fbe437d93c466ef4097549a0e6abf755172f3dca"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/splits/patient_split_assignments.parquet": {
+      "size_bytes": 3024895,
+      "sha256": "dd3f82fd8b87af2a6b0edefa5509e1c101c37aad4e269a1f5f04c912ef3982e5"
+    },
+    "medical_data_repository/12_reasoning_v5_0_a/splits/unrestricted/patient_split_assignments.parquet": {
+      "size_bytes": 2494381,
+      "sha256": "6e217f3fd1b8bbb2d129b88537b1b096addaa623f1be41600afe48d7cd966d6c"
+    }
+  }
+}
