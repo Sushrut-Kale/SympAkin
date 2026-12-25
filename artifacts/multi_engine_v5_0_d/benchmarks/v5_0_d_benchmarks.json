@@ -1,6 +1,6 @@
 {
-  "completed_utc": "2026-12-25T16:10:11Z",
-  "total_benchmark_seconds": 51.91,
+  "completed_utc": "2026-12-25T16:21:00Z",
+  "total_benchmark_seconds": 52.61,
   "legacy_parity": {
     "scenarios_tested": 25,
     "max_differential_abs_diff": 0.0,
@@ -191,9 +191,9 @@
       "license_profile": "unrestricted",
       "vignettes_run": 12,
       "mean_successful_engines": 0.33,
-      "latency_p50_ms": 2.25,
-      "latency_p95_ms": 2.68,
-      "latency_max_ms": 2.93,
+      "latency_p50_ms": 2.1,
+      "latency_p95_ms": 2.55,
+      "latency_max_ms": 2.78,
       "sample_outputs": [
         {
           "vignette": "v1_acs",
@@ -221,9 +221,9 @@
       "license_profile": "unrestricted",
       "vignettes_run": 12,
       "mean_successful_engines": 0.5,
-      "latency_p50_ms": 2.95,
-      "latency_p95_ms": 1713.35,
-      "latency_max_ms": 3790.39,
+      "latency_p50_ms": 3.06,
+      "latency_p95_ms": 1728.75,
+      "latency_max_ms": 3821.45,
       "sample_outputs": [
         {
           "vignette": "v1_acs",
@@ -253,9 +253,9 @@
       "license_profile": "unrestricted",
       "vignettes_run": 12,
       "mean_successful_engines": 0.17,
-      "latency_p50_ms": 1.62,
-      "latency_p95_ms": 9.75,
-      "latency_max_ms": 10.53,
+      "latency_p50_ms": 1.71,
+      "latency_p95_ms": 10.03,
+      "latency_max_ms": 11.76,
       "sample_outputs": [
         {
           "vignette": "v1_acs",
@@ -283,9 +283,9 @@
       "license_profile": "research_only",
       "vignettes_run": 12,
       "mean_successful_engines": 0.83,
-      "latency_p50_ms": 63.07,
-      "latency_p95_ms": 74.14,
-      "latency_max_ms": 75.02,
+      "latency_p50_ms": 66.71,
+      "latency_p95_ms": 81.05,
+      "latency_max_ms": 81.33,
       "sample_outputs": [
         {
           "vignette": "v1_acs",
@@ -314,8 +314,8 @@
       "vignettes_run": 12,
       "mean_successful_engines": 0.17,
       "latency_p50_ms": 0.6,
-      "latency_p95_ms": 12.74,
-      "latency_max_ms": 27.26,
+      "latency_p95_ms": 15.2,
+      "latency_max_ms": 32.68,
       "sample_outputs": [
         {
           "vignette": "v1_acs",
@@ -344,9 +344,9 @@
       "license_profile": "research_only",
       "vignettes_run": 12,
       "mean_successful_engines": 0.0,
-      "latency_p50_ms": 0.57,
-      "latency_p95_ms": 2.35,
-      "latency_max_ms": 4.26,
+      "latency_p50_ms": 0.58,
+      "latency_p95_ms": 3.15,
+      "latency_max_ms": 6.07,
       "sample_outputs": [
         {
           "vignette": "v1_acs",
@@ -372,9 +372,9 @@
       "license_profile": "research_only",
       "vignettes_run": 12,
       "mean_successful_engines": 0.75,
-      "latency_p50_ms": 2.31,
-      "latency_p95_ms": 4863.35,
-      "latency_max_ms": 10790.08,
+      "latency_p50_ms": 2.38,
+      "latency_p95_ms": 4984.81,
+      "latency_max_ms": 11060.05,
       "sample_outputs": [
         {
           "vignette": "v1_acs",
@@ -404,10 +404,10 @@
     "MULTI_ENGINE_RESEARCH": {
       "license_profile": "research_only",
       "vignettes_run": 12,
-      "mean_successful_engines": 2.33,
-      "latency_p50_ms": 126.4,
-      "latency_p95_ms": 136.91,
-      "latency_max_ms": 144.12,
+      "mean_successful_engines": 2.25,
+      "latency_p50_ms": 121.9,
+      "latency_p95_ms": 136.79,
+      "latency_max_ms": 142.18,
       "sample_outputs": [
         {
           "vignette": "v1_acs",
@@ -446,51 +446,51 @@
       "requests_sessions": 1,
       "errors": 0,
       "error_details": [],
-      "wall_seconds": 0.118,
-      "throughput_sessions_per_sec": 8.48,
-      "latency_p50_ms": 116.8,
-      "latency_p95_ms": 116.8,
-      "latency_max_ms": 116.8
+      "wall_seconds": 0.073,
+      "throughput_sessions_per_sec": 13.72,
+      "latency_p50_ms": 71.94,
+      "latency_p95_ms": 71.94,
+      "latency_max_ms": 71.94
     },
     "concurrency_5": {
       "requests_sessions": 5,
       "errors": 0,
       "error_details": [],
-      "wall_seconds": 0.12,
-      "throughput_sessions_per_sec": 41.51,
-      "latency_p50_ms": 100.34,
-      "latency_p95_ms": 116.52,
-      "latency_max_ms": 117.25
+      "wall_seconds": 0.098,
+      "throughput_sessions_per_sec": 51.24,
+      "latency_p50_ms": 66.96,
+      "latency_p95_ms": 87.96,
+      "latency_max_ms": 92.55
     },
     "concurrency_10": {
       "requests_sessions": 10,
       "errors": 0,
       "error_details": [],
-      "wall_seconds": 0.402,
-      "throughput_sessions_per_sec": 24.85,
-      "latency_p50_ms": 181.13,
-      "latency_p95_ms": 370.95,
-      "latency_max_ms": 399.42
+      "wall_seconds": 0.226,
+      "throughput_sessions_per_sec": 44.29,
+      "latency_p50_ms": 111.42,
+      "latency_p95_ms": 205.38,
+      "latency_max_ms": 220.96
     },
     "concurrency_20": {
       "requests_sessions": 20,
       "errors": 0,
       "error_details": [],
-      "wall_seconds": 0.64,
-      "throughput_sessions_per_sec": 31.26,
-      "latency_p50_ms": 225.92,
-      "latency_p95_ms": 517.5,
-      "latency_max_ms": 618.48
+      "wall_seconds": 0.722,
+      "throughput_sessions_per_sec": 27.68,
+      "latency_p50_ms": 208.48,
+      "latency_p95_ms": 603.55,
+      "latency_max_ms": 716.27
     },
     "concurrency_50": {
       "requests_sessions": 50,
       "errors": 0,
       "error_details": [],
-      "wall_seconds": 1.201,
-      "throughput_sessions_per_sec": 41.65,
-      "latency_p50_ms": 252.35,
-      "latency_p95_ms": 983.81,
-      "latency_max_ms": 1188.31
+      "wall_seconds": 1.52,
+      "throughput_sessions_per_sec": 32.89,
+      "latency_p50_ms": 195.0,
+      "latency_p95_ms": 1226.97,
+      "latency_max_ms": 1499.97
     },
     "revision_lock_conflict_check": {
       "first_update_status": 200,
@@ -504,7 +504,7 @@
       "status": "HYBRID_READY",
       "license_profile": "research_only",
       "device": "cuda",
-      "uptime_seconds": 7.2,
+      "uptime_seconds": 6.95,
       "models": {
         "ner_medical": "sympakin_ner_biomedbert_gold_plus_weak_s42",
         "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
@@ -519,21 +519,21 @@
       "context_policy": "v4_0_b_rules_primary+distilbert_shadow",
       "dialogue_model": "sympakin_dialogue_answer_distilbert"
     },
-    "baseline_rss_mb": 2778.8,
-    "active_main_rss_mb": 2821.87,
+    "baseline_rss_mb": 2763.29,
+    "active_main_rss_mb": 2806.37,
     "active_child_processes": [
       {
-        "pid": 33304,
+        "pid": 31476,
         "name": "python.exe",
         "rss_mb": 5.59
       },
       {
-        "pid": 29504,
+        "pid": 26500,
         "name": "python.exe",
-        "rss_mb": 1616.98
+        "rss_mb": 1616.69
       }
     ],
-    "active_aggregate_process_tree_rss_mb": 4444.44,
+    "active_aggregate_process_tree_rss_mb": 4428.65,
     "post_shutdown_child_processes": 0,
     "lru_cache_bounded_size": true,
     "loader_status": {
@@ -555,7 +555,7 @@
       "vram_total_mb": 8151.0
     },
     "system_ram_total_gb": 15.71,
-    "system_ram_available_gb": 1.99
+    "system_ram_available_gb": 2.16
   },
   "fault_injection_and_security": {
     "tamper_isolated_failed_status": "ARTIFACT_INVALID",

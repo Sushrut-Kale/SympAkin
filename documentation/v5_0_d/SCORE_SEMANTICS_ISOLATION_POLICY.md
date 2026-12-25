@@ -1,0 +1,5 @@
+# Score Semantics Isolation & Non-Fusion Guarantee
+
+_Generated UTC: 2026-12-25T16:32:26.264291+00:00_
+
+Strictly enforces `ScoreType` segregation (`CLOSED_SET_MODEL_PROBABILITY`, `SOURCE_SPECIFIC_CLASS_PROBABILITY`, `CONDITIONAL_PHENOTYPE_FREQUENCY`, `ASSOCIATION_RELEVANCE_SCORE`, `GRAPH_RELATIONSHIP_SUPPORT`). Cross-scale numeric fusion raises `ValueError` (`SCORE_SEMANTICS_VIOLATION`).

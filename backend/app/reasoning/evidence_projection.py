@@ -205,6 +205,28 @@ def project_ledger_for_engine(
 
         # 4. V5.0-B Association & Knowledge Graph engines (canonical CANSYM_* symptoms)
         else:
+            rec_cw = cw_lk["by_eid"].get(src)
+            if rec_cw:
+                bclass = str(rec_cw["bridge_classification"])
+                if bclass == "AMBIGUOUS":
+                    amb_cnt += 1
+                    unsup_cnt += 1
+                    records.append(ProjectedFeatureRecord(
+                        observation_id=obs.observation_id, target_engine=engine_id, mapping_method="AMBIGUOUS_CROSSWALK_FILTER",
+                        mapping_reliability=float(rec_cw["mapping_reliability"]), eligible=False, license_profile=target_license,
+                        rejection_reason="AMBIGUOUS_CROSSWALK_BLOCKED_ON_SECONDARY_ENGINE",
+                    ))
+                    continue
+                if bclass == "PARTIAL_MAPPING":
+                    part_cnt += 1
+                    if not allow_partial_or_ambiguous_in_research:
+                        unsup_cnt += 1
+                        records.append(ProjectedFeatureRecord(
+                            observation_id=obs.observation_id, target_engine=engine_id, mapping_method="PARTIAL_CROSSWALK_FILTER",
+                            mapping_reliability=float(rec_cw["mapping_reliability"]), eligible=False, license_profile=target_license,
+                            rejection_reason="PARTIAL_MAPPING_RESTRICTED_ON_SECONDARY_ENGINE",
+                        ))
+                        continue
             csid = (
                 obs.canonical_concept_id
                 if str(obs.canonical_concept_id).startswith("CANSYM_")

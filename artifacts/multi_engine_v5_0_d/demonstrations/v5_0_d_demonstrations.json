@@ -9,7 +9,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
-    "latency_ms": 2.45
+    "latency_ms": 2.4
   },
   {
     "demo_id": "D02_LEGACY_DYSPNEA",
@@ -21,7 +21,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
-    "latency_ms": 2.12
+    "latency_ms": 2.04
   },
   {
     "demo_id": "D03_LEGACY_NEGATIVE_ONLY",
@@ -33,7 +33,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
-    "latency_ms": 2.32
+    "latency_ms": 2.13
   },
   {
     "demo_id": "D04_LEGACY_CATEGORICAL_PAIN",
@@ -47,7 +47,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 2.38
+    "latency_ms": 2.27
   },
   {
     "demo_id": "D05_LEGACY_UNKNOWN_EVIDENCE",
@@ -59,7 +59,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
-    "latency_ms": 1.95
+    "latency_ms": 1.9
   },
   {
     "demo_id": "D06_SHADOW_CHEST_PAIN",
@@ -71,7 +71,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
-    "latency_ms": 2.92
+    "latency_ms": 2.94
   },
   {
     "demo_id": "D07_SHADOW_COPD_WHEEZE",
@@ -85,7 +85,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 2.61
+    "latency_ms": 2.98
   },
   {
     "demo_id": "D08_SHADOW_RASH_PRURITUS",
@@ -97,7 +97,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
-    "latency_ms": 2.78
+    "latency_ms": 2.5
   },
   {
     "demo_id": "D09_SHADOW_GI_NAUSEA",
@@ -108,8 +108,8 @@
     "successful_engines": {},
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
-    "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
-    "latency_ms": 2.58
+    "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+    "latency_ms": 2.04
   },
   {
     "demo_id": "D10_SHADOW_RED_FLAG",
@@ -121,7 +121,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "SAFETY_INTERRUPTION",
-    "latency_ms": 2.41
+    "latency_ms": 2.18
   },
   {
     "demo_id": "D11_EXPANDED_ASSOC_UNRES",
@@ -133,7 +133,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
-    "latency_ms": 1.67
+    "latency_ms": 1.48
   },
   {
     "demo_id": "D12_EXPANDED_ASSOC_RESEARCH",
@@ -147,7 +147,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "NO_ELIGIBLE_QUESTIONS_REMAINING",
-    "latency_ms": 108.78
+    "latency_ms": 73.93
   },
   {
     "demo_id": "D13_EXPANDED_HP_NEURO",
@@ -161,7 +161,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "SAFETY_INTERRUPTION",
-    "latency_ms": 14.94
+    "latency_ms": 11.56
   },
   {
     "demo_id": "D14_EXPANDED_HP_OCULAR",
@@ -176,7 +176,7 @@
     "next_question_source": "association_research_only_cohort_4",
     "next_question_tier": "ASSOCIATION_EXPLORATION",
     "stopping_reason": null,
-    "latency_ms": 119.78
+    "latency_ms": 116.45
   },
   {
     "demo_id": "D15_EXPANDED_ABSTAIN_EMPTY",
@@ -188,7 +188,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "NO_CONFIRMED_CURRENT_PATIENT_POSITIVE_SYMPTOMS",
-    "latency_ms": 2.25
+    "latency_ms": 1.91
   },
   {
     "demo_id": "D16_DDX_COMP_ACUTE_COUGH",
@@ -204,7 +204,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 56.83
+    "latency_ms": 54.52
   },
   {
     "demo_id": "D17_DDX_COMP_ANAPHYLAXIS",
@@ -219,7 +219,7 @@
     "next_question_source": "ddxplus_mixed_parent_nb_v5c",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 61.72
+    "latency_ms": 61.52
   },
   {
     "demo_id": "D18_DDX_COMP_PNEUMOTHORAX",
@@ -231,7 +231,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
-    "latency_ms": 59.43
+    "latency_ms": 58.45
   },
   {
     "demo_id": "D19_DDX_COMP_LICENSE_BLOCKED",
@@ -246,7 +246,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 60.55
+    "latency_ms": 57.63
   },
   {
     "demo_id": "D20_DDX_COMP_OOD_ABORT",
@@ -258,7 +258,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
-    "latency_ms": 58.67
+    "latency_ms": 59.04
   },
   {
     "demo_id": "D21_ED_CHEST_PAIN",
@@ -273,7 +273,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "NO_ELIGIBLE_QUESTIONS_REMAINING",
-    "latency_ms": 26.89
+    "latency_ms": 26.75
   },
   {
     "demo_id": "D22_ED_FEVER_RESP",
@@ -285,7 +285,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "Missing required NAMCS_RFV or CLINICAL:PAIN_SCORE ED intake features (will not infer ED class from DDX E_* alone).",
-    "latency_ms": 0.71
+    "latency_ms": 0.72
   },
   {
     "demo_id": "D23_ED_PEDIATRIC",
@@ -308,8 +308,8 @@
     "successful_engines": {},
     "next_question_source": null,
     "next_question_tier": null,
-    "stopping_reason": "Missing required NAMCS_RFV or CLINICAL:PAIN_SCORE ED intake features (will not infer ED class from DDX E_* alone).",
-    "latency_ms": 0.42
+    "stopping_reason": "ED-scoped NHAMCS model blocked in explicit AMBULATORY setting (domain confounding AUROC=0.9984).",
+    "latency_ms": 0.44
   },
   {
     "demo_id": "D25_ED_UNRESTRICTED_BLOCKED",
@@ -333,7 +333,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "Missing required NAMCS_RFV ambulatory features.",
-    "latency_ms": 0.4
+    "latency_ms": 0.39
   },
   {
     "demo_id": "D27_AMB_BACK_PAIN",
@@ -345,7 +345,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "HIGH_UNCERTAINTY_ABSTAIN",
-    "latency_ms": 2.25
+    "latency_ms": 2.18
   },
   {
     "demo_id": "D28_AMB_FEVER_COUGH",
@@ -357,7 +357,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "Missing required NAMCS_RFV ambulatory features.",
-    "latency_ms": 0.59
+    "latency_ms": 0.58
   },
   {
     "demo_id": "D29_AMB_WRONG_SETTING_BLOCKED",
@@ -368,7 +368,7 @@
     "successful_engines": {},
     "next_question_source": null,
     "next_question_tier": null,
-    "stopping_reason": "Missing required NAMCS_RFV ambulatory features.",
+    "stopping_reason": "Ambulatory-scoped NAMCS model blocked in explicit ED setting (domain confounding AUROC=0.9984).",
     "latency_ms": 0.41
   },
   {
@@ -381,7 +381,7 @@
     "next_question_source": null,
     "next_question_tier": null,
     "stopping_reason": "RESEARCH_ONLY_BLOCKED_IN_UNRESTRICTED_SESSION:research_only",
-    "latency_ms": 0.43
+    "latency_ms": 0.45
   },
   {
     "demo_id": "D31_PHENO_MARFAN",
@@ -396,7 +396,7 @@
     "next_question_source": "association_research_only_cohort_4",
     "next_question_tier": "ASSOCIATION_EXPLORATION",
     "stopping_reason": null,
-    "latency_ms": 19.88
+    "latency_ms": 14.61
   },
   {
     "demo_id": "D32_PHENO_ATAXIA_SEIZURE",
@@ -411,7 +411,7 @@
     "next_question_source": "association_research_only_cohort_4",
     "next_question_tier": "ASSOCIATION_EXPLORATION",
     "stopping_reason": null,
-    "latency_ms": 24.2
+    "latency_ms": 17.81
   },
   {
     "demo_id": "D33_PHENO_NO_HPO_ABSTAIN",
@@ -422,8 +422,8 @@
     "successful_engines": {},
     "next_question_source": null,
     "next_question_tier": null,
-    "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
-    "latency_ms": 2.81
+    "stopping_reason": "NO_MATCHING_OMIM_PHENOTYPE_PROFILES",
+    "latency_ms": 2.05
   },
   {
     "demo_id": "D34_PHENO_UNRES_BLOCKED",
@@ -438,7 +438,7 @@
     "next_question_source": "association_unrestricted_cohort_4",
     "next_question_tier": "ASSOCIATION_EXPLORATION",
     "stopping_reason": null,
-    "latency_ms": 14.97
+    "latency_ms": 15.14
   },
   {
     "demo_id": "D35_MULTI_CHEST_FEVER",
@@ -455,7 +455,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 139.37
+    "latency_ms": 141.4
   },
   {
     "demo_id": "D36_MULTI_ED_SETTING",
@@ -470,7 +470,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 120.77
+    "latency_ms": 87.34
   },
   {
     "demo_id": "D37_MULTI_AMB_SETTING",
@@ -485,7 +485,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 122.27
+    "latency_ms": 86.82
   },
   {
     "demo_id": "D38_MULTI_RARE_MIXED",
@@ -501,7 +501,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 140.3
+    "latency_ms": 130.31
   },
   {
     "demo_id": "D39_MULTI_CHILD_PREREQ",
@@ -515,7 +515,7 @@
     "next_question_source": "ddxplus_mixed_parent_nb_v5c",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 88.25
+    "latency_ms": 86.6
   },
   {
     "demo_id": "D40_MULTI_SARCOID_DEDUP",
@@ -532,7 +532,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 120.45
+    "latency_ms": 124.0
   },
   {
     "demo_id": "D41_MULTI_ALL_NEGATIVE",
@@ -547,7 +547,7 @@
     "next_question_source": "ddxplus_mixed_parent_nb_v5c",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 126.58
+    "latency_ms": 120.9
   },
   {
     "demo_id": "D42_MULTI_RED_FLAG",
@@ -555,13 +555,11 @@
     "license_profile": "research_only",
     "explicit_setting": null,
     "safety_escalated": false,
-    "successful_engines": {
-      "knowledge_graph_v5": null
-    },
+    "successful_engines": {},
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
-    "stopping_reason": null,
-    "latency_ms": 89.12
+    "stopping_reason": "LOW_CONFIDENCE_HIGH_ENTROPY",
+    "latency_ms": 15.92
   },
   {
     "demo_id": "D43_MULTI_UNRES_RESTRICTED",
@@ -573,7 +571,7 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": "ALL_OBSERVATIONS_OUTSIDE_SUPPORTED_SCHEMA",
-    "latency_ms": 16.57
+    "latency_ms": 16.2
   },
   {
     "demo_id": "D44_MULTI_PENDING_ISOLATED",
@@ -587,7 +585,7 @@
     "next_question_source": "confirmation_first_gate",
     "next_question_tier": "PENDING_PROPOSAL_CONFIRMATION",
     "stopping_reason": null,
-    "latency_ms": 87.58
+    "latency_ms": 88.68
   },
   {
     "demo_id": "D45_MULTI_SMOKER_COPD",
@@ -602,6 +600,6 @@
     "next_question_source": "ddxplus_bayesian_eig_v3",
     "next_question_tier": "BAYESIAN_EIG",
     "stopping_reason": null,
-    "latency_ms": 126.55
+    "latency_ms": 122.22
   }
 ]

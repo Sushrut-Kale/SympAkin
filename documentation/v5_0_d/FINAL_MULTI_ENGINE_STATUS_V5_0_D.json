@@ -1,0 +1,126 @@
+{
+  "phase": "SYMPAKIN_V5_0_D",
+  "release_id": "SYMPAKIN_MULTI_ENGINE_V5_0_D_DEV",
+  "classification": "V5.0-D MULTI-ENGINE RESEARCH BACKEND OPERATIONAL WITH DOCUMENTED LIMITATIONS",
+  "default_research_mode": "LEGACY_BAYESIAN",
+  "activation_policy": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+  "completed_utc": "2026-12-25T16:32:26.271146+00:00",
+  "acceptance_gates": {
+    "total": 60,
+    "passed": 56,
+    "failed": 1,
+    "blocked": 3
+  },
+  "registered_engines_count": 14,
+  "discrepancies_reconciled": 17,
+  "legacy_parity": {
+    "scenarios_tested": 25,
+    "max_differential_abs_diff": 0.0,
+    "max_entropy_abs_diff": 5.000000000032756e-05,
+    "next_question_parity_rate": 1.0,
+    "safety_parity_rate": 1.0,
+    "exact_parity_passed": true
+  },
+  "concurrency_50": {
+    "requests_sessions": 50,
+    "errors": 0,
+    "error_details": [],
+    "wall_seconds": 1.52,
+    "throughput_sessions_per_sec": 32.89,
+    "latency_p50_ms": 195.0,
+    "latency_p95_ms": 1226.97,
+    "latency_max_ms": 1499.97
+  },
+  "process_tree_memory": {
+    "worker_spawned": true,
+    "worker_health": {
+      "status": "HYBRID_READY",
+      "license_profile": "research_only",
+      "device": "cuda",
+      "uptime_seconds": 6.95,
+      "models": {
+        "ner_medical": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+        "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
+        "clinical_context_assertion": "sympakin_context_assertion_distilbert",
+        "dialogue_answer": "sympakin_dialogue_answer_distilbert"
+      },
+      "error": null
+    },
+    "nlp_inference_mode": {
+      "ner_model": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+      "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
+      "context_policy": "v4_0_b_rules_primary+distilbert_shadow",
+      "dialogue_model": "sympakin_dialogue_answer_distilbert"
+    },
+    "baseline_rss_mb": 2763.29,
+    "active_main_rss_mb": 2806.37,
+    "active_aggregate_process_tree_rss_mb": 4428.65,
+    "post_shutdown_child_processes": 0,
+    "lru_cache_bounded_size": true,
+    "loader_status": {
+      "cached_association_bundles": [
+        "unrestricted_cohort_4",
+        "research_only_cohort_1",
+        "research_only_cohort_4"
+      ],
+      "cached_probabilistic_models": [
+        "ddxplus_mixed_parent_nb_v5c",
+        "phenopacket_conditional_phenotype_v5c"
+      ],
+      "max_cached_association_bundles": 3
+    },
+    "gpu_snapshot": {
+      "queried": true,
+      "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vram_used_mb": 1386.0,
+      "vram_total_mb": 8151.0
+    },
+    "system_ram_total_gb": 15.71,
+    "system_ram_available_gb": 2.16,
+    "child_process_count": 2
+  },
+  "fault_injection_and_security": {
+    "tamper_isolated_failed_status": "ARTIFACT_INVALID",
+    "tamper_healthy_v3_status": "ABSTAINED",
+    "tamper_safety_preserved": true,
+    "timeout_graceful_handled": true,
+    "license_block_status": "INELIGIBLE_LICENSE",
+    "score_fusion_strictly_blocked": true,
+    "worker_down_rule_fallback_ok": true,
+    "pending_proposals_not_confirmed_in_ledger": true,
+    "confirmation_bypass_rejected": true,
+    "offline_zero_outbound_sockets": true,
+    "outbound_socket_attempts": 0
+  },
+  "demonstrations_count": 45,
+  "tests": {
+    "venv_passed": 109,
+    "venv_failed": 1,
+    "venv_skipped": 0,
+    "venv_nlp_passed": 7,
+    "venv_nlp_failed": 0,
+    "venv_nlp_skipped": 0,
+    "total_collected": 117,
+    "total_passed": 116,
+    "total_failed": 1,
+    "total_skipped": 0,
+    "v5_0_d_passed": 13,
+    "v5_0_d_failed": 0,
+    "failed_cases": [
+      {
+        "suite": "ml.tests.test_v5_0_b_association_reasoning::test_provenance_questions_concurrency_and_offline_isolation",
+        "message": "assert False is True"
+      }
+    ]
+  },
+  "offline": {
+    "offline_ok": true,
+    "outbound_socket_attempts": 0,
+    "external_api_calls": 0
+  },
+  "external_blockers": [
+    "GATE_57: 0/750 human-reviewed turns in human_review_queue_v4_0_b.csv",
+    "GATE_58: Clinician review pending on EMERGENCY_RED_FLAG_RULES",
+    "GATE_59: Independent prospective clinical evaluation unavailable locally"
+  ]
+}

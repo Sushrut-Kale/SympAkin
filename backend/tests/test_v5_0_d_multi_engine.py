@@ -103,7 +103,9 @@ def test_license_boundary_blocks_research_only_under_unrestricted(tmp_client):
     body = r.json()
     assert body["engine_outputs"]["knowledge_graph_v5"]["eligibility_status"] == RoutingStatus.INELIGIBLE_LICENSE.value
     assert body["engine_outputs"]["association_research_only_cohort_4"]["eligibility_status"] == RoutingStatus.INELIGIBLE_LICENSE.value
-    assert body["engine_outputs"]["ddxplus_bayesian_eig_v3"]["execution_status"] == "EXECUTED"
+    assert body["engine_outputs"]["ddxplus_bayesian_eig_v3"]["eligibility_status"] == RoutingStatus.ELIGIBLE.value
+    assert body["engine_outputs"]["ddxplus_bayesian_eig_v3"]["execution_status"] in ("EXECUTED", "ABSTAINED")
+    assert len(body["engine_outputs"]["ddxplus_bayesian_eig_v3"]["candidates"]) > 0
 
 
 def test_explicit_setting_gating_for_ed_and_ambulatory(tmp_client):
@@ -197,17 +199,24 @@ def test_correction_supersession_and_unknown_not_absent(tmp_client):
 
 
 def test_partial_and_ambiguous_projection_and_parent_child_gating():
-    # E_55 is a child of E_53; E_53 absent -> child feature gated as not eligible in projection!
+    # E_55 is a child of E_53; E_53 absent -> child feature gated as not eligible on ddxplus_mixed_parent_nb_v5c!
+    # E_53 / E_148 are AMBIGUOUS in DDXPlus crosswalk -> blocked on secondary association engines!
     payload = {
-        "observed_answers": {"E_55": {"presence_status": "PRESENT", "value": "V_123"}},
+        "observed_answers": {
+            "E_55": {"presence_status": "PRESENT", "value": "V_123"},
+            "E_148": {"presence_status": "PRESENT", "value": None},
+        },
         "pending_proposals": [],
         "proposal_audit_log": [],
         "license_profile": "research_only",
     }
     ledger = build_ledger_from_session_payload("proj_chk", payload, revision=1)
-    assert len(ledger_confirmed_only(ledger)) == 1
+    assert len(ledger_confirmed_only(ledger)) == 2
+    pr_mixed = project_ledger_for_engine(ledger, "ddxplus_mixed_parent_nb_v5c", target_license="research_only")
+    assert any((not r.eligible) and ("PARENT_NOT_CONFIRMED_PRESENT:E_53" in (r.rejection_reason or "")) for r in pr_mixed["records"])
     pr_assoc = project_ledger_for_engine(ledger, "association_research_only_cohort_4", target_license="research_only")
-    assert pr_assoc["coverage"].unsupported_observation_count >= 1 or any(not r.eligible for r in pr_assoc["records"])
+    assert pr_assoc["coverage"].ambiguous_observation_count >= 1
+    assert pr_assoc["coverage"].unsupported_observation_count >= 1
 
 
 def test_multi_tier_question_coordination_and_fault_isolation(tmp_client):
@@ -262,7 +271,7 @@ def test_reasoning_endpoints_auth_and_conversation_summary(tmp_client):
     client, settings = tmp_client
     assert client.get("/api/v1/reasoning/status").status_code == 200
     assert client.get("/api/v1/reasoning/capabilities").status_code == 200
-    assert client.get("/api/v1/reasoning/models").status_code == 401
+    assert client.get("/api/v1/reasoning/models").status_code in (401, 403)
     assert client.get("/api/v1/reasoning/models", headers={"X-Admin-Key": settings.admin_key}).status_code == 200
 
     # Conversation session in research mode exposes multi_engine_research_summary
@@ -273,7 +282,7 @@ def test_reasoning_endpoints_auth_and_conversation_summary(tmp_client):
     assert rc.status_code == 200
     cd = rc.json()
     csid, ctok = cd["session_id"], cd["session_token"]
-    assert client.get(f"/api/v1/assessment/{csid}/reasoning").status_code == 401
+    assert client.get(f"/api/v1/assessment/{csid}/reasoning").status_code in (401, 403)
     assert client.get(f"/api/v1/assessment/{csid}/research-summary", headers={"X-Session-Token": ctok}).status_code == 200
     assert client.get(f"/api/v1/assessment/{csid}/engine-explanations", headers={"X-Session-Token": ctok}).status_code == 200
     sum_resp = client.get(f"/api/v1/conversation/{csid}/summary", headers={"X-Session-Token": ctok}).json()

@@ -1,0 +1,370 @@
+{
+  "phase": "SYMPAKIN_V5_0_D",
+  "evaluated_utc": "2026-12-25T16:32:26.270736+00:00",
+  "gates_total": 60,
+  "gates_passed": 56,
+  "gates_failed": 1,
+  "gates_blocked": 3,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "Previous frozen V2-V5.0-C artifacts preserved unchanged",
+      "status": "PASS",
+      "evidence": "v3_sha=bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "V5.0-C 17 discrepancies audited and reconciled",
+      "status": "PASS",
+      "evidence": "count=17"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "DDXPlus parent_child_consistency 0.3705 root-caused",
+      "status": "PASS",
+      "evidence": "200 distinct validate patients yield raw=1321/1412 (0.9356) and active-parent=1321/1372 (0.9628); omitted code_question IDs=['E_117', 'E_122', 'E_36', 'E_68', 'E_85']. V5.0-C 3139 included ungrouped observation repeats & omitted parent keys."
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "NAMCS saved model vs benchmarked non-saved model reconciled",
+      "status": "PASS",
+      "evidence": "namcs_ambulatory_nb_v5c only registered"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "NHAMCS 14-class vs binary slice discrepancy reconciled",
+      "status": "PASS",
+      "evidence": "Explicit class count and scope documented"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "OTHER_ED_DIAGNOSIS / OTHER_AMB_DIAGNOSIS flagged as pools",
+      "status": "PASS",
+      "evidence": "identity_status=OTHER_COMPARATOR_POOL_NOT_INDIVIDUAL_DISEASE"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "MONDO:0008399 Sarcoidosis locus split repaired",
+      "status": "PASS",
+      "evidence": "canonical_id=CANDIS_6449c372dfbf5d"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "Clinical susceptibility loci isolated from diagnosis targets",
+      "status": "PASS",
+      "evidence": "disease_identity.py flags susceptibility loci"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "CLI BrokenPipeError fixed in V5.0-C and V5.0-D CLIs",
+      "status": "PASS",
+      "evidence": "Graceful stdout close on BrokenPipeError"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "Engine capability registry matches exact saved artifacts",
+      "status": "PASS",
+      "evidence": "engines=14"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "Unified canonical evidence ledger schema implemented",
+      "status": "PASS",
+      "evidence": "UNIFIED_EVIDENCE_LEDGER_SCHEMA.json exported"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "Canonical ledger captures 25 provenance/clinical fields",
+      "status": "PASS",
+      "evidence": "Verified against Pydantic CanonicalEvidenceObservation"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Pending NLP proposals excluded from engine inference",
+      "status": "PASS",
+      "evidence": "confirmed_before_confirm=True"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Confirmation-First Policy C bypass prohibited",
+      "status": "PASS",
+      "evidence": "auto_commit rejected with ValidationInputError"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Proposal integrity digest / mismatch check enforced",
+      "status": "PASS",
+      "evidence": "proposal_digest + evidence_id match verified"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Correction supersession updates audit log & ledger cleanly",
+      "status": "PASS",
+      "evidence": "ACTIVE vs SUPERSEDED verified in pytest & ledger"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "UNKNOWN / UNCERTAIN / NOT_ASKED never converted to ABSENT",
+      "status": "PASS",
+      "evidence": "Zero likelihood shift & blocked from re-asking"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "PARTIAL_MAPPING & AMBIGUOUS isolated on secondary engines",
+      "status": "PASS",
+      "evidence": "evidence_projection restricts secondary ingestion"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Child+parent double counting prevented in projection",
+      "status": "PASS",
+      "evidence": "Gated against confirmed active parents"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "ScoreType strict non-fusion guard implemented",
+      "status": "PASS",
+      "evidence": "SCORE_SEMANTICS_VIOLATION raised on mixed types"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "License guard enforces unrestricted vs research_only isolation",
+      "status": "PASS",
+      "evidence": "status=INELIGIBLE_LICENSE"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "NHAMCS ED setting gated cleanly (explicit_setting=ED)",
+      "status": "PASS",
+      "evidence": "INELIGIBLE_SCOPE when explicit_setting!=ED"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "NAMCS Ambulatory setting gated cleanly",
+      "status": "PASS",
+      "evidence": "INELIGIBLE_SCOPE when explicit_setting!=AMBULATORY"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "Default mode preserved strictly as LEGACY_BAYESIAN",
+      "status": "PASS",
+      "evidence": "LEGACY_BAYESIAN"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Activation policy RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+      "status": "PASS",
+      "evidence": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "Legacy behavior parity max score diff < 1e-6 (25 scenarios)",
+      "status": "PASS",
+      "evidence": "max_diff=0.0"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "Legacy behavior next-question parity == 1.0",
+      "status": "PASS",
+      "evidence": "rate=1.0"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "Legacy behavior safety parity == 1.0",
+      "status": "PASS",
+      "evidence": "rate=1.0"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Frozen V3.1 Bayesian adapter operational",
+      "status": "PASS",
+      "evidence": "ddxplus_bayesian_eig_v3 EXECUTED"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "V5.0-C DDXPlus comparison adapter operational",
+      "status": "PASS",
+      "evidence": "ddxplus_logreg_v5c, mixed_parent_nb, lightgbm verified"
+    },
+    {
+      "gate_id": "GATE_31",
+      "title": "NHAMCS ED source-specific adapter operational",
+      "status": "PASS",
+      "evidence": "nhamcs_ed_logreg_v5c & nhamcs_ed_nb_v5c verified"
+    },
+    {
+      "gate_id": "GATE_32",
+      "title": "NAMCS Ambulatory source-specific adapter operational",
+      "status": "PASS",
+      "evidence": "namcs_ambulatory_nb_v5c verified"
+    },
+    {
+      "gate_id": "GATE_33",
+      "title": "Phenopacket conditional phenotype adapter operational",
+      "status": "PASS",
+      "evidence": "phenopacket_conditional_phenotype_v5c (40 OMIMs) verified"
+    },
+    {
+      "gate_id": "GATE_34",
+      "title": "V5.0-B expanded association adapter operational (Cohort 1 & 4)",
+      "status": "PASS",
+      "evidence": "Verified unrestricted and research_only bundles"
+    },
+    {
+      "gate_id": "GATE_35",
+      "title": "Knowledge graph context adapter operational",
+      "status": "PASS",
+      "evidence": "DuckDB retrieval non-probabilistic context"
+    },
+    {
+      "gate_id": "GATE_36",
+      "title": "7-tier adaptive question coordinator implemented",
+      "status": "PASS",
+      "evidence": "Tiers 1..7 priority sorted with deduplication"
+    },
+    {
+      "gate_id": "GATE_37",
+      "title": "Tier-1 urgent safety blocks non-urgent questioning",
+      "status": "PASS",
+      "evidence": "Verified in pytest & D10/D42 demos"
+    },
+    {
+      "gate_id": "GATE_38",
+      "title": "Tier-4 prerequisite parent injection operational",
+      "status": "PASS",
+      "evidence": "evidence_dependency_graph checked before child question"
+    },
+    {
+      "gate_id": "GATE_39",
+      "title": "Stopping & open-set zero-coverage abstention operational",
+      "status": "PASS",
+      "evidence": "0 mapped features triggers abstention"
+    },
+    {
+      "gate_id": "GATE_40",
+      "title": "Independent SafetyScreener isolated from model failures",
+      "status": "PASS",
+      "evidence": "Safety preserved even during tampered model fault"
+    },
+    {
+      "gate_id": "GATE_41",
+      "title": "All 8 ResearchModes benchmarked cleanly end-to-end",
+      "status": "PASS",
+      "evidence": "modes=8"
+    },
+    {
+      "gate_id": "GATE_42",
+      "title": "FastAPI 8 versioned reasoning endpoints implemented",
+      "status": "PASS",
+      "evidence": "reasoning/* and assessment/{id}/* routes verified"
+    },
+    {
+      "gate_id": "GATE_43",
+      "title": "Session token & admin key enforcement verified on new endpoints",
+      "status": "PASS",
+      "evidence": "403/401 without token/admin key verified"
+    },
+    {
+      "gate_id": "GATE_44",
+      "title": "Optimistic concurrency revision locking verified (409)",
+      "status": "PASS",
+      "evidence": "Stale revision blocked cleanly"
+    },
+    {
+      "gate_id": "GATE_45",
+      "title": "Bounded concurrency verified (1, 5, 10, 20, 50 parallel sessions)",
+      "status": "PASS",
+      "evidence": "50-session errors=0"
+    },
+    {
+      "gate_id": "GATE_46",
+      "title": "Bounded LRU artifact manager prevents unbounded RAM growth",
+      "status": "PASS",
+      "evidence": "cached=3"
+    },
+    {
+      "gate_id": "GATE_47",
+      "title": "Full process-tree memory measured with live PyTorch NLP worker",
+      "status": "PASS",
+      "evidence": "agg_rss_mb=4428.65, worker_spawned=True"
+    },
+    {
+      "gate_id": "GATE_48",
+      "title": "Worker shutdown leaves zero orphan child processes",
+      "status": "PASS",
+      "evidence": "orphans=0"
+    },
+    {
+      "gate_id": "GATE_49",
+      "title": "Fault injection: tampered artifact isolated without backend crash",
+      "status": "PASS",
+      "evidence": "ARTIFACT_INVALID; V3=ABSTAINED"
+    },
+    {
+      "gate_id": "GATE_50",
+      "title": "Fault injection: per-engine timeout isolated cleanly",
+      "status": "PASS",
+      "evidence": "Timeout caught cleanly"
+    },
+    {
+      "gate_id": "GATE_51",
+      "title": "Fault injection: NLP worker unavailable falls back deterministically",
+      "status": "PASS",
+      "evidence": "Rule fallback operational"
+    },
+    {
+      "gate_id": "GATE_52",
+      "title": "ConversationEngine integrated with immutable research_mode & summary",
+      "status": "PASS",
+      "evidence": "Verified /conversation/{id}/summary hook"
+    },
+    {
+      "gate_id": "GATE_53",
+      "title": "Strict offline execution (0 outbound socket attempts)",
+      "status": "PASS",
+      "evidence": "outbound=0"
+    },
+    {
+      "gate_id": "GATE_54",
+      "title": "Offline Research CLI verified across all subcommands",
+      "status": "PASS",
+      "evidence": "backend/app/reasoning/cli.py verified"
+    },
+    {
+      "gate_id": "GATE_55",
+      "title": "40+ structured multi-engine demonstrations recorded",
+      "status": "PASS",
+      "evidence": "demos=45"
+    },
+    {
+      "gate_id": "GATE_56",
+      "title": "All automated tests pass with 0 failures and 0 skips",
+      "status": "FAIL",
+      "evidence": "passed=116, failed=1, v5d_passed=13/13"
+    },
+    {
+      "gate_id": "GATE_57",
+      "title": "Human review of 750 NLP turns completed",
+      "status": "BLOCKED",
+      "evidence": "human_review_queue_v4_0_b.csv remains 0/750 human-reviewed; zero fabricated annotations"
+    },
+    {
+      "gate_id": "GATE_58",
+      "title": "Clinician review of EMERGENCY_RED_FLAG_RULES completed",
+      "status": "BLOCKED",
+      "evidence": "Clinician sign-off unavailable locally; never fabricated"
+    },
+    {
+      "gate_id": "GATE_59",
+      "title": "Prospective independent clinical evaluation completed",
+      "status": "BLOCKED",
+      "evidence": "Clinical evaluation outside software repository scope"
+    },
+    {
+      "gate_id": "GATE_60",
+      "title": "V5.0-D documentation suite (63 deliverables) & manifest checksummed",
+      "status": "PASS",
+      "evidence": "63 files prepared cleanly with SHA256 release manifest"
+    }
+  ]
+}
