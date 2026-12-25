@@ -106,6 +106,22 @@ def route_engines(
             ))
             continue
 
+        if explicit_setting == "AMBULATORY" and eid.startswith("nhamcs_"):
+            decisions.append(EngineRoutingDecision(
+                engine_id=eid, status=RoutingStatus.INELIGIBLE_SCOPE, eligible=False,
+                reason="ED-scoped NHAMCS model blocked in explicit AMBULATORY setting (domain confounding AUROC=0.9984).",
+                license_profile=spec.license, projection_coverage=cov_ratio,
+            ))
+            continue
+
+        if explicit_setting == "ED" and eid.startswith("namcs_"):
+            decisions.append(EngineRoutingDecision(
+                engine_id=eid, status=RoutingStatus.INELIGIBLE_SCOPE, eligible=False,
+                reason="Ambulatory-scoped NAMCS model blocked in explicit ED setting (domain confounding AUROC=0.9984).",
+                license_profile=spec.license, projection_coverage=cov_ratio,
+            ))
+            continue
+
         if eid.startswith("nhamcs_") and cov and not cov.required_feature_available:
             decisions.append(EngineRoutingDecision(
                 engine_id=eid, status=RoutingStatus.INELIGIBLE_FEATURES, eligible=False,
@@ -137,15 +153,6 @@ def route_engines(
                 license_profile=spec.license, projection_coverage=cov_ratio,
             ))
             continue
-
-        if requested_mode == ResearchMode.MULTI_ENGINE_RESEARCH and explicit_setting:
-            if explicit_setting == "AMBULATORY" and eid.startswith("nhamcs_"):
-                decisions.append(EngineRoutingDecision(
-                    engine_id=eid, status=RoutingStatus.INELIGIBLE_SCOPE, eligible=False,
-                    reason="ED-scoped NHAMCS model blocked in explicit AMBULATORY setting (domain confounding AUROC=0.9984).",
-                    license_profile=spec.license, projection_coverage=cov_ratio,
-                ))
-                continue
 
         decisions.append(EngineRoutingDecision(
             engine_id=eid, status=RoutingStatus.ELIGIBLE, eligible=True,

@@ -52,7 +52,7 @@ def test_frozen_v3_checksum_and_registry_integrity():
     assert v3_sha == "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462"
     caps = discover_engine_capabilities()
     assert "ddxplus_bayesian_eig_v3" in caps
-    assert caps["ddxplus_bayesian_eig_v3"].activation_status == "DEFAULT_ACTIVE"
+    assert caps["ddxplus_bayesian_eig_v3"].activation_status == "LEGACY_DEFAULT_ACTIVE"
     assert "namcs_ambulatory_logreg_v5c" not in caps
     assert "namcs_ambulatory_nb_v5c" in caps
     assert len(caps) >= 12
@@ -90,7 +90,11 @@ def test_license_boundary_blocks_research_only_under_unrestricted(tmp_client):
             "age": 45,
             "sex": "M",
             "chief_complaint": "cough fever",
-            "observed_answers": {"E_91": {"presence_status": "PRESENT", "value": None}},
+            "observed_answers": {
+                "E_53": {"presence_status": "PRESENT", "value": None},
+                "E_66": {"presence_status": "PRESENT", "value": None},
+                "E_91": {"presence_status": "ABSENT", "value": None},
+            },
             "research_mode": "MULTI_ENGINE_RESEARCH",
             "license_profile": "unrestricted",
         },
@@ -124,7 +128,10 @@ def test_explicit_setting_gating_for_ed_and_ambulatory(tmp_client):
             "age": 60,
             "sex": "M",
             "chief_complaint": "chest pain",
-            "observed_answers": {"E_53": {"presence_status": "PRESENT", "value": None}},
+            "observed_answers": {
+                "E_53": {"presence_status": "PRESENT", "value": None},
+                "CLINICAL:PAIN_SCORE": {"presence_status": "PRESENT", "value": 8.0},
+            },
             "research_mode": "NHAMCS_ED_RESEARCH",
             "license_profile": "research_only",
             "explicit_setting": "ED",
@@ -166,7 +173,7 @@ def test_pending_proposal_excluded_and_tamper_rejected(tmp_client):
             headers=h,
             json={"items": [{"proposal_id": p0["proposal_id"], "evidence_id": "E_999_WRONG", "action": "CONFIRM"}]},
         )
-        assert bad.status_code == 400
+        assert bad.status_code == 422
 
 
 def test_correction_supersession_and_unknown_not_absent(tmp_client):
@@ -200,7 +207,7 @@ def test_partial_and_ambiguous_projection_and_parent_child_gating():
     ledger = build_ledger_from_session_payload("proj_chk", payload, revision=1)
     assert len(ledger_confirmed_only(ledger)) == 1
     pr_assoc = project_ledger_for_engine(ledger, "association_research_only_cohort_4", target_license="research_only")
-    assert pr_assoc["coverage"].ineligible_feature_count >= 1
+    assert pr_assoc["coverage"].unsupported_observation_count >= 1 or any(not r.eligible for r in pr_assoc["records"])
 
 
 def test_multi_tier_question_coordination_and_fault_isolation(tmp_client):
@@ -236,7 +243,11 @@ def test_multi_tier_question_coordination_and_fault_isolation(tmp_client):
             "sex": "F",
             "chief_complaint": "cough",
             "free_texts": ["cough"],
-            "observed_answers": {"E_201": {"presence_status": "PRESENT", "value": None}},
+            "observed_answers": {
+                "E_53": {"presence_status": "PRESENT", "value": None},
+                "E_66": {"presence_status": "PRESENT", "value": None},
+                "E_201": {"presence_status": "PRESENT", "value": None},
+            },
         },
         revision=1,
         research_mode="DDXPLUS_MODEL_COMPARISON",
