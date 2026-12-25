@@ -73,8 +73,8 @@ def run_confirmation_security_matrix_55() -> dict[str, Any]:
         with TestClient(app) as client:
             svc: AssessmentService = client.app.state.assessment_service
 
-            # Helper to start clean NL session with chest pain, fever, cough
-            def _new_sess(txt: str = "chest pain, fever and cough"):
+            # Helper to start clean NL session with fever, cough, chest pain
+            def _new_sess(txt: str = "fever, cough, chest pain"):
                 r = client.post("/api/v1/assessment/start-nl", json={"age": 45, "sex": "M", "chief_complaint_text": txt}).json()
                 return r["session_id"], r["session_token"], r["revision"], r["pending_proposals"], {"X-Session-Token": r["session_token"]}
 
