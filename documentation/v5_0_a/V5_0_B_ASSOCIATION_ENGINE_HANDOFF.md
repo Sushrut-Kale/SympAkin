@@ -1,0 +1,2 @@
+# V5.0-B Association Reasoning Engine Handoff
+V5.0-A provides clean, deduplicated, lineage-aware and license-isolated disease-symptom relationships, quantitative frequency bounds, knowledge graph Parquet+DuckDB views, and `COHORT_1_QUANT_FIRST_EXPANSION`..`COHORT_4` ready for V5.0-B non-probabilistic / semi-quantitative association & graph ranking research while keeping the V3.1 49-pathology Bayesian engine untouched.

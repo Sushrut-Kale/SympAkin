@@ -1,6 +1,6 @@
 {
   "snapshot_id": "SYMPAKIN_REASONING_DATA_V5_0_A",
-  "generated_utc": "2026-12-25T12:46:01.196020+00:00",
+  "generated_utc": "2026-12-25T12:54:06.788634+00:00",
   "parity": {
     "worker_enabled": true,
     "vignettes_evaluated": 5,
@@ -295,7 +295,7 @@
     ]
   },
   "frozen_artifacts": {
-    "all_verified": false,
+    "all_verified": true,
     "v2_frozen": "67/67",
     "v3_1_bayesian_model": true,
     "v4_0_a_nlp": "117/117",
@@ -309,7 +309,7 @@
       "retrieval_index_unrestricted": true,
       "retrieval_index_research": true
     },
-    "v4_0_d_preserved_snapshot": "0/20",
+    "v4_0_d_preserved_snapshot": "20/20",
     "v4_0_e_preserved_eval": "4/4",
     "v4_1_conversation_manifest": "31/31"
   },
@@ -484,8 +484,8 @@
     "raw_rows_unrestricted_plus_research": 182734,
     "quarantined_raw_disease_rows_excluded": 777,
     "canonical_disease_entities_total": 151849,
-    "canonical_unrestricted_count": 34642,
-    "canonical_research_only_count": 117207,
+    "canonical_unrestricted_count": 52149,
+    "canonical_research_only_count": 99700,
     "valid_disease_targets": 89966,
     "excluded_non_disease_concepts": 61883,
     "concept_class_breakdown": {
@@ -529,8 +529,8 @@
     "raw_rows_unrestricted_plus_research": 57526,
     "quarantined_raw_symptom_rows_excluded": 1498,
     "canonical_symptom_entities_total": 26370,
-    "canonical_unrestricted_count": 2106,
-    "canonical_research_only_count": 24264,
+    "canonical_unrestricted_count": 11077,
+    "canonical_research_only_count": 15293,
     "evidence_type_breakdown": {
       "SUBJECTIVE_SYMPTOM": 25363,
       "CLINICAL_SIGN": 374,
@@ -593,51 +593,51 @@
   },
   "relationships": {
     "raw_permitted_relations_scanned": 1125314,
-    "normalized_unique_relations": 937021,
-    "duplicate_relations_collapsed": 188293,
+    "normalized_unique_relations": 936766,
+    "duplicate_relations_collapsed": 188548,
     "quarantined_relations_isolated": 10938,
-    "unrestricted_normalized_relations": 226,
-    "research_only_normalized_relations": 936795,
+    "unrestricted_normalized_relations": 237751,
+    "research_only_normalized_relations": 699015,
     "unmapped_disease_endpoints": 349,
     "unmapped_symptom_endpoints": 9,
     "relationship_type_counts": {
-      "HAS_SYMPTOM": 412177,
-      "ASSOCIATED_WITH": 411510,
-      "MAY_PRESENT_WITH": 100116,
-      "HAS_CLINICAL_SIGN": 6798,
+      "HAS_SYMPTOM": 411989,
+      "ASSOCIATED_WITH": 411476,
+      "MAY_PRESENT_WITH": 100091,
+      "HAS_CLINICAL_SIGN": 6790,
       "EXPLICITLY_EXCLUDED": 4133,
       "HAS_LAB_FINDING": 1510,
       "HAS_IMAGING_FINDING": 416,
       "HAS_RISK_FACTOR": 361
     },
     "evidence_polarity_counts": {
-      "PRESENT": 932888,
+      "PRESENT": 932633,
       "ABSENT": 4133
     },
     "evidence_origin_counts": {
-      "PUBLISHED_STATISTICAL_ESTIMATE": 512405,
-      "KNOWLEDGE_GRAPH_ASSOCIATION": 402770,
+      "PUBLISHED_STATISTICAL_ESTIMATE": 512184,
+      "KNOWLEDGE_GRAPH_ASSOCIATION": 402736,
       "CURATED_CLINICAL_ASSOCIATION": 10305,
       "LITERATURE_EXTRACTED_RELATIONSHIP": 10132,
       "SYNTHETIC_PATIENT_OBSERVATION": 888,
       "WEAKLY_EXTRACTED_RELATIONSHIP": 521
     },
-    "conflicting_relationships_detected": 444,
+    "conflicting_relationships_detected": 450,
     "conflict_type_counts": {
-      "EVIDENCE_POLARITY_CONFLICT": 428,
-      "LARGE_FREQUENCY_DISCREPANCY": 16
+      "EVIDENCE_POLARITY_CONFLICT": 429,
+      "LARGE_FREQUENCY_DISCREPANCY": 21
     },
-    "independently_corroborated_pairs": 238770,
-    "shared_lineage_non_independent_pairs": 20232
+    "independently_corroborated_pairs": 239459,
+    "shared_lineage_non_independent_pairs": 20476
   },
   "quantitative": {
-    "total_normalized_relations": 937021,
-    "quantitative_usable_relations": 522969,
+    "total_normalized_relations": 936766,
+    "quantitative_usable_relations": 522748,
     "quantitative_by_category": {
-      "NO_QUANTITATIVE_EVIDENCE_BINARY_EDGE": 402770,
-      "FREQUENCY_BAND_INTERVAL": 237168,
-      "QUALITATIVE_FREQUENCY_CATEGORY": 180208,
-      "EMPIRICAL_CASE_SERIES_RATIO": 104705,
+      "NO_QUANTITATIVE_EVIDENCE_BINARY_EDGE": 402736,
+      "FREQUENCY_BAND_INTERVAL": 237074,
+      "QUALITATIVE_FREQUENCY_CATEGORY": 180969,
+      "EMPIRICAL_CASE_SERIES_RATIO": 103817,
       "ASSOCIATION_SCORE_ONLY": 10132,
       "SYNTHETIC_CPT_LIKELIHOOD_IN_MODEL": 888,
       "NO_QUANTITATIVE_EVIDENCE": 629,
@@ -658,12 +658,12 @@
     "total_patient_sources": 22,
     "qualified_supervised_sources": 6,
     "qualified_supervised_source_names": [
-      "phenopacket_store",
       "namcs",
+      "phenopacket_store",
       "nhamcs",
       "ddxplus",
-      "mddial",
-      "mimic_iv_ed_demo"
+      "mimic_iv_ed_demo",
+      "mddial"
     ],
     "qualified_total_cases": 1330829,
     "real_patient_cases_permitted_tiers": 40032,
@@ -697,25 +697,24 @@
   "eligibility": {
     "total_canonical_diseases_profiled": 151849,
     "tier_counts": {
-      "TIER_C": 131475,
-      "TIER_A2": 14637,
+      "TIER_C": 135181,
+      "TIER_A2": 10969,
       "TIER_D": 3589,
-      "TIER_B": 2097,
+      "TIER_B": 2059,
       "TIER_A1": 51
     },
     "tier_counts_unrestricted": {
-      "TIER_C": 32241,
+      "TIER_C": 38552,
+      "TIER_A2": 9998,
+      "TIER_B": 1814,
       "TIER_D": 1734,
-      "TIER_B": 352,
-      "TIER_A2": 303,
-      "TIER_A1": 12
+      "TIER_A1": 51
     },
     "tier_counts_research_only": {
-      "TIER_C": 99234,
-      "TIER_A2": 14334,
+      "TIER_C": 96629,
       "TIER_D": 1855,
-      "TIER_B": 1745,
-      "TIER_A1": 39
+      "TIER_A2": 971,
+      "TIER_B": 245
     },
     "case_threshold_sensitivity": {
       "50": 86,
@@ -725,136 +724,136 @@
       "1000": 47
     },
     "patient_level_eligible_a1": 51,
-    "quantitative_only_eligible_a2": 14637,
-    "association_only_eligible_b": 2097,
-    "kg_only_c": 131475,
+    "quantitative_only_eligible_a2": 10969,
+    "association_only_eligible_b": 2059,
+    "kg_only_c": 135181,
     "insufficient_d": 3589,
-    "open_set_outside_49_association_diseases": 16736,
+    "open_set_outside_49_association_diseases": 13031,
     "clinical_category_by_tier": {
       "Cardiovascular": {
         "TIER_A1": 8,
-        "TIER_A2": 312,
-        "TIER_B": 62,
-        "TIER_C": 2501,
+        "TIER_A2": 245,
+        "TIER_B": 63,
+        "TIER_C": 2567,
         "TIER_D": 81
       },
       "Dermatological": {
         "TIER_A1": 0,
-        "TIER_A2": 279,
-        "TIER_B": 30,
-        "TIER_C": 1923,
+        "TIER_A2": 188,
+        "TIER_B": 29,
+        "TIER_C": 2015,
         "TIER_D": 40
       },
       "Ear, nose and throat": {
         "TIER_A1": 1,
-        "TIER_A2": 259,
+        "TIER_A2": 248,
         "TIER_B": 25,
-        "TIER_C": 1341,
+        "TIER_C": 1352,
         "TIER_D": 64
       },
       "Endocrine and metabolic": {
         "TIER_A1": 0,
-        "TIER_A2": 998,
-        "TIER_B": 73,
-        "TIER_C": 2370,
+        "TIER_A2": 407,
+        "TIER_B": 67,
+        "TIER_C": 2967,
         "TIER_D": 48
       },
       "Gastrointestinal": {
         "TIER_A1": 4,
-        "TIER_A2": 271,
-        "TIER_B": 60,
-        "TIER_C": 2474,
+        "TIER_A2": 206,
+        "TIER_B": 59,
+        "TIER_C": 2540,
         "TIER_D": 55
       },
       "Hematological": {
         "TIER_A1": 1,
-        "TIER_A2": 268,
-        "TIER_B": 42,
-        "TIER_C": 1771,
+        "TIER_A2": 149,
+        "TIER_B": 41,
+        "TIER_C": 1891,
         "TIER_D": 29
       },
       "Immune and inflammatory": {
         "TIER_A1": 2,
-        "TIER_A2": 265,
+        "TIER_A2": 220,
         "TIER_B": 41,
-        "TIER_C": 950,
+        "TIER_C": 995,
         "TIER_D": 65
       },
       "Infectious": {
         "TIER_A1": 6,
-        "TIER_A2": 199,
+        "TIER_A2": 118,
         "TIER_B": 23,
-        "TIER_C": 2242,
+        "TIER_C": 2323,
         "TIER_D": 29
       },
       "Mental health": {
         "TIER_A1": 2,
-        "TIER_A2": 62,
-        "TIER_B": 8,
-        "TIER_C": 429,
+        "TIER_A2": 45,
+        "TIER_B": 7,
+        "TIER_C": 447,
         "TIER_D": 16
       },
       "Musculoskeletal": {
         "TIER_A1": 1,
-        "TIER_A2": 705,
-        "TIER_B": 114,
-        "TIER_C": 4790,
+        "TIER_A2": 609,
+        "TIER_B": 108,
+        "TIER_C": 4892,
         "TIER_D": 112
       },
       "Neurological": {
         "TIER_A1": 4,
-        "TIER_A2": 1803,
+        "TIER_A2": 1260,
         "TIER_B": 193,
-        "TIER_C": 4116,
+        "TIER_C": 4659,
         "TIER_D": 223
       },
       "Ophthalmological": {
         "TIER_A1": 0,
-        "TIER_A2": 455,
-        "TIER_B": 78,
-        "TIER_C": 3598,
+        "TIER_A2": 369,
+        "TIER_B": 76,
+        "TIER_C": 3686,
         "TIER_D": 124
       },
       "Other / Unclassified": {
         "TIER_A1": 3,
-        "TIER_A2": 2688,
-        "TIER_B": 633,
-        "TIER_C": 22742,
+        "TIER_A2": 2675,
+        "TIER_B": 621,
+        "TIER_C": 22767,
         "TIER_D": 2327
       },
       "Pediatric conditions": {
         "TIER_A1": 0,
-        "TIER_A2": 389,
-        "TIER_B": 70,
-        "TIER_C": 1408,
+        "TIER_A2": 359,
+        "TIER_B": 68,
+        "TIER_C": 1440,
         "TIER_D": 97
       },
       "Rare diseases": {
         "TIER_A1": 0,
-        "TIER_A2": 5181,
-        "TIER_B": 542,
-        "TIER_C": 11412,
+        "TIER_A2": 3448,
+        "TIER_B": 537,
+        "TIER_C": 13150,
         "TIER_D": 0
       },
       "Renal and urinary": {
         "TIER_A1": 0,
-        "TIER_A2": 229,
+        "TIER_A2": 196,
         "TIER_B": 56,
-        "TIER_C": 1346,
+        "TIER_C": 1379,
         "TIER_D": 116
       },
       "Reproductive health": {
         "TIER_A1": 0,
-        "TIER_A2": 104,
+        "TIER_A2": 88,
         "TIER_B": 15,
-        "TIER_C": 2765,
+        "TIER_C": 2781,
         "TIER_D": 131
       },
       "Respiratory": {
         "TIER_A1": 19,
-        "TIER_A2": 170,
-        "TIER_B": 32,
-        "TIER_C": 1414,
+        "TIER_A2": 139,
+        "TIER_B": 30,
+        "TIER_C": 1447,
         "TIER_D": 32
       }
     }
@@ -864,15 +863,14 @@
       "count": 49,
       "tiers": {
         "TIER_A1": 48,
-        "TIER_A2": 1
+        "TIER_C": 1
       },
       "licenses": {
-        "research_only": 37,
-        "unrestricted": 12
+        "unrestricted": 49
       },
       "clinical_categories": 11,
       "with_patient_cases": 48,
-      "with_quantitative_evidence": 49
+      "with_quantitative_evidence": 48
     },
     "cohort_1": {
       "count": 200,
@@ -881,12 +879,11 @@
         "TIER_A1": 51
       },
       "licenses": {
-        "unrestricted": 161,
-        "research_only": 39
+        "unrestricted": 200
       },
-      "clinical_categories": 17,
-      "with_patient_cases": 52,
-      "with_quantitative_evidence": 199
+      "clinical_categories": 16,
+      "with_patient_cases": 53,
+      "with_quantitative_evidence": 200
     },
     "cohort_2": {
       "count": 500,
@@ -895,12 +892,11 @@
         "TIER_A1": 51
       },
       "licenses": {
-        "unrestricted": 315,
-        "research_only": 185
+        "unrestricted": 500
       },
       "clinical_categories": 18,
-      "with_patient_cases": 55,
-      "with_quantitative_evidence": 499
+      "with_patient_cases": 53,
+      "with_quantitative_evidence": 500
     },
     "cohort_3": {
       "count": 1000,
@@ -909,27 +905,26 @@
         "TIER_A1": 51
       },
       "licenses": {
-        "research_only": 685,
-        "unrestricted": 315
+        "unrestricted": 1000
       },
       "clinical_categories": 18,
-      "with_patient_cases": 55,
-      "with_quantitative_evidence": 999
+      "with_patient_cases": 53,
+      "with_quantitative_evidence": 1000
     },
     "cohort_4": {
-      "count": 16785,
+      "count": 13079,
       "tiers": {
-        "TIER_A2": 14637,
-        "TIER_B": 2097,
+        "TIER_A2": 10969,
+        "TIER_B": 2059,
         "TIER_A1": 51
       },
       "licenses": {
-        "research_only": 16118,
-        "unrestricted": 667
+        "unrestricted": 11863,
+        "research_only": 1216
       },
       "clinical_categories": 18,
-      "with_patient_cases": 179,
-      "with_quantitative_evidence": 14714
+      "with_patient_cases": 106,
+      "with_quantitative_evidence": 11048
     },
     "recommended_first_expansion_cohort": "COHORT_1_QUANT_FIRST_EXPANSION (for V5.0-B quantitative/association ranking; strictly separate from V3.1 49-pathology patient-level Bayesian CPT model)"
   },
@@ -939,8 +934,8 @@
     "patient_facing_questions_audited": 33509,
     "duplicate_normalized_questions": 126,
     "linked_to_canonical_symptom": 33498,
-    "question_evidence_disease_mappings": 40655,
-    "diseases_with_mapped_questions": 5406,
+    "question_evidence_disease_mappings": 37819,
+    "diseases_with_mapped_questions": 4616,
     "answerability_breakdown": {
       "PATIENT_ANSWERABLE": 33474,
       "CLINICIAN_OBSERVED_FINDING": 22,
@@ -973,7 +968,7 @@
   },
   "knowledge_graph": {
     "graph_nodes": 226782,
-    "graph_edges": 1122012,
+    "graph_edges": 1121757,
     "node_type_counts": {
       "DISEASE": 89966,
       "NON_DISEASE_CONCEPT": 61883,
@@ -987,29 +982,29 @@
       "DISEASE_CATEGORY": 18
     },
     "edge_type_counts": {
-      "HAS_SYMPTOM": 412176,
-      "ASSOCIATED_WITH": 411157,
+      "HAS_SYMPTOM": 411988,
+      "ASSOCIATED_WITH": 411123,
       "IN_CLINICAL_CATEGORY": 151849,
-      "MAY_PRESENT_WITH": 100114,
+      "MAY_PRESENT_WITH": 100089,
       "ASKED_BY_QUESTION": 33498,
-      "HAS_CLINICAL_SIGN": 6798,
+      "HAS_CLINICAL_SIGN": 6790,
       "EXPLICITLY_EXCLUDED": 4133,
       "HAS_LAB_FINDING": 1510,
       "HAS_IMAGING_FINDING": 416,
       "HAS_RISK_FACTOR": 361
     },
-    "unrestricted_nodes": 62497,
-    "unrestricted_edges": 45552,
+    "unrestricted_nodes": 88975,
+    "unrestricted_edges": 300582,
     "duckdb_path": "S:\\SympAkin\\medical_data_repository\\12_reasoning_v5_0_a\\graph_exports\\medical_reasoning_kg_v5_0_a.duckdb",
-    "export_duration_s": 16.49
+    "export_duration_s": 12.45
   },
   "splits_and_leakage": {
     "patient_split_rows_written": 44889,
     "source_split_summary": {
       "ddxplus": {
-        "train": 1025602,
+        "validate": 132448,
         "test": 134529,
-        "validate": 132448
+        "train": 1025602
       },
       "phenopacket_store": {
         "train": 8041,
@@ -1060,8 +1055,8 @@
         "evaluation": 500
       },
       "mddial": {
-        "train": 1682,
-        "calibration": 197,
+        "train": 1718,
+        "calibration": 161,
         "validation": 0,
         "evaluation": 235
       },
@@ -1080,9 +1075,9 @@
     },
     "leakage_findings": {
       "ddxplus_official_splits": {
-        "train": 1025602,
+        "validate": 132448,
         "test": 134529,
-        "validate": 132448
+        "train": 1025602
       },
       "ddxplus_test_exposed_preserved": true,
       "phenopacket_store_evidence_signature_uniqueness": {
@@ -1153,35 +1148,35 @@
     }
   },
   "performance": {
-    "total_duration_s": 283.2,
+    "total_duration_s": 224.96,
     "stage_durations_s": {
-      "stage01_v41_parity": 7.481,
-      "stage02_frozen_artifacts": 6.366,
-      "stage03_repository_reconciliation": 0.883,
-      "stage04_source_audit": 0.569,
-      "stage05_canonical_diseases": 15.77,
-      "stage06_canonical_symptoms": 2.307,
-      "stage07_ontology_crosswalks": 13.215,
-      "stage08_relationship_normalization": 87.311,
-      "stage09_quantitative_qualification": 35.659,
-      "stage10_patient_qualification": 6.448,
-      "stage11_statistical_eligibility": 13.612,
-      "stage14_candidate_cohorts": 0.285,
-      "stage15_question_mappings": 4.433,
-      "stage16_knowledge_graph_export": 16.594,
-      "stage17_splits_and_leakage": 0.98,
-      "stage18_quality_validation": 2.492,
-      "stage20_query_bench": 0.485
+      "stage01_v41_parity": 7.452,
+      "stage02_frozen_artifacts": 5.867,
+      "stage03_repository_reconciliation": 0.876,
+      "stage04_source_audit": 0.616,
+      "stage05_canonical_diseases": 15.657,
+      "stage06_canonical_symptoms": 2.334,
+      "stage07_ontology_crosswalks": 13.235,
+      "stage08_relationship_normalization": 102.309,
+      "stage09_quantitative_qualification": 31.437,
+      "stage10_patient_qualification": 4.204,
+      "stage11_statistical_eligibility": 9.639,
+      "stage14_candidate_cohorts": 0.216,
+      "stage15_question_mappings": 3.294,
+      "stage16_knowledge_graph_export": 12.54,
+      "stage17_splits_and_leakage": 0.864,
+      "stage18_quality_validation": 2.186,
+      "stage20_query_bench": 0.325
     },
-    "peak_rss_mb": 2061.65,
-    "export_footprint_mb": 150.24,
+    "peak_rss_mb": 2114.32,
+    "export_footprint_mb": 168.38,
     "query_latencies_ms": {
-      "eligible_respiratory": 97.83,
-      "quantitative_availability": 101.85,
-      "patient_cases_top25": 90.29,
-      "cohort_0": 69.06,
-      "cohort_1": 59.77,
-      "question_coverage": 62.27
+      "eligible_respiratory": 63.24,
+      "quantitative_availability": 84.08,
+      "patient_cases_top25": 63.16,
+      "cohort_0": 38.25,
+      "cohort_1": 37.0,
+      "question_coverage": 37.11
     }
   },
   "offline_verification": {

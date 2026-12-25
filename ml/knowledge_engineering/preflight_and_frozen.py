@@ -182,7 +182,7 @@ def verify_all_frozen_artifacts() -> dict[str, Any]:
     snap_dir = ROOT / er["v4d_snapshot_dir"]
     v4d_ok = 0
     for rel, info in er["v4d_code_verification"].items():
-        sp = snap_dir / Path(rel).name
+        sp = snap_dir / rel
         if sp.is_file() and sha256_file(sp) == info["expected_v4_0_d_sha256"]:
             v4d_ok += 1
 

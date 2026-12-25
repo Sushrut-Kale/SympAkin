@@ -1,14 +1,14 @@
 {
   "manifest_version": "5.0.0-a",
-  "created_utc": "2026-12-25T12:46:01.193152+00:00",
+  "created_utc": "2026-12-25T12:54:06.787015+00:00",
   "split_strategy": "OFFICIAL_PRESERVED_PLUS_GROUPED_PATIENT_70_10_10_10",
   "ddxplus_test_exposed_preserved": true,
   "human_eval_blocker": "0/750 human-reviewed turns in human_review_queue_v4_0_b.csv",
   "source_splits": {
     "ddxplus": {
-      "train": 1025602,
+      "validate": 132448,
       "test": 134529,
-      "validate": 132448
+      "train": 1025602
     },
     "phenopacket_store": {
       "train": 8041,
@@ -59,8 +59,8 @@
       "evaluation": 500
     },
     "mddial": {
-      "train": 1682,
-      "calibration": 197,
+      "train": 1718,
+      "calibration": 161,
       "validation": 0,
       "evaluation": 235
     },
@@ -79,9 +79,9 @@
   },
   "leakage_findings": {
     "ddxplus_official_splits": {
-      "train": 1025602,
+      "validate": 132448,
       "test": 134529,
-      "validate": 132448
+      "train": 1025602
     },
     "ddxplus_test_exposed_preserved": true,
     "phenopacket_store_evidence_signature_uniqueness": {

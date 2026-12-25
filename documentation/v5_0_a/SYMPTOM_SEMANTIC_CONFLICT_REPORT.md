@@ -1,0 +1,3 @@
+# Symptom Identity & Semantic Conflict Preservation Report
+All 10 clinical distinction pairs (dizziness vs vertigo, nausea vs vomiting, fatigue vs weakness, chest pain vs chest pressure, breathlessness vs nasal congestion, headache vs migraine, abdominal pain vs nausea, fever vs measured temperature, left vs right, current vs historical) kept unmerged.
+Counts observed: `{"dizziness_vs_vertigo": 50, "nausea_vs_vomiting": 31, "fatigue_vs_weakness": 170, "chest pain_vs_chest pressure": 51, "breathlessness_vs_nasal congestion": 31, "headache_vs_migraine": 67, "abdominal pain_vs_nausea": 96, "fever_vs_body temperature": 49, "left_vs_right": 470, "current_vs_historical": 179}`.

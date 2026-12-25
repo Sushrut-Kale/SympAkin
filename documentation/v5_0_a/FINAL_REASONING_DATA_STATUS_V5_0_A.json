@@ -1,0 +1,75 @@
+{
+  "phase": "SYMPAKIN_V5_0_A",
+  "snapshot_id": "SYMPAKIN_REASONING_DATA_V5_0_A",
+  "classification": "V5.0-A MEDICAL KNOWLEDGE FOUNDATION READY WITH DOCUMENTED LIMITATIONS",
+  "gates_total": 46,
+  "gates_passed": 44,
+  "gates_failed": 0,
+  "gates_blocked": 2,
+  "summary_metrics": {
+    "parity_identical_max_diff": 0.0,
+    "canonical_sources": 147,
+    "canonical_diseases": 151849,
+    "valid_disease_targets": 89966,
+    "canonical_symptoms": 26370,
+    "normalized_relationships": 936766,
+    "quantitative_relationships": 522748,
+    "eligibility_tiers": {
+      "TIER_C": 135181,
+      "TIER_A2": 10969,
+      "TIER_D": 3589,
+      "TIER_B": 2059,
+      "TIER_A1": 51
+    },
+    "cohorts": {
+      "cohort_0": 49,
+      "cohort_1": 200,
+      "cohort_2": 500,
+      "cohort_3": 1000,
+      "cohort_4": 13079
+    },
+    "graph_nodes": 226782,
+    "graph_edges": 1121757,
+    "export_footprint_mb": 168.38,
+    "peak_rss_mb": 2114.32
+  },
+  "external_blockers": [
+    "0/750 human-reviewed turns in human_review_queue_v4_0_b.csv (GATE_44).",
+    "Clinician review sign-off for EMERGENCY_RED_FLAG_RULES (GATE_45).",
+    "44 external credentialed/licensed/unavailable repository sources remain non-integrated locally."
+  ],
+  "tests": {
+    "total_collected": 94,
+    "total_passed": 94,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "venv_suite": {
+      "collected": 87,
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 188.82
+    },
+    "venv_nlp_suite": {
+      "collected": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 14.79
+    },
+    "per_file": {
+      "test_repository.py": 20,
+      "test_math_and_ml.py": 7,
+      "test_v5_0_a_knowledge_engineering.py": 5,
+      "test_backend_api_security.py": 8,
+      "test_v3_1_hardening.py": 9,
+      "test_nlp_data_pipeline.py": 7,
+      "test_v4_0_b_engine.py": 6,
+      "test_v4_0_c_models.py": 7,
+      "test_v4_0_d_hybrid.py": 7,
+      "test_v4_0_e_evaluation_and_safety.py": 7,
+      "test_v4_0_e_r_remediation.py": 6,
+      "test_v4_1_conversation.py": 5
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "phase": "SYMPAKIN_V5_0_A",
+  "evaluated_utc": "2026-12-25T13:02:08.099275+00:00",
+  "gates_total": 46,
+  "gates_passed": 44,
+  "gates_failed": 0,
+  "gates_blocked": 2,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "Existing frozen artifacts preserved",
+      "status": "PASS",
+      "evidence": "{\"all_verified\": true, \"v2_frozen\": \"67/67\", \"v3_1_bayesian_model\": true, \"v4_0_a_nlp\": \"117/117\", \"v4_0_c_models\": {\"ner_medical\": true, \"semantic_encoder\": true, \"clinical_context_assertion\": true, \"dialogue_answer\": true}, \"v4_0_c_indexes\": {\"retrieval_index_unrestricted\": true, \"retrieval_index_research\": true}, \"v4_0_d_preserved_snapshot\": \"20/20\", \"v4_0_e_preserved_eval\": \"4/4\", \"v4_1_conversation_manifest\": \"31/31\"}"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "Manual versus conversational inference parity investigated",
+      "status": "PASS",
+      "evidence": "e2e_top1=0.8, next_q=0.6, mean_diff=0.179121"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "Identical confirmed evidence produces equivalent inference",
+      "status": "PASS",
+      "evidence": "max_abs_diff=0.0, next_q_parity=1.0"
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "Repository counts reconciled",
+      "status": "PASS",
+      "evidence": "sources=147, absent_all=264071, kb_excluded=5332"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "All canonical dataset sources audited",
+      "status": "PASS",
+      "evidence": "total_audited=147"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "Evidence origin classification implemented",
+      "status": "PASS",
+      "evidence": "{\"UNKNOWN_ORIGIN\": 61, \"WEAKLY_EXTRACTED_RELATIONSHIP\": 37, \"REAL_CLINICAL_OBSERVATION\": 13, \"SYNTHETIC_PATIENT_OBSERVATION\": 8, \"CURATED_CLINICAL_ASSOCIATION\": 8, \"ONTOLOGY_RELATIONSHIP\": 5, \"PUBLISHED_STATISTICAL_ESTIMATE\": 4, \"KNOWLEDGE_GRAPH_ASSOCIATION\": 4, \"TERMINOLOGY_MAPPING\": 4, \"LITERATURE_EXTRACTED_RELATIONSHIP\": 3}"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "Canonical disease registry created",
+      "status": "PASS",
+      "evidence": "canonical_diseases=151849 from 182734 raw rows"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "Non-disease concepts excluded from disease targets",
+      "status": "PASS",
+      "evidence": "excluded=61883, leaks=0"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "Disease crosswalks validated",
+      "status": "PASS",
+      "evidence": "disease_crosswalk_rows=1220470, symptom_crosswalk_rows=133401"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "Canonical symptom registry created",
+      "status": "PASS",
+      "evidence": "canonical_symptoms=26370"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "Clinically distinct symptoms preserved",
+      "status": "PASS",
+      "evidence": "unsafe_conflation_guards=10 pairs tracked"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "Disease-symptom relationships normalized",
+      "status": "PASS",
+      "evidence": "normalized_unique=936766, collapsed_dups=188548"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Relationship semantics preserved",
+      "status": "PASS",
+      "evidence": "{\"HAS_SYMPTOM\": 411989, \"ASSOCIATED_WITH\": 411476, \"MAY_PRESENT_WITH\": 100091, \"HAS_CLINICAL_SIGN\": 6790, \"EXPLICITLY_EXCLUDED\": 4133, \"HAS_LAB_FINDING\": 1510, \"HAS_IMAGING_FINDING\": 416, \"HAS_RISK_FACTOR\": 361}"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Negative and missing evidence distinguished",
+      "status": "PASS",
+      "evidence": "patient_absent=264071, kb_excluded=5332"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Quantitative evidence qualified without invented values",
+      "status": "PASS",
+      "evidence": "usable_quant=522748"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Disease prior availability audited",
+      "status": "PASS",
+      "evidence": "{\"UNKNOWN_PRIOR\": 150505, \"CLINICAL_SETTING_SAMPLE_FREQUENCY\": 1299, \"SYNTHETIC_SIMULATOR_CLASS_DIST\": 35, \"RESEARCH_DATASET_CLASS_FREQUENCY\": 10}"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "Patient-level datasets qualified",
+      "status": "PASS",
+      "evidence": "qualified_sources=6, cases=1330829"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "DDXPlus baseline preserved",
+      "status": "PASS",
+      "evidence": "cohort_0=49 pathologies"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Patient harmonization validated",
+      "status": "PASS",
+      "evidence": "{\"schema_version\": \"5.0.0-a\", \"materialization_policy\": \"VIEW_AND_STREAMING_BACKED_ZERO_DUPLICATION\", \"canonical_fields\": [\"internal_patient_record_id\", \"surrogate_patient_id\", \"source_dataset_id\", \"canonical_disease_id\", \"disease_target_status\", \"canonical_symptom_observations\", \"original_symptom_observations\", \"presence_status_6val\", \"clinical_attributes\", \"demographic_attributes\", \"temporal_context\", \"clinical_setting\", \"evidence_origin\", \"split_assignment\", \"license_profile\", \"provenance_reference\"]}"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "Statistical eligibility criteria documented",
+      "status": "PASS",
+      "evidence": "{\"50\": 86, \"100\": 61, \"250\": 51, \"500\": 48, \"1000\": 47}"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "Revised disease eligibility tiers implemented",
+      "status": "PASS",
+      "evidence": "{\"TIER_C\": 135181, \"TIER_A2\": 10969, \"TIER_D\": 3589, \"TIER_B\": 2059, \"TIER_A1\": 51}"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "Source quality and lineage audited",
+      "status": "PASS",
+      "evidence": "indep_corrob=239459, shared_lineage=20476"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "Conflicting relationships identified",
+      "status": "PASS",
+      "evidence": "conflicts=450"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "License isolation verified",
+      "status": "PASS",
+      "evidence": "quarantined_relations_isolated=10938"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Clinical category coverage measured",
+      "status": "PASS",
+      "evidence": "categories=18"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "Candidate expansion cohorts prepared",
+      "status": "PASS",
+      "evidence": "{\"cohort_0\": 49, \"cohort_1\": 200, \"cohort_2\": 500, \"cohort_3\": 1000, \"cohort_4\": 13079}"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "Disease coverage registry operational",
+      "status": "PASS",
+      "evidence": "diseases_profiled=151849"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "Open-set readiness assessed",
+      "status": "PASS",
+      "evidence": "outside_49_assoc=13031"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Question bank reconciled",
+      "status": "PASS",
+      "evidence": "patient_facing=33509, excluded=371651"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "Expanded question eligibility assessed",
+      "status": "PASS",
+      "evidence": "{\"PATIENT_ANSWERABLE\": 33474, \"CLINICIAN_OBSERVED_FINDING\": 22, \"IMAGING_DEPENDENT_FINDING\": 7, \"LAB_DEPENDENT_FINDING\": 6}"
+    },
+    {
+      "gate_id": "GATE_31",
+      "title": "Knowledge graph exports prepared",
+      "status": "PASS",
+      "evidence": "nodes=226782, edges=1121757"
+    },
+    {
+      "gate_id": "GATE_32",
+      "title": "Data leakage prevention verified",
+      "status": "PASS",
+      "evidence": "{\"ddxplus_official_splits\": {\"validate\": 132448, \"test\": 134529, \"train\": 1025602}, \"ddxplus_test_exposed_preserved\": true, \"phenopacket_store_evidence_signature_uniqueness\": {\"patients_with_ev\": 11457, \"unique_signatures\": 10343}, \"nhamcs_evidence_signature_uniqueness\": {\"patients_with_ev\": 16193, \"unique_signatures\": 8816}, \"namcs_evidence_signature_uniqueness\": {\"patients_with_ev\": 8242, \"unique_signatures\": 3535}}"
+    },
+    {
+      "gate_id": "GATE_33",
+      "title": "Evaluation splits preserved and documented",
+      "status": "PASS",
+      "evidence": "split_rows=44889, ddxplus_test_exposed=True"
+    },
+    {
+      "gate_id": "GATE_34",
+      "title": "Independent evaluation availability honestly classified",
+      "status": "PASS",
+      "evidence": "Distinguished exposed DDXPlus test, synthetic/eval-only cohorts, and no-eval TIER_B/C"
+    },
+    {
+      "gate_id": "GATE_35",
+      "title": "Demographic and multi-disease limitations documented",
+      "status": "PASS",
+      "evidence": "Preserved missing age/sex & zero confirmed multi-label comorbidities"
+    },
+    {
+      "gate_id": "GATE_36",
+      "title": "Medical data privacy audit completed",
+      "status": "PASS",
+      "evidence": "pii_sample_hits={\"email\": 0, \"phone\": 0, \"ssn\": 0, \"url\": 0}"
+    },
+    {
+      "gate_id": "GATE_37",
+      "title": "Data quality validation passed",
+      "status": "PASS",
+      "evidence": "{\"unique_canonical_disease_ids\": {\"passed\": true, \"count\": 151849}, \"unique_canonical_symptom_ids\": {\"passed\": true, \"count\": 26370}, \"relationship_disease_ref_integrity\": {\"passed\": true, \"orphan_count\": 0}, \"relationship_symptom_ref_integrity\": {\"passed\": true, \"orphan_count\": 0}, \"non_disease_targets_excluded\": {\"passed\": true, \"leaks\": 0}, \"valid_relationship_semantics\": {\"passed\": true, \"unexpected\": []}, \"valid_probability_and_bound_ranges\": {\"passed\": true, \"out_of_range\": 0}, \"quarantine_and_license_isolation\": {\"passed\": true, \"quarantine_leaks\": 0, \"research_leaks_in_unrestricted\": 0}, \"cohort_0_baseline_49\": {\"passed\": true, \"count\": 49}, \"patient_split_unique_ids\": {\"passed\": true, \"count\": 44889}}"
+    },
+    {
+      "gate_id": "GATE_38",
+      "title": "Human-review queues prepared",
+      "status": "PASS",
+      "evidence": "dis_ambig=16717, sym_ambig=432, confl=450"
+    },
+    {
+      "gate_id": "GATE_39",
+      "title": "Local research query interface operational",
+      "status": "PASS",
+      "evidence": "query_latencies_ms={\"eligible_respiratory\": 63.24, \"quantitative_availability\": 84.08, \"patient_cases_top25\": 63.16, \"cohort_0\": 38.25, \"cohort_1\": 37.0, \"question_coverage\": 37.11}"
+    },
+    {
+      "gate_id": "GATE_40",
+      "title": "Performance measured",
+      "status": "PASS",
+      "evidence": "duration_s=224.96, peak_rss_mb=2114.32, footprint_mb=168.38"
+    },
+    {
+      "gate_id": "GATE_41",
+      "title": "Offline processing verified",
+      "status": "PASS",
+      "evidence": "outbound_attempts=0, external_api_calls=0"
+    },
+    {
+      "gate_id": "GATE_42",
+      "title": "Historical regression suites executed",
+      "status": "PASS",
+      "evidence": "{\"total_collected\": 94, \"total_passed\": 94, \"total_failed\": 0, \"total_skipped\": 0, \"venv_suite\": {\"collected\": 87, \"passed\": 87, \"failed\": 0, \"skipped\": 0, \"duration_s\": 188.82}, \"venv_nlp_suite\": {\"collected\": 7, \"passed\": 7, \"failed\": 0, \"skipped\": 0, \"duration_s\": 14.79}, \"per_file\": {\"test_repository.py\": 20, \"test_math_and_ml.py\": 7, \"test_v5_0_a_knowledge_engineering.py\": 5, \"test_backend_api_security.py\": 8, \"test_v3_1_hardening.py\": 9, \"test_nlp_data_pipeline.py\": 7, \"test_v4_0_b_engine.py\": 6, \"test_v4_0_c_models.py\": 7, \"test_v4_0_d_hybrid.py\": 7, \"test_v4_0_e_evaluation_and_safety.py\": 7, \"test_v4_0_e_r_remediation.py\": 6, \"test_v4_1_conversation.py\": 5}}"
+    },
+    {
+      "gate_id": "GATE_43",
+      "title": "No unresolved critical data integrity defects",
+      "status": "PASS",
+      "evidence": "Unique canonical IDs, strict non-disease target filtering, and quarantine isolation verified"
+    },
+    {
+      "gate_id": "GATE_44",
+      "title": "Fresh human-annotated patient-language evaluation available",
+      "status": "BLOCKED",
+      "evidence": "0/750 human-reviewed turns in human_review_queue_v4_0_b.csv"
+    },
+    {
+      "gate_id": "GATE_45",
+      "title": "Clinician safety review available",
+      "status": "BLOCKED",
+      "evidence": "backend/app/safety/screener.py EMERGENCY_RED_FLAG_RULES remain REQUIRES_CLINICIAN_REVIEW"
+    },
+    {
+      "gate_id": "GATE_46",
+      "title": "Versioned release manifest and V5.0-B handoff prepared",
+      "status": "PASS",
+      "evidence": "REASONING_DATASET_MANIFEST.json + V5_0_B_ASSOCIATION_ENGINE_HANDOFF.md written"
+    }
+  ]
+}
