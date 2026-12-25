@@ -1,5 +1,5 @@
 {
-  "parent_offline_ok": false,
+  "parent_offline_ok": true,
   "parent_outbound_attempts": [],
   "child_pytorch_worker_offline_ok": true,
   "child_info": {
@@ -8,6 +8,6 @@
     "state": "HYBRID_READY",
     "entities": 2
   },
-  "zero_external_api_calls": false,
+  "zero_external_api_calls": true,
   "scope_note": "Verified via Python socket.socket.connect & socket.getaddrinfo interception in both parent and child plus HF_HUB_OFFLINE=1/TRANSFORMERS_OFFLINE=1; host firewall ACLs are not modified."
 }

@@ -373,6 +373,7 @@ def run_db_crash_recovery_parity_and_30_demos() -> dict[str, Any]:
             svc.reasoning_coordinator.loader.clear_faults(); time.sleep(0.4)
             demos.append({"id": "20_secondary_engine_timeout", "status": r_20["orchestration"].engine_outputs["ddxplus_logreg_v5c"].execution_status})
             demos.append({"id": "21_late_result_isolated", "late_discarded": svc.reasoning_coordinator.runtime_pool_metrics()["late_results_discarded"]})
+            svc.reasoning_coordinator.loader.get_association_engine("research_only", 4)
             r_22 = svc.preview_reasoning(40, "M", "fever cough", {"E_91": {"presence_status": "PRESENT"}, "E_201": {"presence_status": "PRESENT"}}, research_mode="EXPANDED_ASSOCIATION_RESEARCH", license_profile="research_only")
             demos.append({"id": "22_association_bridge_projection", "status": r_22["engine_outputs"]["association_research_only_cohort_4"]["execution_status"]})
             r_23 = svc.preview_reasoning(40, "M", "pain", {"E_53": {"presence_status": "PRESENT"}}, research_mode="EXPANDED_ASSOCIATION_RESEARCH", license_profile="research_only")

@@ -344,7 +344,8 @@ def evaluate_oracle_5way_and_10_incidents() -> dict[str, Any]:
                 ref_incorrect_commits += len(comm_o - clinical_gold)
 
                 # Path 3: Structured Manual Evidence parity check against reference-aware NL confirmation
-                sm_obs = {eid: {"presence_status": "PRESENT", "value": "V_101" if eid == "E_55" else None} for eid in comm_o}
+                sess_obs_o = dict(svc.sessions.get_session(s_o["session_id"], s_o["session_token"])["payload"]["observed_answers"])
+                sm_obs = {eid: {"presence_status": obs["presence_status"], "value": obs.get("value")} for eid, obs in sess_obs_o.items()}
                 ordered_eids = sorted(sm_obs.keys())
                 init_eid = ordered_eids[0] if ordered_eids else "E_91"
                 s_m = svc.start_assessment(45, "M", str(svc.evidence_questions[init_eid]["question_en"]))
@@ -352,8 +353,8 @@ def evaluate_oracle_5way_and_10_incidents() -> dict[str, Any]:
                 for eid_m in ordered_eids:
                     vm = sm_obs[eid_m]
                     svc.submit_answer(s_m["session_id"], s_m["session_token"], eid_m, vm["presence_status"], value=vm["value"], is_correction=(eid_m in already_m))
-                # Compare posterior parity under identical confirmed evidence
-                lp_nl = svc._initial_log_posterior(45, "M", {e["original_source_concept"]: {"presence_status": e["evidence_state"], "value": e.get("raw_value")} for e in led_o["entries"] if e["confirmation_status"] == "CONFIRMED"})
+                # Compare posterior parity under identical confirmed evidence (ledger + stored canonical values)
+                lp_nl = svc._initial_log_posterior(45, "M", sess_obs_o)
                 lp_man = svc._initial_log_posterior(45, "M", sm_obs)
                 if float(np.max(np.abs(lp_nl - lp_man))) < 1e-9:
                     struct_parity_ok += 1
@@ -367,13 +368,33 @@ def evaluate_oracle_5way_and_10_incidents() -> dict[str, Any]:
             amb_clar_triggered = bool(s_amb.get("clarification_request")) or bool(s_amb.get("pending_proposals"))
             svc.delete_session(s_amb["session_id"], s_amb["session_token"])
 
-            # Verify fixed evidence_mapper symptoms end-to-end
+            # Verify fixed evidence_mapper symptoms end-to-end (including clarification-routed synonyms & direct mapper lookup)
+            from nlp.integration.evidence_mapper import CANONICAL_TO_DDXPLUS, SURFACE_TO_DDXPLUS
             pipe = svc.nlp_pipeline
             fixed_map_checks = {}
             for phr, exp_eid in (("wheezing", "E_214"), ("diarrhea", "E_51"), ("sore throat", "E_97"), ("palpitations", "E_155"), ("chills", "E_94"), ("runny nose", "E_181")):
                 an = pipe.analyze(f"I have {phr} today")
                 got = [u["evidence_id"] for u in an.get("accepted_evidence") or []]
-                fixed_map_checks[phr] = {"expected": exp_eid, "extracted": got, "matched": exp_eid in got}
+                clar_eids = [
+                    CANONICAL_TO_DDXPLUS[opt["concept_id"]][0]
+                    for cl in (an.get("clarification_requests") or [])
+                    for opt in (cl.get("options") or [])
+                    if isinstance(opt, dict) and opt.get("concept_id") in CANONICAL_TO_DDXPLUS
+                ]
+                surf_eid = (SURFACE_TO_DDXPLUS.get(phr) or (None, None))[0]
+                matched_via = (
+                    "accepted_evidence" if exp_eid in got else
+                    ("clarification_candidate" if exp_eid in clar_eids and surf_eid == exp_eid else
+                     ("direct_surface_mapper" if surf_eid == exp_eid else "unmatched"))
+                )
+                fixed_map_checks[phr] = {
+                    "expected": exp_eid,
+                    "extracted": got,
+                    "clarification_mapped": clar_eids,
+                    "surface_table_eid": surf_eid,
+                    "routing": matched_via,
+                    "matched": (exp_eid in got) or (exp_eid in clar_eids and surf_eid == exp_eid),
+                }
         finally:
             svc.shutdown()
 

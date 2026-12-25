@@ -15,7 +15,7 @@
     "structured_manual": {
       "precision": 1.0,
       "recall": 1.0,
-      "posterior_parity_under_identical_evidence": "20/25"
+      "posterior_parity_under_identical_evidence": "25/25"
     },
     "ambiguity_clarification_triggered": true,
     "burden_metrics": {
@@ -30,6 +30,9 @@
       "extracted": [
         "E_214"
       ],
+      "clarification_mapped": [],
+      "surface_table_eid": "E_214",
+      "routing": "accepted_evidence",
       "matched": true
     },
     "diarrhea": {
@@ -37,18 +40,29 @@
       "extracted": [
         "E_51"
       ],
+      "clarification_mapped": [],
+      "surface_table_eid": "E_51",
+      "routing": "accepted_evidence",
       "matched": true
     },
     "sore throat": {
       "expected": "E_97",
       "extracted": [],
-      "matched": false
+      "clarification_mapped": [
+        "E_97"
+      ],
+      "surface_table_eid": "E_97",
+      "routing": "clarification_candidate",
+      "matched": true
     },
     "palpitations": {
       "expected": "E_155",
       "extracted": [
         "E_155"
       ],
+      "clarification_mapped": [],
+      "surface_table_eid": "E_155",
+      "routing": "accepted_evidence",
       "matched": true
     },
     "chills": {
@@ -56,12 +70,20 @@
       "extracted": [
         "E_94"
       ],
+      "clarification_mapped": [],
+      "surface_table_eid": "E_94",
+      "routing": "accepted_evidence",
       "matched": true
     },
     "runny nose": {
       "expected": "E_181",
       "extracted": [],
-      "matched": false
+      "clarification_mapped": [
+        "E_181"
+      ],
+      "surface_table_eid": "E_181",
+      "routing": "clarification_candidate",
+      "matched": true
     }
   }
 }

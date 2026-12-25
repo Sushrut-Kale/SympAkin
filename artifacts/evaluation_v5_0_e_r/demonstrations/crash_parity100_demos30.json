@@ -1,0 +1,142 @@
+{
+  "crash_recovery": {
+    "restored_state_rev_match": true,
+    "idempotent_retry_after_restart": true,
+    "sqlite_integrity_ok": true
+  },
+  "legacy_parity_100": {
+    "scenarios": 100,
+    "max_prob_abs_diff": 0.0,
+    "max_entropy_abs_diff": 5.000000000000143e-05,
+    "next_question_parity_rate": 1.0,
+    "safety_parity_rate": 1.0
+  },
+  "demonstrations_30": [
+    {
+      "id": "01_immutable_confirm",
+      "code": 200
+    },
+    {
+      "id": "02_reject_polarity_override",
+      "code": 422
+    },
+    {
+      "id": "03_reject_eid_override",
+      "code": 422
+    },
+    {
+      "id": "04_reject_cat_override",
+      "code": 422
+    },
+    {
+      "id": "05_correct_staged_proposal",
+      "code": 200,
+      "staged": true
+    },
+    {
+      "id": "06_confirm_corrected_proposal",
+      "code": 200
+    },
+    {
+      "id": "07_expired_rejected",
+      "code": 422
+    },
+    {
+      "id": "08_cross_session_rejected",
+      "code": 422
+    },
+    {
+      "id": "09_atomic_batch_rejected",
+      "code": 422
+    },
+    {
+      "id": "10_idempotent_retry",
+      "replay": true
+    },
+    {
+      "id": "11_stale_revision_409",
+      "code": 409
+    },
+    {
+      "id": "12_unknown_binary_answer",
+      "ds": "AWAITING_MEDICAL_ANSWER",
+      "q_changed": true
+    },
+    {
+      "id": "13_uncertain_answer",
+      "ds": "AWAITING_MEDICAL_ANSWER"
+    },
+    {
+      "id": "14_rejected_initial_recovery",
+      "ds": "AWAITING_CLARIFICATION",
+      "clar": true
+    },
+    {
+      "id": "15_unsupported_symptom_recovery",
+      "ds": "AWAITING_CLARIFICATION",
+      "clar": true
+    },
+    {
+      "id": "16_bounded_clarification_abstain",
+      "ds": "AWAITING_CLARIFICATION"
+    },
+    {
+      "id": "17_conversation_completion",
+      "ds": "SESSION_TERMINATED"
+    },
+    {
+      "id": "18_emergency_before_confirm",
+      "ds": "ESCALATION_REQUIRED"
+    },
+    {
+      "id": "19_emergency_worker_down",
+      "escalated": true
+    },
+    {
+      "id": "20_secondary_engine_timeout",
+      "status": "TIMED_OUT"
+    },
+    {
+      "id": "21_late_result_isolated",
+      "late_discarded": 1
+    },
+    {
+      "id": "22_association_bridge_projection",
+      "status": "EXECUTED"
+    },
+    {
+      "id": "23_ambiguous_mapping_abstain",
+      "abstained": true
+    },
+    {
+      "id": "24_parent_child_isolated",
+      "rej_mixed_nb": 1
+    },
+    {
+      "id": "25_license_isolation",
+      "kg_status": "INELIGIBLE_LICENSE"
+    },
+    {
+      "id": "26_score_semantics_preserved",
+      "assoc_score_type": "ASSOCIATION_RELEVANCE_SCORE"
+    },
+    {
+      "id": "27_database_restart_recovery",
+      "restored_state_rev_match": true,
+      "idempotent_retry_after_restart": true,
+      "sqlite_integrity_ok": true
+    },
+    {
+      "id": "28_concurrent_session_isolation",
+      "status_cross_get": 403
+    },
+    {
+      "id": "29_offline_assessment",
+      "offline_policy": true
+    },
+    {
+      "id": "30_research_summary_limitations",
+      "limitations_count": 1
+    }
+  ]
+}

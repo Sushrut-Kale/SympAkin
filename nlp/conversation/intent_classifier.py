@@ -133,18 +133,25 @@ def classify_patient_intents(
     if CORRECTION_RE.search(low) or ans_parse.get("is_correction"):
         _add(PatientIntent.CORRECT_OBSERVATION, 0.91, "correction_cue")
 
-    # 5. State-aware confirmation / rejection ONLY when awaiting confirmation (or explicit confirm-all with pending proposals)!
+    # 5. State-aware confirmation / rejection ONLY when awaiting confirmation (or explicit confirm/reject-all with pending proposals)!
     if pending_proposals:
         if CONFIRM_ALL_RE.search(low) and dialogue_state in (DialogueState.AWAITING_EVIDENCE_CONFIRMATION, DialogueState.AWAITING_CLARIFICATION):
             _add(PatientIntent.CONFIRM_ALL, 0.94, "state_aware_confirm_all")
+        elif REJECT_RE.search(low) and dialogue_state in (DialogueState.AWAITING_EVIDENCE_CONFIRMATION, DialogueState.AWAITING_CLARIFICATION):
+            _add(PatientIntent.REJECT_PROPOSAL, 0.92, "state_aware_reject")
         elif dialogue_state == DialogueState.AWAITING_EVIDENCE_CONFIRMATION:
             if CONFIRM_SIMPLE_RE.match(low) and not CORRECTION_RE.search(low) and not entities:
                 _add(PatientIntent.CONFIRM_ALL, 0.94, "state_aware_confirm_all")
-            elif REJECT_RE.search(low) or (NO_PREFIX_RE.match(low) and not entities and not CORRECTION_RE.search(low)):
+            elif NO_PREFIX_RE.match(low) and not entities and not CORRECTION_RE.search(low):
                 _add(PatientIntent.REJECT_PROPOSAL, 0.92, "state_aware_reject")
 
     # 6. Clarification response when awaiting clarification or contradiction resolution
-    if dialogue_state in (DialogueState.AWAITING_CLARIFICATION, DialogueState.RESOLVING_CONTRADICTION) and pending_clarifications and PatientIntent.CONFIRM_ALL not in scores:
+    if (
+        dialogue_state in (DialogueState.AWAITING_CLARIFICATION, DialogueState.RESOLVING_CONTRADICTION)
+        and pending_clarifications
+        and PatientIntent.CONFIRM_ALL not in scores
+        and PatientIntent.REJECT_PROPOSAL not in scores
+    ):
         if not (PAUSE_RE.search(low) or STOP_RE.search(low) or REPEAT_RE.search(low) or SUMMARY_RE.search(low) or WHY_Q_RE.search(low) or EXPLAIN_DX_RE.search(low)):
             _add(PatientIntent.CLARIFY_OBSERVATION, 0.88, "state_aware_clarification")
 

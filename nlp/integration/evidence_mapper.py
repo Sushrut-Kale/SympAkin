@@ -108,13 +108,19 @@ def map_observation_to_backend(obs: ExtractedObservation, index: LocalTerminolog
         if cand_eid in index.ddxplus_evidence_questions:
             ev_id, val_code = cand_eid, cand_v
     else:
-        # Strip leading severity/temporal modifiers ("severe headache" -> "headache")
+        # Strip leading conjunctions / severity-temporal modifiers ("and cough" -> "cough", "severe headache" -> "headache")
         import re as _re
-        base_surf = _re.sub(r"^(?:severe|mild|moderate|acute|chronic|sudden|bad)\s+", "", obs.normalized_text.lower()).strip()
-        if base_surf in SURFACE_TO_DDXPLUS:
-            cand_eid, cand_v = SURFACE_TO_DDXPLUS[base_surf]
+        clean_conj = _re.sub(r"^(?:and|or|plus|with|also)\s+", "", obs.normalized_text.lower()).strip()
+        if clean_conj in SURFACE_TO_DDXPLUS:
+            cand_eid, cand_v = SURFACE_TO_DDXPLUS[clean_conj]
             if cand_eid in index.ddxplus_evidence_questions:
                 ev_id, val_code = cand_eid, cand_v
+        else:
+            base_surf = _re.sub(r"^(?:severe|mild|moderate|acute|chronic|sudden|bad)\s+", "", clean_conj).strip()
+            if base_surf in SURFACE_TO_DDXPLUS:
+                cand_eid, cand_v = SURFACE_TO_DDXPLUS[base_surf]
+                if cand_eid in index.ddxplus_evidence_questions:
+                    ev_id, val_code = cand_eid, cand_v
 
     if ev_id is not None:
         # Verify val_code against actual DDXPlus possible_values if set
