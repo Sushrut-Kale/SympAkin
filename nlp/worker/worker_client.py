@@ -59,7 +59,7 @@ class LocalNLPWorkerClient:
             headers={"X-Worker-Token": self.token},
         )
 
-    def start_worker(self, startup_timeout_s: float = 120.0) -> dict[str, Any]:
+    def start_worker(self, startup_timeout_s: float = 240.0) -> dict[str, Any]:
         with self._lock:
             if not DEFAULT_WORKER_PYTHON.is_file():
                 raise WorkerUnavailableError(f"Worker python missing: {DEFAULT_WORKER_PYTHON}")
@@ -105,8 +105,36 @@ class LocalNLPWorkerClient:
                     return info["health"]
                 time.sleep(0.15)
             if self._proc is not None and self._proc.poll() is None:
-                self._proc.terminate()
+                self._terminate_proc_tree()
             raise WorkerUnavailableError("NLP worker startup timed out.")
+
+    def _terminate_proc_tree(self) -> None:
+        if self._proc is None:
+            return
+        try:
+            import psutil
+            parent = psutil.Process(self._proc.pid)
+            children = parent.children(recursive=True)
+            for ch in children:
+                try:
+                    ch.terminate()
+                except Exception:
+                    pass
+            try:
+                parent.terminate()
+            except Exception:
+                pass
+            _, alive = psutil.wait_procs(children + [parent], timeout=3.0)
+            for p in alive:
+                try:
+                    p.kill()
+                except Exception:
+                    pass
+        except Exception:
+            try:
+                self._proc.terminate()
+            except Exception:
+                pass
 
     def health(self) -> dict[str, Any]:
         if self._client is None:
@@ -158,7 +186,7 @@ class LocalNLPWorkerClient:
                 try:
                     self._proc.wait(timeout=3.0)
                 except subprocess.TimeoutExpired:
-                    self._proc.terminate()
+                    self._terminate_proc_tree()
                 self._proc = None
             if self._ready_file is not None:
                 self._ready_file.unlink(missing_ok=True)

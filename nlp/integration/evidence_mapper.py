@@ -58,6 +58,7 @@ SURFACE_TO_DDXPLUS: dict[str, tuple[str, str | None]] = {
     "palpitations": ("E_151", None),
     "rash": ("E_129", None),
     "skin rash": ("E_129", None),
+    "abdominal pain": ("E_53", None),
     "stomach pain": ("E_53", None),
     "shoulder hurts": ("E_53", None),
 }

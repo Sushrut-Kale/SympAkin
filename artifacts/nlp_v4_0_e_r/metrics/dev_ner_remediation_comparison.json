@@ -1,0 +1,67 @@
+{
+  "split": "validation_only (ZERO evaluation label access)",
+  "validation_docs": 890,
+  "v4_0_b_rules": {
+    "exact_tp": 1811,
+    "exact_fp": 12568,
+    "exact_fn": 13907,
+    "precision": 0.1259,
+    "recall": 0.1152,
+    "micro_f1": 0.1203,
+    "relaxed_f1": 0.1489,
+    "macro_f1": 0.0934,
+    "boundary_overlap_errors": 429,
+    "entity_type_confusions": 2457,
+    "per_label_f1": {
+      "SYMPTOM": 0.0358,
+      "CLINICAL_SIGN": 0.0,
+      "DISEASE": 0.2837,
+      "MEDICATION": 0.0661,
+      "ANATOMY": 0.268,
+      "CLINICAL_MEASUREMENT": 0.0,
+      "MEDICAL_PROCEDURE": 0.0
+    }
+  },
+  "v4_0_c_biomedbert": {
+    "exact_tp": 9490,
+    "exact_fp": 5727,
+    "exact_fn": 6228,
+    "precision": 0.6236,
+    "recall": 0.6038,
+    "micro_f1": 0.6135,
+    "relaxed_f1": 0.7278,
+    "macro_f1": 0.5093,
+    "boundary_overlap_errors": 1767,
+    "entity_type_confusions": 556,
+    "per_label_f1": {
+      "SYMPTOM": 0.5754,
+      "CLINICAL_SIGN": 0.3131,
+      "DISEASE": 0.7684,
+      "MEDICATION": 0.5908,
+      "ANATOMY": 0.6323,
+      "CLINICAL_MEASUREMENT": 0.1058,
+      "MEDICAL_PROCEDURE": 0.5792
+    }
+  },
+  "v4_0_e_r_remediated_hybrid": {
+    "exact_tp": 9486,
+    "exact_fp": 5631,
+    "exact_fn": 6232,
+    "precision": 0.6275,
+    "recall": 0.6035,
+    "micro_f1": 0.6153,
+    "relaxed_f1": 0.7279,
+    "macro_f1": 0.5108,
+    "boundary_overlap_errors": 1736,
+    "entity_type_confusions": 552,
+    "per_label_f1": {
+      "SYMPTOM": 0.5754,
+      "CLINICAL_SIGN": 0.3147,
+      "DISEASE": 0.7689,
+      "MEDICATION": 0.5967,
+      "ANATOMY": 0.6333,
+      "CLINICAL_MEASUREMENT": 0.1068,
+      "MEDICAL_PROCEDURE": 0.58
+    }
+  }
+}

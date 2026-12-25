@@ -1,0 +1,58 @@
+{
+  "release_version": "SYMPAKIN_NLP_V4_0_E_R_DEV",
+  "parent_frozen_release": "SYMPAKIN_HYBRID_NLP_V4_0_D_FROZEN",
+  "created_utc": "2026-12-25T10:21:50.118205+00:00",
+  "preserved_baselines": {
+    "v2_medical_dataset_files": "67/67",
+    "v4_0_a_nlp_dataset_files": "117/117",
+    "v3_1_bayesian_model_id": "ddxplus_bayesian_eig",
+    "v4_0_c_models_verified": true,
+    "v4_0_c_indexes_verified": true,
+    "v4_0_d_snapshot_dir": "artifacts/nlp_v4_0_e_r/v4_0_d_baseline_snapshot",
+    "v4_0_d_snapshot_verified": "20/20"
+  },
+  "confirmation_policy": {
+    "default_mode": "confirm_first",
+    "policy_label": "POLICY_C_CONFIRMATION_FIRST",
+    "legacy_opt_in_benchmark_mode": "auto_commit_legacy",
+    "safety_screens_before_confirmation": true
+  },
+  "remediated_code_sha256": {
+    "nlp/context/context_resolver.py": "fcf804d95d63124a7bef9457d488dd7fa87ff88c6d0eb6c8b37d519aafe99ae9",
+    "nlp/entity_recognition/trie_matcher.py": "e680db1cbd0e5f6925ffe594fab661ffabcdcfa7ba004a66cc9844d3a3d1db67",
+    "nlp/hybrid/hybrid_ner.py": "f5c4ae01118fe869a4eb3dddf68082cb5e981752f83eb67a7a7ca5da92e9b4de",
+    "nlp/hybrid/hybrid_pipeline.py": "6f50edd056fc2c1a0a8fd0e4618f43b45b48848aac30de6da8a962611e00f39d",
+    "nlp/hybrid/multichannel_retriever.py": "0dad4d3ff11a247f9c44d616f0d9340e93a0505f1ba61a91b3012674ed72a1ee",
+    "nlp/hybrid/candidate_ranker.py": "4bc50649be856cce3f25041e54eb2a019366edfe26385040d14f86af7b31ef66",
+    "nlp/hybrid/context_clarification_router.py": "a6a6e2469c746816fcb03e69a94bf8813866d717845af44150b15338a2266dd7",
+    "nlp/hybrid/license_policy.py": "fb91a853429da3047c5365c019e24b5aaf8e90c8f5870dd3feccc0c689fa5c7a",
+    "nlp/integration/evidence_mapper.py": "4c10f1931937d5202e0a289122b88ccc261d9aaff72fa5721d6088da56e00c33",
+    "nlp/integration/evidence_validator.py": "9e145e99ebaf696de06fe2899751c509940314ac95bf7747a206787c2556ff85",
+    "nlp/worker/nlp_worker_server.py": "be0cc9a150b95b11c80afa057dbd40e20ac1a88f62e5d31cd56e90b1bb0aa319",
+    "nlp/worker/worker_client.py": "05469a4dbfe63e73ea9187ba80c90c44981e8a24709040c76863352b75c87575",
+    "nlp/annotation/human_review_workflow.py": "cf03c264b72fdd452674f4fc72b3d4eb7d927a234e38d36a988e58640d40591e",
+    "backend/app/schemas/assessment.py": "11e8c1a4a700901500b643862e24273137d9e03f03e35313a73378f5a27abddc",
+    "backend/app/api/v1/routes.py": "a8e719b245445052b6d89cb3ea81666801ba5cc41022ec5697de934f8b188504",
+    "backend/app/sessions/repository.py": "364cd1e73db50d40bd4ee5e0163300e87e184a2720542ac540ae966a45e0c01b",
+    "backend/app/services/assessment_service.py": "bbb8ba3c0e6eae8172c196f27685021723feeef75b393f125fe36a9f84766e79",
+    "backend/app/safety/screener.py": "1a61cfc6335660a2580f5a104a0678e228ac87760347f27f8993c0bcad4a2869"
+  },
+  "test_verification": {
+    "venv_core_and_remediation": {
+      "tests": 42,
+      "passed": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "venv_nlp_v4_0_c_models": {
+      "passed": 7,
+      "total": 7
+    },
+    "venv_v4_0_e_legacy_freeze_compat": {
+      "passed": 6,
+      "total": 7,
+      "note": "1 intentional SHA256 mismatch in test_frozen_release_supplement_and_protocol_present_and_untouched because V4.0-E-R intentionally remediated live workspace files; preserved V4.0-D snapshot verifies 20/20."
+    }
+  }
+}

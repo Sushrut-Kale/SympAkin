@@ -147,8 +147,9 @@ class SessionRepository:
         dataset_version: str,
         state: str,
         payload: dict[str, Any],
+        session_id_override: str | None = None,
     ) -> tuple[str, str, dict[str, Any]]:
-        session_id = "sess_" + secrets.token_urlsafe(16)
+        session_id = session_id_override or ("sess_" + secrets.token_urlsafe(16))
         raw_token = secrets.token_urlsafe(32)
         tok_h = hash_token(raw_token)
         now = _utc_now()

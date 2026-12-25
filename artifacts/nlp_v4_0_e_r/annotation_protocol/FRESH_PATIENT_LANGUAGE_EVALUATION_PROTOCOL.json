@@ -1,0 +1,48 @@
+{
+  "protocol_id": "SYMPAKIN_FRESH_PATIENT_LANGUAGE_GOLD_PROTOCOL_V1",
+  "created_utc": "2026-12-25T10:04:31.936196+00:00",
+  "retired_exposed_collections": [
+    "ner_gold_remediated_v4_0_c.jsonl (split=evaluation, n=745)",
+    "semantic_pairs_remediated_v4_0_c.jsonl (corrected_split=evaluation, n=8658)",
+    "clinical_context_remediated_v4_0_c.jsonl (corrected_split=evaluation, n=65 docs)",
+    "answer_understanding_remediated_v4_0_c.jsonl (corrected_split=evaluation, n=203)",
+    "DDXPlus official test split (n=134,529)"
+  ],
+  "target_fresh_cohort": {
+    "minimum_conversations": 100,
+    "minimum_patient_turns": 500,
+    "sampling_strata": [
+      "negation_scope_commas",
+      "multi_symptom_coordination",
+      "hard_negatives",
+      "temporal_recovery",
+      "experiencer_shift",
+      "safety_red_flags",
+      "colloquial_idioms"
+    ],
+    "blinding_rule": "Double-blind independent human annotation from unlabelled redacted patient turns (blind_sheet_reviewer_a/b.csv); zero model predictions visible during primary pass.",
+    "adjudication_rule": "Disagreements adjudicated by third medical reviewer; require Cohen kappa >= 0.80 and span F1 >= 0.85 before qualification.",
+    "leakage_blocking": "Exact SHA256 text hash, normalized string, SimHash near-duplicate (<0.85 cosine/Hamming), and conversation_id verified disjoint from all train/cal/val/previously-exposed eval splits.",
+    "prohibited_proxies": [
+      "LLM synthetic labels",
+      "weak-supervision regex output",
+      "rule predictions",
+      "unreviewed human_review_queue_v4_0_b.csv"
+    ]
+  },
+  "current_human_reviewed_count": 0,
+  "current_pending_count": 750,
+  "tooling_self_check": {
+    "shared_reviewed_items": 1,
+    "status": "COMPUTED",
+    "span_f1": 1.0,
+    "matched_spans_for_assertion": 1,
+    "assertion_cohens_kappa": 1.0
+  },
+  "double_blind_package": {
+    "total_items": 750,
+    "reviewer_a_sheet": "S:\\SympAkin\\artifacts\\nlp_v4_0_e_r\\annotation_protocol\\double_blind\\blind_sheet_reviewer_a.csv",
+    "reviewer_b_sheet": "S:\\SympAkin\\artifacts\\nlp_v4_0_e_r\\annotation_protocol\\double_blind\\blind_sheet_reviewer_b.csv"
+  },
+  "gate_23_and_gate_33_status": "BLOCKED_EXTERNAL_HUMAN_ANNOTATION_REQUIRED"
+}

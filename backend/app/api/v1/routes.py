@@ -184,6 +184,7 @@ def assessment_start_nl(req: StartNLAssessmentRequest, svc: AssessmentService = 
         chief_complaint_text=req.chief_complaint_text,
         max_questions=req.max_questions,
         include_kg_context=req.include_kg_context,
+        confirmation_mode=req.confirmation_mode,
     )
 
 
@@ -201,6 +202,7 @@ def assessment_answer_nl(
         preview_only=req.preview_only,
         expected_revision=req.expected_revision,
         idempotency_key=req.idempotency_key,
+        confirmation_mode=req.confirmation_mode,
     )
 
 
@@ -224,6 +226,15 @@ def assessment_clarify(
     )
 
 
+@router.get("/api/v1/assessment/{session_id}/proposals")
+def assessment_proposals(
+    session_id: str,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.get_pending_proposals(session_id, token)
+
+
 @router.post("/api/v1/assessment/{session_id}/evidence-confirm")
 def assessment_evidence_confirm(
     session_id: str,
@@ -235,6 +246,7 @@ def assessment_evidence_confirm(
         session_id=session_id,
         session_token=token,
         items=[it.model_dump() for it in req.items],
+        batch_action=req.batch_action,
         expected_revision=req.expected_revision,
         idempotency_key=req.idempotency_key,
     )

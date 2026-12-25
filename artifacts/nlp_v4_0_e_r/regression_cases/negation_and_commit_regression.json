@@ -1,0 +1,355 @@
+{
+  "provenance_label": "SYNTHETIC_AND_DEV_REGRESSION_ONLY",
+  "frozen_v4_0_d_baseline_on_incident": {
+    "E_91": "PRESENT",
+    "E_201": "ABSENT",
+    "E_53": "ABSENT"
+  },
+  "five_dev_sim_incidents_fixed": true,
+  "multi_symptom_pipeline_cases_passed": 5,
+  "multi_symptom_pipeline_cases_total": 5,
+  "context_suite_passed": 18,
+  "context_suite_total": 18,
+  "pipeline_cases": [
+    {
+      "text": "fever without cough, headache present",
+      "expected": {
+        "E_91": "PRESENT",
+        "E_201": "ABSENT",
+        "E_53": "PRESENT"
+      },
+      "remediated_accepted": {
+        "E_91": "PRESENT",
+        "E_201": "ABSENT",
+        "E_53": "PRESENT"
+      },
+      "exact_match": true
+    },
+    {
+      "text": "No fever, cough, or headache.",
+      "expected": {
+        "E_91": "ABSENT",
+        "E_201": "ABSENT",
+        "E_53": "ABSENT"
+      },
+      "remediated_accepted": {
+        "E_91": "ABSENT",
+        "E_201": "ABSENT",
+        "E_53": "ABSENT"
+      },
+      "exact_match": true
+    },
+    {
+      "text": "No nausea or vomiting, abdominal pain present",
+      "expected": {
+        "E_148": "ABSENT",
+        "E_53": "PRESENT"
+      },
+      "remediated_accepted": {
+        "E_148": "ABSENT",
+        "E_53": "PRESENT"
+      },
+      "exact_match": true
+    },
+    {
+      "text": "I have a cough, no fever, and severe headache",
+      "expected": {
+        "E_201": "PRESENT",
+        "E_91": "ABSENT",
+        "E_53": "PRESENT"
+      },
+      "remediated_accepted": {
+        "E_201": "PRESENT",
+        "E_91": "ABSENT",
+        "E_53": "PRESENT"
+      },
+      "exact_match": true
+    },
+    {
+      "text": "fever without cough or chills, headache present",
+      "expected": {
+        "E_91": "PRESENT",
+        "E_201": "ABSENT",
+        "E_53": "PRESENT"
+      },
+      "remediated_accepted": {
+        "E_91": "PRESENT",
+        "E_201": "ABSENT",
+        "E_53": "PRESENT"
+      },
+      "exact_match": true
+    }
+  ],
+  "context_cases": [
+    {
+      "text": "fever without cough, headache present",
+      "entity": "headache",
+      "expected": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "fever without cough, headache present",
+      "entity": "cough",
+      "expected": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "No fever, cough, or headache.",
+      "entity": "headache",
+      "expected": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "No fever, cough, or headache.",
+      "entity": "cough",
+      "expected": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "No nausea or vomiting, abdominal pain present",
+      "entity": "abdominal pain",
+      "expected": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "I have a cough, no fever, and severe headache",
+      "entity": "headache",
+      "expected": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "I have a cough, no fever, and severe headache",
+      "entity": "fever",
+      "expected": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "fever without cough or chills, headache present",
+      "entity": "chills",
+      "expected": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "ABSENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "I had fever yesterday, but not now",
+      "entity": "fever",
+      "expected": [
+        "ABSENT",
+        "PATIENT",
+        "HISTORICAL"
+      ],
+      "got": [
+        "ABSENT",
+        "PATIENT",
+        "HISTORICAL"
+      ],
+      "pass": true
+    },
+    {
+      "text": "I previously denied cough, but now I have it",
+      "entity": "cough",
+      "expected": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "My mother has asthma, and I have a cough",
+      "entity": "asthma",
+      "expected": [
+        "PRESENT",
+        "FAMILY_MEMBER",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "FAMILY_MEMBER",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "My mother has asthma, and I have a cough",
+      "entity": "cough",
+      "expected": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "I have no history of asthma.",
+      "entity": "asthma",
+      "expected": [
+        "ABSENT",
+        "PATIENT",
+        "HISTORICAL"
+      ],
+      "got": [
+        "ABSENT",
+        "PATIENT",
+        "HISTORICAL"
+      ],
+      "pass": true
+    },
+    {
+      "text": "I cannot say I do not have a headache.",
+      "entity": "headache",
+      "expected": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "I don't think the headache is severe.",
+      "entity": "headache",
+      "expected": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "text": "If I develop chest pain tomorrow, what should I do?",
+      "entity": "chest pain",
+      "expected": [
+        "UNKNOWN",
+        "PATIENT",
+        "HYPOTHETICAL"
+      ],
+      "got": [
+        "UNKNOWN",
+        "PATIENT",
+        "HYPOTHETICAL"
+      ],
+      "pass": true
+    },
+    {
+      "text": "I had a cough last week, but it is gone now.",
+      "entity": "cough",
+      "expected": [
+        "ABSENT",
+        "PATIENT",
+        "HISTORICAL"
+      ],
+      "got": [
+        "ABSENT",
+        "PATIENT",
+        "HISTORICAL"
+      ],
+      "pass": true
+    },
+    {
+      "text": "Chest pain without shortness of breath, dizziness present",
+      "entity": "dizziness",
+      "expected": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "got": [
+        "PRESENT",
+        "PATIENT",
+        "CURRENT"
+      ],
+      "pass": true
+    }
+  ]
+}

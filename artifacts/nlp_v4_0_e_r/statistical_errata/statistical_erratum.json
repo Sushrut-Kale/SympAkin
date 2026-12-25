@@ -1,0 +1,124 @@
+{
+  "source_prediction_artifact": "artifacts/nlp_v4_0_e/predictions/ner_evaluation_predictions.jsonl",
+  "zero_new_eval_inference": true,
+  "bootstrap_resamples": 1000,
+  "seed": 42,
+  "erratum_root_cause": "STATISTICAL_SIGNIFICANCE_REPORT.md reported per-document mean F1 95% CIs (where 0-entity/0-pred docs contributed 0.0 -> [0.4758, 0.5152] for V4.0-D Hybrid and [0.5007, 0.5403] for V4.0-C BiomedBERT) next to corpus micro-F1 point estimates (0.5659 vs 0.5981) without specifying that corpus micro-F1 pools TP/FP/FN globally whereas document-mean F1 averages per-abstract F1 unweighted by entity density.",
+  "ner_reconciled_metrics": {
+    "rules_unrestricted": {
+      "n_docs": 745,
+      "corpus_micro_f1_point": 0.1165,
+      "corpus_micro_f1_95ci": [
+        0.1063,
+        0.1273
+      ],
+      "doc_mean_f1_empty1_point": 0.1,
+      "doc_mean_f1_empty1_95ci": [
+        0.09,
+        0.1088
+      ],
+      "doc_mean_f1_empty0_point": 0.1,
+      "doc_mean_f1_empty0_95ci": [
+        0.09,
+        0.1088
+      ],
+      "corpus_precision": 0.118,
+      "corpus_recall": 0.1151,
+      "macro_f1": 0.0906,
+      "per_label_f1": {
+        "SYMPTOM": 0.0339,
+        "CLINICAL_SIGN": 0.0,
+        "DISEASE": 0.2999,
+        "MEDICATION": 0.053,
+        "ANATOMY": 0.2477,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "MEDICAL_PROCEDURE": 0.0
+      },
+      "exact_tp": 1408,
+      "exact_fp": 10524,
+      "exact_fn": 10824
+    },
+    "v4c_biomedbert": {
+      "n_docs": 745,
+      "corpus_micro_f1_point": 0.598,
+      "corpus_micro_f1_95ci": [
+        0.5825,
+        0.6138
+      ],
+      "doc_mean_f1_empty1_point": 0.5409,
+      "doc_mean_f1_empty1_95ci": [
+        0.5197,
+        0.5612
+      ],
+      "doc_mean_f1_empty0_point": 0.5208,
+      "doc_mean_f1_empty0_95ci": [
+        0.5007,
+        0.5403
+      ],
+      "corpus_precision": 0.6157,
+      "corpus_recall": 0.5814,
+      "macro_f1": 0.4779,
+      "per_label_f1": {
+        "SYMPTOM": 0.5302,
+        "CLINICAL_SIGN": 0.2718,
+        "DISEASE": 0.7557,
+        "MEDICATION": 0.5934,
+        "ANATOMY": 0.5954,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "MEDICAL_PROCEDURE": 0.5985
+      },
+      "exact_tp": 7112,
+      "exact_fp": 4440,
+      "exact_fn": 5120
+    },
+    "v4d_frozen_hybrid": {
+      "n_docs": 745,
+      "corpus_micro_f1_point": 0.5659,
+      "corpus_micro_f1_95ci": [
+        0.5491,
+        0.5816
+      ],
+      "doc_mean_f1_empty1_point": 0.4984,
+      "doc_mean_f1_empty1_95ci": [
+        0.4777,
+        0.5181
+      ],
+      "doc_mean_f1_empty0_point": 0.4957,
+      "doc_mean_f1_empty0_95ci": [
+        0.4757,
+        0.5151
+      ],
+      "corpus_precision": 0.6028,
+      "corpus_recall": 0.5333,
+      "macro_f1": 0.4244,
+      "per_label_f1": {
+        "SYMPTOM": 0.2821,
+        "CLINICAL_SIGN": 0.25,
+        "DISEASE": 0.7221,
+        "MEDICATION": 0.5649,
+        "ANATOMY": 0.5627,
+        "CLINICAL_MEASUREMENT": 0.0,
+        "MEDICAL_PROCEDURE": 0.5892
+      },
+      "exact_tp": 6523,
+      "exact_fp": 4298,
+      "exact_fn": 5709
+    }
+  },
+  "preserved_stage_a_other_cis": {
+    "reported_ner_doc_f1_95ci_v4c": [
+      0.5007,
+      0.5403
+    ],
+    "reported_ner_doc_f1_95ci_v4d": [
+      0.4758,
+      0.5152
+    ],
+    "semantic_bge_accuracy_95ci": null,
+    "retrieval_top1_95ci": [
+      0.4437,
+      0.4746
+    ],
+    "dialogue_answer_acc_95ci": null
+  }
+}

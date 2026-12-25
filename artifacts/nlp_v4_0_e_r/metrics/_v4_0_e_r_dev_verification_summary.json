@@ -1,0 +1,31 @@
+{
+  "statistical_erratum_v4d_micro_ci": [
+    0.5491,
+    0.5816
+  ],
+  "dev_ner_remediated_micro_f1": 0.6153,
+  "dev_ner_remediated_symptom_f1": 0.5754,
+  "five_incidents_fixed": true,
+  "context_challenge_passed": "18/18",
+  "confirmation_policy_c_unconfirmed_commits": 0,
+  "confirmation_policy_c_wrong_after_repair": 0,
+  "retrieval_final": {
+    "val_pos_n": 500,
+    "top1": 0.342,
+    "top3": 0.48,
+    "top5": 0.524,
+    "mrr@5": 0.4126,
+    "recall@50": 0.772,
+    "val_hn_n": 35,
+    "val_hn_fp": 6,
+    "val_hn_fp_rate": 0.1714,
+    "amb_n": 100,
+    "amb_flagged": 76,
+    "amb_rate": 0.76
+  },
+  "concurrency_10_p95_ms": 1964.73,
+  "offline_e2e_verified": true,
+  "process_tree_worker_child_rss_mb": 1583.22,
+  "process_tree_combined_rss_mb": 2241.02,
+  "human_reviewed_honest_count": 0
+}

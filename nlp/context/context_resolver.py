@@ -39,7 +39,7 @@ PSEUDO_NEG_UNCERTAIN_RE = re.compile(
     r"doesn't seem to be|not certain|whether)\b",
     re.IGNORECASE,
 )
-DOUBLE_NEG_RE = re.compile(r"\b(?:not without|can't say i don't|not uncommon|never without)\b", re.IGNORECASE)
+DOUBLE_NEG_RE = re.compile(r"\b(?:not without|can(?:not|'t) say i do(?: not|n't)|not uncommon|never without)\b", re.IGNORECASE)
 HISTORICAL_CUE_RE = re.compile(
     r"\b(?:last year|last week|last month|yesterday|years?\s+ago|months?\s+ago|weeks?\s+ago|days?\s+ago|"
     r"used to|in the past|previously|formerly|history of|childhood)\b",

@@ -1,0 +1,18 @@
+{
+  "provenance_label": "SYNTHETIC_AND_DEV_SIMULATION_ONLY",
+  "vignettes": 40,
+  "policy_a_auto_commit_legacy": {
+    "unconfirmed_commits": 95,
+    "incorrect_commits": 0,
+    "user_confirmation_requests": 0
+  },
+  "policy_c_confirmation_first_default": {
+    "unconfirmed_commits_before_user_action": 0,
+    "grouped_confirm_all_batches": 40,
+    "individual_proposal_items": 95,
+    "mean_batch_prompts_per_session": 1.0,
+    "mean_individual_items_per_session": 2.38,
+    "incorrect_commits_after_repair": 0,
+    "emergency_escalates_before_confirmation": true
+  }
+}

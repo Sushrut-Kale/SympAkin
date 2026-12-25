@@ -148,6 +148,11 @@ def run_hybrid_ner(
                     h.rule_span = sp
                 if h.spelling_fix is None:
                     h.spelling_fix = sp.spelling_fix
+                # Snap off-by-1 whitespace-clipped boundaries on short patient utterances to clean rule token bounds
+                if is_short_patient_utterance and (is_curated_patient_rule or h.orig_text != h.orig_text.strip()):
+                    h.orig_start, h.orig_end, h.orig_text = sp.orig_start, sp.orig_end, sp.orig_text
+                    h.norm_start, h.norm_end, h.norm_text = sp.norm_start, sp.norm_end, sp.norm_text
+                    h.source_provenance = prov
                 if sp.entity_type != h.entity_type and sp.entity_type not in h.alternative_types:
                     # Only promote explicit ALLERGY / RISK_FACTOR rule patterns that BiomedBERT wasn't trained on
                     if is_pattern and sp.entity_type in ("ALLERGY", "RISK_FACTOR"):

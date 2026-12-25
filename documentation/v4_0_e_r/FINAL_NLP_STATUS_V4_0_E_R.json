@@ -1,0 +1,47 @@
+{
+  "phase": "SYMPAKIN_V4_0_E_R",
+  "candidate_version": "SYMPAKIN_NLP_V4_0_E_R_DEV",
+  "classification": "V4.0-E-R DEVELOPMENT VERIFIED \u2014 INDEPENDENT REQUALIFICATION BLOCKED",
+  "gates_total": 34,
+  "gates_passed": 32,
+  "gates_failed": 0,
+  "gates_blocked": 2,
+  "remediated_dev_metrics": {
+    "dev_ner_val_890_micro_f1": 0.6153,
+    "dev_ner_val_890_symptom_f1": 0.5754,
+    "negation_context_challenge_pass": "18/18",
+    "multi_symptom_pipeline_pass": "5/5",
+    "five_prior_commits_fixed": true,
+    "confirmation_policy_default": "POLICY_C_CONFIRMATION_FIRST",
+    "unconfirmed_bayesian_updates": 0,
+    "val_retrieval_500_top1": 0.342,
+    "val_retrieval_500_mrr5": 0.4126,
+    "val_ambiguity_100_rate": 0.76,
+    "combined_process_tree_rss_mb": 2241.02,
+    "worker_cuda_child_rss_mb": 1583.22,
+    "cuda_vram_allocated_mb": 1056.79,
+    "offline_e2e_outbound_attempts": 0
+  },
+  "external_blockers": [
+    "Independent fresh human-annotated patient-language gold cohort (0/750 current human annotations).",
+    "Signed clinician review of backend/app/safety/screener.py emergency red-flag rules."
+  ],
+  "tests": {
+    "venv_core_and_remediation": {
+      "tests": 42,
+      "passed": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "venv_nlp_v4_0_c_models": {
+      "passed": 7,
+      "total": 7
+    },
+    "venv_v4_0_e_legacy_freeze_compat": {
+      "passed": 6,
+      "total": 7,
+      "note": "1 intentional SHA256 mismatch in test_frozen_release_supplement_and_protocol_present_and_untouched because V4.0-E-R intentionally remediated live workspace files; preserved V4.0-D snapshot verifies 20/20."
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "phase": "SYMPAKIN_V4_0_E_R",
+  "candidate": "SYMPAKIN_NLP_V4_0_E_R_DEV",
+  "evaluated_utc": "2026-12-25T10:21:50.119534+00:00",
+  "gates_total": 34,
+  "gates_passed": 32,
+  "gates_failed": 0,
+  "gates_blocked": 2,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "Frozen V2 medical dataset snapshot intact",
+      "status": "PASS",
+      "evidence": "67/67"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "Frozen V4.0-A NLP dataset snapshot intact",
+      "status": "PASS",
+      "evidence": "117/117"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "Frozen V4.0-C models & indexes intact",
+      "status": "PASS",
+      "evidence": "4/4 models + 2/2 indexes SHA256 verified"
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "Frozen V4.0-D snapshot preserved reproducibly",
+      "status": "PASS",
+      "evidence": "20/20 files exact SHA256 match"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "Evaluation exposure boundaries strictly honored",
+      "status": "PASS",
+      "evidence": "Zero re-tuning or fresh pass on retired V4.0-E evaluation splits"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "P0 comma negation scope leakage repaired",
+      "status": "PASS",
+      "evidence": "Context challenge 18/18; pipeline 5/5"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "All 5 prior incorrect commit cases fixed",
+      "status": "PASS",
+      "evidence": "dev_sim_07,15,23,31,39 E_53=PRESENT verified under isolated & Policy C runs"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "Coordinated negative lists preserved accurately",
+      "status": "PASS",
+      "evidence": "'No fever, cough, or headache.' -> E_91=ABSENT, E_201=ABSENT, E_53=ABSENT"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "Aho-Corasick punctuation boundary cross-merge fixed",
+      "status": "PASS",
+      "evidence": "trie_matcher.py resets automaton across [,.;!?()[]\\n]"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "Mandatory Confirmation-First (Policy C) default enforced",
+      "status": "PASS",
+      "evidence": "0/120 unconfirmed Bayesian updates prior to user confirmation"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "Pending proposal lifecycle & metadata complete",
+      "status": "PASS",
+      "evidence": "AWAITING_CONFIRMATION/CONFIRMED/REJECTED/CORRECTED/EXPIRED/SUPERSEDED + GET /proposals"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "Batch CONFIRM_ALL / REJECT_ALL / CORRECT / REJECT atomic",
+      "status": "PASS",
+      "evidence": "Single SQLite WAL BEGIN IMMEDIATE tx + 422 stale/invalid rollback"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Emergency safety screens immediately before confirmation",
+      "status": "PASS",
+      "evidence": "ESCALATION_REQUIRED triggered pre-confirmation on start-nl and answer-nl"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Hybrid NER symptom regression eliminated on validation split",
+      "status": "PASS",
+      "evidence": "890 val docs: Micro F1=0.6153, SYMPTOM F1=0.5754 (BiomedBERT=0.5754)"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Experiencer & temporality contrastive boundaries repaired",
+      "status": "PASS",
+      "evidence": "yesterday-not-now, previously-denied-now-present, mother-vs-I all pass"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Dev canonical retrieval & ambiguity improved cleanly",
+      "status": "PASS",
+      "evidence": "Val Top1 0.332->0.342, MRR 0.407->0.4126, Ambig 0.57->0.76"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "Statistical reporting erratum reconciled offline",
+      "status": "PASS",
+      "evidence": "V4.0-D micro CI [0.5491, 0.5816] vs doc CI [0.4757, 0.5151]"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "Complete recursive process-tree memory measured",
+      "status": "PASS",
+      "evidence": "Backend=652.27MB + Shim=5.53MB + CUDA Child=1583.22MB = 2241.02MB"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Worker startup & tree shutdown hardened",
+      "status": "PASS",
+      "evidence": "startup_timeout_s=240s + psutil recursive child tree cleanup"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "Offline E2E socket independence verified",
+      "status": "PASS",
+      "evidence": "outbound_attempts=0"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "License profile separation strictly enforced",
+      "status": "PASS",
+      "evidence": "unrestricted blocks research NER/encoder/vectors"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "Confirmation burden quantified honestly",
+      "status": "PASS",
+      "evidence": "mean 1.0 grouped CONFIRM_ALL vs 2.38 items/session"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "Independent human-annotated patient-language gold cohort completed",
+      "status": "BLOCKED",
+      "evidence": "0/750 human-reviewed; external human annotation required"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "Double-blind annotation package & kappa tooling ready",
+      "status": "PASS",
+      "evidence": "blind_sheet_reviewer_a/b.csv exported + compute_inter_annotator_agreement verified"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Clinical red-flag rule review status preserved honestly",
+      "status": "PASS",
+      "evidence": "REQUIRES_CLINICIAN_REVIEW preserved; zero fabricated clinician approval"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "Dual-environment concurrency & latency verified",
+      "status": "PASS",
+      "evidence": "10-conc QPS=5.02 p95=1964.73ms; 20-conc QPS=6.02"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "V4.0-E-R core & remediation pytest suite passed",
+      "status": "PASS",
+      "evidence": "42/42 passed in .venv"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "V4.0-C transformer pytest suite passed in .venv_nlp",
+      "status": "PASS",
+      "evidence": "7/7 passed in .venv_nlp"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Separate versioned release manifest frozen",
+      "status": "PASS",
+      "evidence": "SYMPAKIN_NLP_V4_0_E_R_DEV SHA256s recorded"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "Zero unauthorized Git mutations or external API calls",
+      "status": "PASS",
+      "evidence": "100% local offline execution"
+    },
+    {
+      "gate_id": "GATE_31",
+      "title": "Fresh unexposed evaluation protocol frozen",
+      "status": "PASS",
+      "evidence": "SYMPAKIN_FRESH_PATIENT_LANGUAGE_GOLD_PROTOCOL_V1"
+    },
+    {
+      "gate_id": "GATE_32",
+      "title": "V4.0-E prediction artifacts untouched",
+      "status": "PASS",
+      "evidence": "ner_evaluation_predictions.jsonl reused read-only"
+    },
+    {
+      "gate_id": "GATE_33",
+      "title": "Independent requalification on untouched human patient dialogue",
+      "status": "BLOCKED",
+      "evidence": "Externally blocked pending >=100 conv / >=500 turns human gold cohort"
+    },
+    {
+      "gate_id": "GATE_34",
+      "title": "V4.1 handoff & scope boundaries documented",
+      "status": "PASS",
+      "evidence": "V4_1_CONVERSATIONAL_INTELLIGENCE_HANDOFF.md prepared cleanly"
+    }
+  ]
+}

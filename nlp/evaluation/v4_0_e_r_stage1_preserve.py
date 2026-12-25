@@ -113,7 +113,7 @@ def run_stage1_preserve() -> dict[str, Any]:
     # 6. Verify V4.0-E preserved prediction & metrics artifacts
     v4e_preds = [
         "artifacts/nlp_v4_0_e/predictions/ner_evaluation_predictions.jsonl",
-        "artifacts/nlp_v4_0_e/metrics/stage_a_core_evaluation.json",
+        "artifacts/nlp_v4_0_e/metrics/v4_0_e_frozen_eval_results.json",
         "documentation/v4_0_e/FINAL_NLP_STATUS_V4_0_E.json",
         "documentation/v4_0_e/NLP_ACCEPTANCE_GATES_V4_0_E.json",
         "documentation/v4_0_e/INCORRECT_EVIDENCE_COMMIT_REGISTER.csv",

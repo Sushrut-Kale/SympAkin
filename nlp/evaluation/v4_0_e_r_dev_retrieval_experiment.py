@@ -20,6 +20,7 @@ from nlp.worker.worker_client import LocalNLPWorkerClient
 
 
 def run_dev_retrieval_benchmark(label: str) -> dict[str, Any]:
+    worker = LocalNLPWorkerClient(license_profile="research_only", auto_spawn=True)
     cfg = load_nlp_config()
     lex = get_terminology_index(cfg)
     ret = MultiChannelConceptRetriever(
@@ -28,7 +29,6 @@ def run_dev_retrieval_benchmark(label: str) -> dict[str, Any]:
         allow_research=True,
         load_dense_vectors=True,
     )
-    worker = LocalNLPWorkerClient(license_profile="research_only", auto_spawn=True)
     try:
         val_pos: list[dict[str, Any]] = []
         val_hn: list[dict[str, Any]] = []

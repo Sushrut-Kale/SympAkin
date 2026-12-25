@@ -24,6 +24,16 @@ SAFE_ABBR_EXPANSIONS: dict[str, str] = {
     "uti": "urinary tract infection",
     "gerd": "gastroesophageal reflux disease",
     "hr": "heart rate",
+    "htn": "hypertension",
+    "dm": "diabetes mellitus",
+    "uri": "upper respiratory infection",
+    "n/v": "nausea and vomiting",
+    "copd": "chronic obstructive pulmonary disease",
+    "mi": "myocardial infarction",
+    "dvt": "deep vein thrombosis",
+    "pe": "pulmonary embolism",
+    "abd": "abdominal",
+    "palp": "palpitations",
 }
 
 ROOT = Path("S:/SympAkin")
@@ -96,9 +106,11 @@ class MultiChannelConceptRetriever:
             raw_v = np.load(self.index_dir / "vectors.npz")["vectors"]
             self.vectors = raw_v[: len(self.concepts)].astype(np.float32)
 
-        # Build fast O(1) exact maps + inverted BM25 + stem maps
+        # Build fast O(1) exact maps + normalized stem maps + inverted BM25 + stem maps
         self.exact_surface: dict[str, list[int]] = defaultdict(list)
         self.exact_canonical: dict[str, list[int]] = defaultdict(list)
+        self.norm_surface: dict[str, list[int]] = defaultdict(list)
+        self.norm_canonical: dict[str, list[int]] = defaultdict(list)
         self.inv_tokens: dict[str, list[int]] = defaultdict(list)
         self.inv_stems: dict[str, list[int]] = defaultdict(list)
         self.doc_tokens: list[list[str]] = []
@@ -110,6 +122,12 @@ class MultiChannelConceptRetriever:
             can = c["canonical_name"].strip().lower()
             self.exact_surface[surf].append(i)
             self.exact_canonical[can].append(i)
+            ns_key = " ".join(_stem_token(t) for t in _tokenize(surf))
+            nc_key = " ".join(_stem_token(t) for t in _tokenize(can))
+            if ns_key:
+                self.norm_surface[ns_key].append(i)
+            if nc_key:
+                self.norm_canonical[nc_key].append(i)
             toks = list(dict.fromkeys(_tokenize(surf) + _tokenize(can)))
             self.doc_tokens.append(toks)
             self.doc_len.append(max(1, len(toks)))
@@ -173,7 +191,7 @@ class MultiChannelConceptRetriever:
                 )
             return cand_by_cid[cid]
 
-        # Channel 1 & 2: Exact canonical / surface alias / expanded abbreviation lookup
+        # Channel 1 & 2: Exact canonical / surface alias / normalized-stem / expanded abbreviation lookup
         for v_i, var in enumerate(variants):
             for idx in self.exact_canonical.get(var, []):
                 mc = _ensure(idx)
@@ -187,6 +205,18 @@ class MultiChannelConceptRetriever:
                 mc.abbreviation_hit = mc.abbreviation_hit or (abbr_hit and v_i > 0)
                 mc.channels.add("exact_alias" if v_i == 0 else "abbreviation_exact")
                 mc.channel_ranks.setdefault("exact", 1)
+            stem_var = " ".join(_stem_token(t) for t in _tokenize(var))
+            if stem_var:
+                for idx in self.norm_canonical.get(stem_var, [])[:12]:
+                    mc = _ensure(idx)
+                    mc.exact_alias = True
+                    mc.channels.add("normalized_stem_canonical")
+                    mc.channel_ranks.setdefault("exact", 2)
+                for idx in self.norm_surface.get(stem_var, [])[:12]:
+                    mc = _ensure(idx)
+                    mc.exact_alias = True
+                    mc.channels.add("normalized_stem_alias")
+                    mc.channel_ranks.setdefault("exact", 2)
 
         # Channel 3: V4.0-B Curated Trie & Ontology crosswalk hits
         for _, _, rec in self.lex_index.search_text(q_low, include_research_only=self.allow_research):

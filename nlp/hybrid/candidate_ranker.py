@@ -19,7 +19,7 @@ ANATOMICAL_GROUPS: dict[str, str] = {
     "back": "BACK", "neck": "NECK", "throat": "THROAT", "urin": "URINARY", "bladder": "URINARY",
 }
 
-# Extended 10-pair clinical confusion safeguards required in Section 14
+# Extended clinical confusion & directional antonym safeguards (Section 14 + V4.0-E-R)
 EXTENDED_HARD_NEGATIVE_PAIRS: tuple[tuple[set[str], set[str], str], ...] = (
     ({"dizziness", "dizzy", "lightheadedness"}, {"vertigo", "spinning"}, "Do you feel as though you or your surroundings are spinning (vertigo), or lightheaded/unsteady (dizziness)?"),
     ({"nausea", "queasy", "sick to stomach"}, {"vomiting", "throwing up", "emesis"}, "Are you feeling nauseous only, or have you actually vomited?"),
@@ -30,6 +30,19 @@ EXTENDED_HARD_NEGATIVE_PAIRS: tuple[tuple[set[str], set[str], str], ...] = (
     ({"joint pain", "arthralgia"}, {"muscle pain", "myalgia"}, "Is the pain inside your joints, or in your muscles?"),
     ({"loss of appetite", "anorexia"}, {"weight loss"}, "Are you experiencing reduced appetite, unintentional weight loss, or both?"),
     ({"fever", "pyrexia", "high temperature"}, {"feeling hot", "flushing", "warmth"}, "Have you measured an elevated fever on a thermometer, or do you only feel warm?"),
+    ({"diarrhea", "loose stools"}, {"constipation", "hard stools"}, "Are you having loose/watery stools (diarrhea), or difficulty passing stools (constipation)?"),
+    ({"weight loss", "losing weight"}, {"weight gain", "gaining weight"}, "Are you experiencing unintentional weight loss or weight gain?"),
+    ({"hypertension", "high blood pressure"}, {"hypotension", "low blood pressure"}, "Is your blood pressure elevated (hypertension) or abnormally low (hypotension)?"),
+    ({"tachycardia", "fast heart rate"}, {"bradycardia", "slow heart rate"}, "Is your heart rate unusually fast or unusually slow?"),
+    ({"coughing up blood", "hemoptysis"}, {"vomiting blood", "hematemesis"}, "Is the blood coming up when you cough, or when you vomit?"),
+)
+
+DIRECTIONAL_ANTONYM_PAIRS: tuple[tuple[str, str, str], ...] = (
+    ("hyper", "hypo", "Could you confirm whether the condition involves excess (hyper-) or deficiency (hypo-)?"),
+    ("high", "low", "Could you confirm whether the level is high or low?"),
+    ("increased", "decreased", "Could you clarify whether this symptom has increased or decreased?"),
+    ("dry", "productive", "Is your cough dry, or producing phlegm/mucus?"),
+    ("acute", "chronic", "Is this a sudden recent symptom (acute) or long-standing (chronic)?"),
 )
 
 
@@ -72,6 +85,13 @@ def _check_hard_negative_pair(query_low: str, cand_low: str) -> str | None:
         in_a_c = any(t in cand_low for t in group_a)
         if (in_a_q and in_b_c and not in_b_q) or (in_b_q and in_a_c and not in_a_q):
             return prompt
+    for a_tok, b_tok, prompt in DIRECTIONAL_ANTONYM_PAIRS:
+        has_aq = bool(re.search(rf"\b{a_tok}", query_low))
+        has_bq = bool(re.search(rf"\b{b_tok}", query_low))
+        has_ac = bool(re.search(rf"\b{a_tok}", cand_low))
+        has_bc = bool(re.search(rf"\b{b_tok}", cand_low))
+        if (has_aq and has_bc and not has_bq and not has_ac) or (has_bq and has_ac and not has_aq and not has_bc):
+            return prompt
     return None
 
 
@@ -107,43 +127,47 @@ def rank_candidates(
         if anat_mismatch:
             any_anat_conflict = True
 
-        # Entity type & curated reliability weights (fit transparently on development logic)
+        # Entity type & curated reliability weights (dev-tuned V4.0-E-R ranking improvements)
         type_match = 1.0 if (expected_entity_type and c.entity_type == expected_entity_type) else 0.0
-        # Curated ontologies (symptom_ontology / hpo / ddxplus) outrank noisy generic CHV entries on ties
         src_low = c.source_dataset_id.lower()
         if any(k in src_low for k in ("curated", "ddxplus", "symptom_ontology", "hpo")):
             source_rel = 1.0
         elif "mondo" in src_low or "mesh" in src_low:
-            source_rel = 0.75
+            source_rel = 0.72
         else:
-            source_rel = 0.40  # CHV secondary lay terms
+            source_rel = 0.30  # CHV secondary lay terms
+
+        q_toks = set(re.findall(r"[a-z0-9]+", q_low))
+        c_toks = set(re.findall(r"[a-z0-9]+", c.canonical_name.lower()))
+        tok_jacc = (len(q_toks & c_toks) / max(1, len(q_toks | c_toks))) if (q_toks and c_toks) else 0.0
 
         rrf = sum(1.0 / (25.0 + rk) for rk in c.channel_ranks.values())
         if has_dense:
-            # Fine-tuned BGE semantic encoder leads on unseen synonymy; exact & curated ontology break ties
             raw_score = (
                 (0.55 if c.exact_canonical else 0.0)
                 + (0.48 if c.exact_alias else 0.0)
-                + (0.28 if c.abbreviation_hit else 0.0)
-                + 0.64 * c.dense_cosine
-                + 0.12 * c.bm25_score
-                + 0.08 * c.fuzz_score
+                + (0.30 if c.abbreviation_hit else 0.0)
+                + 0.68 * c.dense_cosine
+                + 0.14 * c.bm25_score
+                + 0.10 * c.fuzz_score
+                + 0.12 * tok_jacc
                 + 0.04 * c.char_jaccard
-                + 0.10 * min(1.0, rrf * 8.0)
-                + 0.05 * type_match
-                + 0.06 * source_rel
+                + 0.12 * min(1.0, rrf * 8.0)
+                + 0.10 * type_match
+                + 0.08 * source_rel
             )
         else:
             raw_score = (
                 (0.55 if c.exact_canonical else 0.0)
                 + (0.48 if c.exact_alias else 0.0)
-                + (0.30 if c.abbreviation_hit else 0.0)
+                + (0.32 if c.abbreviation_hit else 0.0)
                 + 0.44 * c.bm25_score
                 + 0.26 * c.fuzz_score
+                + 0.14 * tok_jacc
                 + 0.10 * c.char_jaccard
                 + 0.14 * min(1.0, rrf * 8.0)
-                + 0.06 * type_match
-                + 0.08 * source_rel
+                + 0.10 * type_match
+                + 0.09 * source_rel
             )
 
         # Penalize cross-laterality, cross-anatomy, and hard-negative mismatches regardless of high cosine!
@@ -196,9 +220,15 @@ def rank_candidates(
     UNDERSPECIFIED_CLINICAL_TERMS = frozenset({
         "pain", "ache", "pressure", "spot", "spots", "discharge", "swelling", "lump",
         "bleeding", "spasm", "cramps", "numbness", "tingling", "weakness", "rash", "ms",
+        "cold", "attack", "fit", "block", "shock", "strain", "burn", "tear", "stone", "mass",
     })
     exact_distinct_names = {
         c["canonical_name"].strip().lower()
+        for c in scored
+        if c["features"]["exact_canonical"] or c["features"]["exact_alias"]
+    }
+    exact_distinct_cids = {
+        c["concept_id"]
         for c in scored
         if c["features"]["exact_canonical"] or c["features"]["exact_alias"]
     }
@@ -223,13 +253,13 @@ def rank_candidates(
                 alt_names.append(c["canonical_name"])
         clar_prompt = f"Could you specify more precisely what you mean by '{query}' ({' vs '.join(alt_names[:3])})?"
     elif top1 and not is_exact and (
-        top1["hybrid_score"] < 0.50
-        or (has_dense and top1["features"]["dense_cosine"] < 0.56)
+        top1["hybrid_score"] < 0.56
+        or (has_dense and top1["features"]["dense_cosine"] < 0.58)
     ):
         clar_needed = True
         clar_reason = "LOW_RANKING_CONFIDENCE"
         clar_prompt = f"Could you describe '{query}' in more detail (where it is and what it feels like)?"
-    elif top1 and not is_exact and len(scored) > 1 and margin < 0.05:
+    elif top1 and not is_exact and len(scored) > 1 and margin < 0.055:
         # Narrow margin between distinct canonical symptoms requires neutral clarification
         if top1["canonical_name"].strip().lower() != scored[1]["canonical_name"].strip().lower():
             clar_needed = True

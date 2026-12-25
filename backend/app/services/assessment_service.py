@@ -461,6 +461,7 @@ class AssessmentService:
         sess = self.sessions.get_session(session_id, session_token)
         payload = sess["payload"]
         probs = apply_temperature_scaling_log_probs(np.asarray(payload["log_posterior"], dtype=np.float64), self.temperature)
+        active_props = [p for p in (payload.get("pending_proposals") or []) if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
         return {
             "session_id": session_id,
             "state": AssessmentState(sess["state"]),
@@ -469,6 +470,8 @@ class AssessmentService:
             "dataset_version": sess["dataset_version"],
             "questions_asked": int(payload["questions_asked"]),
             "observed_evidence_count": len(payload["observed_answers"]),
+            "pending_proposals_count": len(active_props),
+            "confirmation_policy": payload.get("confirmation_policy", "POLICY_C_CONFIRMATION_FIRST"),
             "shannon_entropy_bits": round(shannon_entropy_bits(probs), 4),
             "safety_screen": payload["safety_screen"],
             "created_at": sess["created_at"],
@@ -583,6 +586,131 @@ class AssessmentService:
                     f"Invalid value '{value}' for {dtype}-type evidence '{eid}'. Permitted values: {poss}"
                 )
 
+    def _build_proposals_from_nlp(
+        self,
+        session_id: str,
+        session_revision: int,
+        nlp_out: dict[str, Any],
+        active_question: dict[str, Any] | None = None,
+        proposal_ttl_seconds: int = 900,
+    ) -> list[dict[str, Any]]:
+        """Convert validated NLP extractions into structured AWAITING_CONFIRMATION proposals (Policy C)."""
+        from datetime import datetime, timedelta, timezone
+        now_dt = datetime.now(timezone.utc)
+        now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        exp_iso = (now_dt + timedelta(seconds=proposal_ttl_seconds)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        routing_by_eid: dict[str, dict[str, Any]] = {}
+        for rt in nlp_out.get("decision_routing") or []:
+            eid = rt.get("backend_evidence_id")
+            if eid and eid not in routing_by_eid:
+                routing_by_eid[eid] = rt
+
+        entities_by_eid: dict[str, dict[str, Any]] = {}
+        for ent in nlp_out.get("extracted_entities") or []:
+            eid = ent.get("backend_evidence_id")
+            if eid and eid not in entities_by_eid:
+                entities_by_eid[eid] = ent
+
+        proposals: list[dict[str, Any]] = []
+        seen_eids: set[str] = set()
+        idx = 0
+
+        ans_p = nlp_out.get("answer_parse") or {}
+        if active_question and ans_p.get("presence_status") in ("PRESENT", "ABSENT"):
+            peid = str(active_question["evidence_id"])
+            pst = str(ans_p["presence_status"]).upper()
+            val = ans_p.get("value")
+            self._validate_ddxplus_observation(peid, pst, val)
+            idx += 1
+            seen_eids.add(peid)
+            proposals.append({
+                "proposal_id": f"prop_r{session_revision}_{peid}_{idx}",
+                "session_id": session_id,
+                "session_revision": session_revision,
+                "canonical_concept_id": peid,
+                "evidence_id": peid,
+                "original_span": {"text": ans_p.get("notes") or active_question.get("question_text", ""), "start": 0, "end": 0},
+                "proposed_assertion": pst,
+                "proposed_value": val,
+                "clinical_attributes": {"from_active_question": True, "is_correction": bool(ans_p.get("is_correction", False))},
+                "confidence": {"dialogue": float(ans_p.get("dialogue_confidence", 0.90)), "overall": float(ans_p.get("dialogue_confidence", 0.90))},
+                "mapping_confidence": 1.0,
+                "model_version": nlp_out.get("model_versions", {}),
+                "provenance": {"source_dataset": "active_question_nl_answer", "extraction_method": "hybrid_answer_parser", "license_tier": nlp_out.get("license_profile", "unrestricted")},
+                "ambiguity_status": "CLARIFICATION_REQUIRED" if ans_p.get("is_ambiguous") else "NONE",
+                "validation_status": "VALIDATED_PENDING_CONFIRMATION",
+                "status": "AWAITING_CONFIRMATION",
+                "created_at": now_iso,
+                "expires_at": exp_iso,
+            })
+
+        for upd in nlp_out.get("accepted_evidence") or []:
+            eid = str(upd["evidence_id"]).strip()
+            pst = str(upd["presence_status"]).upper()
+            val = upd.get("value")
+            self._validate_ddxplus_observation(eid, pst, val)
+            if eid in seen_eids:
+                continue
+            seen_eids.add(eid)
+            idx += 1
+            rt = routing_by_eid.get(eid, {})
+            ent = entities_by_eid.get(eid, {})
+            confs = rt.get("confidences") or {}
+            proposals.append({
+                "proposal_id": f"prop_r{session_revision}_{eid}_{idx}",
+                "session_id": session_id,
+                "session_revision": session_revision,
+                "canonical_concept_id": ent.get("canonical_id") or eid,
+                "evidence_id": eid,
+                "original_span": {"text": upd.get("source_observation") or ent.get("mention_text", ""), "start": ent.get("start"), "end": ent.get("end")},
+                "proposed_assertion": pst,
+                "proposed_value": val,
+                "clinical_attributes": {
+                    **(ent.get("attributes") or {}),
+                    "temporality": ent.get("temporality", "CURRENT"),
+                    "experiencer": ent.get("experiencer", "PATIENT"),
+                },
+                "confidence": confs or {"overall": float(ent.get("heuristic_confidence", 0.75))},
+                "mapping_confidence": float(confs.get("evidence_mapping", 0.95)),
+                "model_version": nlp_out.get("model_versions", {}),
+                "provenance": {
+                    "source_dataset": ent.get("source_dataset", "curated_rule"),
+                    "extraction_method": ent.get("extraction_method", "hybrid_nlp"),
+                    "license_tier": upd.get("license_tier", nlp_out.get("license_profile", "unrestricted")),
+                },
+                "ambiguity_status": "CLARIFICATION_REQUIRED" if ent.get("clarification_required") else "NONE",
+                "validation_status": "VALIDATED_PENDING_CONFIRMATION",
+                "status": "AWAITING_CONFIRMATION",
+                "created_at": now_iso,
+                "expires_at": exp_iso,
+            })
+
+        return proposals
+
+    def _expire_stale_proposals(self, proposals: list[dict[str, Any]]) -> None:
+        from datetime import datetime, timezone
+        now_s = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for p in proposals:
+            if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED") and p.get("expires_at", "") < now_s:
+                p["status"] = "EXPIRED"
+
+    def get_pending_proposals(self, session_id: str, session_token: str) -> dict[str, Any]:
+        sess = self.sessions.get_session(session_id, session_token)
+        payload = sess["payload"]
+        props = list(payload.get("pending_proposals") or [])
+        self._expire_stale_proposals(props)
+        active = [p for p in props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
+        return {
+            "session_id": session_id,
+            "revision": sess["revision"],
+            "confirmation_policy": payload.get("confirmation_policy", "POLICY_C_CONFIRMATION_FIRST"),
+            "active_pending_count": len(active),
+            "pending_proposals": active,
+            "all_proposals": props,
+            "proposal_audit_log": list(payload.get("proposal_audit_log") or []),
+        }
+
     def start_assessment_nl(
         self,
         age: float | None,
@@ -590,13 +718,17 @@ class AssessmentService:
         chief_complaint_text: str,
         max_questions: int | None = None,
         include_kg_context: bool = True,
+        confirmation_mode: str = "confirm_first",
     ) -> dict[str, Any]:
         try:
             self.safety.verify_available()
         except SafetySubsystemError as exc:
             raise SafetySubsystemUnavailableError(str(exc)) from exc
 
+        import secrets
+        sid = "sess_" + secrets.token_urlsafe(16)
         nlp_out = self.nlp_pipeline.analyze(chief_complaint_text)
+        proposed_safety_map: dict[str, dict[str, Any]] = {}
         observed_answers: dict[str, dict[str, Any]] = {}
         mapped_initial: list[dict[str, Any]] = []
 
@@ -605,12 +737,20 @@ class AssessmentService:
             pst = upd["presence_status"]
             val = upd.get("value")
             self._validate_ddxplus_observation(eid, pst, val)
-            observed_answers[eid] = {"presence_status": pst, "value": val}
-            mapped_initial.append({"evidence_id": eid, "presence_status": pst, "value": val, "source": "hybrid_nlp"})
+            proposed_safety_map[eid] = {"presence_status": pst, "value": val}
 
-        # Fallback to terminology resolver if zero accepted_evidence and high-confidence lexical match exists
-        top_conf = 1.0 if observed_answers else 0.0
-        if not observed_answers and not nlp_out.get("clarification_requests"):
+        proposals = self._build_proposals_from_nlp(sid, 1, nlp_out, active_question=None)
+        policy_label = "POLICY_C_CONFIRMATION_FIRST" if confirmation_mode == "confirm_first" else "POLICY_A_AUTO_COMMIT_LEGACY"
+
+        if confirmation_mode == "auto_commit_legacy":
+            observed_answers = dict(proposed_safety_map)
+            for eid, info in observed_answers.items():
+                mapped_initial.append({"evidence_id": eid, "presence_status": info["presence_status"], "value": info.get("value"), "source": "hybrid_nlp"})
+            for p in proposals:
+                p["status"] = "CONFIRMED"
+
+        top_conf = 1.0 if proposed_safety_map else 0.0
+        if confirmation_mode == "auto_commit_legacy" and not observed_answers and not nlp_out.get("clarification_requests"):
             matches = self.terminology.resolve_ddxplus_evidence(chief_complaint_text, top_k=3)
             if matches and float(matches[0]["confidence"]) >= 0.65:
                 top_conf = float(matches[0]["confidence"])
@@ -621,12 +761,14 @@ class AssessmentService:
         probs = apply_temperature_scaling_log_probs(lp, self.temperature)
         entropy_bits = shannon_entropy_bits(probs)
 
+        # Independent safety screen inspects raw complaint text AND unconfirmed proposed red-flag evidence immediately!
+        safety_observed = observed_answers if confirmation_mode == "auto_commit_legacy" else proposed_safety_map
         try:
             safety_res = self.safety.screen(
                 free_text_inputs=[chief_complaint_text],
-                observed_answers=observed_answers,
+                observed_answers=safety_observed,
                 posterior_probs=probs,
-                mapped_initial_confidence=top_conf,
+                mapped_initial_confidence=top_conf if confirmation_mode == "auto_commit_legacy" else 1.0,
             )
         except SafetySubsystemError as exc:
             raise SafetySubsystemUnavailableError(str(exc)) from exc
@@ -665,6 +807,7 @@ class AssessmentService:
         self._assert_transition(AssessmentState.SAFETY_SCREENING, target_state)
 
         pending_clars = list(nlp_out.get("clarification_requests") or [])
+        active_proposals = [p for p in proposals if p.get("status") == "AWAITING_CONFIRMATION"]
         payload = {
             "age": age,
             "sex": sex,
@@ -672,8 +815,11 @@ class AssessmentService:
             "free_texts": [chief_complaint_text],
             "include_kg_context": include_kg_context,
             "max_questions": max_q,
+            "confirmation_policy": policy_label,
             "mapped_initial_evidence": mapped_initial,
             "observed_answers": observed_answers,
+            "pending_proposals": proposals,
+            "proposal_audit_log": [],
             "log_posterior": lp.tolist(),
             "questions_asked": 0,
             "pending_question": next_q,
@@ -690,6 +836,7 @@ class AssessmentService:
             dataset_version=self.manifest["training_dataset_version"],
             state=target_state.value,
             payload=payload,
+            session_id_override=sid,
         )
         return {
             "session_id": sid,
@@ -698,6 +845,10 @@ class AssessmentService:
             "revision": meta["revision"],
             "model_version": f"{self.manifest['model_id']}:{self.manifest['model_version']}",
             "dataset_version": self.manifest["training_dataset_version"],
+            "confirmation_policy": policy_label,
+            "confirmation_required": bool(active_proposals),
+            "pending_proposals": active_proposals,
+            "proposed_evidence": active_proposals,
             "mapped_initial_evidence": mapped_initial,
             "safety_screen": asdict(safety_res),
             "next_question": next_q,
@@ -720,6 +871,9 @@ class AssessmentService:
         req_hash: str,
         idempotency_key: str | None,
         extra_response: dict[str, Any] | None = None,
+        updated_proposals: list[dict[str, Any]] | None = None,
+        audit_entries: list[dict[str, Any]] | None = None,
+        safety_observed_extra: dict[str, dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Validate ALL observations upfront & commit entire state update in ONE atomic SQLite write."""
         cur_state = AssessmentState(sess["state"])
@@ -734,6 +888,13 @@ class AssessmentService:
         for eid, pst, val, _ in updates:
             observed[eid] = {"presence_status": pst, "value": val}
 
+        if updated_proposals is not None:
+            payload["pending_proposals"] = updated_proposals
+        if audit_entries:
+            alog = list(payload.get("proposal_audit_log") or [])
+            alog.extend(audit_entries)
+            payload["proposal_audit_log"] = alog
+
         if free_text_note:
             payload["free_texts"].append(free_text_note)
 
@@ -743,10 +904,11 @@ class AssessmentService:
         entropy_bits = shannon_entropy_bits(probs)
         q_asked = int(payload["questions_asked"]) + increment_q
 
+        safety_observed = {**(safety_observed_extra or {}), **observed}
         try:
             safety_res = self.safety.screen(
                 free_text_inputs=payload["free_texts"],
-                observed_answers=observed,
+                observed_answers=safety_observed,
                 posterior_probs=probs,
                 mapped_initial_confidence=1.0,
                 min_likelihood_ratio_support=float(np.max(lp)),
@@ -830,10 +992,11 @@ class AssessmentService:
         preview_only: bool = False,
         expected_revision: int | None = None,
         idempotency_key: str | None = None,
+        confirmation_mode: str = "confirm_first",
     ) -> dict[str, Any]:
         sess = self.sessions.get_session(session_id, session_token)
         req_hash = hashlib.sha256(
-            json.dumps({"user_text": user_text, "preview_only": bool(preview_only)}, sort_keys=True).encode("utf-8")
+            json.dumps({"user_text": user_text, "preview_only": bool(preview_only), "confirmation_mode": confirmation_mode}, sort_keys=True).encode("utf-8")
         ).hexdigest()
         if idempotency_key and not preview_only:
             cached = self.sessions.check_idempotency(session_id, idempotency_key, request_hash=req_hash)
@@ -872,24 +1035,75 @@ class AssessmentService:
                 "session_id": session_id,
                 "preview_only": True,
                 "revision": sess["revision"],
+                "confirmation_policy": "POLICY_C_CONFIRMATION_FIRST" if confirmation_mode == "confirm_first" else "POLICY_A_AUTO_COMMIT_LEGACY",
                 "proposed_updates": [{"evidence_id": e, "presence_status": s, "value": v, "is_correction": c} for e, s, v, c in proposed],
                 "nlp_preview": nlp_out,
             }
 
-        inc_q = 1 if (pending_q and any(e == pending_q["evidence_id"] for e, _, _, _ in proposed)) else 0
         new_clars = list(nlp_out.get("clarification_requests") or [])
+        next_rev = sess["revision"] + 1
+        existing_props = json.loads(json.dumps(payload.get("pending_proposals") or []))
+        self._expire_stale_proposals(existing_props)
+
+        new_proposals = self._build_proposals_from_nlp(session_id, next_rev, nlp_out, active_question=pending_q)
+        new_eids = {p["evidence_id"] for p in new_proposals}
+        # Supersede prior unconfirmed proposals targeting the same evidence_id cleanly
+        for ep in existing_props:
+            if ep.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED") and ep.get("evidence_id") in new_eids:
+                ep["status"] = "SUPERSEDED"
+
+        if confirmation_mode == "auto_commit_legacy":
+            for p in new_proposals:
+                p["status"] = "CONFIRMED"
+            existing_props.extend(new_proposals)
+            inc_q = 1 if (pending_q and any(e == pending_q["evidence_id"] for e, _, _, _ in proposed)) else 0
+            return self._apply_atomic_nl_updates(
+                session_id=session_id,
+                sess=sess,
+                updates=proposed,
+                free_text_note=user_text,
+                new_clarifications=new_clars,
+                asked_clar_keys_add=[f"{c['reason']}:{c['trigger_text'].lower()}" for c in new_clars],
+                clear_clar_id=None,
+                increment_q=inc_q,
+                req_hash=req_hash,
+                idempotency_key=idempotency_key,
+                updated_proposals=existing_props,
+                extra_response={
+                    "nlp_preview": nlp_out,
+                    "committed_count": len(proposed),
+                    "confirmation_policy": "POLICY_A_AUTO_COMMIT_LEGACY",
+                    "confirmation_required": False,
+                    "pending_proposals": [],
+                    "proposed_evidence": [],
+                },
+            )
+
+        # Policy C (Confirmation-First DEFAULT): Stage proposals atomically, run SafetyScreener, ZERO Bayesian state mutation!
+        existing_props.extend(new_proposals)
+        active_props = [p for p in existing_props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
+        proposed_safety_map = {e: {"presence_status": s, "value": v} for e, s, v, _ in proposed}
         return self._apply_atomic_nl_updates(
             session_id=session_id,
             sess=sess,
-            updates=proposed,
+            updates=[],
             free_text_note=user_text,
             new_clarifications=new_clars,
             asked_clar_keys_add=[f"{c['reason']}:{c['trigger_text'].lower()}" for c in new_clars],
             clear_clar_id=None,
-            increment_q=inc_q,
+            increment_q=0,
             req_hash=req_hash,
             idempotency_key=idempotency_key,
-            extra_response={"nlp_preview": nlp_out, "committed_count": len(proposed)},
+            updated_proposals=existing_props,
+            safety_observed_extra=proposed_safety_map,
+            extra_response={
+                "nlp_preview": nlp_out,
+                "committed_count": 0,
+                "confirmation_policy": "POLICY_C_CONFIRMATION_FIRST",
+                "confirmation_required": bool(active_props),
+                "pending_proposals": active_props,
+                "proposed_evidence": new_proposals,
+            },
         )
 
     def clarify_observation(
@@ -957,11 +1171,14 @@ class AssessmentService:
         session_id: str,
         session_token: str,
         items: list[dict[str, Any]],
+        batch_action: str = "PROCESS_ITEMS",
         expected_revision: int | None = None,
         idempotency_key: str | None = None,
     ) -> dict[str, Any]:
         sess = self.sessions.get_session(session_id, session_token)
-        req_hash = hashlib.sha256(json.dumps(items, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+        req_hash = hashlib.sha256(
+            json.dumps({"items": items, "batch_action": batch_action}, sort_keys=True, default=str).encode("utf-8")
+        ).hexdigest()
         if idempotency_key:
             cached = self.sessions.check_idempotency(session_id, idempotency_key, request_hash=req_hash)
             if cached is not None:
@@ -974,10 +1191,95 @@ class AssessmentService:
             from backend.app.core.exceptions import OptimisticConcurrencyError
             raise OptimisticConcurrencyError(expected_revision)
 
-        updates = [
-            (str(it["evidence_id"]).strip(), str(it["presence_status"]).upper(), it.get("value"), bool(it.get("is_correction", False)))
-            for it in items
-        ]
+        from datetime import datetime, timezone
+        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        payload = sess["payload"]
+        props = json.loads(json.dumps(payload.get("pending_proposals") or []))
+        self._expire_stale_proposals(props)
+        prop_by_id = {p["proposal_id"]: p for p in props}
+
+        updates: list[tuple[str, str, Any, bool]] = []
+        audit_entries: list[dict[str, Any]] = []
+        rejected_count = 0
+        corrected_count = 0
+
+        if batch_action == "CONFIRM_ALL":
+            if items:
+                raise ValidationInputError("CONFIRM_ALL batch_action cannot be combined with explicit items.")
+            for p in props:
+                if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED"):
+                    eid = str(p["evidence_id"]).strip()
+                    pst = str(p["proposed_assertion"]).upper()
+                    val = p.get("proposed_value")
+                    self._validate_ddxplus_observation(eid, pst, val)
+                    p["status"] = "CONFIRMED"
+                    updates.append((eid, pst, val, False))
+                    audit_entries.append({"proposal_id": p["proposal_id"], "evidence_id": eid, "action": "CONFIRM_ALL", "final_assertion": pst, "timestamp": now_iso})
+        elif batch_action == "REJECT_ALL":
+            if items:
+                raise ValidationInputError("REJECT_ALL batch_action cannot be combined with explicit items.")
+            for p in props:
+                if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED"):
+                    p["status"] = "REJECTED"
+                    rejected_count += 1
+                    audit_entries.append({"proposal_id": p["proposal_id"], "evidence_id": p["evidence_id"], "action": "REJECT_ALL", "timestamp": now_iso})
+        else:
+            if not items:
+                raise ValidationInputError("At least one item is required for PROCESS_ITEMS.")
+            for it in items:
+                act = str(it.get("action") or ("CORRECT" if it.get("is_correction") else "CONFIRM")).upper()
+                pid = it.get("proposal_id")
+                matched_p: dict[str, Any] | None = None
+                if pid:
+                    if pid not in prop_by_id:
+                        raise ValidationInputError(f"Unknown proposal_id '{pid}'.")
+                    matched_p = prop_by_id[pid]
+                    if matched_p.get("status") not in ("AWAITING_CONFIRMATION", "PROPOSED"):
+                        raise ValidationInputError(f"Proposal '{pid}' is no longer pending confirmation (status={matched_p.get('status')}).")
+                elif it.get("evidence_id"):
+                    eid_key = str(it["evidence_id"]).strip()
+                    for cand_p in reversed(props):
+                        if cand_p.get("evidence_id") == eid_key and cand_p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED"):
+                            matched_p = cand_p
+                            break
+
+                if act == "REJECT":
+                    if matched_p is not None:
+                        matched_p["status"] = "REJECTED"
+                        audit_entries.append({"proposal_id": matched_p["proposal_id"], "evidence_id": matched_p["evidence_id"], "action": "REJECT", "timestamp": now_iso})
+                    else:
+                        eid_raw = str(it.get("evidence_id") or "").strip()
+                        if not eid_raw:
+                            raise ValidationInputError("REJECT action requires proposal_id or evidence_id.")
+                        audit_entries.append({"proposal_id": None, "evidence_id": eid_raw, "action": "REJECT", "timestamp": now_iso})
+                    rejected_count += 1
+                    continue
+
+                eid_raw = str(it.get("evidence_id") or (matched_p["evidence_id"] if matched_p else "")).strip()
+                pst_raw = str(it.get("presence_status") or (matched_p["proposed_assertion"] if matched_p else "")).upper()
+                val_raw = it.get("value") if it.get("value") is not None else (matched_p.get("proposed_value") if (matched_p and it.get("presence_status") is None) else None)
+                if not eid_raw or not pst_raw:
+                    raise ValidationInputError("Confirm/Correct action requires valid evidence_id and presence_status.")
+                self._validate_ddxplus_observation(eid_raw, pst_raw, val_raw)
+
+                is_corr = act == "CORRECT" or bool(it.get("is_correction", False))
+                if matched_p is not None:
+                    matched_p["status"] = "CORRECTED" if is_corr else "CONFIRMED"
+                    audit_entries.append({
+                        "proposal_id": matched_p["proposal_id"],
+                        "evidence_id": eid_raw,
+                        "action": "CORRECT" if is_corr else "CONFIRM",
+                        "proposed_assertion": matched_p["proposed_assertion"],
+                        "final_assertion": pst_raw,
+                        "timestamp": now_iso,
+                    })
+                if is_corr:
+                    corrected_count += 1
+                updates.append((eid_raw, pst_raw, val_raw, is_corr))
+
+        active_props = [p for p in props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
+        pending_q = payload.get("pending_question")
+        inc_q = 1 if (pending_q and any(e == pending_q["evidence_id"] for e, _, _, _ in updates)) else 0
         return self._apply_atomic_nl_updates(
             session_id=session_id,
             sess=sess,
@@ -986,8 +1288,15 @@ class AssessmentService:
             new_clarifications=[],
             asked_clar_keys_add=[],
             clear_clar_id=None,
-            increment_q=0,
+            increment_q=inc_q,
             req_hash=req_hash,
             idempotency_key=idempotency_key,
-            extra_response={"confirmed_items_count": len(updates)},
+            updated_proposals=props,
+            audit_entries=audit_entries,
+            extra_response={
+                "confirmed_items_count": len(updates),
+                "rejected_items_count": rejected_count,
+                "corrected_items_count": corrected_count,
+                "pending_proposals": active_props,
+            },
         )

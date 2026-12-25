@@ -103,13 +103,17 @@ class AhoCorasickTokenMatcher:
                     nxt.outputs = nxt.outputs + nxt.fail.outputs
 
     def search_all(self, norm_text: str) -> list[tuple[int, int, ConceptRecord]]:
-        """Return ALL matching (start_char, end_char, ConceptRecord) spans in O(N_tokens)."""
+        """Return ALL matching (start_char, end_char, ConceptRecord) spans in O(N_tokens), stopping at punctuation boundaries."""
         tokens = [(m.group(0), m.start(), m.end()) for m in WORD_RE.finditer(norm_text.lower())]
         if not tokens:
             return []
         node = self.root
         hits: list[tuple[int, int, ConceptRecord]] = []
-        for idx, (tk, _, end_c) in enumerate(tokens):
+        prev_end = 0
+        for idx, (tk, start_c_tok, end_c) in enumerate(tokens):
+            if idx > 0 and re.search(r"[,.;!?()\[\]\n]", norm_text[prev_end:start_c_tok]):
+                node = self.root
+            prev_end = end_c
             while node is not self.root and tk not in node.children:
                 node = node.fail or self.root
             if tk in node.children:

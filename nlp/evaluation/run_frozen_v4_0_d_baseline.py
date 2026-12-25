@@ -25,8 +25,30 @@ def verify_snapshot_hashes() -> bool:
 
 def run_frozen_v4_0_d_example(text: str = "fever without cough, headache present") -> dict:
     verify_snapshot_hashes()
-    sys.path.insert(0, str(SNAP))
-    sys.path.insert(1, str(ROOT))
+    import importlib
+    sys.path.insert(0, str(ROOT))
+    # Pre-register split packages so snapshot files shadow ROOT while shared subpackages (nlp.core, backend.app.config) resolve from ROOT
+    for pkg_name in ("nlp", "nlp.hybrid", "nlp.context", "nlp.entity_recognition", "nlp.entity_linking",
+                     "nlp.attributes", "nlp.dialogue", "nlp.integration", "nlp.safety", "nlp.worker",
+                     "backend", "backend.app", "backend.app.services", "backend.app.safety", "backend.app.knowledge_graph", "backend.app.api", "backend.app.api.v1"):
+        pkg = importlib.import_module(pkg_name)
+        rel_sub = Path(*pkg_name.split("."))
+        snap_dir = SNAP / rel_sub
+        root_dir = ROOT / rel_sub
+        if hasattr(pkg, "__path__"):
+            paths = []
+            if snap_dir.is_dir():
+                paths.append(str(snap_dir))
+            if root_dir.is_dir():
+                paths.append(str(root_dir))
+            for p in pkg.__path__:
+                if p not in paths:
+                    paths.append(p)
+            pkg.__path__ = paths
+    # Clear any already-imported leaf modules under snapshot so snapshot versions are freshly loaded
+    for k in list(sys.modules):
+        if k.startswith(("nlp.", "backend.")) and (SNAP / (k.replace(".", "/") + ".py")).is_file():
+            del sys.modules[k]
     from nlp.hybrid.hybrid_pipeline import HybridMedicalNLPPipeline
 
     pipe = HybridMedicalNLPPipeline(license_profile="unrestricted", worker_client=None)

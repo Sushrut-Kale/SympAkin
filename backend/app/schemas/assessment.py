@@ -156,6 +156,8 @@ class SessionStateResponse(BaseModel):
     dataset_version: str
     questions_asked: int
     observed_evidence_count: int
+    pending_proposals_count: int = 0
+    confirmation_policy: str = "POLICY_C_CONFIRMATION_FIRST"
     shannon_entropy_bits: float
     safety_screen: SafetySummary
     created_at: str
@@ -202,6 +204,7 @@ class StartNLAssessmentRequest(BaseModel):
     chief_complaint_text: str = Field(min_length=1, max_length=4096)
     max_questions: int | None = Field(default=None, ge=1, le=30)
     include_kg_context: bool = True
+    confirmation_mode: Literal["confirm_first", "auto_commit_legacy"] = "confirm_first"
 
 
 class SubmitNLAnswerRequest(BaseModel):
@@ -211,6 +214,7 @@ class SubmitNLAnswerRequest(BaseModel):
     preview_only: bool = False
     expected_revision: int | None = Field(default=None, ge=1)
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
+    confirmation_mode: Literal["confirm_first", "auto_commit_legacy"] = "confirm_first"
 
 
 class ClarifyObservationRequest(BaseModel):
@@ -228,8 +232,10 @@ class ClarifyObservationRequest(BaseModel):
 class EvidenceConfirmItem(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    evidence_id: str = Field(min_length=1, max_length=64)
-    presence_status: PresenceStatusLiteral
+    evidence_id: str | None = Field(default=None, min_length=1, max_length=64)
+    proposal_id: str | None = Field(default=None, min_length=1, max_length=128)
+    action: Literal["CONFIRM", "REJECT", "CORRECT"] = "CONFIRM"
+    presence_status: PresenceStatusLiteral | None = None
     value: str | float | int | None = None
     is_correction: bool = False
 
@@ -237,6 +243,7 @@ class EvidenceConfirmItem(BaseModel):
 class ConfirmEvidenceBatchRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    items: list[EvidenceConfirmItem] = Field(min_length=1, max_length=25)
+    items: list[EvidenceConfirmItem] = Field(default_factory=list, max_length=25)
+    batch_action: Literal["PROCESS_ITEMS", "CONFIRM_ALL", "REJECT_ALL"] = "PROCESS_ITEMS"
     expected_revision: int | None = Field(default=None, ge=1)
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)

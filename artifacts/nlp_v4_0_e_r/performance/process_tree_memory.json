@@ -1,0 +1,51 @@
+{
+  "backend_process_pid": 25396,
+  "backend_rss_mb": 652.27,
+  "backend_uss_mb": 567.83,
+  "worker_launcher_pid": 12828,
+  "worker_launcher_shim_rss_mb": 5.53,
+  "worker_child_pids": [
+    13080
+  ],
+  "worker_child_rss_mb": 1583.22,
+  "worker_tree_total_rss_mb": 1588.75,
+  "worker_tree_total_uss_mb": 1389.02,
+  "combined_backend_plus_worker_tree_rss_mb": 2241.02,
+  "worker_processes_detail": [
+    {
+      "pid": 12828,
+      "ppid": 25396,
+      "name": "python.exe",
+      "rss_mb": 5.53,
+      "uss_mb": 0.64,
+      "cmdline_tail": "research_only --ready-file C:\\Users\\sushr\\AppData\\Local\\Temp\\sympakin_worker_on8nq78p.json"
+    },
+    {
+      "pid": 13080,
+      "ppid": 12828,
+      "name": "python.exe",
+      "rss_mb": 1583.22,
+      "uss_mb": 1388.38,
+      "cmdline_tail": "research_only --ready-file C:\\Users\\sushr\\AppData\\Local\\Temp\\sympakin_worker_on8nq78p.json"
+    }
+  ],
+  "worker_health": {
+    "status": "HYBRID_READY",
+    "license_profile": "research_only",
+    "device": "cuda",
+    "uptime_seconds": 36.62,
+    "models": {
+      "ner_medical": "sympakin_ner_biomedbert_gold_plus_weak_s42",
+      "semantic_encoder": "sympakin_semantic_bge_small_en_v1_5_ft",
+      "clinical_context_assertion": "sympakin_context_assertion_distilbert",
+      "dialogue_answer": "sympakin_dialogue_answer_distilbert"
+    },
+    "error": null
+  },
+  "cuda_vram_measurement": {
+    "cuda_avail": true,
+    "allocated_mb": 1056.79,
+    "reserved_mb": 1150.0,
+    "max_allocated_mb": 1056.79
+  }
+}

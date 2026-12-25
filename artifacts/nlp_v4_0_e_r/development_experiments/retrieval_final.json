@@ -1,0 +1,14 @@
+{
+  "val_pos_n": 500,
+  "top1": 0.342,
+  "top3": 0.48,
+  "top5": 0.524,
+  "mrr@5": 0.4126,
+  "recall@50": 0.772,
+  "val_hn_n": 35,
+  "val_hn_fp": 6,
+  "val_hn_fp_rate": 0.1714,
+  "amb_n": 100,
+  "amb_flagged": 76,
+  "amb_rate": 0.76
+}
