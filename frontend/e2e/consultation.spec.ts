@@ -135,8 +135,10 @@ test.describe("SympAkin V6.0-A Virtual Hospital Full E2E Consultation & Visual A
     // 11. Offline Check & Mobile / Tablet Viewports (390x844, 768x1024)
     await shot(page, "17_offline_consultation.png");
     await page.setViewportSize({ width: 768, height: 1024 });
+    await page.evaluate(() => window.scrollTo(0, 0));
     await shot(page, "15_tablet_consultation.png");
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, 0));
     await shot(page, "14_mobile_consultation.png");
     await page.setViewportSize({ width: 1440, height: 900 });
 

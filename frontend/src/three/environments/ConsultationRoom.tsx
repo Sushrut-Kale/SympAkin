@@ -70,7 +70,7 @@ export const ConsultationRoom: React.FC<ConsultationRoomProps> = ({
       <mesh position={[0, 2.15, -1.99]} material={materials.cabinetWhite}>
         <boxGeometry args={[1.45, 0.34, 0.03]} />
       </mesh>
-      <Html position={[0, 2.15, -1.96]} transform distanceFactor={2.6} center pointerEvents="none">
+      <Html position={[0, 2.15, -1.96]} transform distanceFactor={2.6} zIndexRange={[1, 10]} center pointerEvents="none">
         <div className="rounded-lg border border-[#D9E7EF] bg-white/95 px-4 py-1.5 text-center shadow-sm">
           <div className="text-[11px] font-bold tracking-[0.14em] text-[#173C55] uppercase">SympAkin Clinical Research</div>
           <div className="text-[9px] font-medium text-[#4D6879]">Local Adaptive Consultation Unit</div>
@@ -171,7 +171,7 @@ export const ConsultationRoom: React.FC<ConsultationRoomProps> = ({
           <mesh position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} material={materials.screenGlow}>
             <planeGeometry args={[0.23, 0.16]} />
           </mesh>
-          <Html position={[0, 0.012, 0]} transform rotation={[-Math.PI / 2, 0, 0]} distanceFactor={1.15} center pointerEvents="none">
+          <Html position={[0, 0.012, 0]} transform rotation={[-Math.PI / 2, 0, 0]} distanceFactor={1.15} zIndexRange={[1, 10]} center pointerEvents="none">
             <div className="w-[155px] rounded border border-[#65B6DF]/60 bg-white/95 p-1.5 text-[8px] leading-tight text-[#173C55] shadow-sm">
               <div className="font-bold text-[#2384B8]">Consultation Notes</div>
               <div className="mt-0.5 flex justify-between">

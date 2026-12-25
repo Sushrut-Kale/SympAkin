@@ -420,10 +420,10 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
         chest_pitch: float = 0.0,
         head_pitch: float = 0.0,
         head_yaw: float = 0.0,
-        l_arm: tuple[float, float, float] = (-22.0, 68.0, 0.0),
-        r_arm: tuple[float, float, float] = (-22.0, -68.0, 0.0),
-        l_fore: tuple[float, float, float] = (-68.0, 0.0, -24.0),
-        r_fore: tuple[float, float, float] = (-68.0, 0.0, 24.0),
+        l_arm: tuple[float, float, float] = (-24.0, 44.0, 0.0),
+        r_arm: tuple[float, float, float] = (-24.0, -44.0, 0.0),
+        l_fore: tuple[float, float, float] = (-66.0, 0.0, -34.0),
+        r_fore: tuple[float, float, float] = (-66.0, 0.0, 34.0),
     ) -> None:
         # In world space (+X = character left, -Y = forward face direction, +Z = up):
         # Negative X rotation tilts -Z bone tail forward toward -Y!
@@ -460,20 +460,20 @@ def create_seated_animation_clips(arm_obj: bpy.types.Object) -> tuple[list[dict[
 
     specs = [
         ("IDLE_SEATED", 60, lambda f: apply_base_seated(f, chest_pitch=2.0 * math.sin(f * math.pi / 30.0), head_pitch=1.5 * math.sin(f * math.pi / 30.0))),
-        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_arm=(-28.0, -62.0, 0.0), r_fore=(-78.0 + 12.0 * math.sin(f * math.pi / 22.5), 0.0, 20.0))),
+        ("GREETING", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_arm=(-28.0, -42.0, 0.0), r_fore=(-76.0 + 12.0 * math.sin(f * math.pi / 22.5), 0.0, 28.0))),
         ("LISTENING", 48, lambda f: apply_base_seated(f, chest_pitch=4.0, head_pitch=3.0 + 3.0 * math.sin(f * math.pi / 24.0), head_yaw=-4.0)),
         ("ATTENTIVE_NOD", 30, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=8.0 * math.sin(f * math.pi / 15.0))),
-        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=12.0, head_yaw=10.0, r_arm=(-28.0, -64.0, 0.0), r_fore=(-70.0, 0.0, 26.0 + 6.0 * math.sin(f * math.pi / 8.0)))),
-        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=12.0, head_yaw=8.0, l_arm=(-26.0, 64.0, 0.0), l_fore=(-70.0, 0.0, -24.0))),
-        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=8.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-26.0, -64.0, 0.0), r_fore=(-70.0, 0.0, 24.0))),
-        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-26.0, -62.0, 0.0), r_fore=(-72.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, 24.0))),
-        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-26.0, 62.0, 0.0), r_arm=(-26.0, -62.0, 0.0), l_fore=(-70.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, -22.0), r_fore=(-70.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, 22.0))),
-        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-26.0, -64.0, 0.0), r_fore=(-70.0, 0.0, 24.0))),
+        ("NOTE_TAKING", 48, lambda f: apply_base_seated(f, chest_pitch=9.0, head_pitch=12.0, head_yaw=10.0, r_arm=(-28.0, -44.0, 0.0), r_fore=(-68.0, 0.0, 32.0 + 6.0 * math.sin(f * math.pi / 8.0)))),
+        ("TABLET_READING", 48, lambda f: apply_base_seated(f, chest_pitch=7.0, head_pitch=12.0, head_yaw=8.0, l_arm=(-26.0, 44.0, 0.0), l_fore=(-68.0, 0.0, -32.0))),
+        ("PROCESSING", 48, lambda f: apply_base_seated(f, chest_pitch=5.0, head_pitch=8.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=6.0, r_arm=(-26.0, -44.0, 0.0), r_fore=(-68.0, 0.0, 30.0))),
+        ("ASKING_QUESTION", 48, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=-3.0, head_yaw=3.0 * math.sin(f * math.pi / 24.0), r_arm=(-26.0, -42.0, 0.0), r_fore=(-70.0 + 8.0 * math.sin(f * math.pi / 24.0), 0.0, 30.0))),
+        ("EXPLAINING", 48, lambda f: apply_base_seated(f, chest_pitch=-1.5, head_pitch=2.0 * math.sin(f * math.pi / 16.0), l_arm=(-26.0, 42.0, 0.0), r_arm=(-26.0, -42.0, 0.0), l_fore=(-68.0 + 9.0 * math.sin(f * math.pi / 16.0), 0.0, -28.0), r_fore=(-68.0 - 9.0 * math.sin(f * math.pi / 16.0), 0.0, 28.0))),
+        ("CLARIFYING", 45, lambda f: apply_base_seated(f, chest_pitch=2.0, head_pitch=4.0, head_yaw=-6.0, r_arm=(-26.0, -44.0, 0.0), r_fore=(-68.0, 0.0, 30.0))),
         ("WAITING_FOR_CONFIRMATION", 48, lambda f: apply_base_seated(f, chest_pitch=3.0, head_pitch=6.0, head_yaw=5.0)),
         ("ACKNOWLEDGING", 32, lambda f: apply_base_seated(f, chest_pitch=3.5, head_pitch=9.0 * math.sin(f * math.pi / 16.0))),
-        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-24.0, 64.0, 0.0), r_arm=(-24.0, -64.0, 0.0), l_fore=(-66.0, 0.0, -22.0), r_fore=(-66.0, 0.0, 22.0))),
+        ("CONCERNED", 48, lambda f: apply_base_seated(f, chest_pitch=6.0, head_pitch=3.0, l_arm=(-24.0, 44.0, 0.0), r_arm=(-24.0, -44.0, 0.0), l_fore=(-64.0, 0.0, -28.0), r_fore=(-64.0, 0.0, 28.0))),
         ("SESSION_COMPLETE", 48, lambda f: apply_base_seated(f, chest_pitch=-1.0, head_pitch=5.0 * math.sin(f * math.pi / 24.0))),
-        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-28.0, -62.0, 0.0), r_fore=(-78.0 + 12.0 * math.sin(f * math.pi / 22.5), 0.0, 20.0))),
+        ("FAREWELL", 45, lambda f: apply_base_seated(f, chest_pitch=-2.0, head_pitch=6.0 * math.sin(f * math.pi / 45.0), r_arm=(-28.0, -42.0, 0.0), r_fore=(-76.0 + 12.0 * math.sin(f * math.pi / 22.5), 0.0, 28.0))),
     ]
 
     if not arm_obj.animation_data:

@@ -135,14 +135,14 @@
       0.094
     ],
     "farm_l": [
-      0.14,
-      -0.089,
-      -0.132
+      0.075,
+      -0.082,
+      -0.116
     ],
     "hand_l": [
-      0.303,
-      -0.241,
-      -0.047
+      0.254,
+      -0.237,
+      -0.081
     ]
   },
   "meshes": [
@@ -189,7 +189,7 @@
     {
       "name": "Doctor_Stethoscope_Tube",
       "vertices": 94,
-      "polygons": 178
+      "polygons": 175
     },
     {
       "name": "Doctor_Stethoscope_Diaphragm",
@@ -202,6 +202,6 @@
       "polygons": 6
     }
   ],
-  "total_polygons_primary": 18279,
-  "primary_glb_bytes": 8476208
+  "total_polygons_primary": 18276,
+  "primary_glb_bytes": 7869356
 }
