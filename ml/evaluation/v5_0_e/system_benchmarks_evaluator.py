@@ -65,8 +65,8 @@ def _chk(self, addr):
 socket.socket.connect = _chk
 from nlp.worker.nlp_worker_server import WorkerRuntime
 rt = WorkerRuntime(license_profile='research_only')
-res = rt.engine.extract_ner('I have chest pain and shortness of breath')
-print(json.dumps({'child_offline_ok': len(outbound) == 0 and rt.state == 'HYBRID_READY', 'child_outbound_attempts': outbound, 'state': rt.state, 'ner_tokens': len(res.get('tokens', []))}))
+res = rt.infer_ner('I have chest pain and shortness of breath')
+print(json.dumps({'child_offline_ok': len(outbound) == 0 and rt.state == 'HYBRID_READY', 'child_outbound_attempts': outbound, 'state': rt.state, 'ner_entities': len(res.get('entities', []))}))
 """
     env = dict(os.environ)
     env.update({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "PYTHONPATH": str(ROOT)})

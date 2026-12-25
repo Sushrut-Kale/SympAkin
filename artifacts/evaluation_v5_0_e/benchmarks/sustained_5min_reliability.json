@@ -1,0 +1,134 @@
+{
+  "duration_actual_seconds": 300.05,
+  "sessions_cycled": 4431,
+  "total_requests": 17724,
+  "error_count": 0,
+  "error_rate": 0.0,
+  "rss_start_mb": 2812.9,
+  "rss_end_mb": 2700.21,
+  "rss_delta_mb": -112.69,
+  "aborted_for_memory_cap": false,
+  "sqlite_integrity_check": "ok",
+  "samples": [
+    {
+      "t_s": 0.1,
+      "rss_mb": 2812.9,
+      "requests": 4,
+      "errors": 0
+    },
+    {
+      "t_s": 15.1,
+      "rss_mb": 2700.15,
+      "requests": 576,
+      "errors": 0
+    },
+    {
+      "t_s": 30.1,
+      "rss_mb": 2700.09,
+      "requests": 1388,
+      "errors": 0
+    },
+    {
+      "t_s": 45.2,
+      "rss_mb": 2700.0,
+      "requests": 2304,
+      "errors": 0
+    },
+    {
+      "t_s": 60.2,
+      "rss_mb": 2700.02,
+      "requests": 3216,
+      "errors": 0
+    },
+    {
+      "t_s": 75.3,
+      "rss_mb": 2700.03,
+      "requests": 4128,
+      "errors": 0
+    },
+    {
+      "t_s": 90.4,
+      "rss_mb": 2700.05,
+      "requests": 5044,
+      "errors": 0
+    },
+    {
+      "t_s": 105.5,
+      "rss_mb": 2700.05,
+      "requests": 5964,
+      "errors": 0
+    },
+    {
+      "t_s": 120.5,
+      "rss_mb": 2700.06,
+      "requests": 6868,
+      "errors": 0
+    },
+    {
+      "t_s": 135.6,
+      "rss_mb": 2700.06,
+      "requests": 7776,
+      "errors": 0
+    },
+    {
+      "t_s": 150.7,
+      "rss_mb": 2700.06,
+      "requests": 8688,
+      "errors": 0
+    },
+    {
+      "t_s": 165.7,
+      "rss_mb": 2700.18,
+      "requests": 9592,
+      "errors": 0
+    },
+    {
+      "t_s": 180.8,
+      "rss_mb": 2700.19,
+      "requests": 10488,
+      "errors": 0
+    },
+    {
+      "t_s": 195.8,
+      "rss_mb": 2700.2,
+      "requests": 11400,
+      "errors": 0
+    },
+    {
+      "t_s": 210.8,
+      "rss_mb": 2700.19,
+      "requests": 12308,
+      "errors": 0
+    },
+    {
+      "t_s": 225.9,
+      "rss_mb": 2700.2,
+      "requests": 13212,
+      "errors": 0
+    },
+    {
+      "t_s": 240.9,
+      "rss_mb": 2700.2,
+      "requests": 14124,
+      "errors": 0
+    },
+    {
+      "t_s": 256.0,
+      "rss_mb": 2700.18,
+      "requests": 15036,
+      "errors": 0
+    },
+    {
+      "t_s": 271.1,
+      "rss_mb": 2700.18,
+      "requests": 15960,
+      "errors": 0
+    },
+    {
+      "t_s": 286.2,
+      "rss_mb": 2700.21,
+      "requests": 16884,
+      "errors": 0
+    }
+  ]
+}

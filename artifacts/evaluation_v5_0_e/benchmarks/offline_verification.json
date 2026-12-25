@@ -1,10 +1,12 @@
 {
   "parent_offline_ok": true,
   "parent_outbound_attempts": 0,
-  "child_pytorch_worker_offline_ok": false,
+  "child_pytorch_worker_offline_ok": true,
   "child_info": {
-    "child_offline_ok": false,
-    "error": "s: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 104/104 [00:00<00:00, 635.68it/s]\n\nLoading weights:   0%|          | 0/104 [00:00<?, ?it/s]\nLoading weights:  22%|\u2588\u2588\u258f       | 23/104 [00:00<00:00, 211.54it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 104/104 [00:00<00:00, 623.75it/s]\nTraceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAttributeError: 'LocalMedicalNLPEngine' object has no attribute 'extract_ner'\n"
+    "child_offline_ok": true,
+    "child_outbound_attempts": [],
+    "state": "HYBRID_READY",
+    "ner_entities": 2
   },
-  "zero_external_api_calls": false
+  "zero_external_api_calls": true
 }
