@@ -1,0 +1,27 @@
+# Executed V5.0-C Research Demonstrations (26 Scenarios)
+- `01_exact_ddxplus_mapping`: `{"res": {"model_id": "ddxplus_mixed_parent_nb_v5c", "model_version": "5.0.0-c", "task_id": "TASK_DDXPLUS_49_CLOSED_SET", "license_profile": "unrestricted", "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED", `
+- `02_composite_evidence_mapping`: `{"res": {"model_id": "ddxplus_mixed_parent_nb_v5c", "model_version": "5.0.0-c", "task_id": "TASK_DDXPLUS_49_CLOSED_SET", "license_profile": "unrestricted", "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED", `
+- `03_categorical_value_mapping`: `{"res": {"model_id": "ddxplus_mixed_parent_nb_v5c", "model_version": "5.0.0-c", "task_id": "TASK_DDXPLUS_49_CLOSED_SET", "license_profile": "unrestricted", "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED", `
+- `04_unmapped_evidence_safe`: `{"res": {"model_id": "ddxplus_mixed_parent_nb_v5c", "model_version": "5.0.0-c", "task_id": "TASK_DDXPLUS_49_CLOSED_SET", "license_profile": "unrestricted", "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED", `
+- `05_ambiguous_evidence_documented`: `{"ambiguous": [{"ddxplus_evidence_id": "E_53", "original_source_key": "douleurxx", "mapping_relationship": "GENERIC_PAIN_ANCHOR_REQUIRES_LOCATION_QUALIFIER"}, {"ddxplus_evidence_id": "E_148", "original_source_key": "naus`
+- `06_sarcoidosis_identity_reconciliation`: `{"rows": [{"v3_class_index": 44, "v3_disease_id": "MONDO:0008399", "v3_canonical_name": "Sarcoidosis", "v5_0_a_canonical_id": "CANDIS_a5a6aaa1fa839e", "v5_0_a_preferred_name": "sarcoidosis, susceptibility to, 1", "v5_0_a`
+- `07_positive_only_cohort_restriction`: `{"classifier_blocked": true, "top_hpo_example": [{"hpo_id": "HP:0001263", "hpo_name": "Global developmental delay", "n_present": 230, "n_explicit_absent": 0, "n_observed_denominator": 230, "cond_prob_present_given_observ`
+- `08_incompatible_source_rejection`: `{"ddx_vs_nhamcs": {"source_a": "ddxplus", "source_b": "nhamcs", "compatibility_status": "INCOMPATIBLE", "justification": "Synthetic 49 Canadian simulator (E_* truth) vs real US ED ICD10 billing & coarse NAMCS_RFV complai`
+- `09_eligible_source_specific_nhamcs`: `{"res": {"model_id": "nhamcs_ed_nb_v5c", "model_version": "5.0.0-c", "task_id": "TASK_NHAMCS_ED_FREQUENT_14", "license_profile": "unrestricted", "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED", "abstained"`
+- `10_explicit_absent_evidence`: `{"res": {"model_id": "ddxplus_mixed_parent_nb_v5c", "model_version": "5.0.0-c", "task_id": "TASK_DDXPLUS_49_CLOSED_SET", "license_profile": "unrestricted", "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED", `
+- `11_unknown_evidence_0_delta`: `{"top1_prob_diff": 0.0}`
+- `12_unconfirmed_evidence_rejection`: `{"rejected": 1, "abstained": true}`
+- `13_duplicate_evidence_invariance`: `{"delta": 0.0}`
+- `14_prior_sensitivity`: `{"empirical_top1": "URTI", "uniform_top1": "bronchiolitis"}`
+- `15_missingness_robustness`: `{"summary": {"n_cases": 500, "label": "SYNTHETIC_ROBUSTNESS_EXPERIMENT_NOT_CLINICAL", "baseline_top1": 0.998, "mask_30pct_top1": 0.992, "top1_drop_under_30pct_masking": 0.006, "duplicate_indicator_max_prob_delta": 0.0, "`
+- `16_calibrated_inference`: `{"calibrated_p": 0.271964, "uncalibrated_p": 0.248448, "T": 0.87889}`
+- `17_unsupported_disease_scope`: `{"unsupported_resp": "UNSUPPORTED_OR_EMPTY_EVIDENCE"}`
+- `18_open_set_abstention`: `{"empty_abstained": true, "single_abstained": true}`
+- `19_model_specific_question_selection`: `{"next_q": {"evidence_id": "E_129", "score": 0.79501, "score_type": "EXPECTED_INFORMATION_GAIN_BITS_OR_NATS"}}`
+- `20_license_isolation`: `{"cross_license_blocked": true}`
+- `21_corrupted_artifact_rejection`: `{"tamper_rejected": true}`
+- `22_frozen_v3_1_preservation`: `{"v3_sha_ok": true}`
+- `23_offline_inference`: `{"offline_ok": true, "outbound_attempts": 0}`
+- `24_model_registry_inspection`: `{"registered_models": 8, "all_non_activated": true}`
+- `25_future_integration_contract`: `{"schema_name": "ProbabilisticInferenceResponse", "safety_notice": "INDEPENDENT_SAFETY_SCREENER_UNMODIFIED_RESEARCH_ONLY_PROBABILITIES"}`
+- `26_clinical_vs_synthetic_subgroups`: `{"ddx_subgroups": {"age_groups": {"pediatric_lt18": {"n": 935, "top1": 0.9968, "ece": 0.00304}, "adult_18_64": {"n": 3317, "top1": 0.9973, "ece": 0.00196}, "elderly_ge65": {"n": 748, "top1": 0.9973, "ece": 0.00348}}, "se`

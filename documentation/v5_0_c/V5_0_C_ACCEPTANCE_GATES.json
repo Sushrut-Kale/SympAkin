@@ -1,0 +1,322 @@
+{
+  "phase": "SYMPAKIN_V5_0_C",
+  "evaluated_utc": "2026-12-25T15:47:06.806173+00:00",
+  "gates_total": 52,
+  "gates_passed": 49,
+  "gates_failed": 0,
+  "gates_blocked": 3,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "Previous discrepancies investigated",
+      "status": "PASS",
+      "evidence": "12 discrepancies reconciled in V5_0_B_DISCREPANCY_REGISTER.csv"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "Historical artifacts preserved",
+      "status": "PASS",
+      "evidence": "all_frozen_preserved=True, v3_sha=bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "All 223 DDXPlus evidence definitions accounted for",
+      "status": "PASS",
+      "evidence": "total=223, counts={'VERIFIED_EQUIVALENT': 162, 'PARTIAL_MAPPING': 31, 'VERIFIED_COMPOSITE': 15, 'VERIFIED_EXACT': 13, 'AMBIGUOUS': 2}"
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "Verified evidence mappings preserve original semantics",
+      "status": "PASS",
+      "evidence": "One-to-many / composite / ambiguous / partial classifications separated"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "Categorical and multiselect values preserved",
+      "status": "PASS",
+      "evidence": "total_value_tokens=764, value_token_accuracy=1.0"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "Evidence bridge benchmark executed",
+      "status": "PASS",
+      "evidence": "obs_cov before=0.0491 -> after=1.0"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "Disease identity discrepancies reconciled or isolated",
+      "status": "PASS",
+      "evidence": "Sarcoidosis locus separated (2 anomalies reconciled)"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "Patient sources audited",
+      "status": "PASS",
+      "evidence": "22 sources audited across license tiers"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "Unique patient and encounter counts reconciled",
+      "status": "PASS",
+      "evidence": "6-src sum=1330829"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "Statistical eligibility reassessed",
+      "status": "PASS",
+      "evidence": "REVISED_STATISTICAL_ELIGIBILITY.csv generated across [50..1000]"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "Source compatibility evaluated",
+      "status": "PASS",
+      "evidence": "NHAMCS vs NAMCS vs DDXPlus vs Phenopacket documented cleanly"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "Prediction tasks explicitly defined",
+      "status": "PASS",
+      "evidence": "5 explicit tasks in PREDICTION_TASK_REGISTRY.json"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Diagnosis label semantics preserved",
+      "status": "PASS",
+      "evidence": "ICD10 billing vs synthetic ground truth vs differential separated"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Feature availability and prediction time verified",
+      "status": "PASS",
+      "evidence": "Pre-diagnosis features only; triage_label & discharge codes rejected"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Missingness distinguished from absence",
+      "status": "PASS",
+      "evidence": "Six-state filter_and_partition_evidence + vitals missingness masks"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Patient-group split isolation verified",
+      "status": "PASS",
+      "evidence": "NHAMCS overlap=0, NAMCS overlap=0"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "Target leakage prevention verified",
+      "status": "PASS",
+      "evidence": "assert_no_forbidden_features enforced & tested"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "Prior semantics documented",
+      "status": "PASS",
+      "evidence": "SYNTHETIC_SIMULATOR_PRIOR vs CLINICAL_ENCOUNTER_FREQUENCY vs CASE_SERIES_ASCERTAINMENT_NOT_PRIOR"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Bayesian mathematics verified",
+      "status": "PASS",
+      "evidence": "Stable logsumexp & observed-denominator Bernoulli likelihoods"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "Categorical likelihood handling verified",
+      "status": "PASS",
+      "evidence": "MixedParentGatedDDXPlusNB val_top1=0.99535"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "Positive-only sources restricted appropriately",
+      "status": "PASS",
+      "evidence": "phenopacket_conditional_phenotype_v5c (40 OMIMs) blocks P(d|x)"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "Feasible model baselines evaluated",
+      "status": "PASS",
+      "evidence": "Prior, Bernoulli NB, Mixed NB, Hierarchical NB, LogReg, LightGBM compared"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "Frozen DDXPlus model preserved",
+      "status": "PASS",
+      "evidence": "ddxplus_bayesian_eig_v3 SHA unchanged (bed9633e70e3...)"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "Unified classifier feasibility determined",
+      "status": "PASS",
+      "evidence": "Unified merging blocked by domain confounding AUROC=0.9984"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Eligible source-specific models trained or honestly blocked",
+      "status": "PASS",
+      "evidence": "Trained DDXPlus/NHAMCS/NAMCS/Phenopacket; blocked MDDIAL/MIMIC-demo/SCIN"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "Domain confounding evaluated",
+      "status": "PASS",
+      "evidence": "NHAMCS vs NAMCS AUROC=0.9984"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "Class imbalance addressed",
+      "status": "PASS",
+      "evidence": "Compared unweighted vs balanced LR & macro-F1 reporting"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "Hyperparameter selection isolated from evaluation",
+      "status": "PASS",
+      "evidence": "Tuned strictly on calibration / train_fit splits"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Eligible probability calibration evaluated",
+      "status": "PASS",
+      "evidence": "Mixed NB val ECE=0.00093"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "Uncertainty estimation evaluated",
+      "status": "PASS",
+      "evidence": "Entropy, max_prob, margin, prior & missingness sensitivity measured"
+    },
+    {
+      "gate_id": "GATE_31",
+      "title": "Open-set handling evaluated",
+      "status": "PASS",
+      "evidence": "Combined OOD detection=1.0"
+    },
+    {
+      "gate_id": "GATE_32",
+      "title": "Model-specific questioning evaluated where justified",
+      "status": "PASS",
+      "evidence": "q5 Mixed NB Top1=0.7867 vs Frozen V3.1=0.8133"
+    },
+    {
+      "gate_id": "GATE_33",
+      "title": "Evaluation protocol frozen",
+      "status": "PASS",
+      "evidence": "EVALUATION_PROTOCOL_FROZEN.json written"
+    },
+    {
+      "gate_id": "GATE_34",
+      "title": "Metrics and confidence intervals statistically appropriate",
+      "status": "PASS",
+      "evidence": "Patient-group bootstrap CIs & Wilson phenotype CIs"
+    },
+    {
+      "gate_id": "GATE_35",
+      "title": "Subgroup evaluation performed where feasible",
+      "status": "PASS",
+      "evidence": "Age & sex subgroups reported on DDXPlus & NHAMCS"
+    },
+    {
+      "gate_id": "GATE_36",
+      "title": "Robustness experiments executed",
+      "status": "PASS",
+      "evidence": "30% masking, duplicate invariance, prior shift measured"
+    },
+    {
+      "gate_id": "GATE_37",
+      "title": "Confirmation-first behavior preserved",
+      "status": "PASS",
+      "evidence": "UNCONFIRMED spans rejected by ProbabilisticResearchEngine"
+    },
+    {
+      "gate_id": "GATE_38",
+      "title": "Independent safety preserved",
+      "status": "PASS",
+      "evidence": "V4.1 SafetyScreener preserved; safety notice emitted"
+    },
+    {
+      "gate_id": "GATE_39",
+      "title": "Model licenses isolated",
+      "status": "PASS",
+      "evidence": "All trained models unrestricted; research_only & quarantine isolated"
+    },
+    {
+      "gate_id": "GATE_40",
+      "title": "Safe serialization verified",
+      "status": "PASS",
+      "evidence": "NPZ (allow_pickle=False), JSON & native LightGBM booster verified with SHA256"
+    },
+    {
+      "gate_id": "GATE_41",
+      "title": "Model registry operational",
+      "status": "PASS",
+      "evidence": "8 models registered in PROBABILISTIC_MODEL_REGISTRY.json"
+    },
+    {
+      "gate_id": "GATE_42",
+      "title": "Local research CLI operational",
+      "status": "PASS",
+      "evidence": "ml.probabilistic_expansion.cli verified"
+    },
+    {
+      "gate_id": "GATE_43",
+      "title": "Performance and memory measured",
+      "status": "PASS",
+      "evidence": "DDXPlus warm p50=0.24ms, peak RSS=225.85 MB"
+    },
+    {
+      "gate_id": "GATE_44",
+      "title": "Security and privacy checks completed",
+      "status": "PASS",
+      "evidence": "Pydantic extra='forbid', checksum validation, zero PII retained"
+    },
+    {
+      "gate_id": "GATE_45",
+      "title": "Offline execution verified",
+      "status": "PASS",
+      "evidence": "offline_ok=True, outbound_attempts=0"
+    },
+    {
+      "gate_id": "GATE_46",
+      "title": "Historical regression tests executed",
+      "status": "PASS",
+      "evidence": "104/104 passing"
+    },
+    {
+      "gate_id": "GATE_47",
+      "title": "Research demonstrations executed",
+      "status": "PASS",
+      "evidence": "26 demonstrations executed"
+    },
+    {
+      "gate_id": "GATE_48",
+      "title": "No unauthorized model activation",
+      "status": "PASS",
+      "evidence": "v5_0_c_models_activated_in_sessions=False"
+    },
+    {
+      "gate_id": "GATE_49",
+      "title": "Fresh human-reviewed patient-language evaluation available",
+      "status": "BLOCKED",
+      "evidence": "0/750 human-reviewed turns in human_review_queue_v4_0_b.csv"
+    },
+    {
+      "gate_id": "GATE_50",
+      "title": "Clinician safety review available",
+      "status": "BLOCKED",
+      "evidence": "backend/app/safety/screener.py EMERGENCY_RED_FLAG_RULES remain REQUIRES_CLINICIAN_REVIEW"
+    },
+    {
+      "gate_id": "GATE_51",
+      "title": "Independent clinical probabilistic qualification available",
+      "status": "BLOCKED",
+      "evidence": "No independent prospective clinical patient cohort beyond synthetic DDXPlus & NHAMCS/NAMCS survey billing records"
+    },
+    {
+      "gate_id": "GATE_52",
+      "title": "Versioned release and V5.0-D handoff prepared",
+      "status": "PASS",
+      "evidence": "PROBABILISTIC_RELEASE_MANIFEST.json + V5_0_D_MULTI_ENGINE_INTEGRATION_HANDOFF.md written"
+    }
+  ]
+}

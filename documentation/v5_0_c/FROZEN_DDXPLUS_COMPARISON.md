@@ -1,0 +1,4 @@
+# Comparison Against Frozen V3.1 DDXPlus Reference
+Historical V3.1 validate ref (`Top-1=0.99581, NLL=0.01066, ECE=0.00038`) preserved untouched.
+V5.0-C `ddxplus_mixed_parent_nb_v5c` on validate: `{"model": "mixed_parent_gated_nb", "n": 132448, "top1": 0.99535, "top3": 1.0, "top5": 1.0, "balanced_accuracy": 0.99433, "macro_precision": 0.99516, "macro_recall": 0.99433, "macro_f1": 0.99466, "macro_auroc_ovr": 0.99996, "nll": 0.01161, "brier": 0.00705, "ece_15bins": 0.00093, "train_s": 0.62, "T": 0.87889}`.
+V5.0-C `ddxplus_lightgbm_v5c` (120k train_fit): `{"model": "lightgbm_40trees_120k", "n": 132448, "top1": 0.98553, "top3": 0.99002, "top5": 0.99003, "balanced_accuracy": 0.96484, "macro_precision": 0.97567, "macro_recall": 0.96484, "macro_f1": 0.96808, "macro_auroc_ovr": 0.97736, "nll": 0.29156, "brier": 0.02708, "ece_15bins": 0.01109, "train_s": 5.0, "T": 0.77483, "train_rows": 119997}`.
