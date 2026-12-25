@@ -1,0 +1,32 @@
+{
+  "release_id": "SYMPAKIN_FRONTEND_V6_0_A",
+  "evaluated_utc": "2026-12-25T20:06:30.496399+00:00",
+  "classification": "V6.0-A INTERACTIVE 3D VIRTUAL CONSULTATION FRONTEND QUALIFIED FOR ANATOMY INTEGRATION",
+  "acceptance_gates": {
+    "total": 48,
+    "pass": 48,
+    "fail": 0,
+    "blocked": 0
+  },
+  "vitest": {
+    "passed": 16,
+    "total": 16,
+    "failed": 0
+  },
+  "playwright": {
+    "passed": 2,
+    "total": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "backend_regression": {
+    "passed": 134,
+    "total": 134,
+    "failed": 0
+  },
+  "screenshots_captured": 18,
+  "recordings_captured": 1,
+  "external_requests_observed": 0,
+  "combined_rss_mb": 3692.21,
+  "gpu_vram_used_mb": 1386.0
+}

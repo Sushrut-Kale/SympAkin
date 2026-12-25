@@ -135,12 +135,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 39677,
+                      "duration": 40910,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-25T20:01:10.081Z",
+                      "startTime": "2026-12-25T20:04:30.174Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -175,12 +175,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6112,
+                      "duration": 6473,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-25T20:01:50.103Z",
+                      "startTime": "2026-12-25T20:05:11.436Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -196,7 +196,7 @@
               ],
               "id": "4a3d4ba29347e6be15b4-e486e2494d8c290dda8a",
               "file": "consultation.spec.ts",
-              "line": 176,
+              "line": 178,
               "column": 3
             }
           ]
@@ -206,8 +206,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-25T20:01:09.468Z",
-    "duration": 46927.778,
+    "startTime": "2026-12-25T20:04:29.567Z",
+    "duration": 48538.238,
     "expected": 2,
     "skipped": 0,
     "unexpected": 0,

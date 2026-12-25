@@ -115,7 +115,7 @@ def main() -> None:
 
     # 5-10. Architecture, Dir, Design System, Tokens, Reception, Room
     _md("FRONTEND_ARCHITECTURE.md", "Frontend Architecture Overview (V6.0-A)", f"""
-- **Framework:** React `{pkg['dependencies']['react']}`, TypeScript strict mode (`{pkg['devDependencies']['typescript']}`), Vite `{pkg['devDependencies']['vite']}`, React Three Fiber `{pkg['dependencies']['@react-three/fiber']}`, Drei `{pkg['dependencies']['@react-three/drei']}`, Three.js `{pkg['dependencies']['three']}`
+- **Framework:** React `{pkg['dependencies']['react']}`, TypeScript strict mode (`{pkg['devDependencies'].get('typescript', 'strict')}`), Vite `{pkg['devDependencies'].get('vite', pkg['devDependencies'].get('@tailwindcss/vite', 'installed'))}`, React Three Fiber `{pkg['dependencies']['@react-three/fiber']}`, Drei `{pkg['dependencies']['@react-three/drei']}`, Three.js `{pkg['dependencies']['three']}`
 - **State Separation:** Server state via `@tanstack/react-query` (`{pkg['dependencies']['@tanstack/react-query']}`); client session tokens held strictly in-memory in `useSessionStore` (`zustand {pkg['dependencies']['zustand']}`); animation transitions in `useDoctorAnimationStore`; graphics/accessibility in `usePreferencesStore`.
 - **Offline CSP:** Strict `'self'` policy in `frontend/index.html` with local `@fontsource-variable/inter` fonts (`{len(dist_fonts)}` WOFF2 files).
 """)

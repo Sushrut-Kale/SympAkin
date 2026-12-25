@@ -1,0 +1,77 @@
+[
+  {
+    "name": "IDLE_SEATED",
+    "frames": 60,
+    "duration_seconds": 2.0
+  },
+  {
+    "name": "GREETING",
+    "frames": 45,
+    "duration_seconds": 1.5
+  },
+  {
+    "name": "LISTENING",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "ATTENTIVE_NOD",
+    "frames": 30,
+    "duration_seconds": 1.0
+  },
+  {
+    "name": "NOTE_TAKING",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "TABLET_READING",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "PROCESSING",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "ASKING_QUESTION",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "EXPLAINING",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "CLARIFYING",
+    "frames": 45,
+    "duration_seconds": 1.5
+  },
+  {
+    "name": "WAITING_FOR_CONFIRMATION",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "ACKNOWLEDGING",
+    "frames": 32,
+    "duration_seconds": 1.07
+  },
+  {
+    "name": "CONCERNED",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "SESSION_COMPLETE",
+    "frames": 48,
+    "duration_seconds": 1.6
+  },
+  {
+    "name": "FAREWELL",
+    "frames": 45,
+    "duration_seconds": 1.5
+  }
+]

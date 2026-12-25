@@ -1,0 +1,102 @@
+{
+  "screenshot_count": 18,
+  "screenshots": [
+    {
+      "filename": "01_virtual_hospital_reception.png",
+      "bytes": 142904,
+      "sha256": "e61b03d0e9b45ddda3808e2c4ef5978bbdd68c5061a7f817f28b906aed89dbd2"
+    },
+    {
+      "filename": "02_consultation_room_desktop.png",
+      "bytes": 210228,
+      "sha256": "36c47094b63e683a711224208f33796951885f09a8c82a85e63a191d05b58389"
+    },
+    {
+      "filename": "03_doctor_greeting.png",
+      "bytes": 217987,
+      "sha256": "dac5e404d05bf9c12fa64b02a66df07cc1816937946969ef627c3d48f2e7929c"
+    },
+    {
+      "filename": "04_doctor_listening.png",
+      "bytes": 209835,
+      "sha256": "210424c75d12f38745a18855bb271315f24929be45ec0e719b5c881f2e36f6c0"
+    },
+    {
+      "filename": "05_doctor_note_taking.png",
+      "bytes": 208780,
+      "sha256": "a9129d037ae753f3e78c0d0f4cd370071ba97da82d583474f217fb5046930527"
+    },
+    {
+      "filename": "06_doctor_processing.png",
+      "bytes": 241580,
+      "sha256": "3c4c267dd9e58e8db3b4f038e0ab7a5abed3a577e5ee3f5abb6d1213f2af3024"
+    },
+    {
+      "filename": "07_doctor_asking_question.png",
+      "bytes": 232676,
+      "sha256": "b7eb28cb61f198aa7f8e81898b7b17f16c065c8d6f9b6ffe9d3e16c49efa1c8f"
+    },
+    {
+      "filename": "08_evidence_confirmation.png",
+      "bytes": 364396,
+      "sha256": "03b896a0cd3798a2097ed2d423f09c5df4ae833ada2e9bf4dbd6ee25ea85717f"
+    },
+    {
+      "filename": "09_confirmed_observations.png",
+      "bytes": 277842,
+      "sha256": "e73a26885dc2761acf9458beaaa744b157b3047bc1cc97ad3142576c553789b0"
+    },
+    {
+      "filename": "10_clarification_interface.png",
+      "bytes": 274197,
+      "sha256": "9199d27cb190b3773becf3ef7a25b3ad39f5382d30e94e5442589d314af3b673"
+    },
+    {
+      "filename": "11_research_assessment_summary.png",
+      "bytes": 173076,
+      "sha256": "0ded81dafb7a1775b58333e73f04be3503bfe9c49c964a5dae800d9d039613c2"
+    },
+    {
+      "filename": "12_safety_alert.png",
+      "bytes": 237965,
+      "sha256": "d9da535f97a7f331bd680a251e8a7380bebee45cf60dce80bd3406ebc99c928a"
+    },
+    {
+      "filename": "13_settings_and_graphics.png",
+      "bytes": 102607,
+      "sha256": "f688c384dc49a229fc0928a533b99297a621bcec96d202898f5896f30a458c6e"
+    },
+    {
+      "filename": "14_mobile_consultation.png",
+      "bytes": 101452,
+      "sha256": "c733038f67fdb8f2b9fbb3543cdbbb51fdc7434937adc954ccb43d3c2c772261"
+    },
+    {
+      "filename": "15_tablet_consultation.png",
+      "bytes": 167935,
+      "sha256": "c8b48165148b7742c86adb2a25cd691ca4f8ec4e2e755072471b3d2500aa348f"
+    },
+    {
+      "filename": "16_2d_fallback.png",
+      "bytes": 169054,
+      "sha256": "2df307c6bafd264b344df38e2556f84fa1039ad28a27cb34118b88d453986d51"
+    },
+    {
+      "filename": "17_offline_consultation.png",
+      "bytes": 274497,
+      "sha256": "44508dd8443f9924a138f6eeff3c51430fad3b9a894bf72193030b2141e6788b"
+    },
+    {
+      "filename": "18_body_map_integration_foundation.png",
+      "bytes": 103121,
+      "sha256": "e5239a5333c1bf7f682670d708f18954d7fb7491d337d896fb3810251841b15e"
+    }
+  ],
+  "recordings": [
+    {
+      "filename": "v6_0_a_consultation_e2e.webm",
+      "bytes": 1702073,
+      "sha256": "16889d4673631bbaf870c9e7a77bbc7ed3277ce46cf40bfcd29a5823ba2bb4ef"
+    }
+  ]
+}

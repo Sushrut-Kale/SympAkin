@@ -1,0 +1,14 @@
+{
+  "primaryBackground": "#F5FAFE",
+  "hospitalWhite": "#FFFFFF",
+  "primarySkyBlue": "#65B6DF",
+  "primaryActionBlue": "#2384B8",
+  "softBlueSurface": "#E8F4FC",
+  "deepMedicalNavy": "#173C55",
+  "primaryText": "#203B4C",
+  "secondaryText": "#4D6879",
+  "subtleBorder": "#D9E7EF",
+  "confirmedEvidence": "#276E57",
+  "uncertainEvidence": "#8F651C",
+  "emergencyAlert": "#B42318"
+}
