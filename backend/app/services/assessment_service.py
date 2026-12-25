@@ -100,8 +100,17 @@ class AssessmentService:
         self.terminology = TerminologyResolver(meta_p)
         self.kg_retriever = KnowledgeGraphRetriever()
         self.safety = safety_screener if safety_screener is not None else SafetyScreener(initialized=True)
-        secret_src = os.environ.get("SYMPAKIN_PROPOSAL_HMAC_KEY") or settings.admin_key or secrets.token_hex(32)
+        secret_src = os.environ.get("SYMPAKIN_PROPOSAL_HMAC_KEY") or settings.admin_key
+        if not secret_src:
+            key_file = settings.session_db_path.parent / ".sympakin_proposal_hmac.key"
+            key_file.parent.mkdir(parents=True, exist_ok=True)
+            if key_file.exists():
+                secret_src = key_file.read_text(encoding="utf-8").strip()
+            if not secret_src:
+                secret_src = secrets.token_hex(32)
+                key_file.write_text(secret_src, encoding="utf-8")
         self._proposal_hmac_secret: bytes = hashlib.sha256(f"sympakin-proposal-v5er:{secret_src}".encode("utf-8")).digest()
+        self._assoc_readiness: dict[str, Any] = {"state": "COLD", "warmed_bundles": [], "last_error": None}
         self.sessions = SessionRepository(
             db_path=settings.session_db_path,
             ttl_seconds=settings.session_ttl_seconds,
@@ -1546,8 +1555,30 @@ class AssessmentService:
             "registered_engines_count": len(coord.capabilities),
             "default_active_engines": [eid for eid, sp in coord.capabilities.items() if sp.activation_status == "LEGACY_DEFAULT_ACTIVE"],
             "runtime_artifacts": coord.loader.status_summary(),
+            "association_readiness": self.get_association_readiness(),
             "offline_only": True,
         }
+
+    def get_association_readiness(self) -> dict[str, Any]:
+        return dict(self._assoc_readiness)
+
+    def prewarm_association_async(self) -> None:
+        if self._assoc_readiness.get("state") in ("WARMING", "READY"):
+            return
+        self._assoc_readiness = {"state": "WARMING", "warmed_bundles": [], "last_error": None}
+        import threading
+        def _run() -> None:
+            try:
+                warmed: list[str] = []
+                prof = "research_only" if self.settings.nlp_license_profile == "research_only" else "unrestricted"
+                self.reasoning_coordinator.loader.get_association_engine(prof, 1)
+                warmed.append(f"{prof}_cohort_1")
+                self.reasoning_coordinator.loader.get_association_engine(prof, 4)
+                warmed.append(f"{prof}_cohort_4")
+                self._assoc_readiness = {"state": "READY", "warmed_bundles": warmed, "last_error": None}
+            except Exception as exc:
+                self._assoc_readiness = {"state": "FAILED", "warmed_bundles": [], "last_error": type(exc).__name__}
+        threading.Thread(target=_run, daemon=True, name="sympakin-assoc-prewarm").start()
 
     def get_reasoning_capabilities(self) -> dict[str, Any]:
         coord = self.reasoning_coordinator

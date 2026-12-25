@@ -41,7 +41,10 @@ def load_settings(config_path: Path | None = None) -> Settings:
     db_env = os.environ.get("SYMPAKIN_SESSION_DB_PATH") or str(b_cfg.get("session_db_path", "artifacts/sessions/sympakin_sessions.db"))
     db_path = Path(db_env) if Path(db_env).is_absolute() else (ROOT / db_env)
 
-    origins_raw = os.environ.get("SYMPAKIN_ALLOWED_ORIGINS", "http://127.0.0.1:3000,http://localhost:3000")
+    origins_raw = os.environ.get(
+        "SYMPAKIN_ALLOWED_ORIGINS",
+        "http://127.0.0.1:3000,http://localhost:3000,http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:4173,http://localhost:4173",
+    )
     origins = tuple(o.strip() for o in origins_raw.split(",") if o.strip())
 
     return Settings(

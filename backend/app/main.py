@@ -26,9 +26,12 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        import os
         app.state.settings = settings
         app.state.assessment_service = AssessmentService(settings)
         app.state.conversation_engine = ConversationEngine(app.state.assessment_service)
+        if os.environ.get("SYMPAKIN_PREWARM_ASSOCIATION", "0") == "1":
+            app.state.assessment_service.prewarm_association_async()
         logger.info("SympAkin V3+V4.1 backend initialized cleanly (dataset=%s)", settings.dataset_snapshot_version)
         try:
             yield

@@ -64,6 +64,7 @@ def health_ready(svc: AssessmentService = Depends(get_service)) -> dict[str, obj
         "sqlite_integrity_ok": db_ok,
         "safety_subsystem": "active",
         "model_loaded": f"{svc.manifest['model_id']}:{svc.manifest['model_version']}",
+        "association_readiness": svc.get_association_readiness(),
     }
 
 
