@@ -7,6 +7,7 @@ from typing import Any
 
 from backend.app.reasoning.artifact_loader import BoundedRuntimeArtifactManager
 from backend.app.reasoning.disease_identity import resolve_disease_identity
+from backend.app.reasoning.evidence_projection import _load_canonical_symptom_bridge_candidates
 from backend.app.reasoning.schemas import (
     CanonicalEvidenceObservation,
     CoordinatedQuestionProposal,
@@ -36,15 +37,28 @@ def execute_association_adapter(
     eng = loader.get_association_engine(license_profile=license_profile, cohort=int(cohort))
 
     obs_map = {obs.observation_id: obs for obs in confirmed_obs}
+    cand_bridge = _load_canonical_symptom_bridge_candidates()
     ev_list: list[dict[str, Any]] = []
+    seen_csids: set[str] = set()
     for r in proj_records:
         if not r.eligible or not r.target_feature:
             continue
         obs = obs_map.get(r.observation_id)
         if not obs:
             continue
+        csid = r.target_feature
+        if csid not in eng.bundle.symptom_to_idx:
+            # Resolve indexed CANSYM_* node from verified DDXPlus crosswalk candidates without modifying frozen CSR bundles
+            alt_cands = cand_bridge.get(obs.original_source_concept) or cand_bridge.get(str(obs.canonical_concept_id)) or []
+            matched = next((c for c in alt_cands if c in eng.bundle.symptom_to_idx), None)
+            if matched is None:
+                continue
+            csid = matched
+        if csid in seen_csids:
+            continue
+        seen_csids.add(csid)
         ev_list.append({
-            "canonical_evidence_id": r.target_feature,
+            "canonical_evidence_id": csid,
             "evidence_state": obs.evidence_state.value,
             "confirmation_status": "CONFIRMED",
             "temporality": obs.temporality,

@@ -20,16 +20,16 @@ CANONICAL_TO_DDXPLUS: dict[str, tuple[str, str | None]] = {
     "CURATED:REGIONAL_PAIN": ("E_53", None),
     "HP:0002018": ("E_148", None),   # Nausea
     "HP:0002013": ("E_148", None),   # Vomiting
-    "HP:0002014": ("E_78", None),    # Diarrhea
-    "HP:0033050": ("E_181", None),   # Sore throat
+    "HP:0002014": ("E_51", None),    # Diarrhea (E_51: diarrhea / stool frequency)
+    "HP:0033050": ("E_97", None),    # Sore throat (E_97: sore throat)
     "HP:0012378": ("E_88", None),    # Fatigue
-    "HP:0002321": ("E_79", None),    # Dizziness
-    "HP:0031417": ("E_173", None),   # Runny nose
-    "HP:0001742": ("E_144", None),   # Nasal congestion
-    "HP:0030828": ("E_215", None),   # Wheezing
-    "HP:0001962": ("E_151", None),   # Palpitations
+    "HP:0002321": ("E_76", None),    # Dizziness (E_76: slightly dizzy/lightheaded)
+    "HP:0031417": ("E_181", None),   # Runny nose (E_181: nasal congestion / clear runny nose)
+    "HP:0001742": ("E_181", None),   # Nasal congestion (E_181)
+    "HP:0030828": ("E_214", None),   # Wheezing (E_214: wheezing sound on exhale)
+    "HP:0001962": ("E_155", None),   # Palpitations (E_155: heart racing / palpitations)
     "HP:0000988": ("E_129", None),   # Skin rash
-    "HP:0025143": ("E_50", None),    # Chills (verified if E_50 in DDXPlus, checked below dynamically)
+    "HP:0025143": ("E_94", None),    # Chills (E_94: chills or shivers)
 }
 
 SURFACE_TO_DDXPLUS: dict[str, tuple[str, str | None]] = {
@@ -45,17 +45,22 @@ SURFACE_TO_DDXPLUS: dict[str, tuple[str, str | None]] = {
     "breathe normally": ("E_66", None),
     "nausea": ("E_148", None),
     "vomiting": ("E_148", None),
-    "diarrhea": ("E_78", None),
-    "sore throat": ("E_181", None),
-    "throat hurts": ("E_181", None),
+    "diarrhea": ("E_51", None),
+    "sore throat": ("E_97", None),
+    "throat hurts": ("E_97", None),
     "fatigue": ("E_88", None),
-    "dizziness": ("E_79", None),
-    "nasal congestion": ("E_144", None),
-    "nose is blocked": ("E_144", None),
-    "blocked nose": ("E_144", None),
-    "runny nose": ("E_173", None),
-    "wheezing": ("E_215", None),
-    "palpitations": ("E_151", None),
+    "dizziness": ("E_76", None),
+    "nasal congestion": ("E_181", None),
+    "nose is blocked": ("E_181", None),
+    "blocked nose": ("E_181", None),
+    "runny nose": ("E_181", None),
+    "wheezing": ("E_214", None),
+    "palpitations": ("E_155", None),
+    "chills": ("E_94", None),
+    "heartburn": ("E_173", None),
+    "muscle pain": ("E_144", None),
+    "sweating": ("E_50", None),
+    "swelling": ("E_151", None),
     "rash": ("E_129", None),
     "skin rash": ("E_129", None),
     "abdominal pain": ("E_55", "V_187"),

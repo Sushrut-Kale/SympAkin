@@ -21,33 +21,43 @@ ROOT = Path("S:/SympAkin")
 
 
 @lru_cache(maxsize=1)
-def _load_canonical_symptom_bridge() -> dict[str, str]:
-    """Map surface strings, HPO IDs & DDX E_* IDs to V5.0-A/B canonical symptom IDs."""
+def _load_canonical_symptom_bridge_candidates() -> dict[str, list[str]]:
+    """Map surface strings, HPO IDs & DDX E_* IDs to ordered candidate V5.0-A/B canonical symptom IDs."""
     sym_p = ROOT / "medical_data_repository" / "12_reasoning_v5_0_a" / "canonical_symptoms" / "canonical_symptom_registry.parquet"
-    if not sym_p.is_file():
-        return {}
-    df = pd.read_parquet(sym_p, columns=["canonical_symptom_id", "preferred_name", "hpo_ids", "ddxplus_evidence_ids"])
-    lk: dict[str, str] = {}
-    for cid, pname, hpos, eids in zip(df["canonical_symptom_id"], df["preferred_name"], df["hpo_ids"], df["ddxplus_evidence_ids"]):
-        scid = str(cid)
-        if pname and pd.notna(pname):
-            lk.setdefault(str(pname).strip().lower(), scid)
-        if hpos and pd.notna(hpos):
-            for h in str(hpos).split("|"):
-                if h.strip():
-                    lk.setdefault(h.strip(), scid)
-        if eids and pd.notna(eids):
-            for e in str(eids).split("|"):
-                ec = e.strip()
-                if ec and ec.lower() != "nan":
-                    lk.setdefault(ec, scid)
-    # Authoritative DDXPlus bridge links
+    lk: dict[str, list[str]] = {}
+    if sym_p.is_file():
+        df = pd.read_parquet(sym_p, columns=["canonical_symptom_id", "preferred_name", "hpo_ids", "ddxplus_evidence_ids"])
+        for cid, pname, hpos, eids in zip(df["canonical_symptom_id"], df["preferred_name"], df["hpo_ids"], df["ddxplus_evidence_ids"]):
+            scid = str(cid)
+            if pname and pd.notna(pname):
+                k = str(pname).strip().lower()
+                if scid not in lk.setdefault(k, []):
+                    lk[k].append(scid)
+            if hpos and pd.notna(hpos):
+                for h in str(hpos).split("|"):
+                    hs = h.strip()
+                    if hs and scid not in lk.setdefault(hs, []):
+                        lk[hs].append(scid)
+            if eids and pd.notna(eids):
+                for e in str(eids).split("|"):
+                    ec = e.strip()
+                    if ec and ec.lower() != "nan" and scid not in lk.setdefault(ec, []):
+                        lk[ec].append(scid)
     cw_lk = load_ddxplus_crosswalk_lookup()
     for eid, rec in cw_lk["by_eid"].items():
         csids = rec.get("canonical_symptom_ids")
-        if eid not in lk and csids is not None and len(csids) > 0:
-            lk[eid] = str(csids[0])
+        if csids is not None:
+            for c in csids:
+                sc = str(c)
+                if sc and sc not in lk.setdefault(eid, []):
+                    lk[eid].append(sc)
     return lk
+
+
+@lru_cache(maxsize=1)
+def _load_canonical_symptom_bridge() -> dict[str, str]:
+    """Map surface strings, HPO IDs & DDX E_* IDs to primary V5.0-A/B canonical symptom ID."""
+    return {k: v[0] for k, v in _load_canonical_symptom_bridge_candidates().items() if v}
 
 
 def project_ledger_for_engine(
@@ -207,6 +217,15 @@ def project_ledger_for_engine(
         else:
             rec_cw = cw_lk["by_eid"].get(src)
             if rec_cw:
+                par_ok, par_err = check_parent_dependency(src, active_ddx_present, explicit_ddx_absent)
+                if not par_ok:
+                    unsup_cnt += 1
+                    records.append(ProjectedFeatureRecord(
+                        observation_id=obs.observation_id, target_engine=engine_id, mapping_method="PARENT_DEPENDENCY_GATE",
+                        mapping_reliability=float(rec_cw["mapping_reliability"]), eligible=False, license_profile=target_license,
+                        dependency_group=rec_cw.get("parent_evidence"), rejection_reason=par_err,
+                    ))
+                    continue
                 bclass = str(rec_cw["bridge_classification"])
                 if bclass == "AMBIGUOUS":
                     amb_cnt += 1
