@@ -18,6 +18,8 @@ LEGAL_DIALOGUE_TRANSITIONS: dict[DialogueState, frozenset[DialogueState]] = {
     DialogueState.AWAITING_INITIAL_COMPLAINT: frozenset({
         DialogueState.AWAITING_INITIAL_COMPLAINT,
         DialogueState.EXTRACTING_OBSERVATIONS,
+        DialogueState.AWAITING_CLARIFICATION,
+        DialogueState.INSUFFICIENT_INFORMATION,
         DialogueState.ASSESSMENT_PAUSED,
         DialogueState.ESCALATION_REQUIRED,
         DialogueState.SESSION_EXPIRED,

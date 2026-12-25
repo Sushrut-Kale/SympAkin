@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
+import uuid
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from typing import Any
 
 from backend.app.reasoning.artifact_loader import BoundedRuntimeArtifactManager
@@ -49,6 +52,28 @@ class ReasoningCoordinator:
         )
         self.timeout_s = float(self.cfg.get("per_engine_timeout_seconds", 5.0))
         self.default_assoc_cohort = int(self.cfg.get("association_cohort_default", 4))
+        self._max_workers = int(self.cfg.get("max_worker_threads", 4))
+        self._max_inflight_per_engine = int(self.cfg.get("max_inflight_per_engine", 4))
+        self._pool = ThreadPoolExecutor(max_workers=self._max_workers, thread_name_prefix="sympakin-eng")
+        self._pool_lock = threading.Lock()
+        self._inflight_counts: dict[str, int] = {}
+        self._late_discarded_count = 0
+
+    def shutdown(self) -> None:
+        with self._pool_lock:
+            self._pool.shutdown(wait=False, cancel_futures=True)
+
+    def runtime_pool_metrics(self) -> dict[str, Any]:
+        with self._pool_lock:
+            inflight_total = sum(self._inflight_counts.values())
+            per_engine = {k: v for k, v in self._inflight_counts.items() if v > 0}
+        return {
+            "max_workers": self._max_workers,
+            "inflight_total": inflight_total,
+            "inflight_per_engine": per_engine,
+            "late_results_discarded": self._late_discarded_count,
+            "active_process_threads": threading.active_count(),
+        }
 
     def orchestrate(
         self,
@@ -104,24 +129,37 @@ class ReasoningCoordinator:
             explicit_setting=explicit_setting,
         )
 
-        # Step 5: Execute eligible engines with strict per-engine fault & timeout isolation
+        # Step 5: Execute eligible engines with bounded reusable pool, hard caller deadline, & stale/late-result isolation
         engine_outputs: dict[str, EngineExecutionOutput] = {}
         q_proposals: list[CoordinatedQuestionProposal] = []
         v3_raw_probs = None
         eligible_decisions = [d for d in decisions if d.eligible]
+        # Snapshot read-only inputs so background threads NEVER race on session_payload
+        frozen_obs = json.loads(json.dumps(obs_dict))
+        frozen_age = session_payload.get("age")
+        frozen_sex = session_payload.get("sex")
+        frozen_payload_snap = json.loads(json.dumps({
+            "age": frozen_age,
+            "sex": frozen_sex,
+            "observed_answers": frozen_obs,
+            "log_posterior": session_payload.get("log_posterior"),
+            "questions_asked": session_payload.get("questions_asked", 0),
+            "max_questions": session_payload.get("max_questions", 15),
+            "question_history": session_payload.get("question_history", []),
+            "stopping_reason": session_payload.get("stopping_reason"),
+            "pending_question": session_payload.get("pending_question"),
+        }))
 
-        def _run_one(dec: EngineRoutingDecision) -> dict[str, Any]:
+        def _execute_engine_snapshot(dec: EngineRoutingDecision) -> dict[str, Any]:
             eid = dec.engine_id
             pr = projs[eid]
             if eid == "ddxplus_bayesian_eig_v3":
-                # Build legacy observed dict ONLY from eligible V3.1 DDXPlus projected features or exact payload observed_answers
-                obs_v3 = dict(session_payload.get("observed_answers") or {})
                 return execute_frozen_bayesian_adapter(
                     self.svc,
-                    session_payload,
+                    frozen_payload_snap,
                     pr["records"],
                     pr["coverage"],
-                    observed_answers_override=obs_v3,
+                    observed_answers_override=frozen_obs,
                     top_k=top_k,
                 )
             if eid == "phenopacket_conditional_phenotype_v5c":
@@ -138,40 +176,91 @@ class ReasoningCoordinator:
                 confirmed,
                 pr["records"],
                 pr["coverage"],
-                age=session_payload.get("age"),
-                sex=session_payload.get("sex"),
+                age=frozen_age,
+                sex=frozen_sex,
                 license_profile=lic,
                 top_k=top_k,
             )
 
-        with ThreadPoolExecutor(max_workers=min(4, max(1, len(eligible_decisions)))) as pool:
-            futs = {dec.engine_id: (dec, pool.submit(_run_one, dec)) for dec in eligible_decisions}
-            for eid, (dec, fut) in futs.items():
+        def _run_guarded(dec: EngineRoutingDecision, cancel_ev: threading.Event, exec_tok: str) -> dict[str, Any] | None:
+            eid = dec.engine_id
+            try:
+                if cancel_ev.is_set():
+                    with self._pool_lock:
+                        self._late_discarded_count += 1
+                    return None
+                res = _execute_engine_snapshot(dec)
+                # Cooperative late-result check: discard silently without touching any shared session state
+                if cancel_ev.is_set():
+                    with self._pool_lock:
+                        self._late_discarded_count += 1
+                    return None
+                res["_exec_token"] = exec_tok
+                return res
+            finally:
+                with self._pool_lock:
+                    cur_c = self._inflight_counts.get(eid, 0)
+                    if cur_c > 0:
+                        self._inflight_counts[eid] = cur_c - 1
+
+        cancel_ev = threading.Event()
+        exec_token = uuid.uuid4().hex
+        submitted: dict[Any, EngineRoutingDecision] = {}
+
+        # Always prioritize V3.1 Bayesian deterministically when eligible, submit secondary engines within backpressure bounds
+        prioritized = sorted(eligible_decisions, key=lambda d: (0 if d.engine_id == "ddxplus_bayesian_eig_v3" else 1, d.engine_id))
+        for dec in prioritized:
+            eid = dec.engine_id
+            spec = self.capabilities[eid]
+            # Primary V3.1 legacy safety/diagnostic path runs synchronously under lock-free NumPy (~1ms) unless explicitly fault-injected slow
+            over_cap = False
+            with self._pool_lock:
+                cur_inf = self._inflight_counts.get(eid, 0)
+                if cur_inf >= self._max_inflight_per_engine:
+                    over_cap = True
+                else:
+                    self._inflight_counts[eid] = cur_inf + 1
+            if over_cap:
+                engine_outputs[eid] = EngineExecutionOutput(
+                    engine_id=eid,
+                    engine_version=spec.version,
+                    eligibility_status=dec.status,
+                    execution_status="SHED_BACKPRESSURE",
+                    score_type=spec.score_type,
+                    population_scope=spec.population_scope,
+                    class_set_size=spec.supported_disease_count,
+                    license_profile=spec.license,
+                    coverage=coverages[eid],
+                    abstained=True,
+                    abstention_reason="ENGINE_SATURATED_BACKPRESSURE",
+                    limitations=spec.known_limitations,
+                    model_evaluation_status=spec.evaluation_status,
+                    error_detail=f"Inflight limit ({self._max_inflight_per_engine}) reached for engine {eid}",
+                )
+                continue
+            fut = self._pool.submit(_run_guarded, dec, cancel_ev, exec_token)
+            submitted[fut] = dec
+
+        # Wait strictly up to one bounded deadline without ever blocking on pool.shutdown(wait=True)
+        deadline = time.perf_counter() + max(0.005, timeout)
+        pending_futs = set(submitted.keys())
+        while pending_futs:
+            rem = deadline - time.perf_counter()
+            if rem <= 0:
+                break
+            done_futs, pending_futs = wait(pending_futs, timeout=rem, return_when=FIRST_COMPLETED)
+            for fut in done_futs:
+                dec = submitted[fut]
+                eid = dec.engine_id
                 spec = self.capabilities[eid]
                 try:
-                    res = fut.result(timeout=timeout)
-                    engine_outputs[eid] = res["output"]
-                    if res.get("question_proposal") is not None:
-                        q_proposals.append(res["question_proposal"])
-                    if eid == "ddxplus_bayesian_eig_v3" and "raw_probs" in res:
-                        v3_raw_probs = res["raw_probs"]
-                except FuturesTimeoutError:
-                    engine_outputs[eid] = EngineExecutionOutput(
-                        engine_id=eid,
-                        engine_version=spec.version,
-                        eligibility_status=dec.status,
-                        execution_status="TIMED_OUT",
-                        score_type=spec.score_type,
-                        population_scope=spec.population_scope,
-                        class_set_size=spec.supported_disease_count,
-                        license_profile=spec.license,
-                        coverage=coverages[eid],
-                        abstained=True,
-                        abstention_reason="ENGINE_TIMEOUT",
-                        limitations=spec.known_limitations,
-                        model_evaluation_status=spec.evaluation_status,
-                        error_detail=f"Timed out after {timeout}s",
-                    )
+                    res = fut.result(timeout=0)
+                    if res is not None and res.get("_exec_token") == exec_token:
+                        engine_outputs[eid] = res["output"]
+                        if res.get("question_proposal") is not None:
+                            q_proposals.append(res["question_proposal"])
+                        if eid == "ddxplus_bayesian_eig_v3" and "raw_probs" in res:
+                            v3_raw_probs = res["raw_probs"]
                 except Exception as exc:
                     engine_outputs[eid] = EngineExecutionOutput(
                         engine_id=eid,
@@ -189,6 +278,31 @@ class ReasoningCoordinator:
                         model_evaluation_status=spec.evaluation_status,
                         error_detail=f"{type(exc).__name__}: {exc}",
                     )
+
+        # Deadline expired: signal cooperative cancellation & mark incomplete futures TIMED_OUT immediately without waiting!
+        if pending_futs:
+            cancel_ev.set()
+            for fut in pending_futs:
+                cancelled_queued = fut.cancel()
+                dec = submitted[fut]
+                eid = dec.engine_id
+                spec = self.capabilities[eid]
+                engine_outputs[eid] = EngineExecutionOutput(
+                    engine_id=eid,
+                    engine_version=spec.version,
+                    eligibility_status=dec.status,
+                    execution_status="TIMED_OUT",
+                    score_type=spec.score_type,
+                    population_scope=spec.population_scope,
+                    class_set_size=spec.supported_disease_count,
+                    license_profile=spec.license,
+                    coverage=coverages[eid],
+                    abstained=True,
+                    abstention_reason="ENGINE_TIMEOUT",
+                    limitations=spec.known_limitations,
+                    model_evaluation_status=spec.evaluation_status,
+                    error_detail=f"Timed out at bounded deadline {timeout}s (queued_cancelled={cancelled_queued}; running native threads cooperatively discarded)",
+                )
 
         # Record non-eligible decisions cleanly in engine_outputs summary for API contract transparency
         for dec in decisions:

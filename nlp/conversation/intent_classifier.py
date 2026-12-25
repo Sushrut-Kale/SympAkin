@@ -16,14 +16,18 @@ SUMMARY_RE = re.compile(r"\b(?:summary|summarize|what have i told you|recap|what
 WHY_Q_RE = re.compile(r"\b(?:why are you asking|why do you ask|reason for this question|explain that question)\b", re.IGNORECASE)
 MEANING_Q_RE = re.compile(r"\b(?:what does (?:this|that|it|the symptom|[a-z ]{2,25}) mean|define|what do you mean by)\b", re.IGNORECASE)
 EXPLAIN_DX_RE = re.compile(r"\b(?:what do you think i have|what is my diagnosis|what could it be|explain my result|differential)\b", re.IGNORECASE)
-SKIP_RE = re.compile(r"\b(?:skip|pass|prefer not to answer|rather not answer|prefer not to say|don'?t want to answer|next question)\b", re.IGNORECASE)
+SKIP_RE = re.compile(r"\b(?:skip(?:\s+this\s+question)?|pass|prefer not to answer|rather not answer|prefer not to say|don'?t want to answer|next question)\b", re.IGNORECASE)
+UNKNOWN_ANS_RE = re.compile(
+    r"\b(?:i\s+)?(?:don'?t|do\s+not|cannot|can'?t)\s+(?:know|remember|tell)\b|\b(?:i\s+)?(?:haven'?t|have\s+not)\s+checked\b|\b(?:i\s+)?have\s+no\s+idea\b|\bno\s+idea\b",
+    re.IGNORECASE,
+)
 CONFIRM_ALL_RE = re.compile(r"\b(?:confirm all|accept all|all correct|yes,?\s*all|everything is right|looks good|that'?s right|that is correct|correct)\b", re.IGNORECASE)
 CONFIRM_SIMPLE_RE = re.compile(r"^\s*(?:yes|yeah|yep|yup|confirm|confirmed|accept|ok|okay|correct|right|agreed?)\b", re.IGNORECASE)
 REJECT_RE = re.compile(r"\b(?:reject|reject all|no,?\s*that'?s wrong|wrong|incorrect|remove|do not include|don'?t record)\b", re.IGNORECASE)
 CORRECTION_RE = re.compile(r"\b(?:actually|i meant|sorry|correction|change that|update that|not the (?:left|right)|gone away|no longer|resolved|i said\b.*\bnot)\b", re.IGNORECASE)
-UNCERTAIN_RE = re.compile(r"\b(?:not sure|unsure|i don'?t know|don'?t know|do not know|maybe|might be|possibly|not really|kind of|sort of|sometimes|hard to say)\b", re.IGNORECASE)
+UNCERTAIN_RE = re.compile(r"\b(?:not\s+sure|i'?m\s+unsure|unsure|maybe|might be|possibly|not really|kind of|sort of|sometimes|hard to say)\b", re.IGNORECASE)
 YES_PREFIX_RE = re.compile(r"^\s*(?:yes|yeah|yep|yup|i do|i have|definitely|certainly|affirmative)\b", re.IGNORECASE)
-NO_PREFIX_RE = re.compile(r"^\s*(?:no|nope|nah|i don'?t(?!\s+know)|i do not(?!\s+know)|not at all|never)\b", re.IGNORECASE)
+NO_PREFIX_RE = re.compile(r"^\s*(?:no(?!\s+idea)|nope|nah|i don'?t(?!\s+(?:know|remember))|i do not(?!\s+(?:know|remember))|not at all|never)\b", re.IGNORECASE)
 DURATION_RE = re.compile(r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:minutes?|hours?|days?|weeks?|months?|years?)\b|\b(?:yesterday|since\s+\w+|this morning|last week)\b", re.IGNORECASE)
 SEVERITY_RE = re.compile(r"\b(?:mild|moderate|severe|terrible|extreme|unbearable|8/10|out of 10|\d+/10)\b", re.IGNORECASE)
 FREQUENCY_RE = re.compile(r"\b(?:constant|intermittent|episodic|every\s+\w+|once a day|twice a day|all the time|occasionally)\b", re.IGNORECASE)
@@ -112,8 +116,8 @@ def classify_patient_intents(
         _add(PatientIntent.REQUEST_EXPLANATION, 0.92, "command_regex")
     if GREETING_RE.match(low):
         _add(PatientIntent.GREETING, 0.95, "greeting_regex")
-    if SKIP_RE.search(low):
-        _add(PatientIntent.SKIP_QUESTION, 0.94, "skip_regex")
+    if SKIP_RE.search(low) or (UNKNOWN_ANS_RE.search(low) and active_question):
+        _add(PatientIntent.SKIP_QUESTION, 0.94, "skip_or_unknown_regex")
 
     # 3. Explicit UI/API proposal actions take top authority
     if explicit_proposal_actions:
@@ -156,11 +160,11 @@ def classify_patient_intents(
             _add(PatientIntent.ANSWER_YES, 0.90, "binary_yes_plus_dialogue_model")
         elif NO_PREFIX_RE.match(low) or (pstat == "ABSENT" and ptype == "BINARY"):
             _add(PatientIntent.ANSWER_NO, 0.90, "binary_no_plus_dialogue_model")
-        if UNCERTAIN_RE.search(low) or pstat == "UNCERTAIN" or (pstat == "UNKNOWN" and ptype != "SKIPPED"):
+        if UNCERTAIN_RE.search(low) or (pstat == "UNCERTAIN" and not UNKNOWN_ANS_RE.search(low)):
             _add(PatientIntent.ANSWER_UNCERTAIN, 0.86, "hedged_uncertainty")
 
-    if UNCERTAIN_RE.search(low):
-        _add(PatientIntent.EXPRESS_UNCERTAINTY, 0.84, "uncertainty_cue")
+    if UNCERTAIN_RE.search(low) or UNKNOWN_ANS_RE.search(low):
+        _add(PatientIntent.EXPRESS_UNCERTAINTY, 0.84, "uncertainty_or_unknown_cue")
 
     # 8. Clinical Attribute Intents
     if DURATION_RE.search(low):

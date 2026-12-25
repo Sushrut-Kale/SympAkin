@@ -135,6 +135,8 @@ class AssessmentService:
             )
 
     def shutdown(self) -> None:
+        if self._reasoning_coordinator is not None:
+            self._reasoning_coordinator.shutdown()
         if self._owns_worker and getattr(self.nlp_pipeline, "worker_client", None) is not None:
             self.nlp_pipeline.worker_client.shutdown()
 

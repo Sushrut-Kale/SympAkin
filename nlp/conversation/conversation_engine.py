@@ -47,6 +47,8 @@ from nlp.conversation.intent_classifier import (
     SKIP_RE,
     STOP_RE,
     SUMMARY_RE,
+    UNCERTAIN_RE,
+    UNKNOWN_ANS_RE,
     WHY_Q_RE,
     classify_patient_intents,
 )
@@ -512,7 +514,8 @@ class ConversationEngine:
                 new_unsupported, safety_res, req_hash, idempotency_key, nlp_out, pres, degraded,
             )
 
-        # Process proposal confirmation / rejection / explicit actions
+        # Process proposal confirmation / rejection / explicit actions (enforcing immutable server proposal & HMAC)
+        all_initial_rejected_this_turn = False
         if "PROCESS_PROPOSAL_DECISION" in plan.steps or proposal_actions:
             DialogueStateMachine.apply_transition(conv, DialogueState.UPDATING_CONFIRMED_EVIDENCE, "process_proposal_decision", turn_id)
             batch_dec = build_confirmation_batch_from_turn(message, intent_res.priority_ordered_intents, active_props, proposal_actions)
@@ -531,42 +534,118 @@ class ConversationEngine:
                 )
 
             prop_by_id = {p["proposal_id"]: p for p in props}
-            for item in batch_dec["items"]:
-                pid = str(item["proposal_id"])
-                if pid not in prop_by_id:
-                    raise ValidationInputError(f"Unknown proposal_id '{pid}'.")
-                mp = prop_by_id[pid]
-                if mp.get("status") not in ("AWAITING_CONFIRMATION", "PROPOSED"):
-                    raise ValidationInputError(f"Proposal '{pid}' is no longer pending (status={mp.get('status')}).")
-                act = str(item.get("action", "CONFIRM")).upper()
-                eid = str(mp["evidence_id"]).strip()
-                if act == "REJECT":
-                    mp["status"] = "REJECTED"
-                    conv.setdefault("rejected_observations", []).append({"evidence_id": eid, "proposal_id": pid, "turn_id": turn_id})
-                    audit_log.append({"proposal_id": pid, "evidence_id": eid, "action": "REJECT", "timestamp": now_iso})
-                elif act == "CORRECT":
-                    pst = str(item.get("presence_status") or mp["proposed_assertion"]).upper()
-                    val = item.get("value") if item.get("value") is not None else mp.get("proposed_value")
-                    self.svc._validate_ddxplus_observation(eid, pst, val)
-                    mp["status"] = "CORRECTED"
-                    observed[eid] = {"presence_status": pst, "value": val}
-                    conv.setdefault("patient_corrections", []).append({"evidence_id": eid, "from": mp["proposed_assertion"], "to": pst, "turn_id": turn_id})
-                    audit_log.append({"proposal_id": pid, "evidence_id": eid, "action": "CORRECT", "final_assertion": pst, "timestamp": now_iso})
-                    evidence_confirmed_this_turn = True
-                else:
+            pg = conv.setdefault("progress_guard", {})
+            for idx_item, item in enumerate(batch_dec["items"], 1):
+                act = str(item.get("action") or "").upper()
+                if act not in ("CONFIRM", "REJECT", "CORRECT"):
+                    raise ValidationInputError(f"Invalid proposal action '{item.get('action')}'.")
+                if act == "CONFIRM":
+                    forbidden = set(item.keys()) - {"proposal_id", "action"}
+                    if forbidden:
+                        raise ValidationInputError(f"CONFIRM forbids immutable override fields: {sorted(forbidden)}.")
+                    pid = str(item.get("proposal_id") or "")
+                    if pid not in prop_by_id:
+                        raise ValidationInputError(f"Unknown proposal_id '{pid}'.")
+                    mp = prop_by_id[pid]
+                    self.svc._verify_server_proposal(mp, session_id, now_iso)
+                    eid = str(mp["evidence_id"]).strip()
                     pst = str(mp["proposed_assertion"]).upper()
                     val = mp.get("proposed_value")
                     self.svc._validate_ddxplus_observation(eid, pst, val)
+                    is_corr = bool(mp.get("is_correction_proposal", False))
                     mp["status"] = "CONFIRMED"
                     observed[eid] = {"presence_status": pst, "value": val}
                     if mp.get("clinical_attributes"):
                         conv.setdefault("confirmed_attributes", {})[eid] = mp["clinical_attributes"]
-                    audit_log.append({"proposal_id": pid, "evidence_id": eid, "action": "CONFIRM", "final_assertion": pst, "timestamp": now_iso})
+                    audit_log.append({"proposal_id": pid, "evidence_id": eid, "action": "CONFIRM", "final_assertion": pst, "is_correction_confirmed": is_corr, "timestamp": now_iso})
+                    pg["last_confirmed_revision"] = sess["revision"] + 1
+                    pg["last_progress_event"] = f"confirmed:{eid}"
+                    pg["last_progress_turn"] = turn_id
                     evidence_confirmed_this_turn = True
                     if active_q and eid == active_q.get("evidence_id"):
                         payload["questions_asked"] = int(payload.get("questions_asked", 0)) + 1
                         payload["pending_question"] = None
                         active_q = None
+                elif act == "REJECT":
+                    forbidden = set(item.keys()) - {"proposal_id", "action", "reason"}
+                    if forbidden:
+                        raise ValidationInputError(f"REJECT forbids unexpected fields: {sorted(forbidden)}.")
+                    pid = str(item.get("proposal_id") or "")
+                    if pid not in prop_by_id:
+                        raise ValidationInputError(f"Unknown proposal_id '{pid}'.")
+                    mp = prop_by_id[pid]
+                    self.svc._verify_server_proposal(mp, session_id, now_iso)
+                    eid = str(mp["evidence_id"]).strip()
+                    mp["status"] = "REJECTED"
+                    conv.setdefault("rejected_observations", []).append({"evidence_id": eid, "proposal_id": pid, "turn_id": turn_id})
+                    pg.setdefault("recently_rejected_concepts", []).append(eid)
+                    pg["last_progress_event"] = f"rejected:{eid}"
+                    pg["last_progress_turn"] = turn_id
+                    audit_log.append({"proposal_id": pid, "evidence_id": eid, "action": "REJECT", "timestamp": now_iso})
+                else:  # act == "CORRECT" -> stage NEW server-owned corrected proposal requiring explicit confirmation
+                    forbidden = set(item.keys()) - {"proposal_id", "evidence_id", "action", "presence_status", "value", "reason"}
+                    if forbidden:
+                        raise ValidationInputError(f"CORRECT forbids unexpected fields: {sorted(forbidden)}.")
+                    pid = item.get("proposal_id")
+                    eid_req = str(item.get("evidence_id") or "").strip() or None
+                    pst_new = str(item.get("presence_status") or "").upper()
+                    val_new = item.get("value")
+                    if not pst_new:
+                        raise ValidationInputError("CORRECT requires presence_status.")
+                    sup_pid = None
+                    if pid:
+                        if pid not in prop_by_id:
+                            raise ValidationInputError(f"Unknown proposal_id '{pid}'.")
+                        mp = prop_by_id[pid]
+                        self.svc._verify_server_proposal(mp, session_id, now_iso)
+                        if eid_req and eid_req != mp["evidence_id"]:
+                            raise ValidationInputError(f"CORRECT evidence_id mismatch on '{pid}'.")
+                        eid = str(mp["evidence_id"]).strip()
+                        mp["status"] = "SUPERSEDED_BY_CORRECTION"
+                        sup_pid = str(pid)
+                    elif eid_req and (eid_req in observed or any(p.get("evidence_id") == eid_req for p in props)):
+                        eid = eid_req
+                    else:
+                        raise ValidationInputError("CORRECT requires proposal_id or existing evidence_id.")
+                    self.svc._validate_ddxplus_observation(eid, pst_new, val_new)
+                    from datetime import timedelta as _td
+                    corr_exp_iso = (datetime.now(timezone.utc) + _td(seconds=int(self.cfg.get("proposal_ttl_seconds", 900)))).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    new_pid = f"prop_r{sess['revision'] + 1}_{eid}_corr{idx_item}"
+                    corr_prop = self.svc._finalize_server_proposal({
+                        "proposal_id": new_pid,
+                        "session_id": session_id,
+                        "assessment_id": session_id,
+                        "conversation_id": session_id,
+                        "session_revision": sess["revision"] + 1,
+                        "proposal_version": "5.0-e-r",
+                        "canonical_concept_id": eid,
+                        "evidence_id": eid,
+                        "original_span": {"text": item.get("reason") or f"User correction for {eid}", "start": 0, "end": 0},
+                        "source_observation_ref": {"supersedes_proposal_id": sup_pid, "supersedes_evidence_id": eid},
+                        "proposed_assertion": pst_new,
+                        "proposed_value": val_new,
+                        "clinical_attributes": {"temporality": "CURRENT", "experiencer": "PATIENT", "is_correction_proposal": True},
+                        "confidence": {"overall": 1.0},
+                        "mapping_confidence": 1.0,
+                        "model_version": {},
+                        "provenance": {"source_dataset": "user_correction_staged", "extraction_method": "explicit_correction_workflow", "license_tier": payload.get("license_profile", "unrestricted")},
+                        "ambiguity_status": "NONE",
+                        "validation_status": "VALIDATED_PENDING_CONFIRMATION",
+                        "status": "AWAITING_CONFIRMATION",
+                        "is_correction_proposal": True,
+                        "supersedes_proposal_id": sup_pid,
+                        "supersedes_evidence_id": eid,
+                        "created_at": now_iso,
+                        "expires_at": corr_exp_iso,
+                    })
+                    props.append(corr_prop)
+                    conv.setdefault("patient_corrections", []).append({"evidence_id": eid, "to": pst_new, "turn_id": turn_id, "confirmed": False, "staged_proposal_id": new_pid})
+                    audit_log.append({"proposal_id": new_pid, "supersedes_proposal_id": sup_pid, "evidence_id": eid, "action": "CORRECT_PROPOSED", "final_assertion": pst_new, "timestamp": now_iso})
+                    pg["last_progress_event"] = f"correction_staged:{eid}"
+                    pg["last_progress_turn"] = turn_id
+
+            if not observed and not [p for p in props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")] and batch_dec["items"] and all(str(x.get("action", "")).upper() == "REJECT" for x in batch_dec["items"]):
+                all_initial_rejected_this_turn = True
             cur_dstate = DialogueState.UPDATING_CONFIRMED_EVIDENCE
 
         # Process corrections (to pending proposals or confirmed evidence -> always staged cleanly for confirmation!)
@@ -598,18 +677,44 @@ class ConversationEngine:
             payload["asked_clarification_keys"] = list(dict.fromkeys(asked_list))
 
         # Process SKIP_ACTIVE_QUESTION without marking ABSENT
-        if "SKIP_ACTIVE_QUESTION" in plan.steps and active_q:
+        # Process SKIP / UNKNOWN / UNCERTAIN answers on active_q cleanly WITHOUT converting to ABSENT or repeating endlessly!
+        pg = conv.setdefault("progress_guard", {})
+        if active_q and ("SKIP_ACTIVE_QUESTION" in plan.steps or PatientIntent.ANSWER_UNCERTAIN in intent_res.priority_ordered_intents):
             seid = active_q["evidence_id"]
-            if seid not in conv.setdefault("skipped_questions", []):
-                conv["skipped_questions"].append(seid)
-            observed.setdefault(seid, {"presence_status": "UNKNOWN", "value": None})
-            payload["pending_question"] = None
-            active_q = None
-            custom_note = "Okay, we will skip that question and mark it as unknown."
+            low_msg = message.strip().lower()
+            is_true_unknown = bool(UNKNOWN_ANS_RE.search(low_msg) or "SKIP_ACTIVE_QUESTION" in plan.steps)
+            if is_true_unknown:
+                observed[seid] = {"presence_status": "UNKNOWN", "value": None}
+                if seid not in conv.setdefault("skipped_questions", []):
+                    conv["skipped_questions"].append(seid)
+                if seid not in pg.setdefault("recently_skipped_questions", []):
+                    pg["recently_skipped_questions"].append(seid)
+                pg["last_progress_event"] = f"unknown_or_skipped:{seid}"
+                pg["last_progress_turn"] = turn_id
+                payload["pending_question"] = None
+                active_q = None
+                evidence_confirmed_this_turn = True
+                custom_note = (
+                    "I have recorded that as unknown and will move on to another question."
+                    if UNKNOWN_ANS_RE.search(low_msg)
+                    else "Okay, we will skip that question and mark it as unknown."
+                )
+            elif not (nlp_out.get("extracted_entities") or []):
+                observed[seid] = {"presence_status": "UNCERTAIN", "value": None}
+                if seid not in conv.setdefault("skipped_questions", []):
+                    conv["skipped_questions"].append(seid)
+                if seid not in pg.setdefault("uncertain_questions", []):
+                    pg["uncertain_questions"].append(seid)
+                pg["last_progress_event"] = f"uncertain:{seid}"
+                pg["last_progress_turn"] = turn_id
+                payload["pending_question"] = None
+                active_q = None
+                evidence_confirmed_this_turn = True
+                custom_note = "Got it — I have noted your answer as uncertain and moved to the next question."
 
         # Extract medical NLP answers & additional symptoms -> stage strictly as AWAITING_CONFIRMATION proposals!
         newly_staged_props: list[dict[str, Any]] = []
-        if ("INTERPRET_CONTEXTUAL_ANSWER" in plan.steps or "EXTRACT_AND_PROPOSE_OBSERVATIONS" in plan.steps or corr_info["correction_kind"] in ("CONFIRMED_EVIDENCE_CORRECTION", "TEMPORAL_EVOLUTION_UPDATE", "NEW_CORRECTION_PROPOSAL")) and not pure_cmd:
+        if ("INTERPRET_CONTEXTUAL_ANSWER" in plan.steps or "EXTRACT_AND_PROPOSE_OBSERVATIONS" in plan.steps or corr_info["correction_kind"] in ("CONFIRMED_EVIDENCE_CORRECTION", "TEMPORAL_EVOLUTION_UPDATE", "NEW_CORRECTION_PROPOSAL")) and not pure_cmd and not evidence_confirmed_this_turn:
             if cur_dstate not in (DialogueState.EXTRACTING_OBSERVATIONS, DialogueState.PROCESSING_CORRECTION, DialogueState.UPDATING_CONFIRMED_EVIDENCE):
                 DialogueStateMachine.apply_transition(conv, DialogueState.EXTRACTING_OBSERVATIONS, "extract_observations", turn_id)
                 cur_dstate = DialogueState.EXTRACTING_OBSERVATIONS
@@ -660,8 +765,92 @@ class ConversationEngine:
             conv, pending_clars, ambiguous_refs, contradictions,
             max_attempts=int(self.cfg.get("max_clarification_attempts_per_concept", 2)),
         )
-        if chosen_clar and chosen_clar not in remaining_clars and chosen_clar.get("category") not in ("AMBIGUOUS_REFERENCE", "CONFLICTING_OBSERVATIONS"):
-            pass  # surfaced this turn; remaining kept in pending_clarifications
+        # Guided recovery for rejected initial proposals or unmapped complaints (never trap in empty AWAITING_INITIAL_COMPLAINT!)
+        max_clar_cap = int(self.cfg.get("max_clarification_attempts_per_concept", 2))
+        if not observed and not active_props and not active_q and chosen_clar is None and not safety_res.get("escalation_required"):
+            if all_initial_rejected_this_turn:
+                pg["rejected_initial_batches"] = int(pg.get("rejected_initial_batches", 0)) + 1
+                if pg["rejected_initial_batches"] < max_clar_cap:
+                    chosen_clar = {
+                        "clarification_id": f"clar_rejected_init_{turn_id}",
+                        "category": "REJECTED_INITIAL_PROPOSAL_RECOVERY",
+                        "trigger_text": "rejected_initial_proposals",
+                        "prompt": "I discarded those observations so none were recorded. Could you briefly describe another physical symptom you are having, or choose an option to continue or stop?",
+                        "options": [
+                            {"label": "Fever"}, {"label": "Cough"}, {"label": "Pain"},
+                            {"label": "Shortness of breath"}, {"label": "Stop assessment"},
+                        ],
+                        "attempt": pg["rejected_initial_batches"],
+                        "max_attempts": max_clar_cap,
+                    }
+                    custom_note = "Those initial proposals were rejected and excluded."
+                else:
+                    assessment_state_str = AssessmentState.INSUFFICIENT_EVIDENCE.value
+                    payload["stopping_reason"] = "REJECTED_PROPOSALS_NO_CONFIRMED_EVIDENCE"
+                    payload["abstained"] = True
+            elif ("RESPOND_ABSTAIN_CLARIFY" in plan.steps or "RESPOND_OUT_OF_SCOPE" in plan.steps or new_unsupported) and (
+                DialogueState(conv["dialogue_state"]) in (DialogueState.AWAITING_INITIAL_COMPLAINT, DialogueState.EXTRACTING_OBSERVATIONS, DialogueState.AWAITING_CLARIFICATION)
+            ):
+                pg["unsupported_turns"] = int(pg.get("unsupported_turns", 0)) + 1
+                if pg["unsupported_turns"] <= 1:
+                    chosen_clar = {
+                        "clarification_id": f"clar_unsupported_init_{turn_id}",
+                        "category": "UNSUPPORTED_EVIDENCE_MAPPING",
+                        "trigger_text": message[:60],
+                        "prompt": "I did not recognize a supported medical symptom from your description, so nothing was recorded. You can describe a symptom like fever, cough, shortness of breath, or pain, or stop the assessment.",
+                        "options": [
+                            {"label": "Fever"}, {"label": "Cough"}, {"label": "Pain"},
+                            {"label": "Shortness of breath"}, {"label": "Stop assessment"},
+                        ],
+                        "attempt": 1,
+                        "max_attempts": max_clar_cap,
+                    }
+                else:
+                    assessment_state_str = AssessmentState.INSUFFICIENT_EVIDENCE.value
+                    payload["stopping_reason"] = "UNSUPPORTED_PRESENTATION_NO_CONFIRMED_EVIDENCE"
+                    payload["abstained"] = True
+
+        # Question repetition / loop progress guard: prevent unintended stagnation cycles
+        target_dstate = decide_next_dialogue_state(
+            safety_escalated=bool(safety_res.get("escalation_required")),
+            pending_proposals=active_props,
+            active_clarification=chosen_clar,
+            contradictions=contradictions,
+            pending_question=active_q,
+            assessment_state_str=assessment_state_str,
+            has_confirmed_any=bool(observed),
+            turn_number=turn_id,
+        )
+        sig_tuple = (
+            target_dstate.value,
+            active_q.get("evidence_id") if active_q else None,
+            tuple(sorted(p["proposal_id"] for p in active_props)),
+            chosen_clar.get("clarification_id") if chosen_clar else None,
+        )
+        prev_sig = pg.get("last_state_signature")
+        is_meta_only = bool("HANDLE_PATIENT_INTERRUPTION" in plan.steps and len(plan.steps) == 1)
+        if not evidence_confirmed_this_turn and not is_meta_only and prev_sig == list(sig_tuple):
+            pg["repeated_state_cycles"] = int(pg.get("repeated_state_cycles", 0)) + 1
+        elif evidence_confirmed_this_turn or newly_staged_props:
+            pg["repeated_state_cycles"] = 0
+        pg["last_state_signature"] = list(sig_tuple)
+        pg["last_dialogue_state"] = target_dstate.value
+        pg["last_pending_question_id"] = active_q.get("evidence_id") if active_q else None
+        pg["last_pending_proposal_ids"] = [p["proposal_id"] for p in active_props]
+        if active_q:
+            q_cnts = pg.setdefault("question_attempt_counts", {})
+            q_cnts[active_q["evidence_id"]] = int(q_cnts.get(active_q["evidence_id"], 0)) + 1
+
+        max_no_prog = int(self.cfg.get("max_consecutive_no_progress_turns", 2))
+        if int(pg.get("repeated_state_cycles", 0)) >= max_no_prog and target_dstate not in TERMINAL_DIALOGUE_STATES and not is_meta_only:
+            assessment_state_str = AssessmentState.INSUFFICIENT_EVIDENCE.value
+            payload["stopping_reason"] = "CONVERSATION_PROGRESS_GUARD_ABSTAINED"
+            payload["abstained"] = True
+            payload["pending_question"] = None
+            active_q = None
+            chosen_clar = None
+            target_dstate = DialogueState.INSUFFICIENT_INFORMATION
+
         payload["pending_clarifications"] = remaining_clars
         payload["pending_proposals"] = props
         payload["proposal_audit_log"] = audit_log
@@ -705,12 +894,11 @@ class ConversationEngine:
                         "reason": next_q_cand["reason"],
                     })
                 active_q = next_q_cand
-        else:
-            # Wrap any legacy unformatted pending_question cleanly for display
-            if active_q and "displayed_question" not in active_q:
-                active_q = format_controlled_question(active_q, self.svc.evidence_questions)
-                payload["pending_question"] = active_q
+        if active_q and "displayed_question" not in active_q:
+            active_q = format_controlled_question(active_q, self.svc.evidence_questions)
+            payload["pending_question"] = active_q
 
+        # Re-evaluate target_dstate if EIG selected next_q after initial decide
         target_dstate = decide_next_dialogue_state(
             safety_escalated=bool(safety_res.get("escalation_required")),
             pending_proposals=active_props,
@@ -720,7 +908,7 @@ class ConversationEngine:
             assessment_state_str=assessment_state_str,
             has_confirmed_any=bool(observed),
             turn_number=turn_id,
-        )
+        ) if assessment_state_str != AssessmentState.INSUFFICIENT_EVIDENCE.value else DialogueState.INSUFFICIENT_INFORMATION
         # Ensure clean legal state machine transition path
         cur_after = DialogueState(conv["dialogue_state"])
         if target_dstate != cur_after:
