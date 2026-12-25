@@ -1,0 +1,2 @@
+# V4.1 Offline Conversational Architecture
+Pipeline: Patient message -> Input validation -> Immediate SafetyScreener (`conversation_safety.py`) -> Bounded Context (`context_manager.py`) -> Hybrid Multi-Intent Recognition (`intent_classifier.py`) -> Hybrid NLP -> Reference Resolution (`reference_resolver.py`) -> Contextual Answer Interpretation (`answer_interpreter.py`) -> Correction & Contradiction Analysis -> Proposal Staging (`AssessmentService`) -> Dialogue Policy -> Controlled Grounded Response Generation -> Atomic SQLite WAL Commit.

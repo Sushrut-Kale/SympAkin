@@ -364,9 +364,9 @@
     "final_state": "SESSION_TERMINATED",
     "turns": [
       {
-        "user": "I have sore throat.",
-        "state": "AWAITING_CLARIFICATION",
-        "assistant": "Could you specify more precisely what you mean by 'sore throat' (Pharyngalgia vs throat pain vs Do you have a sore throat?)?"
+        "user": "I have a fever.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\nIs this correct?"
       },
       {
         "user": "/pause",
@@ -375,18 +375,18 @@
       },
       {
         "user": "/resume",
-        "state": "AWAITING_CLARIFICATION",
-        "assistant": "Welcome back. Resuming your assessment.\n\nWelcome back. We have resumed your assessment right where you left off."
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\nIs this correct?"
       },
       {
         "user": "confirm all",
-        "state": "AWAITING_INITIAL_COMPLAINT",
-        "assistant": "Please tell me your main symptoms or reason for seeking medical information today.\n\nNote: 'all' was recognized and recorded as an unsupported observation outside the 49-condition B"
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
       },
       {
         "user": "/finish",
         "state": "SESSION_TERMINATED",
-        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete.\n\nNote: 'all' was recognized and recorded as an unsupporte"
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
       }
     ]
   },
@@ -441,29 +441,29 @@
     "final_state": "SESSION_TERMINATED",
     "turns": [
       {
-        "user": "I have runny nose and sore throat.",
-        "state": "AWAITING_CLARIFICATION",
-        "assistant": "Could you specify more precisely what you mean by 'runny nose' (Rhinorrhea vs Do you have a burning sensation that starts in your stomach then goes up into your throat, and can be "
+        "user": "I have fever and cough.",
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- You have fever.\n- You have and cough.\nIs this correct?"
       },
       {
         "user": "confirm all",
-        "state": "AWAITING_INITIAL_COMPLAINT",
-        "assistant": "Please tell me your main symptoms or reason for seeking medical information today.\n\nNote: 'all' was recognized and recorded as an unsupported observation outside the 49-condition B"
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "What color is the rash? (Options include: NA, dark, yellow, pale, pink, red)"
       },
       {
         "user": "no",
-        "state": "AWAITING_INITIAL_COMPLAINT",
-        "assistant": "I could not recognize specific symptoms from that message. Could you describe what physical symptoms you are feeling?\n\nPlease tell me your main symptoms or reason for seeking medic"
+        "state": "AWAITING_EVIDENCE_CONFIRMATION",
+        "assistant": "I understood that:\n- Regarding \"What color is the rash?\" -> ABSENT.\nIs this correct?"
       },
       {
         "user": "confirm all",
-        "state": "AWAITING_INITIAL_COMPLAINT",
-        "assistant": "Please tell me your main symptoms or reason for seeking medical information today.\n\nNote: 'all' was recognized and recorded as an unsupported observation outside the 49-condition B"
+        "state": "AWAITING_MEDICAL_ANSWER",
+        "assistant": "Do you have a sore throat?"
       },
       {
         "user": "/finish",
         "state": "SESSION_TERMINATED",
-        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete.\n\nNote: 'all' was recognized and recorded as an unsupporte"
+        "assistant": "Session stopped at your request.\n\nThank you. Based on your confirmed answers, the structured assessment phase is complete."
       }
     ]
   }

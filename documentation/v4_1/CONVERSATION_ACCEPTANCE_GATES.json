@@ -1,0 +1,226 @@
+{
+  "phase": "SYMPAKIN_V4_1",
+  "evaluated_utc": "2026-12-25T11:24:44.613745+00:00",
+  "gates_total": 36,
+  "gates_passed": 34,
+  "gates_failed": 0,
+  "gates_blocked": 2,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "title": "Historical artifacts preserved",
+      "status": "PASS",
+      "evidence": "V2=67/67, V4.0-A=117/117, V4.0-C=4/4+2/2, V4.0-D snapshot=20/20"
+    },
+    {
+      "gate_id": "GATE_02",
+      "title": "Confirmation bypass audit passed",
+      "status": "PASS",
+      "evidence": "Removed confirmation_mode from API schemas, enforced POLICY_C in AssessmentService & BackendNLPAdapter, 422/ValidationInputError verified"
+    },
+    {
+      "gate_id": "GATE_03",
+      "title": "Anatomical evidence mappings verified",
+      "status": "PASS",
+      "evidence": "HP:0002027/abdominal pain mapped to E_55=V_187 + companion E_53=PRESENT; verified against vocab_tokens"
+    },
+    {
+      "gate_id": "GATE_04",
+      "title": "Historical regression inventory reconciled",
+      "status": "PASS",
+      "evidence": "V2(20)+ML(7)+API(8)+V3.1(9)+Data(7)+V4.0-B(6)+V4.0-C(7)+V4.0-D(7)+V4.0-E(7)+V4.0-E-R(6)=84 historical tests + V4.1(5)=89 total"
+    },
+    {
+      "gate_id": "GATE_05",
+      "title": "Conversation state machine implemented",
+      "status": "PASS",
+      "evidence": "16 explicit DialogueState states with legal transition validation and auditable state_history"
+    },
+    {
+      "gate_id": "GATE_06",
+      "title": "Dialogue state persistence verified",
+      "status": "PASS",
+      "evidence": "Embedded transactionally in AssessmentService SQLite WAL payload_json"
+    },
+    {
+      "gate_id": "GATE_07",
+      "title": "Intent recognition implemented",
+      "status": "PASS",
+      "evidence": "30 intents implemented; 220-scenario F1=0.9796"
+    },
+    {
+      "gate_id": "GATE_08",
+      "title": "Multi-intent processing verified",
+      "status": "PASS",
+      "evidence": "Deterministic 10-step router; multi-intent exact match=0.9545"
+    },
+    {
+      "gate_id": "GATE_09",
+      "title": "Contextual answer interpretation verified",
+      "status": "PASS",
+      "evidence": "Not-really hedged guard, laterality/duration linking, and multi-symptom preservation verified"
+    },
+    {
+      "gate_id": "GATE_10",
+      "title": "Reference resolution verified",
+      "status": "PASS",
+      "evidence": "220-scenario reference accuracy=1.0; ambiguous 'it' refuses guessing"
+    },
+    {
+      "gate_id": "GATE_11",
+      "title": "Correction handling verified",
+      "status": "PASS",
+      "evidence": "220-scenario correction accuracy=1.0 with confirmation required"
+    },
+    {
+      "gate_id": "GATE_12",
+      "title": "Contradiction handling verified",
+      "status": "PASS",
+      "evidence": "220-scenario contradiction detection=1.0"
+    },
+    {
+      "gate_id": "GATE_13",
+      "title": "Confirmation-first conversation enforced",
+      "status": "PASS",
+      "evidence": "unconfirmed_evidence_commits=0, abc_unconfirmed=0"
+    },
+    {
+      "gate_id": "GATE_14",
+      "title": "Clarification handling verified",
+      "status": "PASS",
+      "evidence": "clarification_success_rate=1.0 across 10 clarification categories"
+    },
+    {
+      "gate_id": "GATE_15",
+      "title": "Clarification loops prevented",
+      "status": "PASS",
+      "evidence": "clarification_loop_rate=0.0 (capped at max_attempts=2 -> unresolved_ambiguities)"
+    },
+    {
+      "gate_id": "GATE_16",
+      "title": "Adaptive question orchestration verified",
+      "status": "PASS",
+      "evidence": "Next-question parity with manual EIG=0.6"
+    },
+    {
+      "gate_id": "GATE_17",
+      "title": "Question repetition prevention verified",
+      "status": "PASS",
+      "evidence": "repeated_question_rate=0.0"
+    },
+    {
+      "gate_id": "GATE_18",
+      "title": "Controlled response generation grounded",
+      "status": "PASS",
+      "evidence": "Deterministic v4.1.0_grounded_deterministic templates; local generative LLM disabled"
+    },
+    {
+      "gate_id": "GATE_19",
+      "title": "Unsupported concepts handled safely",
+      "status": "PASS",
+      "evidence": "Tracked in unsupported_observations without forced E_* or fabricated disease scores"
+    },
+    {
+      "gate_id": "GATE_20",
+      "title": "Conversation summaries verified",
+      "status": "PASS",
+      "evidence": "GET /summary keeps present/absent/uncertain/historical/unsupported/pending strictly separated"
+    },
+    {
+      "gate_id": "GATE_21",
+      "title": "Safety interruptions verified",
+      "status": "PASS",
+      "evidence": "safety_interruption_accuracy=1.0; interrupts paused/pending states & blocks override prompts"
+    },
+    {
+      "gate_id": "GATE_22",
+      "title": "Conversation API operational",
+      "status": "PASS",
+      "evidence": "All 10 /api/v1/conversation/* endpoints tested via FastAPI TestClient"
+    },
+    {
+      "gate_id": "GATE_23",
+      "title": "Session persistence verified",
+      "status": "PASS",
+      "evidence": "Pause, resume, expiration, deletion, and state history persisted cleanly in SQLite WAL"
+    },
+    {
+      "gate_id": "GATE_24",
+      "title": "Concurrency and idempotency verified",
+      "status": "PASS",
+      "evidence": "20-conc QPS=13.14 p95=1418.64ms; replay & 409 idempotency/revision lock verified"
+    },
+    {
+      "gate_id": "GATE_25",
+      "title": "Privacy and security verified",
+      "status": "PASS",
+      "evidence": "Session token auth (403), redacted short-term memory, SQL/XSS/Unicode sanitized"
+    },
+    {
+      "gate_id": "GATE_26",
+      "title": "License profile restrictions preserved",
+      "status": "PASS",
+      "evidence": "unrestricted vs research_only strictly enforced on NLP/retrieval/worker"
+    },
+    {
+      "gate_id": "GATE_27",
+      "title": "Development challenge suite executed",
+      "status": "PASS",
+      "evidence": "220 labeled SYNTHETIC scenarios executed cleanly"
+    },
+    {
+      "gate_id": "GATE_28",
+      "title": "Comparative conversation experiments executed",
+      "status": "PASS",
+      "evidence": "20-vignette Mode A/B/C Top-1 agreement=0.8"
+    },
+    {
+      "gate_id": "GATE_29",
+      "title": "Performance and process-tree memory measured",
+      "status": "PASS",
+      "evidence": "Combined tree RSS=2454.0 MB (worker child=1621.26 MB), VRAM alloc=1056.79 MB"
+    },
+    {
+      "gate_id": "GATE_30",
+      "title": "Offline operation verified",
+      "status": "PASS",
+      "evidence": "offline_e2e_ok=True, outbound_attempts=0"
+    },
+    {
+      "gate_id": "GATE_31",
+      "title": "Terminal demonstration executed",
+      "status": "PASS",
+      "evidence": "20 executed transcripts + `python -m nlp.conversation.cli --demo` verified"
+    },
+    {
+      "gate_id": "GATE_32",
+      "title": "Complete regression suites executed",
+      "status": "PASS",
+      "evidence": "{\"total_collected\": 89, \"total_passed\": 89, \"total_failed\": 0, \"total_skipped\": 0, \"venv_suite\": {\"collected\": 82, \"passed\": 82, \"failed\": 0, \"skipped\": 0, \"duration_s\": 176.76}, \"venv_nlp_suite\": {\"collected\": 7, \"passed\": 7, \"failed\": 0, \"skipped\": 0, \"duration_s\": 16.01}, \"per_file\": {\"test_repository.py\": 20, \"test_math_and_ml.py\": 7, \"test_backend_api_security.py\": 8, \"test_v3_1_hardening.py\": 9, \"test_nlp_data_pipeline.py\": 7, \"test_v4_0_b_engine.py\": 6, \"test_v4_0_c_models.py\": 7, \"test_v4_0_d_hybrid.py\": 7, \"test_v4_0_e_evaluation_and_safety.py\": 7, \"test_v4_0_e_r_remediation.py\": 6, \"test_v4_1_conversation.py\": 5}}"
+    },
+    {
+      "gate_id": "GATE_33",
+      "title": "No unresolved critical engineering defects",
+      "status": "PASS",
+      "evidence": "Zero unconfirmed commits, zero bypass vectors, zero state leakage"
+    },
+    {
+      "gate_id": "GATE_34",
+      "title": "Human-annotated independent patient-language evaluation available",
+      "status": "BLOCKED",
+      "evidence": "0/750 human-reviewed turns in human_review_queue_v4_0_b.csv; independent evaluation externally blocked"
+    },
+    {
+      "gate_id": "GATE_35",
+      "title": "Clinician safety review available",
+      "status": "BLOCKED",
+      "evidence": "backend/app/safety/screener.py EMERGENCY_RED_FLAG_RULES remain REQUIRES_CLINICIAN_REVIEW"
+    },
+    {
+      "gate_id": "GATE_36",
+      "title": "Release manifest and next-phase handoff prepared",
+      "status": "PASS",
+      "evidence": "CONVERSATION_RELEASE_MANIFEST.json + V5_0_DISEASE_EXPANSION_HANDOFF.md written"
+    }
+  ]
+}
