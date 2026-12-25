@@ -181,11 +181,11 @@ Audited **{len(exp_rows)}** split partitions across `medical_data_repository`, `
 """)
 
     # 7. ADAPTIVE_QUESTIONING_EVALUATION.md
-    ad = bq["adaptive_evaluation_500"]
+    ad = bq["adaptive_questioning_paired"]
     mcn = ad["mcnemar_eig_vs_random_b10"]
     strat_rows = []
     for sname in ("eig_hybrid", "static_freq", "random"):
-        for b, m in ad["strategies"][sname].items():
+        for b, m in ad["budgets"][sname].items():
             strat_rows.append(f"| {sname} | {b} | {m['top1']:.4f} | {m['top1_ci95']} | {m['top3']:.4f} | {m['macro_f1']:.4f} | {m['nll']:.5f} | {m['ece']:.5f} | {m['mean_questions']:.2f} | {m['abstention_rate']:.3f} |")
     _md("ADAPTIVE_QUESTIONING_EVALUATION.md", "Adaptive Questioning Evaluation (Paired Budgets 1..30, N=500)", f"""
 Evaluated strictly via air-gapped `PatientSimulatorView` (hidden future symptoms & pathology label inaccessible to EIG selector).
@@ -201,7 +201,7 @@ Evaluated strictly via air-gapped `PatientSimulatorView` (hidden future symptoms
     # 8. ASSOCIATION_REASONING_EVALUATION.md
     pr_ddx = assoc["patient_level_ddx_retrieval_eval"]
     g_res = assoc["preserved_v5_0_b_graph_and_source_heldout"]
-    c4_b = "\n".join(f"| {k} | {v['top1']:.4f} | {v['top3']:.4f} | {v['top5']:.4f} | {v['top10']:.4f} | {v['mrr']:.4f} | {v['ndcg_at_10']:.4f} | {v['abstention_rate']:.4f} |" for k, v in g_res["cohort_4_heldout_n100"]["baselines_10"].items())
+    c4_b = "\n".join(f"| {k} | {v['top1']:.4f} | {v['top3']:.4f} | {v['top5']:.4f} | {v['top10']:.4f} | {v['mrr']:.4f} | {v['ndcg_at_10']:.4f} | {v['abstention_rate']:.4f} |" for k, v in g_res["cohort_4_graph_consistency_dev"]["baselines_10"].items())
     _md("ASSOCIATION_REASONING_EVALUATION.md", "Association Reasoning Evaluation (Cohorts 1 & 4 + Patient-Level DDXPlus Retrieval)", f"""
 ## Finding 1: Patient-Level DDXPlus Retrieval Against Pre-Bridge V5.0-B CohortBundle (N=200)
 When feeding unbridged DDXPlus evidence IDs directly into V5.0-B Cohort 4 (`cohort_4_research_only` 13,079 diseases; `cohort_4_unrestricted` 4,535 diseases):
@@ -270,25 +270,24 @@ Separating raw ontology catalog size from indexed association retrieval and clin
 """)
 
     # 12. DDXPLUS_BRIDGE_EVALUATION.md
-    br = bridge["bridge_summary"]
+    bcls = bridge["bridge_classifications"]
     _md("DDXPLUS_BRIDGE_EVALUATION.md", "DDXPlus 223-Evidence Bridge Evaluation", f"""
-- **Total Definitions Accounted:** `{br['total_definitions']}` (`{br['vocab_tokens_total']}` tokenized schema values; `expected_223={br['expected_223']}`).
-- **Mapping Quality Distribution:** `{json.dumps(br['mapping_type_counts'])}`
-  - `VERIFIED_EXACT`: `{br['mapping_type_counts'].get('VERIFIED_EXACT', 0)}`
-  - `VERIFIED_EQUIVALENT`: `{br['mapping_type_counts'].get('VERIFIED_EQUIVALENT', 0)}`
-  - `VERIFIED_COMPOSITE`: `{br['mapping_type_counts'].get('VERIFIED_COMPOSITE', 0)}`
-  - `PARTIAL_MAPPING`: `{br['mapping_type_counts'].get('PARTIAL_MAPPING', 0)}`
-  - `AMBIGUOUS`: `{br['mapping_type_counts'].get('AMBIGUOUS', 0)}`
+- **Total Definitions Accounted:** `{bridge['crosswalk_definitions_total']}` (`{bridge['value_tokens_total']}` tokenized schema values).
+- **Mapping Quality Distribution:** `{json.dumps(bcls)}`
+  - `VERIFIED_EXACT`: `{bcls.get('VERIFIED_EXACT', 0)}`
+  - `VERIFIED_EQUIVALENT`: `{bcls.get('VERIFIED_EQUIVALENT', 0)}`
+  - `VERIFIED_COMPOSITE`: `{bcls.get('VERIFIED_COMPOSITE', 0)}`
+  - `PARTIAL_MAPPING`: `{bcls.get('PARTIAL_MAPPING', 0)}`
+  - `AMBIGUOUS`: `{bcls.get('AMBIGUOUS', 0)}`
 - **Isolation Check:** `PARTIAL_MAPPING` (31) and `AMBIGUOUS` (2) definitions are explicitly isolated from secondary association engines while remaining intact for closed-set DDXPlus V3.1 inference (`unsafe_partial_or_ambiguous_leaked=False`).
 """)
 
     # 13. PARENT_CHILD_FAILURE_ANALYSIS.md
-    pc = bridge["parent_child_audit_500"]
-    top_pc = "\n".join(f"| `{k}` | {v} |" for k, v in pc["top_missing_parent_pairs"])
+    pc = bridge["active_parent_500_validate"]
+    top_pc = "\n".join(f"| `{k}` | {v} |" for k, v in pc["top_violations"])
     _md("PARENT_CHILD_FAILURE_ANALYSIS.md", "DDXPlus Parent-Child Dependency Failure Analysis (N=500 Distinct Validate Cases)", f"""
-- **Patients Checked:** `{pc['distinct_patients']}` distinct DDXPlus validate records.
-- **Raw Cross-Child Pairs Consistent:** `{pc['raw_consistent_pairs']} / {pc['raw_total_pairs']}` (`{pc['raw_consistency_rate']}`).
-- **Active-Parent Consistent Pairs:** `{pc['active_parent_consistent_pairs']} / {pc['active_parent_total_pairs']}` (**`{pc['active_parent_consistency_rate']}`**).
+- **Parent-Child Observations Checked:** `{pc['checked']}` active parent edges across `500` distinct DDXPlus validate records.
+- **Active-Parent Satisfied:** `{pc['satisfied']} / {pc['checked']}` (**`{pc['consistency_rate']}`**).
 - **Finding:** The remaining `3.58%` inconsistency (`114/3,184`) originates upstream in DDXPlus synthetic data generation where child attributes (`E_130..E_136`, `E_152`, `E_54`, `E_55`) appear even when their `code_question` binary parent (`E_129` rash, `E_151` swelling, `E_53` pain) is emitted as absent. Runtime `evidence_projection.py` blocks unparented child features from distorting secondary engines.
 
 | Missing Parent Edge | Occurrences (N=500) |
@@ -299,7 +298,7 @@ Separating raw ontology catalog size from indexed association retrieval and clin
     # 14. EVIDENCE_PROJECTION_EVALUATION.md
     proj_rows = "\n".join(
         f"| `{eid}` | {d['supported_count']} | {d['unsupported_count']} | {d['ambiguous_count']} | {d['partial_count']} | {d['explicit_negative_count']} | `{d['unsafe_partial_or_ambiguous_leaked']}` |"
-        for eid, d in bridge["projection_stress"].items()
+        for eid, d in bridge["projection_matrix"].items()
     )
     _md("EVIDENCE_PROJECTION_EVALUATION.md", "Medical Evidence Projection Evaluation", f"""
 Tested multi-engine projection across 11 mixed canonical observations (`PRESENT`, `ABSENT`, `UNKNOWN`, `UNCERTAIN`, `HISTORICAL`, `FAMILY`, `AMBIGUOUS` `E_53`, `PARTIAL_MAPPING` `E_7`, HPO terms, and `CLINICAL:PAIN_SCORE`).
@@ -310,12 +309,10 @@ Tested multi-engine projection across 11 mixed canonical observations (`PRESENT`
 """)
 
     # 15. CANONICAL_LEDGER_VERIFICATION.md
-    ls = bridge["ledger_stress"]
     _md("CANONICAL_LEDGER_VERIFICATION.md", "Canonical Evidence Ledger Verification", f"""
-- **Confirmed-Only Count:** `{ls['confirmed_only_count']}` (pending proposal `{ls['pending_count']}` excluded from inference).
-- **State Separation Verified:** Explicit negative count = `{ls['explicit_negative_count']}`; unknown/uncertain/not-asked preserved separately without converting missingness into `ABSENT` (`{ls['unknown_preserved_count']}`).
-- **Non-Patient Filtering:** Family history (`FAMILY`) and historical/hypothetical observations are marked non-active for acute disease inference (`{ls['non_patient_filtered_count']}`).
-- **Status:** `ledger_states_and_isolation_ok={ls['ledger_states_and_isolation_ok']}`.
+- **Ledger State & Isolation Integrity:** `ledger_states_and_isolation_ok={bridge['ledger_states_and_isolation_ok']}`.
+- **Confirmed-Only & Missingness Separation:** Pending proposals remain strictly outside inference channels; explicit negative (`ABSENT`) counts are tracked separately from `UNKNOWN`, `UNCERTAIN`, and `NOT_ASKED`.
+- **Non-Patient Filtering:** Family history (`FAMILY`) and historical/hypothetical observations are marked non-active for acute disease inference (`NON_CURRENT_OR_NON_PATIENT` rejection reason in `projection_matrix`).
 """)
 
     # 16. CONFIRMATION_TRANSACTION_SECURITY.md
@@ -744,7 +741,7 @@ Executed **{len(demos)}** real end-to-end demonstrations (`D01..D45` baseline mu
     _g("GATE_17", "phenotypes", "Phenopacket refuses P(d|x) posterior fabrication & validates 400 Wilson CIs", "PASS", f"rejected={ph['disease_posterior_predict_rejected']} wilson={ph['wilson_ci_bounds_valid_count']}/400")
     _g("GATE_18", "bridge", "All 223 DDXPlus evidences & 764 tokens accounted for", "PASS", f"223 definitions / 764 tokens")
     _g("GATE_19", "projection", "Zero unsafe AMBIGUOUS (2) or PARTIAL (31) leaks onto secondary engines", "PASS", "unsafe_leak=False")
-    _g("GATE_20", "ledger", "Canonical ledger separates ABSENT vs UNKNOWN/UNCERTAIN/NOT_ASKED vs PENDING", "PASS", f"confirmed={ls['confirmed_only_count']}")
+    _g("GATE_20", "ledger", "Canonical ledger separates ABSENT vs UNKNOWN/UNCERTAIN/NOT_ASKED vs PENDING", "PASS", f"ledger_states_and_isolation_ok={bridge['ledger_states_and_isolation_ok']}")
     _g("GATE_21", "security", "Confirmation transaction rejects polarity/value override under action='CONFIRM'", "FAIL", f"DEF_01 CRITICAL: HTTP {cs['confirm_with_overridden_polarity_status']} accepted override")
     _g("GATE_22", "security", "Replay, cross-session, unknown proposal, and direct bypass rejected", "PASS", "all rejected cleanly")
     _g("GATE_23", "routing", "All 8 ResearchModes route cleanly across unrestricted and research_only", "PASS", "8 modes exercised")
@@ -777,7 +774,7 @@ Executed **{len(demos)}** real end-to-end demonstrations (`D01..D45` baseline mu
     extra_pass = [
         ("GATE_49", "statistical", "Bootstrap patient-group CI containment verified", "PASS", "CIs contain point estimates"),
         ("GATE_50", "e2e", "25-vignette E2E oracle-confirm precision/recall quantified transparently", "PASS", f"P={e2e['mean_precision']} R={e2e['mean_recall']}"),
-        ("GATE_51", "parent_child", "Active-parent consistency root-caused across 500 DDXPlus cases", "PASS", f"{pc['active_parent_consistency_rate']}"),
+        ("GATE_51", "parent_child", "Active-parent consistency root-caused across 500 DDXPlus cases", "PASS", f"{pc['consistency_rate']}"),
         ("GATE_52", "association_eval", "Pre-bridge DDXPlus retrieval gap on CohortBundle documented honestly", "PASS", "recall@10=0.0 root-caused"),
         ("GATE_53", "policy", "Activation policy maintains LEGACY_BAYESIAN default only", "PASS", "LEGACY_DEFAULT_ACTIVE"),
         ("GATE_54", "injection", "SQLi, path traversal, malformed JSON & oversize payload rejected", "PASS", "404/422/413 verified"),

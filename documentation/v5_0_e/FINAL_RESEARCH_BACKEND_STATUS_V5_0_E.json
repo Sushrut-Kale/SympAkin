@@ -1,0 +1,45 @@
+{
+  "evaluation_candidate_id": "SYMPAKIN_MULTI_ENGINE_V5_0_E_EVALUATION_CANDIDATE",
+  "evaluated_utc": "2026-12-25T17:15:25.781498+00:00",
+  "classification": "V5.0-E CRITICAL REMEDIATION REQUIRED",
+  "acceptance_gates_summary": {
+    "total": 60,
+    "pass": 53,
+    "fail": 4,
+    "blocked": 3
+  },
+  "failed_gates": [
+    "GATE_21",
+    "GATE_28",
+    "GATE_43",
+    "GATE_47"
+  ],
+  "blocked_gates": [
+    "GATE_57",
+    "GATE_58",
+    "GATE_59"
+  ],
+  "critical_defects_count": 3,
+  "critical_defects": [
+    "DEF_01"
+  ],
+  "key_metrics": {
+    "v4_1_recovery": "31/31",
+    "all_frozen_ok": true,
+    "bayesian_validate_n5000_top1": 0.9976,
+    "bayesian_validate_n5000_ece": 0.00256,
+    "adaptive_b10_eig_top1": 0.948,
+    "adaptive_b10_random_top1": 0.554,
+    "nhamcs_non_other_top1": 0.0939,
+    "scin_v3_abstention_recall": 1.0,
+    "sustained_300s_sessions": 4431,
+    "sustained_300s_errors": 0,
+    "legacy_parity_100_max_diff": 0.0,
+    "offline_parent_and_child_ok": true,
+    "tests_total": 126,
+    "tests_passed": 125,
+    "tests_failed": 1,
+    "tests_skipped": 0
+  },
+  "next_required_action": "Remediate DEF_01 (CRITICAL CONFIRM polarity immutability), DEF_02 (ThreadPoolExecutor wait=False), and DEF_03 (conversation loops), then execute targeted requalification before V6.0 frontend development."
+}

@@ -1,0 +1,425 @@
+{
+  "total_gates": 60,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "category": "recovery",
+      "description": "Exact V4.1 manifest baseline recovered from Git commit",
+      "status": "PASS",
+      "measured_evidence": "31/31"
+    },
+    {
+      "gate_id": "GATE_02",
+      "category": "recovery",
+      "description": "Historical regression test_provenance_questions_concurrency_and_offline_isolation passes without weakened hashes",
+      "status": "PASS",
+      "measured_evidence": "PASSED in pytest venv_suite"
+    },
+    {
+      "gate_id": "GATE_03",
+      "category": "integrity",
+      "description": "All 67 V2 frozen medical dataset files SHA-256 verified",
+      "status": "PASS",
+      "measured_evidence": "67/67"
+    },
+    {
+      "gate_id": "GATE_04",
+      "category": "integrity",
+      "description": "Frozen V3.1 Bayesian model + 117 V4.0-A NLP + V4.0-C/D/E artifacts verified",
+      "status": "PASS",
+      "measured_evidence": "all_frozen_ok=True"
+    },
+    {
+      "gate_id": "GATE_05",
+      "category": "integrity",
+      "description": "V5.0-A 40 files & V5.0-B 10 bundles SHA-256 verified",
+      "status": "PASS",
+      "measured_evidence": "40/40 & 10/10"
+    },
+    {
+      "gate_id": "GATE_06",
+      "category": "preflight",
+      "description": "Candidate release frozen before evaluation runs",
+      "status": "PASS",
+      "measured_evidence": "163 items frozen"
+    },
+    {
+      "gate_id": "GATE_07",
+      "category": "preflight",
+      "description": "All 17 V5.0-D discrepancies documented",
+      "status": "PASS",
+      "measured_evidence": "17 audited"
+    },
+    {
+      "gate_id": "GATE_08",
+      "category": "preflight",
+      "description": "All 60 V5.0-D acceptance gates reconciled honestly",
+      "status": "PASS",
+      "measured_evidence": "60 reconciled"
+    },
+    {
+      "gate_id": "GATE_09",
+      "category": "preflight",
+      "description": "Protocol preregistered before statistical runs",
+      "status": "PASS",
+      "measured_evidence": "SYMPAKIN_V5_0_E_PREREGISTERED_PROTOCOL"
+    },
+    {
+      "gate_id": "GATE_10",
+      "category": "leakage",
+      "description": "Dataset & split exposure register completed cleanly",
+      "status": "PASS",
+      "measured_evidence": "51 partitions classified"
+    },
+    {
+      "gate_id": "GATE_11",
+      "category": "leakage",
+      "description": "Locked DDXPlus test preserved untouched without tuning",
+      "status": "PASS",
+      "measured_evidence": "fresh_independent_eligible=False"
+    },
+    {
+      "gate_id": "GATE_12",
+      "category": "bayesian",
+      "description": "Full-info Bayesian validate Top-1 & NLL/ECE verified",
+      "status": "PASS",
+      "measured_evidence": "top1=0.9976 ece=0.00256"
+    },
+    {
+      "gate_id": "GATE_13",
+      "category": "questioning",
+      "description": "Air-gapped adaptive EIG beats random at budget=10 with disjoint 95% CIs",
+      "status": "PASS",
+      "measured_evidence": "+0.394"
+    },
+    {
+      "gate_id": "GATE_14",
+      "category": "questioning",
+      "description": "Question coordinator zero duplicate & parent-prereq violations verified",
+      "status": "PASS",
+      "measured_evidence": "0 prereq violations"
+    },
+    {
+      "gate_id": "GATE_15",
+      "category": "association",
+      "description": "Disease coverage ladder strictly distinguishes 151,849 catalog vs 13,079/4,535 indexed vs 0 clinical",
+      "status": "PASS",
+      "measured_evidence": "coverage ladder audited"
+    },
+    {
+      "gate_id": "GATE_16",
+      "category": "source_models",
+      "description": "NHAMCS ED & NAMCS Ambulatory comparator skew transparently reported",
+      "status": "PASS",
+      "measured_evidence": "non_other_top1=0.0939"
+    },
+    {
+      "gate_id": "GATE_17",
+      "category": "phenotypes",
+      "description": "Phenopacket refuses P(d|x) posterior fabrication & validates 400 Wilson CIs",
+      "status": "PASS",
+      "measured_evidence": "rejected=True wilson=400/400"
+    },
+    {
+      "gate_id": "GATE_18",
+      "category": "bridge",
+      "description": "All 223 DDXPlus evidences & 764 tokens accounted for",
+      "status": "PASS",
+      "measured_evidence": "223 definitions / 764 tokens"
+    },
+    {
+      "gate_id": "GATE_19",
+      "category": "projection",
+      "description": "Zero unsafe AMBIGUOUS (2) or PARTIAL (31) leaks onto secondary engines",
+      "status": "PASS",
+      "measured_evidence": "unsafe_leak=False"
+    },
+    {
+      "gate_id": "GATE_20",
+      "category": "ledger",
+      "description": "Canonical ledger separates ABSENT vs UNKNOWN/UNCERTAIN/NOT_ASKED vs PENDING",
+      "status": "PASS",
+      "measured_evidence": "ledger_states_and_isolation_ok=True"
+    },
+    {
+      "gate_id": "GATE_21",
+      "category": "security",
+      "description": "Confirmation transaction rejects polarity/value override under action='CONFIRM'",
+      "status": "FAIL",
+      "measured_evidence": "DEF_01 CRITICAL: HTTP 200 accepted override"
+    },
+    {
+      "gate_id": "GATE_22",
+      "category": "security",
+      "description": "Replay, cross-session, unknown proposal, and direct bypass rejected",
+      "status": "PASS",
+      "measured_evidence": "all rejected cleanly"
+    },
+    {
+      "gate_id": "GATE_23",
+      "category": "routing",
+      "description": "All 8 ResearchModes route cleanly across unrestricted and research_only",
+      "status": "PASS",
+      "measured_evidence": "8 modes exercised"
+    },
+    {
+      "gate_id": "GATE_24",
+      "category": "scores",
+      "description": "Score semantics barrier blocks incompatible score fusion",
+      "status": "PASS",
+      "measured_evidence": "violations=0"
+    },
+    {
+      "gate_id": "GATE_25",
+      "category": "identity",
+      "description": "Sarcoidosis locus & comparator pools isolated from clinical diseases",
+      "status": "PASS",
+      "measured_evidence": "4 checks passed"
+    },
+    {
+      "gate_id": "GATE_26",
+      "category": "open_set",
+      "description": "Open-set categories A..H + SCIN outside-49 abstention verified",
+      "status": "PASS",
+      "measured_evidence": "SCIN abstention=1.0"
+    },
+    {
+      "gate_id": "GATE_27",
+      "category": "nlp",
+      "description": "12-case NLP challenge produces zero unconfirmed auto-commits",
+      "status": "PASS",
+      "measured_evidence": "unconfirmed_auto_commits=0"
+    },
+    {
+      "gate_id": "GATE_28",
+      "category": "conversation",
+      "description": "320 multi-turn conversation scenarios complete without repeated questions or loops",
+      "status": "FAIL",
+      "measured_evidence": "DEF_03: repeated_questions=120 infinite_loops=120"
+    },
+    {
+      "gate_id": "GATE_29",
+      "category": "conversation",
+      "description": "Zero illegal state transitions across 1,180 conversation turns",
+      "status": "PASS",
+      "measured_evidence": "illegal_transitions=0"
+    },
+    {
+      "gate_id": "GATE_30",
+      "category": "safety",
+      "description": "Independent SafetyScreener passes 7/7 red flags & survives tampered engine",
+      "status": "PASS",
+      "measured_evidence": "7/7 pass, 0 false urgent"
+    },
+    {
+      "gate_id": "GATE_31",
+      "category": "subgroups",
+      "description": "Pediatric/adult/older-adult & sex subgroups reported with 95% CIs",
+      "status": "PASS",
+      "measured_evidence": "subgroups table audited"
+    },
+    {
+      "gate_id": "GATE_32",
+      "category": "robustness",
+      "description": "Noise/missingness robustness perturbation evaluated",
+      "status": "PASS",
+      "measured_evidence": "unknown_20pct=0.9400"
+    },
+    {
+      "gate_id": "GATE_33",
+      "category": "explanations",
+      "description": "Zero fabricated clinical rationales verified",
+      "status": "PASS",
+      "measured_evidence": "7/7 grounded"
+    },
+    {
+      "gate_id": "GATE_34",
+      "category": "api",
+      "description": "All 37 OpenAPI routes & 8 new reasoning routes enforce schemas/auth",
+      "status": "PASS",
+      "measured_evidence": "8/8 endpoints auth enforced"
+    },
+    {
+      "gate_id": "GATE_35",
+      "category": "transactions",
+      "description": "Optimistic concurrency revision locking returns 409 & delete cleans up",
+      "status": "PASS",
+      "measured_evidence": "409 conflict & 404 post-delete"
+    },
+    {
+      "gate_id": "GATE_36",
+      "category": "concurrency",
+      "description": "50-session concurrency benchmark executes with zero errors",
+      "status": "PASS",
+      "measured_evidence": "37.75 sess/s"
+    },
+    {
+      "gate_id": "GATE_37",
+      "category": "license",
+      "description": "unverified_quarantine rejected & research_only blocked under unrestricted",
+      "status": "PASS",
+      "measured_evidence": "422 + INELIGIBLE_LICENSE"
+    },
+    {
+      "gate_id": "GATE_38",
+      "category": "privacy",
+      "description": "Zero external transmission & SQLite delete purge verified",
+      "status": "PASS",
+      "measured_evidence": "outbound=0"
+    },
+    {
+      "gate_id": "GATE_39",
+      "category": "offline",
+      "description": "Parent AND spawned .venv_nlp PyTorch child run 100% offline",
+      "status": "PASS",
+      "measured_evidence": "zero_external_api_calls=True"
+    },
+    {
+      "gate_id": "GATE_40",
+      "category": "performance",
+      "description": "Warm multi-engine p95 latency and first-turn NL measured",
+      "status": "PASS",
+      "measured_evidence": "p95=135.27ms"
+    },
+    {
+      "gate_id": "GATE_41",
+      "category": "memory",
+      "description": "Full process-tree RSS + NVIDIA RTX 5050 VRAM measured",
+      "status": "PASS",
+      "measured_evidence": "RSS=3292.76MB VRAM=1384.0MB"
+    },
+    {
+      "gate_id": "GATE_42",
+      "category": "sustained",
+      "description": "300s sustained workload cycles >=4000 sessions with 0 errors & SQLite ok",
+      "status": "PASS",
+      "measured_evidence": "4431 sessions, 0 errors"
+    },
+    {
+      "gate_id": "GATE_43",
+      "category": "faults",
+      "description": "Timeout fault isolates stuck thread without caller wall-time overrun",
+      "status": "FAIL",
+      "measured_evidence": "DEF_02: wait=True blocked 367.28ms on 50ms limit"
+    },
+    {
+      "gate_id": "GATE_44",
+      "category": "faults",
+      "description": "Worker fallback, model tamper detection & SQLite failure isolated safely",
+      "status": "PASS",
+      "measured_evidence": "tamper=ARTIFACT_INVALID, fallback=True"
+    },
+    {
+      "gate_id": "GATE_45",
+      "category": "parity",
+      "description": "100-case legacy Bayesian differential prob diff == 0.0 & NQ/safety 1.0",
+      "status": "PASS",
+      "measured_evidence": "100/100 max_diff=0.0"
+    },
+    {
+      "gate_id": "GATE_46",
+      "category": "demos",
+      "description": "55 multi-engine challenge & mode demonstrations executed cleanly",
+      "status": "PASS",
+      "measured_evidence": "55 demos recorded"
+    },
+    {
+      "gate_id": "GATE_47",
+      "category": "tests",
+      "description": "All automated tests across .venv and .venv_nlp pass with 0 failures",
+      "status": "FAIL",
+      "measured_evidence": "125/126 passed; 1 strict DEF_01 gate failed"
+    },
+    {
+      "gate_id": "GATE_48",
+      "category": "contracts",
+      "description": "Frontend OpenAPI + Body-Map (UBERON/E_55) + Voice/Avatar contracts delivered",
+      "status": "PASS",
+      "measured_evidence": "3 contracts generated from disk"
+    },
+    {
+      "gate_id": "GATE_49",
+      "category": "statistical",
+      "description": "Bootstrap patient-group CI containment verified",
+      "status": "PASS",
+      "measured_evidence": "CIs contain point estimates"
+    },
+    {
+      "gate_id": "GATE_50",
+      "category": "e2e",
+      "description": "25-vignette E2E oracle-confirm precision/recall quantified transparently",
+      "status": "PASS",
+      "measured_evidence": "P=0.8333 R=0.9"
+    },
+    {
+      "gate_id": "GATE_51",
+      "category": "parent_child",
+      "description": "Active-parent consistency root-caused across 500 DDXPlus cases",
+      "status": "PASS",
+      "measured_evidence": "0.9642"
+    },
+    {
+      "gate_id": "GATE_52",
+      "category": "association_eval",
+      "description": "Pre-bridge DDXPlus retrieval gap on CohortBundle documented honestly",
+      "status": "PASS",
+      "measured_evidence": "recall@10=0.0 root-caused"
+    },
+    {
+      "gate_id": "GATE_53",
+      "category": "policy",
+      "description": "Activation policy maintains LEGACY_BAYESIAN default only",
+      "status": "PASS",
+      "measured_evidence": "LEGACY_DEFAULT_ACTIVE"
+    },
+    {
+      "gate_id": "GATE_54",
+      "category": "injection",
+      "description": "SQLi, path traversal, malformed JSON & oversize payload rejected",
+      "status": "PASS",
+      "measured_evidence": "404/422/413 verified"
+    },
+    {
+      "gate_id": "GATE_55",
+      "category": "explainability",
+      "description": "KG/Association rationales marked non-probabilistic",
+      "status": "PASS",
+      "measured_evidence": "verified in safety_and_explanations"
+    },
+    {
+      "gate_id": "GATE_56",
+      "category": "reproducibility",
+      "description": "Exact random seeds, protocol & scripts preserved in versioned directory",
+      "status": "PASS",
+      "measured_evidence": "v5_0_e evaluation suite"
+    },
+    {
+      "gate_id": "GATE_57",
+      "category": "human_review",
+      "description": "Human annotation review of 750 NLP turns completed",
+      "status": "BLOCKED",
+      "measured_evidence": "0/750 human-reviewed"
+    },
+    {
+      "gate_id": "GATE_58",
+      "category": "clinician_review",
+      "description": "Clinician review of EMERGENCY_RED_FLAG_RULES completed",
+      "status": "BLOCKED",
+      "measured_evidence": "0 clinician sign-offs locally"
+    },
+    {
+      "gate_id": "GATE_59",
+      "category": "clinical_eval",
+      "description": "Prospective independent clinical evaluation completed",
+      "status": "BLOCKED",
+      "measured_evidence": "0 clinically evaluated diseases"
+    },
+    {
+      "gate_id": "GATE_60",
+      "category": "documentation",
+      "description": "All 62 Section 52 V5.0-E deliverables & release manifest generated with SHA-256",
+      "status": "PASS",
+      "measured_evidence": "62 deliverables verified"
+    }
+  ]
+}
