@@ -1,0 +1,525 @@
+{
+  "registry_version": "5.0.0-c",
+  "created_utc": "2026-12-25T15:41:07.509200+00:00",
+  "default_production_bayesian_engine": "ddxplus_bayesian_eig_v3",
+  "v3_1_frozen_checksum": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+  "v5_0_c_models_activated_in_sessions": false,
+  "models": [
+    {
+      "model_id": "ddxplus_mixed_parent_nb_v5c",
+      "model_version": "5.0.0-c",
+      "model_family": "MixedParentGatedDDXPlusNB",
+      "prediction_task": "TASK_DDXPLUS_49_CLOSED_SET",
+      "source_population": "DDXPlus official train_fit (923,032) + calibration (102,570) -> validate (132,448)",
+      "supported_classes_count": 49,
+      "supported_features_count": 363,
+      "score_semantics": "CLOSED_SET_SYNTHETIC_PROBABILITY_NOT_CLINICAL_PREVALENCE",
+      "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+      "license": "unrestricted",
+      "calibrated_temperature": 0.87889,
+      "calibration_results": {
+        "optimal_temperature": 0.87889,
+        "methods": {
+          "uncalibrated": {
+            "top1": 0.99535,
+            "nll": 0.01165,
+            "brier": 0.00709,
+            "ece_15bins": 0.00109
+          },
+          "temperature_scaled": {
+            "top1": 0.99535,
+            "nll": 0.01161,
+            "brier": 0.00705,
+            "ece_15bins": 0.00093
+          },
+          "isotonic_top1_adjusted": {
+            "top1": 0.99534,
+            "nll": 0.01209,
+            "brier": 0.00702,
+            "ece_15bins": 0.00055
+          }
+        }
+      },
+      "development_metrics": {
+        "model": "mixed_parent_gated_nb",
+        "n": 132448,
+        "top1": 0.99535,
+        "top3": 1.0,
+        "top5": 1.0,
+        "balanced_accuracy": 0.99433,
+        "macro_precision": 0.99516,
+        "macro_recall": 0.99433,
+        "macro_f1": 0.99466,
+        "macro_auroc_ovr": 0.99996,
+        "nll": 0.01161,
+        "brier": 0.00705,
+        "ece_15bins": 0.00093,
+        "train_s": 0.62,
+        "T": 0.87889
+      },
+      "independent_evaluation_status": "HISTORICAL_V3_DDXPLUS_TEST_NOT_REOPENED_PENDING_V5_0_E",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "artifact_checksums": {
+        "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_mixed_parent_nb_v5c_weights.npz",
+        "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_mixed_parent_nb_v5c_meta.json",
+        "weights_sha256": "cb473ad5e75cfbe34c8d9b17d765d538983cfe14b2f5e707dd5f136be9b4cdda",
+        "meta_sha256": "f6a5be8f88bda6e753ceda4b447a521baef034f98ab317e3ac802e0779264d58"
+      },
+      "known_limitations": [
+        "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "model_id": "ddxplus_logreg_v5c",
+      "model_version": "5.0.0-c",
+      "model_family": "SparseLinearLogitModel",
+      "prediction_task": "TASK_DDXPLUS_49_CLOSED_SET",
+      "source_population": "DDXPlus train_fit 120k stratified subset -> cal -> validate",
+      "supported_classes_count": 49,
+      "supported_features_count": 363,
+      "score_semantics": "CLOSED_SET_SYNTHETIC_PROBABILITY_NOT_CLINICAL_PREVALENCE",
+      "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+      "license": "unrestricted",
+      "calibrated_temperature": 0.79522,
+      "calibration_results": {
+        "optimal_temperature": 0.79522,
+        "methods": {
+          "uncalibrated": {
+            "top1": 0.99628,
+            "nll": 0.01156,
+            "brier": 0.00605,
+            "ece_15bins": 0.00145
+          },
+          "temperature_scaled": {
+            "top1": 0.99628,
+            "nll": 0.01097,
+            "brier": 0.00602,
+            "ece_15bins": 0.00058
+          },
+          "isotonic_top1_adjusted": {
+            "top1": 0.99628,
+            "nll": 0.01133,
+            "brier": 0.00606,
+            "ece_15bins": 0.00074
+          }
+        }
+      },
+      "development_metrics": {
+        "model": "logistic_regression_120k",
+        "n": 132448,
+        "top1": 0.99628,
+        "top3": 1.0,
+        "top5": 1.0,
+        "balanced_accuracy": 0.99512,
+        "macro_precision": 0.9965,
+        "macro_recall": 0.99512,
+        "macro_f1": 0.99554,
+        "macro_auroc_ovr": 0.99996,
+        "nll": 0.01097,
+        "brier": 0.00602,
+        "ece_15bins": 0.00058,
+        "train_s": 37.37,
+        "T": 0.79522,
+        "train_rows": 119997
+      },
+      "independent_evaluation_status": "DEVELOPMENT_VALIDATED_ONLY",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "artifact_checksums": {
+        "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_logreg_v5c_weights.npz",
+        "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_logreg_v5c_meta.json",
+        "weights_sha256": "b09f62aa02d67fe6895cb9a1c49b89f5d7b2d29dcfa6a01154bd6254395ac944",
+        "meta_sha256": "4c092069e444ca00e4f3a9b8219921b61520fc397abb6ad19ead93b8f423ee3a"
+      },
+      "known_limitations": [
+        "Requires vectorized feature array at inference; research baseline."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "model_id": "ddxplus_lightgbm_v5c",
+      "model_version": "5.0.0-c",
+      "model_family": "NativeLightGBMModel",
+      "prediction_task": "TASK_DDXPLUS_49_CLOSED_SET",
+      "source_population": "DDXPlus train_fit 120k stratified subset -> cal -> validate",
+      "supported_classes_count": 49,
+      "supported_features_count": 363,
+      "score_semantics": "CLOSED_SET_SYNTHETIC_PROBABILITY_NOT_CLINICAL_PREVALENCE",
+      "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+      "license": "unrestricted",
+      "calibrated_temperature": 0.77483,
+      "calibration_results": {
+        "optimal_temperature": 0.77483,
+        "methods": {
+          "uncalibrated": {
+            "top1": 0.98553,
+            "nll": 0.29383,
+            "brier": 0.02708,
+            "ece_15bins": 0.00844
+          },
+          "temperature_scaled": {
+            "top1": 0.98553,
+            "nll": 0.29156,
+            "brier": 0.02708,
+            "ece_15bins": 0.01109
+          },
+          "isotonic_top1_adjusted": {
+            "top1": 0.98553,
+            "nll": 0.30034,
+            "brier": 0.02718,
+            "ece_15bins": 0.00077
+          }
+        }
+      },
+      "development_metrics": {
+        "model": "lightgbm_40trees_120k",
+        "n": 132448,
+        "top1": 0.98553,
+        "top3": 0.99002,
+        "top5": 0.99003,
+        "balanced_accuracy": 0.96484,
+        "macro_precision": 0.97567,
+        "macro_recall": 0.96484,
+        "macro_f1": 0.96808,
+        "macro_auroc_ovr": 0.97736,
+        "nll": 0.29156,
+        "brier": 0.02708,
+        "ece_15bins": 0.01109,
+        "train_s": 5.0,
+        "T": 0.77483,
+        "train_rows": 119997
+      },
+      "independent_evaluation_status": "DEVELOPMENT_VALIDATED_ONLY",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "artifact_checksums": {
+        "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_lightgbm_v5c_booster.txt",
+        "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_lightgbm_v5c_meta.json",
+        "weights_sha256": "e2505c6d73bd6fa865a2041c7c2d47033e18ba2de08e6d90e0065b7565a160b7",
+        "meta_sha256": "ef298594d7438ad23dda5f91d10f145a7c4e77d514f62dbc59c0bc7246df2a01"
+      },
+      "known_limitations": [
+        "Tree-based interaction model on 120k subset; non-sequential closed-set benchmark."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "model_id": "nhamcs_ed_nb_v5c",
+      "model_version": "5.0.0-c",
+      "model_family": "SparseBernoulliNB",
+      "prediction_task": "TASK_NHAMCS_ED_FREQUENT_14",
+      "source_population": "CDC NHAMCS ED 2021 grouped patient split (train/cal/val)",
+      "supported_classes_count": 14,
+      "supported_features_count": 300,
+      "score_semantics": "ED_ENCOUNTER_CONDITIONAL_ICD_PROBABILITY_NOT_CLINICAL_TRUTH",
+      "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+      "license": "unrestricted",
+      "calibrated_temperature": 1.37448,
+      "calibration_results": {
+        "optimal_temperature": 1.37448,
+        "methods": {
+          "uncalibrated": {
+            "top1": 0.79089,
+            "nll": 0.7637,
+            "brier": 0.32682,
+            "ece_15bins": 0.08787
+          },
+          "temperature_scaled": {
+            "top1": 0.79089,
+            "nll": 0.70015,
+            "brier": 0.31776,
+            "ece_15bins": 0.02253
+          },
+          "isotonic_top1_adjusted": {
+            "top1": 0.78589,
+            "nll": 0.72294,
+            "brier": 0.31884,
+            "ece_15bins": 0.01906
+          }
+        }
+      },
+      "development_metrics": {
+        "model": "nhamcs_bernoulli_nb",
+        "n": 3204,
+        "top1": 0.79089,
+        "top3": 0.96192,
+        "top5": 0.98939,
+        "balanced_accuracy": 0.19404,
+        "macro_precision": 0.34088,
+        "macro_recall": 0.19404,
+        "macro_f1": 0.19934,
+        "macro_auroc_ovr": 0.89191,
+        "nll": 0.70015,
+        "brier": 0.31776,
+        "ece_15bins": 0.02253,
+        "bootstrap_ci": {
+          "unique_patient_groups": 3204,
+          "top1_mean": 0.7909,
+          "top1_ci95": [
+            0.7771,
+            0.8034
+          ]
+        },
+        "train_s": 0.004,
+        "T": 1.37448
+      },
+      "independent_evaluation_status": "BLOCKED_PENDING_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_BILLING_ICD_MODEL",
+      "artifact_checksums": {
+        "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_nb_v5c_weights.npz",
+        "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_nb_v5c_meta.json",
+        "weights_sha256": "4c561f5769264d405cf4a6a798222eb3d859e8994f723c217219c784d4ad06b6",
+        "meta_sha256": "e2e90ebcfaf311e37e4065d7d2d3ae09f0e6c4ef32fba3ae1de40f5019bd093c"
+      },
+      "known_limitations": [
+        "Labels originate from unconfirmed ED billing/ICD10 encounter records; coarse NAMCS_RFV features yield modest discrimination."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "model_id": "nhamcs_ed_logreg_v5c",
+      "model_version": "5.0.0-c",
+      "model_family": "SparseLinearLogitModel",
+      "prediction_task": "TASK_NHAMCS_ED_FREQUENT_14",
+      "source_population": "CDC NHAMCS ED 2021 grouped patient split (train/cal/val)",
+      "supported_classes_count": 14,
+      "supported_features_count": 300,
+      "score_semantics": "ED_ENCOUNTER_CONDITIONAL_ICD_PROBABILITY_NOT_CLINICAL_TRUTH",
+      "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+      "license": "unrestricted",
+      "calibrated_temperature": 1.01464,
+      "calibration_results": {
+        "optimal_temperature": 1.01464,
+        "methods": {
+          "uncalibrated": {
+            "top1": 0.84519,
+            "nll": 0.53089,
+            "brier": 0.23794,
+            "ece_15bins": 0.03061
+          },
+          "temperature_scaled": {
+            "top1": 0.84519,
+            "nll": 0.53056,
+            "brier": 0.23764,
+            "ece_15bins": 0.03039
+          },
+          "isotonic_top1_adjusted": {
+            "top1": 0.84176,
+            "nll": 0.53557,
+            "brier": 0.23883,
+            "ece_15bins": 0.02508
+          }
+        }
+      },
+      "development_metrics": {
+        "model": "nhamcs_logreg_unweighted",
+        "n": 3204,
+        "top1": 0.84519,
+        "top3": 0.9666,
+        "top5": 0.98783,
+        "balanced_accuracy": 0.15091,
+        "macro_precision": 0.35555,
+        "macro_recall": 0.15091,
+        "macro_f1": 0.18583,
+        "macro_auroc_ovr": 0.90623,
+        "nll": 0.53056,
+        "brier": 0.23764,
+        "ece_15bins": 0.03039,
+        "bootstrap_ci": {
+          "unique_patient_groups": 3204,
+          "top1_mean": 0.8452,
+          "top1_ci95": [
+            0.8327,
+            0.8583
+          ]
+        },
+        "train_s": 1.199,
+        "T": 1.01464
+      },
+      "independent_evaluation_status": "BLOCKED_PENDING_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_BILLING_ICD_MODEL",
+      "artifact_checksums": {
+        "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_logreg_v5c_weights.npz",
+        "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_logreg_v5c_meta.json",
+        "weights_sha256": "d344694f9590de8787ebc3d4694524420999a689e78eb94f1db3e85272097a02",
+        "meta_sha256": "618692e605a1c7f644576f2758a44c6ed3d1334e1be5b311ee5ddf2e85160f04"
+      },
+      "known_limitations": [
+        "Majority comparator OTHER_ED_DIAGNOSIS creates strong class imbalance; rare ED codes remain low recall."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "model_id": "nhamcs_ed_lightgbm_v5c",
+      "model_version": "5.0.0-c",
+      "model_family": "NativeLightGBMModel",
+      "prediction_task": "TASK_NHAMCS_ED_FREQUENT_14",
+      "source_population": "CDC NHAMCS ED 2021 grouped patient split (train/cal/val)",
+      "supported_classes_count": 14,
+      "supported_features_count": 300,
+      "score_semantics": "ED_ENCOUNTER_CONDITIONAL_ICD_PROBABILITY_NOT_CLINICAL_TRUTH",
+      "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+      "license": "unrestricted",
+      "calibrated_temperature": 1.03366,
+      "calibration_results": {
+        "optimal_temperature": 1.03366,
+        "methods": {
+          "uncalibrated": {
+            "top1": 0.84488,
+            "nll": 0.54064,
+            "brier": 0.2412,
+            "ece_15bins": 0.0245
+          },
+          "temperature_scaled": {
+            "top1": 0.84488,
+            "nll": 0.53928,
+            "brier": 0.24063,
+            "ece_15bins": 0.02117
+          },
+          "isotonic_top1_adjusted": {
+            "top1": 0.84426,
+            "nll": 0.55478,
+            "brier": 0.24273,
+            "ece_15bins": 0.00803
+          }
+        }
+      },
+      "development_metrics": {
+        "model": "nhamcs_lightgbm",
+        "n": 3204,
+        "top1": 0.84488,
+        "top3": 0.96754,
+        "top5": 0.98814,
+        "balanced_accuracy": 0.14515,
+        "macro_precision": 0.27847,
+        "macro_recall": 0.14515,
+        "macro_f1": 0.17334,
+        "macro_auroc_ovr": 0.90479,
+        "nll": 0.53928,
+        "brier": 0.24063,
+        "ece_15bins": 0.02117,
+        "bootstrap_ci": {
+          "unique_patient_groups": 3204,
+          "top1_mean": 0.8449,
+          "top1_ci95": [
+            0.8295,
+            0.8577
+          ]
+        },
+        "train_s": 0.315,
+        "T": 1.03366
+      },
+      "independent_evaluation_status": "BLOCKED_PENDING_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_BILLING_ICD_MODEL",
+      "artifact_checksums": {
+        "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_lightgbm_v5c_booster.txt",
+        "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_lightgbm_v5c_meta.json",
+        "weights_sha256": "9dacaa08deaecaf0ddef32c5de2bb9e588bdc9d492c0189b3cf4f27a9d702fb8",
+        "meta_sha256": "9eec14021b9034d109419fc6dee3c92d79a7a2e98bc31ee6ab706b90a1e2a90d"
+      },
+      "known_limitations": [
+        "Trained strictly on pre-diagnosis RFV complaints, pain score, vitals, and demographics."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "model_id": "namcs_ambulatory_nb_v5c",
+      "model_version": "5.0.0-c",
+      "model_family": "SparseBernoulliNB",
+      "prediction_task": "TASK_NAMCS_AMBULATORY_4",
+      "source_population": "CDC NAMCS Ambulatory 2019 grouped patient split",
+      "supported_classes_count": 4,
+      "supported_features_count": 300,
+      "score_semantics": "AMBULATORY_ENCOUNTER_CONDITIONAL_ICD_FREQUENCY",
+      "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+      "license": "unrestricted",
+      "calibrated_temperature": 1.41345,
+      "calibration_results": {
+        "optimal_temperature": 1.41345,
+        "methods": {
+          "uncalibrated": {
+            "top1": 0.93025,
+            "nll": 0.26013,
+            "brier": 0.11089,
+            "ece_15bins": 0.02792
+          },
+          "temperature_scaled": {
+            "top1": 0.93025,
+            "nll": 0.23905,
+            "brier": 0.11084,
+            "ece_15bins": 0.01355
+          },
+          "isotonic_top1_adjusted": {
+            "top1": 0.92844,
+            "nll": 0.26066,
+            "brier": 0.11127,
+            "ece_15bins": 0.00744
+          }
+        }
+      },
+      "development_metrics": {
+        "model": "namcs_bernoulli_nb",
+        "n": 1663,
+        "top1": 0.93025,
+        "top3": 0.99699,
+        "top5": 1.0,
+        "balanced_accuracy": 0.33763,
+        "macro_precision": 0.37311,
+        "macro_recall": 0.33763,
+        "macro_f1": 0.34769,
+        "macro_auroc_ovr": 0.84217,
+        "nll": 0.23905,
+        "brier": 0.11084,
+        "ece_15bins": 0.01355,
+        "bootstrap_ci": {
+          "unique_patient_groups": 1663,
+          "top1_mean": 0.9302,
+          "top1_ci95": [
+            0.9176,
+            0.9399
+          ]
+        }
+      },
+      "independent_evaluation_status": "DOMAIN_COMPARATOR_ONLY",
+      "clinical_validation_status": "UNVALIDATED_BILLING_ICD_MODEL",
+      "artifact_checksums": {
+        "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\namcs_ambulatory_nb_v5c_weights.npz",
+        "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\namcs_ambulatory_nb_v5c_meta.json",
+        "weights_sha256": "b85c8f75607df553b4a9bbcf781b2a7c3e9fefb88a9f21e667ae0c5232bbae11",
+        "meta_sha256": "65e38065b1b46c1824ee78119d0491c4c683bc6c733da18cb30036e1c00b965e"
+      },
+      "known_limitations": [
+        "Mostly chronic disease follow-up visits; incompatible with acute primary triage."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "model_id": "phenopacket_conditional_phenotype_v5c",
+      "model_version": "5.0.0-c",
+      "model_family": "PositiveOnlyConditionalPhenotypeEstimator",
+      "prediction_task": "TASK_PHENOPACKET_CONDITIONAL_PHENOTYPE",
+      "source_population": "Phenopacket Store curated genetic case reports (40 OMIM diseases >=50 cases)",
+      "supported_classes_count": 40,
+      "supported_features_count": 0,
+      "score_semantics": "CONDITIONAL_PHENOTYPE_FREQUENCY_NOT_DISEASE_PROBABILITY",
+      "prior_semantics": "CASE_SERIES_ASCERTAINMENT_NOT_PRIOR",
+      "license": "unrestricted",
+      "calibrated_temperature": 1.0,
+      "calibration_results": {
+        "note": "Not a disease classifier; emits conditional P(HP|OMIM,observed) with Wilson 95% CIs only."
+      },
+      "development_metrics": {
+        "supported_omims": 40,
+        "total_cases": 4197
+      },
+      "independent_evaluation_status": "CONDITIONAL_FEATURE_ESTIMATION_ONLY",
+      "clinical_validation_status": "CASE_SERIES_ASCERTAINMENT_ONLY",
+      "artifact_checksums": {
+        "profile_json_sha256": "57a2826c93e4d67d36e26feed431bad56eb40fedf28797daed896d0f83885d95"
+      },
+      "known_limitations": [
+        "Positive-only rare genetic case reports without non-disease controls; P(d|x) strictly blocked."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    }
+  ]
+}
