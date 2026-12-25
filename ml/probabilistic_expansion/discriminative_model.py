@@ -128,7 +128,7 @@ class NativeLightGBMModel:
         lp = dict(c.get("lightgbm_params", {}))
         rounds = int(n_estimators if n_estimators is not None else lp.get("n_estimators", 50))
         sw = _compute_sample_weights(y_train, len(classes), class_weight)
-        dtrain = lgb.Dataset(X_train, label=y_train, weight=sw, free_raw_data=True)
+        dtrain = lgb.Dataset(X_train.astype(np.float32), label=y_train, weight=sw, free_raw_data=True)
         params = {
             "objective": "multiclass",
             "num_class": len(classes),
@@ -147,7 +147,7 @@ class NativeLightGBMModel:
         return cls(booster=booster, classes=classes, feature_names=feature_names)
 
     def predict_logits(self, X: sparse.csr_matrix) -> np.ndarray:
-        raw = self.booster.predict(X, raw_score=True)
+        raw = self.booster.predict(X.astype(np.float32), raw_score=True)
         arr = np.asarray(raw, dtype=np.float64)
         if arr.ndim == 1:
             arr = arr.reshape(-1, len(self.classes))

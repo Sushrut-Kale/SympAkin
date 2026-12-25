@@ -178,7 +178,7 @@ class MixedParentGatedDDXPlusNB:
             elif self.base_types.get(b) == "M":
                 # Active child token conditioned on parent present adds conditional log-odds (bounded scale 0.6 to prevent M-token overcounting)
                 W_qual[ti] = 0.6 * (self.log_p_tok[ti] - self.log_1mp_tok[ti])
-        scores += np.asarray(X @ sparse.csr_matrix(W_qual), dtype=np.float64)
+        scores += np.asarray(X @ W_qual, dtype=np.float64)
 
         if age is not None:
             ab = np.clip(np.searchsorted(age_edges[1:-1], age, side="right"), 0, 5)
