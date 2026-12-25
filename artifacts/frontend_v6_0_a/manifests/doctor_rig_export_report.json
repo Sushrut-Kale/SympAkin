@@ -148,13 +148,13 @@
   "meshes": [
     {
       "name": "SympAkin_Doctor_Body",
-      "vertices": 19158,
-      "polygons": 18486
+      "vertices": 13380,
+      "polygons": 13378
     },
     {
       "name": "SympAkin_Doctor_Body.high-poly",
-      "vertices": 1064,
-      "polygons": 1020
+      "vertices": 197,
+      "polygons": 300
     },
     {
       "name": "SympAkin_Doctor_Body.eyebrow002",
@@ -168,23 +168,23 @@
     },
     {
       "name": "SympAkin_Doctor_Body.short02",
-      "vertices": 1755,
-      "polygons": 1672
+      "vertices": 321,
+      "polygons": 510
     },
     {
       "name": "SympAkin_Doctor_Body.male_elegantsuit01",
-      "vertices": 7613,
-      "polygons": 7478
+      "vertices": 1309,
+      "polygons": 2201
     },
     {
       "name": "SympAkin_Doctor_Body.shoes03",
-      "vertices": 2222,
-      "polygons": 2064
+      "vertices": 436,
+      "polygons": 589
     },
     {
       "name": "Doctor_Stethoscope_Tube",
-      "vertices": 576,
-      "polygons": 576
+      "vertices": 94,
+      "polygons": 180
     },
     {
       "name": "Doctor_Stethoscope_Diaphragm",
@@ -197,6 +197,6 @@
       "polygons": 6
     }
   ],
-  "total_polygons_primary": 31616,
-  "primary_glb_bytes": 8976276
+  "total_polygons_primary": 17478,
+  "primary_glb_bytes": 8269960
 }
