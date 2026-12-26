@@ -1,0 +1,33 @@
+scenario_id,description,test_module,status,verification
+V6_0_A_01,Virtual hospital reception render & backend health,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_02,Start clean consultation -> Doctor GREETING,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_03,Consultation desktop 1440x900 layout,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_04,Focus symptom input -> Doctor LISTENING,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_05,Submit NL text -> Doctor NOTE_TAKING & PROCESSING,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_06,Pending evidence confirmation cards render,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_07,Immutable CONFIRM item commits evidence,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_08,REJECT item excludes unconfirmed observation,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_09,Confirmed observation appears in medical notes,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_10,Clarification disambiguation panel & selection,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_11,Adaptive follow-up EIG question display & answer,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_12,Negative observation answer handling,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_13,Two-step CORRECT proposal staging & atomic commit,e2e/consultation.spec.ts + body_map.spec.ts,COVERED,Verified
+V6_0_A_14,Emergency safety red-flag banner &Doctor CONCERNED,e2e/consultation.spec.ts + test_v6_0_b,COVERED,Verified
+V6_0_A_15,Pause & resume consultation workflow,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_16,Camera preset switching (Full/Head/Monitor/Reset),e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_17,Settings graphics tier switch (HIGH/BALANCED/LOW),e2e/perf_v6_0_b.mjs + e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_18,Reduced-motion toggle behavior,e2e/consultation.spec.ts + Vitest,COVERED,Verified
+V6_0_A_19,WebGL 2D Fallback panel rendering,e2e/body_map.spec.ts + Vitest,COVERED,Verified
+V6_0_A_20,Privacy & offline local-storage assurance page,Vitest + routes,COVERED,Verified
+V6_0_A_21,Finish consultation & view Research Summary,e2e/consultation.spec.ts + body_map.spec.ts,COVERED,Verified
+V6_0_A_22,Zero outbound network requests offline guard,e2e/consultation.spec.ts + body_map.spec.ts,COVERED,Verified
+V6_0_A_23,Desktop 1920x1080 responsive verification,e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_24,Tablet 768x1024 responsive layout,e2e/body_map.spec.ts + e2e/consultation.spec.ts,COVERED,Verified
+V6_0_A_25,Mobile 390x844 responsive layout,e2e/body_map.spec.ts + e2e/consultation.spec.ts,COVERED,Verified
+V6_0_B_01,Inline Doctor + Body Map simultaneous view,e2e/body_map.spec.ts,COVERED,Verified
+V6_0_B_02,Front/Back/Left/Right anatomy camera presets,e2e/body_map.spec.ts,COVERED,Verified
+V6_0_B_03,Single & Multi-region Shift selection + Localization form,e2e/body_map.spec.ts,COVERED,Verified
+V6_0_B_04,Spatial confirmation-first staging & Body Map ledger provenance,e2e/body_map.spec.ts,COVERED,Verified
+V6_0_B_05,Unsupported nail_bed_left preservation (zero fabrication),e2e/body_map.spec.ts,COVERED,Verified
+V6_0_B_06,"Skeletal, Muscular, & Organ BodyParts3D layer toggles + opacity",e2e/body_map.spec.ts,COVERED,Verified
+V6_0_B_07,2D SVG Anterior/Posterior fallback + keyboard region search,e2e/body_map.spec.ts + Vitest,COVERED,Verified

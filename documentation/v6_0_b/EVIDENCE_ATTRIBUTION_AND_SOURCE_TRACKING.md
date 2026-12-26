@@ -1,0 +1,1 @@
+`AssessmentService.confirm_evidence_batch` persists `provenance='body_map'`, `laterality`, `severity`, `duration`, `onset`, `region_id`, and `ontology_concept_id` onto `observed_answers` and `evidence_ledger`, rendered cleanly in `ConfirmedObservationsPanel.tsx` and `AssessmentSummaryPage.tsx`.

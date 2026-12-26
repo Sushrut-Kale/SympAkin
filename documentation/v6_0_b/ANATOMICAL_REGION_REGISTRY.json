@@ -1,0 +1,2676 @@
+{
+  "registry_version": "6.0-b",
+  "generated_utc": "2026-12-26T15:50:34.850782+00:00",
+  "region_count": 66,
+  "supported_mesh_regions": 62,
+  "unsupported_preserved_regions": 4,
+  "supported_symptom_types": [
+    "pain",
+    "discomfort",
+    "swelling",
+    "itching",
+    "rash",
+    "numbness",
+    "tingling",
+    "stiffness",
+    "weakness",
+    "burning_sensation",
+    "tenderness",
+    "other"
+  ],
+  "ddxplus_e55_location_token_count": 165,
+  "layers": {
+    "surface": {
+      "layer_id": "surface",
+      "display_name": "External Body Surface",
+      "asset_url": "/assets/anatomy/models/patient_surface.glb",
+      "lod1_url": "/assets/anatomy/models/patient_surface_lod1.glb",
+      "lod2_url": "/assets/anatomy/models/patient_surface_lod2.glb",
+      "source": "MakeHuman / MPFB2 Neutral Adult Surface",
+      "license": "CC0-1.0",
+      "scope_note": "Full external anatomical surface partitioned into selectable clinical surface regions."
+    },
+    "skeletal": {
+      "layer_id": "skeletal",
+      "display_name": "Skeletal System (Curated Subset)",
+      "asset_url": "/assets/anatomy/layers/skeletal.glb",
+      "source": "BodyParts3D (c) DBCLS via Kevin-Mattheus-Moerman/BodyParts3D",
+      "license": "CC-BY-SA-2.1-JP",
+      "scope_note": "65 major FMA bones (cranium, mandible, cervical/thoracic/lumbar spine, sacrum, sternum, 20 ribs, clavicles, scapulae, hip bones, upper/lower long bones & patellae). Hand/foot phalanges omitted."
+    },
+    "muscular": {
+      "layer_id": "muscular",
+      "display_name": "Muscular System (Major Superficial Subset)",
+      "asset_url": "/assets/anatomy/layers/muscular.glb",
+      "source": "BodyParts3D (c) DBCLS via Kevin-Mattheus-Moerman/BodyParts3D",
+      "license": "CC-BY-SA-2.1-JP",
+      "scope_note": "22 major paired superficial skeletal muscles (SCM, trapezius, pectoralis major, deltoid, biceps, rectus abdominis, external oblique, latissimus dorsi, gluteus maximus, rectus femoris, gastrocnemius). Deep musculature omitted."
+    },
+    "organs": {
+      "layer_id": "organs",
+      "display_name": "Major Internal Organs (Thoracic & Abdominal Subset)",
+      "asset_url": "/assets/anatomy/layers/organs.glb",
+      "source": "BodyParts3D (c) DBCLS via Kevin-Mattheus-Moerman/BodyParts3D",
+      "license": "CC-BY-SA-2.1-JP",
+      "scope_note": "15 major thoracic/abdominal visceral structures (trachea, esophagus, heart wall, 5 lung lobes, liver, gallbladder, stomach, spleen, left/right kidneys, bladder). Spatial reference only \u2014 does not diagnose organ pathology."
+    }
+  },
+  "regions": [
+    {
+      "region_id": "head_scalp",
+      "display_name": "Head & Scalp",
+      "anatomical_system": "integumentary_craniofacial",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_head_scalp"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "SUPERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000403",
+      "ontology_label": "scalp",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_62",
+        "POSTERIOR": "V_25"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.66,
+        0.0
+      ]
+    },
+    {
+      "region_id": "forehead",
+      "display_name": "Forehead",
+      "anatomical_system": "craniofacial",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_forehead"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0008200",
+      "ontology_label": "forehead",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_89",
+        "LEFT": "V_167",
+        "RIGHT": "V_166"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.62,
+        0.11
+      ]
+    },
+    {
+      "region_id": "eye_left",
+      "display_name": "Left Eye",
+      "anatomical_system": "sensory_ocular",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_eye_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000019",
+      "ontology_label": "camera-type eye",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_126"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.035,
+        1.58,
+        0.1
+      ]
+    },
+    {
+      "region_id": "eye_right",
+      "display_name": "Right Eye",
+      "anatomical_system": "sensory_ocular",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_eye_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000019",
+      "ontology_label": "camera-type eye",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_125"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.035,
+        1.58,
+        0.1
+      ]
+    },
+    {
+      "region_id": "ear_left",
+      "display_name": "Left Ear",
+      "anatomical_system": "sensory_auditory",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_ear_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "LATERAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001691",
+      "ontology_label": "external ear",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_130"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.08,
+        1.56,
+        0.01
+      ]
+    },
+    {
+      "region_id": "ear_right",
+      "display_name": "Right Ear",
+      "anatomical_system": "sensory_auditory",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_ear_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "LATERAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001691",
+      "ontology_label": "external ear",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_129"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.08,
+        1.56,
+        0.01
+      ]
+    },
+    {
+      "region_id": "nose",
+      "display_name": "Nose & Nasal Bridge",
+      "anatomical_system": "respiratory_upper",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_nose"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000004",
+      "ontology_label": "nose",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_122"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.56,
+        0.12
+      ]
+    },
+    {
+      "region_id": "mouth",
+      "display_name": "Mouth & Lips",
+      "anatomical_system": "oral_digestive",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_mouth"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000165",
+      "ontology_label": "mouth",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_32",
+        "LEFT": "V_42",
+        "RIGHT": "V_41"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.52,
+        0.11
+      ]
+    },
+    {
+      "region_id": "jaw",
+      "display_name": "Jaw & Chin",
+      "anatomical_system": "musculoskeletal_craniofacial",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_jaw"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001710",
+      "ontology_label": "lower jaw region",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_121"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.48,
+        0.1
+      ]
+    },
+    {
+      "region_id": "face_left",
+      "display_name": "Left Cheek & Face",
+      "anatomical_system": "craniofacial",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_face_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001456",
+      "ontology_label": "face",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_109"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.05,
+        1.55,
+        0.09
+      ]
+    },
+    {
+      "region_id": "face_right",
+      "display_name": "Right Cheek & Face",
+      "anatomical_system": "craniofacial",
+      "parent_region_id": "head_scalp",
+      "mesh_node_ids": [
+        "region_face_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001456",
+      "ontology_label": "face",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_108"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.05,
+        1.55,
+        0.09
+      ]
+    },
+    {
+      "region_id": "throat",
+      "display_name": "Throat & Anterior Neck",
+      "anatomical_system": "respiratory_digestive",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_throat"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000341",
+      "ontology_label": "throat",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_148"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.42,
+        0.06
+      ]
+    },
+    {
+      "region_id": "neck_left",
+      "display_name": "Left Side of Neck",
+      "anatomical_system": "cervical",
+      "parent_region_id": "throat",
+      "mesh_node_ids": [
+        "region_neck_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "LATERAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000974",
+      "ontology_label": "neck",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_54"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.05,
+        1.42,
+        0.02
+      ]
+    },
+    {
+      "region_id": "neck_right",
+      "display_name": "Right Side of Neck",
+      "anatomical_system": "cervical",
+      "parent_region_id": "throat",
+      "mesh_node_ids": [
+        "region_neck_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "LATERAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000974",
+      "ontology_label": "neck",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_53"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.05,
+        1.42,
+        0.02
+      ]
+    },
+    {
+      "region_id": "neck_posterior",
+      "display_name": "Back of Neck (Cervical)",
+      "anatomical_system": "musculoskeletal_cervical",
+      "parent_region_id": "throat",
+      "mesh_node_ids": [
+        "region_neck_posterior"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "POSTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000974",
+      "ontology_label": "neck",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_26",
+        "POSTERIOR": "V_38"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.43,
+        -0.05
+      ]
+    },
+    {
+      "region_id": "shoulder_left",
+      "display_name": "Left Shoulder",
+      "anatomical_system": "musculoskeletal",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_shoulder_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001467",
+      "ontology_label": "shoulder",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_195"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.19,
+        1.37,
+        0.0
+      ]
+    },
+    {
+      "region_id": "shoulder_right",
+      "display_name": "Right Shoulder",
+      "anatomical_system": "musculoskeletal",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_shoulder_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001467",
+      "ontology_label": "shoulder",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_194"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.19,
+        1.37,
+        0.0
+      ]
+    },
+    {
+      "region_id": "chest_upper",
+      "display_name": "Upper Chest (Sternal)",
+      "anatomical_system": "thoracic",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_chest_upper"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001443",
+      "ontology_label": "chest",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_101"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.31,
+        0.11
+      ]
+    },
+    {
+      "region_id": "chest_lower",
+      "display_name": "Lower Central Chest",
+      "anatomical_system": "thoracic",
+      "parent_region_id": "chest_upper",
+      "mesh_node_ids": [
+        "region_chest_lower"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001443",
+      "ontology_label": "chest",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_29"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.2,
+        0.11
+      ]
+    },
+    {
+      "region_id": "chest_left",
+      "display_name": "Left Chest & Pectoral Region",
+      "anatomical_system": "thoracic",
+      "parent_region_id": "chest_upper",
+      "mesh_node_ids": [
+        "region_chest_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001868",
+      "ontology_label": "skin of chest",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_160",
+        "LATERAL": "V_56"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.09,
+        1.23,
+        0.11
+      ]
+    },
+    {
+      "region_id": "chest_right",
+      "display_name": "Right Chest & Pectoral Region",
+      "anatomical_system": "thoracic",
+      "parent_region_id": "chest_upper",
+      "mesh_node_ids": [
+        "region_chest_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001868",
+      "ontology_label": "skin of chest",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_159",
+        "LATERAL": "V_55"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.09,
+        1.23,
+        0.11
+      ]
+    },
+    {
+      "region_id": "back_upper_left",
+      "display_name": "Left Upper Back (Scapular)",
+      "anatomical_system": "thoracic_posterior",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_back_upper_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "POSTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:8480066",
+      "ontology_label": "interscapular region",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_171",
+        "SCAPULA": "V_128"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.09,
+        1.28,
+        -0.1
+      ]
+    },
+    {
+      "region_id": "back_upper_right",
+      "display_name": "Right Upper Back (Scapular)",
+      "anatomical_system": "thoracic_posterior",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_back_upper_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "POSTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:8480066",
+      "ontology_label": "interscapular region",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_170",
+        "SCAPULA": "V_127"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.09,
+        1.28,
+        -0.1
+      ]
+    },
+    {
+      "region_id": "back_middle",
+      "display_name": "Middle Back (Thoracic Spine)",
+      "anatomical_system": "musculoskeletal_spinal",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_back_middle"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "POSTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001068",
+      "ontology_label": "skin of back",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_39"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.12,
+        -0.1
+      ]
+    },
+    {
+      "region_id": "back_lower",
+      "display_name": "Lower Back (Lumbar)",
+      "anatomical_system": "musculoskeletal_spinal",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_back_lower"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "POSTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0006074",
+      "ontology_label": "lumbar region of vertebral column",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_40",
+        "LEFT": "V_114",
+        "RIGHT": "V_113"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        0.98,
+        -0.09
+      ]
+    },
+    {
+      "region_id": "abdomen_upper",
+      "display_name": "Upper Abdomen (Epigastric)",
+      "anatomical_system": "abdominal",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_abdomen_upper"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0035276",
+      "ontology_label": "epigastrium",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_197"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        1.1,
+        0.11
+      ]
+    },
+    {
+      "region_id": "abdomen_upper_left",
+      "display_name": "Left Upper Abdomen (LUQ)",
+      "anatomical_system": "abdominal",
+      "parent_region_id": "abdomen_upper",
+      "mesh_node_ids": [
+        "region_abdomen_upper_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000916",
+      "ontology_label": "abdomen",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_104"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.08,
+        1.09,
+        0.1
+      ]
+    },
+    {
+      "region_id": "abdomen_upper_right",
+      "display_name": "Right Upper Abdomen (RUQ)",
+      "anatomical_system": "abdominal",
+      "parent_region_id": "abdomen_upper",
+      "mesh_node_ids": [
+        "region_abdomen_upper_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000916",
+      "ontology_label": "abdomen",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_103"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.08,
+        1.09,
+        0.1
+      ]
+    },
+    {
+      "region_id": "abdomen_central",
+      "display_name": "Central Abdomen (Periumbilical)",
+      "anatomical_system": "abdominal",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_abdomen_central"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000916",
+      "ontology_label": "abdomen",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_187"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        0.97,
+        0.11
+      ]
+    },
+    {
+      "region_id": "abdomen_lower",
+      "display_name": "Lower Abdomen (Suprapubic)",
+      "anatomical_system": "abdominal_pelvic",
+      "parent_region_id": "abdomen_central",
+      "mesh_node_ids": [
+        "region_abdomen_lower"
+      ],
+      "laterality": "CENTRAL",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001416",
+      "ontology_label": "skin of abdomen",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "CENTRAL": "V_153"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.0,
+        0.85,
+        0.1
+      ]
+    },
+    {
+      "region_id": "abdomen_lower_left",
+      "display_name": "Left Lower Abdomen (LLQ)",
+      "anatomical_system": "abdominal",
+      "parent_region_id": "abdomen_lower",
+      "mesh_node_ids": [
+        "region_abdomen_lower_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000916",
+      "ontology_label": "abdomen",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_88"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.08,
+        0.86,
+        0.1
+      ]
+    },
+    {
+      "region_id": "abdomen_lower_right",
+      "display_name": "Right Lower Abdomen (RLQ)",
+      "anatomical_system": "abdominal",
+      "parent_region_id": "abdomen_lower",
+      "mesh_node_ids": [
+        "region_abdomen_lower_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000916",
+      "ontology_label": "abdomen",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_87"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.08,
+        0.86,
+        0.1
+      ]
+    },
+    {
+      "region_id": "flank_left",
+      "display_name": "Left Flank",
+      "anatomical_system": "abdominal_lateral",
+      "parent_region_id": "abdomen_central",
+      "mesh_node_ids": [
+        "region_flank_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "LATERAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000180",
+      "ontology_label": "lateral lumbar region of abdomen",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_85"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.14,
+        0.99,
+        0.0
+      ]
+    },
+    {
+      "region_id": "flank_right",
+      "display_name": "Right Flank",
+      "anatomical_system": "abdominal_lateral",
+      "parent_region_id": "abdomen_central",
+      "mesh_node_ids": [
+        "region_flank_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "LATERAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000180",
+      "ontology_label": "lateral lumbar region of abdomen",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_84"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.14,
+        0.99,
+        0.0
+      ]
+    },
+    {
+      "region_id": "hip_left",
+      "display_name": "Left Hip & Groin",
+      "anatomical_system": "pelvic_musculoskeletal",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_hip_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "LATERAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001464",
+      "ontology_label": "hip",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_100",
+        "GROIN": "V_17"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.15,
+        0.84,
+        0.02
+      ]
+    },
+    {
+      "region_id": "hip_right",
+      "display_name": "Right Hip & Groin",
+      "anatomical_system": "pelvic_musculoskeletal",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_hip_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "LATERAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001464",
+      "ontology_label": "hip",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_99",
+        "GROIN": "V_16"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.15,
+        0.84,
+        0.02
+      ]
+    },
+    {
+      "region_id": "buttock_left",
+      "display_name": "Left Buttock (Gluteal)",
+      "anatomical_system": "pelvic_posterior",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_buttock_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "POSTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0013691",
+      "ontology_label": "buttock",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_83"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.08,
+        0.83,
+        -0.1
+      ]
+    },
+    {
+      "region_id": "buttock_right",
+      "display_name": "Right Buttock (Gluteal)",
+      "anatomical_system": "pelvic_posterior",
+      "parent_region_id": null,
+      "mesh_node_ids": [
+        "region_buttock_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "POSTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0013691",
+      "ontology_label": "buttock",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_82"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.08,
+        0.83,
+        -0.1
+      ]
+    },
+    {
+      "region_id": "upper_arm_left",
+      "display_name": "Left Upper Arm",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "shoulder_left",
+      "mesh_node_ids": [
+        "region_upper_arm_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0004250",
+      "ontology_label": "upper arm bone",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_31",
+        "POSTERIOR": "V_178"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.22,
+        1.21,
+        0.0
+      ]
+    },
+    {
+      "region_id": "upper_arm_right",
+      "display_name": "Right Upper Arm",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "shoulder_right",
+      "mesh_node_ids": [
+        "region_upper_arm_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0004250",
+      "ontology_label": "upper arm bone",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_30",
+        "POSTERIOR": "V_177"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.22,
+        1.21,
+        0.0
+      ]
+    },
+    {
+      "region_id": "elbow_left",
+      "display_name": "Left Elbow",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "upper_arm_left",
+      "mesh_node_ids": [
+        "region_elbow_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001461",
+      "ontology_label": "elbow",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_46"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.24,
+        1.07,
+        0.0
+      ]
+    },
+    {
+      "region_id": "elbow_right",
+      "display_name": "Right Elbow",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "upper_arm_right",
+      "mesh_node_ids": [
+        "region_elbow_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001461",
+      "ontology_label": "elbow",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_45"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.24,
+        1.07,
+        0.0
+      ]
+    },
+    {
+      "region_id": "forearm_left",
+      "display_name": "Left Forearm",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "elbow_left",
+      "mesh_node_ids": [
+        "region_forearm_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0003403",
+      "ontology_label": "skin of forearm",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_28",
+        "ANTERIOR": "V_79"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.27,
+        0.96,
+        0.03
+      ]
+    },
+    {
+      "region_id": "forearm_right",
+      "display_name": "Right Forearm",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "elbow_right",
+      "mesh_node_ids": [
+        "region_forearm_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0003403",
+      "ontology_label": "skin of forearm",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_27",
+        "ANTERIOR": "V_78"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.27,
+        0.96,
+        0.03
+      ]
+    },
+    {
+      "region_id": "wrist_left",
+      "display_name": "Left Wrist",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "forearm_left",
+      "mesh_node_ids": [
+        "region_wrist_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001491",
+      "ontology_label": "wrist joint",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_81",
+        "POSTERIOR": "V_75"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.29,
+        0.85,
+        0.06
+      ]
+    },
+    {
+      "region_id": "wrist_right",
+      "display_name": "Right Wrist",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "forearm_right",
+      "mesh_node_ids": [
+        "region_wrist_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001491",
+      "ontology_label": "wrist joint",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_80",
+        "POSTERIOR": "V_74"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.29,
+        0.85,
+        0.06
+      ]
+    },
+    {
+      "region_id": "hand_left",
+      "display_name": "Left Hand & Palm",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "wrist_left",
+      "mesh_node_ids": [
+        "region_hand_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001442",
+      "ontology_label": "skeleton of manus",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_143",
+        "POSTERIOR": "V_77"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.3,
+        0.78,
+        0.07
+      ]
+    },
+    {
+      "region_id": "hand_right",
+      "display_name": "Right Hand & Palm",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "wrist_right",
+      "mesh_node_ids": [
+        "region_hand_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001442",
+      "ontology_label": "skeleton of manus",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_142",
+        "POSTERIOR": "V_76"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.3,
+        0.78,
+        0.07
+      ]
+    },
+    {
+      "region_id": "fingers_left",
+      "display_name": "Left Fingers & Thumb",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "hand_left",
+      "mesh_node_ids": [
+        "region_fingers_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001436",
+      "ontology_label": "phalanx of manus",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_68",
+        "THUMB": "V_152"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.31,
+        0.71,
+        0.08
+      ]
+    },
+    {
+      "region_id": "fingers_right",
+      "display_name": "Right Fingers & Thumb",
+      "anatomical_system": "upper_limb",
+      "parent_region_id": "hand_right",
+      "mesh_node_ids": [
+        "region_fingers_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001436",
+      "ontology_label": "phalanx of manus",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_67",
+        "THUMB": "V_151"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.31,
+        0.71,
+        0.08
+      ]
+    },
+    {
+      "region_id": "thigh_left",
+      "display_name": "Left Thigh",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "hip_left",
+      "mesh_node_ids": [
+        "region_thigh_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000376",
+      "ontology_label": "hindlimb stylopod",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_52",
+        "POSTERIOR": "V_106"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.11,
+        0.66,
+        0.0
+      ]
+    },
+    {
+      "region_id": "thigh_right",
+      "display_name": "Right Thigh",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "hip_right",
+      "mesh_node_ids": [
+        "region_thigh_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000376",
+      "ontology_label": "hindlimb stylopod",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_51",
+        "POSTERIOR": "V_105"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.11,
+        0.66,
+        0.0
+      ]
+    },
+    {
+      "region_id": "knee_left",
+      "display_name": "Left Knee",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "thigh_left",
+      "mesh_node_ids": [
+        "region_knee_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001465",
+      "ontology_label": "knee",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_93",
+        "POSTERIOR": "V_48"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.14,
+        0.48,
+        0.04
+      ]
+    },
+    {
+      "region_id": "knee_right",
+      "display_name": "Right Knee",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "thigh_right",
+      "mesh_node_ids": [
+        "region_knee_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001465",
+      "ontology_label": "knee",
+      "mapping_type": "EXACT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_92",
+        "POSTERIOR": "V_47"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.14,
+        0.48,
+        0.04
+      ]
+    },
+    {
+      "region_id": "lower_leg_left",
+      "display_name": "Left Lower Leg (Shin & Calf)",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "knee_left",
+      "mesh_node_ids": [
+        "region_lower_leg_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:8480048",
+      "ontology_label": "calf",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_173",
+        "POSTERIOR": "V_120"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.15,
+        0.3,
+        0.0
+      ]
+    },
+    {
+      "region_id": "lower_leg_right",
+      "display_name": "Right Lower Leg (Shin & Calf)",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "knee_right",
+      "mesh_node_ids": [
+        "region_lower_leg_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:8480048",
+      "ontology_label": "calf",
+      "mapping_type": "BROADER",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_172",
+        "POSTERIOR": "V_119"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.15,
+        0.3,
+        0.0
+      ]
+    },
+    {
+      "region_id": "ankle_left",
+      "display_name": "Left Ankle",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "lower_leg_left",
+      "mesh_node_ids": [
+        "region_ankle_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001488",
+      "ontology_label": "ankle joint",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_35",
+        "POSTERIOR": "V_24"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.17,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "region_id": "ankle_right",
+      "display_name": "Right Ankle",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "lower_leg_right",
+      "mesh_node_ids": [
+        "region_ankle_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001488",
+      "ontology_label": "ankle joint",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_34",
+        "POSTERIOR": "V_23"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.17,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "region_id": "foot_left",
+      "display_name": "Left Foot & Heel",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "ankle_left",
+      "mesh_node_ids": [
+        "region_foot_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001445",
+      "ontology_label": "skeleton of pes",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_73",
+        "SOLE": "V_150",
+        "HEEL": "V_165"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.18,
+        0.04,
+        0.08
+      ]
+    },
+    {
+      "region_id": "foot_right",
+      "display_name": "Right Foot & Heel",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "ankle_right",
+      "mesh_node_ids": [
+        "region_foot_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "MIXED",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001445",
+      "ontology_label": "skeleton of pes",
+      "mapping_type": "RELATED",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_72",
+        "SOLE": "V_149",
+        "HEEL": "V_164"
+      },
+      "backend_mapping_status": "PARTIAL_BROADER",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.18,
+        0.04,
+        0.08
+      ]
+    },
+    {
+      "region_id": "toes_left",
+      "display_name": "Left Toes",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "foot_left",
+      "mesh_node_ids": [
+        "region_toes_left"
+      ],
+      "laterality": "LEFT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001466",
+      "ontology_label": "pedal digit",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "LEFT": "V_98"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        0.18,
+        0.02,
+        0.18
+      ]
+    },
+    {
+      "region_id": "toes_right",
+      "display_name": "Right Toes",
+      "anatomical_system": "lower_limb",
+      "parent_region_id": "foot_right",
+      "mesh_node_ids": [
+        "region_toes_right"
+      ],
+      "laterality": "RIGHT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001466",
+      "ontology_label": "pedal digit",
+      "mapping_type": "EQUIVALENT",
+      "supported_symptom_types": [
+        "pain",
+        "discomfort",
+        "swelling",
+        "itching",
+        "rash",
+        "numbness",
+        "tingling",
+        "stiffness",
+        "weakness",
+        "burning_sensation",
+        "tenderness",
+        "other"
+      ],
+      "ddxplus_location_tokens": {
+        "RIGHT": "V_97"
+      },
+      "backend_mapping_status": "SUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "ONTOLOGY_CROSSWALK_VERIFIED",
+      "camera_focus": [
+        -0.18,
+        0.02,
+        0.18
+      ]
+    },
+    {
+      "region_id": "nail_bed_left",
+      "display_name": "Left Nail Bed (Unsupported Granular Sub-Region)",
+      "anatomical_system": "integumentary",
+      "parent_region_id": "fingers_left",
+      "mesh_node_ids": [],
+      "laterality": "LEFT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0005278",
+      "ontology_label": "nail bed of finger",
+      "mapping_type": "UNSUPPORTED",
+      "supported_symptom_types": [
+        "other"
+      ],
+      "ddxplus_location_tokens": {},
+      "backend_mapping_status": "UNSUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "UNSUPPORTED_PRESERVED",
+      "camera_focus": [
+        0.31,
+        0.7,
+        0.08
+      ]
+    },
+    {
+      "region_id": "nail_bed_right",
+      "display_name": "Right Nail Bed (Unsupported Granular Sub-Region)",
+      "anatomical_system": "integumentary",
+      "parent_region_id": "fingers_right",
+      "mesh_node_ids": [],
+      "laterality": "RIGHT",
+      "surface_orientation": "ANTERIOR",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0005278",
+      "ontology_label": "nail bed of finger",
+      "mapping_type": "UNSUPPORTED",
+      "supported_symptom_types": [
+        "other"
+      ],
+      "ddxplus_location_tokens": {},
+      "backend_mapping_status": "UNSUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "UNSUPPORTED_PRESERVED",
+      "camera_focus": [
+        -0.31,
+        0.7,
+        0.08
+      ]
+    },
+    {
+      "region_id": "inner_ear_cochlea",
+      "display_name": "Inner Ear / Cochlea (Internal Auditory Reference)",
+      "anatomical_system": "sensory_auditory",
+      "parent_region_id": "ear_left",
+      "mesh_node_ids": [],
+      "laterality": "BILATERAL",
+      "surface_orientation": "INTERNAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0000395",
+      "ontology_label": "cochlear ganglion",
+      "mapping_type": "UNSUPPORTED",
+      "supported_symptom_types": [
+        "other"
+      ],
+      "ddxplus_location_tokens": {},
+      "backend_mapping_status": "UNSUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "UNSUPPORTED_PRESERVED",
+      "camera_focus": [
+        0.06,
+        1.56,
+        0.01
+      ]
+    },
+    {
+      "region_id": "spleen_parenchyma_internal",
+      "display_name": "Deep Splenic Parenchyma (Internal Reference Only)",
+      "anatomical_system": "visceral_organ",
+      "parent_region_id": "abdomen_upper_left",
+      "mesh_node_ids": [],
+      "laterality": "LEFT",
+      "surface_orientation": "INTERNAL",
+      "ontology_source": "UBERON",
+      "ontology_concept_id": "UBERON:0001250",
+      "ontology_label": "red pulp of spleen",
+      "mapping_type": "UNSUPPORTED",
+      "supported_symptom_types": [
+        "other"
+      ],
+      "ddxplus_location_tokens": {},
+      "backend_mapping_status": "UNSUPPORTED",
+      "source_provenance": "nlp/data/terminology/anatomy_lexicon.parquet + ddxplus_metadata.json",
+      "review_status": "UNSUPPORTED_PRESERVED",
+      "camera_focus": [
+        0.08,
+        1.11,
+        0.0
+      ]
+    }
+  ]
+}

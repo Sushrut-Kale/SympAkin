@@ -1,0 +1,1 @@
+Both standalone `/body-map` (preserving in-memory session via React Router `<Link>`) and inline Consultation drawer (`Inline Body Map`) run cleanly alongside `DoctorCharacter.tsx`, driving `INPUT_SUBMITTED`/`NLP_REQUEST_ACTIVE`/`PROPOSALS_RECEIVED`/`SAFETY_ESCALATION` animations.

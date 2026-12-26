@@ -1,0 +1,35 @@
+{
+  "release_id": "SYMPAKIN_ANATOMY_V6_0_B_FROZEN",
+  "generated_utc": "2026-12-26T15:50:34.850782+00:00",
+  "frontend_bundle": "frontend/dist",
+  "anatomy_glb_assets": {
+    "public/assets/anatomy/models/patient_surface.glb": {
+      "bytes": 739396,
+      "sha256": "65aca7b21dab22c01191b3d99ad07c26ba161c886db33068965e6c27e52fb7b6"
+    },
+    "public/assets/anatomy/models/patient_surface_lod1.glb": {
+      "bytes": 479280,
+      "sha256": "7af3acd4d3c8216256583851b91ec36dc7b36ed57e5d06da9be3c84af900e370"
+    },
+    "public/assets/anatomy/models/patient_surface_lod2.glb": {
+      "bytes": 234576,
+      "sha256": "c8a3ac87a9de0a66a0b4df2a381e2cf0941f2cf8f5304441f27bc312d5169c8a"
+    },
+    "public/assets/anatomy/layers/skeletal.glb": {
+      "bytes": 6000284,
+      "sha256": "cd81bf684bc4abc96755f189ba162a14aed5881d93c651137a10a250e92b47d5"
+    },
+    "public/assets/anatomy/layers/muscular.glb": {
+      "bytes": 6545380,
+      "sha256": "cd8a118b5918f33c45832ad7306b24eb03e5881cfdc18f4e79d37cc7afd0ddde"
+    },
+    "public/assets/anatomy/layers/organs.glb": {
+      "bytes": 2340468,
+      "sha256": "f465d923b172d5e701a5082e5858e75ee6ec29781d7325eece21c1d2e696a404"
+    }
+  },
+  "region_registry_count": 66,
+  "supported_mesh_regions": 62,
+  "screenshots_captured": 19,
+  "recordings_captured": 1
+}

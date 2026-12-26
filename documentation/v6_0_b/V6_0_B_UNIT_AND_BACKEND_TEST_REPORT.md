@@ -1,0 +1,1 @@
+Frontend: `npm run lint` (0 errors, 0 warnings), `tsc -b && vite build`, `vitest run` (5 files, 19/19 passed). Backend: `test_v6_0_b_anatomy_integration.py` (5/5 passed) + existing regression tests verified.

@@ -1,0 +1,67 @@
+region_id,display_name,anatomical_system,parent_region_id,mesh_node_ids,laterality,surface_orientation,ontology_source,ontology_concept_id,ontology_label,mapping_type,backend_mapping_status,review_status
+head_scalp,Head & Scalp,integumentary_craniofacial,,region_head_scalp,CENTRAL,SUPERIOR,UBERON,UBERON:0000403,scalp,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+forehead,Forehead,craniofacial,head_scalp,region_forehead,CENTRAL,ANTERIOR,UBERON,UBERON:0008200,forehead,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+eye_left,Left Eye,sensory_ocular,head_scalp,region_eye_left,LEFT,ANTERIOR,UBERON,UBERON:0000019,camera-type eye,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+eye_right,Right Eye,sensory_ocular,head_scalp,region_eye_right,RIGHT,ANTERIOR,UBERON,UBERON:0000019,camera-type eye,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+ear_left,Left Ear,sensory_auditory,head_scalp,region_ear_left,LEFT,LATERAL,UBERON,UBERON:0001691,external ear,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+ear_right,Right Ear,sensory_auditory,head_scalp,region_ear_right,RIGHT,LATERAL,UBERON,UBERON:0001691,external ear,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+nose,Nose & Nasal Bridge,respiratory_upper,head_scalp,region_nose,CENTRAL,ANTERIOR,UBERON,UBERON:0000004,nose,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+mouth,Mouth & Lips,oral_digestive,head_scalp,region_mouth,CENTRAL,ANTERIOR,UBERON,UBERON:0000165,mouth,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+jaw,Jaw & Chin,musculoskeletal_craniofacial,head_scalp,region_jaw,CENTRAL,ANTERIOR,UBERON,UBERON:0001710,lower jaw region,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+face_left,Left Cheek & Face,craniofacial,head_scalp,region_face_left,LEFT,ANTERIOR,UBERON,UBERON:0001456,face,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+face_right,Right Cheek & Face,craniofacial,head_scalp,region_face_right,RIGHT,ANTERIOR,UBERON,UBERON:0001456,face,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+throat,Throat & Anterior Neck,respiratory_digestive,,region_throat,CENTRAL,ANTERIOR,UBERON,UBERON:0000341,throat,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+neck_left,Left Side of Neck,cervical,throat,region_neck_left,LEFT,LATERAL,UBERON,UBERON:0000974,neck,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+neck_right,Right Side of Neck,cervical,throat,region_neck_right,RIGHT,LATERAL,UBERON,UBERON:0000974,neck,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+neck_posterior,Back of Neck (Cervical),musculoskeletal_cervical,throat,region_neck_posterior,CENTRAL,POSTERIOR,UBERON,UBERON:0000974,neck,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+shoulder_left,Left Shoulder,musculoskeletal,,region_shoulder_left,LEFT,MIXED,UBERON,UBERON:0001467,shoulder,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+shoulder_right,Right Shoulder,musculoskeletal,,region_shoulder_right,RIGHT,MIXED,UBERON,UBERON:0001467,shoulder,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+chest_upper,Upper Chest (Sternal),thoracic,,region_chest_upper,CENTRAL,ANTERIOR,UBERON,UBERON:0001443,chest,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+chest_lower,Lower Central Chest,thoracic,chest_upper,region_chest_lower,CENTRAL,ANTERIOR,UBERON,UBERON:0001443,chest,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+chest_left,Left Chest & Pectoral Region,thoracic,chest_upper,region_chest_left,LEFT,ANTERIOR,UBERON,UBERON:0001868,skin of chest,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+chest_right,Right Chest & Pectoral Region,thoracic,chest_upper,region_chest_right,RIGHT,ANTERIOR,UBERON,UBERON:0001868,skin of chest,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+back_upper_left,Left Upper Back (Scapular),thoracic_posterior,,region_back_upper_left,LEFT,POSTERIOR,UBERON,UBERON:8480066,interscapular region,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+back_upper_right,Right Upper Back (Scapular),thoracic_posterior,,region_back_upper_right,RIGHT,POSTERIOR,UBERON,UBERON:8480066,interscapular region,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+back_middle,Middle Back (Thoracic Spine),musculoskeletal_spinal,,region_back_middle,CENTRAL,POSTERIOR,UBERON,UBERON:0001068,skin of back,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+back_lower,Lower Back (Lumbar),musculoskeletal_spinal,,region_back_lower,CENTRAL,POSTERIOR,UBERON,UBERON:0006074,lumbar region of vertebral column,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+abdomen_upper,Upper Abdomen (Epigastric),abdominal,,region_abdomen_upper,CENTRAL,ANTERIOR,UBERON,UBERON:0035276,epigastrium,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+abdomen_upper_left,Left Upper Abdomen (LUQ),abdominal,abdomen_upper,region_abdomen_upper_left,LEFT,ANTERIOR,UBERON,UBERON:0000916,abdomen,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+abdomen_upper_right,Right Upper Abdomen (RUQ),abdominal,abdomen_upper,region_abdomen_upper_right,RIGHT,ANTERIOR,UBERON,UBERON:0000916,abdomen,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+abdomen_central,Central Abdomen (Periumbilical),abdominal,,region_abdomen_central,CENTRAL,ANTERIOR,UBERON,UBERON:0000916,abdomen,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+abdomen_lower,Lower Abdomen (Suprapubic),abdominal_pelvic,abdomen_central,region_abdomen_lower,CENTRAL,ANTERIOR,UBERON,UBERON:0001416,skin of abdomen,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+abdomen_lower_left,Left Lower Abdomen (LLQ),abdominal,abdomen_lower,region_abdomen_lower_left,LEFT,ANTERIOR,UBERON,UBERON:0000916,abdomen,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+abdomen_lower_right,Right Lower Abdomen (RLQ),abdominal,abdomen_lower,region_abdomen_lower_right,RIGHT,ANTERIOR,UBERON,UBERON:0000916,abdomen,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+flank_left,Left Flank,abdominal_lateral,abdomen_central,region_flank_left,LEFT,LATERAL,UBERON,UBERON:0000180,lateral lumbar region of abdomen,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+flank_right,Right Flank,abdominal_lateral,abdomen_central,region_flank_right,RIGHT,LATERAL,UBERON,UBERON:0000180,lateral lumbar region of abdomen,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+hip_left,Left Hip & Groin,pelvic_musculoskeletal,,region_hip_left,LEFT,LATERAL,UBERON,UBERON:0001464,hip,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+hip_right,Right Hip & Groin,pelvic_musculoskeletal,,region_hip_right,RIGHT,LATERAL,UBERON,UBERON:0001464,hip,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+buttock_left,Left Buttock (Gluteal),pelvic_posterior,,region_buttock_left,LEFT,POSTERIOR,UBERON,UBERON:0013691,buttock,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+buttock_right,Right Buttock (Gluteal),pelvic_posterior,,region_buttock_right,RIGHT,POSTERIOR,UBERON,UBERON:0013691,buttock,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+upper_arm_left,Left Upper Arm,upper_limb,shoulder_left,region_upper_arm_left,LEFT,MIXED,UBERON,UBERON:0004250,upper arm bone,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+upper_arm_right,Right Upper Arm,upper_limb,shoulder_right,region_upper_arm_right,RIGHT,MIXED,UBERON,UBERON:0004250,upper arm bone,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+elbow_left,Left Elbow,upper_limb,upper_arm_left,region_elbow_left,LEFT,MIXED,UBERON,UBERON:0001461,elbow,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+elbow_right,Right Elbow,upper_limb,upper_arm_right,region_elbow_right,RIGHT,MIXED,UBERON,UBERON:0001461,elbow,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+forearm_left,Left Forearm,upper_limb,elbow_left,region_forearm_left,LEFT,MIXED,UBERON,UBERON:0003403,skin of forearm,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+forearm_right,Right Forearm,upper_limb,elbow_right,region_forearm_right,RIGHT,MIXED,UBERON,UBERON:0003403,skin of forearm,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+wrist_left,Left Wrist,upper_limb,forearm_left,region_wrist_left,LEFT,MIXED,UBERON,UBERON:0001491,wrist joint,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+wrist_right,Right Wrist,upper_limb,forearm_right,region_wrist_right,RIGHT,MIXED,UBERON,UBERON:0001491,wrist joint,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+hand_left,Left Hand & Palm,upper_limb,wrist_left,region_hand_left,LEFT,MIXED,UBERON,UBERON:0001442,skeleton of manus,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+hand_right,Right Hand & Palm,upper_limb,wrist_right,region_hand_right,RIGHT,MIXED,UBERON,UBERON:0001442,skeleton of manus,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+fingers_left,Left Fingers & Thumb,upper_limb,hand_left,region_fingers_left,LEFT,MIXED,UBERON,UBERON:0001436,phalanx of manus,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+fingers_right,Right Fingers & Thumb,upper_limb,hand_right,region_fingers_right,RIGHT,MIXED,UBERON,UBERON:0001436,phalanx of manus,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+thigh_left,Left Thigh,lower_limb,hip_left,region_thigh_left,LEFT,MIXED,UBERON,UBERON:0000376,hindlimb stylopod,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+thigh_right,Right Thigh,lower_limb,hip_right,region_thigh_right,RIGHT,MIXED,UBERON,UBERON:0000376,hindlimb stylopod,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+knee_left,Left Knee,lower_limb,thigh_left,region_knee_left,LEFT,ANTERIOR,UBERON,UBERON:0001465,knee,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+knee_right,Right Knee,lower_limb,thigh_right,region_knee_right,RIGHT,ANTERIOR,UBERON,UBERON:0001465,knee,EXACT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+lower_leg_left,Left Lower Leg (Shin & Calf),lower_limb,knee_left,region_lower_leg_left,LEFT,MIXED,UBERON,UBERON:8480048,calf,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+lower_leg_right,Right Lower Leg (Shin & Calf),lower_limb,knee_right,region_lower_leg_right,RIGHT,MIXED,UBERON,UBERON:8480048,calf,BROADER,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+ankle_left,Left Ankle,lower_limb,lower_leg_left,region_ankle_left,LEFT,MIXED,UBERON,UBERON:0001488,ankle joint,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+ankle_right,Right Ankle,lower_limb,lower_leg_right,region_ankle_right,RIGHT,MIXED,UBERON,UBERON:0001488,ankle joint,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+foot_left,Left Foot & Heel,lower_limb,ankle_left,region_foot_left,LEFT,MIXED,UBERON,UBERON:0001445,skeleton of pes,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+foot_right,Right Foot & Heel,lower_limb,ankle_right,region_foot_right,RIGHT,MIXED,UBERON,UBERON:0001445,skeleton of pes,RELATED,PARTIAL_BROADER,ONTOLOGY_CROSSWALK_VERIFIED
+toes_left,Left Toes,lower_limb,foot_left,region_toes_left,LEFT,ANTERIOR,UBERON,UBERON:0001466,pedal digit,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+toes_right,Right Toes,lower_limb,foot_right,region_toes_right,RIGHT,ANTERIOR,UBERON,UBERON:0001466,pedal digit,EQUIVALENT,SUPPORTED,ONTOLOGY_CROSSWALK_VERIFIED
+nail_bed_left,Left Nail Bed (Unsupported Granular Sub-Region),integumentary,fingers_left,,LEFT,ANTERIOR,UBERON,UBERON:0005278,nail bed of finger,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED_PRESERVED
+nail_bed_right,Right Nail Bed (Unsupported Granular Sub-Region),integumentary,fingers_right,,RIGHT,ANTERIOR,UBERON,UBERON:0005278,nail bed of finger,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED_PRESERVED
+inner_ear_cochlea,Inner Ear / Cochlea (Internal Auditory Reference),sensory_auditory,ear_left,,BILATERAL,INTERNAL,UBERON,UBERON:0000395,cochlear ganglion,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED_PRESERVED
+spleen_parenchyma_internal,Deep Splenic Parenchyma (Internal Reference Only),visceral_organ,abdomen_upper_left,,LEFT,INTERNAL,UBERON,UBERON:0001250,red pulp of spleen,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED_PRESERVED

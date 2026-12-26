@@ -69,25 +69,41 @@ async function measureMode(modeName, launchArgs) {
 
     // Toggle inline Body Map alongside Doctor for Combined scene metrics
     const inlineBtn = page.getByTestId("toggle-inline-bodymap-btn");
+    await page.evaluate(() => { window.__SYMPAKIN_ANATOMY_PERF__ = null; });
     if ((await inlineBtn.innerText()).includes("Inline Body Map")) {
       await inlineBtn.click();
     }
-    await page.waitForTimeout(1600);
-    const combined = await page.evaluate(() => window.__SYMPAKIN_PERF__);
+    await page.waitForFunction(() => Boolean(window.__SYMPAKIN_ANATOMY_PERF__ && window.__SYMPAKIN_ANATOMY_PERF__.triangles > 1000), null, { timeout: 25_000 });
+    await page.waitForTimeout(1400);
+    const combinedDoctor = await page.evaluate(() => window.__SYMPAKIN_PERF__);
+    const combinedAnatomy = await page.evaluate(() => window.__SYMPAKIN_ANATOMY_PERF__);
+    const combined = {
+      doctor_fps: combinedDoctor?.fps ?? 0,
+      anatomy_fps: combinedAnatomy?.fps ?? 0,
+      fps: Math.min(combinedDoctor?.fps ?? 60, combinedAnatomy?.fps ?? 60),
+      triangles: (combinedDoctor?.triangles ?? 0) + (combinedAnatomy?.triangles ?? 0),
+      calls: (combinedDoctor?.calls ?? 0) + (combinedAnatomy?.drawCalls ?? combinedAnatomy?.calls ?? 0),
+      geometries: (combinedDoctor?.geometries ?? 0) + (combinedAnatomy?.geometries ?? 0),
+      tier,
+    };
     if ((await inlineBtn.innerText()).includes("Hide Inline")) {
       await inlineBtn.click();
     }
 
-    // Open standalone Body Map page via link
+    // Open standalone Body Map page via link & wait for loaded GLB surface mesh (triangles > 1000)
+    await page.evaluate(() => { window.__SYMPAKIN_ANATOMY_PERF__ = null; });
     await page.getByTestId("open-full-bodymap-link").click();
-    await page.waitForTimeout(1600);
+    await page.waitForFunction(() => Boolean(window.__SYMPAKIN_ANATOMY_PERF__ && window.__SYMPAKIN_ANATOMY_PERF__.triangles > 1000), null, { timeout: 25_000 });
+    await page.waitForTimeout(1200);
     const anatomySurface = await page.evaluate(() => window.__SYMPAKIN_ANATOMY_PERF__);
 
     // Measure anatomy with Skeletal layer toggled ON as well in HIGH tier
     let anatomySkeletal = null;
     if (tier === "HIGH") {
+      await page.evaluate(() => { window.__SYMPAKIN_ANATOMY_PERF__ = null; });
       await page.getByTestId("layer-toggle-skeletal").click();
-      await page.waitForTimeout(1400);
+      await page.waitForFunction(() => Boolean(window.__SYMPAKIN_ANATOMY_PERF__ && window.__SYMPAKIN_ANATOMY_PERF__.triangles > 120000), null, { timeout: 25_000 });
+      await page.waitForTimeout(1200);
       anatomySkeletal = await page.evaluate(() => window.__SYMPAKIN_ANATOMY_PERF__);
       await page.getByTestId("layer-toggle-skeletal").click();
     }

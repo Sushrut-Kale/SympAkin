@@ -118,7 +118,6 @@ const AnatomyTelemetryProbe: React.FC<AnatomyTelemetryProps> = ({ tier }) => {
         updatedAt: Date.now(),
       };
       w.__SYMPAKIN_ANATOMY_PERF__ = payload;
-      w.__SYMPAKIN_PERF__ = payload;
       accumRef.current = 0;
       framesRef.current = 0;
     }

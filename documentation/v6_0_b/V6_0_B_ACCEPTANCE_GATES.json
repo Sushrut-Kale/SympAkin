@@ -1,0 +1,207 @@
+{
+  "total": 40,
+  "passed": 39,
+  "failed": 1,
+  "gates": [
+    {
+      "gate_id": "G_01",
+      "name": "V6.0-A Section 4 Hook Warnings Remediated (0 warnings)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_02",
+      "name": "Hardware Vulkan RTX 5050 vs SwiftShader Separately Measured",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_03",
+      "name": "Strict LOD Triangle Reduction Verified (HIGH > BALANCED > LOW)",
+      "status": "FAIL"
+    },
+    {
+      "gate_id": "G_04",
+      "name": "V6.0-A 25-Scenario Playwright Matrix Documented",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_05",
+      "name": "Licensed Neutral CC0 Patient Surface GLBs Exported (62 regions, 3 LODs)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_06",
+      "name": "Licensed CC-BY-SA-2.1-JP BodyParts3D Skeletal Layer (65 bones)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_07",
+      "name": "Licensed CC-BY-SA-2.1-JP BodyParts3D Muscular Layer (22 muscles)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_08",
+      "name": "Licensed CC-BY-SA-2.1-JP BodyParts3D Organ Layer (15 organs)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_09",
+      "name": "Local License Texts Bundled in public/assets/anatomy/licenses/",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_10",
+      "name": "Extended ASSET_LICENSE_REGISTRY.json with SHA-256 Checksums",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_11",
+      "name": "66 Canonical Regions Cross-Validated Against anatomy_lexicon UBERON",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_12",
+      "name": "Zero Unverified or Fabricated DDXPlus V_* Location Tokens",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_13",
+      "name": "100% Registry-to-GLB Mesh Coverage (0 missing, 0 extra)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_14",
+      "name": "Documented Unsupported Regions Preserved Without Fabrication",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_15",
+      "name": "GET /api/v1/anatomy/regions Endpoint Operational",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_16",
+      "name": "POST /api/v1/anatomy/{session_id}/observe Endpoint Operational",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_17",
+      "name": "Composite DDXPlus Pain/Rash/Swelling Pairing (E_53+E_55, E_129+E_133, E_151+E_152)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_18",
+      "name": "Duplicate Parent E_53 Suppression When Already Confirmed Present",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_19",
+      "name": "Contralateral Request Mismatch Rejected Cleanly (HTTP 422)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_20",
+      "name": "Prior Denial vs Body Map Contradiction Triggers Clarification",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_21",
+      "name": "Policy C Confirmation-First Enforced (Zero Pre-Confirm Posterior Mutation)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_22",
+      "name": "Body Map Provenance, Laterality, & Severity Recorded in Evidence Ledger",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_23",
+      "name": "SafetyScreener Evaluated Immediately Upon Chest/Throat Spatial Input",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_24",
+      "name": "Two-Step Atomic Correction Staging Preserved for Body Map Items",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_25",
+      "name": "Session Isolation, Strict Schema (422), & Optimistic Locking (409)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_26",
+      "name": "Interactive 3D Orbit, Zoom, Pan & Front/Back/Left/Right/Focus/Reset Presets",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_27",
+      "name": "Raycast Hover & Click Picking + Shift-Click Multi-Region Selection",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_28",
+      "name": "Viewer-Perspective Anatomical Left/Right Indicator Displayed",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_29",
+      "name": "Interactive Skeletal/Muscular/Organ Layer Toggles & Opacity Sliders",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_30",
+      "name": "Symptom Localization Panel (Severity, Duration, Onset, Radiation)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_31",
+      "name": "Full Consultation + Inline & Standalone Body Map Doctor Integration",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_32",
+      "name": "Accessible 2D SVG Anterior/Posterior Fallback & Keyboard Directory",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_33",
+      "name": "Desktop (1440/1920), Tablet (768), & Mobile (390) Responsive Layouts",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_34",
+      "name": "Production TypeScript Build Clean (tsc -b && vite build)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_35",
+      "name": "19/19 Frontend Vitest Unit Tests Passing",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_36",
+      "name": "Live E2E Playwright body_map.spec.ts Passing With 0 External Requests",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_37",
+      "name": "All 16 Required + 3 Layer Visual Screenshots & WebM Captured",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_38",
+      "name": "Historical V5.0-E Exception & GATE_57/58/59 Blockers Preserved Honestly",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_39",
+      "name": "100% Offline Execution Verified (Zero External APIs/CDNs/Telemetries)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G_40",
+      "name": "Non-Diagnostic Clinical Disclaimer Prominent in Body Map & Summary UI",
+      "status": "PASS"
+    }
+  ]
+}

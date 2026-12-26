@@ -1,0 +1,1 @@
+`SymptomLocalizationPanel.tsx` supports single & Shift-click multi-region selection, 12 symptom types, `PRESENT`/`ABSENT`/`UNCERTAIN`, 0-10 severity, duration, onset, optional radiation target (`E_57`), and Policy C staging disclosure.

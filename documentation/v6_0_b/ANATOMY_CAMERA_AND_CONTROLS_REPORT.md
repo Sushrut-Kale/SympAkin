@@ -1,0 +1,1 @@
+Camera orbit bounds (`0.75m–3.9m`), polar clamping, `FRONT`/`BACK`/`LEFT`/`RIGHT`/`FOCUS`/`RESET` presets with reduced-motion snap, and automatic viewer-relative Left/Right legend implemented in `BodyMapCanvas.tsx`.

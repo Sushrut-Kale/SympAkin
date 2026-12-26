@@ -1,0 +1,1 @@
+1. BodyParts3D skeletal/muscular/organ layers cover 102 curated structures (hand/foot phalanges & deep viscera excluded). 2. 4 documented unsupported granular sub-regions. 3. Historical V5.0-E snapshot remains preserved with V5.0-E-R exception; GATE_57/58/59 externally blocked.

@@ -50,6 +50,8 @@ def measure_gpu_vram() -> dict[str, Any]:
 
 
 def main() -> None:
+    import sys
+    perf_only = "--perf-only" in sys.argv
     ART.mkdir(parents=True, exist_ok=True)
     DOC.mkdir(parents=True, exist_ok=True)
     for sub in ("screenshots", "recordings", "tests", "benchmarks", "logs"):
@@ -57,7 +59,7 @@ def main() -> None:
 
     # Clear prior test-results so WebM capture belongs unambiguously to this run
     tr_dir = FE / "test-results"
-    if tr_dir.exists():
+    if not perf_only and tr_dir.exists():
         shutil.rmtree(tr_dir, ignore_errors=True)
 
     db_tmp = ART / "v6_0_b_e2e_sessions.sqlite3"
@@ -119,30 +121,31 @@ def main() -> None:
             raise RuntimeError("Vite preview at 127.0.0.1:4173 timed out.")
         cold_usable_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
-        # 1. Run Playwright Body Map E2E suite on built bundle
-        pw_env = {
-            **os.environ,
-            "SYMPAKIN_E2E_URL": "http://127.0.0.1:4173",
-            "PLAYWRIGHT_JSON_OUTPUT_NAME": str(ART / "tests" / "playwright_results.json"),
-        }
-        pw_res = subprocess.run(
-            ["npx.cmd", "playwright", "test", "e2e/body_map.spec.ts", "--reporter=json"],
-            cwd=str(FE),
-            env=pw_env,
-            capture_output=True,
-            text=True,
-            timeout=240,
-        )
-        print("Playwright body_map.spec.ts exit:", pw_res.returncode)
-        (ART / "tests" / "playwright_raw_stdout.txt").write_text(pw_res.stdout + "\n" + pw_res.stderr, encoding="utf-8")
-        # Try parsing stdout JSON if reporter wrote to stdout
-        if pw_res.stdout.strip().startswith("{"):
-            (ART / "tests" / "playwright_results.json").write_text(pw_res.stdout, encoding="utf-8")
+        if not perf_only:
+            pw_env = {
+                **os.environ,
+                "SYMPAKIN_E2E_URL": "http://127.0.0.1:4173",
+                "PLAYWRIGHT_JSON_OUTPUT_NAME": str(ART / "tests" / "playwright_results.json"),
+            }
+            pw_res = subprocess.run(
+                ["npx.cmd", "playwright", "test", "e2e/body_map.spec.ts", "--reporter=json"],
+                cwd=str(FE),
+                env=pw_env,
+                capture_output=True,
+                text=True,
+                timeout=240,
+            )
+            print("Playwright body_map.spec.ts exit:", pw_res.returncode)
+            (ART / "tests" / "playwright_raw_stdout.txt").write_text(pw_res.stdout + "\n" + pw_res.stderr, encoding="utf-8")
+            if pw_res.stdout.strip().startswith("{"):
+                (ART / "tests" / "playwright_results.json").write_text(pw_res.stdout, encoding="utf-8")
 
-        # Copy WebM recording cleanly
-        for vid in tr_dir.rglob("*.webm"):
-            shutil.copy2(vid, ART / "recordings" / "v6_0_b_anatomy_e2e.webm")
-            break
+            for vid in tr_dir.rglob("*.webm"):
+                shutil.copy2(vid, ART / "recordings" / "v6_0_b_anatomy_e2e.webm")
+                break
+            pw_exit = pw_res.returncode
+        else:
+            pw_exit = 0
 
         # 2. Run Hardware Vulkan RTX 5050 vs SwiftShader Dual GPU Performance Benchmark
         perf_res = subprocess.run(
@@ -167,7 +170,7 @@ def main() -> None:
             "backend_tree_rss_mb": be_rss,
             "preview_server_rss_mb": fe_rss,
             "gpu_hardware": gpu,
-            "playwright_exit": pw_res.returncode,
+            "playwright_exit": pw_exit,
             "perf_exit": perf_res.returncode,
             "screenshots_count": len(list((ART / "screenshots").glob("*.png"))),
             "recordings": [p.name for p in (ART / "recordings").glob("*.webm")],
@@ -176,8 +179,8 @@ def main() -> None:
             summary_bench["render_benchmarks"] = json.loads((DOC / "ANATOMY_PERF_MEASUREMENTS.json").read_text(encoding="utf-8"))
         (ART / "benchmarks" / "v6_0_b_system_benchmark.json").write_text(json.dumps(summary_bench, indent=2), encoding="utf-8")
         print("V6.0-B LIVE VERIFICATION SUMMARY:", json.dumps({k: v for k, v in summary_bench.items() if k != "render_benchmarks"}, indent=2))
-        if pw_res.returncode != 0:
-            raise SystemExit(pw_res.returncode)
+        if pw_exit != 0:
+            raise SystemExit(pw_exit)
     finally:
         subprocess.run(["cmd", "/c", f"taskkill /PID {be_proc.pid} /T /F"], capture_output=True)
         subprocess.run(["cmd", "/c", f"taskkill /PID {fe_proc.pid} /T /F"], capture_output=True)

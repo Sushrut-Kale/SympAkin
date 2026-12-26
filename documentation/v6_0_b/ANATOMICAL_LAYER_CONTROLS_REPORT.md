@@ -1,0 +1,1 @@
+Interactive checkboxes & 10-100% opacity sliders for `surface` (`CC0-1.0`) + `skeletal`/`muscular`/`organs` (`CC-BY-SA-2.1-JP`), automatically softening surface skin opacity to 28% when internal layers activate.

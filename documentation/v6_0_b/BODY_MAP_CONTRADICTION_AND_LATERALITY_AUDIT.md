@@ -1,0 +1,1 @@
+Strict contralateral mismatch rejection (`knee_left` + `laterality=RIGHT` -> HTTP 422), exact duplicate suppression (`duplicate_suppressed=True`), and prior-denial (`ABSENT` vs `PRESENT`) explicit clarification prompt (`CONTRADICTION_BODY_MAP_VS_CONFIRMED`).

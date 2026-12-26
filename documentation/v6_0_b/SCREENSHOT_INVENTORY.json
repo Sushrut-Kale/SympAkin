@@ -1,0 +1,108 @@
+{
+  "generated_utc": "2026-12-26T15:50:34.850782+00:00",
+  "screenshot_count": 19,
+  "screenshots": [
+    {
+      "filename": "01_anatomy_desktop_front.png",
+      "bytes": 170878,
+      "sha256": "3c11a6a8517d15e0f3af81a037bb55992f25cf851d60448e7e5edd4300aa88f8"
+    },
+    {
+      "filename": "02_anatomy_back_view.png",
+      "bytes": 162693,
+      "sha256": "36d77902636516eec6f15c04b67ae338374586c6549b16b390e60a289eda9326"
+    },
+    {
+      "filename": "03_anatomy_left_right_views.png",
+      "bytes": 165605,
+      "sha256": "7bcf21903a08bf4e5e222a99ffc05e4338ef7623872c69ebc777dc773425f654"
+    },
+    {
+      "filename": "04_anatomy_region_hover.png",
+      "bytes": 171826,
+      "sha256": "36035ca948936b4089ca199223559a5d12d4c928d015c71f00be3dea1c8a38c2"
+    },
+    {
+      "filename": "05_anatomy_region_selected_pain.png",
+      "bytes": 129400,
+      "sha256": "1c171ab3e5f765ad52924685d421844bb4f6cc6c5c18fc991aa6000fb87580b1"
+    },
+    {
+      "filename": "06_anatomy_multi_region_selection.png",
+      "bytes": 129539,
+      "sha256": "d6e7e4d2f80d28cbe1a4845fa1c790e93b7896e86c3e45bee0f845a1447f7add"
+    },
+    {
+      "filename": "07_anatomy_severity_duration_form.png",
+      "bytes": 197141,
+      "sha256": "4b0cd8155709bb35c2d76f3921e022d7ffeedad3bfcaf7a343542e152bd23364"
+    },
+    {
+      "filename": "08_anatomy_pending_confirmation.png",
+      "bytes": 214466,
+      "sha256": "1f0448331a5a8ff3365dbab84d035a7097c6ff71f9f3a82372a03bbf3a760f1a"
+    },
+    {
+      "filename": "09_anatomy_confirmed_integration.png",
+      "bytes": 146553,
+      "sha256": "e9f06e1da6cd2387f6afb58f2d9d51579105e4fb60535c50c007649ee40a0263"
+    },
+    {
+      "filename": "10_anatomy_unsupported_region.png",
+      "bytes": 221518,
+      "sha256": "e3bdb89c2fc0c37c93319e285b29ac85fb52e5109b393b8bb38e8981c1c4d1da"
+    },
+    {
+      "filename": "11_anatomy_correction_flow.png",
+      "bytes": 223389,
+      "sha256": "29e5162f243f1f170505d2e0eea72354f21a24fc8a7d9afb1de9165c47003638"
+    },
+    {
+      "filename": "12_anatomy_doctor_consultation_combined.png",
+      "bytes": 241301,
+      "sha256": "c617ba54c6d079b63c977fdb6d57d866fe03bf1ec265e0829e2041f7838101bb"
+    },
+    {
+      "filename": "13_anatomy_2d_fallback_mode.png",
+      "bytes": 244118,
+      "sha256": "8af3931d43a51f0ce03acf9abc2fcd2753fbbaed711fdb311668aa8bdf5111c9"
+    },
+    {
+      "filename": "14_anatomy_tablet_layout.png",
+      "bytes": 117581,
+      "sha256": "7bab4af7309556fbaa4552c9d1c8f7cec3ddec68d82fd8c04d911b45967dd375"
+    },
+    {
+      "filename": "15_anatomy_mobile_layout.png",
+      "bytes": 72500,
+      "sha256": "b1984ec8d709523c6de3ef26a2fd286a3e230bc332936e642e726dfa755f4afb"
+    },
+    {
+      "filename": "16_anatomy_research_summary.png",
+      "bytes": 140484,
+      "sha256": "a3406ade4dd9f8859ebdf94c43bb6d163cb788289759d22225fcad9b9f9b61d3"
+    },
+    {
+      "filename": "17_anatomy_skeletal_layer.png",
+      "bytes": 244237,
+      "sha256": "e3b0361cc77496adca52e5a7d69783d5aea018c9800a2796f78507978f756cf5"
+    },
+    {
+      "filename": "18_anatomy_muscular_layer.png",
+      "bytes": 245453,
+      "sha256": "8b94ffd04b25d3f00a8e4b03032b929d1c2f3417a54a347d3c43b4b96c36ffac"
+    },
+    {
+      "filename": "19_anatomy_organs_layer.png",
+      "bytes": 223189,
+      "sha256": "c3bd141b8c0b2315114c329d229c4d18e84cfca90cb61f19a4d4f9dcad4b7a9d"
+    }
+  ],
+  "recordings": [
+    {
+      "filename": "v6_0_b_anatomy_e2e.webm",
+      "bytes": 7762371,
+      "sha256": "1137f911fbdec7a2310ec4e3d5836c7c8ac90dea9f79aefd99b7af188a7e77d6"
+    }
+  ]
+}

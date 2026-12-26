@@ -1,0 +1,1 @@
+Body Map selections call `POST /api/v1/anatomy/{session_id}/observe`, creating server-signed HMAC-SHA256 pending proposals (`AWAITING_CONFIRMATION`) without mutating `observed_answers` or Bayesian posteriors until confirmed.
