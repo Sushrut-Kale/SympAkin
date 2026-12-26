@@ -260,7 +260,7 @@ export function useConsultationController() {
   );
 
   const pauseSession = useCallback(async () => {
-    if (!sessionId || !sessionToken || requestPending) return;
+    if (!sessionId || !sessionToken || useSessionStore.getState().requestPending) return;
     setRequestPending(true);
     try {
       const turn = await sympakinApi.pauseConversation(sessionId, sessionToken, useSessionStore.getState().revision, mkIdemKey("pause"));
@@ -275,7 +275,7 @@ export function useConsultationController() {
   }, [sessionId, sessionToken, setRequestPending, recordTurnResponse, dispatchDoctor, setLastError]);
 
   const resumeSession = useCallback(async () => {
-    if (!sessionId || !sessionToken || requestPending) return;
+    if (!sessionId || !sessionToken || useSessionStore.getState().requestPending) return;
     setRequestPending(true);
     try {
       const turn = await sympakinApi.resumeConversation(sessionId, sessionToken, useSessionStore.getState().revision, mkIdemKey("resume"));
@@ -372,7 +372,7 @@ export function useConsultationController() {
   );
 
   const finishSession = useCallback(async () => {
-    if (!sessionId || !sessionToken || requestPending) return;
+    if (!sessionId || !sessionToken || useSessionStore.getState().requestPending) return;
     setRequestPending(true);
     try {
       const turn = await sympakinApi.finishConversation(sessionId, sessionToken, useSessionStore.getState().revision, mkIdemKey("finish"));

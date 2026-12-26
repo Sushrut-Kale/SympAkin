@@ -7,12 +7,7 @@ import { PatientAnatomyModel } from "@/three/characters/PatientAnatomyModel";
 import { ANATOMY_CAMERA_PRESETS } from "@/features/anatomy/regionRegistry";
 import { useAnatomyStore } from "@/stores/anatomyStore";
 import { usePreferencesStore } from "@/stores/preferencesStore";
-import {
-  AdaptiveQualityGovernor,
-  QualityPresetSettings,
-  getQualityPreset,
-  resolveQualityTier,
-} from "@/three/performance/PerformanceController";
+import { AdaptiveQualityGovernor, QUALITY_PRESETS } from "@/three/performance/PerformanceController";
 
 interface BodyMapCanvasProps {
   compact?: boolean;
@@ -35,9 +30,12 @@ const CameraRigController: React.FC = () => {
     if (cameraNonce === 0 && cameraPreset === "FRONT") return;
     if (cameraPreset === "FOCUS" && activeRegionId && regionsById[activeRegionId]) {
       const f = regionsById[activeRegionId].camera_focus ?? [0, 1.0, 0];
-      const look = new THREE.Vector3(f[0], f[1], f[2]);
-      const dirZ = f[2] < -0.02 ? -0.95 : 0.95;
-      const pos = new THREE.Vector3(f[0] * 1.4, Math.max(0.25, f[1] + 0.06), dirZ);
+      const fx = f[0] ?? 0;
+      const fy = f[1] ?? 1.0;
+      const fz = f[2] ?? 0;
+      const look = new THREE.Vector3(fx, fy, fz);
+      const dirZ = fz < -0.02 ? -0.95 : 0.95;
+      const pos = new THREE.Vector3(fx * 1.4, Math.max(0.25, fy + 0.06), dirZ);
       if (reducedMotion && controlsRef.current) {
         camera.position.copy(pos);
         controlsRef.current.target.copy(look);
@@ -135,19 +133,15 @@ const AnatomyLoadingFloor: React.FC = () => (
 );
 
 export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, onWebGLUnavailable }) => {
-  const prefTier = usePreferencesStore((s) => s.graphicsQuality);
-  const reducedMotion = usePreferencesStore((s) => s.reducedMotion);
-  const activeTier = useMemo(() => resolveQualityTier(prefTier, reducedMotion), [prefTier, reducedMotion]);
-  const [governedQuality, setGovernedQuality] = useState<QualityPresetSettings>(() => getQualityPreset(activeTier));
+  const qualityMode = usePreferencesStore((s) => s.qualityMode);
+  const resolvedTier = usePreferencesStore((s) => s.resolvedQualityTier);
+  const activeTier = qualityMode === "AUTO" ? resolvedTier : qualityMode;
+  const governedQuality = useMemo(() => QUALITY_PRESETS[activeTier] ?? QUALITY_PRESETS.HIGH, [activeTier]);
   const [contextLost, setContextLost] = useState(false);
-
-  useEffect(() => {
-    setGovernedQuality(getQualityPreset(activeTier));
-  }, [activeTier]);
 
   const governorRef = useRef<AdaptiveQualityGovernor | null>(null);
   useEffect(() => {
-    governorRef.current = new AdaptiveQualityGovernor(activeTier);
+    governorRef.current = new AdaptiveQualityGovernor();
   }, [activeTier]);
 
   if (contextLost) {
@@ -170,7 +164,7 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
         shadows={governedQuality.shadows}
         dpr={governedQuality.dpr}
         camera={{ position: [0.0, 1.02, 2.35], fov: 38, near: 0.1, far: 25 }}
-        gl={{ antialias: governedQuality.antialias, powerPreference: "high-performance", alpha: false }}
+        gl={{ antialias: governedQuality.tier !== "LOW", powerPreference: "high-performance", alpha: false }}
         onCreated={({ gl, scene }) => {
           gl.setClearColor("#EEF6FB");
           scene.background = new THREE.Color("#EEF6FB");
@@ -196,7 +190,7 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
 
         <Suspense fallback={null}>
           <PatientAnatomyModel quality={governedQuality} />
-          {governedQuality.contactShadows && (
+          {governedQuality.shadows && (
             <ContactShadows position={[0, 0.001, 0]} opacity={0.28} scale={2.8} blur={2.1} far={1.8} />
           )}
         </Suspense>
