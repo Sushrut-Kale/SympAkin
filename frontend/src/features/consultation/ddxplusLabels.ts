@@ -429,6 +429,7 @@ export const DDXPLUS_VALUE_MEANINGS: Record<string, string> = {
 
 const CLEAN_CODE_ALIASES: Record<string, string> = {
   body_map_notes_correction: "Updated anatomical symptom localization",
+  notes_panel_correction: "Updated consultation symptom status",
 };
 
 export function formatEvidenceLabel(codeOrText: string | null | undefined, eid?: string): string {

@@ -33,7 +33,7 @@ interface DoctorCharacterProps {
 export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
   animationState,
   quality,
-  position = [0, 0, -0.58],
+  position = [0, 0.43, -0.58],
 }) => {
   const glbUrl = DOCTOR_GLB_BY_LOD[quality.lodIndex] ?? DOCTOR_GLB_BY_LOD[0];
   const prevGlbUrlRef = useRef<string | null>(null);
@@ -165,29 +165,12 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
       }
     }
 
-    // 2. Smooth restrained head gaze offset aligned with DOCTOR_STATE_CLIP_MAP.gazeTarget
-    const spec = DOCTOR_STATE_CLIP_MAP[animationState] ?? DOCTOR_STATE_CLIP_MAP.IDLE;
-    let targetPitch = 0.0;
-    let targetYaw = 0.0;
-    if (!reducedMotion) {
-      if (spec.gazeTarget === "TABLET") {
-        targetPitch = 0.14;
-        targetYaw = -0.11; // Slight look down toward right-hand consultation tablet
-      } else if (spec.gazeTarget === "DESK_SCREEN") {
-        targetPitch = 0.04;
-        targetYaw = 0.22;
-      } else if (spec.gazeTarget === "PATIENT") {
-        targetPitch = animationState === "LISTENING" ? 0.03 : 0.0;
-        targetYaw = 0.0;
-      }
-      gazeOffsetRef.current.pitch = THREE.MathUtils.lerp(gazeOffsetRef.current.pitch, targetPitch, Math.min(1, dt * 4.5));
-      gazeOffsetRef.current.yaw = THREE.MathUtils.lerp(gazeOffsetRef.current.yaw, targetYaw, Math.min(1, dt * 4.5));
-      if (headBoneRef.current) {
-        const qOff = new THREE.Quaternion().setFromEuler(
-          new THREE.Euler(gazeOffsetRef.current.pitch, gazeOffsetRef.current.yaw, 0, "YXZ"),
-        );
-        headBoneRef.current.quaternion.multiply(qOff);
-      }
+    // 2. Smooth restrained breathing micro-posture on groupRef (gaze already authored cleanly per clip in Blender)
+    if (!reducedMotion && groupRef.current) {
+      const tNow = performance.now() * 0.0018;
+      groupRef.current.position.y = position[1] + Math.sin(tNow) * 0.003;
+    } else if (groupRef.current) {
+      groupRef.current.position.y = position[1];
     }
 
     // 3. Restrained clinical expressions + future synchronized visemes (zero fake lip movement)

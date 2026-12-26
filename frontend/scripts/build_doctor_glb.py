@@ -504,16 +504,10 @@ def create_seated_animation_clips(
         head_yaw: float = 0.0,
         l_uarm_dir: tuple[float, float, float] = (0.08, -0.22, -0.97),
         r_uarm_dir: tuple[float, float, float] = (-0.08, -0.22, -0.97),
-        l_farm_dir: tuple[float, float, float] = (-0.25, -0.95, 0.14),
-        r_farm_dir: tuple[float, float, float] = (0.20, -0.96, 0.14),
+        l_farm_dir: tuple[float, float, float] = (-0.24, -0.92, 0.32),
+        r_farm_dir: tuple[float, float, float] = (0.20, -0.93, 0.30),
     ) -> None:
         reset_pose()
-
-        # Seated pelvis elevation above floor (arm_obj will sit at z=0 -> elevate root so thighs rest at y~0.50m)
-        if bmap["root"]:
-            rb = arm_obj.pose.bones[bmap["root"]]
-            rb.location = rb.bone.matrix_local.to_3x3().inverted() @ Vector((0.0, 0.0, 0.44))
-            bpy.context.view_layer.update()
 
         # Legs cleanly seated (thighs forward horizontal, shins down onto floor)
         aim_bone(bmap["thigh_l"], "upperleg01.L", "lowerleg01.L", Vector((0.04, -0.99, 0.05)))
@@ -526,36 +520,33 @@ def create_seated_animation_clips(
         rot_bone_world(bmap["chest"], -chest_pitch, 0.0, 0.0)
         rot_bone_world(bmap["head"], -head_pitch, 0.0, head_yaw)
 
-        # Arms neatly tucked at sides, forearms resting above desk surface (~0.77..0.82m)
+        # Arms neatly tucked at sides, forearms resting above desk surface (~0.79..0.82m)
         aim_bone(bmap["uarm_l"], "upperarm01.L", "lowerarm01.L", Vector(l_uarm_dir))
         aim_bone(bmap["farm_l"], "lowerarm01.L", "wrist.L", Vector(l_farm_dir))
         aim_bone(bmap["uarm_r"], "upperarm01.R", "lowerarm01.R", Vector(r_uarm_dir))
         aim_bone(bmap["farm_r"], "lowerarm01.R", "wrist.R", Vector(r_farm_dir))
 
         for bname in bmap.values():
-            if bname and bname in arm_obj.pose.bones:
+            if bname and bname != bmap["root"] and bname in arm_obj.pose.bones:
                 pb = arm_obj.pose.bones[bname]
                 pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
-                if bname == bmap["root"]:
-                    pb.keyframe_insert(data_path="location", frame=frame)
 
     specs = [
         ("IDLE_SEATED", 60, lambda f: apply_seated(f, chest_pitch=1.8 * math.sin(f * math.pi / 30.0), head_pitch=1.2 * math.sin(f * math.pi / 30.0))),
-        ("GREETING", 45, lambda f: apply_seated(f, chest_pitch=-1.5, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_farm_dir=(0.14, -0.88, 0.36 + 0.10 * math.sin(f * math.pi / 22.5)))),
+        ("GREETING", 45, lambda f: apply_seated(f, chest_pitch=-1.5, head_pitch=4.5 * math.sin(f * math.pi / 45.0), r_farm_dir=(0.14, -0.84, 0.48 + 0.10 * math.sin(f * math.pi / 22.5)))),
         ("LISTENING", 48, lambda f: apply_seated(f, chest_pitch=3.5, head_pitch=3.0 + 2.5 * math.sin(f * math.pi / 24.0), head_yaw=-3.5)),
         ("ATTENTIVE_NOD", 30, lambda f: apply_seated(f, chest_pitch=2.5, head_pitch=7.5 * math.sin(f * math.pi / 15.0))),
-        # NOTE_TAKING aims right hand smoothly onto consultation tablet at x=-0.13, y_desk=0.77, z=-0.20 (Blender (-0.13, -0.36, 0.77))
-        ("NOTE_TAKING", 48, lambda f: apply_seated(f, chest_pitch=7.0, head_pitch=12.0, head_yaw=-9.0, r_uarm_dir=(-0.05, -0.32, -0.94), r_farm_dir=(0.24 + 0.04 * math.sin(f * math.pi / 8.0), -0.96, 0.10 + 0.03 * math.cos(f * math.pi / 8.0)))),
-        ("TABLET_READING", 48, lambda f: apply_seated(f, chest_pitch=5.5, head_pitch=11.0, head_yaw=-7.0, r_uarm_dir=(-0.05, -0.28, -0.95), r_farm_dir=(0.22, -0.96, 0.12))),
-        ("PROCESSING", 48, lambda f: apply_seated(f, chest_pitch=4.5, head_pitch=7.5 + 2.0 * math.sin(f * math.pi / 24.0), head_yaw=-5.0, r_farm_dir=(0.22, -0.95, 0.16))),
-        ("ASKING_QUESTION", 48, lambda f: apply_seated(f, chest_pitch=-1.5, head_pitch=-2.0, head_yaw=2.5 * math.sin(f * math.pi / 24.0), r_farm_dir=(0.18, -0.88, 0.28 + 0.08 * math.sin(f * math.pi / 24.0)))),
-        ("EXPLAINING", 48, lambda f: apply_seated(f, chest_pitch=-1.0, head_pitch=1.8 * math.sin(f * math.pi / 16.0), l_farm_dir=(-0.22, -0.86, 0.28 + 0.08 * math.sin(f * math.pi / 16.0)), r_farm_dir=(0.22, -0.86, 0.28 - 0.08 * math.sin(f * math.pi / 16.0)))),
-        ("CLARIFYING", 45, lambda f: apply_seated(f, chest_pitch=2.0, head_pitch=3.5, head_yaw=-5.0, r_farm_dir=(0.20, -0.88, 0.26))),
+        ("NOTE_TAKING", 48, lambda f: apply_seated(f, chest_pitch=6.0, head_pitch=10.5, head_yaw=-8.5, r_uarm_dir=(-0.05, -0.32, -0.94), r_farm_dir=(0.24 + 0.04 * math.sin(f * math.pi / 8.0), -0.94, 0.22 + 0.03 * math.cos(f * math.pi / 8.0)))),
+        ("TABLET_READING", 48, lambda f: apply_seated(f, chest_pitch=5.0, head_pitch=9.5, head_yaw=-6.5, r_uarm_dir=(-0.05, -0.28, -0.95), r_farm_dir=(0.22, -0.94, 0.24))),
+        ("PROCESSING", 48, lambda f: apply_seated(f, chest_pitch=4.0, head_pitch=6.5 + 2.0 * math.sin(f * math.pi / 24.0), head_yaw=-5.0, r_farm_dir=(0.22, -0.93, 0.26))),
+        ("ASKING_QUESTION", 48, lambda f: apply_seated(f, chest_pitch=-1.5, head_pitch=-2.0, head_yaw=2.5 * math.sin(f * math.pi / 24.0), r_farm_dir=(0.18, -0.86, 0.38 + 0.08 * math.sin(f * math.pi / 24.0)))),
+        ("EXPLAINING", 48, lambda f: apply_seated(f, chest_pitch=-1.0, head_pitch=1.8 * math.sin(f * math.pi / 16.0), l_farm_dir=(-0.22, -0.84, 0.38 + 0.08 * math.sin(f * math.pi / 16.0)), r_farm_dir=(0.22, -0.84, 0.38 - 0.08 * math.sin(f * math.pi / 16.0)))),
+        ("CLARIFYING", 45, lambda f: apply_seated(f, chest_pitch=2.0, head_pitch=3.5, head_yaw=-5.0, r_farm_dir=(0.20, -0.86, 0.36))),
         ("WAITING_FOR_CONFIRMATION", 48, lambda f: apply_seated(f, chest_pitch=2.5, head_pitch=5.5, head_yaw=-4.0)),
         ("ACKNOWLEDGING", 32, lambda f: apply_seated(f, chest_pitch=3.0, head_pitch=8.0 * math.sin(f * math.pi / 16.0))),
-        ("CONCERNED", 48, lambda f: apply_seated(f, chest_pitch=5.5, head_pitch=3.0, l_farm_dir=(-0.28, -0.92, 0.18), r_farm_dir=(0.28, -0.92, 0.18))),
+        ("CONCERNED", 48, lambda f: apply_seated(f, chest_pitch=5.0, head_pitch=2.5, l_farm_dir=(-0.26, -0.88, 0.28), r_farm_dir=(0.26, -0.88, 0.28))),
         ("SESSION_COMPLETE", 48, lambda f: apply_seated(f, chest_pitch=-1.0, head_pitch=4.0 * math.sin(f * math.pi / 24.0))),
-        ("FAREWELL", 45, lambda f: apply_seated(f, chest_pitch=-1.5, head_pitch=5.0 * math.sin(f * math.pi / 45.0), r_farm_dir=(0.14, -0.88, 0.34 + 0.10 * math.sin(f * math.pi / 22.5)))),
+        ("FAREWELL", 45, lambda f: apply_seated(f, chest_pitch=-1.5, head_pitch=5.0 * math.sin(f * math.pi / 45.0), r_farm_dir=(0.14, -0.84, 0.46 + 0.10 * math.sin(f * math.pi / 22.5)))),
     ]
 
     if not arm_obj.animation_data:

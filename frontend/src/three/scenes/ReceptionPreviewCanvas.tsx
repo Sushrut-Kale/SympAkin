@@ -1,16 +1,40 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { detectWebGLSupport } from "@/three/performance/PerformanceController";
 import { usePreferencesStore } from "@/stores/preferencesStore";
 
+function createReceptionSignTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, 512, 128);
+    ctx.strokeStyle = "#DCE8F0";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, 506, 122);
+    ctx.fillStyle = "#183247";
+    ctx.font = "bold 26px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("SYMPAKIN MEDICAL RECEPTION", 256, 56);
+    ctx.fillStyle = "#516575";
+    ctx.font = "18px sans-serif";
+    ctx.fillText("Private Offline Research Consultation Suite", 256, 92);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 /**
  * Architectural Private Virtual Hospital Reception Environment (V6.0-C Section 8).
- * Bright daylight clinic atrium with curved sky-blue & white reception desk, glazed suite door,
- * indoor botanical planter, architectural columns, and clinical check-in kiosk.
+ * Pure WebGL signage + daylight clinic atrium (zero HTML portal DOM issues).
  */
 const ReceptionAtriumGroup: React.FC = () => {
+  const signTex = useMemo(() => createReceptionSignTexture(), []);
   const mats = useMemo(() => {
     return {
       floor: new THREE.MeshStandardMaterial({ color: "#E9F1F6", roughness: 0.35, metalness: 0.05 }),
@@ -34,14 +58,16 @@ const ReceptionAtriumGroup: React.FC = () => {
         emissiveIntensity: 0.35,
         roughness: 0.25,
       }),
+      signMat: new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.38 }),
     };
-  }, []);
+  }, [signTex]);
 
   useEffect(() => {
     return () => {
+      signTex.dispose();
       Object.values(mats).forEach((m) => m.dispose());
     };
-  }, [mats]);
+  }, [mats, signTex]);
 
   return (
     <group>
@@ -57,18 +83,16 @@ const ReceptionAtriumGroup: React.FC = () => {
       <mesh position={[0, 1.72, -2.42]} material={mats.softBlue}>
         <boxGeometry args={[5.2, 2.35, 0.04]} />
       </mesh>
-      {/* Hospital Header Strip */}
-      <mesh position={[0, 2.42, -2.38]} material={mats.accentBlue}>
+      {/* Hospital Header Strip + WebGL Signage */}
+      <mesh position={[0, 2.46, -2.38]} material={mats.accentBlue}>
         <boxGeometry args={[2.6, 0.06, 0.03]} />
       </mesh>
-      <Html position={[0, 2.15, -2.35]} transform distanceFactor={3.4} center pointerEvents="none">
-        <div className="rounded-lg border border-[#DCE8F0] bg-white/95 px-5 py-2 text-center shadow-sm">
-          <div className="text-[12px] font-bold tracking-[0.16em] text-[#183247] uppercase">
-            SympAkin Medical Reception
-          </div>
-          <div className="text-[9px] font-medium text-[#516575]">Private Offline Research Consultation Suite</div>
-        </div>
-      </Html>
+      <mesh position={[0, 2.15, -2.36]} material={mats.deskWhite}>
+        <boxGeometry args={[1.95, 0.44, 0.03]} />
+      </mesh>
+      <mesh position={[0, 2.15, -2.33]} material={mats.signMat}>
+        <planeGeometry args={[1.86, 0.40]} />
+      </mesh>
 
       {/* Consultation Room Frosted Glass Partition on Right */}
       <group position={[2.25, 0, -1.35]}>
