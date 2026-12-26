@@ -24,7 +24,7 @@ const prefersReducedInitial =
 
 export const usePreferencesStore = create<PreferencesState>((set) => ({
   qualityMode: "AUTO",
-  resolvedQualityTier: "HIGH",
+  resolvedQualityTier: "BALANCED", // Section 32 provisional default before hardware governor promotes to HIGH
   reducedMotion: prefersReducedInitial,
   textScale: 1,
   highContrast: false,
@@ -33,7 +33,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   setQualityMode: (qualityMode) =>
     set(() => ({
       qualityMode,
-      resolvedQualityTier: qualityMode === "AUTO" ? "HIGH" : qualityMode,
+      resolvedQualityTier: qualityMode === "AUTO" ? "BALANCED" : qualityMode,
     })),
   setResolvedQualityTier: (resolvedQualityTier) => set({ resolvedQualityTier }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),

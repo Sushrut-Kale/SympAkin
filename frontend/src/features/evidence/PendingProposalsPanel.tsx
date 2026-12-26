@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { Check, Edit3, Info, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronUp, Edit3, Info, X } from "lucide-react";
 import { EvidenceProposal, ProposalActionItem } from "@/schemas/api";
+import { formatEvidenceLabel, formatValueMeaning } from "@/features/consultation/ddxplusLabels";
 
 interface PendingProposalsPanelProps {
   proposals: EvidenceProposal[];
@@ -11,10 +12,10 @@ interface PendingProposalsPanelProps {
 }
 
 /**
- * Section 29 Immutable Server-Owned Proposal Confirmation Cards:
- * - CONFIRM sends STRICTLY { proposal_id, action: "CONFIRM" }
+ * Immutable Server-Owned Proposal Confirmation & Two-Step Atomic Correction Cards.
+ * - CONFIRM sends strictly { proposal_id, action: "CONFIRM" }
  * - REJECT sends { proposal_id, action: "REJECT" }
- * - CORRECT stages { proposal_id, action: "CORRECT", presence_status } and requires subsequent CONFIRM
+ * - CORRECT stages replacement without erasing prior confirmed observation until explicitly CONFIRMED.
  */
 export const PendingProposalsPanel: React.FC<PendingProposalsPanelProps> = ({
   proposals,
@@ -25,6 +26,7 @@ export const PendingProposalsPanel: React.FC<PendingProposalsPanelProps> = ({
 }) => {
   const [correctingId, setCorrectingId] = useState<string | null>(null);
   const [correctStatus, setCorrectStatus] = useState<"PRESENT" | "ABSENT" | "UNKNOWN" | "UNCERTAIN">("ABSENT");
+  const [collapsed, setCollapsed] = useState(false);
 
   if (!proposals.length) return null;
 
@@ -38,168 +40,192 @@ export const PendingProposalsPanel: React.FC<PendingProposalsPanelProps> = ({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold text-[#173C55]">
+          <h3 className="text-sm font-bold text-[#183247]">
             {hasStagedCorrection ? "Confirm Staged Correction" : "Confirm Extracted Symptom Proposals"}
           </h3>
-          <p className="text-xs text-[#4D6879]">
-            Symptoms remain unconfirmed until you explicitly confirm, reject, or correct each server proposal.
+          <p className="text-xs text-[#516575]">
+            Observations stay pending until you explicitly confirm, reject, or stage a correction.
           </p>
         </div>
-        <span className="rounded-full bg-[#FDF7EC] px-2.5 py-0.5 text-xs font-semibold text-[#8F651C] border border-[#F5D08A]">
-          {proposals.length} Pending
-        </span>
-      </div>
-
-      <div className="space-y-2.5">
-        {proposals.map((p) => {
-          const spanText = p.original_span?.text || p.evidence_id;
-          const isCorrecting = correctingId === p.proposal_id;
-          return (
-            <div
-              key={p.proposal_id}
-              data-testid={`proposal-card-${p.evidence_id}`}
-              className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3 space-y-2"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="space-y-0.5">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-sm font-semibold text-[#173C55]">{spanText}</span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                        p.proposed_assertion === "PRESENT"
-                          ? "bg-[#ECF7F3] text-[#276E57] border border-[#B7DFCE]"
-                          : p.proposed_assertion === "ABSENT"
-                            ? "bg-slate-100 text-slate-700 border border-slate-300"
-                            : "bg-[#FDF7EC] text-[#8F651C] border border-[#F5D08A]"
-                      }`}
-                    >
-                      Proposed: {p.proposed_assertion}
-                    </span>
-                    {p.is_correction_proposal && (
-                      <span className="rounded-full bg-[#E8F4FC] px-2 py-0.5 text-[11px] font-semibold text-[#2384B8]">
-                        Staged Correction · Awaiting Confirm
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#4D6879]">
-                    <span>Mapped code: {p.evidence_id}</span>
-                    {p.proposed_value != null && <span>· Value: {String(p.proposed_value)}</span>}
-                    {typeof p.mapping_confidence === "number" && (
-                      <span className="inline-flex items-center gap-1">
-                        <Info className="h-3 w-3" />
-                        Link confidence {Math.round(p.mapping_confidence * 100)}%
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    disabled={busy}
-                    data-testid={`confirm-btn-${p.evidence_id}`}
-                    onClick={() => onSubmitActions([{ proposal_id: p.proposal_id, action: "CONFIRM" }])}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#276E57] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1E5845] disabled:opacity-50"
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                    <span>Confirm</span>
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    data-testid={`reject-btn-${p.evidence_id}`}
-                    onClick={() => onSubmitActions([{ proposal_id: p.proposal_id, action: "REJECT", reason: "user_rejected" }])}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#203B4C] hover:bg-slate-50 disabled:opacity-50"
-                  >
-                    <X className="h-3.5 w-3.5 text-[#B42318]" />
-                    <span>Reject</span>
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    data-testid={`correct-btn-${p.evidence_id}`}
-                    onClick={() => {
-                      setCorrectingId(isCorrecting ? null : p.proposal_id);
-                      setCorrectStatus(p.proposed_assertion === "PRESENT" ? "ABSENT" : "PRESENT");
-                    }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#65B6DF] bg-[#E8F4FC] px-2.5 py-1.5 text-xs font-semibold text-[#173C55] hover:bg-[#D5ECFA] disabled:opacity-50"
-                  >
-                    <Edit3 className="h-3.5 w-3.5" />
-                    <span>Correct</span>
-                  </button>
-                </div>
-              </div>
-
-              {isCorrecting && (
-                <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#65B6DF] bg-white p-2.5">
-                  <label className="text-xs font-medium text-[#173C55]" htmlFor={`corr-sel-${p.proposal_id}`}>
-                    Stage replacement polarity:
-                  </label>
-                  <select
-                    id={`corr-sel-${p.proposal_id}`}
-                    value={correctStatus}
-                    onChange={(e) => setCorrectStatus(e.target.value as typeof correctStatus)}
-                    className="rounded-lg border border-[#D9E7EF] bg-[#F5FAFE] px-2 py-1 text-xs font-medium text-[#173C55]"
-                  >
-                    <option value="PRESENT">PRESENT</option>
-                    <option value="ABSENT">ABSENT</option>
-                    <option value="UNCERTAIN">UNCERTAIN</option>
-                    <option value="UNKNOWN">UNKNOWN</option>
-                  </select>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    data-testid={`stage-correction-submit-${p.evidence_id}`}
-                    onClick={async () => {
-                      await onSubmitActions([
-                        {
-                          proposal_id: p.proposal_id,
-                          action: "CORRECT",
-                          presence_status: correctStatus,
-                          reason: "user_staged_correction",
-                        },
-                      ]);
-                      setCorrectingId(null);
-                    }}
-                    className="rounded-lg bg-[#2384B8] px-3 py-1 text-xs font-semibold text-white hover:bg-[#1B6E9B] disabled:opacity-50"
-                  >
-                    Stage Replacement Proposal
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCorrectingId(null)}
-                    className="text-xs text-[#4D6879] hover:underline"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {proposals.length > 1 && (
-        <div className="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-[#D9E7EF]">
+        <div className="flex items-center gap-1.5">
+          <span className="rounded-full bg-[#FDF7EC] px-2.5 py-0.5 text-xs font-semibold text-[#8A5E14] border border-[#F5D08A]">
+            {proposals.length} Pending
+          </span>
           <button
             type="button"
-            disabled={busy}
-            data-testid="reject-all-proposals-btn"
-            onClick={onRejectAll}
-            className="rounded-xl border border-[#D9E7EF] bg-white px-3 py-1.5 text-xs font-semibold text-[#203B4C] hover:bg-slate-50 disabled:opacity-50"
+            onClick={() => setCollapsed((c) => !c)}
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? "Expand pending proposals" : "Collapse pending proposals"}
+            className="rounded-lg p-1 text-[#516575] hover:bg-[#F7FBFF]"
           >
-            Reject All
-          </button>
-          <button
-            type="button"
-            disabled={busy}
-            data-testid="confirm-all-proposals-btn"
-            onClick={onConfirmAll}
-            className="rounded-xl bg-[#2384B8] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1B6E9B] disabled:opacity-50"
-          >
-            Confirm All ({proposals.length})
+            {collapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
           </button>
         </div>
+      </div>
+
+      {!collapsed && (
+        <>
+          <div className="space-y-2.5">
+            {proposals.map((p) => {
+              const spanText = formatEvidenceLabel(p.original_span?.text, p.evidence_id);
+              const isCorrecting = correctingId === p.proposal_id;
+              return (
+                <div
+                  key={p.proposal_id}
+                  data-testid={`proposal-card-${p.evidence_id}`}
+                  className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-3 space-y-2"
+                >
+                  {p.is_correction_proposal && (
+                    <div className="flex items-center gap-1.5 rounded-lg border border-[#65B6DF]/60 bg-[#E1EFF8] px-2.5 py-1.5 text-[11px] font-medium text-[#183247]">
+                      <span>Prior confirmed observation remains active</span>
+                      <ArrowRight className="h-3 w-3 text-[#398DC5] shrink-0" />
+                      <span>
+                        Replacement: <strong>{p.proposed_assertion}</strong> (confirm to swap atomically)
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-sm font-semibold text-[#183247]">{spanText}</span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            p.proposed_assertion === "PRESENT"
+                              ? "bg-[#ECF7F3] text-[#1E6B52] border border-[#B7DFCE]"
+                              : p.proposed_assertion === "ABSENT"
+                                ? "bg-slate-100 text-slate-700 border border-slate-300"
+                                : "bg-[#FDF7EC] text-[#8A5E14] border border-[#F5D08A]"
+                          }`}
+                        >
+                          Proposed: {p.proposed_assertion}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#516575]">
+                        <span>Ref: {p.evidence_id}</span>
+                        {p.proposed_value != null && (
+                          <span>· Attribute: {formatValueMeaning(p.proposed_value)}</span>
+                        )}
+                        {typeof p.mapping_confidence === "number" && (
+                          <span className="inline-flex items-center gap-1">
+                            <Info className="h-3 w-3" />
+                            Link confidence {Math.round(p.mapping_confidence * 100)}%
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={busy}
+                        data-testid={`confirm-btn-${p.evidence_id}`}
+                        onClick={() => onSubmitActions([{ proposal_id: p.proposal_id, action: "CONFIRM" }])}
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#1E6B52] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#175440] disabled:opacity-50"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Confirm</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        data-testid={`reject-btn-${p.evidence_id}`}
+                        onClick={() =>
+                          onSubmitActions([{ proposal_id: p.proposal_id, action: "REJECT", reason: "user_rejected" }])
+                        }
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#183247] hover:bg-slate-50 disabled:opacity-50"
+                      >
+                        <X className="h-3.5 w-3.5 text-[#B42318]" />
+                        <span>Reject</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        data-testid={`correct-btn-${p.evidence_id}`}
+                        onClick={() => {
+                          setCorrectingId(isCorrecting ? null : p.proposal_id);
+                          setCorrectStatus(p.proposed_assertion === "PRESENT" ? "ABSENT" : "PRESENT");
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#65B6DF] bg-[#E1EFF8] px-2.5 py-1.5 text-xs font-semibold text-[#183247] hover:bg-[#D5ECFA] disabled:opacity-50"
+                      >
+                        <Edit3 className="h-3.5 w-3.5" />
+                        <span>Correct</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {isCorrecting && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#65B6DF] bg-white p-2.5">
+                      <label className="text-xs font-medium text-[#183247]" htmlFor={`corr-sel-${p.proposal_id}`}>
+                        Stage replacement polarity:
+                      </label>
+                      <select
+                        id={`corr-sel-${p.proposal_id}`}
+                        value={correctStatus}
+                        onChange={(e) => setCorrectStatus(e.target.value as typeof correctStatus)}
+                        className="rounded-lg border border-[#DCE8F0] bg-[#F7FBFF] px-2 py-1 text-xs font-medium text-[#183247]"
+                      >
+                        <option value="PRESENT">PRESENT</option>
+                        <option value="ABSENT">ABSENT</option>
+                        <option value="UNCERTAIN">UNCERTAIN</option>
+                        <option value="UNKNOWN">UNKNOWN</option>
+                      </select>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        data-testid={`stage-correction-submit-${p.evidence_id}`}
+                        onClick={async () => {
+                          await onSubmitActions([
+                            {
+                              proposal_id: p.proposal_id,
+                              action: "CORRECT",
+                              presence_status: correctStatus,
+                              reason: "user_staged_correction",
+                            },
+                          ]);
+                          setCorrectingId(null);
+                        }}
+                        className="rounded-lg bg-[#398DC5] px-3 py-1 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
+                      >
+                        Stage Replacement Proposal
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCorrectingId(null)}
+                        className="text-xs text-[#516575] hover:underline"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {proposals.length > 1 && (
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-[#DCE8F0]">
+              <button
+                type="button"
+                disabled={busy}
+                data-testid="reject-all-proposals-btn"
+                onClick={onRejectAll}
+                className="rounded-xl border border-[#DCE8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#183247] hover:bg-slate-50 disabled:opacity-50"
+              >
+                Reject All
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                data-testid="confirm-all-proposals-btn"
+                onClick={onConfirmAll}
+                className="rounded-xl bg-[#398DC5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
+              >
+                Confirm All ({proposals.length})
+              </button>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

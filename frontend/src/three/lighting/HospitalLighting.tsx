@@ -7,22 +7,23 @@ interface HospitalLightingProps {
 }
 
 /**
- * Section 23 Professional Daylight + Rim Lighting:
- * Soft medical daylight key, cool sky fill, subtle hair/coat rim, physically clamped white exposure.
+ * V6.0-C Calibrated Clinical Daylight + Soft Fill:
+ * Prevents washed-out pale faces and harsh dark under-chin/eye shadows while maintaining clean white hospital atmosphere.
  */
 export const HospitalLighting: React.FC<HospitalLightingProps> = ({ quality, isSafetyAlert = false }) => {
   return (
     <>
-      <color attach="background" args={["#EEF6FC"]} />
-      <fog attach="fog" args={["#EEF6FC", 5.5, 11]} />
+      <color attach="background" args={["#F1F7FC"]} />
+      <fog attach="fog" args={["#F1F7FC", 6.0, 12]} />
 
-      <hemisphereLight args={["#F5FAFE", "#DCE7EF", 0.78 * quality.envIntensity]} />
+      {/* Balanced hemisphere bounce light (keeps eye sockets & under-chin clean) */}
+      <hemisphereLight args={["#FAFCFF", "#D8E5EE", 0.85 * quality.envIntensity]} />
 
-      {/* Main soft window daylight key */}
+      {/* Soft natural window daylight key from patient-right / upper-front */}
       <directionalLight
-        position={[2.4, 3.2, 2.2]}
-        intensity={1.55}
-        color="#FFFBF5"
+        position={[2.1, 3.0, 2.4]}
+        intensity={1.32}
+        color="#FFF9F2"
         castShadow={quality.shadows}
         shadow-mapSize={[quality.shadowMapSize, quality.shadowMapSize]}
         shadow-camera-near={0.5}
@@ -31,20 +32,23 @@ export const HospitalLighting: React.FC<HospitalLightingProps> = ({ quality, isS
         shadow-camera-right={2.5}
         shadow-camera-top={2.5}
         shadow-camera-bottom={-1.5}
-        shadow-bias={-0.0004}
+        shadow-bias={-0.0003}
       />
 
-      {/* Cool hospital sky-blue fill from opposite wall */}
-      <directionalLight position={[-2.2, 2.1, 1.8]} intensity={0.62} color="#CBE7F8" />
+      {/* Soft sky-blue clinical fill from opposite wall */}
+      <directionalLight position={[-2.2, 1.9, 2.0]} intensity={0.58} color="#DCEEF9" />
 
-      {/* Subtle rim light separating shoulders/lab coat from background wall */}
-      <directionalLight position={[0.0, 2.6, -2.4]} intensity={0.48} color="#FFFFFF" />
+      {/* Subtle warm catchlight toward doctor face for natural cornea reflections */}
+      <pointLight position={[0.0, 1.55, 1.1]} intensity={0.28} distance={3.2} color="#FFFBF7" />
 
-      {/* Subtle desk examination lamp glow */}
+      {/* Subtle back rim separating hair/shoulders cleanly against background wall */}
+      <directionalLight position={[0.0, 2.5, -2.3]} intensity={0.42} color="#FFFFFF" />
+
+      {/* Subtle desk reading glow */}
       <pointLight
-        position={[-0.58, 1.18, 0.05]}
-        intensity={isSafetyAlert ? 0.5 : 0.35}
-        distance={2.6}
+        position={[-0.18, 1.12, -0.05]}
+        intensity={isSafetyAlert ? 0.45 : 0.25}
+        distance={2.4}
         color={isSafetyAlert ? "#FDECEC" : "#FFF8EE"}
       />
     </>

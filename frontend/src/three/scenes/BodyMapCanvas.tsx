@@ -170,19 +170,45 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
   return (
     <div
       data-testid="body-map-3d-canvas"
-      className={`relative w-full overflow-hidden rounded-2xl border border-[#D9E7EF] bg-gradient-to-b from-[#F4FAFE] to-[#E6F2FA] ${
+      className={`relative w-full overflow-hidden rounded-xl border border-[#DCE8F0] bg-gradient-to-b from-[#F7FBFF] to-[#E8F3FA] ${
         compact ? "h-[360px]" : "h-[560px]"
       }`}
     >
+      {/* Clear Non-Diagnostic Color + Label Status Legend (Section 20) */}
+      <div
+        data-testid="anatomy-status-legend"
+        className="pointer-events-none absolute inset-x-3 bottom-2.5 z-10 flex flex-wrap items-center justify-between gap-2 text-[10px]"
+      >
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg border border-[#DCE8F0] bg-white/95 px-2.5 py-1 shadow-xs text-[#183247]">
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-[#398DC5]" aria-hidden="true" /> Selected
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-[#D97706]" aria-hidden="true" /> Pending
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-[#1E6B52]" aria-hidden="true" /> Confirmed
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-[#64748B]" aria-hidden="true" /> Unsupported
+          </span>
+        </div>
+        {selectedStructureId && (
+          <div className="rounded-lg border border-[#F5D08A] bg-[#FDF7EC]/95 px-2 py-0.5 font-medium text-[#8A5E14] shadow-xs">
+            Internal overlay is spatial reference only
+          </div>
+        )}
+      </div>
+
       {(hoverLabel || selectedStructureId) && (
         <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-col items-center gap-1">
           {hoverLabel && (
-            <div className="whitespace-nowrap rounded-lg border border-[#BFE0F3] bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#173C55] shadow-md">
+            <div className="whitespace-nowrap rounded-lg border border-[#DCE8F0] bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#183247] shadow-sm">
               {hoverLabel}
             </div>
           )}
           {selectedStructureId && (
-            <div className="whitespace-nowrap rounded-lg border border-[#2384B8] bg-[#E8F4FC]/95 px-2.5 py-0.5 text-[10px] font-semibold text-[#173C55] shadow">
+            <div className="whitespace-nowrap rounded-lg border border-[#398DC5] bg-[#E1EFF8]/95 px-2.5 py-0.5 text-[10px] font-semibold text-[#183247] shadow-xs">
               Structure: {formatReadableStructure(selectedStructureId)}
             </div>
           )}

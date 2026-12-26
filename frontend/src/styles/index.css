@@ -2,18 +2,19 @@
 @import "@fontsource-variable/inter";
 
 :root {
-  --bg-primary: #F5FAFE;
+  --bg-primary: #F7FBFF;
   --surface-white: #FFFFFF;
-  --surface-soft-blue: #E8F4FC;
+  --surface-soft-blue: #E1EFF8;
   --sky-blue: #65B6DF;
-  --action-blue: #2384B8;
-  --action-blue-hover: #1B6E9B;
-  --navy: #173C55;
-  --text-primary: #203B4C;
-  --text-secondary: #4D6879;
-  --border-subtle: #D9E7EF;
-  --confirmed: #276E57;
-  --uncertain: #8F651C;
+  --action-blue: #398DC5;
+  --action-blue-hover: #2874A8;
+  --navy: #183247;
+  --text-primary: #183247;
+  --text-secondary: #516575;
+  --border-subtle: #DCE8F0;
+  --teal-accent: #1D7874;
+  --confirmed: #1E6B52;
+  --uncertain: #8A5E14;
   --emergency: #B42318;
   --text-scale: 1;
 }
@@ -44,13 +45,32 @@ html {
 }
 
 *:focus-visible {
-  outline: 2px solid #2384B8;
+  outline: 2px solid #398DC5;
   outline-offset: 2px;
 }
 
 .hospital-card {
   background: #FFFFFF;
-  border: 1px solid #D9E7EF;
-  border-radius: 14px;
-  box-shadow: 0 1px 3px rgba(23, 60, 85, 0.05);
+  border: 1px solid #DCE8F0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(24, 50, 71, 0.05);
+}
+
+.high-contrast .hospital-card {
+  border-color: #6B899F;
+  border-width: 1.5px;
+}
+
+@media print {
+  header, aside, .no-print {
+    display: none !important;
+  }
+  body, html {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .hospital-card {
+    box-shadow: none !important;
+    border-color: #9BB0C1 !important;
+  }
 }

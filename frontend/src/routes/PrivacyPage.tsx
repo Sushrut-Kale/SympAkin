@@ -1,5 +1,5 @@
 import React from "react";
-import { Database, Lock, ShieldCheck, Trash2 } from "lucide-react";
+import { BookOpen, Database, Lock, ShieldCheck, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { useConsultationController } from "@/hooks/useConsultationController";
 
@@ -11,41 +11,71 @@ export const PrivacyPage: React.FC = () => {
       <div className="space-y-4">
         <section className="hospital-card p-6 space-y-4" data-testid="privacy-page">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#E8F4FC] p-2.5 text-[#2384B8]">
+            <div className="rounded-xl bg-[#E1EFF8] p-2.5 text-[#398DC5]">
               <Lock className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-[#173C55]">Local Privacy &amp; Offline Architecture</h1>
-              <p className="text-xs text-[#4D6879]">How SympAkin handles symptom data strictly on your local workstation.</p>
+              <h1 className="text-xl font-bold text-[#183247]">Local Privacy, Offline Runtime &amp; Asset Attributions</h1>
+              <p className="text-xs text-[#516575]">
+                How SympAkin keeps clinical text local and satisfies third-party open asset licenses.
+              </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 text-xs">
-            <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-4 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-bold text-[#173C55]">
-                <ShieldCheck className="h-4 w-4 text-[#276E57]" />
+            <div className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-4 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-bold text-[#183247]">
+                <ShieldCheck className="h-4 w-4 text-[#1E6B52]" />
                 <span>Zero External AI APIs &amp; Telemetry</span>
               </div>
-              <p className="text-[#203B4C] leading-relaxed">
+              <p className="text-[#183247] leading-relaxed">
                 Natural-language understanding, local transformer inference, Bayesian reasoning, and adaptive question
-                selection execute offline on loopback (`127.0.0.1`). No patient text or audio is uploaded externally.
+                selection execute offline on loopback (<code>127.0.0.1</code>). No patient text or audio is uploaded externally.
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-4 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-bold text-[#173C55]">
-                <Database className="h-4 w-4 text-[#2384B8]" />
+            <div className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-4 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-bold text-[#183247]">
+                <Database className="h-4 w-4 text-[#398DC5]" />
                 <span>Browser &amp; SQLite Session Handling</span>
               </div>
-              <p className="text-[#203B4C] leading-relaxed">
-                Raw symptom text and session tokens are held strictly in browser memory (never persisted to `localStorage`).
-                Active sessions live inside the local SQLite database on the backend until explicitly deleted or expired by TTL.
+              <p className="text-[#183247] leading-relaxed">
+                Raw symptom text and session tokens are held strictly in browser memory (never persisted to{" "}
+                <code>localStorage</code>). Active sessions live inside the local SQLite database until explicitly deleted
+                or expired by TTL.
               </p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#D9E7EF] bg-white p-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-[#203B4C]">
+          {/* Section 40 Local Third-Party Asset Attribution */}
+          <div className="rounded-xl border border-[#DCE8F0] bg-white p-4 space-y-2.5 text-xs" data-testid="asset-attribution-card">
+            <div className="flex items-center gap-1.5 font-bold text-[#183247]">
+              <BookOpen className="h-4 w-4 text-[#398DC5]" />
+              <span>Third-Party 3D Asset Provenance &amp; Licensing</span>
+            </div>
+            <ul className="space-y-1.5 text-[#516575]">
+              <li>
+                <strong className="text-[#183247]">3D Doctor Character &amp; Patient Surface Mesh:</strong> Assembled locally
+                from MakeHuman / MPFB2 community CC0 asset packs (<strong>CC0-1.0 Public Domain</strong>).
+              </li>
+              <li>
+                <strong className="text-[#183247]">Internal Skeletal, Muscular &amp; Organ Subsets (102 FMA structures):</strong>{" "}
+                Derived from BodyParts3D, © The Database Center for Life Science (DBCLS), distributed via{" "}
+                <code>Kevin-Mattheus-Moerman/BodyParts3D</code> under{" "}
+                <strong>CC-BY-SA-2.1-JP</strong> (Share-Alike &amp; Attribution preserved). Repository build tooling
+                used under <strong>MIT License</strong>.
+              </li>
+              <li>
+                <strong className="text-[#183247]">Bundled Local License Texts:</strong>{" "}
+                <code>/assets/anatomy/licenses/CC0_1_0_MAKEHUMAN.txt</code>,{" "}
+                <code>/assets/anatomy/licenses/CC_BY_SA_2_1_JP_BODYPARTS3D.txt</code>,{" "}
+                <code>/assets/anatomy/licenses/MIT_BODYPARTS3D_REPO_TOOLS.txt</code>.
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-[#DCE8F0] bg-white p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs text-[#183247]">
               {sessionId
                 ? `Active session (${sessionId}) can be purged from local SQLite storage right now.`
                 : "No active session is currently held in memory."}

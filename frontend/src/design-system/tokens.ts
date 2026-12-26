@@ -1,28 +1,29 @@
 /**
- * SympAkin V6.0-A Design System Tokens
- * Clinical-grade light healthcare palette: clean whites, soft sky blues, deep medical navy.
+ * SympAkin V6.0-C Healthcare Design System Tokens
+ * Bright hospital white, soft sky blue, light clinical gray, accessible dark navy, restrained semantic accents.
  */
 
 export const DESIGN_TOKENS = {
   colors: {
-    primaryBackground: "#F5FAFE",
+    primaryBackground: "#F7FBFF",
     hospitalWhite: "#FFFFFF",
     primarySkyBlue: "#65B6DF",
-    primaryActionBlue: "#2384B8",
-    primaryActionHover: "#1B6E9B",
-    softBlueSurface: "#E8F4FC",
-    deepMedicalNavy: "#173C55",
-    primaryText: "#203B4C",
-    secondaryText: "#4D6879", // calibrated > 4.6:1 contrast on #FFFFFF and #F5FAFE
-    subtleBorder: "#D9E7EF",
-    confirmedEvidence: "#276E57", // WCAG AA >= 5.2:1 text contrast + clean semantic tint
+    primaryActionBlue: "#398DC5",
+    primaryActionHover: "#2874A8",
+    softBlueSurface: "#E1EFF8",
+    deepMedicalNavy: "#183247",
+    primaryText: "#183247",
+    secondaryText: "#516575", // Calibrated from #64798A (4.46:1) -> #516575 (>= 5.9:1 WCAG AA contrast on #FFFFFF and #F7FBFF)
+    subtleBorder: "#DCE8F0",
+    tealAccent: "#1D7874",
+    confirmedEvidence: "#1E6B52", // >= 5.7:1 WCAG AA contrast
     confirmedSurface: "#ECF7F3",
-    uncertainEvidence: "#8F651C", // WCAG AA >= 4.8:1 text contrast on #FFFFFF
+    uncertainEvidence: "#8A5E14", // >= 5.2:1 WCAG AA contrast
     uncertainSurface: "#FDF7EC",
     emergencyAlert: "#B42318",
     emergencySurface: "#FEF3F2",
     rejectedSurface: "#F8FAFC",
-    rejectedText: "#5B6D7A",
+    rejectedText: "#516575",
   },
   typography: {
     fontFamilySans: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
@@ -46,15 +47,15 @@ export const DESIGN_TOKENS = {
     "2xl": "2rem",
   },
   radii: {
-    sm: "10px",
+    sm: "8px",
     md: "12px",
-    lg: "16px",
+    lg: "14px",
     pill: "9999px",
   },
   shadows: {
-    card: "0 1px 3px 0 rgba(23, 60, 85, 0.06), 0 1px 2px -1px rgba(23, 60, 85, 0.04)",
-    elevated: "0 10px 25px -5px rgba(23, 60, 85, 0.08), 0 4px 10px -6px rgba(23, 60, 85, 0.05)",
-    focusRing: "0 0 0 3px rgba(35, 132, 184, 0.35)",
+    card: "0 1px 3px 0 rgba(24, 50, 71, 0.05), 0 1px 2px -1px rgba(24, 50, 71, 0.03)",
+    elevated: "0 10px 24px -6px rgba(24, 50, 71, 0.08), 0 4px 10px -6px rgba(24, 50, 71, 0.04)",
+    focusRing: "0 0 0 3px rgba(57, 141, 197, 0.38)",
   },
   durationsMs: {
     fast: 150,
