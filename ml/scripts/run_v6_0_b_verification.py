@@ -68,7 +68,7 @@ def main() -> None:
 
     env_be = os.environ.copy()
     env_be["SYMPAKIN_SESSION_DB_PATH"] = str(db_tmp)
-    env_be["SYMPAKIN_NLP_AUTO_SPAWN"] = "1"
+    env_be["SYMPAKIN_NLP_AUTO_SPAWN"] = "0" if perf_only else "1"
     env_be["SYMPAKIN_NLP_LICENSE_PROFILE"] = "research_only"
     env_be["SYMPAKIN_PREWARM_ASSOCIATION"] = "0"
     env_be["SYMPAKIN_ALLOWED_ORIGINS"] = "http://127.0.0.1:4173,http://127.0.0.1:5173,http://localhost:4173"
@@ -158,7 +158,7 @@ def main() -> None:
         )
         print("Perf benchmark exit:", perf_res.returncode)
         if perf_res.returncode != 0:
-            print("Perf stderr:", perf_res.stderr[-1200:])
+            print("Perf stderr:", perf_res.stderr[-4000:])
 
         be_rss = measure_process_tree_rss_mb(be_proc.pid)
         fe_rss = measure_process_tree_rss_mb(fe_proc.pid)

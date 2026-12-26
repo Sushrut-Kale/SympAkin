@@ -64,10 +64,12 @@ async function measureMode(modeName, launchArgs) {
   const results = {};
   for (const tier of ["HIGH", "BALANCED", "LOW"]) {
     await setQualityViaSpa(tier);
+    console.error("STEP: back to consultation from settings", tier);
     // Navigate back to active Consultation room via sidebar/NavLink so in-memory session stays active
     await page.locator('nav a[href*="/consultation"]').first().click();
     await page.waitForTimeout(500);
     const doctorOnly = await samplePerf(null, "__SYMPAKIN_PERF__", 1400);
+    console.error("STEP: inline bodymap open", tier);
 
     // Toggle inline Body Map alongside Doctor for Combined scene metrics
     const inlineBtn = page.getByTestId("toggle-inline-bodymap-btn");
@@ -88,11 +90,13 @@ async function measureMode(modeName, launchArgs) {
       geometries: (combinedDoctor?.geometries ?? 0) + (combinedAnatomy?.geometries ?? 0),
       tier,
     };
+    console.error("STEP: inline bodymap hide", tier);
     if ((await inlineBtn.innerText()).includes("Hide Inline")) {
       await inlineBtn.click();
       await page.waitForTimeout(300);
     }
 
+    console.error("STEP: click open-full-bodymap-link", tier);
     // Open standalone Body Map page via link & wait for loaded GLB surface mesh (triangles > 1000)
     await page.evaluate(() => { window.__SYMPAKIN_ANATOMY_PERF__ = null; });
     await page.getByTestId("open-full-bodymap-link").click();
@@ -103,7 +107,7 @@ async function measureMode(modeName, launchArgs) {
       const dbg = await page.evaluate(() => ({
         url: window.location.href,
         perf: window.__SYMPAKIN_ANATOMY_PERF__,
-        canvasDiv: document.querySelector('[data-testid="body-map-3d-canvas"]')?.innerHTML?.slice(0, 400),
+        rootText: document.body.innerText,
       }));
       console.error("DEBUG_TIMEOUT:", JSON.stringify(dbg));
       throw e;

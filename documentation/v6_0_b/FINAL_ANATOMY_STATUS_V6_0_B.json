@@ -1,6 +1,6 @@
 {
   "release_id": "SYMPAKIN_ANATOMY_V6_0_B_FROZEN",
-  "generated_utc": "2026-12-26T16:02:11.254585+00:00",
+  "generated_utc": "2026-12-26T16:04:48.363617+00:00",
   "status": "VERIFICATION_GAPS_REMAIN",
   "gates_passed": 39,
   "gates_total": 40,
@@ -20,10 +20,10 @@
   "screenshots_captured": 19,
   "recordings_captured": 1,
   "system_benchmark": {
-    "measured_utc": "2026-12-26T16:02:09.836768+00:00",
-    "cold_usable_ms": 21139.79,
-    "backend_tree_rss_mb": 1523.11,
-    "preview_server_rss_mb": 162.52,
+    "measured_utc": "2026-12-26T16:04:46.854686+00:00",
+    "cold_usable_ms": 21200.13,
+    "backend_tree_rss_mb": 1520.91,
+    "preview_server_rss_mb": 164.7,
     "gpu_hardware": {
       "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
       "vram_used_mb": 1226.0,

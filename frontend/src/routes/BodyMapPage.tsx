@@ -241,7 +241,7 @@ export const BodyMapPage: React.FC = () => {
             {fallback2DMode || qualityTier === "2D_FALLBACK" ? (
               <AnatomyFallback2D />
             ) : (
-              <BodyMapCanvas onWebGLUnavailable={() => setFallback2DMode(true)} />
+              <BodyMapCanvas />
             )}
 
             <section className="hospital-card p-3.5 space-y-2.5" data-testid="anatomy-layer-controls">

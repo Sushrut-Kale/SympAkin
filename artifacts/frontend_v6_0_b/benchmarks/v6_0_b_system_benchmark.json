@@ -1,21 +1,21 @@
 {
-  "measured_utc": "2026-12-26T16:03:24.660144+00:00",
-  "cold_usable_ms": 19161.8,
-  "backend_tree_rss_mb": 1522.94,
-  "preview_server_rss_mb": 164.36,
+  "measured_utc": "2026-12-26T16:10:44.072968+00:00",
+  "cold_usable_ms": 76141.47,
+  "backend_tree_rss_mb": 1513.44,
+  "preview_server_rss_mb": 167.89,
   "gpu_hardware": {
     "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
     "vram_used_mb": 1226.0,
     "vram_total_mb": 8151.0
   },
   "playwright_exit": 0,
-  "perf_exit": 1,
+  "perf_exit": 0,
   "screenshots_count": 19,
   "recordings": [
     "v6_0_b_anatomy_e2e.webm"
   ],
   "render_benchmarks": {
-    "generated_at": "2026-12-26T15:50:23.899Z",
+    "generated_at": "2026-12-26T16:10:43.668Z",
     "benchmarks": [
       {
         "mode": "HARDWARE_RTX_5050_VULKAN",
@@ -27,31 +27,31 @@
         "tiers": {
           "HIGH": {
             "doctor_only": {
-              "fps": 41.9,
-              "frameTimeMs": 23.89,
-              "p95FrameTimeMs": 18.1,
-              "drawCalls": 67,
-              "triangles": 117116,
-              "textures": 16,
+              "fps": 59.9,
+              "frameTimeMs": 16.68,
+              "p95FrameTimeMs": 18,
+              "drawCalls": 66,
+              "triangles": 112988,
+              "textures": 17,
               "geometries": 41
             },
             "anatomy_surface_only": {
-              "fps": 60,
-              "tier": "HIGH",
-              "triangles": 2,
-              "calls": 1,
-              "geometries": 64,
-              "textures": 5,
-              "updatedAt": 1798300182927
-            },
-            "anatomy_combined_with_doctor": {
               "fps": 60,
               "tier": "HIGH",
               "triangles": 53562,
               "calls": 126,
               "geometries": 64,
               "textures": 5,
-              "updatedAt": 1798300181277
+              "updatedAt": 1798301333681
+            },
+            "anatomy_combined_with_doctor": {
+              "doctor_fps": 50.9,
+              "anatomy_fps": 60,
+              "fps": 50.9,
+              "triangles": 166550,
+              "calls": 126,
+              "geometries": 105,
+              "tier": "HIGH"
             },
             "anatomy_surface_plus_skeletal": {
               "fps": 60,
@@ -60,17 +60,17 @@
               "calls": 318,
               "geometries": 129,
               "textures": 5,
-              "updatedAt": 1798300184559
+              "updatedAt": 1798301336113
             }
           },
           "BALANCED": {
             "doctor_only": {
-              "fps": 60,
-              "frameTimeMs": 16.67,
-              "p95FrameTimeMs": 18,
+              "fps": 60.4,
+              "frameTimeMs": 16.54,
+              "p95FrameTimeMs": 18.1,
               "drawCalls": 67,
               "triangles": 89478,
-              "textures": 16,
+              "textures": 17,
               "geometries": 41
             },
             "anatomy_surface_only": {
@@ -80,26 +80,26 @@
               "calls": 126,
               "geometries": 64,
               "textures": 5,
-              "updatedAt": 1798300189077
+              "updatedAt": 1798301343414
             },
             "anatomy_combined_with_doctor": {
-              "fps": 60,
-              "tier": "BALANCED",
-              "triangles": 31206,
+              "doctor_fps": 56.3,
+              "anatomy_fps": 60,
+              "fps": 56.3,
+              "triangles": 120684,
               "calls": 126,
-              "geometries": 64,
-              "textures": 5,
-              "updatedAt": 1798300189077
+              "geometries": 105,
+              "tier": "BALANCED"
             }
           },
           "LOW": {
             "doctor_only": {
-              "fps": 60,
-              "frameTimeMs": 16.68,
-              "p95FrameTimeMs": 18,
+              "fps": 34.3,
+              "frameTimeMs": 29.19,
+              "p95FrameTimeMs": 18.5,
               "drawCalls": 40,
               "triangles": 33008,
-              "textures": 14,
+              "textures": 15,
               "geometries": 41
             },
             "anatomy_surface_only": {
@@ -109,16 +109,16 @@
               "calls": 63,
               "geometries": 63,
               "textures": 1,
-              "updatedAt": 1798300195442
+              "updatedAt": 1798301351629
             },
             "anatomy_combined_with_doctor": {
-              "fps": 60,
-              "tier": "LOW",
-              "triangles": 5691,
+              "doctor_fps": 56.8,
+              "anatomy_fps": 60,
+              "fps": 56.8,
+              "triangles": 38699,
               "calls": 63,
-              "geometries": 63,
-              "textures": 1,
-              "updatedAt": 1798300195442
+              "geometries": 104,
+              "tier": "LOW"
             }
           }
         }
@@ -133,98 +133,98 @@
         "tiers": {
           "HIGH": {
             "doctor_only": {
-              "fps": 9.1,
-              "frameTimeMs": 110.15,
-              "p95FrameTimeMs": 126.2,
+              "fps": 3.8,
+              "frameTimeMs": 264.72,
+              "p95FrameTimeMs": 629,
               "drawCalls": 67,
               "triangles": 117116,
-              "textures": 16,
+              "textures": 17,
               "geometries": 41
             },
             "anatomy_surface_only": {
-              "fps": 21,
-              "tier": "HIGH",
-              "triangles": 2,
-              "calls": 1,
-              "geometries": 64,
-              "textures": 5,
-              "updatedAt": 1798300207099
-            },
-            "anatomy_combined_with_doctor": {
-              "fps": 7,
+              "fps": 9,
               "tier": "HIGH",
               "triangles": 53562,
               "calls": 126,
               "geometries": 64,
               "textures": 5,
-              "updatedAt": 1798300204894
+              "updatedAt": 1798301391218
+            },
+            "anatomy_combined_with_doctor": {
+              "doctor_fps": 2.3,
+              "anatomy_fps": 3,
+              "fps": 2.3,
+              "triangles": 170678,
+              "calls": 126,
+              "geometries": 105,
+              "tier": "HIGH"
             },
             "anatomy_surface_plus_skeletal": {
-              "fps": 9,
+              "fps": 1,
               "tier": "HIGH",
               "triangles": 232970,
               "calls": 318,
               "geometries": 129,
               "textures": 5,
-              "updatedAt": 1798300208872
+              "updatedAt": 1798301397425
             }
           },
           "BALANCED": {
             "doctor_only": {
-              "fps": 12.4,
-              "frameTimeMs": 80.55,
-              "p95FrameTimeMs": 119,
-              "drawCalls": 66,
-              "triangles": 87208,
-              "textures": 16,
-              "geometries": 41
+              "fps": 8.4,
+              "frameTimeMs": 118.75,
+              "p95FrameTimeMs": 278.6,
+              "drawCalls": 37,
+              "triangles": 468,
+              "textures": 3,
+              "geometries": 26
             },
             "anatomy_surface_only": {
-              "fps": 10,
+              "fps": 12,
               "tier": "BALANCED",
               "triangles": 31206,
               "calls": 126,
               "geometries": 64,
               "textures": 5,
-              "updatedAt": 1798300214311
+              "updatedAt": 1798301420379
             },
             "anatomy_combined_with_doctor": {
-              "fps": 10,
-              "tier": "BALANCED",
-              "triangles": 31206,
+              "doctor_fps": 5.3,
+              "anatomy_fps": 3,
+              "fps": 3,
+              "triangles": 118414,
               "calls": 126,
-              "geometries": 64,
-              "textures": 5,
-              "updatedAt": 1798300214311
+              "geometries": 105,
+              "tier": "BALANCED"
             }
           },
           "LOW": {
             "doctor_only": {
-              "fps": 15.4,
-              "frameTimeMs": 65.01,
-              "p95FrameTimeMs": 201.9,
-              "drawCalls": 39,
-              "triangles": 32327,
-              "textures": 14,
-              "geometries": 41
+              "fps": 10.1,
+              "frameTimeMs": 98.77,
+              "p95FrameTimeMs": 226.8,
+              "drawCalls": 25,
+              "triangles": 324,
+              "textures": 1,
+              "geometries": 26
             },
             "anatomy_surface_only": {
-              "fps": 15,
+              "fps": 28,
               "tier": "LOW",
               "triangles": 5691,
               "calls": 63,
               "geometries": 63,
               "textures": 1,
-              "updatedAt": 1798300221635
+              "updatedAt": 1798301436367
             },
             "anatomy_combined_with_doctor": {
-              "fps": 15,
-              "tier": "LOW",
-              "triangles": 5691,
+              "doctor_fps": 9.2,
+              "anatomy_fps": 10,
+              "fps": 9.2,
+              "triangles": 6015,
               "calls": 63,
-              "geometries": 63,
-              "textures": 1,
-              "updatedAt": 1798300221635
+              "geometries": 89,
+              "tier": "LOW"
             }
           }
         }
