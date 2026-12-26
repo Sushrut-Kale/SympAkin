@@ -1,0 +1,653 @@
+{
+  "head": [
+    {
+      "anatomy_id": "UBERON:0000033",
+      "canonical_name": "head"
+    },
+    {
+      "anatomy_id": "UBERON:0000963",
+      "canonical_name": "head sensillum"
+    },
+    {
+      "anatomy_id": "UBERON:0001012",
+      "canonical_name": "head of radius"
+    }
+  ],
+  "scalp": [
+    {
+      "anatomy_id": "UBERON:0000403",
+      "canonical_name": "scalp"
+    },
+    {
+      "anatomy_id": "UBERON:8300000",
+      "canonical_name": "skin of scalp"
+    },
+    {
+      "anatomy_id": "UBERON:8420000",
+      "canonical_name": "hair of scalp"
+    }
+  ],
+  "forehead": [
+    {
+      "anatomy_id": "UBERON:0008200",
+      "canonical_name": "forehead"
+    },
+    {
+      "anatomy_id": "UBERON:0016475",
+      "canonical_name": "skin of forehead"
+    },
+    {
+      "anatomy_id": "UBERON:1000006",
+      "canonical_name": "collection of hair on forehead"
+    }
+  ],
+  "eye": [
+    {
+      "anatomy_id": "UBERON:0000018",
+      "canonical_name": "compound eye"
+    },
+    {
+      "anatomy_id": "UBERON:0000019",
+      "canonical_name": "camera-type eye"
+    },
+    {
+      "anatomy_id": "UBERON:0000047",
+      "canonical_name": "simple eye"
+    }
+  ],
+  "ear": [
+    {
+      "anatomy_id": "UBERON:0000395",
+      "canonical_name": "cochlear ganglion"
+    },
+    {
+      "anatomy_id": "UBERON:0000948",
+      "canonical_name": "heart"
+    },
+    {
+      "anatomy_id": "UBERON:0001459",
+      "canonical_name": "skin of external ear"
+    }
+  ],
+  "nose": [
+    {
+      "anatomy_id": "UBERON:0000004",
+      "canonical_name": "nose"
+    },
+    {
+      "anatomy_id": "UBERON:0006906",
+      "canonical_name": "ala of nose"
+    },
+    {
+      "anatomy_id": "UBERON:0007037",
+      "canonical_name": "mechanosensory system"
+    }
+  ],
+  "mouth": [
+    {
+      "anatomy_id": "UBERON:0000165",
+      "canonical_name": "mouth"
+    },
+    {
+      "anatomy_id": "UBERON:0003679",
+      "canonical_name": "mouth floor"
+    },
+    {
+      "anatomy_id": "UBERON:0003729",
+      "canonical_name": "mouth mucosa"
+    }
+  ],
+  "jaw": [
+    {
+      "anatomy_id": "UBERON:0001708",
+      "canonical_name": "jaw skeleton"
+    },
+    {
+      "anatomy_id": "UBERON:0001709",
+      "canonical_name": "upper jaw region"
+    },
+    {
+      "anatomy_id": "UBERON:0001710",
+      "canonical_name": "lower jaw region"
+    }
+  ],
+  "face": [
+    {
+      "anatomy_id": "UBERON:0001456",
+      "canonical_name": "face"
+    },
+    {
+      "anatomy_id": "UBERON:0003102",
+      "canonical_name": "surface structure"
+    },
+    {
+      "anatomy_id": "UBERON:0004089",
+      "canonical_name": "midface"
+    }
+  ],
+  "throat": [
+    {
+      "anatomy_id": "UBERON:0000341",
+      "canonical_name": "throat"
+    },
+    {
+      "anatomy_id": "UBERON:0016620",
+      "canonical_name": "ventral throat pleat"
+    }
+  ],
+  "neck": [
+    {
+      "anatomy_id": "UBERON:0000199",
+      "canonical_name": "neck of radius"
+    },
+    {
+      "anatomy_id": "UBERON:0000974",
+      "canonical_name": "neck"
+    },
+    {
+      "anatomy_id": "UBERON:0001258",
+      "canonical_name": "neck of urinary bladder"
+    }
+  ],
+  "shoulder": [
+    {
+      "anatomy_id": "UBERON:0001467",
+      "canonical_name": "shoulder"
+    },
+    {
+      "anatomy_id": "UBERON:0001482",
+      "canonical_name": "muscle of shoulder"
+    },
+    {
+      "anatomy_id": "UBERON:0001483",
+      "canonical_name": "skin of shoulder"
+    }
+  ],
+  "chest": [
+    {
+      "anatomy_id": "UBERON:0001443",
+      "canonical_name": "chest"
+    },
+    {
+      "anatomy_id": "UBERON:0001868",
+      "canonical_name": "skin of chest"
+    },
+    {
+      "anatomy_id": "UBERON:0002426",
+      "canonical_name": "chest muscle"
+    }
+  ],
+  "pectoral region": [],
+  "breast": [
+    {
+      "anatomy_id": "UBERON:0000310",
+      "canonical_name": "breast"
+    },
+    {
+      "anatomy_id": "UBERON:0008367",
+      "canonical_name": "breast epithelium"
+    },
+    {
+      "anatomy_id": "UBERON:0012103",
+      "canonical_name": "suspensory ligament of breast"
+    }
+  ],
+  "abdomen": [
+    {
+      "anatomy_id": "UBERON:0000180",
+      "canonical_name": "lateral lumbar region of abdomen"
+    },
+    {
+      "anatomy_id": "UBERON:0000916",
+      "canonical_name": "abdomen"
+    },
+    {
+      "anatomy_id": "UBERON:0001416",
+      "canonical_name": "skin of abdomen"
+    }
+  ],
+  "epigastrium": [
+    {
+      "anatomy_id": "UBERON:0035276",
+      "canonical_name": "epigastrium"
+    }
+  ],
+  "hypochondrium": [],
+  "iliac region": [],
+  "flank": [],
+  "back": [
+    {
+      "anatomy_id": "UBERON:0001068",
+      "canonical_name": "skin of back"
+    },
+    {
+      "anatomy_id": "UBERON:0002324",
+      "canonical_name": "muscle of back"
+    },
+    {
+      "anatomy_id": "UBERON:0004215",
+      "canonical_name": "back nerve"
+    }
+  ],
+  "scapular region": [
+    {
+      "anatomy_id": "UBERON:8480066",
+      "canonical_name": "interscapular region"
+    }
+  ],
+  "lumbar region": [
+    {
+      "anatomy_id": "UBERON:0000180",
+      "canonical_name": "lateral lumbar region of abdomen"
+    },
+    {
+      "anatomy_id": "UBERON:0006074",
+      "canonical_name": "lumbar region of vertebral column"
+    },
+    {
+      "anatomy_id": "UBERON:8480023",
+      "canonical_name": "skin of lateral lumbar region of abdomen"
+    }
+  ],
+  "upper arm": [
+    {
+      "anatomy_id": "UBERON:0004217",
+      "canonical_name": "upper arm nerve"
+    },
+    {
+      "anatomy_id": "UBERON:0004250",
+      "canonical_name": "upper arm bone"
+    },
+    {
+      "anatomy_id": "UBERON:0004260",
+      "canonical_name": "upper arm blood vessel"
+    }
+  ],
+  "elbow": [
+    {
+      "anatomy_id": "UBERON:0001461",
+      "canonical_name": "elbow"
+    },
+    {
+      "anatomy_id": "UBERON:0001490",
+      "canonical_name": "elbow joint"
+    },
+    {
+      "anatomy_id": "UBERON:0001517",
+      "canonical_name": "skin of elbow"
+    }
+  ],
+  "forearm": [
+    {
+      "anatomy_id": "UBERON:0003247",
+      "canonical_name": "epithelium of forearm"
+    },
+    {
+      "anatomy_id": "UBERON:0003327",
+      "canonical_name": "mesenchyme of forearm"
+    },
+    {
+      "anatomy_id": "UBERON:0003403",
+      "canonical_name": "skin of forearm"
+    }
+  ],
+  "wrist": [
+    {
+      "anatomy_id": "UBERON:0001491",
+      "canonical_name": "wrist joint"
+    },
+    {
+      "anatomy_id": "UBERON:0001518",
+      "canonical_name": "skin of wrist"
+    },
+    {
+      "anatomy_id": "UBERON:0003434",
+      "canonical_name": "wrist nerve"
+    }
+  ],
+  "hand": [
+    {
+      "anatomy_id": "UBERON:0006872",
+      "canonical_name": "handplate apical ectodermal ridge"
+    },
+    {
+      "anatomy_id": "UBERON:0006875",
+      "canonical_name": "embryonic handplate"
+    },
+    {
+      "anatomy_id": "UBERON:0009523",
+      "canonical_name": "mesenchyme of handplate"
+    }
+  ],
+  "palm of hand": [],
+  "finger": [
+    {
+      "anatomy_id": "UBERON:0005276",
+      "canonical_name": "dorsal skin of finger"
+    },
+    {
+      "anatomy_id": "UBERON:0005278",
+      "canonical_name": "nail bed of finger"
+    },
+    {
+      "anatomy_id": "UBERON:0016426",
+      "canonical_name": "proximal interphalangeal joint of little finger"
+    }
+  ],
+  "pelvis": [
+    {
+      "anatomy_id": "UBERON:0001224",
+      "canonical_name": "renal pelvis"
+    },
+    {
+      "anatomy_id": "UBERON:0001270",
+      "canonical_name": "bony pelvis"
+    },
+    {
+      "anatomy_id": "UBERON:0001325",
+      "canonical_name": "muscle of pelvis"
+    }
+  ],
+  "hip": [
+    {
+      "anatomy_id": "UBERON:0000908",
+      "canonical_name": "hippocampal commissure"
+    },
+    {
+      "anatomy_id": "UBERON:0001269",
+      "canonical_name": "acetabular part of hip bone"
+    },
+    {
+      "anatomy_id": "UBERON:0001464",
+      "canonical_name": "hip"
+    }
+  ],
+  "buttock": [
+    {
+      "anatomy_id": "UBERON:0013691",
+      "canonical_name": "buttock"
+    },
+    {
+      "anatomy_id": "UBERON:8480014",
+      "canonical_name": "skin of buttock"
+    }
+  ],
+  "thigh": [],
+  "knee": [
+    {
+      "anatomy_id": "UBERON:0001465",
+      "canonical_name": "knee"
+    },
+    {
+      "anatomy_id": "UBERON:0001485",
+      "canonical_name": "knee joint"
+    },
+    {
+      "anatomy_id": "UBERON:0001510",
+      "canonical_name": "skin of knee"
+    }
+  ],
+  "lower leg": [
+    {
+      "anatomy_id": "UBERON:0004218",
+      "canonical_name": "lower leg nerve"
+    },
+    {
+      "anatomy_id": "UBERON:0004261",
+      "canonical_name": "lower leg blood vessel"
+    },
+    {
+      "anatomy_id": "UBERON:0004264",
+      "canonical_name": "lower leg skin"
+    }
+  ],
+  "calf": [
+    {
+      "anatomy_id": "UBERON:8480048",
+      "canonical_name": "calf"
+    },
+    {
+      "anatomy_id": "UBERON:8480050",
+      "canonical_name": "skin of calf"
+    }
+  ],
+  "ankle": [
+    {
+      "anatomy_id": "UBERON:0001488",
+      "canonical_name": "ankle joint"
+    },
+    {
+      "anatomy_id": "UBERON:0001512",
+      "canonical_name": "skin of ankle"
+    },
+    {
+      "anatomy_id": "UBERON:0003446",
+      "canonical_name": "ankle nerve"
+    }
+  ],
+  "foot": [
+    {
+      "anatomy_id": "UBERON:0003248",
+      "canonical_name": "epithelium of footplate"
+    },
+    {
+      "anatomy_id": "UBERON:0003328",
+      "canonical_name": "mesenchyme of footplate"
+    },
+    {
+      "anatomy_id": "UBERON:0003373",
+      "canonical_name": "ectoderm of footplate"
+    }
+  ],
+  "toe": [
+    {
+      "anatomy_id": "UBERON:0005277",
+      "canonical_name": "dorsal skin of toe"
+    },
+    {
+      "anatomy_id": "UBERON:0005279",
+      "canonical_name": "nail bed of toe"
+    },
+    {
+      "anatomy_id": "UBERON:0035124",
+      "canonical_name": "palatoethmoidal suture"
+    }
+  ],
+  "heart": [
+    {
+      "anatomy_id": "UBERON:0000948",
+      "canonical_name": "heart"
+    },
+    {
+      "anatomy_id": "UBERON:0002080",
+      "canonical_name": "heart right ventricle"
+    },
+    {
+      "anatomy_id": "UBERON:0002084",
+      "canonical_name": "heart left ventricle"
+    }
+  ],
+  "lung": [
+    {
+      "anatomy_id": "UBERON:0000101",
+      "canonical_name": "lobe of lung"
+    },
+    {
+      "anatomy_id": "UBERON:0000102",
+      "canonical_name": "lung vasculature"
+    },
+    {
+      "anatomy_id": "UBERON:0000114",
+      "canonical_name": "lung connective tissue"
+    }
+  ],
+  "liver": [
+    {
+      "anatomy_id": "UBERON:0001113",
+      "canonical_name": "lobe of liver"
+    },
+    {
+      "anatomy_id": "UBERON:0001114",
+      "canonical_name": "right lobe of liver"
+    },
+    {
+      "anatomy_id": "UBERON:0001115",
+      "canonical_name": "left lobe of liver"
+    }
+  ],
+  "stomach": [
+    {
+      "anatomy_id": "UBERON:0000945",
+      "canonical_name": "stomach"
+    },
+    {
+      "anatomy_id": "UBERON:0001160",
+      "canonical_name": "fundus of stomach"
+    },
+    {
+      "anatomy_id": "UBERON:0001161",
+      "canonical_name": "body of stomach"
+    }
+  ],
+  "kidney": [
+    {
+      "anatomy_id": "UBERON:0000082",
+      "canonical_name": "adult mammalian kidney"
+    },
+    {
+      "anatomy_id": "UBERON:0001225",
+      "canonical_name": "cortex of kidney"
+    },
+    {
+      "anatomy_id": "UBERON:0001293",
+      "canonical_name": "outer medulla of kidney"
+    }
+  ],
+  "spleen": [
+    {
+      "anatomy_id": "UBERON:0001248",
+      "canonical_name": "hilum of spleen"
+    },
+    {
+      "anatomy_id": "UBERON:0001249",
+      "canonical_name": "spleen lymphoid follicle"
+    },
+    {
+      "anatomy_id": "UBERON:0001250",
+      "canonical_name": "red pulp of spleen"
+    }
+  ],
+  "trachea": [
+    {
+      "anatomy_id": "UBERON:0000031",
+      "canonical_name": "lamina propria of trachea"
+    },
+    {
+      "anatomy_id": "UBERON:0000379",
+      "canonical_name": "tracheal mucosa"
+    },
+    {
+      "anatomy_id": "UBERON:0001901",
+      "canonical_name": "epithelium of trachea"
+    }
+  ],
+  "esophagus": [
+    {
+      "anatomy_id": "UBERON:0001043",
+      "canonical_name": "esophagus"
+    },
+    {
+      "anatomy_id": "UBERON:0001096",
+      "canonical_name": "wall of esophagus"
+    },
+    {
+      "anatomy_id": "UBERON:0001972",
+      "canonical_name": "submucosa of esophagus"
+    }
+  ],
+  "sternum": [
+    {
+      "anatomy_id": "UBERON:0000398",
+      "canonical_name": "cartilage tissue of sternum"
+    },
+    {
+      "anatomy_id": "UBERON:0000975",
+      "canonical_name": "sternum"
+    },
+    {
+      "anatomy_id": "UBERON:0002205",
+      "canonical_name": "manubrium of sternum"
+    }
+  ],
+  "clavicle": [
+    {
+      "anatomy_id": "UBERON:0001105",
+      "canonical_name": "clavicle bone"
+    },
+    {
+      "anatomy_id": "UBERON:0006805",
+      "canonical_name": "sternal end of clavicle"
+    },
+    {
+      "anatomy_id": "UBERON:0008255",
+      "canonical_name": "right clavicle"
+    }
+  ],
+  "rib": [
+    {
+      "anatomy_id": "UBERON:0001214",
+      "canonical_name": "pancreatic tributary of splenic vein"
+    },
+    {
+      "anatomy_id": "UBERON:0002001",
+      "canonical_name": "joint of rib"
+    },
+    {
+      "anatomy_id": "UBERON:0002228",
+      "canonical_name": "rib"
+    }
+  ],
+  "skull": [
+    {
+      "anatomy_id": "UBERON:0001697",
+      "canonical_name": "orbit of skull"
+    },
+    {
+      "anatomy_id": "UBERON:0001698",
+      "canonical_name": "foramen ovale of skull"
+    },
+    {
+      "anatomy_id": "UBERON:0003129",
+      "canonical_name": "skull"
+    }
+  ],
+  "femur": [
+    {
+      "anatomy_id": "UBERON:0000981",
+      "canonical_name": "femur"
+    },
+    {
+      "anatomy_id": "UBERON:0004384",
+      "canonical_name": "epiphysis of femur"
+    },
+    {
+      "anatomy_id": "UBERON:0004406",
+      "canonical_name": "distal epiphysis of femur"
+    }
+  ],
+  "humerus": [
+    {
+      "anatomy_id": "UBERON:0000144",
+      "canonical_name": "trochlea of humerus"
+    },
+    {
+      "anatomy_id": "UBERON:0000976",
+      "canonical_name": "humerus"
+    },
+    {
+      "anatomy_id": "UBERON:0004109",
+      "canonical_name": "cortex of humerus"
+    }
+  ],
+  "groin": []
+}

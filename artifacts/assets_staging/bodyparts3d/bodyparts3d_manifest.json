@@ -1,0 +1,928 @@
+{
+  "source_project": "BodyParts3D (c) The Database Center for Life Science",
+  "repository": "https://github.com/Kevin-Mattheus-Moerman/BodyParts3D",
+  "license": "CC-BY-SA-2.1-JP",
+  "license_url": "http://lifesciencedb.jp/bp3d/info_en/license/index.html",
+  "downloaded_utc": "2026-12-26T15:07:17.176221+00:00",
+  "total_files": 102,
+  "records": [
+    {
+      "layer": "muscular",
+      "fma_id": "FMA13336",
+      "label": "Right external oblique",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13336.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13336.stl",
+      "bytes": 27464784,
+      "sha256": "740cb96e8156ee5fb15ad333398e0166d3a6da08dcd5184ef6505d1287a21c82"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA13337",
+      "label": "Left external oblique",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13337.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13337.stl",
+      "bytes": 27318584,
+      "sha256": "e547f9c79f38054909b408b2b1c6a2bb3ca11cf1eb605ef3e6a919888ea64e1b"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA13358",
+      "label": "Right latissimus dorsi",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13358.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13358.stl",
+      "bytes": 11398984,
+      "sha256": "46fbeb728109587f3bd0b99a3140c3e572e1ab28a2324f911d2ee4e4a07197d5"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA13359",
+      "label": "Left latissimus dorsi",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13359.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13359.stl",
+      "bytes": 11369584,
+      "sha256": "2759c014517102c690b36e2962f808f39b3dd9a9e01f1ae2c0d38b10cabd7341"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA13377",
+      "label": "Right rectus abdominis",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13377.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13377.stl",
+      "bytes": 9560384,
+      "sha256": "4349d30019c36fc1823c1473b9c5ea5e06275f1d1f50b62ded4c2989ad6233a9"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA13378",
+      "label": "Left rectus abdominis",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13378.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13378.stl",
+      "bytes": 9443184,
+      "sha256": "ae21dee8f0c8be12b817a8c6eb06c4ebd009e297e584844a71d4751d60452437"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA13408",
+      "label": "Right sternocleidomastoid",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13408.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13408.stl",
+      "bytes": 2565784,
+      "sha256": "f8b2c4b28041f155450654f43e00eed074191d580839c709e40ccfb0d1b56cbf"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA13409",
+      "label": "Left sternocleidomastoid",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13409.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13409.stl",
+      "bytes": 2514584,
+      "sha256": "bc0cc11c249b42be52864ed2b862a755d58cf044847034e803b05821ddbc7d24"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA22328",
+      "label": "Right gluteus maximus",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA22328.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA22328.stl",
+      "bytes": 1711384,
+      "sha256": "6aae24927db64cf7a8b8088b7b4528d54adf5b4da933d21017a2478b9f5c5de7"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA22329",
+      "label": "Left gluteus maximus",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA22329.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA22329.stl",
+      "bytes": 1650484,
+      "sha256": "9309ac20cadd8fc4aeaf0418aeacc06f3117b08eee3aa8233915711ccde6259b"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA33586",
+      "label": "Descending part of right trapezius",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA33586.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA33586.stl",
+      "bytes": 2322584,
+      "sha256": "aac65139b02cb45c0f3c2083f8b446939190c57bf37152c960f2d0477f766049"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA33587",
+      "label": "Descending part of left trapezius",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA33587.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA33587.stl",
+      "bytes": 2245184,
+      "sha256": "612025b5d2d5db9b3bafd841f74433a65e4120d4a76c80602dfcbee42a7b6ea8"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA34682",
+      "label": "Acromial part of right deltoid",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA34682.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA34682.stl",
+      "bytes": 1484184,
+      "sha256": "1d261c2d378ca98a352dca1511bb1c2aa005a0a4309b9f9998d23d8397d80d0b"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA34683",
+      "label": "Acromial part of left deltoid",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA34683.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA34683.stl",
+      "bytes": 1453884,
+      "sha256": "82c39b100f36dd92ea51bf00cd233486d5b2e1c7dfdd265a85b8185faa0e07ae"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA37684",
+      "label": "Short head of right biceps brachii",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA37684.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA37684.stl",
+      "bytes": 1392084,
+      "sha256": "254c2b9528925155b360d919be825040fd6fb46f9fcf006a9969f25d738a50b0"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA37685",
+      "label": "Short head of left biceps brachii",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA37685.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA37685.stl",
+      "bytes": 1435484,
+      "sha256": "dcffdccfcbde15923e92aca1a56a006f911921f8fe4d66b7dd57408fdb792406"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA38928",
+      "label": "Right rectus femoris",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA38928.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA38928.stl",
+      "bytes": 4149584,
+      "sha256": "dab3b087a283dc43e3a86197ffb1cc659db2f988200823cf59c00717b41cc92a"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA38929",
+      "label": "Left rectus femoris",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA38929.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA38929.stl",
+      "bytes": 4102584,
+      "sha256": "e62a73519e1dc961b1c8445214b040d09f0f0743afa60e73e0f9f9a7aab30bbb"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA45957",
+      "label": "Medial head of right gastrocnemius",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA45957.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA45957.stl",
+      "bytes": 3238684,
+      "sha256": "f524954ad97e9853963acea18ef917797ed34d65ead3a266079bf159b66ed1fb"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA45958",
+      "label": "Medial head of left gastrocnemius",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA45958.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA45958.stl",
+      "bytes": 3256984,
+      "sha256": "278fc8bdc4aa5da6388f670375f524e3e48b540eeed19cbff2f569d815a540c5"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA79979",
+      "label": "Sternocostal part of right pectoralis major",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA79979.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA79979.stl",
+      "bytes": 1800784,
+      "sha256": "50cec276c3919d5c8857e789852a0e7cfe2c3d789bfd52334e4dc37849079915"
+    },
+    {
+      "layer": "muscular",
+      "fma_id": "FMA79980",
+      "label": "Sternocostal part of left pectoralis major",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA79980.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA79980.stl",
+      "bytes": 1789984,
+      "sha256": "6a7dcc338b91d2f7201a3c19c120d0c9067874f470f3c626f2a965e11893940f"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA15900",
+      "label": "Urinary bladder",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA15900.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA15900.stl",
+      "bytes": 200884,
+      "sha256": "7a6badc84de63ac6c62acc8c2de1084c19885df1cbceb17ae02354c000a45b68"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7131",
+      "label": "Esophagus",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7131.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7131.stl",
+      "bytes": 132184,
+      "sha256": "7783e109c2f4c81936632e1662686c9081460f4be2b5f1f51f8ebd439d0e464f"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7148",
+      "label": "Stomach",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7148.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7148.stl",
+      "bytes": 469284,
+      "sha256": "a6764d20879cf7ba1acd8284c1b0255b20111d8bd3b92838cf97600e6f3d9065"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7196",
+      "label": "Spleen",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7196.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7196.stl",
+      "bytes": 450884,
+      "sha256": "72c0248b1e35490c66a0d0bde0ecdde6a362f3940a5bb6d3e770718ff5eeb94a"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7197",
+      "label": "Liver",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7197.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7197.stl",
+      "bytes": 970884,
+      "sha256": "cbd634ccfbb532b33c01b6a1361dd706e95955de67aa729169d7d68752b6a98d"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7202",
+      "label": "Gallbladder",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7202.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7202.stl",
+      "bytes": 692384,
+      "sha256": "10576dcce2d437622b5d951a0edaae53648d80814706b5b2fac1044627ce8d95"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7204",
+      "label": "Right kidney",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7204.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7204.stl",
+      "bytes": 619784,
+      "sha256": "c69330266787669e89ef343ea294ca3fdcf0205382079c4b38e1b7252863d6f3"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7205",
+      "label": "Left kidney",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7205.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7205.stl",
+      "bytes": 767984,
+      "sha256": "b93be6a9ef9fa237bb1231b5c895cd938b25920266bb1400537b4319f4a35cdb"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7274",
+      "label": "Wall of heart",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7274.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7274.stl",
+      "bytes": 16579684,
+      "sha256": "ed570773264c7abf73db5f5da20e5e4f69943315e8c5995da850a2821988b0a2"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7333",
+      "label": "Upper lobe of right lung",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7333.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7333.stl",
+      "bytes": 1519984,
+      "sha256": "cd168d6c22d10dcb5e8be3ec88e9a97b33a261fc3e8195001daaac32d964a177"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7337",
+      "label": "Lower lobe of right lung",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7337.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7337.stl",
+      "bytes": 3279684,
+      "sha256": "cfb1641ad8443abd6da3919d3f7565f7d119dc740b7cf91d51d17ae9f2f67eda"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7370",
+      "label": "Upper lobe of left lung",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7370.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7370.stl",
+      "bytes": 2032684,
+      "sha256": "d5e0401182d8af9e9b05f4cac7eb4f728598650645370a15eec83ea1598b7e24"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7371",
+      "label": "Lower lobe of left lung",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7371.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7371.stl",
+      "bytes": 2214484,
+      "sha256": "17419dd2f9d837e162286b8545308893a9377e1f410c6e3c6385b45f1a6e90a3"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7383",
+      "label": "Middle lobe of right lung",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7383.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7383.stl",
+      "bytes": 1173984,
+      "sha256": "a12839911dd06f97d21f716d717a207ad0237dc602ce2ad2ad53fbcd402d4673"
+    },
+    {
+      "layer": "organs",
+      "fma_id": "FMA7394",
+      "label": "Trachea",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7394.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7394.stl",
+      "bytes": 693584,
+      "sha256": "6cc38ce5ad2602ba214ef47e9bc94f7f44ef650772258caeee7060e20f6deda0"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA10014",
+      "label": "Ninth thoracic vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA10014.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA10014.stl",
+      "bytes": 564384,
+      "sha256": "9b44be02a7fc5a136a79d77bbbaa8d7c1642df160b281a8a7220f338db954d2f"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA10037",
+      "label": "Tenth thoracic vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA10037.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA10037.stl",
+      "bytes": 596484,
+      "sha256": "a7453a5baca48e378e8bdbdfd1cf3733e9a84445f7139e43605b5997f29c7083"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA10059",
+      "label": "Eleventh thoracic vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA10059.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA10059.stl",
+      "bytes": 282684,
+      "sha256": "fbdbd603ced5d3e0cb29597deb56bd2e84788228d1cb2c8b056f9709b23759cd"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA10081",
+      "label": "Twelfth thoracic vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA10081.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA10081.stl",
+      "bytes": 301984,
+      "sha256": "a5c83982e93be05165e2aa51eb2ae9abcd92b6bfbb9abb076bca29aa17ecad74"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA12521",
+      "label": "Third cervical vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA12521.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA12521.stl",
+      "bytes": 263984,
+      "sha256": "1147f621766b9dce37b21a827f552c5669afaaf49531aab8d7b0df6f374233d1"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA12522",
+      "label": "Fourth cervical vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA12522.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA12522.stl",
+      "bytes": 211284,
+      "sha256": "34ea19b8f1c42e91c96f1ce19c520c2f72cda372c5373b15f85dc102e8da8208"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA12523",
+      "label": "Fifth cervical vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA12523.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA12523.stl",
+      "bytes": 237784,
+      "sha256": "e33ae49024283758ff60e48d14eeacf123fb79c48730e275951222e0fd91739c"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA12524",
+      "label": "Sixth cervical vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA12524.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA12524.stl",
+      "bytes": 317584,
+      "sha256": "449c209bd191ce4a0fbd32b422d48d0ab73142427b336dde45688f08f06455c6"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA12525",
+      "label": "Seventh cervical vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA12525.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA12525.stl",
+      "bytes": 261184,
+      "sha256": "083c2e5aa6876089f4b9fa43aaa1cb2ce5284ba5b49cb1700b8dbdaca89729b7"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13072",
+      "label": "First lumbar vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13072.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13072.stl",
+      "bytes": 647384,
+      "sha256": "fc7e0f70a87808629ee655a344e986d741c6111d2664f2b245685d523e5e143a"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13073",
+      "label": "Second lumbar vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13073.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13073.stl",
+      "bytes": 347384,
+      "sha256": "230f9a1ca9efae14e7223bba05e49b2093a486103a29fe67b7907aba41b8ad28"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13074",
+      "label": "Third lumbar vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13074.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13074.stl",
+      "bytes": 737584,
+      "sha256": "8b04d8e2e380daba38d00333658cc0809a0ab8ce8fd7cb7634615628715592fb"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13075",
+      "label": "Fourth lumbar vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13075.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13075.stl",
+      "bytes": 771384,
+      "sha256": "3464b94d03d42e43bf5ba01a741b7677bec8113a8359eb4a2caec960c6cf341c"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13076",
+      "label": "Fifth lumbar vertebra",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13076.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13076.stl",
+      "bytes": 864184,
+      "sha256": "244f54f1388b1cb02014a6de9c1b32ef40d398967bc8e17ed56b46c637fe11c1"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13322",
+      "label": "Right clavicle",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13322.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13322.stl",
+      "bytes": 255684,
+      "sha256": "f340050375ea4397a85082fb7bd68ea553d52f4718656599804ecf8f4c7768be"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13323",
+      "label": "Left clavicle",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13323.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13323.stl",
+      "bytes": 257084,
+      "sha256": "ec68d362926061c62c2b7493fb6554941d78250f27ecdf744375659050bdc7ee"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13395",
+      "label": "Right scapula",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13395.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13395.stl",
+      "bytes": 5662884,
+      "sha256": "c0a3afd469db1fec9527bb81ec1f0956876d3d64d3acbf3a083619d4e7ce297b"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA13396",
+      "label": "Left scapula",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13396.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA13396.stl",
+      "bytes": 6090884,
+      "sha256": "104b7749a10794987535c539d6c412b9b9afb3fd1819bdf5911ab1852f07a425"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA16202",
+      "label": "Sacrum",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA16202.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA16202.stl",
+      "bytes": 2220884,
+      "sha256": "d52dac1add057e05699c3c767736ab45c9c426ab0eebd438e20cd4f0768ee3d8"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA16586",
+      "label": "Right hip bone",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA16586.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA16586.stl",
+      "bytes": 485884,
+      "sha256": "8e039b8dc53d82fda8d89045a97f0ee28022f1906b2c285204417859d9027693"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA16587",
+      "label": "Left hip bone",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA16587.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA16587.stl",
+      "bytes": 473584,
+      "sha256": "456552349a088b72f8e1b06660b93e005b7ffcebe713a0e38ea88f806535dbc7"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA23130",
+      "label": "Right humerus",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA23130.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA23130.stl",
+      "bytes": 813484,
+      "sha256": "6e26ad2b9794b136000abe2cc0b54cade989b943214e2149732cc2db2e337dce"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA23131",
+      "label": "Left humerus",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA23131.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA23131.stl",
+      "bytes": 824684,
+      "sha256": "a0650a72c481093ee8c3b1fe7cf8ad97b2d63875685e1acf608dec7a5e031748"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA23464",
+      "label": "Right radius",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA23464.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA23464.stl",
+      "bytes": 140284,
+      "sha256": "23eed49ade9f558406782b47decee325d12ee9e1d5ef661a051a0516a142dfa3"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA23465",
+      "label": "Left radius",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA23465.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA23465.stl",
+      "bytes": 135784,
+      "sha256": "1a09c41034b916d138696db3266bf66f159f3770f9446f45a9a198db4486ae07"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA23467",
+      "label": "Right ulna",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA23467.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA23467.stl",
+      "bytes": 179684,
+      "sha256": "c6074d69a2ccbcef6db2fb8bf758b44a5f6438b035da3399d6efb41b9d759a03"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA23468",
+      "label": "Left ulna",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA23468.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA23468.stl",
+      "bytes": 176984,
+      "sha256": "1284c72ce602b533b97cfb24fa73a72342cc049ebf6a6f8e709b686cdb828ed6"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA24474",
+      "label": "Right femur",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24474.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA24474.stl",
+      "bytes": 649584,
+      "sha256": "a47d03f9a1064bab3db90876e05729924e8c4667c78c1e6373fb42d191cd5563"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA24475",
+      "label": "Left femur",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24475.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA24475.stl",
+      "bytes": 660184,
+      "sha256": "31a0bc2939b51bca3edec6704702cebe9f9119f8d7fdbdae67c3417777bbe47e"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA24477",
+      "label": "Right tibia",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24477.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA24477.stl",
+      "bytes": 342584,
+      "sha256": "93c9c1b04dff757fc170e7e6bdd682f94816579c18c2fe0aa2170371c24635c2"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA24478",
+      "label": "Left tibia",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24478.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA24478.stl",
+      "bytes": 341184,
+      "sha256": "fa05a615a99e861a3967debaf6357bfc7a24213a26dd1e1970ffcbb1d68b86f7"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA24480",
+      "label": "Right fibula",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24480.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA24480.stl",
+      "bytes": 231184,
+      "sha256": "972e74cb7f9d774c8dbf477542414acba7d02358fb090726a1ec2ffa57a44357"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA24481",
+      "label": "Left fibula",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24481.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA24481.stl",
+      "bytes": 227284,
+      "sha256": "d7555b41d63678b6f5d45c4d4487cce3715411c16edab75532f51f48c8a6b39d"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA24486",
+      "label": "Right patella",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24486.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA24486.stl",
+      "bytes": 66784,
+      "sha256": "bf7bcd3d2b546a06e5d5be1cec4540a2a228c28501d50397b2f72e5a4e543aab"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA24487",
+      "label": "Left patella",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24487.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA24487.stl",
+      "bytes": 66984,
+      "sha256": "cf198828035679bf6cc9b4049c79e16b63e0c60ff807f4edb04c218b86551d89"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA52734",
+      "label": "Frontal bone",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA52734.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA52734.stl",
+      "bytes": 1653184,
+      "sha256": "0791c2e2dde886005d3d5997b75a05353d3ae20d908fc74ab820a58520d26f46"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA52735",
+      "label": "Occipital bone",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA52735.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA52735.stl",
+      "bytes": 1390684,
+      "sha256": "22467369bae988b5afc2699c631f3ae0d2db2ef65a624ccb5c6a259d767415b5"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA52738",
+      "label": "Right temporal bone",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA52738.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA52738.stl",
+      "bytes": 563784,
+      "sha256": "c4d134473a62f43ab18efa415f394ff6c01a07ca14664a640a4ba787eaa6cadc"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA52739",
+      "label": "Left temporal bone",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA52739.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA52739.stl",
+      "bytes": 560484,
+      "sha256": "c42357deb26fb0468d7a2f4b471e7e7d8e7363cc5abe7e6d90e982c3d1ae449f"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA52748",
+      "label": "Mandible",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA52748.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA52748.stl",
+      "bytes": 1082984,
+      "sha256": "e0321ce797a06e8e14fea22261084262cf28099172224e22f44a60d66c42a888"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA52788",
+      "label": "Right parietal bone",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA52788.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA52788.stl",
+      "bytes": 1486784,
+      "sha256": "b2bb58e09216066e45af9d74894b8974cbe84bc3a0fa4db5b614670272d5c428"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA52789",
+      "label": "Left parietal bone",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA52789.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA52789.stl",
+      "bytes": 1512584,
+      "sha256": "fbff8a906a4a96ff287b842c5a14ebbee2d96c2df6d554608861b011836a1346"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA53649",
+      "label": "Right maxilla",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA53649.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA53649.stl",
+      "bytes": 707484,
+      "sha256": "a83de38623317730c5f6c47be8c98b1fd7780b23317d09ca35e1f4f0735dd02e"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA53650",
+      "label": "Left maxilla",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA53650.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA53650.stl",
+      "bytes": 725384,
+      "sha256": "875a8fafabc5df5c11d9cdc6c99ac37326c7f77c5ab5987e8d5b3d00e0d8b907"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA7487",
+      "label": "Body of sternum",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7487.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7487.stl",
+      "bytes": 995884,
+      "sha256": "33488974f006fbf6404b7c3b095fac3502cd4c2abc787293eaf21e4c84193a90"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA7857",
+      "label": "Right first rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7857.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7857.stl",
+      "bytes": 709784,
+      "sha256": "60aaf884bbba890b825cc96036ab3af04ab8ba9a8d283752ba5c86105927b265"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA7882",
+      "label": "Right second rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7882.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7882.stl",
+      "bytes": 1184784,
+      "sha256": "be841be06ebe7f2554655e222a5c5237a40103335816eb6c2d51dae28bb9a7b0"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA7909",
+      "label": "Right third rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7909.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7909.stl",
+      "bytes": 1543084,
+      "sha256": "942b53665d37f1541b49772e092d557ffee0407fa917205eb204c612c707710a"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA7957",
+      "label": "Right fourth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7957.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7957.stl",
+      "bytes": 1924484,
+      "sha256": "f09aed293efeaca491348e4b0d68aba243ad69b12da16c99ca0af8dfdbbe1537"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA7987",
+      "label": "Left first rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA7987.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA7987.stl",
+      "bytes": 773284,
+      "sha256": "47054d1d5654d7612a853d28529784a04719235c7162c20f3c11b14778735526"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8012",
+      "label": "Left second rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8012.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8012.stl",
+      "bytes": 1265284,
+      "sha256": "f6aadf30d7b507bd545fdcbb4f43630fc331c652fe1c4024d75380c1dfae45e6"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8039",
+      "label": "Left third rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8039.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8039.stl",
+      "bytes": 1560684,
+      "sha256": "344b8098d9d10c0fb24bc11cd5f1cf41aba35070c4344d84b9a9b9b01026d394"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8066",
+      "label": "Right fifth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8066.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8066.stl",
+      "bytes": 2081784,
+      "sha256": "692ce079c288c646d05f30bd656554c2ea5efb382390a2cfa5f1f3215a57fb4c"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8093",
+      "label": "Left fifth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8093.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8093.stl",
+      "bytes": 2078484,
+      "sha256": "c795ccae604bc9ffa90b607c04135548e6c6febcbe2276fb19a29167d4f2591e"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8148",
+      "label": "Left fourth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8148.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8148.stl",
+      "bytes": 1896184,
+      "sha256": "477e7de3c896937eb7df14760a63c0003cdeb6de9ae156d02a46da960081456f"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8175",
+      "label": "Right sixth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8175.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8175.stl",
+      "bytes": 2231784,
+      "sha256": "c7ceddf05e6f5b31a51f5cd5017659f10496fc004007052c45c0fddce2cbcf90"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8202",
+      "label": "Left sixth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8202.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8202.stl",
+      "bytes": 2221784,
+      "sha256": "1230ade55f5abf93769e38411a2e6cb72a8e480a9335bfff21a0ef4c3ef78a1c"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8229",
+      "label": "Right seventh rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8229.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8229.stl",
+      "bytes": 2157384,
+      "sha256": "035891a2b0a602bc07206e6a560c43ace3270f9111fda00d3407a95991a69e3f"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8256",
+      "label": "Left seventh rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8256.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8256.stl",
+      "bytes": 2203184,
+      "sha256": "48a8cb5f072ee227097420c8af4707f1a2cae82127b3b11f846a6a80d8a66803"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8283",
+      "label": "Right eighth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8283.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8283.stl",
+      "bytes": 1832384,
+      "sha256": "bb77ea1b25858457b67e2be43a09077a2de0e2a3c662c3bc2b1528f28b458b84"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8310",
+      "label": "Left eighth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8310.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8310.stl",
+      "bytes": 1856784,
+      "sha256": "89a351122e11281fb5f2ac6a6b7d7d79ca3c6c04f5be19cfcb9264988b3c9c33"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8364",
+      "label": "Right ninth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8364.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8364.stl",
+      "bytes": 1713984,
+      "sha256": "22f08d07eb9edcd51a3de7d3bb59df3cf848cc091808ec9e7080a937620a06fe"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8391",
+      "label": "Left ninth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8391.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8391.stl",
+      "bytes": 1801084,
+      "sha256": "b912e0b9e6238b00620a657d299db5f08fcfb7cc359ac56f80d8c5c45a93a3a4"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8445",
+      "label": "Right tenth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8445.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8445.stl",
+      "bytes": 1550584,
+      "sha256": "74b03c2cd1d227d262d848aa0564b2022f1944bcaf6d3b469cceb5310da07c70"
+    },
+    {
+      "layer": "skeletal",
+      "fma_id": "FMA8472",
+      "label": "Left tenth rib",
+      "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8472.stl",
+      "local_path": "S:\\SympAkin\\artifacts\\assets_staging\\bodyparts3d\\stl\\FMA8472.stl",
+      "bytes": 1587984,
+      "sha256": "73ceca00c9334232a2ee2221eb03fbc75f7b37cfc45e3762dc867571e1ca67b9"
+    }
+  ]
+}
