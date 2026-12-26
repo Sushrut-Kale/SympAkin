@@ -208,7 +208,7 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
           <Suspense fallback={null}>
             <PatientAnatomyModel quality={governedQuality} />
             {governedQuality.shadows && (
-              <ContactShadows position={[0, 0.001, 0]} opacity={0.28} scale={2.8} blur={2.1} far={1.8} />
+              <ContactShadows frames={1} position={[0, 0.001, 0]} opacity={0.28} scale={2.8} blur={2.1} far={1.8} />
             )}
           </Suspense>
 

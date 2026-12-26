@@ -1,6 +1,6 @@
 {
   "release_id": "SYMPAKIN_ANATOMY_V6_0_B_FROZEN",
-  "generated_utc": "2026-12-26T15:50:34.850782+00:00",
+  "generated_utc": "2026-12-26T15:55:18.961138+00:00",
   "frontend_bundle": "frontend/dist",
   "anatomy_glb_assets": {
     "public/assets/anatomy/models/patient_surface.glb": {

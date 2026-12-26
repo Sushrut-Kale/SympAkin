@@ -1,15 +1,15 @@
 {
-  "measured_utc": "2026-12-26T15:50:24.025457+00:00",
-  "cold_usable_ms": 21184.06,
-  "backend_tree_rss_mb": 2184.28,
-  "preview_server_rss_mb": 170.57,
+  "measured_utc": "2026-12-26T15:55:17.687732+00:00",
+  "cold_usable_ms": 84442.42,
+  "backend_tree_rss_mb": 1525.71,
+  "preview_server_rss_mb": 166.29,
   "gpu_hardware": {
     "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
     "vram_used_mb": 1226.0,
     "vram_total_mb": 8151.0
   },
   "playwright_exit": 0,
-  "perf_exit": 0,
+  "perf_exit": 1,
   "screenshots_count": 19,
   "recordings": [
     "v6_0_b_anatomy_e2e.webm"
