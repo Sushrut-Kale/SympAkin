@@ -116,7 +116,7 @@
           "specs": [
             {
               "title": "executes complete spatial localization workflow, offline checks, & captures visual evidence",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -129,50 +129,24 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "timedOut",
-                      "duration": 241043,
-                      "error": {
-                        "message": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m",
-                        "stack": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m"
-                      },
-                      "errors": [
-                        {
-                          "message": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m"
-                        },
-                        {
-                          "location": {
-                            "file": "S:\\SympAkin\\frontend\\e2e\\body_map.spec.ts",
-                            "column": 50,
-                            "line": 165
-                          },
-                          "message": "Error: locator.click: Test timeout of 240000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('finish-session-btn')\u001b[22m\n\n\n  163 |     await page.getByTestId(\"return-consultation-link\").click();\n  164 |     await expect(page).toHaveURL(/\\/consultation\\/sess_/);\n> 165 |     await page.getByTestId(\"finish-session-btn\").click();\n      |                                                  ^\n  166 |     await expect(page).toHaveURL(/\\/assessment\\/sess_/);\n  167 |     await expect(page.getByTestId(\"research-summary-card\")).toBeVisible({ timeout: 20_000 });\n  168 |     await shot(page, \"16_anatomy_research_summary.png\");\n    at S:\\SympAkin\\frontend\\e2e\\body_map.spec.ts:165:50"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 29282,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-26T15:43:26.952Z",
+                      "startTime": "2026-12-26T15:49:05.200Z",
                       "annotations": [],
                       "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "S:\\SympAkin\\frontend\\test-results\\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\\test-failed-1.png"
-                        },
                         {
                           "name": "video",
                           "contentType": "video/webm",
                           "path": "S:\\SympAkin\\frontend\\test-results\\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\\video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "S:\\SympAkin\\frontend\\test-results\\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\\error-context.md"
                         }
                       ]
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "c72e98d23bc62f353203-f855f5752d6139d581b8",
@@ -187,11 +161,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-26T15:43:26.267Z",
-    "duration": 242838.82200000001,
-    "expected": 0,
+    "startTime": "2026-12-26T15:49:04.555Z",
+    "duration": 30338.350000000002,
+    "expected": 1,
     "skipped": 0,
-    "unexpected": 1,
+    "unexpected": 0,
     "flaky": 0
   }
 }

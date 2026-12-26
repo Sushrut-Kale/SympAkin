@@ -2,30 +2,5 @@
 Running 1 test using 1 worker
 
 [1/1] e2e\body_map.spec.ts:16:3 › SympAkin V6.0-B Interactive 3D Patient Anatomy & Doctor Integration E2E › executes complete spatial localization workflow, offline checks, & captures visual evidence
-  1) e2e\body_map.spec.ts:16:3 › SympAkin V6.0-B Interactive 3D Patient Anatomy & Doctor Integration E2E › executes complete spatial localization workflow, offline checks, & captures visual evidence 
-
-    TimeoutError: page.waitForFunction: Timeout 25000ms exceeded.
-
-      41 |     await page.getByTestId("toggle-inline-bodymap-btn").click();
-      42 |     await expect(page.getByTestId("inline-consultation-bodymap")).toBeVisible({ timeout: 15_000 });
-    > 43 |     await page.waitForFunction(() => Boolean((window as unknown as { __SYMPAKIN_ANATOMY_PERF__?: unknown }).__SYMPAKIN_ANATOMY_PERF__), null, {
-         |                ^
-      44 |       timeout: 25_000,
-      45 |     });
-      46 |     await shot(page, "12_anatomy_doctor_consultation_combined.png");
-        at S:\SympAkin\frontend\e2e\body_map.spec.ts:43:16
-
-    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
-    test-results\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\test-failed-1.png
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
-    test-results\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\video.webm
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    Error Context: test-results\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\error-context.md
-
-
-  1 failed
-    e2e\body_map.spec.ts:16:3 › SympAkin V6.0-B Interactive 3D Patient Anatomy & Doctor Integration E2E › executes complete spatial localization workflow, offline checks, & captures visual evidence 
+  1 passed (30.3s)
 
