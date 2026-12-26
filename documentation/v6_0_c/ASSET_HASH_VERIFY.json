@@ -1,0 +1,62 @@
+{
+  "doctor_primary.glb": {
+    "exists": true,
+    "bytes": 8290424,
+    "sha256": "cd91178c223b4bbd7ee1449b2fdac9f6fde9fb15c9916b018d4017271dfece7f"
+  },
+  "doctor_lod1.glb": {
+    "exists": true,
+    "bytes": 7803588,
+    "sha256": "0699c6bc80b48616308bd3e8c622f96ff0d86f98cb5846123b3ae6c33b4abc7c"
+  },
+  "doctor_lod2.glb": {
+    "exists": true,
+    "bytes": 7361408,
+    "sha256": "0d02058e64452a1a061a2dfd84dfca64c6e02678bf6d5b777fb8a615857b448c"
+  },
+  "patient_surface.glb": {
+    "exists": true,
+    "bytes": 739396,
+    "sha256": "65aca7b21dab22c01191b3d99ad07c26ba161c886db33068965e6c27e52fb7b6"
+  },
+  "patient_surface_lod1.glb": {
+    "exists": true,
+    "bytes": 479280,
+    "sha256": "7af3acd4d3c8216256583851b91ec36dc7b36ed57e5d06da9be3c84af900e370"
+  },
+  "patient_surface_lod2.glb": {
+    "exists": true,
+    "bytes": 234576,
+    "sha256": "c8a3ac87a9de0a66a0b4df2a381e2cf0941f2cf8f5304441f27bc312d5169c8a"
+  },
+  "skeletal.glb": {
+    "exists": true,
+    "bytes": 6000284,
+    "sha256": "cd81bf684bc4abc96755f189ba162a14aed5881d93c651137a10a250e92b47d5"
+  },
+  "muscular.glb": {
+    "exists": true,
+    "bytes": 6545380,
+    "sha256": "cd8a118b5918f33c45832ad7306b24eb03e5881cfdc18f4e79d37cc7afd0ddde"
+  },
+  "organs.glb": {
+    "exists": true,
+    "bytes": 2340468,
+    "sha256": "f465d923b172d5e701a5082e5858e75ee6ec29781d7325eece21c1d2e696a404"
+  },
+  "CC0_1_0_MAKEHUMAN.txt": {
+    "exists": true,
+    "bytes": 7048,
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "CC_BY_SA_2_1_JP_BODYPARTS3D.txt": {
+    "exists": true,
+    "bytes": 715,
+    "sha256": "0e26340c8fadac4a0478d23dd12f4cb20b4043c436d0ab95eacb062391a7ec84"
+  },
+  "MIT_BODYPARTS3D_REPO_TOOLS.txt": {
+    "exists": true,
+    "bytes": 1115,
+    "sha256": "f781ac5b64f1e28f0d4dbe9311197f0a3d5848ddfc69c75b6a478664bd74653b"
+  }
+}
