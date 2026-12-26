@@ -162,7 +162,7 @@ test.describe("SympAkin V6.0-B Interactive 3D Patient Anatomy & Doctor Integrati
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.getByTestId("return-consultation-link").click();
     await expect(page).toHaveURL(/\/consultation\/sess_/);
-    await page.getByTestId("finish-session-btn").click();
+    await page.getByTestId("finish-consultation-btn").click();
     await expect(page).toHaveURL(/\/assessment\/sess_/);
     await expect(page.getByTestId("research-summary-card")).toBeVisible({ timeout: 20_000 });
     await shot(page, "16_anatomy_research_summary.png");
