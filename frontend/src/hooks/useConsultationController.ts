@@ -168,7 +168,7 @@ export function useConsultationController() {
         setRequestPending(false);
       }
     },
-    [sessionId, sessionToken, revision, requestPending, setRequestPending, setLastError, dispatchDoctor, recordTurnResponse, syncDoctorFromTurn, queryClient],
+    [sessionId, sessionToken, setRequestPending, setLastError, dispatchDoctor, recordTurnResponse, syncDoctorFromTurn, queryClient],
   );
 
   const confirmProposalsViaBackend = useCallback(
@@ -246,7 +246,7 @@ export function useConsultationController() {
         setRequestPending(false);
       }
     },
-    [sessionId, sessionToken, revision, requestPending, setRequestPending, setLastError, dispatchDoctor, queryClient, appendSystemEvent],
+    [sessionId, sessionToken, setRequestPending, setLastError, dispatchDoctor, queryClient, appendSystemEvent],
   );
 
   const pauseSession = useCallback(async () => {
@@ -262,7 +262,7 @@ export function useConsultationController() {
     } finally {
       setRequestPending(false);
     }
-  }, [sessionId, sessionToken, revision, requestPending, setRequestPending, recordTurnResponse, dispatchDoctor, setLastError]);
+  }, [sessionId, sessionToken, setRequestPending, recordTurnResponse, dispatchDoctor, setLastError]);
 
   const resumeSession = useCallback(async () => {
     if (!sessionId || !sessionToken || requestPending) return;
@@ -278,7 +278,7 @@ export function useConsultationController() {
     } finally {
       setRequestPending(false);
     }
-  }, [sessionId, sessionToken, revision, requestPending, setRequestPending, recordTurnResponse, dispatchDoctor, syncDoctorFromTurn, setLastError]);
+  }, [sessionId, sessionToken, setRequestPending, recordTurnResponse, dispatchDoctor, syncDoctorFromTurn, setLastError]);
 
   const finishSession = useCallback(async () => {
     if (!sessionId || !sessionToken || requestPending) return;
@@ -294,7 +294,7 @@ export function useConsultationController() {
     } finally {
       setRequestPending(false);
     }
-  }, [sessionId, sessionToken, revision, requestPending, setRequestPending, recordTurnResponse, dispatchDoctor, navigate, setLastError]);
+  }, [sessionId, sessionToken, setRequestPending, recordTurnResponse, dispatchDoctor, navigate, setLastError]);
 
   const deleteAndExit = useCallback(async () => {
     if (sessionId && sessionToken) {
