@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Header, Request
 
 from backend.app.core.exceptions import SessionOwnershipError
+from backend.app.schemas.anatomy import AnatomyObserveRequest, AnatomyObserveResponse, AnatomyRegionsResponse
 from backend.app.schemas.assessment import (
     ClarifyObservationRequest,
     ConfirmEvidenceBatchRequest,
@@ -489,4 +490,26 @@ def assessment_engine_explanations(
         association_cohort=cohort,
         explicit_setting=setting,
         top_k=max(1, min(top_k, 50)),
+    )
+
+
+# --- V6.0-B Interactive 3D Patient Anatomy & Spatial Localization Endpoints ---
+
+
+@router.get("/api/v1/anatomy/regions", response_model=AnatomyRegionsResponse)
+def anatomy_regions(svc: AssessmentService = Depends(get_service)):
+    return svc.get_anatomy_regions()
+
+
+@router.post("/api/v1/anatomy/{session_id}/observe", response_model=AnatomyObserveResponse)
+def anatomy_observe(
+    session_id: str,
+    req: AnatomyObserveRequest,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.observe_anatomy(
+        session_id=session_id,
+        session_token=token,
+        req_data=req.model_dump(),
     )

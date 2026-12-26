@@ -6,11 +6,13 @@ import { AppShell } from "@/components/AppShell";
 import { SafetyAlertBanner } from "@/components/SafetyAlertBanner";
 import { sympakinApi } from "@/services/api/client";
 import { useConsultationController } from "@/hooks/useConsultationController";
+import { useAnatomyStore } from "@/stores/anatomyStore";
 import { useSessionStore } from "@/stores/sessionStore";
 
 export const AssessmentSummaryPage: React.FC = () => {
   const { sessionId: paramId } = useParams();
-  const { sessionId, sessionToken, latestTurn, deleteAndExit } = useConsultationController();
+  const { sessionId, sessionToken, latestTurn, ledger, deleteAndExit } = useConsultationController();
+  const spatialObservations = useAnatomyStore((s) => s.spatialObservations);
   const researchMode = useSessionStore((s) => s.researchMode);
   const activeId = paramId || sessionId;
 
@@ -123,14 +125,47 @@ export const AssessmentSummaryPage: React.FC = () => {
                   <li key={x.evidence_id}>• [{x.presence_status}] {x.question_en}</li>
                 ))}
                 {(summary?.unsupported_observations ?? []).map((u, i) => (
-                  <li key={i}>• [UNSUPPORTED] {String(u.mention_text ?? "unmapped term")}</li>
+                  <li key={`u_${i}`}>• [UNSUPPORTED] {String(u.mention_text ?? u.term ?? "unmapped term")}</li>
                 ))}
-                {(summary?.uncertain_observations.length ?? 0) === 0 && (summary?.unsupported_observations.length ?? 0) === 0 && (
-                  <li>None recorded</li>
-                )}
+                {spatialObservations
+                  .filter((s) => s.confirmation_status === "UNSUPPORTED")
+                  .map((s) => (
+                    <li key={s.spatial_observation_id}>
+                      • [UNSUPPORTED BODY MAP] {s.display_name} ({s.symptom_type})
+                    </li>
+                  ))}
+                {(summary?.uncertain_observations.length ?? 0) === 0 &&
+                  (summary?.unsupported_observations.length ?? 0) === 0 &&
+                  spatialObservations.filter((s) => s.confirmation_status === "UNSUPPORTED").length === 0 && (
+                    <li>None recorded</li>
+                  )}
               </ul>
             </div>
           </div>
+
+          {/* Spatial Body Map Findings Attribution */}
+          {(spatialObservations.length > 0 || (ledger?.entries ?? []).some((e) => e.provenance === "body_map")) && (
+            <div
+              data-testid="summary-body-map-section"
+              className="rounded-xl border border-[#BFE0F3] bg-[#F5FAFE] p-3.5 text-xs space-y-2"
+            >
+              <div className="font-bold text-[#173C55]">Spatial Body Map Observations (Confirmed &amp; Attribution)</div>
+              <ul className="space-y-1 text-[#203B4C]">
+                {(ledger?.entries ?? [])
+                  .filter((e) => e.provenance === "body_map" && e.confirmation_status === "CONFIRMED")
+                  .map((e) => (
+                    <li key={e.observation_id}>
+                      • <strong>{e.original_text_span ?? e.original_source_concept}</strong> [{e.evidence_state}] · Region:{" "}
+                      {e.anatomical_location ?? "localized"}
+                      {typeof (e as Record<string, unknown>).laterality === "string"
+                        ? ` · Laterality: ${String((e as Record<string, unknown>).laterality)}`
+                        : ""}
+                      {" · Source: Body Map"}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
 
           {/* Research Model Differential Output */}
           {diffQuery.data && (

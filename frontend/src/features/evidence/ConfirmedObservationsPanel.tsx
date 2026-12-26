@@ -87,6 +87,25 @@ export const ConfirmedObservationsPanel: React.FC<ConfirmedObservationsPanelProp
                         {item.anatomical_location && (
                           <span className="text-[11px] text-[#4D6879]">Region: {item.anatomical_location}</span>
                         )}
+                        {typeof (item as Record<string, unknown>).laterality === "string" && (
+                          <span className="rounded bg-[#F5FAFE] border border-[#D9E7EF] px-1.5 py-0.5 text-[10px] font-semibold text-[#173C55]">
+                            {String((item as Record<string, unknown>).laterality)}
+                          </span>
+                        )}
+                        {typeof (item as Record<string, unknown>).severity === "string" && (
+                          <span className="rounded bg-[#FDF7EC] border border-[#F5D08A] px-1.5 py-0.5 text-[10px] font-semibold text-[#8F651C]">
+                            Severity {String((item as Record<string, unknown>).severity)}/10
+                          </span>
+                        )}
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                            item.provenance === "body_map"
+                              ? "bg-[#E8F4FC] text-[#2384B8]"
+                              : "bg-slate-50 text-slate-600 border border-slate-200"
+                          }`}
+                        >
+                          {item.provenance === "body_map" ? "Body Map" : "Structured / NL"}
+                        </span>
                       </div>
                     </div>
                   </div>

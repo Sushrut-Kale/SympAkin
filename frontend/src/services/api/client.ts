@@ -1,5 +1,7 @@
 import { z } from "zod";
 import {
+  AnatomyObserveResponseSchema,
+  AnatomyRegionsResponseSchema,
   ConversationStateResponseSchema,
   ConversationSummaryResponseSchema,
   ConversationTurnResponseSchema,
@@ -351,4 +353,37 @@ export const sympakinApi = {
       `/api/v1/assessment/${encodeURIComponent(sessionId)}/engine-explanations?top_k=${topK}`,
       { sessionToken },
     ),
+
+  getAnatomyRegions: () =>
+    requestJson("/api/v1/anatomy/regions", {
+      schema: AnatomyRegionsResponseSchema,
+    }),
+
+  observeAnatomy: (
+    sessionId: string,
+    sessionToken: string,
+    body: {
+      region_id: string;
+      symptom_type: string;
+      presence_status?: "PRESENT" | "ABSENT" | "UNCERTAIN";
+      laterality?: "LEFT" | "RIGHT" | "BILATERAL" | "CENTRAL" | "NONE";
+      surface_orientation?: "ANTERIOR" | "POSTERIOR" | "LATERAL" | "MEDIAL" | "SUPERIOR" | "INFERIOR" | "MIXED" | "INTERNAL";
+      severity?: number | null;
+      duration?: string | null;
+      onset?: string | null;
+      frequency?: string | null;
+      radiation_region_id?: string | null;
+      layer?: "surface" | "skeletal" | "muscular" | "organs";
+      selected_structure_id?: string | null;
+      notes?: string | null;
+      expected_revision?: number;
+      idempotency_key?: string;
+    },
+  ) =>
+    requestJson(`/api/v1/anatomy/${encodeURIComponent(sessionId)}/observe`, {
+      method: "POST",
+      sessionToken,
+      body: JSON.stringify(body),
+      schema: AnatomyObserveResponseSchema,
+    }),
 };

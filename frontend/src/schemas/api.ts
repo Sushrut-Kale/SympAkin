@@ -309,6 +309,101 @@ export const ReasoningStatusResponseSchema = z
   .passthrough();
 export type ReasoningStatusResponse = z.infer<typeof ReasoningStatusResponseSchema>;
 
+export const SpatialObservationRecordSchema = z
+  .object({
+    spatial_observation_id: z.string(),
+    region_id: z.string(),
+    display_name: z.string(),
+    anatomical_system: z.string(),
+    layer: z.enum(["surface", "skeletal", "muscular", "organs"]),
+    selected_structure_id: z.string().nullable().optional(),
+    laterality: z.string(),
+    surface_orientation: z.string(),
+    symptom_type: z.string(),
+    presence_status: z.enum(["PRESENT", "ABSENT", "UNCERTAIN"]),
+    severity: z.number().nullable().optional(),
+    duration: z.string().nullable().optional(),
+    onset: z.string().nullable().optional(),
+    frequency: z.string().nullable().optional(),
+    radiation_region_id: z.string().nullable().optional(),
+    ontology_source: z.string(),
+    ontology_concept_id: z.string().nullable().optional(),
+    ontology_label: z.string().nullable().optional(),
+    mapping_type: z.string(),
+    mapping_status: z.enum(["SUPPORTED", "PARTIAL_BROADER", "UNSUPPORTED"]),
+    confirmation_status: z.enum(["PENDING_CONFIRMATION", "CONFIRMED", "REJECTED", "SUPERSEDED", "UNSUPPORTED"]),
+    mapped_evidence_ids: z.array(z.string()).default([]),
+    mapped_location_token: z.string().nullable().optional(),
+    contradiction_warning: z.string().nullable().optional(),
+    duplicate_suppressed: z.boolean().default(false),
+    unsupported_reason: z.string().nullable().optional(),
+    proposal_ids: z.array(z.string()).default([]),
+    created_at: z.string(),
+    updated_at: z.string(),
+  })
+  .passthrough();
+export type SpatialObservationRecord = z.infer<typeof SpatialObservationRecordSchema>;
+
+export const AnatomicalRegionSpecSchema = z
+  .object({
+    region_id: z.string(),
+    display_name: z.string(),
+    anatomical_system: z.string(),
+    parent_region_id: z.string().nullable().optional(),
+    mesh_node_ids: z.array(z.string()).default([]),
+    laterality: z.string(),
+    surface_orientation: z.string(),
+    ontology_source: z.string(),
+    ontology_concept_id: z.string().nullable().optional(),
+    ontology_label: z.string().nullable().optional(),
+    mapping_type: z.string(),
+    supported_symptom_types: z.array(z.string()).default([]),
+    ddxplus_location_tokens: z.record(z.string(), z.string()).default({}),
+    backend_mapping_status: z.enum(["SUPPORTED", "PARTIAL_BROADER", "UNSUPPORTED"]),
+    source_provenance: z.string(),
+    review_status: z.string(),
+    camera_focus: z.array(z.number()).default([0, 1.0, 0]),
+  })
+  .passthrough();
+export type AnatomicalRegionSpec = z.infer<typeof AnatomicalRegionSpecSchema>;
+
+export const AnatomyRegionsResponseSchema = z
+  .object({
+    region_count: z.number(),
+    supported_count: z.number(),
+    partial_count: z.number(),
+    unsupported_count: z.number(),
+    supported_symptom_types: z.array(z.string()),
+    layers: z.record(z.string(), z.record(z.string(), z.any())),
+    regions: z.array(AnatomicalRegionSpecSchema),
+    ontology_provenance: z.string(),
+  })
+  .passthrough();
+export type AnatomyRegionsResponse = z.infer<typeof AnatomyRegionsResponseSchema>;
+
+export const AnatomyObserveResponseSchema = z
+  .object({
+    session_id: z.string(),
+    state: z.string(),
+    revision: z.number(),
+    shannon_entropy_bits: z.number(),
+    safety_screen: SafetyScreenSchema,
+    spatial_observation: SpatialObservationRecordSchema,
+    pending_proposals: z.array(ProposalSchema).default([]),
+    proposed_evidence: z.array(ProposalSchema).default([]),
+    spatial_observations: z.array(SpatialObservationRecordSchema).default([]),
+    unsupported_observations: z.array(SpatialObservationRecordSchema).default([]),
+    clarification_requests: z.array(ClarificationRequestSchema).default([]),
+    requires_confirmation: z.boolean(),
+    confirmation_policy: z.string().default("POLICY_C_CONFIRMATION_FIRST"),
+    duplicate_suppressed: z.boolean().default(false),
+    doctor_cue: z.string(),
+    research_disclaimer: z.string(),
+    idempotent_replay: z.boolean().default(false),
+  })
+  .passthrough();
+export type AnatomyObserveResponse = z.infer<typeof AnatomyObserveResponseSchema>;
+
 /** Discriminated proposal action union matching DEF_01 backend immutability contracts strictly. */
 export type ProposalActionItem =
   | { proposal_id: string; action: "CONFIRM" }

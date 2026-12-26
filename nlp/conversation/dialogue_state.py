@@ -96,6 +96,8 @@ def build_dialogue_state_view(
         "confirmed_observations": payload.get("observed_answers", {}),
         "confirmed_attributes": conv.get("confirmed_attributes", {}),
         "pending_evidence_proposals": pending_props,
+        "spatial_observations": list(payload.get("spatial_observations") or []),
+        "unsupported_spatial_observations": [s for s in (payload.get("spatial_observations") or []) if s.get("confirmation_status") == "UNSUPPORTED"],
         "rejected_observations": rejected_props + list(conv.get("rejected_observations") or []),
         "superseded_observations": superseded_props + list(conv.get("superseded_observations") or []),
         "unresolved_ambiguities": list(conv.get("unresolved_ambiguities") or []),

@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { getApiErrorGuidance, sympakinApi } from "@/services/api/client";
 import { ProposalActionItem, ResearchMode } from "@/schemas/api";
+import { useAnatomyStore } from "@/stores/anatomyStore";
 import { useSessionStore } from "@/stores/sessionStore";
 import { useDoctorAnimationStore } from "@/stores/doctorAnimationStore";
 
@@ -226,6 +227,15 @@ export function useConsultationController() {
               (res.rejected_items_count ? `, rejected ${res.rejected_items_count}` : "") +
               ".",
           );
+          if (Array.isArray((res as Record<string, unknown>).spatial_observations)) {
+            useAnatomyStore
+              .getState()
+              .setSpatialObservations(
+                (res as Record<string, unknown>).spatial_observations as ReturnType<
+                  typeof useAnatomyStore.getState
+                >["spatialObservations"],
+              );
+          }
           if (stView.safety_status.escalation_required) {
             dispatchDoctor({ type: "SAFETY_ESCALATION" }, { isSafetyActive: true });
           } else if (stView.pending_evidence_proposals.length > 0) {
@@ -280,6 +290,87 @@ export function useConsultationController() {
     }
   }, [sessionId, sessionToken, setRequestPending, recordTurnResponse, dispatchDoctor, syncDoctorFromTurn, setLastError]);
 
+  const submitAnatomyObservations = useCallback(
+    async (params: {
+      regionIds: string[];
+      symptomType: string;
+      presenceStatus: "PRESENT" | "ABSENT" | "UNCERTAIN";
+      severity?: number | null;
+      duration?: string | null;
+      onset?: string | null;
+      radiationRegionId?: string | null;
+      layer?: "surface" | "skeletal" | "muscular" | "organs";
+      selectedStructureId?: string | null;
+    }) => {
+      if (!sessionId || !sessionToken || useSessionStore.getState().requestPending) return null;
+      if (!params.regionIds.length) return null;
+      useSessionStore.getState().setRequestPending(true);
+      setLastError(null);
+      dispatchDoctor({ type: "INPUT_SUBMITTED" });
+      dispatchDoctor({ type: "NLP_REQUEST_ACTIVE" });
+
+      let lastResp = null;
+      try {
+        for (const rid of params.regionIds) {
+          lastResp = await sympakinApi.observeAnatomy(sessionId, sessionToken, {
+            region_id: rid,
+            symptom_type: params.symptomType,
+            presence_status: params.presenceStatus,
+            severity: params.severity ?? null,
+            duration: params.duration ?? null,
+            onset: params.onset ?? null,
+            radiation_region_id: params.radiationRegionId ?? null,
+            layer: params.layer ?? "surface",
+            selected_structure_id: params.selectedStructureId ?? null,
+            expected_revision: useSessionStore.getState().revision,
+            idempotency_key: mkIdemKey(`anat_${rid}`),
+          });
+
+          const prevTurn = useSessionStore.getState().latestTurn;
+          useSessionStore.setState({
+            revision: lastResp.revision,
+            latestTurn: prevTurn
+              ? {
+                  ...prevTurn,
+                  revision: lastResp.revision,
+                  pending_proposals: lastResp.pending_proposals,
+                  clarification_request: lastResp.clarification_requests[0] ?? null,
+                  safety_status: lastResp.safety_screen,
+                  unsupported_observations: lastResp.unsupported_observations,
+                  requires_confirmation: lastResp.requires_confirmation,
+                }
+              : prevTurn,
+          });
+          useAnatomyStore.getState().setSpatialObservations(lastResp.spatial_observations, lastResp.doctor_cue);
+          appendSystemEvent(lastResp.doctor_cue, lastResp.safety_screen.escalation_required ? "safety" : "system");
+        }
+
+        if (lastResp) {
+          if (lastResp.safety_screen.escalation_required) {
+            dispatchDoctor({ type: "SAFETY_ESCALATION" }, { isSafetyActive: true });
+          } else if (lastResp.pending_proposals.length > 0) {
+            dispatchDoctor({ type: "PROPOSALS_RECEIVED" });
+          } else {
+            dispatchDoctor({ type: "OBSERVATION_CONFIRMED" });
+          }
+          await Promise.all([
+            queryClient.invalidateQueries({ queryKey: ["evidence-ledger", sessionId] }),
+            queryClient.invalidateQueries({ queryKey: ["conversation-state", sessionId] }),
+          ]);
+        }
+        return lastResp;
+      } catch (err) {
+        const g = getApiErrorGuidance(err);
+        setLastError({ title: g.title, detail: g.detail, code: g.code, status: g.status });
+        dispatchDoctor({ type: "REQUEST_FAILED" });
+        return null;
+      } finally {
+        setRequestPending(false);
+      }
+    },
+    [sessionId, sessionToken, setRequestPending, setLastError, dispatchDoctor, appendSystemEvent, queryClient],
+  );
+
   const finishSession = useCallback(async () => {
     if (!sessionId || !sessionToken || requestPending) return;
     setRequestPending(true);
@@ -322,6 +413,7 @@ export function useConsultationController() {
     startConsultation,
     sendMessage,
     confirmProposalsViaBackend,
+    submitAnatomyObservations,
     syncSessionState,
     pauseSession,
     resumeSession,

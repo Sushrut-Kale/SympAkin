@@ -35,7 +35,14 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
   position = [0, 0, -0.58],
 }) => {
   const glbUrl = DOCTOR_GLB_BY_LOD[quality.lodIndex] ?? DOCTOR_GLB_BY_LOD[0];
+  const prevGlbUrlRef = useRef<string | null>(null);
   const gltf = useGLTF(glbUrl);
+  useEffect(() => {
+    if (prevGlbUrlRef.current && prevGlbUrlRef.current !== glbUrl) {
+      useGLTF.clear(prevGlbUrlRef.current);
+    }
+    prevGlbUrlRef.current = glbUrl;
+  }, [glbUrl]);
   const groupRef = useRef<THREE.Group>(null);
   const setAssetStatus = useDoctorAnimationStore((s) => s.setAssetStatus);
   const reducedMotion = usePreferencesStore((s) => s.reducedMotion);

@@ -1,0 +1,733 @@
+{
+  "patient_surface": {
+    "surface_regions": {
+      "region_abdomen_central": 122,
+      "region_abdomen_lower": 67,
+      "region_abdomen_lower_left": 23,
+      "region_abdomen_lower_right": 23,
+      "region_abdomen_upper": 44,
+      "region_abdomen_upper_left": 52,
+      "region_abdomen_upper_right": 52,
+      "region_ankle_left": 87,
+      "region_ankle_right": 87,
+      "region_back_lower": 94,
+      "region_back_middle": 98,
+      "region_back_upper_left": 193,
+      "region_back_upper_right": 193,
+      "region_buttock_left": 63,
+      "region_buttock_right": 63,
+      "region_chest_left": 177,
+      "region_chest_lower": 36,
+      "region_chest_right": 177,
+      "region_chest_upper": 382,
+      "region_ear_left": 342,
+      "region_ear_right": 342,
+      "region_elbow_left": 126,
+      "region_elbow_right": 126,
+      "region_eye_left": 602,
+      "region_eye_right": 602,
+      "region_face_left": 272,
+      "region_face_right": 272,
+      "region_fingers_left": 937,
+      "region_fingers_right": 936,
+      "region_flank_left": 14,
+      "region_flank_right": 14,
+      "region_foot_left": 327,
+      "region_foot_right": 327,
+      "region_forearm_left": 146,
+      "region_forearm_right": 146,
+      "region_forehead": 140,
+      "region_hand_left": 551,
+      "region_hand_right": 553,
+      "region_head_scalp": 240,
+      "region_hip_left": 42,
+      "region_hip_right": 43,
+      "region_jaw": 414,
+      "region_knee_left": 105,
+      "region_knee_right": 105,
+      "region_lower_leg_left": 140,
+      "region_lower_leg_right": 140,
+      "region_mouth": 588,
+      "region_neck_left": 40,
+      "region_neck_posterior": 46,
+      "region_neck_right": 40,
+      "region_nose": 410,
+      "region_shoulder_left": 26,
+      "region_shoulder_right": 26,
+      "region_thigh_left": 154,
+      "region_thigh_right": 154,
+      "region_throat": 56,
+      "region_toes_left": 698,
+      "region_toes_right": 698,
+      "region_upper_arm_left": 59,
+      "region_upper_arm_right": 59,
+      "region_wrist_left": 144,
+      "region_wrist_right": 143
+    },
+    "region_count": 62,
+    "lods": {
+      "LOD0": {
+        "bytes": 739396,
+        "polygons": 13378
+      },
+      "LOD1": {
+        "bytes": 479280,
+        "polygons": 10411
+      },
+      "LOD2": {
+        "bytes": 234576,
+        "polygons": 4643
+      }
+    },
+    "body_height_m": 1.6791
+  },
+  "layers": {
+    "skeletal": {
+      "layer": "skeletal",
+      "glb_path": "S:\\SympAkin\\frontend\\public\\assets\\anatomy\\layers\\skeletal.glb",
+      "bytes": 6000284,
+      "part_count": 65,
+      "total_polygons": 76326,
+      "parts": [
+        {
+          "mesh_name": "bone_FMA10014_ninth_thoracic_vertebra",
+          "fma_id": "FMA10014",
+          "label": "Ninth thoracic vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA10037_tenth_thoracic_vertebra",
+          "fma_id": "FMA10037",
+          "label": "Tenth thoracic vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA10059_eleventh_thoracic_vertebra",
+          "fma_id": "FMA10059",
+          "label": "Eleventh thoracic vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA10081_twelfth_thoracic_vertebra",
+          "fma_id": "FMA10081",
+          "label": "Twelfth thoracic vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA12521_third_cervical_vertebra",
+          "fma_id": "FMA12521",
+          "label": "Third cervical vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA12522_fourth_cervical_vertebra",
+          "fma_id": "FMA12522",
+          "label": "Fourth cervical vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA12523_fifth_cervical_vertebra",
+          "fma_id": "FMA12523",
+          "label": "Fifth cervical vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA12524_sixth_cervical_vertebra",
+          "fma_id": "FMA12524",
+          "label": "Sixth cervical vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA12525_seventh_cervical_vertebra",
+          "fma_id": "FMA12525",
+          "label": "Seventh cervical vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA13072_first_lumbar_vertebra",
+          "fma_id": "FMA13072",
+          "label": "First lumbar vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA13073_second_lumbar_vertebra",
+          "fma_id": "FMA13073",
+          "label": "Second lumbar vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA13074_third_lumbar_vertebra",
+          "fma_id": "FMA13074",
+          "label": "Third lumbar vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA13075_fourth_lumbar_vertebra",
+          "fma_id": "FMA13075",
+          "label": "Fourth lumbar vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA13076_fifth_lumbar_vertebra",
+          "fma_id": "FMA13076",
+          "label": "Fifth lumbar vertebra",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA13322_right_clavicle",
+          "fma_id": "FMA13322",
+          "label": "Right clavicle",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA13323_left_clavicle",
+          "fma_id": "FMA13323",
+          "label": "Left clavicle",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA13395_right_scapula",
+          "fma_id": "FMA13395",
+          "label": "Right scapula",
+          "polygons": 3396
+        },
+        {
+          "mesh_name": "bone_FMA13396_left_scapula",
+          "fma_id": "FMA13396",
+          "label": "Left scapula",
+          "polygons": 3654
+        },
+        {
+          "mesh_name": "bone_FMA16202_sacrum",
+          "fma_id": "FMA16202",
+          "label": "Sacrum",
+          "polygons": 1332
+        },
+        {
+          "mesh_name": "bone_FMA16586_right_hip_bone",
+          "fma_id": "FMA16586",
+          "label": "Right hip bone",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA16587_left_hip_bone",
+          "fma_id": "FMA16587",
+          "label": "Left hip bone",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA23130_right_humerus",
+          "fma_id": "FMA23130",
+          "label": "Right humerus",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA23131_left_humerus",
+          "fma_id": "FMA23131",
+          "label": "Left humerus",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA23464_right_radius",
+          "fma_id": "FMA23464",
+          "label": "Right radius",
+          "polygons": 980
+        },
+        {
+          "mesh_name": "bone_FMA23465_left_radius",
+          "fma_id": "FMA23465",
+          "label": "Left radius",
+          "polygons": 948
+        },
+        {
+          "mesh_name": "bone_FMA23467_right_ulna",
+          "fma_id": "FMA23467",
+          "label": "Right ulna",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA23468_left_ulna",
+          "fma_id": "FMA23468",
+          "label": "Left ulna",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA24474_right_femur",
+          "fma_id": "FMA24474",
+          "label": "Right femur",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA24475_left_femur",
+          "fma_id": "FMA24475",
+          "label": "Left femur",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA24477_right_tibia",
+          "fma_id": "FMA24477",
+          "label": "Right tibia",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA24478_left_tibia",
+          "fma_id": "FMA24478",
+          "label": "Left tibia",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA24480_right_fibula",
+          "fma_id": "FMA24480",
+          "label": "Right fibula",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA24481_left_fibula",
+          "fma_id": "FMA24481",
+          "label": "Left fibula",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA24486_right_patella",
+          "fma_id": "FMA24486",
+          "label": "Right patella",
+          "polygons": 466
+        },
+        {
+          "mesh_name": "bone_FMA24487_left_patella",
+          "fma_id": "FMA24487",
+          "label": "Left patella",
+          "polygons": 468
+        },
+        {
+          "mesh_name": "bone_FMA52734_frontal_bone",
+          "fma_id": "FMA52734",
+          "label": "Frontal bone",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA52735_occipital_bone",
+          "fma_id": "FMA52735",
+          "label": "Occipital bone",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA52738_right_temporal_bone",
+          "fma_id": "FMA52738",
+          "label": "Right temporal bone",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA52739_left_temporal_bone",
+          "fma_id": "FMA52739",
+          "label": "Left temporal bone",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA52748_mandible",
+          "fma_id": "FMA52748",
+          "label": "Mandible",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA52788_right_parietal_bone",
+          "fma_id": "FMA52788",
+          "label": "Right parietal bone",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA52789_left_parietal_bone",
+          "fma_id": "FMA52789",
+          "label": "Left parietal bone",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA53649_right_maxilla",
+          "fma_id": "FMA53649",
+          "label": "Right maxilla",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA53650_left_maxilla",
+          "fma_id": "FMA53650",
+          "label": "Left maxilla",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA7487_body_of_sternum",
+          "fma_id": "FMA7487",
+          "label": "Body of sternum",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA7857_right_first_rib",
+          "fma_id": "FMA7857",
+          "label": "Right first rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA7882_right_second_rib",
+          "fma_id": "FMA7882",
+          "label": "Right second rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA7909_right_third_rib",
+          "fma_id": "FMA7909",
+          "label": "Right third rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA7957_right_fourth_rib",
+          "fma_id": "FMA7957",
+          "label": "Right fourth rib",
+          "polygons": 1154
+        },
+        {
+          "mesh_name": "bone_FMA7987_left_first_rib",
+          "fma_id": "FMA7987",
+          "label": "Left first rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA8012_left_second_rib",
+          "fma_id": "FMA8012",
+          "label": "Left second rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA8039_left_third_rib",
+          "fma_id": "FMA8039",
+          "label": "Left third rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA8066_right_fifth_rib",
+          "fma_id": "FMA8066",
+          "label": "Right fifth rib",
+          "polygons": 1248
+        },
+        {
+          "mesh_name": "bone_FMA8093_left_fifth_rib",
+          "fma_id": "FMA8093",
+          "label": "Left fifth rib",
+          "polygons": 1246
+        },
+        {
+          "mesh_name": "bone_FMA8148_left_fourth_rib",
+          "fma_id": "FMA8148",
+          "label": "Left fourth rib",
+          "polygons": 1136
+        },
+        {
+          "mesh_name": "bone_FMA8175_right_sixth_rib",
+          "fma_id": "FMA8175",
+          "label": "Right sixth rib",
+          "polygons": 1338
+        },
+        {
+          "mesh_name": "bone_FMA8202_left_sixth_rib",
+          "fma_id": "FMA8202",
+          "label": "Left sixth rib",
+          "polygons": 1332
+        },
+        {
+          "mesh_name": "bone_FMA8229_right_seventh_rib",
+          "fma_id": "FMA8229",
+          "label": "Right seventh rib",
+          "polygons": 1294
+        },
+        {
+          "mesh_name": "bone_FMA8256_left_seventh_rib",
+          "fma_id": "FMA8256",
+          "label": "Left seventh rib",
+          "polygons": 1320
+        },
+        {
+          "mesh_name": "bone_FMA8283_right_eighth_rib",
+          "fma_id": "FMA8283",
+          "label": "Right eighth rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA8310_left_eighth_rib",
+          "fma_id": "FMA8310",
+          "label": "Left eighth rib",
+          "polygons": 1114
+        },
+        {
+          "mesh_name": "bone_FMA8364_right_ninth_rib",
+          "fma_id": "FMA8364",
+          "label": "Right ninth rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA8391_left_ninth_rib",
+          "fma_id": "FMA8391",
+          "label": "Left ninth rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA8445_right_tenth_rib",
+          "fma_id": "FMA8445",
+          "label": "Right tenth rib",
+          "polygons": 1100
+        },
+        {
+          "mesh_name": "bone_FMA8472_left_tenth_rib",
+          "fma_id": "FMA8472",
+          "label": "Left tenth rib",
+          "polygons": 1100
+        }
+      ]
+    },
+    "muscular": {
+      "layer": "muscular",
+      "glb_path": "S:\\SympAkin\\frontend\\public\\assets\\anatomy\\layers\\muscular.glb",
+      "bytes": 6545380,
+      "part_count": 22,
+      "total_polygons": 83707,
+      "parts": [
+        {
+          "mesh_name": "muscle_FMA13336_right_external_oblique",
+          "fma_id": "FMA13336",
+          "label": "Right external oblique",
+          "polygons": 16441
+        },
+        {
+          "mesh_name": "muscle_FMA13337_left_external_oblique",
+          "fma_id": "FMA13337",
+          "label": "Left external oblique",
+          "polygons": 16358
+        },
+        {
+          "mesh_name": "muscle_FMA13358_right_latissimus_dorsi",
+          "fma_id": "FMA13358",
+          "label": "Right latissimus dorsi",
+          "polygons": 6833
+        },
+        {
+          "mesh_name": "muscle_FMA13359_left_latissimus_dorsi",
+          "fma_id": "FMA13359",
+          "label": "Left latissimus dorsi",
+          "polygons": 6814
+        },
+        {
+          "mesh_name": "muscle_FMA13377_right_rectus_abdominis",
+          "fma_id": "FMA13377",
+          "label": "Right rectus abdominis",
+          "polygons": 5733
+        },
+        {
+          "mesh_name": "muscle_FMA13378_left_rectus_abdominis",
+          "fma_id": "FMA13378",
+          "label": "Left rectus abdominis",
+          "polygons": 5662
+        },
+        {
+          "mesh_name": "muscle_FMA13408_right_sternocleidomastoid",
+          "fma_id": "FMA13408",
+          "label": "Right sternocleidomastoid",
+          "polygons": 1538
+        },
+        {
+          "mesh_name": "muscle_FMA13409_left_sternocleidomastoid",
+          "fma_id": "FMA13409",
+          "label": "Left sternocleidomastoid",
+          "polygons": 1508
+        },
+        {
+          "mesh_name": "muscle_FMA22328_right_gluteus_maximus",
+          "fma_id": "FMA22328",
+          "label": "Right gluteus maximus",
+          "polygons": 1400
+        },
+        {
+          "mesh_name": "muscle_FMA22329_left_gluteus_maximus",
+          "fma_id": "FMA22329",
+          "label": "Left gluteus maximus",
+          "polygons": 1400
+        },
+        {
+          "mesh_name": "muscle_FMA33586_descending_part_of_right_trapezius",
+          "fma_id": "FMA33586",
+          "label": "Descending part of right trapezius",
+          "polygons": 1400
+        },
+        {
+          "mesh_name": "muscle_FMA33587_descending_part_of_left_trapezius",
+          "fma_id": "FMA33587",
+          "label": "Descending part of left trapezius",
+          "polygons": 1400
+        },
+        {
+          "mesh_name": "muscle_FMA34682_acromial_part_of_right_deltoid",
+          "fma_id": "FMA34682",
+          "label": "Acromial part of right deltoid",
+          "polygons": 1399
+        },
+        {
+          "mesh_name": "muscle_FMA34683_acromial_part_of_left_deltoid",
+          "fma_id": "FMA34683",
+          "label": "Acromial part of left deltoid",
+          "polygons": 1400
+        },
+        {
+          "mesh_name": "muscle_FMA37684_short_head_of_right_biceps_brachii",
+          "fma_id": "FMA37684",
+          "label": "Short head of right biceps brachii",
+          "polygons": 1397
+        },
+        {
+          "mesh_name": "muscle_FMA37685_short_head_of_left_biceps_brachii",
+          "fma_id": "FMA37685",
+          "label": "Short head of left biceps brachii",
+          "polygons": 1400
+        },
+        {
+          "mesh_name": "muscle_FMA38928_right_rectus_femoris",
+          "fma_id": "FMA38928",
+          "label": "Right rectus femoris",
+          "polygons": 2485
+        },
+        {
+          "mesh_name": "muscle_FMA38929_left_rectus_femoris",
+          "fma_id": "FMA38929",
+          "label": "Left rectus femoris",
+          "polygons": 2459
+        },
+        {
+          "mesh_name": "muscle_FMA45957_medial_head_of_right_gastrocnemius",
+          "fma_id": "FMA45957",
+          "label": "Medial head of right gastrocnemius",
+          "polygons": 1937
+        },
+        {
+          "mesh_name": "muscle_FMA45958_medial_head_of_left_gastrocnemius",
+          "fma_id": "FMA45958",
+          "label": "Medial head of left gastrocnemius",
+          "polygons": 1945
+        },
+        {
+          "mesh_name": "muscle_FMA79979_sternocostal_part_of_right_pectoralis_major",
+          "fma_id": "FMA79979",
+          "label": "Sternocostal part of right pectoralis major",
+          "polygons": 1398
+        },
+        {
+          "mesh_name": "muscle_FMA79980_sternocostal_part_of_left_pectoralis_major",
+          "fma_id": "FMA79980",
+          "label": "Sternocostal part of left pectoralis major",
+          "polygons": 1400
+        }
+      ]
+    },
+    "organs": {
+      "layer": "organs",
+      "glb_path": "S:\\SympAkin\\frontend\\public\\assets\\anatomy\\layers\\organs.glb",
+      "bytes": 2340468,
+      "part_count": 15,
+      "total_polygons": 29844,
+      "parts": [
+        {
+          "mesh_name": "organ_FMA15900_urinary_bladder",
+          "fma_id": "FMA15900",
+          "label": "Urinary bladder",
+          "polygons": 1404
+        },
+        {
+          "mesh_name": "organ_FMA7131_esophagus",
+          "fma_id": "FMA7131",
+          "label": "Esophagus",
+          "polygons": 924
+        },
+        {
+          "mesh_name": "organ_FMA7148_stomach",
+          "fma_id": "FMA7148",
+          "label": "Stomach",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7196_spleen",
+          "fma_id": "FMA7196",
+          "label": "Spleen",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7197_liver",
+          "fma_id": "FMA7197",
+          "label": "Liver",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7202_gallbladder",
+          "fma_id": "FMA7202",
+          "label": "Gallbladder",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7204_right_kidney",
+          "fma_id": "FMA7204",
+          "label": "Right kidney",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7205_left_kidney",
+          "fma_id": "FMA7205",
+          "label": "Left kidney",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7274_wall_of_heart",
+          "fma_id": "FMA7274",
+          "label": "Wall of heart",
+          "polygons": 7954
+        },
+        {
+          "mesh_name": "organ_FMA7333_upper_lobe_of_right_lung",
+          "fma_id": "FMA7333",
+          "label": "Upper lobe of right lung",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7337_lower_lobe_of_right_lung",
+          "fma_id": "FMA7337",
+          "label": "Lower lobe of right lung",
+          "polygons": 1965
+        },
+        {
+          "mesh_name": "organ_FMA7370_upper_lobe_of_left_lung",
+          "fma_id": "FMA7370",
+          "label": "Upper lobe of left lung",
+          "polygons": 1597
+        },
+        {
+          "mesh_name": "organ_FMA7371_lower_lobe_of_left_lung",
+          "fma_id": "FMA7371",
+          "label": "Lower lobe of left lung",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7383_middle_lobe_of_right_lung",
+          "fma_id": "FMA7383",
+          "label": "Middle lobe of right lung",
+          "polygons": 1600
+        },
+        {
+          "mesh_name": "organ_FMA7394_trachea",
+          "fma_id": "FMA7394",
+          "label": "Trachea",
+          "polygons": 1600
+        }
+      ]
+    }
+  },
+  "coordinate_conventions": {
+    "threejs_glTF_up": "+Y",
+    "threejs_glTF_anterior": "+Z (derived from Blender -Y)",
+    "anatomical_left": "+X",
+    "anatomical_right": "-X",
+    "viewer_front_screen_left": "Patient anatomical Right (-X)",
+    "viewer_front_screen_right": "Patient anatomical Left (+X)"
+  }
+}

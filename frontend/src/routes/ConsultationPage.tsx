@@ -1,9 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Activity, MicOff, Pause, Play, RefreshCw, Send, Square, UserCheck, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { SafetyAlertBanner } from "@/components/SafetyAlertBanner";
 import { ConsultationCanvas } from "@/three/scenes/ConsultationCanvas";
+import { BodyMapCanvas } from "@/three/scenes/BodyMapCanvas";
+import { SymptomLocalizationPanel } from "@/features/anatomy/SymptomLocalizationPanel";
+import { fetchCanonicalRegionsCatalog } from "@/features/anatomy/regionRegistry";
+import { useAnatomyStore } from "@/stores/anatomyStore";
 import { SessionProgressStepper } from "@/features/consultation/SessionProgressStepper";
 import { PendingProposalsPanel } from "@/features/evidence/PendingProposalsPanel";
 import { ClarificationPanel } from "@/features/evidence/ClarificationPanel";
@@ -29,12 +33,32 @@ export const ConsultationPage: React.FC = () => {
     startConsultation,
     sendMessage,
     confirmProposalsViaBackend,
+    submitAnatomyObservations,
     syncSessionState,
     pauseSession,
     resumeSession,
     finishSession,
     deleteAndExit,
   } = useConsultationController();
+
+  const [showInlineBodyMap, setShowInlineBodyMap] = useState(false);
+  const anatomyCatalog = useAnatomyStore((s) => s.catalog);
+  const setAnatomyCatalog = useAnatomyStore((s) => s.setCatalog);
+  const activeRegionId = useAnatomyStore((s) => s.activeRegionId);
+  const selectedRegionIds = useAnatomyStore((s) => s.selectedRegionIds);
+  const selectedStructureId = useAnatomyStore((s) => s.selectedStructureId);
+  const symptomType = useAnatomyStore((s) => s.symptomType);
+  const presenceStatus = useAnatomyStore((s) => s.presenceStatus);
+  const severity = useAnatomyStore((s) => s.severity);
+  const duration = useAnatomyStore((s) => s.duration);
+  const onset = useAnatomyStore((s) => s.onset);
+  const radiationRegionId = useAnatomyStore((s) => s.radiationRegionId);
+
+  useEffect(() => {
+    if (showInlineBodyMap && !anatomyCatalog) {
+      void fetchCanonicalRegionsCatalog().then(setAnatomyCatalog).catch(() => {});
+    }
+  }, [showInlineBodyMap, anatomyCatalog, setAnatomyCatalog]);
 
   const doctorAnimState = useDoctorAnimationStore((s) => s.animationState);
   const dispatchDoctor = useDoctorAnimationStore((s) => s.dispatchEvent);
@@ -253,12 +277,25 @@ export const ConsultationPage: React.FC = () => {
                   >
                     <MicOff className="h-3.5 w-3.5" /> Voice (V7.0)
                   </button>
-                  <a
-                    href="/body-map"
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#4D6879] hover:bg-[#F5FAFE]"
+                  <button
+                    type="button"
+                    data-testid="toggle-inline-bodymap-btn"
+                    onClick={() => setShowInlineBodyMap((v) => !v)}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium ${
+                      showInlineBodyMap
+                        ? "border-[#2384B8] bg-[#E8F4FC] text-[#173C55]"
+                        : "border-[#D9E7EF] bg-white text-[#4D6879] hover:bg-[#F5FAFE]"
+                    }`}
                   >
-                    <UserCheck className="h-3.5 w-3.5" /> Body Map (V6.0-B)
-                  </a>
+                    <UserCheck className="h-3.5 w-3.5" /> {showInlineBodyMap ? "Hide Inline Body Map" : "Inline Body Map"}
+                  </button>
+                  <Link
+                    to="/body-map"
+                    data-testid="open-full-bodymap-link"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#2384B8] hover:bg-[#F5FAFE]"
+                  >
+                    <UserCheck className="h-3.5 w-3.5" /> Full 3D Anatomy
+                  </Link>
                   <button
                     type="button"
                     onClick={() => setInputText("")}
@@ -282,6 +319,38 @@ export const ConsultationPage: React.FC = () => {
                 </div>
               </div>
             </form>
+
+            {showInlineBodyMap && (
+              <div
+                data-testid="inline-consultation-bodymap"
+                className="grid grid-cols-1 gap-3 md:grid-cols-2 rounded-2xl border border-[#BFE0F3] bg-[#F9FCFF] p-3"
+              >
+                <BodyMapCanvas compact />
+                <SymptomLocalizationPanel
+                  sessionActive={Boolean(sessionId && sessionToken)}
+                  busy={requestPending}
+                  onSubmitObservation={async () => {
+                    const targets = selectedRegionIds.length
+                      ? selectedRegionIds
+                      : activeRegionId
+                        ? [activeRegionId]
+                        : [];
+                    if (!targets.length) return;
+                    await submitAnatomyObservations({
+                      regionIds: targets,
+                      symptomType,
+                      presenceStatus,
+                      severity,
+                      duration,
+                      onset,
+                      radiationRegionId,
+                      layer: "surface",
+                      selectedStructureId,
+                    });
+                  }}
+                />
+              </div>
+            )}
           </div>
 
           {/* Right Structured Consultation Panel (~360-400px desktop) */}

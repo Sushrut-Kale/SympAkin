@@ -993,6 +993,8 @@ class AssessmentService:
         updated_proposals: list[dict[str, Any]] | None = None,
         audit_entries: list[dict[str, Any]] | None = None,
         safety_observed_extra: dict[str, dict[str, Any]] | None = None,
+        obs_meta_by_eid: dict[str, dict[str, Any]] | None = None,
+        updated_spatial_obs: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Validate ALL observations upfront & commit entire state update in ONE atomic SQLite write."""
         cur_state = AssessmentState(sess["state"])
@@ -1005,10 +1007,17 @@ class AssessmentService:
 
         self._assert_transition(cur_state, AssessmentState.PROCESSING_ANSWER)
         for eid, pst, val, _ in updates:
-            observed[eid] = {"presence_status": pst, "value": val}
+            entry_obj: dict[str, Any] = {"presence_status": pst, "value": val}
+            if obs_meta_by_eid and eid in obs_meta_by_eid:
+                for mk, mv in obs_meta_by_eid[eid].items():
+                    if mv is not None and mk not in ("presence_status", "value"):
+                        entry_obj[mk] = mv
+            observed[eid] = entry_obj
 
         if updated_proposals is not None:
             payload["pending_proposals"] = updated_proposals
+        if updated_spatial_obs is not None:
+            payload["spatial_observations"] = updated_spatial_obs
         if audit_entries:
             alog = list(payload.get("proposal_audit_log") or [])
             alog.extend(audit_entries)
@@ -1521,6 +1530,53 @@ class AssessmentService:
         active_props = [p for p in props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
         pending_q = payload.get("pending_question")
         inc_q = 1 if (pending_q and any(e == pending_q["evidence_id"] for e, _, _, _ in updates)) else 0
+
+        # Preserve clinical/spatial metadata on newly confirmed observations and sync spatial_observations statuses
+        obs_meta_by_eid: dict[str, dict[str, Any]] = {}
+        prop_status_by_id = {p["proposal_id"]: p.get("status") for p in props}
+        for p in props:
+            if p.get("status") == "CONFIRMED":
+                eid_p = str(p["evidence_id"]).strip()
+                if any(u[0] == eid_p for u in updates):
+                    attrs = p.get("clinical_attributes") if isinstance(p.get("clinical_attributes"), dict) else {}
+                    prov = p.get("provenance") if isinstance(p.get("provenance"), dict) else {}
+                    is_bm = prov.get("source_dataset") == "body_map_spatial" or bool(attrs.get("spatial_observation_id"))
+                    obs_meta_by_eid[eid_p] = {
+                        "provenance": "body_map" if is_bm else str(prov.get("source_dataset") or "confirmed_proposal"),
+                        "anatomical_location": attrs.get("anatomical_location"),
+                        "laterality": attrs.get("laterality"),
+                        "severity": attrs.get("severity"),
+                        "duration": attrs.get("duration"),
+                        "onset": attrs.get("onset"),
+                        "frequency": attrs.get("frequency"),
+                        "region_id": attrs.get("region_id"),
+                        "spatial_observation_id": attrs.get("spatial_observation_id"),
+                        "canonical_symptom_id": p.get("canonical_concept_id"),
+                        "source_text": (p.get("original_span") or {}).get("text"),
+                        "mapping_reliability": float(p.get("mapping_confidence", 1.0)),
+                    }
+
+        spatial_obs = json.loads(json.dumps(payload.get("spatial_observations") or []))
+        for so in spatial_obs:
+            if so.get("confirmation_status") == "UNSUPPORTED":
+                continue
+            pids = list(so.get("proposal_ids") or [])
+            if not pids:
+                continue
+            sts = [prop_status_by_id.get(pid, "") for pid in pids]
+            if sts and all(s == "CONFIRMED" for s in sts):
+                so["confirmation_status"] = "CONFIRMED"
+                so["updated_at"] = now_iso
+            elif sts and all(s == "REJECTED" for s in sts):
+                so["confirmation_status"] = "REJECTED"
+                so["updated_at"] = now_iso
+            elif any(s in ("SUPERSEDED", "SUPERSEDED_BY_CORRECTION") for s in sts) and not any(s in ("AWAITING_CONFIRMATION", "PROPOSED") for s in sts):
+                if any(s == "CONFIRMED" for s in sts):
+                    so["confirmation_status"] = "CONFIRMED"
+                else:
+                    so["confirmation_status"] = "SUPERSEDED"
+                so["updated_at"] = now_iso
+
         return self._apply_atomic_nl_updates(
             session_id=session_id,
             sess=sess,
@@ -1534,6 +1590,8 @@ class AssessmentService:
             idempotency_key=idempotency_key,
             updated_proposals=props,
             audit_entries=audit_entries,
+            obs_meta_by_eid=obs_meta_by_eid,
+            updated_spatial_obs=spatial_obs,
             extra_response={
                 "confirmed_items_count": len(updates),
                 "rejected_items_count": rejected_count,
@@ -1541,8 +1599,261 @@ class AssessmentService:
                 "correction_confirmation_required": bool(new_staged_corrections),
                 "staged_correction_proposals": new_staged_corrections,
                 "pending_proposals": active_props,
+                "spatial_observations": spatial_obs,
             },
         )
+
+    # --- V6.0-B Interactive 3D Anatomy & Spatial Localization Methods ---
+
+    def get_anatomy_regions(self) -> dict[str, Any]:
+        from backend.app.anatomy.registry import ANATOMY_LAYERS, SUPPORTED_SYMPTOM_TYPES, build_region_registry
+        reg = build_region_registry()
+        items = [spec.to_dict() for spec in reg.values()]
+        sup_n = sum(1 for r in items if r["backend_mapping_status"] == "SUPPORTED")
+        part_n = sum(1 for r in items if r["backend_mapping_status"] == "PARTIAL_BROADER")
+        unsup_n = sum(1 for r in items if r["backend_mapping_status"] == "UNSUPPORTED")
+        return {
+            "region_count": len(items),
+            "supported_count": sup_n,
+            "partial_count": part_n,
+            "unsupported_count": unsup_n,
+            "supported_symptom_types": list(SUPPORTED_SYMPTOM_TYPES),
+            "layers": ANATOMY_LAYERS,
+            "regions": items,
+            "ontology_provenance": "UBERON (nlp/data/terminology/anatomy_lexicon.parquet) + FMA (BodyParts3D) + DDXPlus E_*/V_*",
+        }
+
+    def observe_anatomy(
+        self,
+        session_id: str,
+        session_token: str,
+        req_data: dict[str, Any],
+    ) -> dict[str, Any]:
+        from datetime import datetime, timedelta, timezone
+        from backend.app.anatomy.mapper import resolve_spatial_observation
+
+        sess = self.sessions.get_session(session_id, session_token)
+        hash_body = {k: v for k, v in req_data.items() if k not in ("expected_revision", "idempotency_key")}
+        req_hash = hashlib.sha256(json.dumps(hash_body, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+        idk = req_data.get("idempotency_key")
+        if idk:
+            cached = self.sessions.check_idempotency(session_id, idk, request_hash=req_hash)
+            if cached is not None:
+                cached["idempotent_replay"] = True
+                return cached
+
+        cur_state = AssessmentState(sess["state"])
+        if cur_state in TERMINAL_STATES:
+            raise InvalidStateTransitionError(cur_state.value, AssessmentState.PROCESSING_ANSWER.value)
+        exp_rev = req_data.get("expected_revision")
+        if exp_rev is not None and exp_rev != sess["revision"]:
+            from backend.app.core.exceptions import OptimisticConcurrencyError
+            raise OptimisticConcurrencyError(exp_rev)
+
+        payload = json.loads(json.dumps(sess["payload"]))
+        observed = payload.get("observed_answers") or {}
+        existing_props = list(payload.get("pending_proposals") or [])
+        self._expire_stale_proposals(existing_props)
+        spatial_obs_list = list(payload.get("spatial_observations") or [])
+
+        res = resolve_spatial_observation(
+            region_id=str(req_data["region_id"]),
+            symptom_type=str(req_data["symptom_type"]),
+            presence_status=str(req_data.get("presence_status") or "PRESENT"),
+            requested_laterality=req_data.get("laterality"),
+            requested_orientation=req_data.get("surface_orientation"),
+            severity=req_data.get("severity"),
+            duration=req_data.get("duration"),
+            onset=req_data.get("onset"),
+            radiation_region_id=req_data.get("radiation_region_id"),
+            selected_structure_id=req_data.get("selected_structure_id"),
+            layer=str(req_data.get("layer") or "surface"),
+            observed_answers=observed,
+            existing_spatial_obs=spatial_obs_list,
+            evidence_questions=self.evidence_questions,
+        )
+
+        now_dt = datetime.now(timezone.utc)
+        now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        exp_iso = (now_dt + timedelta(seconds=900)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        next_rev = sess["revision"] + 1
+        so_id = f"anat_r{next_rev}_{res.region.region_id}_{secrets.token_hex(4)}"
+
+        new_proposals: list[dict[str, Any]] = []
+        new_eids: set[str] = set()
+        for idx_c, cand in enumerate(res.candidates, 1):
+            self._validate_ddxplus_observation(cand.evidence_id, cand.presence_status, cand.value)
+            new_eids.add(cand.evidence_id)
+            pid = f"prop_r{next_rev}_{cand.evidence_id}_anat{idx_c}_{secrets.token_hex(5)}"
+            prop = self._finalize_server_proposal({
+                "proposal_id": pid,
+                "session_id": session_id,
+                "assessment_id": session_id,
+                "conversation_id": session_id if payload.get("conversation") else None,
+                "session_revision": next_rev,
+                "proposal_version": "6.0-b",
+                "canonical_concept_id": cand.canonical_concept_id,
+                "evidence_id": cand.evidence_id,
+                "original_span": {"text": cand.trigger_text, "start": 0, "end": len(cand.trigger_text)},
+                "source_observation_ref": {"spatial_observation_id": so_id, "region_id": res.region.region_id, "layer": req_data.get("layer", "surface")},
+                "proposed_assertion": cand.presence_status,
+                "proposed_value": cand.value,
+                "clinical_attributes": {
+                    "temporality": "CURRENT",
+                    "experiencer": "PATIENT",
+                    "region_id": res.region.region_id,
+                    "anatomical_location": res.region.display_name,
+                    "laterality": res.resolved_laterality,
+                    "surface_orientation": res.resolved_orientation,
+                    "severity": str(req_data["severity"]) if req_data.get("severity") is not None else None,
+                    "duration": req_data.get("duration"),
+                    "onset": req_data.get("onset"),
+                    "frequency": req_data.get("frequency"),
+                    "spatial_observation_id": so_id,
+                },
+                "confidence": {"overall": cand.mapping_confidence, "evidence_mapping": cand.mapping_confidence},
+                "mapping_confidence": cand.mapping_confidence,
+                "model_version": {"anatomy_registry": "v6.0-b", "ontology": "UBERON+FMA"},
+                "provenance": {
+                    "source_dataset": "body_map_spatial",
+                    "extraction_method": "interactive_3d_body_map",
+                    "region_id": res.region.region_id,
+                    "ontology_concept_id": res.region.ontology_concept_id,
+                    "mapping_type": cand.mapping_type,
+                    "license_tier": payload.get("license_profile", "unrestricted"),
+                },
+                "ambiguity_status": "CONFLICT_CHECK" if res.contradiction_warning else "NONE",
+                "validation_status": "VALIDATED_PENDING_CONFIRMATION",
+                "status": "AWAITING_CONFIRMATION",
+                "is_correction_proposal": False,
+                "created_at": now_iso,
+                "expires_at": exp_iso,
+            })
+            new_proposals.append(prop)
+
+        # Supersede matching prior unconfirmed proposals targeting the same evidence_id
+        if new_eids:
+            for ep in existing_props:
+                if ep.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED") and ep.get("evidence_id") in new_eids:
+                    ep["status"] = "SUPERSEDED"
+                    so_ref = (ep.get("clinical_attributes") or {}).get("spatial_observation_id")
+                    if so_ref:
+                        for old_so in spatial_obs_list:
+                            if old_so.get("spatial_observation_id") == so_ref and old_so.get("confirmation_status") == "PENDING_CONFIRMATION":
+                                old_so["confirmation_status"] = "SUPERSEDED"
+                                old_so["updated_at"] = now_iso
+
+        existing_props.extend(new_proposals)
+        active_props = [p for p in existing_props if p.get("status") in ("AWAITING_CONFIRMATION", "PROPOSED")]
+
+        conf_status = "UNSUPPORTED" if res.mapping_status == "UNSUPPORTED" else ("CONFIRMED" if res.duplicate_suppressed else "PENDING_CONFIRMATION")
+        so_record = {
+            "spatial_observation_id": so_id,
+            "region_id": res.region.region_id,
+            "display_name": res.region.display_name,
+            "anatomical_system": res.region.anatomical_system,
+            "layer": str(req_data.get("layer") or "surface"),
+            "selected_structure_id": req_data.get("selected_structure_id"),
+            "laterality": res.resolved_laterality,
+            "surface_orientation": res.resolved_orientation,
+            "symptom_type": str(req_data["symptom_type"]),
+            "presence_status": str(req_data.get("presence_status") or "PRESENT"),
+            "severity": req_data.get("severity"),
+            "duration": req_data.get("duration"),
+            "onset": req_data.get("onset"),
+            "frequency": req_data.get("frequency"),
+            "radiation_region_id": req_data.get("radiation_region_id"),
+            "ontology_source": res.region.ontology_source,
+            "ontology_concept_id": res.region.ontology_concept_id,
+            "ontology_label": res.region.ontology_label,
+            "mapping_type": res.region.mapping_type,
+            "mapping_status": res.mapping_status,
+            "confirmation_status": conf_status,
+            "mapped_evidence_ids": [c.evidence_id for c in res.candidates],
+            "mapped_location_token": res.location_token,
+            "contradiction_warning": res.contradiction_warning,
+            "duplicate_suppressed": res.duplicate_suppressed,
+            "unsupported_reason": res.unsupported_reason,
+            "proposal_ids": [p["proposal_id"] for p in new_proposals],
+            "created_at": now_iso,
+            "updated_at": now_iso,
+        }
+        spatial_obs_list.append(so_record)
+
+        # Keep conversation metadata synchronized if session uses ConversationEngine
+        if isinstance(payload.get("conversation"), dict):
+            conv_m = payload["conversation"]
+            if new_proposals:
+                conv_m["dialogue_state"] = "AWAITING_EVIDENCE_CONFIRMATION"
+            if res.mapping_status == "UNSUPPORTED":
+                uns_list = list(conv_m.get("unsupported_concepts") or [])
+                uns_list.append({"term": res.region.display_name, "region_id": res.region.region_id, "symptom_type": req_data["symptom_type"], "timestamp": now_iso})
+                conv_m["unsupported_concepts"] = uns_list
+
+        # Evaluate safety screen cleanly (with safety cues + proposed evidence) without mutating observed_answers
+        safety_observed = dict(observed)
+        for c in res.candidates:
+            safety_observed[c.evidence_id] = {"presence_status": c.presence_status, "value": c.value}
+        free_texts_safety = list(payload.get("free_texts") or []) + list(res.safety_text_cues)
+        lp = np.asarray(payload["log_posterior"], dtype=np.float64)
+        probs = apply_temperature_scaling_log_probs(lp, self.temperature)
+        entropy_bits = shannon_entropy_bits(probs)
+        try:
+            safety_res = self.safety.screen(
+                free_text_inputs=free_texts_safety,
+                observed_answers=safety_observed,
+                posterior_probs=probs,
+                mapped_initial_confidence=1.0,
+                min_likelihood_ratio_support=float(np.max(lp)),
+            )
+        except SafetySubsystemError as exc:
+            raise SafetySubsystemUnavailableError(str(exc)) from exc
+
+        payload["pending_proposals"] = existing_props
+        payload["spatial_observations"] = spatial_obs_list
+        existing_clars = list(payload.get("pending_clarifications") or []) + list(res.clarifications)
+        payload["pending_clarifications"] = existing_clars
+        payload["safety_screen"] = asdict(safety_res)
+
+        if safety_res.escalation_required:
+            doctor_cue = "Urgent symptom pattern detected on Body Map localization — safety escalation active. Please confirm or review emergency guidance."
+        elif res.mapping_status == "UNSUPPORTED":
+            doctor_cue = f"Noted '{res.region.display_name}' ({req_data['symptom_type']}). Preserved as a spatial clinical note without unsupported diagnostic mapping."
+        elif res.duplicate_suppressed:
+            doctor_cue = f"'{res.region.display_name}' ({req_data['symptom_type']}) matches an already-confirmed observation."
+        else:
+            doctor_cue = f"Localized {str(req_data['symptom_type']).replace('_', ' ')} at {res.region.display_name} ({res.resolved_laterality.lower()}). Please review and confirm this proposed finding."
+
+        resp_payload = {
+            "session_id": session_id,
+            "state": cur_state.value,
+            "revision": next_rev,
+            "shannon_entropy_bits": round(entropy_bits, 4),
+            "safety_screen": asdict(safety_res),
+            "spatial_observation": so_record,
+            "pending_proposals": active_props,
+            "proposed_evidence": new_proposals,
+            "spatial_observations": spatial_obs_list,
+            "unsupported_observations": [s for s in spatial_obs_list if s.get("confirmation_status") == "UNSUPPORTED"],
+            "clarification_requests": existing_clars,
+            "requires_confirmation": bool(active_props),
+            "confirmation_policy": "POLICY_C_CONFIRMATION_FIRST",
+            "duplicate_suppressed": res.duplicate_suppressed,
+            "doctor_cue": doctor_cue,
+            "research_disclaimer": RESEARCH_DISCLAIMER,
+            "idempotent_replay": False,
+        }
+        upd = self.sessions.atomic_update(
+            session_id=session_id,
+            expected_revision=sess["revision"],
+            new_state=cur_state.value,
+            new_payload=payload,
+            idempotency_key=idk,
+            idempotent_response=resp_payload,
+            request_hash=req_hash,
+        )
+        resp_payload["revision"] = upd["revision"]
+        return resp_payload
 
     # --- V5.0-D Multi-Engine Orchestration & Research Endpoints ---
 
