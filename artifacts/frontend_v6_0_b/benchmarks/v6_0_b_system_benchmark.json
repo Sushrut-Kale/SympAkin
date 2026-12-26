@@ -1,8 +1,8 @@
 {
-  "measured_utc": "2026-12-26T15:55:17.687732+00:00",
-  "cold_usable_ms": 84442.42,
-  "backend_tree_rss_mb": 1525.71,
-  "preview_server_rss_mb": 166.29,
+  "measured_utc": "2026-12-26T15:57:26.297218+00:00",
+  "cold_usable_ms": 24217.2,
+  "backend_tree_rss_mb": 1525.43,
+  "preview_server_rss_mb": 163.7,
   "gpu_hardware": {
     "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
     "vram_used_mb": 1226.0,

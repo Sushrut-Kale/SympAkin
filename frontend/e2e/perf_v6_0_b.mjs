@@ -17,6 +17,8 @@ async function measureMode(modeName, launchArgs) {
   const browser = await chromium.launch({ headless: true, args: launchArgs });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
+  page.on("pageerror", (e) => console.error("PAGEERROR:", e.message));
+  page.on("console", (m) => { if (m.type() === "error") console.error("CONSOLE_ERR:", m.text()); });
 
   await page.route("**/*", (route) => {
     const u = route.request().url();
@@ -93,7 +95,14 @@ async function measureMode(modeName, launchArgs) {
     // Open standalone Body Map page via link & wait for loaded GLB surface mesh (triangles > 1000)
     await page.evaluate(() => { window.__SYMPAKIN_ANATOMY_PERF__ = null; });
     await page.getByTestId("open-full-bodymap-link").click();
-    await page.waitForFunction(() => Boolean(window.__SYMPAKIN_ANATOMY_PERF__ && window.__SYMPAKIN_ANATOMY_PERF__.triangles > 1000), null, { timeout: 25_000 });
+    await page.waitForURL(/\/body-map/);
+    try {
+      await page.waitForFunction(() => Boolean(window.__SYMPAKIN_ANATOMY_PERF__ && window.__SYMPAKIN_ANATOMY_PERF__.triangles > 1000), null, { timeout: 15_000 });
+    } catch (e) {
+      const dbg = await page.evaluate(() => ({ url: window.location.href, perf: window.__SYMPAKIN_ANATOMY_PERF__, htmlLen: document.body.innerText.slice(0, 300) }));
+      console.error("DEBUG_TIMEOUT:", JSON.stringify(dbg));
+      throw e;
+    }
     await page.waitForTimeout(1200);
     const anatomySurface = await page.evaluate(() => window.__SYMPAKIN_ANATOMY_PERF__);
 
