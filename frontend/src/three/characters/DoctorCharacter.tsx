@@ -80,7 +80,6 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
   const nextBlinkAtRef = useRef(3.1);
   const headBoneRef = useRef<THREE.Bone | null>(null);
   const baseHeadQuatRef = useRef<THREE.Quaternion>(new THREE.Quaternion());
-  const gazeOffsetRef = useRef<{ pitch: number; yaw: number }>({ pitch: 0, yaw: 0 });
   const morphMeshesRef = useRef<THREE.Mesh[]>([]);
   const frameAccumRef = useRef(0);
 

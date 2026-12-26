@@ -102,7 +102,7 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     });
     // Wait until full 3D doctor mesh renders cleanly (>15,000 tris)
     await page.waitForFunction(
-      () => Boolean((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles! > 15000),
+      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 15000,
       null,
       { timeout: 30_000 },
     );
@@ -216,7 +216,7 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     await page.getByTestId("toggle-inline-bodymap-btn").click();
     await expect(page.getByTestId("inline-consultation-bodymap")).toBeVisible({ timeout: 15_000 });
     await page.waitForFunction(
-      () => Boolean((window as unknown as { __SYMPAKIN_ANATOMY_PERF__?: { triangles?: number } }).__SYMPAKIN_ANATOMY_PERF__?.triangles! > 2000),
+      () => ((window as unknown as { __SYMPAKIN_ANATOMY_PERF__?: { triangles?: number } }).__SYMPAKIN_ANATOMY_PERF__?.triangles ?? 0) > 2000,
       null,
       { timeout: 25_000 },
     );
@@ -354,7 +354,7 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     await page.getByTestId("quality-btn-BALANCED").click();
     await page.getByRole("link", { name: /Consultation Room/i }).click();
     await page.waitForFunction(
-      () => Boolean((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles! > 15000),
+      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 15000,
       null,
       { timeout: 25_000 },
     );
