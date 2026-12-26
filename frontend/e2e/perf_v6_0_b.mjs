@@ -17,7 +17,7 @@ async function measureMode(modeName, launchArgs) {
   const browser = await chromium.launch({ headless: true, args: launchArgs });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  page.on("pageerror", (e) => console.error("PAGEERROR:", e.message));
+  page.on("pageerror", (e) => console.error("PAGEERROR:", e.stack || e.message));
   page.on("console", (m) => { if (m.type() === "error") console.error("CONSOLE_ERR:", m.text()); });
 
   await page.route("**/*", (route) => {
@@ -90,6 +90,7 @@ async function measureMode(modeName, launchArgs) {
     };
     if ((await inlineBtn.innerText()).includes("Hide Inline")) {
       await inlineBtn.click();
+      await page.waitForTimeout(300);
     }
 
     // Open standalone Body Map page via link & wait for loaded GLB surface mesh (triangles > 1000)
@@ -99,7 +100,11 @@ async function measureMode(modeName, launchArgs) {
     try {
       await page.waitForFunction(() => Boolean(window.__SYMPAKIN_ANATOMY_PERF__ && window.__SYMPAKIN_ANATOMY_PERF__.triangles > 1000), null, { timeout: 15_000 });
     } catch (e) {
-      const dbg = await page.evaluate(() => ({ url: window.location.href, perf: window.__SYMPAKIN_ANATOMY_PERF__, htmlLen: document.body.innerText.slice(0, 300) }));
+      const dbg = await page.evaluate(() => ({
+        url: window.location.href,
+        perf: window.__SYMPAKIN_ANATOMY_PERF__,
+        canvasDiv: document.querySelector('[data-testid="body-map-3d-canvas"]')?.innerHTML?.slice(0, 400),
+      }));
       console.error("DEBUG_TIMEOUT:", JSON.stringify(dbg));
       throw e;
     }

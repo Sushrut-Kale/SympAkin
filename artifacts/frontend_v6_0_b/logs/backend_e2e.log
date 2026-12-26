@@ -1,0 +1,17 @@
+INFO:     Started server process [21528]
+INFO:     Waiting for application startup.
+2026-12-26T21:34:14Z | INFO | sympakin.api | SympAkin V3+V4.1 backend initialized cleanly (dataset=V2_FROZEN_2026_12_24)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-26T21:34:15Z | INFO | sympakin.api | corr_id=4ac0b97bdda0b88c method=GET path=/health/ready status=200
+INFO:     127.0.0.1:63622 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-26T21:34:16Z | INFO | sympakin.api | corr_id=e37af9453c6f4ad0 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:63631 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-26T21:34:16Z | INFO | sympakin.api | corr_id=5da34722c59e4e52 method=POST path=/api/v1/conversation/start status=200
+INFO:     127.0.0.1:63632 - "POST /api/v1/conversation/start HTTP/1.1" 200 OK
+2026-12-26T21:34:16Z | INFO | sympakin.api | corr_id=498550b4ce064bff method=GET path=/api/v1/conversation/sess_-z3EBgEHqGyjUlHPUZcoZw/state status=200
+INFO:     127.0.0.1:63634 - "GET /api/v1/conversation/sess_-z3EBgEHqGyjUlHPUZcoZw/state HTTP/1.1" 200 OK
+2026-12-26T21:34:16Z | INFO | sympakin.api | corr_id=437cf2a3247d4522 method=GET path=/api/v1/assessment/sess_-z3EBgEHqGyjUlHPUZcoZw/evidence-ledger status=200
+INFO:     127.0.0.1:63633 - "GET /api/v1/assessment/sess_-z3EBgEHqGyjUlHPUZcoZw/evidence-ledger HTTP/1.1" 200 OK
+2026-12-26T21:34:19Z | INFO | sympakin.api | corr_id=a18300bdb1b94fd4 method=GET path=/api/v1/anatomy/regions status=200
+INFO:     127.0.0.1:63635 - "GET /api/v1/anatomy/regions HTTP/1.1" 200 OK

@@ -5,7 +5,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PatientAnatomyModel } from "@/three/characters/PatientAnatomyModel";
-import { ANATOMY_CAMERA_PRESETS } from "@/features/anatomy/regionRegistry";
+import { ANATOMY_CAMERA_PRESETS, formatReadableStructure } from "@/features/anatomy/regionRegistry";
 import { useAnatomyStore } from "@/stores/anatomyStore";
 import { usePreferencesStore } from "@/stores/preferencesStore";
 import { AdaptiveQualityGovernor, QUALITY_PRESETS } from "@/three/performance/PerformanceController";
@@ -135,9 +135,23 @@ const AnatomyLoadingFloor: React.FC = () => (
 export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, onWebGLUnavailable }) => {
   const qualityMode = usePreferencesStore((s) => s.qualityMode);
   const resolvedTier = usePreferencesStore((s) => s.resolvedQualityTier);
+  const hoveredRegionId = useAnatomyStore((s) => s.hoveredRegionId);
+  const regionsById = useAnatomyStore((s) => s.regionsById);
+  const selectedStructureId = useAnatomyStore((s) => s.selectedStructureId);
   const activeTier = qualityMode === "AUTO" ? resolvedTier : qualityMode;
   const governedQuality = useMemo(() => QUALITY_PRESETS[activeTier] ?? QUALITY_PRESETS.HIGH, [activeTier]);
   const [contextLost, setContextLost] = useState(false);
+
+  const hoverLabel = useMemo(() => {
+    if (hoveredRegionId && regionsById[hoveredRegionId]) {
+      const sp = regionsById[hoveredRegionId];
+      return `${sp.display_name} · ${sp.ontology_concept_id ?? ""}`;
+    }
+    if (hoveredRegionId) {
+      return hoveredRegionId.replace(/_/g, " ");
+    }
+    return null;
+  }, [hoveredRegionId, regionsById]);
 
   const governorRef = useRef<AdaptiveQualityGovernor | null>(null);
   useEffect(() => {
@@ -160,6 +174,20 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
         compact ? "h-[360px]" : "h-[560px]"
       }`}
     >
+      {(hoverLabel || selectedStructureId) && (
+        <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-col items-center gap-1">
+          {hoverLabel && (
+            <div className="whitespace-nowrap rounded-lg border border-[#BFE0F3] bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#173C55] shadow-md">
+              {hoverLabel}
+            </div>
+          )}
+          {selectedStructureId && (
+            <div className="whitespace-nowrap rounded-lg border border-[#2384B8] bg-[#E8F4FC]/95 px-2.5 py-0.5 text-[10px] font-semibold text-[#173C55] shadow">
+              Structure: {formatReadableStructure(selectedStructureId)}
+            </div>
+          )}
+        </div>
+      )}
       <ErrorBoundary
         onError={() => onWebGLUnavailable?.()}
         fallback={
@@ -169,6 +197,7 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
           </div>
         }
       >
+        <div className="h-full w-full">
         <Canvas
           shadows={governedQuality.shadows}
           dpr={governedQuality.dpr}
@@ -215,6 +244,7 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
           <CameraRigController />
           <AnatomyTelemetryProbe tier={activeTier} />
         </Canvas>
+        </div>
       </ErrorBoundary>
     </div>
   );

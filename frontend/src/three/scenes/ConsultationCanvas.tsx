@@ -224,6 +224,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
             </div>
           }
         >
+          <div className="h-full w-full">
           <Canvas
             shadows={qualityPreset.shadows}
             dpr={qualityPreset.dpr}
@@ -258,6 +259,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
             <ConsultationCameraRig />
             <TelemetryProbe onTelemetry={setPerf} />
           </Canvas>
+          </div>
         </ErrorBoundary>
       )}
 

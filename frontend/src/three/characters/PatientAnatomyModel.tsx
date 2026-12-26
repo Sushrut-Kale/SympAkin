@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useRef } from "react";
-import { Html, useGLTF } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
 import { ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 import {
   ANATOMY_LAYER_GLBS,
   PATIENT_SURFACE_GLB_BY_LOD,
-  formatReadableStructure,
   inferRegionFromFmaStructure,
   meshNameToRegionId,
 } from "@/features/anatomy/regionRegistry";
@@ -98,7 +97,6 @@ export const PatientAnatomyModel: React.FC<PatientAnatomyModelProps> = ({ qualit
   const activeRegionId = useAnatomyStore((s) => s.activeRegionId);
   const selectedRegionIds = useAnatomyStore((s) => s.selectedRegionIds);
   const selectedStructureId = useAnatomyStore((s) => s.selectedStructureId);
-  const regionsById = useAnatomyStore((s) => s.regionsById);
   const spatialObservations = useAnatomyStore((s) => s.spatialObservations);
   const setHoveredRegion = useAnatomyStore((s) => s.setHoveredRegion);
   const selectRegion = useAnatomyStore((s) => s.selectRegion);
@@ -195,17 +193,6 @@ export const PatientAnatomyModel: React.FC<PatientAnatomyModelProps> = ({ qualit
     });
   }, [surfaceScene, hoveredRegionId, activeRegionId, selectedRegionIds, statusByRegion, surfaceOpacity]);
 
-  const hoverLabel = useMemo(() => {
-    if (hoveredRegionId && regionsById[hoveredRegionId]) {
-      const sp = regionsById[hoveredRegionId];
-      return `${sp.display_name} · ${sp.ontology_concept_id ?? ""}`;
-    }
-    if (hoveredRegionId) {
-      return hoveredRegionId.replace(/_/g, " ");
-    }
-    return null;
-  }, [hoveredRegionId, regionsById]);
-
   const handleSurfacePointerOver = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
     const rid = meshNameToRegionId(e.object?.name || "");
@@ -268,22 +255,6 @@ export const PatientAnatomyModel: React.FC<PatientAnatomyModelProps> = ({ qualit
           selectedStructureId={selectedStructureId}
           onSelectInternalStructure={(meshName, rid) => selectRegion(rid, false, meshName)}
         />
-      )}
-
-      {/* Clear left/right anatomical markers + active region floating callout */}
-      {hoverLabel && (
-        <Html position={[0, 1.82, 0]} center style={{ pointerEvents: "none" }}>
-          <div className="whitespace-nowrap rounded-lg border border-[#BFE0F3] bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#173C55] shadow-md">
-            {hoverLabel}
-          </div>
-        </Html>
-      )}
-      {selectedStructureId && (
-        <Html position={[0, 1.73, 0]} center style={{ pointerEvents: "none" }}>
-          <div className="whitespace-nowrap rounded-lg border border-[#2384B8] bg-[#E8F4FC] px-2.5 py-0.5 text-[10px] font-semibold text-[#173C55] shadow">
-            Structure: {formatReadableStructure(selectedStructureId)}
-          </div>
-        </Html>
       )}
     </group>
   );
