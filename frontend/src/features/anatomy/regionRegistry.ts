@@ -11,11 +11,11 @@ export interface CameraPresetConfig {
 
 /** Canonical Three.js glTF patient coordinates (+Y Up, +Z Anterior, +X Anatomical Left). */
 export const ANATOMY_CAMERA_PRESETS: Record<Exclude<CameraPresetKey, "FOCUS">, CameraPresetConfig> = {
-  FRONT: { label: "Front (Anterior)", position: [0.0, 1.02, 2.35], target: [0.0, 0.92, 0.0] },
-  BACK: { label: "Back (Posterior)", position: [0.0, 1.02, -2.35], target: [0.0, 0.92, 0.0] },
-  LEFT: { label: "Patient Left", position: [2.25, 1.02, 0.15], target: [0.0, 0.92, 0.0] },
-  RIGHT: { label: "Patient Right", position: [-2.25, 1.02, 0.15], target: [0.0, 0.92, 0.0] },
-  RESET: { label: "Reset View", position: [0.18, 1.06, 2.35], target: [0.0, 0.92, 0.0] },
+  FRONT: { label: "Front (Anterior)", position: [0.0, 0.90, 2.78], target: [0.0, 0.85, 0.0] },
+  BACK: { label: "Back (Posterior)", position: [0.0, 0.90, -2.78], target: [0.0, 0.85, 0.0] },
+  LEFT: { label: "Patient Left", position: [2.70, 0.90, 0.15], target: [0.0, 0.85, 0.0] },
+  RIGHT: { label: "Patient Right", position: [-2.70, 0.90, 0.15], target: [0.0, 0.85, 0.0] },
+  RESET: { label: "Reset View", position: [0.22, 0.92, 2.78], target: [0.0, 0.85, 0.0] },
 };
 
 export const PATIENT_SURFACE_GLB_BY_LOD: Record<0 | 1 | 2, string> = {

@@ -1,0 +1,197 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "S:\\SympAkin\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/body_map.spec.ts",
+      "--reporter=json"
+    ],
+    "configFile": "S:\\SympAkin\\frontend\\playwright.config.ts",
+    "rootDir": "S:/SympAkin/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "S:/SympAkin/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "S:/SympAkin/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "S:\\SympAkin\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "S:\\SympAkin\\frontend\\e2e",
+        "snapshotDir": "S:\\SympAkin\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "headless": true,
+          "launchOptions": {
+            "args": [
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-webgl",
+              "--ignore-gpu-blocklist"
+            ]
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1440,
+              "height": 900
+            }
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "body_map.spec.ts",
+      "file": "body_map.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SympAkin V6.0-B Interactive 3D Patient Anatomy & Doctor Integration E2E",
+          "file": "body_map.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "executes complete spatial localization workflow, offline checks, & captures visual evidence",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 241043,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "S:\\SympAkin\\frontend\\e2e\\body_map.spec.ts",
+                            "column": 50,
+                            "line": 165
+                          },
+                          "message": "Error: locator.click: Test timeout of 240000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('finish-session-btn')\u001b[22m\n\n\n  163 |     await page.getByTestId(\"return-consultation-link\").click();\n  164 |     await expect(page).toHaveURL(/\\/consultation\\/sess_/);\n> 165 |     await page.getByTestId(\"finish-session-btn\").click();\n      |                                                  ^\n  166 |     await expect(page).toHaveURL(/\\/assessment\\/sess_/);\n  167 |     await expect(page.getByTestId(\"research-summary-card\")).toBeVisible({ timeout: 20_000 });\n  168 |     await shot(page, \"16_anatomy_research_summary.png\");\n    at S:\\SympAkin\\frontend\\e2e\\body_map.spec.ts:165:50"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T15:43:26.952Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "S:\\SympAkin\\frontend\\test-results\\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "S:\\SympAkin\\frontend\\test-results\\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "S:\\SympAkin\\frontend\\test-results\\body_map-SympAkin-V6-0-B-I-960e3-ks-captures-visual-evidence\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c72e98d23bc62f353203-f855f5752d6139d581b8",
+              "file": "body_map.spec.ts",
+              "line": 16,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-26T15:43:26.267Z",
+    "duration": 242838.82200000001,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

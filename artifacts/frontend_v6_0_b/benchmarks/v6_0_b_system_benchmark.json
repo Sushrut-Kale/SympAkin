@@ -1,0 +1,17 @@
+{
+  "measured_utc": "2026-12-26T15:37:36.746783+00:00",
+  "cold_usable_ms": 136510.49,
+  "backend_tree_rss_mb": 1521.85,
+  "preview_server_rss_mb": 163.63,
+  "gpu_hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "vram_used_mb": 1226.0,
+    "vram_total_mb": 8151.0
+  },
+  "playwright_exit": 1,
+  "perf_exit": 1,
+  "screenshots_count": 0,
+  "recordings": [
+    "v6_0_b_anatomy_e2e.webm"
+  ]
+}

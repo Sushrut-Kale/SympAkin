@@ -1,0 +1,124 @@
+/* global process, document, window, console */
+/**
+ * V6.0-B Dual Renderer Benchmark (NVIDIA RTX 5050 Hardware Vulkan ANGLE vs SwiftShader Software WebGL).
+ * Measures Doctor-Only, Anatomy-Only, and Combined Doctor+Anatomy across HIGH / BALANCED / LOW via SPA navigation
+ * (fixing the V6.0-A page.goto() state-reset issue so LOD triangle reduction is accurately verified).
+ */
+import { chromium } from "playwright";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const OUT_PATH = path.resolve(__dirname, "../../documentation/v6_0_b/ANATOMY_PERF_MEASUREMENTS.json");
+const BASE_URL = process.env.SYMPAKIN_E2E_URL || "http://127.0.0.1:5173";
+
+async function measureMode(modeName, launchArgs) {
+  const browser = await chromium.launch({ headless: true, args: launchArgs });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+
+  await page.route("**/*", (route) => {
+    const u = route.request().url();
+    if (u.startsWith("http://127.0.0.1") || u.startsWith("http://localhost") || u.startsWith("data:") || u.startsWith("blob:")) {
+      return route.continue();
+    }
+    return route.abort();
+  });
+
+  await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+  const glInfo = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return { renderer: "NONE", vendor: "NONE", webgl: false };
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    return {
+      webgl: true,
+      vendor: dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR),
+      renderer: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+    };
+  });
+
+  // Helper to change quality tier purely via SPA click (no full browser reload!)
+  async function setQualityViaSpa(tier) {
+    await page.locator('nav a[href="/settings"]').first().click();
+    await page.getByTestId(`quality-btn-${tier}`).click();
+    await page.waitForTimeout(200);
+  }
+
+  async function samplePerf(routeClickSelector, perfKey, waitMs = 1800) {
+    if (routeClickSelector) {
+      await page.locator(routeClickSelector).click();
+    }
+    await page.waitForFunction((k) => Boolean(window[k] && window[k].triangles > 0), perfKey, { timeout: 25_000 });
+    await page.waitForTimeout(waitMs);
+    return page.evaluate((k) => window[k], perfKey);
+  }
+
+  // Start one consultation session cleanly for Doctor-only & Combined Doctor+Anatomy measurements
+  await page.getByTestId("start-consultation-btn").click();
+  await page.waitForURL(/\/consultation\/sess_/);
+
+  const results = {};
+  for (const tier of ["HIGH", "BALANCED", "LOW"]) {
+    await setQualityViaSpa(tier);
+    // Navigate back to active Consultation room via sidebar/NavLink so in-memory session stays active
+    await page.locator('nav a[href*="/consultation"]').first().click();
+    await page.waitForTimeout(500);
+    const doctorOnly = await samplePerf(null, "__SYMPAKIN_PERF__", 1400);
+
+    // Toggle inline Body Map alongside Doctor for Combined scene metrics
+    const inlineBtn = page.getByTestId("toggle-inline-bodymap-btn");
+    if ((await inlineBtn.innerText()).includes("Inline Body Map")) {
+      await inlineBtn.click();
+    }
+    await page.waitForTimeout(1600);
+    const combined = await page.evaluate(() => window.__SYMPAKIN_PERF__);
+    if ((await inlineBtn.innerText()).includes("Hide Inline")) {
+      await inlineBtn.click();
+    }
+
+    // Open standalone Body Map page via link
+    await page.getByTestId("open-full-bodymap-link").click();
+    await page.waitForTimeout(1600);
+    const anatomySurface = await page.evaluate(() => window.__SYMPAKIN_ANATOMY_PERF__);
+
+    // Measure anatomy with Skeletal layer toggled ON as well in HIGH tier
+    let anatomySkeletal = null;
+    if (tier === "HIGH") {
+      await page.getByTestId("layer-toggle-skeletal").click();
+      await page.waitForTimeout(1400);
+      anatomySkeletal = await page.evaluate(() => window.__SYMPAKIN_ANATOMY_PERF__);
+      await page.getByTestId("layer-toggle-skeletal").click();
+    }
+
+    results[tier] = {
+      doctor_only: doctorOnly,
+      anatomy_surface_only: anatomySurface,
+      anatomy_combined_with_doctor: combined,
+      ...(anatomySkeletal ? { anatomy_surface_plus_skeletal: anatomySkeletal } : {}),
+    };
+  }
+
+  await browser.close();
+  return { mode: modeName, gl: glInfo, tiers: results };
+}
+
+(async () => {
+  const vulkan = await measureMode("HARDWARE_RTX_5050_VULKAN", [
+    "--use-gl=angle",
+    "--use-angle=vulkan",
+    "--enable-webgl",
+    "--ignore-gpu-blocklist",
+  ]);
+  const swiftshader = await measureMode("SOFTWARE_SWIFTSHADER", [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-webgl",
+    "--ignore-gpu-blocklist",
+  ]);
+  const out = { generated_at: new Date().toISOString(), benchmarks: [vulkan, swiftshader] };
+  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
+  fs.writeFileSync(OUT_PATH, JSON.stringify(out, null, 2));
+  console.log("SAVED PERF REPORT:", OUT_PATH);
+})();

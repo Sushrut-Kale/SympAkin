@@ -178,7 +178,7 @@ def test_unsupported_region_contradictions_safety_and_security(tmp_path: Path) -
         )
         assert chest.status_code == 200
         chb = chest.json()
-        assert chb["safety_screen"]["urgency_level"] != "NONE" or len(chb["safety_screen"]["red_flags_triggered"]) > 0
+        assert chb["safety_screen"]["escalation_required"] or chb["safety_screen"]["status"] != "SAFE" or len(chb["safety_screen"]["triggered_rules"]) > 0
         assert chb["requires_confirmation"] is True
 
         # 4. Stale revision -> 409; Wrong session token -> 403; Extra field -> 422

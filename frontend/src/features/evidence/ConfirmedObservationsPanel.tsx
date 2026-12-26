@@ -162,7 +162,11 @@ export const ConfirmedObservationsPanel: React.FC<ConfirmedObservationsPanelProp
           <div className="font-semibold">Unsupported Phrases Recorded Outside Model Scope ({unsupportedObservations.length})</div>
           <div className="mt-1 text-[11px]">
             {unsupportedObservations
-              .map((u) => String(u.mention_text ?? u.surface_text ?? "unmapped symptom"))
+              .map((u) =>
+                u.display_name
+                  ? `${String(u.display_name)} (${String(u.symptom_type ?? "note")})`
+                  : String(u.mention_text ?? u.surface_text ?? "unmapped symptom"),
+              )
               .join(", ")}
           </div>
         </div>

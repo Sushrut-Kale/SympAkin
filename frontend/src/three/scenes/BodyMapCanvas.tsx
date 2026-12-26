@@ -1,8 +1,9 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
+import { ContactShadows, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PatientAnatomyModel } from "@/three/characters/PatientAnatomyModel";
 import { ANATOMY_CAMERA_PRESETS } from "@/features/anatomy/regionRegistry";
 import { useAnatomyStore } from "@/stores/anatomyStore";
@@ -80,9 +81,9 @@ const CameraRigController: React.FC = () => {
       makeDefault
       enableDamping
       dampingFactor={0.08}
-      target={[0, 0.92, 0]}
+      target={[0, 0.85, 0]}
       minDistance={0.75}
-      maxDistance={3.9}
+      maxDistance={4.2}
       minPolarAngle={0.22}
       maxPolarAngle={Math.PI * 0.82}
     />
@@ -160,44 +161,62 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
         compact ? "h-[360px]" : "h-[560px]"
       }`}
     >
-      <Canvas
-        shadows={governedQuality.shadows}
-        dpr={governedQuality.dpr}
-        camera={{ position: [0.0, 1.02, 2.35], fov: 38, near: 0.1, far: 25 }}
-        gl={{ antialias: governedQuality.tier !== "LOW", powerPreference: "high-performance", alpha: false }}
-        onCreated={({ gl, scene }) => {
-          gl.setClearColor("#EEF6FB");
-          scene.background = new THREE.Color("#EEF6FB");
-          gl.domElement.addEventListener("webglcontextlost", (ev) => {
-            ev.preventDefault();
-            setContextLost(true);
-            onWebGLUnavailable?.();
-          });
-        }}
+      <ErrorBoundary
+        onError={() => onWebGLUnavailable?.()}
+        fallback={
+          <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-2xl border border-[#D9E7EF] bg-[#F5FAFE] p-6 text-center">
+            <p className="text-sm font-semibold text-[#173C55]">3D Canvas Fallback Active</p>
+            <p className="mt-1 text-xs text-[#4D6879]">Use the 2D Interactive Anatomy Map while 3D resets.</p>
+          </div>
+        }
       >
-        <ambientLight intensity={0.72} color="#F7FBFF" />
-        <directionalLight
-          position={[2.2, 3.2, 2.4]}
-          intensity={1.1}
-          color="#FFFFFF"
-          castShadow={governedQuality.shadows}
-          shadow-mapSize={[governedQuality.shadowMapSize, governedQuality.shadowMapSize]}
-        />
-        <directionalLight position={[-2.2, 1.8, -1.6]} intensity={0.55} color="#CBE5F6" />
+        <Canvas
+          shadows={governedQuality.shadows}
+          dpr={governedQuality.dpr}
+          camera={{ position: [0.0, 0.90, 2.78], fov: 38, near: 0.1, far: 25 }}
+          gl={{
+            antialias: governedQuality.tier !== "LOW",
+            powerPreference: "high-performance",
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.0,
+            alpha: false,
+          }}
+          onCreated={({ gl, scene }) => {
+            gl.setClearColor("#EEF6FB");
+            scene.background = new THREE.Color("#EEF6FB");
+            gl.domElement.addEventListener("webglcontextlost", (ev) => {
+              ev.preventDefault();
+              setContextLost(true);
+              onWebGLUnavailable?.();
+            });
+          }}
+        >
+          <hemisphereLight args={["#F8FCFF", "#D9E7EF", governedQuality.envIntensity + 0.15]} />
+          <ambientLight intensity={0.45} color="#F7FBFF" />
+          <directionalLight
+            position={[2.2, 3.2, 2.4]}
+            intensity={1.15}
+            color="#FFFFFF"
+            castShadow={governedQuality.shadows}
+            shadow-mapSize={[governedQuality.shadowMapSize, governedQuality.shadowMapSize]}
+            shadow-bias={-0.0004}
+            shadow-normalBias={0.025}
+          />
+          <directionalLight position={[-2.2, 1.8, -1.6]} intensity={0.65} color="#CBE5F6" />
 
-        <Environment preset="studio" frames={1} />
-        <AnatomyLoadingFloor />
+          <AnatomyLoadingFloor />
 
-        <Suspense fallback={null}>
-          <PatientAnatomyModel quality={governedQuality} />
-          {governedQuality.shadows && (
-            <ContactShadows position={[0, 0.001, 0]} opacity={0.28} scale={2.8} blur={2.1} far={1.8} />
-          )}
-        </Suspense>
+          <Suspense fallback={null}>
+            <PatientAnatomyModel quality={governedQuality} />
+            {governedQuality.shadows && (
+              <ContactShadows position={[0, 0.001, 0]} opacity={0.28} scale={2.8} blur={2.1} far={1.8} />
+            )}
+          </Suspense>
 
-        <CameraRigController />
-        <AnatomyTelemetryProbe tier={activeTier} />
-      </Canvas>
+          <CameraRigController />
+          <AnatomyTelemetryProbe tier={activeTier} />
+        </Canvas>
+      </ErrorBoundary>
     </div>
   );
 };

@@ -25,6 +25,7 @@ import {
 import { useConsultationController } from "@/hooks/useConsultationController";
 import { AnatomyLayerId, useAnatomyStore } from "@/stores/anatomyStore";
 import { useDoctorAnimationStore } from "@/stores/doctorAnimationStore";
+import { usePreferencesStore } from "@/stores/preferencesStore";
 import { BodyMapCanvas } from "@/three/scenes/BodyMapCanvas";
 
 const LAYER_LABELS: ReadonlyArray<{ id: AnatomyLayerId; title: string; license: string }> = [
@@ -50,6 +51,7 @@ export const BodyMapPage: React.FC = () => {
   } = useConsultationController();
 
   const doctorAnimState = useDoctorAnimationStore((s) => s.animationState);
+  const qualityTier = usePreferencesStore((s) => s.resolvedQualityTier);
   const catalog = useAnatomyStore((s) => s.catalog);
   const setCatalog = useAnatomyStore((s) => s.setCatalog);
   const activeLayers = useAnatomyStore((s) => s.activeLayers);
@@ -236,7 +238,7 @@ export const BodyMapPage: React.FC = () => {
               <span className="text-[#4D6879]">Hover = Inspect · Click = Select · Shift+Click = Multi-Region</span>
             </div>
 
-            {fallback2DMode ? (
+            {fallback2DMode || qualityTier === "2D_FALLBACK" ? (
               <AnatomyFallback2D />
             ) : (
               <BodyMapCanvas onWebGLUnavailable={() => setFallback2DMode(true)} />
@@ -307,7 +309,7 @@ export const BodyMapPage: React.FC = () => {
               </p>
             </section>
 
-            {!fallback2DMode && (
+            {!(fallback2DMode || qualityTier === "2D_FALLBACK") && (
               <details className="hospital-card p-3 text-xs">
                 <summary className="cursor-pointer font-semibold text-[#173C55]">
                   Keyboard-Accessible Region Directory &amp; Granular Limitations ({catalog?.region_count ?? 66} Regions)

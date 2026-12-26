@@ -35,10 +35,12 @@ describe("Accessibility, Quality Modes, Fallback, & Privacy", () => {
     expect(screen.getByTestId("doctor-activity-badge")).toHaveAttribute("data-doctor-state", "IDLE");
   });
 
-  it("marks Body Map route honestly as Under Development (V6.0-B)", () => {
+  it("renders interactive V6.0-B Patient Body Map route cleanly in 2D_FALLBACK mode with layer attributions", () => {
+    usePreferencesStore.getState().setQualityMode("2D_FALLBACK");
     wrap(<BodyMapPage />);
-    expect(screen.getByTestId("body-map-foundation-card")).toHaveTextContent("UNDER DEVELOPMENT");
-    expect(screen.getByTestId("body-map-foundation-card")).toHaveTextContent("15,047");
+    expect(screen.getByTestId("anatomy-2d-fallback")).toBeInTheDocument();
+    expect(screen.getByTestId("anatomy-layer-controls")).toHaveTextContent("CC0-1.0");
+    expect(screen.getByTestId("anatomy-layer-controls")).toHaveTextContent("CC-BY-SA-2.1-JP");
   });
 
   it("documents local storage & offline privacy without localStorage patient persistence", () => {

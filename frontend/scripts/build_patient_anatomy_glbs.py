@@ -421,6 +421,8 @@ def build_patient_surface() -> tuple[dict[str, object], Vector, float]:
             bmesh.ops.delete(bm_sub, geom=loose_verts, context="VERTS")
         bm_sub.to_mesh(new_mesh)
         bm_sub.free()
+        for poly in new_mesh.polygons:
+            poly.use_smooth = True
         new_mesh.validate(clean_customdata=False)
 
         obj = bpy.data.objects.new(reg_name, new_mesh)
