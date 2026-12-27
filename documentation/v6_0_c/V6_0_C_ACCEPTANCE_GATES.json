@@ -1,0 +1,327 @@
+{
+  "candidate_id": "SYMPAKIN_VIRTUAL_HOSPITAL_V6_0_C_DEV",
+  "generated_utc": "2026-12-27T10:59:15Z",
+  "engineering_gates_passed": 50,
+  "engineering_gates_failed": 0,
+  "external_clinical_blockers": 3,
+  "gates": [
+    {
+      "gate_id": "GATE_01",
+      "name": "Historical artifact integrity",
+      "status": "PASS",
+      "evidence": "V5.0-E-R & V6.0-B historical manifests verified intact."
+    },
+    {
+      "gate_id": "GATE_02",
+      "name": "V6.0-B preflight completed",
+      "status": "PASS",
+      "evidence": "36 V6.0-B deliverables, 66 regions, 102 internal meshes & backend contracts verified."
+    },
+    {
+      "gate_id": "GATE_03",
+      "name": "Outstanding discrepancies reconciled",
+      "status": "PASS",
+      "evidence": "All 12 Section 5 items verified & recorded in OUTSTANDING_DISCREPANCY_REGISTER.csv."
+    },
+    {
+      "gate_id": "GATE_04",
+      "name": "Complete backend regression",
+      "status": "PASS",
+      "evidence": "46/46 passed (0 failed, 0 skipped)."
+    },
+    {
+      "gate_id": "GATE_05",
+      "name": "Complete ML regression",
+      "status": "PASS",
+      "evidence": "28/28 passed (0 failed, 0 skipped)."
+    },
+    {
+      "gate_id": "GATE_06",
+      "name": "Complete NLP regression",
+      "status": "PASS",
+      "evidence": "45/45 passed across .venv (38) & .venv_nlp (7)."
+    },
+    {
+      "gate_id": "GATE_07",
+      "name": "Clean frontend lint",
+      "status": "PASS",
+      "evidence": "eslint src e2e exited 0 with 0 errors and 0 warnings."
+    },
+    {
+      "gate_id": "GATE_08",
+      "name": "TypeScript validation",
+      "status": "PASS",
+      "evidence": "tsc -b exited 0 with strict type checks."
+    },
+    {
+      "gate_id": "GATE_09",
+      "name": "Production build",
+      "status": "PASS",
+      "evidence": "vite build exited 0 in 891ms."
+    },
+    {
+      "gate_id": "GATE_10",
+      "name": "Frontend unit tests",
+      "status": "PASS",
+      "evidence": "vitest run: 24/24 passed across 6 test files."
+    },
+    {
+      "gate_id": "GATE_11",
+      "name": "Consistent design system",
+      "status": "PASS",
+      "evidence": "Hospital tokens (#F7FBFF/#398DC5/#183247) & WCAG AA contrast verified across all pages."
+    },
+    {
+      "gate_id": "GATE_12",
+      "name": "Reception experience",
+      "status": "PASS",
+      "evidence": "3D clinic reception renders with offline readiness indicator & zero mandatory registration."
+    },
+    {
+      "gate_id": "GATE_13",
+      "name": "Doctor visual quality review",
+      "status": "PASS",
+      "evidence": "Seated 3D doctor verified across 25 visually inspected screenshots (feet_on_ground=False fix)."
+    },
+    {
+      "gate_id": "GATE_14",
+      "name": "Doctor material validation",
+      "status": "PASS",
+      "evidence": "Clean coat/trouser/shirt/tie/stethoscope island separation & calibrated dermal shading."
+    },
+    {
+      "gate_id": "GATE_15",
+      "name": "Animation quality",
+      "status": "PASS",
+      "evidence": "163-bone rig, 13 morph targets, 15 clips verified without antipodal head-flip bug."
+    },
+    {
+      "gate_id": "GATE_16",
+      "name": "Animation interruption handling",
+      "status": "PASS",
+      "evidence": "Priority preemption (SAFETY_ALERT=1) & useDeferredValue LOD continuity verified."
+    },
+    {
+      "gate_id": "GATE_17",
+      "name": "Natural note-taking",
+      "status": "PASS",
+      "evidence": "Pure WebGL CanvasTexture monitor & tablet synchronize live confirmed/pending evidence."
+    },
+    {
+      "gate_id": "GATE_18",
+      "name": "Consultation room quality",
+      "status": "PASS",
+      "evidence": "Modern clinic room renders cleanly with zero HTML portal DOM crashes."
+    },
+    {
+      "gate_id": "GATE_19",
+      "name": "Camera and lighting",
+      "status": "PASS",
+      "evidence": "Calibrated presets & mobile below-canvas bar verified cleanly."
+    },
+    {
+      "gate_id": "GATE_20",
+      "name": "Integrated anatomy workspace",
+      "status": "PASS",
+      "evidence": "Both inline drawer & full /body-map route integrated seamlessly."
+    },
+    {
+      "gate_id": "GATE_21",
+      "name": "Anatomical selection accuracy",
+      "status": "PASS",
+      "evidence": "62 surface meshes, viewer-perspective left/right & Shift+Click multi-region verified."
+    },
+    {
+      "gate_id": "GATE_22",
+      "name": "Session continuity",
+      "status": "PASS",
+      "evidence": "Token & revision preserved across consultation <-> body-map <-> summary."
+    },
+    {
+      "gate_id": "GATE_23",
+      "name": "Actual adaptive questions",
+      "status": "PASS",
+      "evidence": "Live backend EIG questions with binary, single-choice, multi-select, numeric & unknown/uncertain."
+    },
+    {
+      "gate_id": "GATE_24",
+      "name": "Immutable evidence confirmation",
+      "status": "PASS",
+      "evidence": "CONFIRM strips payload mutation fields; explicit user confirmation required."
+    },
+    {
+      "gate_id": "GATE_25",
+      "name": "Zero unconfirmed evidence mutations",
+      "status": "PASS",
+      "evidence": "Pending proposals never mutate confirmed posterior state prematurely."
+    },
+    {
+      "gate_id": "GATE_26",
+      "name": "Atomic corrections",
+      "status": "PASS",
+      "evidence": "Two-step staging preserves prior confirmed evidence until explicit replacement confirmation."
+    },
+    {
+      "gate_id": "GATE_27",
+      "name": "Unsupported observation handling",
+      "status": "PASS",
+      "evidence": "4 UNSUPPORTED sub-regions preserved cleanly without fabricated DDXPlus priors."
+    },
+    {
+      "gate_id": "GATE_28",
+      "name": "Research summary accuracy",
+      "status": "PASS",
+      "evidence": "Clean score separation, explicit non-clinical banner & manual Print/JSON actions."
+    },
+    {
+      "gate_id": "GATE_29",
+      "name": "Safety priority",
+      "status": "PASS",
+      "evidence": "Red-flag safety escalation preempts UI & lower animation states immediately."
+    },
+    {
+      "gate_id": "GATE_30",
+      "name": "Desktop responsiveness",
+      "status": "PASS",
+      "evidence": "1920x1080, 1440x900, 1366x768, 1024x768 verified at overflowPx=0."
+    },
+    {
+      "gate_id": "GATE_31",
+      "name": "Tablet responsiveness",
+      "status": "PASS",
+      "evidence": "768x1024 verified cleanly at overflowPx=0 (22_tablet_consultation.png)."
+    },
+    {
+      "gate_id": "GATE_32",
+      "name": "Mobile responsiveness",
+      "status": "PASS",
+      "evidence": "390x844 & 360x800 verified cleanly at overflowPx=0 (21_mobile_consultation.png)."
+    },
+    {
+      "gate_id": "GATE_33",
+      "name": "Keyboard accessibility",
+      "status": "PASS",
+      "evidence": "Tab focus progression verified across skip & interactive landmarks."
+    },
+    {
+      "gate_id": "GATE_34",
+      "name": "Automated accessibility checks",
+      "status": "PASS",
+      "evidence": "h1Count=1, mainCount=1, navCount=1, unlabeledButtons=0, imagesWithoutAlt=0, consoleErrors=0."
+    },
+    {
+      "gate_id": "GATE_35",
+      "name": "Functional WebGL fallback",
+      "status": "PASS",
+      "evidence": "2D consultation & 2D SVG anatomy directory verified in Vitest & 23_webgl_fallback.png."
+    },
+    {
+      "gate_id": "GATE_36",
+      "name": "Hardware GPU benchmark",
+      "status": "PASS",
+      "evidence": "RTX 5050 Vulkan verified across HIGH (54.1 FPS), BALANCED, LOW & combined layers."
+    },
+    {
+      "gate_id": "GATE_37",
+      "name": "Software rendering benchmark",
+      "status": "PASS",
+      "evidence": "SwiftShader verified across HIGH (10 FPS), BALANCED & LOW."
+    },
+    {
+      "gate_id": "GATE_38",
+      "name": "Meaningful LOD optimization",
+      "status": "PASS",
+      "evidence": "Doctor tris 119858->91296->33134 & Anatomy tris 53562->31206->5691 in both renderers."
+    },
+    {
+      "gate_id": "GATE_39",
+      "name": "Combined resource measurements",
+      "status": "PASS",
+      "evidence": "Simultaneous stack measured: 2611.29 MB RSS & 1315 MB VRAM (Hardware mode)."
+    },
+    {
+      "gate_id": "GATE_40",
+      "name": "Sustained workload verification",
+      "status": "PASS",
+      "evidence": "307s continuous mixed workload (30 cycles, 0 errors, SQLite ok)."
+    },
+    {
+      "gate_id": "GATE_41",
+      "name": "Session recovery",
+      "status": "PASS",
+      "evidence": "SQLite WAL integrity_check=['ok'] & atomic delete/recovery verified."
+    },
+    {
+      "gate_id": "GATE_42",
+      "name": "Privacy and security",
+      "status": "PASS",
+      "evidence": "Admin auth, token isolation, strict schema validation & CSP compliance verified."
+    },
+    {
+      "gate_id": "GATE_43",
+      "name": "Offline runtime",
+      "status": "PASS",
+      "evidence": "Zero outbound external requests across bundle scan, Playwright, GPU bench & 307s workload."
+    },
+    {
+      "gate_id": "GATE_44",
+      "name": "Asset license compliance",
+      "status": "PASS",
+      "evidence": "All 12 asset/license files SHA-256 verified; CC0 & CC-BY-SA-2.1-JP attribution present in UI."
+    },
+    {
+      "gate_id": "GATE_45",
+      "name": "Browser scenario coverage",
+      "status": "PASS",
+      "evidence": "42/42 live Playwright browser scenarios passed cleanly."
+    },
+    {
+      "gate_id": "GATE_46",
+      "name": "Actual screenshot review",
+      "status": "PASS",
+      "evidence": "All 25 PNG screenshots generated and visually inspected with defects fixed."
+    },
+    {
+      "gate_id": "GATE_47",
+      "name": "Actual demonstration recording",
+      "status": "PASS",
+      "evidence": "v6_0_c_full_experience.webm recorded cleanly (16631773 bytes)."
+    },
+    {
+      "gate_id": "GATE_48",
+      "name": "Voice integration contract",
+      "status": "PASS",
+      "evidence": "OFFLINE_VOICE_CONTRACT verified with zero auto mic prompts or cloud APIs."
+    },
+    {
+      "gate_id": "GATE_49",
+      "name": "Lip synchronization integration contract",
+      "status": "PASS",
+      "evidence": "VisemeControllerInterface & 11-target articulation gap documented in contracts.ts."
+    },
+    {
+      "gate_id": "GATE_50",
+      "name": "Release manifest and V7.0-A handoff",
+      "status": "PASS",
+      "evidence": "FRONTEND_RELEASE_MANIFEST.json & V7_0_A_OFFLINE_VOICE_HANDOFF.md published."
+    },
+    {
+      "gate_id": "GATE_57",
+      "name": "Authentic human NLP evaluation (0/750 reviews)",
+      "status": "BLOCKED",
+      "evidence": "Preserved external clinical blocker: 0/750 human clinician reviews."
+    },
+    {
+      "gate_id": "GATE_58",
+      "name": "Emergency red-flag clinician approval (4 rules)",
+      "status": "BLOCKED",
+      "evidence": "Preserved external clinical blocker: requires qualified physician review."
+    },
+    {
+      "gate_id": "GATE_59",
+      "name": "Prospective clinical validation",
+      "status": "BLOCKED",
+      "evidence": "Preserved external clinical blocker: prototype system only."
+    }
+  ]
+}

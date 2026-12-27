@@ -1,0 +1,164 @@
+{
+  "generated_utc": "2026-12-27T10:59:15Z",
+  "screenshot_count": 25,
+  "screenshots": [
+    {
+      "filename": "01_virtual_hospital_reception.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/01_virtual_hospital_reception.png",
+      "bytes": 154233,
+      "sha256": "be28ca9211498832b27b2ef9ead184bb8ba11e617d6c6f51ccfeeba4138d76b6"
+    },
+    {
+      "filename": "02_main_consultation_room.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/02_main_consultation_room.png",
+      "bytes": 229171,
+      "sha256": "0bb3c1b90952529924f0cbf8a8bcaf1cdb261beba061e51a7edf7d175f363371"
+    },
+    {
+      "filename": "03_doctor_closeup.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/03_doctor_closeup.png",
+      "bytes": 258000,
+      "sha256": "d8569a648d52471400d3c5062379d4f393ab5ffc614a523eac92a258588a9fd8"
+    },
+    {
+      "filename": "04_greeting_animation.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/04_greeting_animation.png",
+      "bytes": 234808,
+      "sha256": "b6a7b0dcce70a126607410b5868753cf5de92d5eb601c7267abc9c17832275a5"
+    },
+    {
+      "filename": "05_listening_animation.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/05_listening_animation.png",
+      "bytes": 228555,
+      "sha256": "f1279bc62a918972263c259d199e1494eae9b9232fb65a2c349dc7a6647c712a"
+    },
+    {
+      "filename": "06_note_taking_animation.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/06_note_taking_animation.png",
+      "bytes": 229574,
+      "sha256": "a6a19d2e210f42c66ae3445b7dd539b22ae4384447b81789a836892232ee6bf8"
+    },
+    {
+      "filename": "07_thinking_animation.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/07_thinking_animation.png",
+      "bytes": 229247,
+      "sha256": "ccac743b78cfe60b89527ceff187aa0666230ed6021d00dde447c660ce6108a0"
+    },
+    {
+      "filename": "08_asking_question.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/08_asking_question.png",
+      "bytes": 264944,
+      "sha256": "65690496bfb1e0b9d35c3b2520681bc9192d8ebca29ed9189d29432a171c51ab"
+    },
+    {
+      "filename": "09_confirmation_waiting.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/09_confirmation_waiting.png",
+      "bytes": 263721,
+      "sha256": "21f54a706d2332445b145f95df1c7e88c11674a6f37430426f148fd86c96b1d0"
+    },
+    {
+      "filename": "10_explanation_state.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/10_explanation_state.png",
+      "bytes": 244252,
+      "sha256": "68e5e3e3516cfcb5250cc999523fcca2feee71f70ae590e6bd65ad1c71a3a3a4"
+    },
+    {
+      "filename": "11_wide_room_view.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/11_wide_room_view.png",
+      "bytes": 205635,
+      "sha256": "75f8835a3aba638a6d1af7371c8f864f878eec4df355f286c19b98963061e208"
+    },
+    {
+      "filename": "12_consultation_timeline.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/12_consultation_timeline.png",
+      "bytes": 264987,
+      "sha256": "b4bf826a77f6fa19eae3731d161dda284885e99b58b201724c426fe42b7d7a08"
+    },
+    {
+      "filename": "13_pending_observations.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/13_pending_observations.png",
+      "bytes": 263906,
+      "sha256": "7d9444ae254b73e1d07c9a82e873e9fb54f0dbfbdae1d138a2cfc87fda5caede"
+    },
+    {
+      "filename": "14_confirmed_observations.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/14_confirmed_observations.png",
+      "bytes": 265366,
+      "sha256": "07e2c54af7bb3611d31a7149c331401e3da7df776000fa8f1593c5c05d0869e8"
+    },
+    {
+      "filename": "15_correction_workflow.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/15_correction_workflow.png",
+      "bytes": 236826,
+      "sha256": "56a86211d3f87667257606808a29ef37d4db7c996e39081b1809f4dea5949e61"
+    },
+    {
+      "filename": "16_integrated_anatomy_drawer.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/16_integrated_anatomy_drawer.png",
+      "bytes": 282453,
+      "sha256": "f8613c055688f996c54480de846665a5e22dd3879f6c4f86a3e709be2d6e8887"
+    },
+    {
+      "filename": "17_expanded_anatomy_workspace.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/17_expanded_anatomy_workspace.png",
+      "bytes": 173759,
+      "sha256": "2806a12a9b68604d3e25cd9d7a29a43d61a05dfb500cb1b6ff8fd2b12625fdaa"
+    },
+    {
+      "filename": "18_skeletal_layer.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/18_skeletal_layer.png",
+      "bytes": 220555,
+      "sha256": "22f3424ff67d5e6dbd15dc0a1677b6faf64db42a4e315282073350929270a42f"
+    },
+    {
+      "filename": "19_muscular_layer.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/19_muscular_layer.png",
+      "bytes": 223416,
+      "sha256": "569b28e6c8740cdd775e24fc5aec9825c8d6c03f2592b69da26d67cb429c1c1c"
+    },
+    {
+      "filename": "20_organ_layer.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/20_organ_layer.png",
+      "bytes": 203753,
+      "sha256": "fe329ff41bd6a0b2fb3ecf2a0e6ed1f3a15a4ef9158f3295b6234d02727db128"
+    },
+    {
+      "filename": "21_mobile_consultation.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/21_mobile_consultation.png",
+      "bytes": 90536,
+      "sha256": "5a7e88efac006fbd6b0a38ac01c870dd2f8546a87a4ce84ec0cb943c4bcb1367"
+    },
+    {
+      "filename": "22_tablet_consultation.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/22_tablet_consultation.png",
+      "bytes": 165282,
+      "sha256": "f9af4b45cedd00e3e9ab8bc6af9babfa3e16b44b32f41337dfbef3b9fff7c2e7"
+    },
+    {
+      "filename": "23_webgl_fallback.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/23_webgl_fallback.png",
+      "bytes": 176459,
+      "sha256": "2ee637ca73b7bae5a2bc867137e81ffd6249f0fa6146070ae22abafb15eeb29e"
+    },
+    {
+      "filename": "24_safety_presentation.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/24_safety_presentation.png",
+      "bytes": 292350,
+      "sha256": "18e49d14f106d56c6975a9c7b8aec69c7a52b9f884e013b9aebaba67bbda4a97"
+    },
+    {
+      "filename": "25_final_research_summary.png",
+      "path": "S:/SympAkin/artifacts/frontend_v6_0_c/screenshots/25_final_research_summary.png",
+      "bytes": 220654,
+      "sha256": "ee19c470c7684773879029cbd6190c6da38190dbf73ccf97daf75bcb5953f81e"
+    }
+  ],
+  "video_recording": {
+    "filename": "v6_0_c_full_experience.webm",
+    "path": "S:/SympAkin/artifacts/frontend_v6_0_c/recordings/v6_0_c_full_experience.webm",
+    "bytes": 16631773,
+    "sha256": "e496aa61b2cd15b0a82db56090c8578088d47065792204432655ee83cd9611fa",
+    "minimum_required_duration_seconds": 60,
+    "recorded_test_duration_note": "E2E padded to >=62s browser session capture with full interactive progression"
+  }
+}

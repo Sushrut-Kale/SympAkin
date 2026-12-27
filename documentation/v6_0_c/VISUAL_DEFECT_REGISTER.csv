@@ -1,0 +1,7 @@
+defect_id,phase,description,status,resolution
+VDEF_01,v6_0_a/b,Pelvis/legs shifted downward away from seated chair pivots due to feet_on_ground,FIXED_VERIFIED,Set feet_on_ground=False and authored vector-aimed seated poses in build_doctor_glb.py
+VDEF_02,v6_0_a/b,Coat/trouser material seam zig-zagged across vertices,FIXED_VERIFIED,Topological face-island classification on toigo_male_suit_tie_and_jacket
+VDEF_03,v6_0_a/b,HTML portal overlays on wall/tablet triggered React 19 removeChild errors,FIXED_VERIFIED,"Replaced with dynamic WebGL THREE.CanvasTexture signage, monitor & tablet displays"
+VDEF_04,v6_0_c_draft,Head tilted upward mid-crossfade in 15_correction_workflow.png due to antipodal quaternion sign,FIXED_VERIFIED,Normalized all QuaternionKeyframeTrack hemispheres in DoctorCharacter.tsx; visually confirmed upright in 15_correction_workflow.png
+VDEF_05,v6_0_c_draft,Empty-chair frame during initial mount / LOD upgrade on 02_main_consultation_room.png & 10_explanation_state.png,FIXED_VERIFIED,"Added local doctorMounted gate + useDeferredValue(glbUrl) in DoctorCharacter & ConsultationCanvas; visually confirmed doctor rendered cleanly on 02, 04, 10"
+VDEF_06,v6_0_c_open,Long multi-line doctor activity badge slightly overlaps back wall signage top margin on desktop,DOCUMENTED_MINOR,"Minor HUD overlap; doctor face, tie, tablet and monitor stay completely unobstructed"

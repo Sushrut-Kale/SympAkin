@@ -1,0 +1,96 @@
+{
+  "source_module": "frontend/src/three/animation/DoctorStateMachine.ts",
+  "priority_order_1_to_12": [
+    "SAFETY_ALERT (1)",
+    "COMPLETED (2)",
+    "ERROR (3)",
+    "PAUSED (4)",
+    "SPEAKING (5)",
+    "CLARIFYING (6)",
+    "AWAITING_CONFIRMATION (7)",
+    "PROCESSING (8)",
+    "NOTE_TAKING / ASKING / EXPLAINING / GREETING (9)",
+    "LISTENING (10)",
+    "IDLE (11)",
+    "BOOTING (12)"
+  ],
+  "clip_count": 15,
+  "clips": [
+    {
+      "name": "IDLE_SEATED",
+      "frames": 60,
+      "duration_seconds": 2.0
+    },
+    {
+      "name": "GREETING",
+      "frames": 45,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "LISTENING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ATTENTIVE_NOD",
+      "frames": 30,
+      "duration_seconds": 1.0
+    },
+    {
+      "name": "NOTE_TAKING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "TABLET_READING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "PROCESSING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ASKING_QUESTION",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "EXPLAINING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "CLARIFYING",
+      "frames": 45,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "WAITING_FOR_CONFIRMATION",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ACKNOWLEDGING",
+      "frames": 32,
+      "duration_seconds": 1.07
+    },
+    {
+      "name": "CONCERNED",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "SESSION_COMPLETE",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "FAREWELL",
+      "frames": 45,
+      "duration_seconds": 1.5
+    }
+  ],
+  "verification": "SCEN_04..SCEN_10 & SCEN_34 verified live in Playwright E2E."
+}
