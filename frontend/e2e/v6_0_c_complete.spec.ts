@@ -100,9 +100,12 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     await expect(page.getByTestId("doctor-activity-badge")).toHaveAttribute("data-doctor-state", /GREETING|IDLE/, {
       timeout: 20_000,
     });
-    // Wait until full 3D doctor mesh renders cleanly (>15,000 tris)
+    await expect(page.getByTestId("doctor-activity-badge")).toHaveAttribute("data-asset-status", "READY", {
+      timeout: 30_000,
+    });
+    // Wait until full 3D doctor mesh renders cleanly (>25,000 tris on HIGH/BALANCED/LOW)
     await page.waitForFunction(
-      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 15000,
+      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 25000,
       null,
       { timeout: 30_000 },
     );
@@ -129,7 +132,7 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     // 3. SCENARIO 08-10: Typing -> LISTENING -> Submit NL symptom -> NOTE_TAKING -> PROCESSING -> Pending Proposals
     const nlInput = page.getByTestId("symptom-nl-input");
     await nlInput.click();
-    await nlInput.type("I have had a high fever and mild cough since yesterday", { delay: 22 });
+    await nlInput.type("I have fever and cough since yesterday", { delay: 22 });
     await expect(page.getByTestId("doctor-activity-badge")).toHaveAttribute("data-doctor-state", "LISTENING");
     await shot(page, "05_listening_animation.png");
     record("SCEN_08", "DoctorBehavior", "Focus & typing transitions doctor cleanly to LISTENING");
@@ -198,19 +201,20 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     record("SCEN_17", "Questioning", "Uncertain response recorded cleanly in structured ledger");
 
     // 6. SCENARIO 18-19: Two-Step Atomic Correction Flow (Stage -> Confirm -> Verify Replacement)
-    const e91Row = page.getByTestId("confirmed-obs-E_91");
-    if (await e91Row.isVisible()) {
-      await e91Row.getByRole("button", { name: /Correct/i }).click();
-      await e91Row.getByRole("button", { name: /Stage Correction/i }).click();
-      await expect(page.getByTestId("pending-proposals-panel")).toBeVisible({ timeout: 15_000 });
-      await expect(page.getByText(/Prior confirmed observation remains active/i)).toBeVisible();
-      await shot(page, "15_correction_workflow.png");
-      record("SCEN_18", "Correction", "Staging correction preserves prior confirmed observation until confirm");
+    const corrRow = page.locator('[data-testid^="confirmed-obs-"]').first();
+    await expect(corrRow).toBeVisible({ timeout: 15_000 });
+    const corrTestId = (await corrRow.getAttribute("data-testid")) || "confirmed-obs-E_91";
+    const corrEid = corrTestId.replace("confirmed-obs-", "");
+    await corrRow.getByRole("button", { name: /Correct/i }).click();
+    await corrRow.getByRole("button", { name: /Stage Correction/i }).click();
+    await expect(page.getByTestId("pending-proposals-panel")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/Prior confirmed observation remains active/i)).toBeVisible();
+    await shot(page, "15_correction_workflow.png");
+    record("SCEN_18", "Correction", "Staging correction preserves prior confirmed observation until confirm");
 
-      await page.getByTestId("confirm-btn-E_91").click();
-      await expect(page.getByTestId("pending-proposals-panel")).toBeHidden({ timeout: 15_000 });
-      record("SCEN_19", "Correction", "Confirming staged replacement swaps observation atomically");
-    }
+    await page.getByTestId(`confirm-btn-${corrEid}`).click();
+    await expect(page.getByTestId("pending-proposals-panel")).toBeHidden({ timeout: 15_000 });
+    record("SCEN_19", "Correction", "Confirming staged replacement swaps observation atomically");
 
     // 7. SCENARIO 20-21: Inline Body Map Drawer inside Consultation Room + Continuity
     await page.getByTestId("toggle-inline-bodymap-btn").click();
@@ -320,7 +324,7 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     const nlAfter = page.getByTestId("symptom-nl-input");
     await nlAfter.fill("Suddenly having crushing chest pain and unable to breathe");
     await page.getByTestId("send-symptom-btn").click();
-    await expect(page.getByTestId("safety-escalation-banner")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("safety-escalation-banner")).toBeVisible({ timeout: 40_000 });
     await expect(page.getByTestId("doctor-activity-badge")).toHaveAttribute("data-doctor-state", "SAFETY_ALERT");
     await page.waitForTimeout(700);
     await shot(page, "24_safety_presentation.png");

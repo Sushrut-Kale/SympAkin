@@ -166,16 +166,16 @@ const ReceptionCameraRig: React.FC<{ reducedMotion: boolean }> = ({ reducedMotio
   const tRef = useRef(0);
 
   useEffect(() => {
-    camera.position.set(0.85, 1.48, 2.75);
-    camera.lookAt(0.0, 1.15, -1.0);
+    camera.position.set(0.68, 1.44, 3.38);
+    camera.lookAt(0.0, 1.28, -1.15);
   }, [camera]);
 
   useFrame((_, delta) => {
     if (reducedMotion) return;
     tRef.current += delta;
-    camera.position.x = 0.85 + Math.sin(tRef.current * 0.22) * 0.14;
-    camera.position.y = 1.48 + Math.cos(tRef.current * 0.18) * 0.04;
-    camera.lookAt(0.0, 1.15, -1.0);
+    camera.position.x = 0.68 + Math.sin(tRef.current * 0.22) * 0.12;
+    camera.position.y = 1.44 + Math.cos(tRef.current * 0.18) * 0.03;
+    camera.lookAt(0.0, 1.28, -1.15);
   });
 
   return null;

@@ -192,11 +192,11 @@ export const ConsultationRoom: React.FC<ConsultationRoomProps> = ({
       ))}
 
       {/* SympAkin Medical Research Wall Plaque (pure WebGL CanvasTexture) */}
-      <mesh position={[0, 2.15, -2.03]} material={materials.cabinetWhite}>
-        <boxGeometry args={[1.56, 0.36, 0.03]} />
+      <mesh position={[0, 1.92, -2.03]} material={materials.cabinetWhite}>
+        <boxGeometry args={[1.52, 0.34, 0.03]} />
       </mesh>
-      <mesh position={[0, 2.15, -2.01]} material={materials.plaqueMat}>
-        <planeGeometry args={[1.48, 0.32]} />
+      <mesh position={[0, 1.92, -2.01]} material={materials.plaqueMat}>
+        <planeGeometry args={[1.44, 0.30]} />
       </mesh>
 
       {/* Side Walls */}

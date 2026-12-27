@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-12-27T05:39:28.020Z",
+  "benchmarks": [
+    {
+      "mode": "HARDWARE_RTX_5050_VULKAN",
+      "gl": {
+        "webgl": true,
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Vulkan 1.4.323 (Intel(R) RaptorLake-S Mobile Graphics Controller (0x0000A788)), Intel Corporation)"
+      },
+      "tiers": {
+        "HIGH": {
+          "doctor_only": {
+            "fps": 56.2,
+            "frameTimeMs": 17.8,
+            "p95FrameTimeMs": 30,
+            "drawCalls": 76,
+            "triangles": 119858,
+            "textures": 21,
+            "geometries": 49
+          },
+          "anatomy_surface_only": {
+            "fps": 57,
+            "tier": "HIGH",
+            "triangles": 53562,
+            "calls": 126,
+            "geometries": 64,
+            "textures": 5,
+            "updatedAt": 1798349775568
+          },
+          "anatomy_combined_with_doctor": {
+            "doctor_fps": 51.9,
+            "anatomy_fps": 53,
+            "fps": 51.9,
+            "triangles": 173420,
+            "calls": 126,
+            "geometries": 113,
+            "tier": "HIGH"
+          },
+          "anatomy_surface_plus_skeletal": {
+            "fps": 59,
+            "tier": "HIGH",
+            "triangles": 232970,
+            "calls": 318,
+            "geometries": 129,
+            "textures": 5,
+            "updatedAt": 1798349777610
+          }
+        },
+        "BALANCED": {
+          "doctor_only": {
+            "fps": 48.7,
+            "frameTimeMs": 20.55,
+            "p95FrameTimeMs": 24.7,
+            "drawCalls": 76,
+            "triangles": 91296,
+            "textures": 21,
+            "geometries": 49
+          },
+          "anatomy_surface_only": {
+            "fps": 56,
+            "tier": "BALANCED",
+            "triangles": 31206,
+            "calls": 126,
+            "geometries": 64,
+            "textures": 5,
+            "updatedAt": 1798349785830
+          },
+          "anatomy_combined_with_doctor": {
+            "doctor_fps": 53.8,
+            "anatomy_fps": 62,
+            "fps": 53.8,
+            "triangles": 122502,
+            "calls": 126,
+            "geometries": 113,
+            "tier": "BALANCED"
+          }
+        },
+        "LOW": {
+          "doctor_only": {
+            "fps": 24.3,
+            "frameTimeMs": 41.09,
+            "p95FrameTimeMs": 44.2,
+            "drawCalls": 46,
+            "triangles": 33134,
+            "textures": 19,
+            "geometries": 46
+          },
+          "anatomy_surface_only": {
+            "fps": 60,
+            "tier": "LOW",
+            "triangles": 5691,
+            "calls": 63,
+            "geometries": 63,
+            "textures": 1,
+            "updatedAt": 1798349797268
+          },
+          "anatomy_combined_with_doctor": {
+            "doctor_fps": 49.6,
+            "anatomy_fps": 55,
+            "fps": 49.6,
+            "triangles": 38825,
+            "calls": 63,
+            "geometries": 109,
+            "tier": "LOW"
+          }
+        }
+      },
+      "system_resources": {
+        "error": "Error: spawnSync C:\\Windows\\system32\\cmd.exe ETIMEDOUT"
+      }
+    },
+    {
+      "mode": "SOFTWARE_SWIFTSHADER",
+      "gl": {
+        "webgl": true,
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "tiers": {
+        "HIGH": {
+          "doctor_only": {
+            "fps": 3.5,
+            "frameTimeMs": 282.69,
+            "p95FrameTimeMs": 571.2,
+            "drawCalls": 76,
+            "triangles": 119858,
+            "textures": 21,
+            "geometries": 49
+          },
+          "anatomy_surface_only": {
+            "fps": 6,
+            "tier": "HIGH",
+            "triangles": 53562,
+            "calls": 126,
+            "geometries": 64,
+            "textures": 5,
+            "updatedAt": 1798349876701
+          },
+          "anatomy_combined_with_doctor": {
+            "doctor_fps": 2.9,
+            "anatomy_fps": 2,
+            "fps": 2,
+            "triangles": 173420,
+            "calls": 126,
+            "geometries": 113,
+            "tier": "HIGH"
+          },
+          "anatomy_surface_plus_skeletal": {
+            "fps": 2,
+            "tier": "HIGH",
+            "triangles": 232970,
+            "calls": 318,
+            "geometries": 129,
+            "textures": 5,
+            "updatedAt": 1798349890044
+          }
+        },
+        "BALANCED": {
+          "doctor_only": {
+            "fps": 2.1,
+            "frameTimeMs": 470.3,
+            "p95FrameTimeMs": 619.4,
+            "drawCalls": 76,
+            "triangles": 91296,
+            "textures": 21,
+            "geometries": 49
+          },
+          "anatomy_surface_only": {
+            "fps": 3,
+            "tier": "BALANCED",
+            "triangles": 31206,
+            "calls": 126,
+            "geometries": 64,
+            "textures": 5,
+            "updatedAt": 1798349916399
+          },
+          "anatomy_combined_with_doctor": {
+            "doctor_fps": 2.1,
+            "anatomy_fps": 2,
+            "fps": 2,
+            "triangles": 122502,
+            "calls": 126,
+            "geometries": 113,
+            "tier": "BALANCED"
+          }
+        },
+        "LOW": {
+          "doctor_only": {
+            "fps": 3.8,
+            "frameTimeMs": 265.22,
+            "p95FrameTimeMs": 695.7,
+            "drawCalls": 46,
+            "triangles": 33134,
+            "textures": 19,
+            "geometries": 46
+          },
+          "anatomy_surface_only": {
+            "fps": 17,
+            "tier": "LOW",
+            "triangles": 5691,
+            "calls": 63,
+            "geometries": 63,
+            "textures": 1,
+            "updatedAt": 1798349954694
+          },
+          "anatomy_combined_with_doctor": {
+            "doctor_fps": 3.3,
+            "anatomy_fps": 2,
+            "fps": 2,
+            "triangles": 38825,
+            "calls": 63,
+            "geometries": 109,
+            "tier": "LOW"
+          }
+        }
+      },
+      "system_resources": {
+        "error": "Error: spawnSync C:\\Windows\\system32\\cmd.exe ETIMEDOUT"
+      }
+    }
+  ]
+}

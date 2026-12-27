@@ -1,0 +1,107 @@
+INFO:     Started server process [18564]
+INFO:     Waiting for application startup.
+2026-12-27T11:06:01Z | INFO | sympakin.api | SympAkin V3+V4.1 backend initialized cleanly (dataset=V2_FROZEN_2026_12_24)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8019 (Press CTRL+C to quit)
+2026-12-27T11:06:01Z | INFO | sympakin.api | corr_id=deffe18a89cfed23 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:57910 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-27T11:06:04Z | INFO | sympakin.api | corr_id=710ec79a65c84618 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:57918 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-27T11:06:04Z | INFO | sympakin.api | corr_id=19efb70088f345d8 method=POST path=/api/v1/conversation/start status=200
+INFO:     127.0.0.1:57919 - "POST /api/v1/conversation/start HTTP/1.1" 200 OK
+2026-12-27T11:06:04Z | INFO | sympakin.api | corr_id=398e36ff452f4442 method=GET path=/api/v1/assessment/sess_TteFaWAKBkY6n_rksBX6zQ/evidence-ledger status=200
+INFO:     127.0.0.1:57920 - "GET /api/v1/assessment/sess_TteFaWAKBkY6n_rksBX6zQ/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:06:04Z | INFO | sympakin.api | corr_id=44eb59b2e5ca41d8 method=GET path=/api/v1/conversation/sess_TteFaWAKBkY6n_rksBX6zQ/state status=200
+INFO:     127.0.0.1:57921 - "GET /api/v1/conversation/sess_TteFaWAKBkY6n_rksBX6zQ/state HTTP/1.1" 200 OK
+2026-12-27T11:06:10Z | INFO | sympakin.api | corr_id=e6d78d249e1c4222 method=GET path=/api/v1/anatomy/regions status=200
+INFO:     127.0.0.1:57923 - "GET /api/v1/anatomy/regions HTTP/1.1" 200 OK
+2026-12-27T11:06:18Z | INFO | sympakin.api | corr_id=39017dd057834e9e method=GET path=/api/v1/assessment/sess_TteFaWAKBkY6n_rksBX6zQ/evidence-ledger status=200
+INFO:     127.0.0.1:57926 - "GET /api/v1/assessment/sess_TteFaWAKBkY6n_rksBX6zQ/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:06:18Z | INFO | sympakin.api | corr_id=9ea873fdd8ae4af0 method=GET path=/api/v1/conversation/sess_TteFaWAKBkY6n_rksBX6zQ/state status=200
+INFO:     127.0.0.1:57927 - "GET /api/v1/conversation/sess_TteFaWAKBkY6n_rksBX6zQ/state HTTP/1.1" 200 OK
+2026-12-27T11:06:36Z | INFO | sympakin.api | corr_id=7655a0c76d224b0e method=GET path=/api/v1/assessment/sess_TteFaWAKBkY6n_rksBX6zQ/evidence-ledger status=200
+INFO:     127.0.0.1:57929 - "GET /api/v1/assessment/sess_TteFaWAKBkY6n_rksBX6zQ/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:06:36Z | INFO | sympakin.api | corr_id=6bb2793883714e41 method=GET path=/api/v1/conversation/sess_TteFaWAKBkY6n_rksBX6zQ/state status=200
+INFO:     127.0.0.1:57931 - "GET /api/v1/conversation/sess_TteFaWAKBkY6n_rksBX6zQ/state HTTP/1.1" 200 OK
+2026-12-27T11:07:10Z | INFO | sympakin.api | corr_id=d0a7f83a42de41f4 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:57945 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-27T11:07:16Z | INFO | sympakin.api | corr_id=ae0b2d7588724148 method=POST path=/api/v1/conversation/start status=200
+INFO:     127.0.0.1:57946 - "POST /api/v1/conversation/start HTTP/1.1" 200 OK
+2026-12-27T11:07:17Z | INFO | sympakin.api | corr_id=52c4c265d3f34509 method=GET path=/api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger status=200
+INFO:     127.0.0.1:57949 - "GET /api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:07:17Z | INFO | sympakin.api | corr_id=37f8d449219a457d method=GET path=/api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state status=200
+INFO:     127.0.0.1:57950 - "GET /api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state HTTP/1.1" 200 OK
+2026-12-27T11:07:40Z | INFO | sympakin.api | corr_id=1b4f036d53aa45d5 method=GET path=/api/v1/anatomy/regions status=200
+INFO:     127.0.0.1:50816 - "GET /api/v1/anatomy/regions HTTP/1.1" 200 OK
+2026-12-27T11:07:54Z | INFO | sympakin.api | corr_id=740407b7fee1440c method=GET path=/api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger status=200
+INFO:     127.0.0.1:50820 - "GET /api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:07:54Z | INFO | sympakin.api | corr_id=ce9c8c97669245d3 method=GET path=/api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state status=200
+INFO:     127.0.0.1:50821 - "GET /api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state HTTP/1.1" 200 OK
+2026-12-27T11:08:16Z | INFO | sympakin.api | corr_id=c12b193a2d1d4301 method=GET path=/api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger status=200
+INFO:     127.0.0.1:50832 - "GET /api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:08:16Z | INFO | sympakin.api | corr_id=a73c8ccfd99345b9 method=GET path=/api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state status=200
+INFO:     127.0.0.1:50833 - "GET /api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state HTTP/1.1" 200 OK
+2026-12-27T11:08:35Z | INFO | sympakin.api | corr_id=eac095f592e84a05 method=GET path=/api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger status=200
+INFO:     127.0.0.1:50836 - "GET /api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:08:35Z | INFO | sympakin.api | corr_id=ce00bd9d8fd1418d method=GET path=/api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state status=200
+INFO:     127.0.0.1:50838 - "GET /api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state HTTP/1.1" 200 OK
+2026-12-27T11:09:14Z | INFO | sympakin.api | corr_id=a3323635aaa841e9 method=GET path=/api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger status=200
+INFO:     127.0.0.1:55563 - "GET /api/v1/assessment/sess_8GXcPLFMiY9PGEnUVDYc5A/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:09:14Z | INFO | sympakin.api | corr_id=c98624c5229f4856 method=GET path=/api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state status=200
+INFO:     127.0.0.1:55565 - "GET /api/v1/conversation/sess_8GXcPLFMiY9PGEnUVDYc5A/state HTTP/1.1" 200 OK
+2026-12-27T11:09:32Z | INFO | sympakin.api | corr_id=9e12ea6fe27a4763 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:55573 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-27T11:09:32Z | INFO | sympakin.api | corr_id=0a5f01cfd0de44eb method=POST path=/api/v1/conversation/start status=200
+INFO:     127.0.0.1:55574 - "POST /api/v1/conversation/start HTTP/1.1" 200 OK
+2026-12-27T11:09:32Z | INFO | sympakin.api | corr_id=aba81923d0de4674 method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55575 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:09:32Z | INFO | sympakin.api | corr_id=f32bef5e8dd04b6e method=GET path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state status=200
+INFO:     127.0.0.1:55576 - "GET /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state HTTP/1.1" 200 OK
+2026-12-27T11:09:35Z | INFO | sympakin.api | corr_id=de9103c083214095 method=GET path=/api/v1/anatomy/regions status=200
+INFO:     127.0.0.1:55581 - "GET /api/v1/anatomy/regions HTTP/1.1" 200 OK
+2026-12-27T11:09:49Z | INFO | sympakin.api | corr_id=4184b7ec1e39490a method=POST path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/message status=200
+INFO:     127.0.0.1:55577 - "POST /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/message HTTP/1.1" 200 OK
+2026-12-27T11:09:49Z | INFO | sympakin.api | corr_id=22348969a7e24436 method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55586 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:09:49Z | INFO | sympakin.api | corr_id=8b899174a3f04bac method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55589 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:09:49Z | INFO | sympakin.api | corr_id=30ec1309af944e95 method=GET path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state status=200
+INFO:     127.0.0.1:55590 - "GET /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state HTTP/1.1" 200 OK
+2026-12-27T11:10:06Z | INFO | sympakin.api | corr_id=ced9c83412754133 method=POST path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/message status=200
+INFO:     127.0.0.1:55592 - "POST /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/message HTTP/1.1" 200 OK
+2026-12-27T11:10:06Z | INFO | sympakin.api | corr_id=6d6be22096da4982 method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55600 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:10:06Z | INFO | sympakin.api | corr_id=dc26d830bb754aff method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55599 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:10:06Z | INFO | sympakin.api | corr_id=f4d37feac84846ab method=GET path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state status=200
+INFO:     127.0.0.1:55601 - "GET /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state HTTP/1.1" 200 OK
+2026-12-27T11:10:07Z | INFO | sympakin.api | corr_id=ba7ebb142e1646a3 method=POST path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-confirm status=200
+INFO:     127.0.0.1:55603 - "POST /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-confirm HTTP/1.1" 200 OK
+2026-12-27T11:10:07Z | INFO | sympakin.api | corr_id=7b9cef594fd24cdf method=GET path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state status=200
+INFO:     127.0.0.1:55606 - "GET /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state HTTP/1.1" 200 OK
+2026-12-27T11:10:07Z | INFO | sympakin.api | corr_id=1ecb81b6219e43fe method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55607 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:10:07Z | INFO | sympakin.api | corr_id=03c985e98d61467d method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55610 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:10:07Z | INFO | sympakin.api | corr_id=c410e966ce224813 method=GET path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state status=200
+INFO:     127.0.0.1:55611 - "GET /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state HTTP/1.1" 200 OK
+2026-12-27T11:10:25Z | INFO | sympakin.api | corr_id=02c9fc87085e430a method=GET path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state status=200
+INFO:     127.0.0.1:55619 - "GET /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state HTTP/1.1" 200 OK
+2026-12-27T11:10:25Z | INFO | sympakin.api | corr_id=c02281f9d43d43f5 method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55618 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:10:38Z | INFO | sympakin.api | corr_id=2b6e5b15fe244b9c method=GET path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state status=200
+INFO:     127.0.0.1:55629 - "GET /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/state HTTP/1.1" 200 OK
+2026-12-27T11:10:38Z | INFO | sympakin.api | corr_id=89f21bcce07b410e method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger status=200
+INFO:     127.0.0.1:55625 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/evidence-ledger HTTP/1.1" 200 OK
+2026-12-27T11:10:38Z | INFO | sympakin.api | corr_id=f2d40fb5496d461f method=GET path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/summary status=200
+INFO:     127.0.0.1:55630 - "GET /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/summary HTTP/1.1" 200 OK
+2026-12-27T11:10:39Z | INFO | sympakin.api | corr_id=5a4f9d757d9b41ba method=DELETE path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg status=200
+INFO:     127.0.0.1:55633 - "DELETE /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg HTTP/1.1" 200 OK
+2026-12-27T11:10:39Z | INFO | sympakin.api | corr_id=307ef2ee9439473d method=GET path=/health/ready status=200
+INFO:     127.0.0.1:55635 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-27T11:10:43Z | INFO | sympakin.api | corr_id=134e469da8924dc2 method=POST path=/api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/message status=409
+INFO:     127.0.0.1:55614 - "POST /api/v1/conversation/sess_e2eZI5rrNGznWRFzL83tvg/message HTTP/1.1" 409 Conflict
+2026-12-27T11:10:54Z | INFO | sympakin.api | corr_id=1456efba71344b3d method=GET path=/health/ready status=200
+INFO:     127.0.0.1:55637 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-27T11:11:07Z | INFO | sympakin.api | corr_id=6229ff3497db4bea method=GET path=/api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/differential status=200
+INFO:     127.0.0.1:55631 - "GET /api/v1/assessment/sess_e2eZI5rrNGznWRFzL83tvg/differential?top_k=5 HTTP/1.1" 200 OK

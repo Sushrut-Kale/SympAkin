@@ -130,6 +130,7 @@ export const ConsultationPage: React.FC = () => {
       onFocusObservations={() => notesRef.current?.scrollIntoView({ behavior: "smooth" })}
     >
       <div className="space-y-3">
+        <h1 className="sr-only">SympAkin Virtual Consultation Room</h1>
         {/* Top Priority Safety Banner — renders independently of 3D WebGL */}
         <SafetyAlertBanner safety={activeSafety} />
 

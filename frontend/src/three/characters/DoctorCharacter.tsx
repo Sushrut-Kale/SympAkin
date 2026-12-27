@@ -74,7 +74,69 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
     };
   }, [modelScene]);
 
-  const { actions, mixer, names } = useAnimations(gltf.animations, groupRef);
+  // Normalize all QuaternionKeyframeTracks to a consistent 4D hemisphere per bone
+  // so crossfades between any pair of clips never interpolate along the long arc (antipodal head flip).
+  const normalizedAnimations = useMemo(() => {
+    const idleClip =
+      gltf.animations.find((c) => c.name.toUpperCase() === "IDLE_SEATED") ?? gltf.animations[0];
+    const refByTrack = new Map<string, [number, number, number, number]>();
+
+    if (idleClip) {
+      for (const track of idleClip.tracks) {
+        if (track instanceof THREE.QuaternionKeyframeTrack && track.values.length >= 4) {
+          refByTrack.set(track.name, [
+            track.values[0] ?? 0,
+            track.values[1] ?? 0,
+            track.values[2] ?? 0,
+            track.values[3] ?? 1,
+          ]);
+        }
+      }
+    }
+
+    return gltf.animations.map((clip) => {
+      const cloned = clip.clone();
+      for (const track of cloned.tracks) {
+        if (!(track instanceof THREE.QuaternionKeyframeTrack) || track.values.length < 4) {
+          continue;
+        }
+        const vals = track.values;
+        let ref = refByTrack.get(track.name);
+        if (!ref) {
+          ref = [vals[0] ?? 0, vals[1] ?? 0, vals[2] ?? 0, vals[3] ?? 1];
+          refByTrack.set(track.name, ref);
+        }
+        let px = ref[0];
+        let py = ref[1];
+        let pz = ref[2];
+        let pw = ref[3];
+        for (let i = 0; i + 3 < vals.length; i += 4) {
+          let x = vals[i] ?? 0;
+          let y = vals[i + 1] ?? 0;
+          let z = vals[i + 2] ?? 0;
+          let w = vals[i + 3] ?? 1;
+          const dot = x * px + y * py + z * pz + w * pw;
+          if (dot < 0) {
+            x = -x;
+            y = -y;
+            z = -z;
+            w = -w;
+            vals[i] = x;
+            vals[i + 1] = y;
+            vals[i + 2] = z;
+            vals[i + 3] = w;
+          }
+          px = x;
+          py = y;
+          pz = z;
+          pw = w;
+        }
+      }
+      return cloned;
+    });
+  }, [gltf.animations]);
+
+  const { actions, mixer, names } = useAnimations(normalizedAnimations, groupRef);
   const currentClipRef = useRef<string | null>(null);
   const blinkTimerRef = useRef(0);
   const nextBlinkAtRef = useRef(3.1);
@@ -132,14 +194,22 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
     const prevAction = currentClipRef.current ? actions[currentClipRef.current] : null;
     if (prevAction && prevAction !== nextAction) {
       prevAction.fadeOut(fade);
+      nextAction.reset();
+      nextAction.setEffectiveWeight(1.0);
+      nextAction.setLoop(spec.loopOnce ? THREE.LoopOnce : THREE.LoopRepeat, spec.loopOnce ? 1 : Infinity);
+      nextAction.clampWhenFinished = spec.loopOnce;
+      nextAction.fadeIn(fade).play();
+    } else {
+      // Initial mount or LOD swap: apply full pose weight immediately on frame 0 (no 0->1 height dip)
+      nextAction.reset();
+      nextAction.setEffectiveWeight(1.0);
+      nextAction.setLoop(spec.loopOnce ? THREE.LoopOnce : THREE.LoopRepeat, spec.loopOnce ? 1 : Infinity);
+      nextAction.clampWhenFinished = spec.loopOnce;
+      nextAction.play();
+      mixer.update(0.016);
     }
-
-    nextAction.reset();
-    nextAction.setLoop(spec.loopOnce ? THREE.LoopOnce : THREE.LoopRepeat, spec.loopOnce ? 1 : Infinity);
-    nextAction.clampWhenFinished = spec.loopOnce;
-    nextAction.fadeIn(fade).play();
     currentClipRef.current = chosenName;
-  }, [animationState, actions, names, reducedMotion]);
+  }, [animationState, actions, mixer, names, reducedMotion]);
 
   // Frame loop: throttled cadence, gaze-target head blend, periodic blink, expression morphs & speech visemes
   useFrame((_, rawDelta) => {

@@ -110,81 +110,93 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
     }
   }, [activeTier, qualityMode, setAssetStatus]);
 
-  return (
-    <div
-      data-testid="consultation-viewport"
-      className={`relative flex flex-col overflow-hidden rounded-xl border border-[#DCE8F0] bg-[#F1F7FC] ${
-        fullscreen ? "fixed inset-4 z-40 shadow-2xl" : "h-[380px] md:h-[440px] lg:h-[520px]"
-      }`}
-    >
-      {/* Top Viewport HUD: Doctor Activity Status + Camera & Motion Controls */}
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-wrap items-center justify-between gap-2">
-        <div
-          data-testid="doctor-activity-badge"
-          data-doctor-state={doctorState}
-          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#DCE8F0] bg-white/95 px-3 py-1.5 text-xs font-medium text-[#183247] shadow-xs"
-        >
-          <span
-            className={`h-2 w-2 rounded-full ${
-              isSafetyAlert
-                ? "bg-[#B42318]"
-                : doctorState === "PROCESSING" || doctorState === "NOTE_TAKING"
-                  ? "bg-[#398DC5]"
-                  : "bg-[#1E6B52]"
-            }`}
-            aria-hidden="true"
-          />
-          <span className="font-semibold">AI Research Doctor:</span>
-          <span>{activityLabel}</span>
-          <span className="hidden sm:inline text-[#516575]">({doctorState})</span>
-        </div>
+  useEffect(() => {
+    return () => {
+      setAssetStatus("LOADING", "Consultation viewport unmounted");
+    };
+  }, [setAssetStatus]);
 
-        <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-full border border-[#DCE8F0] bg-white/95 px-2 py-1 shadow-xs">
-          {(Object.keys(CAMERA_PRESETS) as CameraPresetId[]).map((cid) => (
-            <button
-              key={cid}
-              type="button"
-              onClick={() => setPreset(cid)}
-              disabled={activeTier === "2D_FALLBACK"}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
-                preset === cid
-                  ? "bg-[#398DC5] text-white"
-                  : "text-[#183247] hover:bg-[#E1EFF8] disabled:opacity-45"
+  const cameraButtons = (
+    <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#DCE8F0] bg-white/95 px-2 py-1 shadow-xs">
+      {(Object.keys(CAMERA_PRESETS) as CameraPresetId[]).map((cid) => (
+        <button
+          key={cid}
+          type="button"
+          onClick={() => setPreset(cid)}
+          disabled={activeTier === "2D_FALLBACK"}
+          className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+            preset === cid
+              ? "bg-[#398DC5] text-white"
+              : "text-[#183247] hover:bg-[#E1EFF8] disabled:opacity-45"
+          }`}
+        >
+          {CAMERA_PRESETS[cid].label}
+        </button>
+      ))}
+      <button
+        type="button"
+        onClick={resetView}
+        title="Reset camera view"
+        aria-label="Reset camera view"
+        className="rounded-full p-1 text-[#183247] hover:bg-[#E1EFF8]"
+      >
+        <RotateCcw className="h-3.5 w-3.5" />
+      </button>
+      <button
+        type="button"
+        onClick={() => setReducedMotion(!reducedMotion)}
+        aria-pressed={reducedMotion}
+        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium ${
+          reducedMotion ? "bg-[#183247] text-white" : "text-[#516575] hover:bg-[#E1EFF8]"
+        }`}
+      >
+        <Sparkles className="h-3 w-3" />
+        <span>{reducedMotion ? "Reduced Motion" : "Standard Motion"}</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setFullscreen(!fullscreen)}
+        aria-label={fullscreen ? "Exit expanded viewport" : "Expand 3D viewport"}
+        className="rounded-full p-1 text-[#183247] hover:bg-[#E1EFF8]"
+      >
+        {fullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+      </button>
+    </div>
+  );
+
+  return (
+    <div className="space-y-1.5">
+      <div
+        data-testid="consultation-viewport"
+        className={`relative flex flex-col overflow-hidden rounded-xl border border-[#DCE8F0] bg-[#F1F7FC] ${
+          fullscreen ? "fixed inset-4 z-40 shadow-2xl" : "h-[360px] md:h-[440px] lg:h-[520px]"
+        }`}
+      >
+        {/* Top Viewport HUD: Compact Status + Desktop Camera Controls */}
+        <div className="pointer-events-none absolute inset-x-3 top-2.5 z-10 flex items-center justify-between gap-2">
+          <div
+            data-testid="doctor-activity-badge"
+            data-doctor-state={doctorState}
+            data-asset-status={assetStatus}
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#DCE8F0] bg-white/95 px-3 py-1.5 text-xs font-medium text-[#183247] shadow-xs"
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                isSafetyAlert
+                  ? "bg-[#B42318]"
+                  : doctorState === "PROCESSING" || doctorState === "NOTE_TAKING"
+                    ? "bg-[#398DC5]"
+                    : "bg-[#1E6B52]"
               }`}
-            >
-              {CAMERA_PRESETS[cid].label}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={resetView}
-            title="Reset camera view"
-            aria-label="Reset camera view"
-            className="rounded-full p-1 text-[#183247] hover:bg-[#E1EFF8]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setReducedMotion(!reducedMotion)}
-            aria-pressed={reducedMotion}
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium ${
-              reducedMotion ? "bg-[#183247] text-white" : "text-[#516575] hover:bg-[#E1EFF8]"
-            }`}
-          >
-            <Sparkles className="h-3 w-3" />
-            <span>{reducedMotion ? "Reduced Motion" : "Standard Motion"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setFullscreen(!fullscreen)}
-            aria-label={fullscreen ? "Exit expanded viewport" : "Expand 3D viewport"}
-            className="rounded-full p-1 text-[#183247] hover:bg-[#E1EFF8]"
-          >
-            {fullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-          </button>
+              aria-hidden="true"
+            />
+            <span className="font-semibold">AI Research Doctor:</span>
+            <span>{activityLabel}</span>
+            <span className="hidden sm:inline text-[#516575]">({doctorState})</span>
+          </div>
+
+          <div className="pointer-events-auto hidden md:block">{cameraButtons}</div>
         </div>
-      </div>
 
       {/* Actual Readiness Indicator while 3D Doctor Model streams (Section 25 — zero fake percentages) */}
       {activeTier !== "2D_FALLBACK" && assetStatus === "LOADING" && (
@@ -298,6 +310,8 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
           )}
         </button>
       </div>
+      </div>
+      <div className="md:hidden">{cameraButtons}</div>
     </div>
   );
 };

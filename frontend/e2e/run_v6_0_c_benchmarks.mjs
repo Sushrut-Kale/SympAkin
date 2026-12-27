@@ -7,7 +7,7 @@
  * - Executes >=300-second continuous mixed consultation + anatomy navigation + confirmation/correction workload
  */
 import { chromium } from "playwright";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,32 +19,36 @@ const BASE_URL = process.env.SYMPAKIN_E2E_URL || "http://127.0.0.1:4173";
 
 function sampleSystemResources() {
   try {
-    const psCmd = `
-      $procs = Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'chrome|chromium|python|node|uvicorn' };
-      $pyRss = ($procs | Where-Object { $_.Name -match 'python' } | Measure-Object WorkingSetSize -Sum).Sum / 1MB;
-      $nodeRss = ($procs | Where-Object { $_.Name -match 'node' } | Measure-Object WorkingSetSize -Sum).Sum / 1MB;
-      $chrRss = ($procs | Where-Object { $_.Name -match 'chrome' } | Measure-Object WorkingSetSize -Sum).Sum / 1MB;
-      $cudaMb = 0;
-      try {
-        $nv = nvidia-smi --query-compute-apps=used_memory --format=csv,noheader,nounits 2>$null;
-        if ($nv) { $cudaMb = ($nv | ForEach-Object { [double]($_ -replace '[^0-9.]','') } | Measure-Object -Sum).Sum }
-      } catch {};
-      $wddmMb = 0;
-      try {
-        $cnt = (Get-Counter '\\GPU Process Memory(*)\\Dedicated Usage' -ErrorAction SilentlyContinue).CounterSamples | Measure-Object CookedValue -Sum;
-        $wddmMb = [math]::Round($cnt.Sum / 1MB, 2);
-      } catch {};
-      [PSCustomObject]@{
-        python_rss_mb = [math]::Round($pyRss, 2);
-        node_rss_mb = [math]::Round($nodeRss, 2);
-        browser_rss_mb = [math]::Round($chrRss, 2);
-        cuda_vram_mb = [math]::Round($cudaMb, 2);
-        wddm_gpu_vram_mb = $wddmMb;
-      } | ConvertTo-Json -Compress
-    `;
-    const out = execSync(`powershell -NoProfile -Command "${psCmd.replace(/"/g, '\\"').replace(/\n/g, " ")}"`, {
+    const pyCode = [
+      "import psutil, subprocess, json",
+      "be_py = 0.0; wk_py = 0.0; node_mb = 0.0; chr_mb = 0.0",
+      "for p in psutil.process_iter(['name', 'memory_info']):",
+      "    try:",
+      "        nm = (p.info['name'] or '').lower()",
+      "        mi = p.info['memory_info']",
+      "        if not mi: continue",
+      "        mb = mi.rss / 1048576.0",
+      "        if 'python' in nm:",
+      "            cl = ' '.join(p.cmdline() or []).lower()",
+      "            if 'nlp_worker_server' in cl: wk_py += mb",
+      "            elif 'uvicorn' in cl: be_py += mb",
+      "        elif 'node' in nm: node_mb += mb",
+      "        elif 'chrome' in nm: chr_mb += mb",
+      "    except Exception: pass",
+      "cuda_mb = 0.0; gpu_used_mb = 0.0",
+      "try:",
+      "    nv = subprocess.check_output(['nvidia-smi', '--query-compute-apps=used_memory', '--format=csv,noheader,nounits'], timeout=4).decode()",
+      "    cuda_mb = sum(float(x.strip()) for x in nv.splitlines() if x.strip() and x.strip()[0].isdigit())",
+      "except Exception: pass",
+      "try:",
+      "    g = subprocess.check_output(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], timeout=4).decode().strip().splitlines()",
+      "    if g and g[0].strip()[0].isdigit(): gpu_used_mb = float(g[0].strip())",
+      "except Exception: pass",
+      "print(json.dumps({'backend_rss_mb': round(be_py,2), 'nlp_worker_rss_mb': round(wk_py,2), 'node_rss_mb': round(node_mb,2), 'browser_rss_mb': round(chr_mb,2), 'combined_stack_rss_mb': round(be_py+wk_py+chr_mb+node_mb,2), 'cuda_vram_mb': round(cuda_mb,2), 'gpu_total_used_mb': round(gpu_used_mb,2)}))"
+    ].join("\n");
+    const out = execFileSync("S:\\SympAkin\\.venv\\Scripts\\python.exe", ["-c", pyCode], {
       encoding: "utf-8",
-      timeout: 10000,
+      timeout: 15000,
     }).trim();
     return JSON.parse(out);
   } catch (err) {
@@ -198,9 +202,9 @@ async function runSustainedWorkload300s() {
   while ((Date.now() - t0) / 1000 < durationTargetSec) {
     cycle += 1;
     // Start or reset cleanly per 3 cycles to exercise full lifecycle without artificial waits
-    if (cycle === 1 || page.url().endsWith("/")) {
+    if (cycle === 1 || /\/$/.test(page.url())) {
       await page.getByTestId("start-consultation-btn").click();
-      await page.waitForURL(/\/consultation\/sess_/);
+      await page.waitForURL(/\/consultation\/sess_/, { waitUntil: "commit", timeout: 25_000 });
     }
 
     await page.getByTestId("symptom-nl-input").fill("I have mild headache and cough");
@@ -244,7 +248,7 @@ async function runSustainedWorkload300s() {
       await page.getByRole("link", { name: /Assessment Summary/i }).click();
       await page.waitForTimeout(500);
       await page.getByTestId("delete-session-btn").click();
-      await page.waitForURL("/");
+      await page.waitForURL(/\/$/, { waitUntil: "commit", timeout: 25_000 });
       await page.waitForTimeout(400);
     }
   }
