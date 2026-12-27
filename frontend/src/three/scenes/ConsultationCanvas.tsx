@@ -30,6 +30,12 @@ const TelemetryProbe: React.FC<TelemetryProbeProps> = ({ onTelemetry }) => {
   const [governor] = useState(() => new AdaptiveQualityGovernor());
   const lastEmitRef = useRef(0);
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      (window as unknown as Record<string, unknown>).__SYMPAKIN_PERF__ = null;
+    }
+  }, []);
+
   useFrame((_, delta) => {
     governor.recordFrameDelta(delta * 1000);
     const now = performance.now();
@@ -90,6 +96,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
 
   const [webglOk, setWebglOk] = useState<boolean>(() => detectWebGLSupport());
   const [contextLost, setContextLost] = useState(false);
+  const [doctorMounted, setDoctorMounted] = useState(false);
   const [perf, setPerf] = useState<RuntimePerfSample | null>(null);
   const [showPerfHud, setShowPerfHud] = useState(false);
   const activeTier = !webglOk || contextLost || qualityMode === "2D_FALLBACK" ? "2D_FALLBACK" : resolvedTier;
@@ -177,7 +184,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
           <div
             data-testid="doctor-activity-badge"
             data-doctor-state={doctorState}
-            data-asset-status={assetStatus}
+            data-asset-status={activeTier === "2D_FALLBACK" ? "FALLBACK_2D" : doctorMounted ? "READY" : "LOADING"}
             className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#DCE8F0] bg-white/95 px-3 py-1.5 text-xs font-medium text-[#183247] shadow-xs"
           >
             <span
@@ -280,7 +287,11 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
                 onSelectTablet={onSelectTablet}
               />
               <Suspense fallback={null}>
-                <DoctorCharacter animationState={doctorState} quality={qualityPreset} />
+                <DoctorCharacter
+                  animationState={doctorState}
+                  quality={qualityPreset}
+                  onReady={() => setDoctorMounted(true)}
+                />
               </Suspense>
               <ConsultationCameraRig />
               <TelemetryProbe onTelemetry={setPerf} />

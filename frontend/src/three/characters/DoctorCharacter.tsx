@@ -22,6 +22,7 @@ interface DoctorCharacterProps {
   animationState: DoctorAnimationState;
   quality: QualityPresetSettings;
   position?: [number, number, number];
+  onReady?: () => void;
 }
 
 /**
@@ -34,6 +35,7 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
   animationState,
   quality,
   position = [0, 0.43, -0.58],
+  onReady,
 }) => {
   const glbUrl = DOCTOR_GLB_BY_LOD[quality.lodIndex] ?? DOCTOR_GLB_BY_LOD[0];
   const prevGlbUrlRef = useRef<string | null>(null);
@@ -171,11 +173,12 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
     morphMeshesRef.current = morphs;
     currentClipRef.current = null;
     setAssetStatus("READY", `Loaded ${glbUrl.split("/").pop()} (${names.length} clips)`);
+    onReady?.();
 
     return () => {
       mixer.stopAllAction();
     };
-  }, [modelScene, mixer, glbUrl, names.length, setAssetStatus]);
+  }, [modelScene, mixer, glbUrl, names.length, setAssetStatus, onReady]);
 
   // Trigger smooth crossfaded clip transitions strictly when animationState changes
   useEffect(() => {

@@ -103,13 +103,13 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     await expect(page.getByTestId("doctor-activity-badge")).toHaveAttribute("data-asset-status", "READY", {
       timeout: 30_000,
     });
-    // Wait until full 3D doctor mesh renders cleanly (>25,000 tris on HIGH/BALANCED/LOW)
+    // Wait until full 3D doctor mesh renders cleanly (>45,000 tris ensures GLB draw, not furniture-only)
     await page.waitForFunction(
-      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 25000,
+      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 45000,
       null,
       { timeout: 30_000 },
     );
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(900);
     await shot(page, "04_greeting_animation.png");
     await shot(page, "02_main_consultation_room.png");
     record("SCEN_04", "Consultation", "Start session enters consultation room with doctor GREETING");
@@ -357,15 +357,26 @@ test.describe("SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification 
     await page.getByRole("link", { name: /Settings/i }).click();
     await page.getByTestId("quality-btn-BALANCED").click();
     await page.getByRole("link", { name: /Consultation Room/i }).click();
+    await expect(page.getByTestId("doctor-activity-badge")).toHaveAttribute("data-asset-status", "READY", {
+      timeout: 30_000,
+    });
     await page.waitForFunction(
-      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 15000,
+      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 45000,
       null,
-      { timeout: 25_000 },
+      { timeout: 30_000 },
     );
     await page.getByTestId("finish-consultation-btn").click();
     await expect(page).toHaveURL(/\/assessment\/sess_/);
     // Navigate back once to capture doctor EXPLAINING/COMPLETED state cleanly
     await page.getByRole("link", { name: /Consultation Room/i }).click();
+    await expect(page.getByTestId("doctor-activity-badge")).toHaveAttribute("data-asset-status", "READY", {
+      timeout: 30_000,
+    });
+    await page.waitForFunction(
+      () => ((window as unknown as { __SYMPAKIN_PERF__?: { triangles?: number } }).__SYMPAKIN_PERF__?.triangles ?? 0) > 45000,
+      null,
+      { timeout: 30_000 },
+    );
     await page.waitForTimeout(900);
     await shot(page, "10_explanation_state.png");
     record("SCEN_39", "Consultation", "Finish & View Summary transitions consultation to EXPLAINING/COMPLETED");
