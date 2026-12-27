@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useDeferredValue, useEffect, useMemo, useRef } from "react";
 import { useAnimations, useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -37,7 +37,8 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
   position = [0, 0.43, -0.58],
   onReady,
 }) => {
-  const glbUrl = DOCTOR_GLB_BY_LOD[quality.lodIndex] ?? DOCTOR_GLB_BY_LOD[0];
+  const rawGlbUrl = DOCTOR_GLB_BY_LOD[quality.lodIndex] ?? DOCTOR_GLB_BY_LOD[0];
+  const glbUrl = useDeferredValue(rawGlbUrl);
   const prevGlbUrlRef = useRef<string | null>(null);
   const gltf = useGLTF(glbUrl);
   useEffect(() => {

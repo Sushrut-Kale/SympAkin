@@ -1,0 +1,610 @@
+{
+  "started_utc": "2026-12-27T10:47:49.490Z",
+  "completed_utc": "2026-12-27T10:52:56.010Z",
+  "elapsed_seconds": 307,
+  "cycles_completed": 30,
+  "unexpected_page_errors": [],
+  "unexpected_console_errors": [],
+  "samples": [
+    {
+      "cycle": 1,
+      "elapsed_sec": 15,
+      "doctor_perf": {
+        "fps": 21.6,
+        "frameTimeMs": 46.38,
+        "p95FrameTimeMs": 342.9,
+        "drawCalls": 76,
+        "triangles": 91296,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 715.83,
+      "nlp_worker_rss_mb": 1569.02,
+      "node_rss_mb": 252.68,
+      "browser_rss_mb": 2071.37,
+      "combined_stack_rss_mb": 4608.9,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1566
+    },
+    {
+      "cycle": 2,
+      "elapsed_sec": 28,
+      "doctor_perf": {
+        "fps": 26.9,
+        "frameTimeMs": 37.14,
+        "p95FrameTimeMs": 276.7,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 715.98,
+      "nlp_worker_rss_mb": 1568.8,
+      "node_rss_mb": 257.47,
+      "browser_rss_mb": 2319.9,
+      "combined_stack_rss_mb": 4862.14,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 3,
+      "elapsed_sec": 33,
+      "doctor_perf": {
+        "fps": 54.6,
+        "frameTimeMs": 18.33,
+        "p95FrameTimeMs": 20.4,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 716.07,
+      "nlp_worker_rss_mb": 1569.13,
+      "node_rss_mb": 258.52,
+      "browser_rss_mb": 1660.27,
+      "combined_stack_rss_mb": 4203.99,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 4,
+      "elapsed_sec": 47,
+      "doctor_perf": {
+        "fps": 27.2,
+        "frameTimeMs": 36.79,
+        "p95FrameTimeMs": 273.2,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 1374.19,
+      "nlp_worker_rss_mb": 1567.99,
+      "node_rss_mb": 257.95,
+      "browser_rss_mb": 2384.48,
+      "combined_stack_rss_mb": 5584.61,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 5,
+      "elapsed_sec": 59,
+      "doctor_perf": {
+        "fps": 30.6,
+        "frameTimeMs": 32.71,
+        "p95FrameTimeMs": 257.4,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 1374.8,
+      "nlp_worker_rss_mb": 1568.53,
+      "node_rss_mb": 260.12,
+      "browser_rss_mb": 2625.11,
+      "combined_stack_rss_mb": 5828.55,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 6,
+      "elapsed_sec": 71,
+      "doctor_perf": {
+        "fps": 30.3,
+        "frameTimeMs": 33.03,
+        "p95FrameTimeMs": 251.5,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 1257.7,
+      "nlp_worker_rss_mb": 1568.51,
+      "node_rss_mb": 221.67,
+      "browser_rss_mb": 3019.97,
+      "combined_stack_rss_mb": 6067.85,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 7,
+      "elapsed_sec": 85,
+      "doctor_perf": {
+        "fps": 30.7,
+        "frameTimeMs": 32.53,
+        "p95FrameTimeMs": 253.8,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 1200.2,
+      "nlp_worker_rss_mb": 1188.63,
+      "node_rss_mb": 213.38,
+      "browser_rss_mb": 3318.37,
+      "combined_stack_rss_mb": 5920.57,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 8,
+      "elapsed_sec": 97,
+      "doctor_perf": {
+        "fps": 29.1,
+        "frameTimeMs": 34.39,
+        "p95FrameTimeMs": 277.1,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 1200.2,
+      "nlp_worker_rss_mb": 1156.07,
+      "node_rss_mb": 204.07,
+      "browser_rss_mb": 3429.14,
+      "combined_stack_rss_mb": 5989.48,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 9,
+      "elapsed_sec": 109,
+      "doctor_perf": {
+        "fps": 30.7,
+        "frameTimeMs": 32.54,
+        "p95FrameTimeMs": 255.9,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 1048.79,
+      "nlp_worker_rss_mb": 1155.98,
+      "node_rss_mb": 195.31,
+      "browser_rss_mb": 3636.47,
+      "combined_stack_rss_mb": 6036.55,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 10,
+      "elapsed_sec": 123,
+      "doctor_perf": {
+        "fps": 24,
+        "frameTimeMs": 41.64,
+        "p95FrameTimeMs": 298,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 993.32,
+      "nlp_worker_rss_mb": 1143.32,
+      "node_rss_mb": 193.38,
+      "browser_rss_mb": 3942.45,
+      "combined_stack_rss_mb": 6272.48,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 11,
+      "elapsed_sec": 136,
+      "doctor_perf": {
+        "fps": 29.9,
+        "frameTimeMs": 33.49,
+        "p95FrameTimeMs": 269.5,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 993.38,
+      "nlp_worker_rss_mb": 1121.48,
+      "node_rss_mb": 193.66,
+      "browser_rss_mb": 3918.51,
+      "combined_stack_rss_mb": 6227.02,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 12,
+      "elapsed_sec": 149,
+      "doctor_perf": {
+        "fps": 30.5,
+        "frameTimeMs": 32.76,
+        "p95FrameTimeMs": 265.8,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.14,
+      "nlp_worker_rss_mb": 909.17,
+      "node_rss_mb": 190.59,
+      "browser_rss_mb": 3953.4,
+      "combined_stack_rss_mb": 6002.3,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1566
+    },
+    {
+      "cycle": 13,
+      "elapsed_sec": 164,
+      "doctor_perf": {
+        "fps": 25.2,
+        "frameTimeMs": 39.7,
+        "p95FrameTimeMs": 282,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.29,
+      "nlp_worker_rss_mb": 909.38,
+      "node_rss_mb": 190.88,
+      "browser_rss_mb": 3915.06,
+      "combined_stack_rss_mb": 5964.6,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 14,
+      "elapsed_sec": 176,
+      "doctor_perf": {
+        "fps": 28.8,
+        "frameTimeMs": 34.67,
+        "p95FrameTimeMs": 269.8,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.34,
+      "nlp_worker_rss_mb": 909.81,
+      "node_rss_mb": 188.68,
+      "browser_rss_mb": 3868.14,
+      "combined_stack_rss_mb": 5915.97,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 15,
+      "elapsed_sec": 189,
+      "doctor_perf": {
+        "fps": 33.8,
+        "frameTimeMs": 29.6,
+        "p95FrameTimeMs": 244.5,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.39,
+      "nlp_worker_rss_mb": 909.99,
+      "node_rss_mb": 191.09,
+      "browser_rss_mb": 3754.37,
+      "combined_stack_rss_mb": 5804.84,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 16,
+      "elapsed_sec": 202,
+      "doctor_perf": {
+        "fps": 29.1,
+        "frameTimeMs": 34.36,
+        "p95FrameTimeMs": 261,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.46,
+      "nlp_worker_rss_mb": 909.2,
+      "node_rss_mb": 189.9,
+      "browser_rss_mb": 3736.54,
+      "combined_stack_rss_mb": 5785.09,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 17,
+      "elapsed_sec": 215,
+      "doctor_perf": {
+        "fps": 30.9,
+        "frameTimeMs": 32.39,
+        "p95FrameTimeMs": 244.1,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.72,
+      "nlp_worker_rss_mb": 909.14,
+      "node_rss_mb": 194.16,
+      "browser_rss_mb": 3743.45,
+      "combined_stack_rss_mb": 5796.46,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1566
+    },
+    {
+      "cycle": 18,
+      "elapsed_sec": 227,
+      "doctor_perf": {
+        "fps": 30.7,
+        "frameTimeMs": 32.61,
+        "p95FrameTimeMs": 257.8,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.75,
+      "nlp_worker_rss_mb": 911.8,
+      "node_rss_mb": 194.71,
+      "browser_rss_mb": 3738.23,
+      "combined_stack_rss_mb": 5794.48,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 19,
+      "elapsed_sec": 240,
+      "doctor_perf": {
+        "fps": 29.1,
+        "frameTimeMs": 34.42,
+        "p95FrameTimeMs": 265.5,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.8,
+      "nlp_worker_rss_mb": 910.8,
+      "node_rss_mb": 194.96,
+      "browser_rss_mb": 2733.87,
+      "combined_stack_rss_mb": 4789.44,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 20,
+      "elapsed_sec": 245,
+      "doctor_perf": {
+        "fps": 51.6,
+        "frameTimeMs": 19.36,
+        "p95FrameTimeMs": 33.4,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.76,
+      "nlp_worker_rss_mb": 911.5,
+      "node_rss_mb": 193.55,
+      "browser_rss_mb": 2673.14,
+      "combined_stack_rss_mb": 4727.95,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 21,
+      "elapsed_sec": 251,
+      "doctor_perf": {
+        "fps": 55.3,
+        "frameTimeMs": 18.07,
+        "p95FrameTimeMs": 19.2,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.78,
+      "nlp_worker_rss_mb": 911.14,
+      "node_rss_mb": 195.2,
+      "browser_rss_mb": 2626.95,
+      "combined_stack_rss_mb": 4683.07,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 22,
+      "elapsed_sec": 258,
+      "doctor_perf": {
+        "fps": 54.2,
+        "frameTimeMs": 18.44,
+        "p95FrameTimeMs": 18.1,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.81,
+      "nlp_worker_rss_mb": 912.48,
+      "node_rss_mb": 191.34,
+      "browser_rss_mb": 2629.23,
+      "combined_stack_rss_mb": 4682.86,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 23,
+      "elapsed_sec": 264,
+      "doctor_perf": {
+        "fps": 55.3,
+        "frameTimeMs": 18.09,
+        "p95FrameTimeMs": 19.4,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.81,
+      "nlp_worker_rss_mb": 912.25,
+      "node_rss_mb": 196.38,
+      "browser_rss_mb": 2647.9,
+      "combined_stack_rss_mb": 4706.34,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1574
+    },
+    {
+      "cycle": 24,
+      "elapsed_sec": 269,
+      "doctor_perf": {
+        "fps": 55.2,
+        "frameTimeMs": 18.12,
+        "p95FrameTimeMs": 19.4,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.82,
+      "nlp_worker_rss_mb": 911.28,
+      "node_rss_mb": 196.79,
+      "browser_rss_mb": 2662.05,
+      "combined_stack_rss_mb": 4719.94,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1590
+    },
+    {
+      "cycle": 25,
+      "elapsed_sec": 276,
+      "doctor_perf": {
+        "fps": 52.3,
+        "frameTimeMs": 19.1,
+        "p95FrameTimeMs": 34,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.83,
+      "nlp_worker_rss_mb": 911.23,
+      "node_rss_mb": 193.25,
+      "browser_rss_mb": 2675.22,
+      "combined_stack_rss_mb": 4729.53,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 26,
+      "elapsed_sec": 281,
+      "doctor_perf": {
+        "fps": 54.1,
+        "frameTimeMs": 18.49,
+        "p95FrameTimeMs": 19.8,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.84,
+      "nlp_worker_rss_mb": 911.43,
+      "node_rss_mb": 197.05,
+      "browser_rss_mb": 2682.66,
+      "combined_stack_rss_mb": 4740.98,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 27,
+      "elapsed_sec": 287,
+      "doctor_perf": {
+        "fps": 54.4,
+        "frameTimeMs": 18.39,
+        "p95FrameTimeMs": 19.5,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 949.86,
+      "nlp_worker_rss_mb": 911.84,
+      "node_rss_mb": 197.62,
+      "browser_rss_mb": 2682.43,
+      "combined_stack_rss_mb": 4741.76,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 28,
+      "elapsed_sec": 294,
+      "doctor_perf": {
+        "fps": 52.6,
+        "frameTimeMs": 19.01,
+        "p95FrameTimeMs": 33.7,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 743.14,
+      "nlp_worker_rss_mb": 431.52,
+      "node_rss_mb": 197.73,
+      "browser_rss_mb": 2653.04,
+      "combined_stack_rss_mb": 4025.43,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 29,
+      "elapsed_sec": 300,
+      "doctor_perf": {
+        "fps": 53.9,
+        "frameTimeMs": 18.55,
+        "p95FrameTimeMs": 18.7,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 743.15,
+      "nlp_worker_rss_mb": 433.1,
+      "node_rss_mb": 198.59,
+      "browser_rss_mb": 2644,
+      "combined_stack_rss_mb": 4018.85,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    },
+    {
+      "cycle": 30,
+      "elapsed_sec": 305,
+      "doctor_perf": {
+        "fps": 51,
+        "frameTimeMs": 19.62,
+        "p95FrameTimeMs": 38.2,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "backend_rss_mb": 743.15,
+      "nlp_worker_rss_mb": 432.12,
+      "node_rss_mb": 199.68,
+      "browser_rss_mb": 2650.02,
+      "combined_stack_rss_mb": 4024.98,
+      "cuda_vram_mb": 0,
+      "gpu_total_used_mb": 1582
+    }
+  ]
+}
