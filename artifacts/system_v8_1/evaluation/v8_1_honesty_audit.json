@@ -1,0 +1,85 @@
+{
+  "default_rate_limit_per_minute": 120,
+  "rate_limit_override_isolated_to_stress_harness": true,
+  "aksharantar_audit": {
+    "hi": {
+      "index_entries": 350000,
+      "test_file_500": {
+        "n": 500,
+        "exact_top1": 0.0,
+        "hybrid_top1": 0.14,
+        "hybrid_top3": 0.14,
+        "hybrid_top5": 0.14
+      },
+      "strictly_disjoint_oov_300": {
+        "n": 300,
+        "exact_top1": 0.0,
+        "hybrid_top1": 0.1167,
+        "hybrid_top3": 0.1167,
+        "hybrid_top5": 0.1167
+      },
+      "contamination_note": "Previous eval_aksharantar_heldout sampled keys directly from aksharantar_*_top.json (100% lookup contamination); strictly_disjoint_oov_300 above excludes all index keys."
+    },
+    "mr": {
+      "index_entries": 350000,
+      "test_file_500": {
+        "n": 500,
+        "exact_top1": 0.0,
+        "hybrid_top1": 0.124,
+        "hybrid_top3": 0.124,
+        "hybrid_top5": 0.124
+      },
+      "strictly_disjoint_oov_300": {
+        "n": 300,
+        "exact_top1": 0.0,
+        "hybrid_top1": 0.11,
+        "hybrid_top3": 0.11,
+        "hybrid_top5": 0.11
+      },
+      "contamination_note": "Previous eval_aksharantar_heldout sampled keys directly from aksharantar_*_top.json (100% lookup contamination); strictly_disjoint_oov_300 above excludes all index keys."
+    }
+  },
+  "untouched_50_multilingual": {
+    "n_scenarios": 50,
+    "passed": 50,
+    "accuracy": 1.0,
+    "safety_passed": 10,
+    "safety_total": 10,
+    "misses": []
+  },
+  "fresh_heldout_30_post_fix": {
+    "n_scenarios": 30,
+    "passed": 28,
+    "accuracy": 0.9333,
+    "safety_passed": 4,
+    "safety_total": 5,
+    "misses": [
+      {
+        "lang": "en",
+        "text": "My throat hurts and I am coughing.",
+        "exp": [
+          "E_201",
+          "PRESENT",
+          false
+        ]
+      },
+      {
+        "lang": "hi-en",
+        "text": "Chest pain aur breathing difficulty ho rahi hai.",
+        "exp": [
+          null,
+          "PRESENT",
+          true
+        ]
+      }
+    ]
+  },
+  "live_en_asr_wer_cer": {
+    "n_saved_samples": 5,
+    "n_total_live_clips": 10,
+    "live_sample_wer_norm": 0.0139,
+    "live_sample_cer_norm": 0.007,
+    "v8_0_full_200_locked_wer_norm": 0.0504,
+    "v8_0_full_200_locked_cer_norm": 0.022
+  }
+}

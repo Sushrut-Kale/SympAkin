@@ -68,10 +68,10 @@ _HYPOTHETICAL_RE = re.compile(
 
 # Historical / resolved
 _HISTORICAL_RE = re.compile(
-    r"(?:\b(?:last\s+year|years?\s+ago|months?\s+ago|previously|in\s+the\s+past|used\s+to\s+have|history\s+of|resolved|recovered|went\s+away)\b"
+    r"(?:\b(?:last\s+year|last\s+month|years?\s+ago|months?\s+ago|previously|in\s+the\s+past|used\s+to\s+have|history\s+of|resolved|recovered|went\s+away)\b"
     r"|(?<![\u0900-\u097F\w])(?:पिछले\s+साल|पिछले\s+महीने|पहले\s+हुआ\s+था|ठीक\s+हो\s+गया|खत्म\s+हो\s+गया|था|थी|"
-    r"गेल्या\s+वर्षी|गेल्या\s+महिन्यात|आला\s+होता|आली\s+होती|झाला\s+होता|बरा\s+झाला|बरी\s+झाली|"
-    r"pichle\s+saal|gelya\s+varshi|aala\s+hota|tha\s+ab\s+nahi)(?![\u0900-\u097F\w]))",
+    r"गेल्या\s+वर्षी|गेल्या\s+महिन्यात|महिन्यांपूर्वी|आला\s+होता|आली\s+होती|झाला\s+होता|होता|होती|बरा\s+झाला|बरी\s+झाली|"
+    r"pichle\s+saal|pichle\s+mahine|gelya\s+varshi|gelya\s+mahinyat|aala\s+hota|tha\s+ab\s+nahi)(?![\u0900-\u097F\w]))",
     re.IGNORECASE,
 )
 
