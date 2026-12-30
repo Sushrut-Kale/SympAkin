@@ -1,0 +1,8 @@
+{
+  "cold_backend_ready_ms": 25990,
+  "cold_frontend_ready_ms": 18,
+  "cold_total_ms": 26020,
+  "warm_backend_ready_ms": 26114,
+  "warm_total_ms": 26118,
+  "measured_at_utc": "2026-12-30T20:57:01.201Z"
+}

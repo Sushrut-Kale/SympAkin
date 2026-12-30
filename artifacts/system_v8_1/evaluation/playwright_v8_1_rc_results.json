@@ -1,0 +1,198 @@
+{
+  "total": 22,
+  "passed": 22,
+  "cspErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "screenshots": [
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_01_reception_1440.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S06"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_02_consult_en_1440.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S07"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_03_doctor_closeup_hairline_fix.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S08"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_04_system_status_v8_1.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S09"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_05_settings_v8_1.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S11"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_06_hi_mic_restricted.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S12"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_07_mr_mic_restricted.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S14"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_08_proposals_pending.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S16"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_09_confirmed_questioning.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S17"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_10_mobile_360_compact_caption.png",
+      "viewport": "360x800",
+      "scenario_id": "V81_S18"
+    },
+    {
+      "file": "artifacts/system_v8_1/screenshots/v8_1_11_2d_fallback.png",
+      "viewport": "1440x900",
+      "scenario_id": "V81_S19"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "V81_S01",
+      "name": "Voice status reports whisper-large-v3-turbo",
+      "status": "PASS",
+      "detail": "{\"requested_language\":\"en\",\"detected_language\":\"en\",\"selected_model_id\":\"openai/whisper-large-v3-turbo\",\"model_revision\":\"local-cfg-c5b526b3e3cd\",\"artifact_hash\":\"542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1\",\"device\":\"cuda\",\"precision\":\"float16\",\"qualification_status\":\"QUALIFIED_RESEARCH\",\"fallback_status\":\"TYPED_FALLBACK_AVAILABLE\",\"worker_ready\":true}"
+    },
+    {
+      "id": "V81_S02",
+      "name": "Marathi Bol TTS Q8 default enabled",
+      "status": "PASS",
+      "detail": "q8=true"
+    },
+    {
+      "id": "V81_S03",
+      "name": "Language capabilities schema 2.1.0-v8.1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S04",
+      "name": "Live ASR identity matches across language & voice APIs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S05",
+      "name": "Experimental Indic voice disabled by default",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S06",
+      "name": "Reception loads cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S07",
+      "name": "EN consultation room ready",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S08",
+      "name": "Doctor closeup hairline alphaTest fix rendered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S09",
+      "name": "System Status shows openai/whisper-large-v3-turbo",
+      "status": "PASS",
+      "detail": "Restricted Technical Backend Status\n\nPublic read-only operational readiness (zero administrative credentials embedded).\n\nOffline Loopback Mode\nCore Assessment & Safety Readiness\nHealth status: ready\nS"
+    },
+    {
+      "id": "V81_S10",
+      "name": "System Status shows QUALIFIED_RESEARCH & Q8 true",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S11",
+      "name": "Experimental Indic voice toggle default OFF",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S12",
+      "name": "Hindi mode disables voice mic by default",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S13",
+      "name": "Hindi mode displays typed fallback note",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S14",
+      "name": "Marathi mode disables voice mic by default",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S15",
+      "name": "EN mode keeps voice mic enabled",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S16",
+      "name": "Pending proposals require explicit confirmation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S17",
+      "name": "Confirmed proposals advance adaptive questioning",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S18",
+      "name": "Mobile 360x800 zero overflow & compact caption",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S19",
+      "name": "2D fallback renders cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V81_S20",
+      "name": "Zero CSP console errors",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "id": "V81_S21",
+      "name": "Zero uncaught page errors",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "id": "V81_S22",
+      "name": "Zero external HTTP requests",
+      "status": "PASS",
+      "detail": "0"
+    }
+  ]
+}

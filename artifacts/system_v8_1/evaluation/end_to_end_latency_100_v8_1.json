@@ -1,0 +1,41 @@
+{
+  "turns": 100,
+  "scope_note": "Full offline speech-in to speech-out turn (ASR + NLP + SQLite confirmation + Bayesian/EIG + Kokoro TTS + timeline), excluding human review time.",
+  "stages_ms": {
+    "asr_turbo_cuda": {
+      "p50": 329.57,
+      "p95": 385.63,
+      "p99": 407.21
+    },
+    "nlp_extraction": {
+      "p50": 16.94,
+      "p95": 22.11,
+      "p99": 28.23
+    },
+    "confirmation_db_commit": {
+      "p50": 13.0,
+      "p95": 15.76,
+      "p99": 17.8
+    },
+    "bayesian_eig_next_q": {
+      "p50": 0.84,
+      "p95": 1.38,
+      "p99": 1.73
+    },
+    "tts_first_playable_audio": {
+      "p50": 657.04,
+      "p95": 822.27,
+      "p99": 902.57
+    },
+    "tts_complete_synthesis": {
+      "p50": 657.17,
+      "p95": 822.39,
+      "p99": 902.83
+    },
+    "total_complete_speech_turn": {
+      "p50": 1042.88,
+      "p95": 1232.66,
+      "p99": 1285.55
+    }
+  }
+}

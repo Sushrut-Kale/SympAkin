@@ -23,6 +23,7 @@ ROOT = Path(r"S:\SympAkin")
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from backend.app.config.settings import load_settings
 from backend.app.services.assessment_service import AssessmentService
 from nlp.multilingual.integration.pipeline import analyze_multilingual_turn
 from voice.configs.settings import load_voice_settings
@@ -200,7 +201,7 @@ def _run_bench(rt: VoiceWorkerClient, vs: Any, proc: psutil.Process, boot_ms: fl
     print(f"[ASR] tested={len(asr_rows)} p50={asr_out['p50_latency_ms']}ms hi_blocked={hi_blocked} mr_blocked={mr_blocked}", flush=True)
 
     # 3. Complete 100-Turn End-to-End Conversational Latency (ASR + NLP + Confirmation + Bayesian/EIG + TTS)
-    svc = AssessmentService()
+    svc = AssessmentService(load_settings())
     st_asr, st_nlp, st_conf, st_eig, st_tts_ttfa, st_tts_tot, st_total = [], [], [], [], [], [], []
     # Reuse 5 EN clips across 100 representative turns
     clip_b64s = [base64.b64encode(c["path"].read_bytes()).decode("ascii") for c in clips[:5]]

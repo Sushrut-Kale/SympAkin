@@ -56,7 +56,7 @@ test("SympAkin V8.0 Full System — 105 Live Browser Scenarios & 32 Screenshots"
   const vc = await (await request.get(`${BACKEND}/api/v1/voice/capabilities`)).json();
   rec("S003", "Voice capabilities offline_only", vc.offline_only === true);
   const lc = await (await request.get(`${BACKEND}/api/v1/language/capabilities`)).json();
-  rec("S004", "Language API v8.0 schema", String(lc.schema_version || "").includes("v8.0"));
+  rec("S004", "Language API v8.0+ schema", /v8\.(0|1)/.test(String(lc.schema_version || "")));
   rec("S005", "Categorical values 764/764 exposed", lc.terminology_coverage?.categorical_value_token_localized === 764, JSON.stringify(lc.terminology_coverage));
   const cv = await (await request.get(`${BACKEND}/api/v1/language/categorical-values?evidence_id=E_55`)).json();
   rec("S006", "Categorical values query E_55", Array.isArray(cv.entries) && cv.entries.length >= 100, `n=${cv.entries?.length}`);
