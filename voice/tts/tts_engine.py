@@ -13,7 +13,7 @@ import numpy as np
 
 from voice.alignment.aligner import align_kokoro_timings, align_piper_acoustic_dp
 from voice.phonemes.phonemizer import phonemize_with_piper
-from voice.tts.pronunciation import normalize_for_speech, segment_sentences
+from voice.tts.pronunciation import coalesce_sentences_for_tts, normalize_for_speech, segment_sentences
 
 PIPER_VOICE_LICENSES: dict[str, str] = {
     "en_US-lessac-medium": "RESTRICTED_RESEARCH_ONLY_NONCOMMERCIAL (Lessac/Blizzard corpus)",
@@ -100,7 +100,10 @@ class KokoroTtsEngine:
 
     def warmup(self) -> float:
         t0 = time.perf_counter()
-        self.kokoro.create("Ready.", voice=self.default_voice, speed=1.0, lang="en-us")
+        if hasattr(self.kokoro, "create_timed"):
+            self.kokoro.create_timed("Ready.", voice=self.default_voice, speed=1.0, lang="en-us")
+        else:
+            self.kokoro.create("Ready.", voice=self.default_voice, speed=1.0, lang="en-us")
         return round((time.perf_counter() - t0) * 1000.0, 2)
 
     def synthesize(
@@ -121,7 +124,7 @@ class KokoroTtsEngine:
         bounded_speed = max(0.75, min(1.35, float(speed)))
         chosen_voice = voice_id or self.default_voice
         kokoro_lang = "en-gb" if chosen_voice.startswith(("bm_", "bf_")) else "en-us"
-        sentences = segment_sentences(cleaned_raw)
+        sentences = coalesce_sentences_for_tts(cleaned_raw)
         if not sentences:
             raise ValueError("No speakable content after normalization.")
 
@@ -247,7 +250,7 @@ class KokoroTtsEngine:
 
 
 class PiperTtsEngine:
-    """Offline MIT-licensed Piper neural ONNX TTS engine running cleanly on CPU."""
+    """Offline Piper neural ONNX TTS engine (runtime wrapper MIT; voice model licenses tracked in PIPER_VOICE_LICENSES)."""
 
     def __init__(self, model_path: Path) -> None:
         if not model_path.is_file():

@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0.0",
+  "demo_mp4": {
+    "mp4_path": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\v7_0_b_digital_human_demo.mp4",
+    "size_bytes": 6014381,
+    "duration_sec": 179.88,
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "frames": 4472
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "frames": 4217
+      }
+    ],
+    "source_webm": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\page@33b5d816fe833aef054c104d208365fd.webm",
+    "source_webm_duration_sec": 178.88,
+    "audio_cues_muxed": 6,
+    "video_frames_written": 4472
+  },
+  "file_count": 54,
+  "files": [
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_2d_fallback.png",
+      "bytes": 215114,
+      "sha256": "a2f5c3015c4e8b382c76acecee286012d103353e6fd75ab31b8949f2c86dc0df"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_bodymap.png",
+      "bytes": 268663,
+      "sha256": "12175ea8d25d97404e399e7fe2b3f3dbc2fb84e395e140f5758da4c2bcd52220"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_consultation.png",
+      "bytes": 245152,
+      "sha256": "e218ce24ae0562a4fe6072add5c1169bcb52b45fb0d1d213c87c50398c4f4407"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_full_bodymap.png",
+      "bytes": 221820,
+      "sha256": "64f00a73b8bb48d0a8388c13ff18d4ad0361502b0d320e0cca91e0c76f32757c"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_paused_lipsync.png",
+      "bytes": 295701,
+      "sha256": "209efb5a515f7d1af325da8506f376a2a796e4fe55a4f3f1ad7b5eb79f2562a5"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_piper_dp_badge.png",
+      "bytes": 270172,
+      "sha256": "01ac45a2021dee98753af7493f50df570f82cc34b8b046fe100a522ba00e1a29"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_reception.png",
+      "bytes": 153959,
+      "sha256": "3e6294192e3d25831adae60474995e3323564c432ce39ca67b500fea049f1d7d"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_safety_alert.png",
+      "bytes": 300510,
+      "sha256": "7235b9a1b4197143e5a56d52e25f09d7960f04f1f37e14b90ae5c03d21909712"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_settings_voices.png",
+      "bytes": 126273,
+      "sha256": "0f6e0aeb80163026d5abb40bc4b77fa93b0243a51af43fe24ce0d03c4aeb2921"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_speaking_closeup.png",
+      "bytes": 297315,
+      "sha256": "f47cc3931205482ff975e6cf40e167d298c49b927bdaab26234ae2f87b56da0f"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_summary.png",
+      "bytes": 181183,
+      "sha256": "aca5044654e696b82d4ab736ff60a70aed3373cba48259e53f061617ead88f11"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/after_v7_0_b_tablet_notetaking.png",
+      "bytes": 266245,
+      "sha256": "58990a6fc02aed07f597f3c6f56070bc4447aef36281f554a01525e5dc4f90c8"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/before_v7_0_a_consultation.png",
+      "bytes": 244182,
+      "sha256": "f6007af9660a8bed47fa6a938024abe15871dd80ec140d034b6e5ccac24204b9"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/before_v7_0_a_speaking.png",
+      "bytes": 269371,
+      "sha256": "94e293117fac9ef1bd417e579debb5787cf3da849ca71fc3920ac1e54bd4c4ce"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/comparison_v7_0_a_vs_v7_0_b_consultation.png",
+      "bytes": 135865,
+      "sha256": "63e789eeb76f47024a4ad18ee815d50a11951d64800b8f24882d1ff43da81e59"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/comparison_v7_0_a_vs_v7_0_b_speaking.png",
+      "bytes": 167346,
+      "sha256": "cdf65b52addb981d456ef62c3a0d14b78f99d3c9c3f84d2d5ba985cbe6add52a"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/contact_sheet_15_visemes.png",
+      "bytes": 932476,
+      "sha256": "77d046bd168c486c0f13adbbde7eba9da4831259d20fbb26b1ff33fb9caab72e"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/contact_sheet_expressions_and_gaze.png",
+      "bytes": 314585,
+      "sha256": "ef607d6bd448fd671b6f351dd1a8faf62fa8a4f8885fac43a6dc76173360b992"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/lipsync_frame_mid_utterance.png",
+      "bytes": 298118,
+      "sha256": "b2e2e503622c4c349d02743f870e9e29efec4c2b1fc5d7818585206b01b6c41b"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/software_swiftshader_render.png",
+      "bytes": 207486,
+      "sha256": "5406e2f846edca07840a89697a4823aef12263ea403b0609f729c7655c4ec3ee"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/tier_BALANCED.png",
+      "bytes": 275023,
+      "sha256": "d8063d0a8266724c43834ba7a2e82a6469d8e1adc9d926e2dc249d3b7be7a54f"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/tier_HIGH.png",
+      "bytes": 269908,
+      "sha256": "b37d6443b81caf86a28cf5036c72f25c7861c8563d44dce57cec7242e94f34c3"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/tier_LOW.png",
+      "bytes": 254711,
+      "sha256": "1d905d1a8f70f2c2b3163ca74facc7e4bea9b5dbde35bcbe5c6b6a597f3957c0"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/viewport_mobile_390px.png",
+      "bytes": 82408,
+      "sha256": "a85539f68ce90633811f6bb74f861ad0787712167c80ef125190d76c79cdb574"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/viewport_tablet_768px.png",
+      "bytes": 195632,
+      "sha256": "2254d3e4a4548e6274760637536452fe047df709d78c31fd4bb3848dc98580d7"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/expr_attentive.png",
+      "bytes": 201722,
+      "sha256": "1418a5813e838fcbe8f9d1b32eb7cc31ad978287fe0bc45f30b06b31c6826b1c"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/expr_blink_closed.png",
+      "bytes": 200624,
+      "sha256": "2fa19b180468c9ab4bb852baa529e5f6d9505f4de9f35ef1da8c17d4020d23ba"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/expr_concerned.png",
+      "bytes": 201821,
+      "sha256": "0b2746d39e924d4b0c15791da540a6437f4a63ca00646c533996730210e24dc4"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/expr_gaze_tablet.png",
+      "bytes": 201828,
+      "sha256": "a3146ca74c75d05a573d2de19b0c85bbb8b0ff7f9f493304ba938fc1f9abd294"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/expr_inquiring.png",
+      "bytes": 202225,
+      "sha256": "85f268e1dc15cc5894b2dae8f1cccb1640c2fe855336caff7f709d3c2338dbe5"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/expr_neutral.png",
+      "bytes": 201543,
+      "sha256": "60258807df5f71d539c29c869d4cef45e41481de3ae6000adeabf2d00596c78d"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/expr_thoughtful.png",
+      "bytes": 201225,
+      "sha256": "d99f0c02a929f1ecf2374681aa0e49fa1a2ef7762bc8f088b050de416d2db0d5"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/expr_warm_greeting.png",
+      "bytes": 201645,
+      "sha256": "e501a0d70ed56bccdef2a779a31a7883f023a6e9f1de1070c151424fb87a8d3e"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/render_manifest.json",
+      "bytes": 2642,
+      "sha256": "c6325b8ce6371dcedff18b0592579bcb45553f79d0142517d1029f25ce1ce66c"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/teeth_jawOpen_check.png",
+      "bytes": 207765,
+      "sha256": "131cbd65d5d97fc820e93c8b7d04a1832a9103f34d9668920582bb1d58632700"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_aa.png",
+      "bytes": 208231,
+      "sha256": "c3526549f2bc4a0dee1f6add10dd2eaffc29499baa89d2ee30d955fd95a4819f"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_CH.png",
+      "bytes": 207416,
+      "sha256": "45f0bbd002c5079423054bd5d484a91aeb909aaeb18ab1061691950eff554fa5"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_DD.png",
+      "bytes": 207545,
+      "sha256": "051501194c5cd00aad06cbd5ad4ea3b78d6dfaa72e0fbdfe5d4960e3f438029c"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_E.png",
+      "bytes": 208929,
+      "sha256": "137f90d0903dd10b9a893f4c3f6db3d02fa932c80520dd2c31d93f0525582245"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_FF.png",
+      "bytes": 206242,
+      "sha256": "c2d17d1223d71b02ce037eec3952983b828c9f6be8a3fe567fc24eb905242f2f"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_I.png",
+      "bytes": 208149,
+      "sha256": "76a4ccb60c59b117c6720b20eef0a39deb4aaf3c8d503940334d82b97d561e15"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_kk.png",
+      "bytes": 207870,
+      "sha256": "a9753e631bd906bb24d4299105e838fe76c4d8b4722e9236c04c4de9a0267e55"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_nn.png",
+      "bytes": 207427,
+      "sha256": "d68cfbbfb56f80d7b7c7b9a269bd9eb25de68a493bc0ffbaae35891db28ac2ec"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_O.png",
+      "bytes": 207538,
+      "sha256": "e43b6c8cf3cb848d5e6cabbccfbe8c94323674ae6bbc3396ef27b4f0f57d8f2e"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_PP.png",
+      "bytes": 204433,
+      "sha256": "61b23e197f933a75fb863f2632bc5e2f7099b221264aaa19693721aa92004727"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_RR.png",
+      "bytes": 207240,
+      "sha256": "3748cf515c388d08acd0766c91857d14c9a1748c9085646b527b01b9f27b3795"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_sil.png",
+      "bytes": 205929,
+      "sha256": "0af58f20a1d2c071e097712f5d81dbecd01cc5c8bb9db7ed822f99d2dde17a79"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_SS.png",
+      "bytes": 207265,
+      "sha256": "4ba71d5c87ea4f492059b370ea8054ec563102edaba4d2a80f143bcec5c418cf"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_TH.png",
+      "bytes": 207708,
+      "sha256": "34821736ffdea2cb6b51599dea0feb61c7f1d0a3fc92f8a6ee72846ea2ce4470"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/screenshots/morph_renders/viseme_U.png",
+      "bytes": 206628,
+      "sha256": "87f268e034a90dc87c61275d867bfedffa7c405dfb0b1b1ff4fc05066a8b78df"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/recordings/demo_v7_0_b_manifest.json",
+      "bytes": 2432,
+      "sha256": "52581fb49ea497e747c58babdcccfaab83ac4d98994392a474f742c45ded5091"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/recordings/demo_v7_0_b_verification.json",
+      "bytes": 574,
+      "sha256": "baf7e1324274bbadaf973c62029884e10ec3f5ed01496dc2187395f2efac1259"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/recordings/page@33b5d816fe833aef054c104d208365fd.webm",
+      "bytes": 32153165,
+      "sha256": "f90aebc542f4f8a5f32467f9db295f01c46feaac45cde263237f52f59cf816b2"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/recordings/v7_0_b_digital_human_demo.mp4",
+      "bytes": 6014381,
+      "sha256": "b8dcf3ab736e12233b23eecbd00042d05b0f56fafbbb8cba130d86a2137ee51d"
+    }
+  ]
+}

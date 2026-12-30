@@ -196,38 +196,101 @@ def align_piper_acoustic_dp(
     expected_ends = f_start + np.round(cum_frac * f_span).astype(int)
     expected_ends[-1] = f_end
 
-    # Bounded DP (Viterbi) refinement matching each phoneme's mean frame energy to its acoustic class expectation
-    # Keeps search local (±max_shift frames) -> O(N_phonemes * W) < 2 ms per sentence!
+    # Detect real internal acoustic silence valleys so clause pauses (commas/periods) never accumulate drift
+    pause_indices = [i for i, t in enumerate(clean_toks) if t in (" ", ".", ",", "?", "!", ";", ":")]
+    # Find contiguous low-energy valleys (>= 40 ms inside active speech)
+    valleys: list[tuple[int, int]] = []
+    in_v = False
+    v_st = 0
+    for fi in range(f_start, f_end):
+        if energy[fi] < 0.065:
+            if not in_v:
+                v_st = fi
+                in_v = True
+        else:
+            if in_v and fi - v_st >= 4:
+                valleys.append((v_st, fi))
+            in_v = False
+
+    # Anchor strong punctuation pauses to the nearest unallocated acoustic silence valley (monotonic)
+    anchor_map: dict[int, tuple[int, int]] = {}
+    used_v = 0
+    for p_idx in pause_indices:
+        if clean_toks[p_idx] not in (".", ",", "?", "!", ";", ":"):
+            continue
+        est_f = int(expected_ends[p_idx])
+        best_vi = None
+        best_dist = 45  # search ±450 ms around intrinsic prediction for real phrase break
+        for vi in range(used_v, len(valleys)):
+            vc = (valleys[vi][0] + valleys[vi][1]) // 2
+            dist = abs(vc - est_f)
+            if dist < best_dist:
+                best_dist = dist
+                best_vi = vi
+        if best_vi is not None:
+            anchor_map[p_idx] = (valleys[best_vi][0] - f_start, valleys[best_vi][1] - f_start)
+            used_v = best_vi + 1
+
+    # Piecewise-anchored DP refinement matching each phoneme's mean energy to its class expectation
     seg_e = energy[f_start:f_end]
     prefix_e = np.concatenate([[0.0], np.cumsum(seg_e)])
     max_shift = max(3, min(14, f_span // max(4, n_p)))
 
+    def _fill_segment(i_start: int, i_end: int, f_lo: int, f_hi: int) -> list[int]:
+        """Fill internal boundaries [i_start+1 .. i_end-1] within frame span [f_lo, f_hi]."""
+        cnt = i_end - i_start
+        if cnt <= 1:
+            return []
+        local_span = max(1, f_hi - f_lo)
+        sub_durs = rel_durs[i_start:i_end]
+        sub_cum = np.cumsum(sub_durs) / np.sum(sub_durs)
+        sub_ideals = f_lo + np.round(sub_cum * local_span).astype(int)
+        sub_ideals[-1] = f_hi
+        out_b: list[int] = []
+        cur_pos = f_lo
+        for k in range(cnt - 1):
+            gi = i_start + k
+            ideal = int(sub_ideals[k])
+            lo = max(cur_pos + 1, ideal - max_shift)
+            hi = min(f_hi - (cnt - 1 - k), ideal + max_shift)
+            if lo >= hi:
+                best_b = max(cur_pos + 1, min(f_hi - (cnt - 1 - k), ideal))
+            else:
+                best_cost = 1e18
+                best_b = ideal
+                target_cur = exp_e[gi]
+                target_nxt = exp_e[gi + 1]
+                nxt_ideal = int(sub_ideals[k + 1])
+                for b in range(lo, hi + 1):
+                    mean_cur = (prefix_e[b] - prefix_e[cur_pos]) / max(1, b - cur_pos)
+                    hi_nxt = min(f_hi, max(b + 1, nxt_ideal))
+                    mean_nxt = (prefix_e[hi_nxt] - prefix_e[b]) / max(1, hi_nxt - b)
+                    prior_pen = 0.015 * abs(b - ideal) / max(1.0, float(max_shift))
+                    cost = (mean_cur - target_cur) ** 2 + 0.65 * (mean_nxt - target_nxt) ** 2 + prior_pen
+                    if cost < best_cost:
+                        best_cost = cost
+                        best_b = b
+            out_b.append(best_b)
+            cur_pos = best_b
+        return out_b
+
     boundaries = [0]
-    cur_pos = 0
-    for i in range(n_p - 1):
-        ideal = int(expected_ends[i] - f_start)
-        lo = max(cur_pos + 1, ideal - max_shift)
-        hi = min(f_span - (n_p - 1 - i), ideal + max_shift)
-        if lo >= hi:
-            best_b = max(cur_pos + 1, min(f_span - (n_p - 1 - i), ideal))
-        else:
-            best_cost = 1e18
-            best_b = ideal
-            target_cur = exp_e[i]
-            target_nxt = exp_e[i + 1]
-            nxt_ideal = int(expected_ends[i + 1] - f_start)
-            for b in range(lo, hi + 1):
-                mean_cur = (prefix_e[b] - prefix_e[cur_pos]) / max(1, b - cur_pos)
-                hi_nxt = min(f_span, max(b + 1, nxt_ideal))
-                mean_nxt = (prefix_e[hi_nxt] - prefix_e[b]) / max(1, hi_nxt - b)
-                prior_pen = 0.015 * abs(b - ideal) / max(1.0, float(max_shift))
-                cost = (mean_cur - target_cur) ** 2 + 0.65 * (mean_nxt - target_nxt) ** 2 + prior_pen
-                if cost < best_cost:
-                    best_cost = cost
-                    best_b = b
-        boundaries.append(best_b)
-        cur_pos = best_b
+    cur_i = 0
+    cur_f = 0
+    for p_idx in sorted(anchor_map.keys()):
+        v_lo, v_hi = anchor_map[p_idx]
+        if p_idx > cur_i and v_lo > cur_f + (p_idx - cur_i):
+            boundaries.extend(_fill_segment(cur_i, p_idx, cur_f, v_lo))
+            boundaries.append(v_lo)
+            boundaries.append(max(v_lo + 1, v_hi))
+            cur_i = p_idx + 1
+            cur_f = max(v_lo + 1, v_hi)
+    if cur_i < n_p:
+        boundaries.extend(_fill_segment(cur_i, n_p, cur_f, f_span))
     boundaries.append(f_span)
+    # Guarantee exact length n_p + 1 cleanly if any edge anchor overlapped
+    if len(boundaries) != n_p + 1:
+        boundaries = [0] + _fill_segment(0, n_p, 0, f_span) + [f_span]
 
     phonemes: list[dict[str, Any]] = []
     if f_start > 0:

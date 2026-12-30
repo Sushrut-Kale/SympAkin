@@ -1,0 +1,236 @@
+{
+  "registry_version": "1.0.0",
+  "visemes": [
+    {
+      "viseme_id": "viseme_sil",
+      "acoustic_class": "SILENCE",
+      "rel_duration": 1.15,
+      "jaw_hint": 0.0,
+      "energy_expectation": 0.02,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        " ",
+        "!",
+        ",",
+        "-",
+        ".",
+        ":",
+        ";",
+        "?",
+        "\u2014",
+        "\u2026"
+      ]
+    },
+    {
+      "viseme_id": "viseme_PP",
+      "acoustic_class": "STOP_BILABIAL",
+      "rel_duration": 0.72,
+      "jaw_hint": 0.0,
+      "energy_expectation": 0.14,
+      "is_bilabial": true,
+      "mapped_ipa_tokens": [
+        "b",
+        "m",
+        "p",
+        "\u1d50"
+      ]
+    },
+    {
+      "viseme_id": "viseme_FF",
+      "acoustic_class": "FRICATIVE_LABIODENTAL",
+      "rel_duration": 0.85,
+      "jaw_hint": 0.1,
+      "energy_expectation": 0.25,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "f",
+        "v"
+      ]
+    },
+    {
+      "viseme_id": "viseme_TH",
+      "acoustic_class": "FRICATIVE_DENTAL",
+      "rel_duration": 0.82,
+      "jaw_hint": 0.18,
+      "energy_expectation": 0.26,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "\u00f0",
+        "\u03b8"
+      ]
+    },
+    {
+      "viseme_id": "viseme_DD",
+      "acoustic_class": "STOP_ALVEOLAR",
+      "rel_duration": 0.68,
+      "jaw_hint": 0.22,
+      "energy_expectation": 0.28,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "T",
+        "d",
+        "t",
+        "\u027e"
+      ]
+    },
+    {
+      "viseme_id": "viseme_kk",
+      "acoustic_class": "STOP_VELAR",
+      "rel_duration": 0.74,
+      "jaw_hint": 0.34,
+      "energy_expectation": 0.3,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "g",
+        "h",
+        "k",
+        "\u014b",
+        "\u0261",
+        "\u0294"
+      ]
+    },
+    {
+      "viseme_id": "viseme_CH",
+      "acoustic_class": "AFFRICATE_POSTALVEOLAR",
+      "rel_duration": 0.92,
+      "jaw_hint": 0.26,
+      "energy_expectation": 0.42,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "d\u0292",
+        "j",
+        "t\u0283",
+        "\u0283",
+        "\u0292",
+        "\u02a4",
+        "\u02a7"
+      ]
+    },
+    {
+      "viseme_id": "viseme_SS",
+      "acoustic_class": "SIBILANT_ALVEOLAR",
+      "rel_duration": 0.88,
+      "jaw_hint": 0.12,
+      "energy_expectation": 0.38,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "s",
+        "z"
+      ]
+    },
+    {
+      "viseme_id": "viseme_nn",
+      "acoustic_class": "NASAL_LIQUID",
+      "rel_duration": 0.78,
+      "jaw_hint": 0.24,
+      "energy_expectation": 0.56,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "l",
+        "n",
+        "\u026b"
+      ]
+    },
+    {
+      "viseme_id": "viseme_RR",
+      "acoustic_class": "RHOTIC_APPROXIMANT",
+      "rel_duration": 0.82,
+      "jaw_hint": 0.22,
+      "energy_expectation": 0.62,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "r",
+        "\u025a",
+        "\u025d",
+        "\u0279",
+        "\u027b"
+      ]
+    },
+    {
+      "viseme_id": "viseme_aa",
+      "acoustic_class": "VOWEL_OPEN",
+      "rel_duration": 1.32,
+      "jaw_hint": 0.72,
+      "energy_expectation": 0.96,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "I",
+        "W",
+        "a",
+        "a\u026a",
+        "a\u028a",
+        "\u00e6",
+        "\u0250",
+        "\u0251",
+        "\u028c"
+      ]
+    },
+    {
+      "viseme_id": "viseme_E",
+      "acoustic_class": "VOWEL_MID_FRONT",
+      "rel_duration": 1.12,
+      "jaw_hint": 0.48,
+      "energy_expectation": 0.85,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "A",
+        "e",
+        "e\u026a",
+        "\u0259",
+        "\u025b",
+        "\u025c",
+        "\u025c\u02d0",
+        "\u1d4a"
+      ]
+    },
+    {
+      "viseme_id": "viseme_I",
+      "acoustic_class": "VOWEL_HIGH_FRONT",
+      "rel_duration": 1.08,
+      "jaw_hint": 0.24,
+      "energy_expectation": 0.78,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "i",
+        "i\u02d0",
+        "y",
+        "\u026a",
+        "\u1d7b"
+      ]
+    },
+    {
+      "viseme_id": "viseme_O",
+      "acoustic_class": "VOWEL_ROUND_MID",
+      "rel_duration": 1.24,
+      "jaw_hint": 0.58,
+      "energy_expectation": 0.9,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "O",
+        "Q",
+        "Y",
+        "o",
+        "o\u028a",
+        "\u0252",
+        "\u0254",
+        "\u0254\u026a",
+        "\u0259\u028a"
+      ]
+    },
+    {
+      "viseme_id": "viseme_U",
+      "acoustic_class": "VOWEL_ROUND_HIGH",
+      "rel_duration": 1.1,
+      "jaw_hint": 0.2,
+      "energy_expectation": 0.7,
+      "is_bilabial": false,
+      "mapped_ipa_tokens": [
+        "u",
+        "u\u02d0",
+        "w",
+        "\u028a",
+        "\u028d"
+      ]
+    }
+  ]
+}

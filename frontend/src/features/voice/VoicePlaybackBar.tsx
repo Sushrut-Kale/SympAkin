@@ -217,9 +217,10 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
             setTtsPlaybackState("PAUSED", "Click Speak Response to enable audible speech playback.");
             dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false }, { isSafetyActive: isSafetyAlert, isPaused });
           }
-        } catch {
+        } catch (err) {
           if (myNonce !== synthNonceRef.current) return;
-          setTtsPlaybackState("IDLE");
+          const msg = err instanceof Error ? err.message : "Local TTS failed";
+          setTtsPlaybackState("ERROR", msg);
         }
       },
       [

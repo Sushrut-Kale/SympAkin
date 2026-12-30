@@ -167,20 +167,18 @@ def _extract_wav_array(wav_bytes: bytes) -> tuple[np.ndarray, int]:
 
 def _compare_boundary_errors(ref_tl: dict[str, Any], dp_tl: dict[str, Any]) -> dict[str, Any]:
     """Compare DP-aligned phoneme/viseme boundaries directly against Kokoro create_timed ground-truth."""
-    ref_ph = ref_tl.get("phonemes", [])
-    dp_ph = dp_tl.get("phonemes", [])
-    # Skip leading/trailing added silence padding in dp_ph if phoneme text differs
-    dp_core = [p for p in dp_ph if p.get("phoneme") != " " or any(rp.get("phoneme") == " " for rp in ref_ph)]
-    n = min(len(ref_ph), len(dp_core))
+    # Strip synthetic leading/trailing silence padding tokens added by DP aligner so 1:1 token indices align
+    ref_ph = [p for p in ref_tl.get("phonemes", []) if p.get("phoneme") != " "]
+    dp_ph = [p for p in dp_tl.get("phonemes", []) if p.get("phoneme") != " "]
+    n = min(len(ref_ph), len(dp_ph))
     if n == 0:
         return {"matched": 0, "onset_errs_ms": [], "bilabial_errs_ms": []}
 
-    # Align by matching sequence index when same phoneme tokens are fed into DP
     onset_errs: list[float] = []
     bilabial_errs: list[float] = []
     for i in range(n):
         rp = ref_ph[i]
-        dp = dp_core[i]
+        dp = dp_ph[i]
         if rp["viseme_id"] != dp["viseme_id"]:
             continue
         err_ms = abs(float(dp["start_sec"]) - float(rp["start_sec"])) * 1000.0

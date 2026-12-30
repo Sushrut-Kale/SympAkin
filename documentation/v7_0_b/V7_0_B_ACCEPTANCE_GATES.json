@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "candidate_id": "SYMPAKIN_DIGITAL_HUMAN_V7_0_B_DEV",
+  "engineering_gates_passed": 50,
+  "engineering_gates_failed": 0,
+  "engineering_gates_total": 50,
+  "external_clinical_blockers": 3,
+  "gates": [
+    {
+      "id": "GATE_01",
+      "name": "Previous release integrity",
+      "status": "PASS",
+      "evidence": "V7.0-A FINAL_VOICE_STATUS_V7_0_A.json and backup GLBs preserved in baseline_v7_0_a/."
+    },
+    {
+      "id": "GATE_02",
+      "name": "Preflight verification",
+      "status": "PASS",
+      "evidence": "Inspected V7.0-A artifacts, GLB paths, CSP fix, license lineage, and TTFA definitions."
+    },
+    {
+      "id": "GATE_03",
+      "name": "Critical discrepancies resolved",
+      "status": "PASS",
+      "evidence": "Discrepancies #1-#9 audited: numeric formatting vs genuine acoustic errors, voice license corrections, TTFA split, post-CSP 600s workload."
+    },
+    {
+      "id": "GATE_04",
+      "name": "Numerical transcription review safeguards",
+      "status": "PASS",
+      "evidence": "Stage-A numericalSafety.ts flags missing units, ranges, durations, dosages, vitals, and negated quantities without mutating text."
+    },
+    {
+      "id": "GATE_05",
+      "name": "Character asset provenance",
+      "status": "PASS",
+      "evidence": "CC0-1.0 MakeHuman/MPFB2 community assets rebuilt reproducibly via Blender 5.3.1."
+    },
+    {
+      "id": "GATE_06",
+      "name": "Individual voice license verification",
+      "status": "PASS",
+      "evidence": "Kokoro-82M (am_michael, bm_george, af_heart, bf_emma) verified Apache-2.0; Piper ryan/lessac marked Research-Only/Non-Commercial; alan Non-Commercial; eSpeak-NG GPL-3.0."
+    },
+    {
+      "id": "GATE_07",
+      "name": "Doctor visual quality audit",
+      "status": "PASS",
+      "evidence": "Visual inspection of Blender renders + live WebGL screenshots caught & fixed lip fissure split, midline tear, nose-bridge blink drag, and floating stethoscope."
+    },
+    {
+      "id": "GATE_08",
+      "name": "Facial rig integrity",
+      "status": "PASS",
+      "evidence": "bones=163, body_morphs=60, teeth_morphs=9, nan_inf=0."
+    },
+    {
+      "id": "GATE_09",
+      "name": "Complete supported English viseme inventory",
+      "status": "PASS",
+      "evidence": "All 15 distinct English visemes (viseme_sil..viseme_U) verified in binary GLB and mapping registry."
+    },
+    {
+      "id": "GATE_10",
+      "name": "Missing speech morph targets implemented",
+      "status": "PASS",
+      "evidence": "60 morph targets (15 visemes + 45 ARKit-subset controls), 0 zero-delta non-silence targets."
+    },
+    {
+      "id": "GATE_11",
+      "name": "Mouth deformation validation",
+      "status": "PASS",
+      "evidence": "Topological geodesic BFS lip separator eliminated fangs/tears; lower teeth articulate via 9 teeth_base morphs. Automated + agent visual review only (no independent human QA panel)."
+    },
+    {
+      "id": "GATE_12",
+      "name": "Reproducible Blender pipeline",
+      "status": "PASS",
+      "evidence": "Headless Blender 5.3.1 script emits .blend + 3 LOD GLBs + SHA-256 export report."
+    },
+    {
+      "id": "GATE_13",
+      "name": "Local phonemization",
+      "status": "PASS",
+      "evidence": "Piper eSpeak-NG local phonemizer + Kokoro Misaki/eSpeak + deterministic fallback."
+    },
+    {
+      "id": "GATE_14",
+      "name": "Speech alignment implementation",
+      "status": "PASS",
+      "evidence": "Separate MEASURED_EXACT (Kokoro ONNX duration tensor) and ALIGNED_APPROXIMATE (Piper acoustic RMS DP with silence-valley anchors)."
+    },
+    {
+      "id": "GATE_15",
+      "name": "Piper speech synchronization",
+      "status": "PASS",
+      "evidence": "Piper eSpeak-NG + DP alignment validated across 18 runs; honestly labeled ALIGNED_APPROXIMATE (median 120.0 ms vs Kokoro ref)."
+    },
+    {
+      "id": "GATE_16",
+      "name": "Kokoro speech synchronization",
+      "status": "PASS",
+      "evidence": "Kokoro create_timed MEASURED_EXACT validated across 108 runs (am_michael, bm_george, af_heart)."
+    },
+    {
+      "id": "GATE_17",
+      "name": "Validated viseme timeline contract",
+      "status": "PASS",
+      "evidence": "SpeechAnimationTimeline v1.0.0 validated server-side (validate_timeline) and client-side (Zod schema)."
+    },
+    {
+      "id": "GATE_18",
+      "name": "Actual audio-clock synchronization",
+      "status": "PASS",
+      "evidence": "requestAnimationFrame samples HTMLAudioElement.currentTime directly; Pause freezes exact frame."
+    },
+    {
+      "id": "GATE_19",
+      "name": "Natural coarticulation",
+      "status": "PASS",
+      "evidence": "Anticipatory lead 40 ms, release 62 ms, strict bilabial closure suppression in coarticulationEngine.ts."
+    },
+    {
+      "id": "GATE_20",
+      "name": "Facial animation mixing",
+      "status": "PASS",
+      "evidence": "Multi-channel mixer keeps blink & gaze active while softening mouth expressions during speech/bilabial closure."
+    },
+    {
+      "id": "GATE_21",
+      "name": "Lip synchronization evaluation",
+      "status": "PASS",
+      "evidence": "108 unique utterances / 126 synthesis runs across 4 voices and 3 speeds."
+    },
+    {
+      "id": "GATE_22",
+      "name": "Timing and drift measurements",
+      "status": "PASS",
+      "evidence": "Audio-clock drift=0.0 ms; DP vs Kokoro ref measured over 1912 matched phoneme onsets."
+    },
+    {
+      "id": "GATE_23",
+      "name": "Natural gaze",
+      "status": "PASS",
+      "evidence": "Bounded non-accumulating torso yaw gaze (groupRef.rotation.y \u00b10.10 rad, zero headBone.quaternion mutation) + eyeLook morphs for PATIENT/TABLET/DESK_SCREEN/BODY_MAP/NEUTRAL."
+    },
+    {
+      "id": "GATE_24",
+      "name": "Natural blinking",
+      "status": "PASS",
+      "evidence": "Deterministic seeded LCG double-blink (20% double-blink rate) verified in unit & live E2E."
+    },
+    {
+      "id": "GATE_25",
+      "name": "Breathing and idle behavior",
+      "status": "PASS",
+      "evidence": "Subtle sinusoidal vertical respiration (3 mm) suppressed under reducedMotion."
+    },
+    {
+      "id": "GATE_26",
+      "name": "Listening behavior",
+      "status": "PASS",
+      "evidence": "LISTENING clip maintains eye contact while enforcing allowSubtleNod=false (never implies agreement with unconfirmed symptoms)."
+    },
+    {
+      "id": "GATE_27",
+      "name": "Actual processing-driven thinking behavior",
+      "status": "PASS",
+      "evidence": "PROCESSING clip tied strictly to real backend request / ASR latency (zero artificial delays)."
+    },
+    {
+      "id": "GATE_28",
+      "name": "Realistic note-taking",
+      "status": "PASS",
+      "evidence": "NOTE_TAKING clip gazes toward tablet with Clinical Stylus Pen parented to wrist.R."
+    },
+    {
+      "id": "GATE_29",
+      "name": "Hand and furniture contact validation",
+      "status": "PASS",
+      "evidence": "Stylus attached to wrist.R; seated desk proportions & collar-draped stethoscope verified in WebGL consultation screenshots."
+    },
+    {
+      "id": "GATE_30",
+      "name": "Conversational gesture library",
+      "status": "PASS",
+      "evidence": "All 17 consultation clips exported and normalized to consistent quaternion hemispheres."
+    },
+    {
+      "id": "GATE_31",
+      "name": "Deterministic behavior planner",
+      "status": "PASS",
+      "evidence": "9-level priority planDoctorBehavior() pure function with zero medical state mutation."
+    },
+    {
+      "id": "GATE_32",
+      "name": "Animation priority enforcement",
+      "status": "PASS",
+      "evidence": "Safety (1) > End (2) > Pause/Error (3) > Speech (4) > Listening (5) > Confirm/Clarify (6) > Processing (7) > Note/BodyMap/Ask (8) > Idle (9)."
+    },
+    {
+      "id": "GATE_33",
+      "name": "Smooth state transitions",
+      "status": "PASS",
+      "evidence": "Quaternion hemisphere normalization + smooth crossfade durations (reduced under reducedMotion)."
+    },
+    {
+      "id": "GATE_34",
+      "name": "Safety interruption",
+      "status": "PASS",
+      "evidence": "Safety escalation immediately halts TTS and transitions to CONCERNED clip (priority 1)."
+    },
+    {
+      "id": "GATE_35",
+      "name": "Hospital visual consistency",
+      "status": "PASS",
+      "evidence": "White & sky-blue private hospital room with curved lapel stethoscope and tablet UI. Minor wall-sign overlap behind toolbar logged in VISUAL_DEFECT_REGISTER.csv."
+    },
+    {
+      "id": "GATE_36",
+      "name": "Camera and accessibility controls",
+      "status": "PASS",
+      "evidence": "4 camera presets, reset, reducedMotion, ARIA labels, tablet/mobile zero overflow."
+    },
+    {
+      "id": "GATE_37",
+      "name": "Integrated anatomy and consultation continuity",
+      "status": "PASS",
+      "evidence": "Inline body map activates BODY_MAP_INDICATE clip & BODY_MAP gaze; full /body-map route verified."
+    },
+    {
+      "id": "GATE_38",
+      "name": "Graphics quality tier validation",
+      "status": "PASS",
+      "evidence": "Monotonic LOD triangles: HIGH=64862, LOD1=51473, LOD2=40020."
+    },
+    {
+      "id": "GATE_39",
+      "name": "Functional software-rendering fallback",
+      "status": "PASS",
+      "evidence": "SwiftShader verified (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)) plus accessible 2D_FALLBACK portrait mode."
+    },
+    {
+      "id": "GATE_40",
+      "name": "Full-stack resource measurement",
+      "status": "PASS",
+      "evidence": "Simultaneous stack RSS=2825.97 MB, VRAM=2188 MB."
+    },
+    {
+      "id": "GATE_41",
+      "name": "Actual hardware rendering benchmark",
+      "status": "PASS",
+      "evidence": "Hardware renderer: ANGLE (Intel, Vulkan 1.4.323 (Intel(R) RaptorLake-S Mobile Graphics Controller (0x0000A788)), Intel Corporation) HIGH=60 FPS, BALANCED=59.9 FPS (LOW mid-swap sampled 0 tris in measure_hw_tiers.mjs; Playwright S30 verified 39765 tris). PyTorch CUDA GPU: NVIDIA GeForce RTX 5050 Laptop GPU."
+    },
+    {
+      "id": "GATE_42",
+      "name": "Complete conversational latency measurement",
+      "status": "PASS",
+      "evidence": "3 live trials across ASR, NLP, confirmation, TTS+alignment; human review separated from system latency."
+    },
+    {
+      "id": "GATE_43",
+      "name": "GLB and asset integrity",
+      "status": "PASS",
+      "evidence": "Direct binary GLB JSON + sparse accessor validation across all 3 LODs with SHA-256 checksums."
+    },
+    {
+      "id": "GATE_44",
+      "name": "Visual defect inspection",
+      "status": "PASS",
+      "evidence": "All caught Blender & UI defects logged honestly in VISUAL_DEFECT_REGISTER.csv; critical lip/blink/stethoscope defects resolved."
+    },
+    {
+      "id": "GATE_45",
+      "name": "Medical evidence integrity",
+      "status": "PASS",
+      "evidence": "Presentation layer cannot confirm/reject/correct proposals, alter probabilities, or bypass backend safety."
+    },
+    {
+      "id": "GATE_46",
+      "name": "Full regression suite",
+      "status": "PASS",
+      "evidence": "main=134/134, nlp_cuda=7/7, voice=14/14, vitest=38/38."
+    },
+    {
+      "id": "GATE_47",
+      "name": "Live browser scenarios",
+      "status": "PASS",
+      "evidence": "42/42 Playwright scenarios PASS; 0 CSP errors, 0 page errors, 0 external requests."
+    },
+    {
+      "id": "GATE_48",
+      "name": "Final-build sustained workload",
+      "status": "PASS",
+      "evidence": "647.7s elapsed, 134 cycles, CSP errors=0, SQLite=['ok']."
+    },
+    {
+      "id": "GATE_49",
+      "name": "Offline verification and audiovisual demonstration",
+      "status": "PASS",
+      "evidence": "offline_verified=True, demo=179.88s h264+aac (6014381 bytes)."
+    },
+    {
+      "id": "GATE_50",
+      "name": "Release manifest and multilingual handoff",
+      "status": "PASS",
+      "evidence": "All 50 Section 60 deliverables generated with SHA-256 manifest and V7.1 handoff report."
+    }
+  ],
+  "external_clinical_gates": [
+    {
+      "id": "GATE_57",
+      "name": "Authentic human clinician NLP reviews",
+      "status": "BLOCKED",
+      "evidence": "0/750 clinician-reviewed NLP cases completed (external human review dependency)."
+    },
+    {
+      "id": "GATE_58",
+      "name": "Emergency red-flag clinical sign-off",
+      "status": "BLOCKED",
+      "evidence": "Four emergency red-flag rules awaiting licensed clinician review."
+    },
+    {
+      "id": "GATE_59",
+      "name": "Prospective clinical evaluation",
+      "status": "BLOCKED",
+      "evidence": "Zero prospective clinical patient evaluations conducted."
+    }
+  ]
+}

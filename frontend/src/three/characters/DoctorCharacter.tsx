@@ -246,16 +246,14 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
   const currentClipRef = useRef<string | null>(null);
   const blinkStateRef = useRef(createSeededBlinkState(1337));
   const headBoneRef = useRef<THREE.Bone | null>(null);
-  const lastAppliedHeadQuatRef = useRef<THREE.Quaternion | null>(null);
-  const lastGazeDeltaQuatRef = useRef(new THREE.Quaternion());
   const gazeEulerRef = useRef({ yaw: 0, pitch: 0 });
-  const tempEulerRef = useRef(new THREE.Euler(0, 0, 0, "YXZ"));
-  const tempDeltaQuatRef = useRef(new THREE.Quaternion());
   const morphMeshesRef = useRef<THREE.Mesh[]>([]);
   const frameAccumRef = useRef(0);
   const lastTelemetryRef = useRef(0);
   const bodyMorphCountRef = useRef(0);
   const teethMorphCountRef = useRef(0);
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
 
   // Index skeleton head bone & morph target meshes (base + teeth_base) once per scene load
   useEffect(() => {
@@ -282,19 +280,17 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
       });
     }
     headBoneRef.current = foundHead;
-    lastAppliedHeadQuatRef.current = null;
-    lastGazeDeltaQuatRef.current.identity();
     morphMeshesRef.current = morphs;
     bodyMorphCountRef.current = bodyM;
     teethMorphCountRef.current = teethM;
     currentClipRef.current = null;
     setAssetStatus("READY", `Loaded ${glbUrl.split("/").pop()} (${names.length} clips, ${bodyM} morphs)`);
-    onReady?.();
+    onReadyRef.current?.();
 
     return () => {
       mixer.stopAllAction();
     };
-  }, [modelScene, mixer, glbUrl, names.length, setAssetStatus, onReady]);
+  }, [modelScene, mixer, glbUrl, names.length, setAssetStatus]);
 
   // Smooth crossfaded clip transitions strictly driven by behaviorPlanner
   useEffect(() => {
@@ -349,24 +345,16 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
       groupRef.current.position.y = position[1];
     }
 
-    // 3. Bounded non-accumulating head gaze offset (works alongside Blender-authored head tracks)
-    const head = headBoneRef.current;
-    if (head && !reducedMotion) {
+    // 3. Subtle bounded non-accumulating torso orient toward active target (NEVER mutates headBone.quaternion
+    //    so Blender-authored clip head poses stay crisp & impossible to accumulate or stare down during crossfades!)
+    if (groupRef.current && !reducedMotion) {
       const gazeCfg = GAZE_OFFSETS[behaviorPlan.gazeTarget] ?? GAZE_OFFSETS.PATIENT;
-      const gAlpha = Math.min(1, dt * 4.5);
-      gazeEulerRef.current.yaw = THREE.MathUtils.lerp(gazeEulerRef.current.yaw, gazeCfg.yawRad, gAlpha);
-      gazeEulerRef.current.pitch = THREE.MathUtils.lerp(gazeEulerRef.current.pitch, gazeCfg.pitchRad, gAlpha);
-
-      // Undo previous gaze offset ONLY if AnimationMixer did not already overwrite head.quaternion
-      if (lastAppliedHeadQuatRef.current && head.quaternion.angleTo(lastAppliedHeadQuatRef.current) < 1e-4) {
-        head.quaternion.multiply(lastGazeDeltaQuatRef.current.clone().invert());
-      }
-      tempEulerRef.current.set(gazeEulerRef.current.pitch, gazeEulerRef.current.yaw, 0, "YXZ");
-      tempDeltaQuatRef.current.setFromEuler(tempEulerRef.current);
-      head.quaternion.multiply(tempDeltaQuatRef.current);
-      lastGazeDeltaQuatRef.current.copy(tempDeltaQuatRef.current);
-      if (!lastAppliedHeadQuatRef.current) lastAppliedHeadQuatRef.current = new THREE.Quaternion();
-      lastAppliedHeadQuatRef.current.copy(head.quaternion);
+      const targetBodyYaw = THREE.MathUtils.clamp(gazeCfg.yawRad * 0.55, -0.10, 0.10);
+      gazeEulerRef.current.yaw = THREE.MathUtils.lerp(gazeEulerRef.current.yaw, gazeCfg.yawRad, Math.min(1, dt * 4.5));
+      gazeEulerRef.current.pitch = THREE.MathUtils.lerp(gazeEulerRef.current.pitch, gazeCfg.pitchRad, Math.min(1, dt * 4.5));
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetBodyYaw, Math.min(1, dt * 3.8));
+    } else if (groupRef.current) {
+      groupRef.current.rotation.y = 0;
     }
 
     // 4. Multi-channel facial mixing driven strictly by audio-clock-sampled voice store state
@@ -385,12 +373,14 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
       const dict = m.morphTargetDictionary;
       const inf = m.morphTargetInfluences;
       if (!dict || !inf) continue;
+      const isTeethMesh = /teeth/i.test(m.name);
 
       for (const key of KNOWN_MORPH_KEYS) {
         const idx = dict[key];
         if (idx === undefined || inf[idx] === undefined) continue;
-        const target = mixed.morphs[key] ?? 0;
+        const rawTarget = mixed.morphs[key] ?? 0;
         const isViseme = key.startsWith("viseme_") || key === "jawOpen";
+        const target = isTeethMesh && isViseme ? rawTarget * 0.55 : rawTarget;
         const rate = key.startsWith("eyeBlink") ? 28 : isViseme ? (isFrozenPause ? 40 : target > inf[idx] ? 30 : 20) : 7;
         inf[idx] = THREE.MathUtils.lerp(inf[idx], target, Math.min(1, dt * rate));
       }
@@ -403,7 +393,7 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
       (window as unknown as Record<string, unknown>).__SYMPAKIN_FACIAL__ = {
         behavior_priority: behaviorPlan.priorityLevel,
         resolved_state: behaviorPlan.resolvedState,
-        clip_name: currentClipRef.current,
+        clip_name: currentClipRef.current ?? behaviorPlan.clipName,
         gaze_target: behaviorPlan.gazeTarget,
         expression_preset: behaviorPlan.expressionPreset,
         allow_lip_sync: behaviorPlan.allowLipSync,

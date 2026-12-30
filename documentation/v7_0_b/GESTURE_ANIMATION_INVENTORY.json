@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "clip_count": 17,
+  "clips": [
+    {
+      "name": "ACKNOWLEDGING",
+      "duration_sec": 1.067
+    },
+    {
+      "name": "ASKING_QUESTION",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "ATTENTIVE_NOD",
+      "duration_sec": 1.0
+    },
+    {
+      "name": "BODY_MAP_INDICATE",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "CLARIFYING",
+      "duration_sec": 1.5
+    },
+    {
+      "name": "CONCERNED",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "EXPLAINING",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "FAREWELL",
+      "duration_sec": 1.5
+    },
+    {
+      "name": "GREETING",
+      "duration_sec": 1.5
+    },
+    {
+      "name": "IDLE_SEATED",
+      "duration_sec": 2.0
+    },
+    {
+      "name": "LISTENING",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "NOTE_TAKING",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "PROCESSING",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "SESSION_COMPLETE",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "SUMMARY_EXPLAIN",
+      "duration_sec": 1.8
+    },
+    {
+      "name": "TABLET_READING",
+      "duration_sec": 1.6
+    },
+    {
+      "name": "WAITING_FOR_CONFIRMATION",
+      "duration_sec": 1.6
+    }
+  ],
+  "new_in_v7_0_b": [
+    "BODY_MAP_INDICATE",
+    "SUMMARY_EXPLAIN"
+  ]
+}

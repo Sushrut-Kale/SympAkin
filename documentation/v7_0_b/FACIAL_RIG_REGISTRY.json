@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "bone_count": 163,
+  "body_morph_count": 60,
+  "teeth_morph_count": 9,
+  "stylus_prop": {
+    "found": true,
+    "parent_bone": "wrist.R"
+  },
+  "lip_separation_method": "topological_geodesic_bfs_allow_wrap_x_0.026",
+  "landmarks": {
+    "forward_sign": -1.0,
+    "front_y": -0.1691,
+    "max_z": 0.9341,
+    "mouth": [
+      0.0,
+      -0.1574,
+      0.7504
+    ],
+    "eye_l": [
+      0.0304,
+      -0.1336,
+      0.823
+    ],
+    "eye_r": [
+      -0.0304,
+      -0.1336,
+      0.823
+    ],
+    "brow_z": 0.8333,
+    "nose": [
+      0.0,
+      -0.1691,
+      0.7828
+    ],
+    "chin_z": 0.7021,
+    "mouth_half_w": 0.028
+  }
+}

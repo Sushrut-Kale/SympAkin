@@ -210,7 +210,7 @@ class VoiceWorkerClient:
                 "/synthesize",
                 json={
                     "text": text,
-                    "engine": engine or self.settings.default_tts_engine,
+                    "engine": engine,
                     "voice_id": voice_id or self.settings.default_tts_voice,
                     "speed": speed,
                     "request_id": request_id,

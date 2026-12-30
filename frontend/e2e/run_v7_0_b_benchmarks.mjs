@@ -1,3 +1,4 @@
+/* global console, process, fetch, setTimeout, performance, Buffer, window */
 /**
  * SympAkin V7.0-B Complete Live Benchmark, E2E Orchestrator, 12-Scene Demo Recorder & 605s Sustained Workload.
  *
@@ -25,7 +26,11 @@ const VOICE_EVAL = path.join(ROOT, "artifacts", "voice_v7_0_a", "evaluation");
 const API_BASE = "http://127.0.0.1:8000";
 const UI_BASE = "http://127.0.0.1:4173";
 
-for (const d of [EVAL_DIR, BENCH_DIR, REC_DIR, SHOTS_DIR]) fs.mkdirSync(d, { recursive: true });
+const EVAL_DB = path.join(ROOT, "artifacts", "digital_human_v7_0_b", "sessions", "v7_0_b_eval.sqlite");
+for (const d of [EVAL_DIR, BENCH_DIR, REC_DIR, SHOTS_DIR, path.dirname(EVAL_DB)]) fs.mkdirSync(d, { recursive: true });
+for (const ext of ["", "-wal", "-shm"]) {
+  try { fs.unlinkSync(`${EVAL_DB}${ext}`); } catch { /* absent */ }
+}
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -76,11 +81,11 @@ function getSystemMemoryAndVram() {
 }
 
 function loadPatientFixtureWavB64() {
-  const metaPath = path.join(VOICE_EVAL, "clean_metadata.json");
+  const metaPath = path.join(VOICE_EVAL, "synthetic_medical", "clean_metadata.json");
   const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
-  const hit = meta.find((m) => (m.text || "").toLowerCase().includes("fever")) || meta[0];
-  const p = hit.wav_path || path.join(VOICE_EVAL, hit.file);
-  return { b64: fs.readFileSync(p).toString("base64"), text: hit.text };
+  const hit = meta.find((m) => (m.reference_text || "").toLowerCase().includes("fever")) || meta[0];
+  const p = path.join(ROOT, hit.audio_path);
+  return { b64: fs.readFileSync(p).toString("base64"), text: hit.reference_text };
 }
 
 function parseArg(name, defVal) {
@@ -93,17 +98,43 @@ const SUSTAINED_SEC = Number(parseArg("--sustained-sec", "610"));
 const SKIP_DEMO = process.argv.includes("--skip-demo");
 const SKIP_E2E = process.argv.includes("--skip-e2e");
 
+const BACKEND_LOG = path.join(EVAL_DIR, "backend_live.log");
+function runAsync(cmd, args, opts) {
+  return new Promise((resolve, reject) => {
+    const ch = spawn(cmd, args, opts);
+    ch.on("error", reject);
+    ch.on("exit", (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`${cmd} ${args.join(" ")} exited with code ${code}`));
+    });
+  });
+}
+
 async function main() {
   console.log(`[V7.0-B] Starting live backend + vite preview (sustainedSec=${SUSTAINED_SEC})...`);
+  try { fs.unlinkSync(BACKEND_LOG); } catch { /* absent */ }
+  const bLogStream = fs.createWriteStream(BACKEND_LOG, { flags: "a" });
   const backend = spawn(
     path.join(ROOT, ".venv", "Scripts", "python.exe"),
     ["-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000"],
     {
       cwd: ROOT,
-      env: { ...process.env, SYMPAKIN_RATE_LIMIT_PER_MIN: "600", HF_HUB_OFFLINE: "1", TRANSFORMERS_OFFLINE: "1" },
+      env: {
+        ...process.env,
+        SYMPAKIN_SESSION_DB_PATH: EVAL_DB,
+        SYMPAKIN_NLP_AUTO_SPAWN: "1",
+        SYMPAKIN_VOICE_AUTO_SPAWN: "1",
+        SYMPAKIN_RATE_LIMIT_PER_MIN: "600",
+        SYMPAKIN_VOICE_TTS_TIMEOUT_S: "90",
+        PYTHONPATH: ROOT,
+        HF_HUB_OFFLINE: "1",
+        TRANSFORMERS_OFFLINE: "1",
+      },
       stdio: ["ignore", "pipe", "pipe"],
     },
   );
+  backend.stdout.on("data", (d) => { bLogStream.write(d); process.stdout.write(`[backend] ${d}`); });
+  backend.stderr.on("data", (d) => { bLogStream.write(d); process.stderr.write(`[backend] ${d}`); });
   const vite = spawn(
     process.platform === "win32" ? "cmd.exe" : "npx",
     process.platform === "win32" ? ["/c", "npx", "vite", "preview", "--host", "127.0.0.1", "--port", "4173", "--strictPort"] : ["vite", "preview", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
@@ -111,29 +142,51 @@ async function main() {
   );
 
   const cleanup = () => {
-    try { backend.kill("SIGTERM"); } catch {}
-    try { vite.kill("SIGTERM"); } catch {}
+    try { backend.kill("SIGTERM"); } catch { /* already stopped */ }
+    try { vite.kill("SIGTERM"); } catch { /* already stopped */ }
     if (process.platform === "win32") {
-      try { execSync(`taskkill /PID ${backend.pid} /T /F`, { stdio: "ignore" }); } catch {}
-      try { execSync(`taskkill /PID ${vite.pid} /T /F`, { stdio: "ignore" }); } catch {}
+      try { execSync(`taskkill /PID ${backend.pid} /T /F`, { stdio: "ignore" }); } catch { /* already stopped */ }
+      try { execSync(`taskkill /PID ${vite.pid} /T /F`, { stdio: "ignore" }); } catch { /* already stopped */ }
     }
   };
   process.on("SIGINT", () => { cleanup(); process.exit(1); });
 
   try {
-    await waitHttpJson(`${API_BASE}/api/v1/health/ready`, 150000);
-    await waitHttpJson(`${API_BASE}/api/v1/voice/status`, 120000);
+    await waitHttpJson(`${API_BASE}/health/ready`, 240000);
+    // Poll until Voice worker finishes loading Whisper + Kokoro + Piper + Silero VAD
+    const vDeadline = Date.now() + 180000;
+    let vReady = null;
+    while (Date.now() < vDeadline) {
+      try {
+        const vr = await fetch(`${API_BASE}/api/v1/voice/status`);
+        if (vr.ok) {
+          const vj = await vr.json();
+          if (vj.available && vj.asr_ready && vj.tts_ready) { vReady = vj; break; }
+        }
+      } catch { /* retrying */ }
+      await sleep(1000);
+    }
+    if (!vReady) throw new Error("Voice worker did not become ready within 180s");
     await waitHttpJson(`${UI_BASE}/`, 45000);
-    console.log("[V7.0-B] Backend, Voice worker, and Vite preview READY.");
+    console.log(`[V7.0-B] Backend, Voice worker (${vReady.asr_model}/${vReady.asr_device}), and Vite preview READY.`);
 
     // 1. Run 42-scenario Playwright E2E spec (with real GPU Vulkan ANGLE)
     if (!SKIP_E2E) {
       console.log("[V7.0-B] Executing Playwright 42-scenario live suite...");
-      execSync("npx playwright test e2e/v7_0_b_digital_human.spec.ts --reporter=list", {
-        cwd: FRONTEND_DIR,
-        env: { ...process.env, PLAYWRIGHT_BASE_URL: UI_BASE, SYMPAKIN_API_BASE: API_BASE },
-        stdio: "inherit",
-      });
+      await runAsync(
+        process.platform === "win32" ? "cmd.exe" : "npx",
+        process.platform === "win32" ? ["/c", "npx", "playwright", "test", "e2e/v7_0_b_digital_human.spec.ts", "--reporter=list"] : ["playwright", "test", "e2e/v7_0_b_digital_human.spec.ts", "--reporter=list"],
+        {
+          cwd: FRONTEND_DIR,
+          env: {
+            ...process.env,
+            SYMPAKIN_E2E_URL: UI_BASE,
+            SYMPAKIN_API_BASE: API_BASE,
+            PLAYWRIGHT_JSON_OUTPUT_NAME: "../artifacts/digital_human_v7_0_b/evaluation/playwright_raw_report.json",
+          },
+          stdio: "inherit",
+        },
+      );
     }
 
     // 2. Hardware RTX 5050 Vulkan GPU Benchmark across HIGH / BALANCED / LOW
@@ -156,8 +209,8 @@ async function main() {
     try {
       for (const tier of ["HIGH", "BALANCED", "LOW"]) {
         await hwPage.goto(`${UI_BASE}/settings`, { waitUntil: "commit" });
-        await hwPage.waitForSelector(`[data-testid='quality-option-${tier}']`, { timeout: 20000 });
-        await hwPage.getByTestId(`quality-option-${tier}`).click();
+        await hwPage.waitForSelector(`[data-testid='quality-btn-${tier}']`, { timeout: 20000 });
+        await hwPage.getByTestId(`quality-btn-${tier}`).click();
         await hwPage.goto(`${UI_BASE}/consultation`, { waitUntil: "commit" });
         await hwPage.waitForFunction(() => Boolean(window.__SYMPAKIN_FACIAL__?.clip_count >= 17), null, { timeout: 45000 });
         await hwPage.waitForTimeout(3800);
@@ -166,7 +219,7 @@ async function main() {
       }
       // Restore HIGH
       await hwPage.goto(`${UI_BASE}/settings`, { waitUntil: "commit" });
-      await hwPage.getByTestId("quality-option-HIGH").click();
+      await hwPage.getByTestId("quality-btn-HIGH").click();
     } finally {
       await hwBrowser.close();
     }
@@ -212,7 +265,7 @@ async function main() {
     const latencyTrials = [];
     for (let t = 0; t < 3; t++) {
       const sCreate0 = performance.now();
-      const sRes = await fetch(`${API_BASE}/api/v1/sessions`, {
+      const sRes = await fetch(`${API_BASE}/api/v1/conversation/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ age: 35, sex: "F" }),
@@ -223,10 +276,10 @@ async function main() {
       const hdr = { "Content-Type": "application/json", "X-Session-Token": tok };
 
       const asr0 = performance.now();
-      const asrRes = await fetch(`${API_BASE}/api/v1/sessions/${sid}/voice/transcribe`, {
+      const asrRes = await fetch(`${API_BASE}/api/v1/voice/transcribe`, {
         method: "POST",
         headers: hdr,
-        body: JSON.stringify({ audio_base64: patientWav.b64, content_type: "audio/wav", language: "en", use_medical_prompt: true }),
+        body: JSON.stringify({ session_id: sid, audio_base64: patientWav.b64, content_type: "audio/wav", language: "en", use_medical_prompt: true }),
       });
       const asrJson = await asrRes.json();
       const asrEnd = performance.now();
@@ -235,7 +288,7 @@ async function main() {
       const humanReviewTimeMs = 0;
 
       const nlp0 = performance.now();
-      const turnRes = await fetch(`${API_BASE}/api/v1/sessions/${sid}/conversation/turn`, {
+      const turnRes = await fetch(`${API_BASE}/api/v1/conversation/${encodeURIComponent(sid)}/message`, {
         method: "POST",
         headers: hdr,
         body: JSON.stringify({ message: asrJson.transcript || "I have fever and cough for three days." }),
@@ -247,25 +300,25 @@ async function main() {
       let confirmMs = 0;
       if (props.length > 0) {
         const cf0 = performance.now();
-        await fetch(`${API_BASE}/api/v1/sessions/${sid}/proposals/confirm`, {
+        await fetch(`${API_BASE}/api/v1/assessment/${encodeURIComponent(sid)}/evidence-confirm`, {
           method: "POST",
           headers: hdr,
-          body: JSON.stringify({ mode: "CONFIRM_ALL", items: [] }),
+          body: JSON.stringify({ batch_action: "CONFIRM_ALL", items: [] }),
         });
         confirmMs = Math.round(performance.now() - cf0);
       }
 
       const sayText = turnJson.speech_friendly_text || turnJson.assistant_message || "Could you tell me how long the fever lasted?";
       const tts0 = performance.now();
-      const ttsRes = await fetch(`${API_BASE}/api/v1/sessions/${sid}/voice/synthesize`, {
+      const ttsRes = await fetch(`${API_BASE}/api/v1/voice/synthesize`, {
         method: "POST",
         headers: hdr,
-        body: JSON.stringify({ text: sayText, voice_id: "am_michael", speed: 1.0 }),
+        body: JSON.stringify({ session_id: sid, text: sayText, voice_id: "am_michael", speed: 1.0 }),
       });
       const ttsJson = await ttsRes.json();
       const ttsEnd = performance.now();
 
-      await fetch(`${API_BASE}/api/v1/sessions/${sid}`, { method: "DELETE", headers: { "X-Session-Token": tok } });
+      await fetch(`${API_BASE}/api/v1/conversation/${encodeURIComponent(sid)}`, { method: "DELETE", headers: { "X-Session-Token": tok } });
 
       latencyTrials.push({
         trial: t + 1,
@@ -303,17 +356,17 @@ async function main() {
       fs.mkdirSync(wavDir, { recursive: true });
 
       const saveAndCue = async (sceneLabel, text, voiceId = "am_michael") => {
-        const sRes = await fetch(`${API_BASE}/api/v1/sessions`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ age: 36, sex: "F" }) });
+        const sRes = await fetch(`${API_BASE}/api/v1/conversation/start`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ age: 36, sex: "F" }) });
         const s = await sRes.json();
-        const tRes = await fetch(`${API_BASE}/api/v1/sessions/${s.session_id}/voice/synthesize`, {
+        const tRes = await fetch(`${API_BASE}/api/v1/voice/synthesize`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Session-Token": s.session_token },
-          body: JSON.stringify({ text, voice_id: voiceId, speed: 1.0 }),
+          body: JSON.stringify({ session_id: s.session_id, text, voice_id: voiceId, speed: 1.0 }),
         });
         const tj = await tRes.json();
         const wavName = `${sceneLabel}.wav`;
         fs.writeFileSync(path.join(wavDir, wavName), Buffer.from(tj.audio_base64, "base64"));
-        await fetch(`${API_BASE}/api/v1/sessions/${s.session_id}`, { method: "DELETE", headers: { "X-Session-Token": s.session_token } });
+        await fetch(`${API_BASE}/api/v1/conversation/${encodeURIComponent(s.session_id)}`, { method: "DELETE", headers: { "X-Session-Token": s.session_token } });
         cues.push({ scene: sceneLabel, offset_sec: Math.max(0, (Date.now() - recStartMs) / 1000), duration_sec: tj.duration_seconds, wav: path.join(wavDir, wavName), text, voice_id: voiceId });
         return tj.duration_seconds;
       };
@@ -369,16 +422,17 @@ async function main() {
         // Scene 10: Safety Escalation preemption (12s)
         await dp.getByTestId("symptom-nl-input").fill("I have severe crushing chest pain spreading to my left arm and cannot breathe.");
         await dp.getByTestId("send-symptom-btn").click();
-        await dp.waitForSelector("[data-testid='safety-alert-banner'], [role='alert']", { timeout: 30000 });
+        await dp.waitForSelector("[data-testid='safety-escalation-banner']", { timeout: 30000 });
         await saveAndCue("s10_safety_alert", "Urgent safety guidance is active. Please seek immediate emergency medical care. Normal questioning is paused.", "am_michael");
         await sleep(11500);
 
         // Scene 11: Full Anatomy view (10s)
-        await dp.goto(`${UI_BASE}/body-map`, { waitUntil: "commit" });
+        await dp.getByRole("link", { name: "3D Body Map" }).first().click();
         await sleep(9500);
 
         // Scene 12: Summary & Farewell (12s -> total ~126s+)
-        await dp.goto(`${UI_BASE}/summary`, { waitUntil: "commit" });
+        const sumLink = dp.getByRole("link", { name: "Assessment Summary" });
+        if (await sumLink.isVisible()) await sumLink.click();
         await saveAndCue("s12_farewell", "Thank you for completing this SympAkin research demo. Remember this prototype does not provide medical diagnoses.", "am_michael");
         await sleep(10500);
 
@@ -427,25 +481,27 @@ async function main() {
         const vid = voicesCycle[cycles % voicesCycle.length];
         try {
           // Real API session + ASR + Turn + Confirm + Kokoro TTS/alignment + Delete
-          const s = await (await fetch(`${API_BASE}/api/v1/sessions`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ age: 30 + (cycles % 40), sex: cycles % 2 ? "F" : "M" }) })).json();
+          const s = await (await fetch(`${API_BASE}/api/v1/conversation/start`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ age: 30 + (cycles % 40), sex: cycles % 2 ? "F" : "M" }) })).json();
           const hdr = { "Content-Type": "application/json", "X-Session-Token": s.session_token };
-          await fetch(`${API_BASE}/api/v1/sessions/${s.session_id}/voice/transcribe`, {
+          const aRes = await fetch(`${API_BASE}/api/v1/voice/transcribe`, {
             method: "POST",
             headers: hdr,
-            body: JSON.stringify({ audio_base64: patientWav.b64, content_type: "audio/wav", language: "en", use_medical_prompt: true }),
+            body: JSON.stringify({ session_id: s.session_id, audio_base64: patientWav.b64, content_type: "audio/wav", language: "en", use_medical_prompt: true }),
           });
-          await fetch(`${API_BASE}/api/v1/sessions/${s.session_id}/conversation/turn`, {
+          if (!aRes.ok) apiErrors += 1;
+          const mRes = await fetch(`${API_BASE}/api/v1/conversation/${encodeURIComponent(s.session_id)}/message`, {
             method: "POST",
             headers: hdr,
             body: JSON.stringify({ message: "I have mild fever and headache for two days." }),
           });
-          const tRes = await fetch(`${API_BASE}/api/v1/sessions/${s.session_id}/voice/synthesize`, {
+          if (!mRes.ok) apiErrors += 1;
+          const tRes = await fetch(`${API_BASE}/api/v1/voice/synthesize`, {
             method: "POST",
             headers: hdr,
-            body: JSON.stringify({ text: "Do you also notice chills or sore throat?", voice_id: vid, speed: 1.0 }),
+            body: JSON.stringify({ session_id: s.session_id, text: "Do you also notice chills or sore throat?", voice_id: vid, speed: 1.0 }),
           });
           if (!tRes.ok) apiErrors += 1;
-          await fetch(`${API_BASE}/api/v1/sessions/${s.session_id}`, { method: "DELETE", headers: { "X-Session-Token": s.session_token } });
+          await fetch(`${API_BASE}/api/v1/conversation/${encodeURIComponent(s.session_id)}`, { method: "DELETE", headers: { "X-Session-Token": s.session_token } });
 
           // Exercise live browser audio playback, body map toggle, and check morph bounds
           if (cycles % 3 === 1 && (await sp.getByTestId("tts-play-btn").isVisible())) {

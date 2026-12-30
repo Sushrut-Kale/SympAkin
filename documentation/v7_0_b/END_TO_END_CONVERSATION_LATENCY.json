@@ -1,0 +1,49 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "session_create_ms": 45,
+      "asr_upload_and_vad_whisper_ms": 1558,
+      "asr_worker_internal_ms": 1321,
+      "human_transcript_review_ms_separate": 0,
+      "nlp_and_reasoning_turn_ms": 891,
+      "confirmation_and_next_question_ms": 64,
+      "tts_plus_alignment_http_ms": 9449,
+      "tts_worker_latency_ms": 9360,
+      "first_playable_audio_ms": 9359,
+      "alignment_status": "MEASURED_EXACT",
+      "viseme_spans": 43,
+      "total_system_processing_ms": 11962
+    },
+    {
+      "trial": 2,
+      "session_create_ms": 37,
+      "asr_upload_and_vad_whisper_ms": 1421,
+      "asr_worker_internal_ms": 1250,
+      "human_transcript_review_ms_separate": 0,
+      "nlp_and_reasoning_turn_ms": 569,
+      "confirmation_and_next_question_ms": 47,
+      "tts_plus_alignment_http_ms": 12617,
+      "tts_worker_latency_ms": 12541,
+      "first_playable_audio_ms": 12540,
+      "alignment_status": "MEASURED_EXACT",
+      "viseme_spans": 43,
+      "total_system_processing_ms": 14654
+    },
+    {
+      "trial": 3,
+      "session_create_ms": 37,
+      "asr_upload_and_vad_whisper_ms": 1677,
+      "asr_worker_internal_ms": 1512,
+      "human_transcript_review_ms_separate": 0,
+      "nlp_and_reasoning_turn_ms": 552,
+      "confirmation_and_next_question_ms": 71,
+      "tts_plus_alignment_http_ms": 14027,
+      "tts_worker_latency_ms": 13936,
+      "first_playable_audio_ms": 13935,
+      "alignment_status": "MEASURED_EXACT",
+      "viseme_spans": 43,
+      "total_system_processing_ms": 16327
+    }
+  ]
+}

@@ -3,19 +3,19 @@
   "all_valid": true,
   "monotonic_lod_reduction": true,
   "lod_triangles": {
-    "doctor_primary.glb": 61858,
-    "doctor_lod1.glb": 49853,
-    "doctor_lod2.glb": 39583
+    "doctor_primary.glb": 64862,
+    "doctor_lod1.glb": 51473,
+    "doctor_lod2.glb": 40020
   },
   "models": [
     {
       "file": "doctor_primary.glb",
       "path": "S:\\SympAkin\\frontend\\public\\assets\\characters\\doctor\\models\\doctor_primary.glb",
-      "size_bytes": 9200804,
-      "sha256": "712c015e2e39ac1c7be2773b86fdc664e6ee1aa5edfbc87cc004ab6d565468de",
+      "size_bytes": 8930848,
+      "sha256": "1e2190f57211a0b629b940b6b3c76f35030f68970c955febbac98dedb43deec9",
       "bone_count": 163,
-      "mesh_count": 12,
-      "total_triangles": 61858,
+      "mesh_count": 13,
+      "total_triangles": 64862,
       "body_morph_count": 60,
       "body_morph_names": [
         "viseme_sil",
@@ -143,7 +143,7 @@
           "name": "base",
           "triangles": 26756,
           "morph_count": 60,
-          "max_delta_m": 0.0195,
+          "max_delta_m": 0.019794,
           "zero_morphs": [
             "viseme_sil"
           ]
@@ -161,11 +161,11 @@
     {
       "file": "doctor_lod1.glb",
       "path": "S:\\SympAkin\\frontend\\public\\assets\\characters\\doctor\\models\\doctor_lod1.glb",
-      "size_bytes": 8824612,
-      "sha256": "dc57c8096d965cd4395cb8d0d8f077ceecdb7adaff5f06aed35db817ad8236d2",
+      "size_bytes": 8503196,
+      "sha256": "4a1a8a24f1eff430c462d85cf02ebc2d1e827d53160d83d938218b9350ec14af",
       "bone_count": 163,
-      "mesh_count": 12,
-      "total_triangles": 49853,
+      "mesh_count": 13,
+      "total_triangles": 51473,
       "body_morph_count": 60,
       "body_morph_names": [
         "viseme_sil",
@@ -293,7 +293,7 @@
           "name": "base",
           "triangles": 26756,
           "morph_count": 60,
-          "max_delta_m": 0.0195,
+          "max_delta_m": 0.019794,
           "zero_morphs": [
             "viseme_sil"
           ]
@@ -311,11 +311,11 @@
     {
       "file": "doctor_lod2.glb",
       "path": "S:\\SympAkin\\frontend\\public\\assets\\characters\\doctor\\models\\doctor_lod2.glb",
-      "size_bytes": 8485520,
-      "sha256": "075400796c43c175f00d1d89099721ccdb8762b5eaa1ba519cbd18883379bc35",
+      "size_bytes": 8117656,
+      "sha256": "e318768e0617aaed87797f3a9114ad8454137cc81c404fa01976cbe4d02ee820",
       "bone_count": 163,
-      "mesh_count": 12,
-      "total_triangles": 39583,
+      "mesh_count": 13,
+      "total_triangles": 40020,
       "body_morph_count": 60,
       "body_morph_names": [
         "viseme_sil",
@@ -443,7 +443,7 @@
           "name": "base",
           "triangles": 26756,
           "morph_count": 60,
-          "max_delta_m": 0.0195,
+          "max_delta_m": 0.019794,
           "zero_morphs": [
             "viseme_sil"
           ]

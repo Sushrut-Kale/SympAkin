@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "lod_glb_triangles": {
+    "doctor_primary.glb": 64862,
+    "doctor_lod1.glb": 51473,
+    "doctor_lod2.glb": 40020
+  },
+  "monotonic_lod_reduction": true,
+  "playwright_observed_scene_triangles": {
+    "HIGH": 126362,
+    "BALANCED": 101442,
+    "LOW": 39765
+  },
+  "hardware_benchmark": {
+    "timestamp": "2026-12-30T16:41:37.333Z",
+    "hardware_renderer": "ANGLE (Intel, Vulkan 1.4.323 (Intel(R) RaptorLake-S Mobile Graphics Controller (0x0000A788)), Intel Corporation)",
+    "is_hardware_gpu": true,
+    "hardware_tiers": {
+      "HIGH": {
+        "fps": 60,
+        "frameTimeMs": 16.67,
+        "p95FrameTimeMs": 22.6,
+        "drawCalls": 82,
+        "triangles": 126362,
+        "textures": 23,
+        "geometries": 52
+      },
+      "BALANCED": {
+        "fps": 59.9,
+        "frameTimeMs": 16.69,
+        "p95FrameTimeMs": 22.7,
+        "drawCalls": 83,
+        "triangles": 103712,
+        "textures": 23,
+        "geometries": 52
+      },
+      "LOW": {
+        "fps": 82,
+        "frameTimeMs": 12.2,
+        "p95FrameTimeMs": 12.2,
+        "drawCalls": 0,
+        "triangles": 0,
+        "textures": 0,
+        "geometries": 0
+      }
+    },
+    "software_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "software_perf": {
+      "fps": 5.5,
+      "frameTimeMs": 181.4,
+      "p95FrameTimeMs": 443.3,
+      "drawCalls": 48,
+      "triangles": 39753,
+      "textures": 22,
+      "geometries": 50
+    },
+    "simultaneous_resources": {
+      "timestamp": "2026-12-30T16:41:37.332Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2188,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2825.97
+    },
+    "hardware_tiers_measured_at": "2026-12-30T17:06:30.070Z"
+  }
+}

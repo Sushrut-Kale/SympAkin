@@ -98,7 +98,6 @@ export function sampleCoarticulatedVisemes(
 
   // Note: HTMLAudioElement playbackRate already scales currentTime along waveform timeline duration.
   const rateScale = clamp01(1 / Math.max(0.75, Math.min(1.35, speechRate))) * 0.5 + 0.5;
-  const motionScale = reducedMotion ? 0.55 : 0.96;
   const leadSec = 0.040 * rateScale; // anticipatory lip shaping before phoneme onset
   const releaseSec = 0.062 * rateScale; // smooth decay into neighboring articulation
 
@@ -133,21 +132,24 @@ export function sampleCoarticulatedVisemes(
     const vid = span.viseme_id;
     if (vid === "viseme_sil") continue;
 
+    // Firm lip seal for bilabials (P/B/M) while keeping open-jaw vowels calm & conversational
+    const isBilab = vid === "viseme_PP" || Boolean(span.is_bilabial);
+    const perVisScale = reducedMotion ? (isBilab ? 0.45 : 0.24) : isBilab ? 0.80 : 0.42;
     const prev = weights[vid] ?? 0;
-    const target = clamp01(Math.max(prev, env * motionScale));
+    const target = clamp01(Math.max(prev, env * perVisScale));
     weights[vid] = target;
     totalActive += target;
     const jHint = Number.isFinite(span.jaw_hint) ? Number(span.jaw_hint) : 0.25;
     jawAccum += target * jHint;
-    if (vid === "viseme_PP" || span.is_bilabial) {
+    if (isBilab) {
       bilabialPower = Math.max(bilabialPower, target);
     }
   }
 
   // Strictly preserve bilabial closure (P/B/M): attenuate competing open vowels/jaw during closure peak
-  const isBilabialClosed = bilabialPower > 0.58;
-  if (bilabialPower > 0.35) {
-    const suppress = clamp01(1 - (bilabialPower - 0.30) * 1.42);
+  const isBilabialClosed = bilabialPower > 0.42;
+  if (bilabialPower > 0.25) {
+    const suppress = clamp01(1 - (bilabialPower - 0.22) * 1.85);
     jawAccum *= suppress;
     for (const vid of ALL_ENGLISH_VISEMES) {
       if (vid !== "viseme_PP" && vid !== "viseme_sil") {
@@ -175,7 +177,7 @@ export function sampleCoarticulatedVisemes(
     }
   }
 
-  const jawWeight = clamp01(jawAccum * 0.42 * (reducedMotion ? 0.55 : 1.0));
+  const jawWeight = clamp01(jawAccum * 0.22 * (reducedMotion ? 0.55 : 1.0));
   const src =
     timeline.alignment_quality_status === "MEASURED_EXACT"
       ? "MEASURED_EXACT"

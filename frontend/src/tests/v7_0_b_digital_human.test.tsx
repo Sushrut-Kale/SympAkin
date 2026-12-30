@@ -59,7 +59,7 @@ describe("V7.0-B coarticulationEngine", () => {
 
     const frameAA = sampleCoarticulatedVisemes(SAMPLE_TIMELINE, 0.34, 1.0, [], false);
     expect(frameAA.dominantViseme).toBe("viseme_aa");
-    expect(frameAA.jawWeight).toBeGreaterThan(0.15);
+    expect(frameAA.jawWeight).toBeGreaterThan(0.05);
 
     const frameSil = sampleCoarticulatedVisemes(SAMPLE_TIMELINE, 0.85, 1.0, [], false);
     expect(frameSil.source).toBe("SILENCE");
@@ -160,6 +160,6 @@ describe("V7.0-B facialMixer (seeded double-blink + channel bounds)", () => {
     expect(mixed.invalidCount).toBe(0);
     expect(mixed.morphs.eyeBlinkLeft).toBe(0.9);
     expect(mixed.morphs.mouthSmileLeft).toBe(0);
-    expect(mixed.morphs.viseme_PP).toBeGreaterThan(0.5);
+    expect(mixed.morphs.viseme_PP).toBeGreaterThan(0.35);
   });
 });

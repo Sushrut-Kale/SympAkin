@@ -15,6 +15,9 @@ _PRONUNCIATION_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\b(\d+(?:\.\d+)?)\s*°F\b"), r"\1 degrees Fahrenheit"),
     (re.compile(r"\b(\d+(?:\.\d+)?)\s*°C\b"), r"\1 degrees Celsius"),
     (re.compile(r"\b(\d+)/10\b"), r"\1 out of 10"),
+    # Clean stray double punctuation artifacts from templated lists (e.g. "that:. You have fever..")
+    (re.compile(r":\s*\."), ":"),
+    (re.compile(r"\.{2,}"), "."),
     (re.compile(r"\s+"), " "),
 )
 
@@ -31,9 +34,20 @@ def normalize_for_speech(text: str) -> str:
 
 
 def segment_sentences(text: str) -> list[str]:
-    """Split normalized speech text cleanly at natural sentence boundaries without chopping decimals/abbreviations."""
+    """Split normalized speech text cleanly into individual sentences."""
     cleaned = normalize_for_speech(text)
     if not cleaned:
         return []
-    parts = re.split(r"(?<=[.!?])\s+", cleaned)
-    return [p.strip() for p in parts if p.strip()]
+    return [p.strip() for p in re.split(r"(?<=[.!?])\s+", cleaned) if p.strip()]
+
+
+def coalesce_sentences_for_tts(text: str, max_chunk_chars: int = 240) -> list[str]:
+    """Coalesce adjacent short sentences into TTS chunks to cut multi-call ONNX overhead."""
+    raw_parts = segment_sentences(text)
+    merged: list[str] = []
+    for p in raw_parts:
+        if merged and len(merged[-1]) + 1 + len(p) <= max_chunk_chars:
+            merged[-1] = f"{merged[-1]} {p}"
+        else:
+            merged.append(p)
+    return merged

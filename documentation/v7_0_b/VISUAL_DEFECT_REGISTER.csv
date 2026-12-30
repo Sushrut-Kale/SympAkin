@@ -1,0 +1,6 @@
+defect_id,severity,component,description,status,resolution
+VIS_01,CRITICAL,Doctor body morphs,Upper lip/philtrum stretched down during jawOpen/viseme_aa (mouth.z anchored at mid-teeth 0.7554).,FIXED,Geodesic BFS topological lip separator split cleanly along oral fissure.
+VIS_02,HIGH,viseme_O / mouthFunnel,Vertical midline seam tear caused by discontinuous ±1 sign flip at x=0.,FIXED,Replaced with smooth odd math.tanh(c.x / 0.009).
+VIS_03,HIGH,eyeBlinkLeft / eyeBlinkRight,Wide eyelid Gaussian dragged inner nose bridge downward during blinks.,FIXED,Tightened socket sigma and added nose_guard smoothstep.
+VIS_04,MEDIUM,Doctor_Stethoscope_Tube,Legacy tubes emerged near ears and terminated floating in mid-air.,FIXED,Replaced with curved Bezier stethoscope draped over white coat lapels with steel diaphragm & stem.
+VIS_05,LOW,ConsultationCanvas HUD,"Desktop camera preset toolbar wraps to 2 rows at 1440px, slightly overlapping bottom of wall plaque.",OPEN_COSMETIC,"Non-blocking cosmetic polish deferred; doctor face, tablet, and monitor remain completely clear."

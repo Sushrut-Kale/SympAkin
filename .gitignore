@@ -57,3 +57,8 @@ artifacts/voice_v7_0_a/**/*.webm
 *.sqlite3-wal
 *.sqlite-shm
 *.sqlite-wal
+
+# V7.0-B transient eval session DB/key, live server log, and Blender backup
+artifacts/digital_human_v7_0_b/sessions/
+artifacts/digital_human_v7_0_b/evaluation/backend_live.log
+*.blend1

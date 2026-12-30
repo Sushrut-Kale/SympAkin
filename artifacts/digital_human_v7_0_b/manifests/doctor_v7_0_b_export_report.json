@@ -12,7 +12,7 @@
     "mouth": [
       0.0,
       -0.1574,
-      0.7554
+      0.7504
     ],
     "eye_l": [
       0.0304,
@@ -106,148 +106,148 @@
       "max_disp_mm": 0.0
     },
     "viseme_PP": {
-      "moved_verts": 1132,
-      "max_disp_mm": 4.57
+      "moved_verts": 710,
+      "max_disp_mm": 4.38
     },
     "viseme_FF": {
-      "moved_verts": 1188,
-      "max_disp_mm": 5.9
+      "moved_verts": 765,
+      "max_disp_mm": 4.99
     },
     "viseme_TH": {
-      "moved_verts": 1207,
-      "max_disp_mm": 8.08
+      "moved_verts": 793,
+      "max_disp_mm": 7.71
     },
     "viseme_DD": {
-      "moved_verts": 1310,
-      "max_disp_mm": 8.06
+      "moved_verts": 779,
+      "max_disp_mm": 8.39
     },
     "viseme_kk": {
-      "moved_verts": 1222,
-      "max_disp_mm": 10.77
+      "moved_verts": 795,
+      "max_disp_mm": 11.46
     },
     "viseme_CH": {
-      "moved_verts": 1550,
-      "max_disp_mm": 11.33
+      "moved_verts": 800,
+      "max_disp_mm": 11.02
     },
     "viseme_SS": {
-      "moved_verts": 1375,
-      "max_disp_mm": 5.79
+      "moved_verts": 798,
+      "max_disp_mm": 5.87
     },
     "viseme_nn": {
-      "moved_verts": 1284,
-      "max_disp_mm": 8.03
+      "moved_verts": 779,
+      "max_disp_mm": 8.4
     },
     "viseme_RR": {
-      "moved_verts": 1395,
-      "max_disp_mm": 8.97
+      "moved_verts": 800,
+      "max_disp_mm": 8.98
     },
     "viseme_aa": {
-      "moved_verts": 1266,
-      "max_disp_mm": 19.67
+      "moved_verts": 777,
+      "max_disp_mm": 19.94
     },
     "viseme_E": {
-      "moved_verts": 1383,
-      "max_disp_mm": 12.62
+      "moved_verts": 779,
+      "max_disp_mm": 12.8
     },
     "viseme_I": {
-      "moved_verts": 1423,
-      "max_disp_mm": 9.03
+      "moved_verts": 781,
+      "max_disp_mm": 9.1
     },
     "viseme_O": {
-      "moved_verts": 2248,
-      "max_disp_mm": 17.68
+      "moved_verts": 800,
+      "max_disp_mm": 17.53
     },
     "viseme_U": {
-      "moved_verts": 1473,
-      "max_disp_mm": 10.86
+      "moved_verts": 800,
+      "max_disp_mm": 9.94
     },
     "jawOpen": {
-      "moved_verts": 672,
+      "moved_verts": 436,
       "max_disp_mm": 18.22
     },
     "jawForward": {
-      "moved_verts": 672,
+      "moved_verts": 436,
       "max_disp_mm": 6.5
     },
     "jawLeft": {
-      "moved_verts": 672,
+      "moved_verts": 436,
       "max_disp_mm": 6.0
     },
     "jawRight": {
-      "moved_verts": 672,
+      "moved_verts": 436,
       "max_disp_mm": 6.0
     },
     "mouthClose": {
-      "moved_verts": 1110,
-      "max_disp_mm": 6.9
+      "moved_verts": 636,
+      "max_disp_mm": 6.89
     },
     "mouthFunnel": {
-      "moved_verts": 1524,
-      "max_disp_mm": 7.64
+      "moved_verts": 767,
+      "max_disp_mm": 6.72
     },
     "mouthPucker": {
-      "moved_verts": 1402,
-      "max_disp_mm": 10.04
+      "moved_verts": 760,
+      "max_disp_mm": 9.02
     },
     "mouthStretchLeft": {
-      "moved_verts": 1183,
-      "max_disp_mm": 6.44
+      "moved_verts": 673,
+      "max_disp_mm": 7.42
     },
     "mouthStretchRight": {
-      "moved_verts": 1183,
-      "max_disp_mm": 6.44
+      "moved_verts": 673,
+      "max_disp_mm": 7.42
     },
     "mouthSmileLeft": {
-      "moved_verts": 1199,
-      "max_disp_mm": 7.67
+      "moved_verts": 683,
+      "max_disp_mm": 11.39
     },
     "mouthSmileRight": {
-      "moved_verts": 1199,
-      "max_disp_mm": 7.67
+      "moved_verts": 683,
+      "max_disp_mm": 11.39
     },
     "mouthSmile": {
-      "moved_verts": 1376,
-      "max_disp_mm": 7.24
+      "moved_verts": 741,
+      "max_disp_mm": 10.94
     },
     "mouthFrownLeft": {
-      "moved_verts": 1171,
-      "max_disp_mm": 5.58
+      "moved_verts": 675,
+      "max_disp_mm": 8.06
     },
     "mouthFrownRight": {
-      "moved_verts": 1171,
-      "max_disp_mm": 5.58
+      "moved_verts": 675,
+      "max_disp_mm": 8.06
     },
     "mouthPressLeft": {
-      "moved_verts": 612,
-      "max_disp_mm": 3.55
+      "moved_verts": 347,
+      "max_disp_mm": 2.65
     },
     "mouthPressRight": {
-      "moved_verts": 612,
-      "max_disp_mm": 3.55
+      "moved_verts": 347,
+      "max_disp_mm": 2.65
     },
     "mouthRollLower": {
-      "moved_verts": 605,
-      "max_disp_mm": 5.38
+      "moved_verts": 327,
+      "max_disp_mm": 5.37
     },
     "mouthRollUpper": {
-      "moved_verts": 648,
-      "max_disp_mm": 5.12
+      "moved_verts": 311,
+      "max_disp_mm": 5.11
     },
     "mouthLowerDownLeft": {
-      "moved_verts": 324,
-      "max_disp_mm": 4.88
+      "moved_verts": 171,
+      "max_disp_mm": 4.64
     },
     "mouthLowerDownRight": {
-      "moved_verts": 324,
-      "max_disp_mm": 4.88
+      "moved_verts": 171,
+      "max_disp_mm": 4.64
     },
     "mouthUpperUpLeft": {
-      "moved_verts": 356,
-      "max_disp_mm": 4.43
+      "moved_verts": 175,
+      "max_disp_mm": 4.23
     },
     "mouthUpperUpRight": {
-      "moved_verts": 356,
-      "max_disp_mm": 4.43
+      "moved_verts": 175,
+      "max_disp_mm": 4.23
     },
     "cheekSquintLeft": {
       "moved_verts": 2256,
@@ -266,80 +266,80 @@
       "max_disp_mm": 3.87
     },
     "browInnerUp": {
-      "moved_verts": 1835,
-      "max_disp_mm": 9.24
+      "moved_verts": 1546,
+      "max_disp_mm": 7.43
     },
     "browOuterUpLeft": {
-      "moved_verts": 1181,
-      "max_disp_mm": 6.77
+      "moved_verts": 815,
+      "max_disp_mm": 6.79
     },
     "browOuterUpRight": {
-      "moved_verts": 1181,
-      "max_disp_mm": 6.77
+      "moved_verts": 815,
+      "max_disp_mm": 6.79
     },
     "browDownLeft": {
-      "moved_verts": 1678,
-      "max_disp_mm": 9.47
+      "moved_verts": 1218,
+      "max_disp_mm": 9.06
     },
     "browDownRight": {
-      "moved_verts": 1678,
-      "max_disp_mm": 9.47
+      "moved_verts": 1218,
+      "max_disp_mm": 9.06
     },
     "eyeSquintLeft": {
-      "moved_verts": 1283,
+      "moved_verts": 600,
       "max_disp_mm": 3.8
     },
     "eyeSquintRight": {
-      "moved_verts": 1283,
+      "moved_verts": 600,
       "max_disp_mm": 3.8
     },
     "eyeWideLeft": {
-      "moved_verts": 1287,
-      "max_disp_mm": 5.2
+      "moved_verts": 602,
+      "max_disp_mm": 5.19
     },
     "eyeWideRight": {
-      "moved_verts": 1287,
-      "max_disp_mm": 5.2
+      "moved_verts": 602,
+      "max_disp_mm": 5.19
     },
     "eyeBlinkLeft": {
-      "moved_verts": 1337,
-      "max_disp_mm": 10.86
+      "moved_verts": 631,
+      "max_disp_mm": 11.21
     },
     "eyeBlinkRight": {
-      "moved_verts": 1337,
-      "max_disp_mm": 10.86
+      "moved_verts": 631,
+      "max_disp_mm": 11.21
     },
     "eyeLookInLeft": {
-      "moved_verts": 1276,
-      "max_disp_mm": 3.0
+      "moved_verts": 599,
+      "max_disp_mm": 2.72
     },
     "eyeLookOutLeft": {
-      "moved_verts": 1276,
-      "max_disp_mm": 3.0
+      "moved_verts": 599,
+      "max_disp_mm": 2.72
     },
     "eyeLookInRight": {
-      "moved_verts": 1276,
-      "max_disp_mm": 3.0
+      "moved_verts": 599,
+      "max_disp_mm": 2.72
     },
     "eyeLookOutRight": {
-      "moved_verts": 1276,
-      "max_disp_mm": 3.0
+      "moved_verts": 599,
+      "max_disp_mm": 2.72
     },
     "eyeLookUpLeft": {
-      "moved_verts": 653,
+      "moved_verts": 314,
       "max_disp_mm": 2.6
     },
     "eyeLookUpRight": {
-      "moved_verts": 653,
+      "moved_verts": 314,
       "max_disp_mm": 2.6
     },
     "eyeLookDownLeft": {
-      "moved_verts": 1247,
-      "max_disp_mm": 3.36
+      "moved_verts": 598,
+      "max_disp_mm": 3.19
     },
     "eyeLookDownRight": {
-      "moved_verts": 1247,
-      "max_disp_mm": 3.36
+      "moved_verts": 598,
+      "max_disp_mm": 3.19
     }
   },
   "teeth_morph_targets": [
@@ -491,8 +491,8 @@
   "meshes_lod2_snapshot": [
     {
       "name": "Doctor_Stethoscope_Tube",
-      "vertices": 108,
-      "polygons": 96,
+      "vertices": 261,
+      "polygons": 442,
       "morph_targets": 0
     },
     {
@@ -540,11 +540,17 @@
     {
       "name": "SympAkin_Doctor_Body.shoes03",
       "vertices": 437,
-      "polygons": 585,
+      "polygons": 584,
       "morph_targets": 0
     },
     {
       "name": "Doctor_Stethoscope_Diaphragm",
+      "vertices": 64,
+      "polygons": 34,
+      "morph_targets": 0
+    },
+    {
+      "name": "Doctor_Stethoscope_Stem",
       "vertices": 64,
       "polygons": 34,
       "morph_targets": 0
@@ -564,21 +570,21 @@
   ],
   "blend_file": {
     "path": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\models\\sympakin_doctor_v7_0_b.blend",
-    "bytes": 3058177,
-    "sha256": "a67a43ecc17e5151eaddcdad4e7418cb42407ecfb3aef2da79266ef118ce309f"
+    "bytes": 2954935,
+    "sha256": "a20bb3069eeda249af578409f40c6fe64acd8ec3a5bb6e30ace69bcd978febbd"
   },
   "glb_outputs": {
     "doctor_primary.glb": {
-      "bytes": 9200804,
-      "sha256": "712c015e2e39ac1c7be2773b86fdc664e6ee1aa5edfbc87cc004ab6d565468de"
+      "bytes": 8930848,
+      "sha256": "1e2190f57211a0b629b940b6b3c76f35030f68970c955febbac98dedb43deec9"
     },
     "doctor_lod1.glb": {
-      "bytes": 8824612,
-      "sha256": "dc57c8096d965cd4395cb8d0d8f077ceecdb7adaff5f06aed35db817ad8236d2"
+      "bytes": 8503196,
+      "sha256": "4a1a8a24f1eff430c462d85cf02ebc2d1e827d53160d83d938218b9350ec14af"
     },
     "doctor_lod2.glb": {
-      "bytes": 8485520,
-      "sha256": "075400796c43c175f00d1d89099721ccdb8762b5eaa1ba519cbd18883379bc35"
+      "bytes": 8117656,
+      "sha256": "e318768e0617aaed87797f3a9114ad8454137cc81c404fa01976cbe4d02ee820"
     }
   }
 }

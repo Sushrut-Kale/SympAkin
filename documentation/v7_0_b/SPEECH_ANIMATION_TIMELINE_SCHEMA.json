@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "required_fields": [
+    "timeline_version",
+    "utterance_id",
+    "normalized_text",
+    "voice_id",
+    "sample_rate",
+    "audio_duration_sec",
+    "alignment_method",
+    "alignment_quality_status",
+    "phonemes",
+    "visemes",
+    "valid"
+  ],
+  "alignment_quality_status_enum": [
+    "MEASURED_EXACT",
+    "ALIGNED_APPROXIMATE"
+  ],
+  "server_validator": "voice/alignment/aligner.py:validate_timeline",
+  "client_validator": "frontend/src/schemas/api.ts:SpeechAnimationTimelineSchema"
+}

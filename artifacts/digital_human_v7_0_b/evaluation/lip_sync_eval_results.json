@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "elapsed_seconds": 125.88,
+  "unique_utterance_texts": 108,
+  "total_synthesis_runs": 126,
+  "kokoro_runs": 108,
+  "piper_runs": 18,
+  "valid_timelines": 126,
+  "timeline_validity_rate": 1.0,
+  "viseme_coverage_count": 15,
+  "viseme_coverage_expected": 15,
+  "missing_visemes": [],
+  "bilabial_expected_utts": 101,
+  "bilabial_preserved_utts": 101,
+  "bilabial_preservation_rate": 1.0,
+  "mean_silence_closure_rate": 1.0,
+  "invalid_morph_count": 0,
+  "audio_clock_drift_ms": 0.0,
+  "drift_measurement_note": "Animation sampling reads HTMLAudioElement.currentTime directly; zero cumulative timer drift.",
+  "dp_aligner_vs_kokoro_ref": {
+    "comparison_utterances": 36,
+    "matched_phoneme_onsets": 1912,
+    "median_onset_error_ms": 120.0,
+    "mean_onset_error_ms": 161.58,
+    "p95_onset_error_ms": 436.0,
+    "within_50ms_rate": 0.1893,
+    "within_100ms_rate": 0.4304,
+    "bilabial_median_onset_error_ms": 106.15,
+    "bilabial_p95_onset_error_ms": 407.65,
+    "interpretation_note": "Kokoro MEASURED_EXACT emits ONNX duration tensor directly; this compares independent acoustic-RMS DP alignment (used for Piper) against Kokoro reference boundaries."
+  },
+  "voice_performance": {
+    "am_michael": {
+      "count": 36,
+      "p50_latency_ms": 1150.34,
+      "p95_latency_ms": 1526.91,
+      "p99_latency_ms": 1631.03,
+      "mean_rtf": 0.2338
+    },
+    "bm_george": {
+      "count": 36,
+      "p50_latency_ms": 1166.32,
+      "p95_latency_ms": 1601.33,
+      "p99_latency_ms": 1919.5,
+      "mean_rtf": 0.2389
+    },
+    "af_heart": {
+      "count": 36,
+      "p50_latency_ms": 1117.32,
+      "p95_latency_ms": 1393.71,
+      "p99_latency_ms": 1443.57,
+      "mean_rtf": 0.2487
+    },
+    "en_US-ryan-medium": {
+      "count": 18,
+      "p50_latency_ms": 127.71,
+      "p95_latency_ms": 180.02,
+      "p99_latency_ms": 181.3,
+      "mean_rtf": 0.0369
+    }
+  },
+  "outlier_rows_over_150ms": 35,
+  "outputs": {
+    "results_json": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\evaluation\\lip_sync_eval_results.json",
+    "error_register_csv": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\evaluation\\LIP_SYNC_ERROR_REGISTER.csv"
+  }
+}

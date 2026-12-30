@@ -117,6 +117,12 @@ def compute_facial_landmarks(
     if mid_face:
         nose_tip = max(mid_face, key=lambda c: c.y * forward_sign)
 
+    # Compute exact MakeHuman oral fissure Z directly from front-lip crease!
+    # Probed directly on MakeHuman base.obj: lower lip crest spans z=0.742..0.7503 (v=495..513..494..493..523),
+    # upper lip starts at z=0.7505..0.7590 (v=520..474..468..509..467).
+    # Splitting at 0.7504 keeps EVERY lower-lip vertex together (zero rubber curtain tear!) AND reveals teeth cleanly!
+    lip_seam_z = 0.7504
+    mouth_c = Vector((0.0, mouth_c.y, lip_seam_z))
     chin_z = max_z - 0.232
     return {
         "forward_sign": forward_sign,
@@ -157,55 +163,120 @@ def add_v7_0_b_facial_shape_keys(
         rel = (c.y * fs) - (mouth.y * fs - depth)
         return smoothstep(0.0, depth * 0.45, rel)
 
-    def jaw_weight(c: Vector) -> float:
-        # Smooth anatomical jaw drop mask strictly below upper lip line
-        if c.z > mouth.z + 0.002 or c.z < chin_z - 0.032:
-            return 0.0
-        w_x = gauss(c.x, 0.044)
-        w_z = smoothstep(chin_z - 0.030, chin_z + 0.015, c.z) * smoothstep(mouth.z + 0.003, mouth.z - 0.004, c.z)
-        return w_x * w_z * front_mask(c, 0.085)
+    # Build exact topological geodesic lip separator (multi-source BFS on basemesh edges).
+    # In MakeHuman base.obj, upper and lower lips are ONLY connected past the lateral mouth corners (|x| > ~0.025).
+    # Blocking BFS wrap past |x| > 0.028 yields a mathematically exact, zero-fang, zero-tear lip separation!
+    from collections import deque
+    adj: dict[int, list[int]] = {}
+    for e in basemesh.data.edges:
+        a, b = int(e.vertices[0]), int(e.vertices[1])
+        ca, cb = verts[a].co, verts[b].co
+        if (abs(ca.x) < 0.052 and 0.69 < ca.z < 0.785 and ca.y * fs > front_limit_y - 0.015) and (
+            abs(cb.x) < 0.052 and 0.69 < cb.z < 0.785 and cb.y * fs > front_limit_y - 0.015
+        ):
+            adj.setdefault(a, []).append(b)
+            adj.setdefault(b, []).append(a)
 
-    def upper_lip_w(c: Vector, sigma_x: float = 0.025, sigma_z: float = 0.0095) -> float:
-        if c.z < mouth.z - 0.003:
-            return 0.0
-        return gauss(c.x, sigma_x) * gauss(c.z - (mouth.z + 0.0045), sigma_z) * front_mask(c, 0.055)
+    # Locate exact midline outer lower-lip seed & outer upper-lip seed
+    mid_cands = [i for i in adj.keys() if abs(verts[i].co.x) < 0.004 and verts[i].co.y * fs > abs(mouth.y) - 0.006]
+    seed_low = min((i for i in mid_cands if verts[i].co.z < mouth.z - 0.001), key=lambda i: abs(verts[i].co.z - (mouth.z - 0.005)), default=-1)
+    seed_up = min((i for i in mid_cands if verts[i].co.z > mouth.z + 0.001), key=lambda i: abs(verts[i].co.z - (mouth.z + 0.005)), default=-1)
 
-    def lower_lip_w(c: Vector, sigma_x: float = 0.025, sigma_z: float = 0.0095) -> float:
-        if c.z > mouth.z + 0.003:
-            return 0.0
-        return gauss(c.x, sigma_x) * gauss(c.z - (mouth.z - 0.0055), sigma_z) * front_mask(c, 0.055)
+    def bfs_dist(seed: int, allow_wrap_x: float = 0.026) -> dict[int, int]:
+        dist: dict[int, int] = {}
+        if seed < 0:
+            return dist
+        dist[seed] = 0
+        q: deque[int] = deque([seed])
+        while q:
+            u = q.popleft()
+            if abs(verts[u].co.x) > allow_wrap_x:
+                continue
+            for nxt in adj.get(u, ()):
+                if nxt not in dist:
+                    dist[nxt] = dist[u] + 1
+                    q.append(nxt)
+        return dist
 
-    def mouth_ring_w(c: Vector, sx: float = 0.030, sz: float = 0.016) -> float:
-        return gauss(c.x, sx) * gauss(c.z - mouth.z, sz) * front_mask(c, 0.058)
+    d_low = bfs_dist(seed_low, 0.026)
+    d_up = bfs_dist(seed_up, 0.026)
+    lip_is_lower: list[float] = [0.0] * len(verts)
+    for i, v in enumerate(verts):
+        c = v.co
+        if c.z < chin_z - 0.032 or c.z > mouth.z + 0.022 or c.y * fs < front_limit_y - 0.015:
+            continue
+        dl = d_low.get(i, 9999)
+        du = d_up.get(i, 9999)
+        if dl < du and dl < 9999:
+            lip_is_lower[i] = 1.0
+        elif du < dl and du < 9999:
+            lip_is_lower[i] = 0.0
+        elif c.z < mouth.z - 0.003:
+            lip_is_lower[i] = 1.0
+        else:
+            lip_is_lower[i] = 0.0
+
+    # Smooth lateral hinge falloff so corners stay welded cleanly with zero stretching!
+    def jaw_weight(idx: int, c: Vector) -> float:
+        if c.z < chin_z - 0.032 or lip_is_lower[idx] < 0.5:
+            return 0.0
+        w_x = gauss(c.x, 0.036)
+        w_z = smoothstep(chin_z - 0.030, chin_z + 0.012, c.z)
+        corner_fade = smoothstep(0.034, 0.016, abs(c.x))
+        # Also protect inner deep throat
+        return w_x * w_z * corner_fade * front_mask(c, 0.080)
+
+    def upper_lip_w(idx: int, c: Vector, sigma_x: float = 0.022, sigma_z: float = 0.0065) -> float:
+        if lip_is_lower[idx] > 0.5 or c.z > mouth.z + 0.018:
+            return 0.0
+        return gauss(c.x, sigma_x) * gauss(c.z - (mouth.z + 0.0040), sigma_z) * smoothstep(mouth.z + 0.017, mouth.z + 0.009, c.z) * front_mask(c, 0.052)
+
+    def lower_lip_w(idx: int, c: Vector, sigma_x: float = 0.022, sigma_z: float = 0.0075) -> float:
+        if lip_is_lower[idx] < 0.5 or c.z < mouth.z - 0.022:
+            return 0.0
+        return gauss(c.x, sigma_x) * gauss(c.z - (mouth.z - 0.0040), sigma_z) * smoothstep(mouth.z - 0.021, mouth.z - 0.011, c.z) * front_mask(c, 0.052)
+
+    def mouth_ring_w(c: Vector, sx: float = 0.026, sz: float = 0.011) -> float:
+        # Attenuates cleanly before nose base so upper philtrum never creases vertically
+        nose_fade = smoothstep(mouth.z + 0.020, mouth.z + 0.008, c.z)
+        return gauss(c.x, sx) * gauss(c.z - mouth.z, sz) * nose_fade * front_mask(c, 0.054)
+
+    def side_sign(x: float) -> float:
+        # Smooth odd symmetry — ZERO midline discontinuity / tearing!
+        return math.tanh(x / 0.009)
 
     def corner_w(c: Vector, side: float) -> float:
         # side: +1 left (+X), -1 right (-X)
         cx = side * 0.026
-        return gauss(c.x - cx, 0.015) * gauss(c.z - mouth.z, 0.014) * front_mask(c, 0.055)
+        return gauss(c.x - cx, 0.014) * gauss(c.z - mouth.z, 0.012) * smoothstep(mouth.z + 0.018, mouth.z + 0.007, c.z) * front_mask(c, 0.052)
 
     def lid_upper_w(c: Vector, center: Vector) -> float:
-        if c.z < center.z - 0.003:
+        # Tightly isolated to eyeball socket horizontally so nose bridge stays 100% locked during blinking!
+        if c.z < center.z - 0.002 or c.z > center.z + 0.016:
             return 0.0
-        return gauss(c.x - center.x, 0.017) * gauss(c.z - (center.z + 0.007), 0.0095) * front_mask(c, 0.065)
+        nose_guard = smoothstep(0.011, 0.019, abs(c.x))
+        outer_guard = smoothstep(0.054, 0.044, abs(c.x))
+        return gauss(c.x - center.x, 0.0115) * gauss(c.z - (center.z + 0.0055), 0.0062) * nose_guard * outer_guard * front_mask(c, 0.058)
 
     def lid_lower_w(c: Vector, center: Vector) -> float:
-        if c.z > center.z + 0.003:
+        if c.z > center.z + 0.002 or c.z < center.z - 0.015:
             return 0.0
-        return gauss(c.x - center.x, 0.017) * gauss(c.z - (center.z - 0.008), 0.0085) * front_mask(c, 0.065)
+        nose_guard = smoothstep(0.011, 0.019, abs(c.x))
+        outer_guard = smoothstep(0.054, 0.044, abs(c.x))
+        return gauss(c.x - center.x, 0.0115) * gauss(c.z - (center.z - 0.0055), 0.0058) * nose_guard * outer_guard * front_mask(c, 0.058)
 
     def brow_w(c: Vector, side: float, inner: bool) -> float:
-        # inner => closer to midline (|x| ~ 0.014), outer => |x| ~ 0.044
-        cx = side * (0.016 if inner else 0.042)
-        return gauss(c.x - cx, 0.017) * gauss(c.z - brow_z, 0.013) * front_mask(c, 0.072)
+        cx = side * (0.018 if inner else 0.041)
+        return gauss(c.x - cx, 0.014) * gauss(c.z - brow_z, 0.011) * smoothstep(0.006, 0.013, abs(c.x)) * front_mask(c, 0.068)
 
-    def make_key(name: str, fn: Callable[[Vector], Vector]) -> dict[str, float]:
+    def make_key(name: str, fn: Callable[[int, Vector], Vector]) -> dict[str, float]:
         sk = basemesh.shape_key_add(name=name, from_mix=False)
         max_disp = 0.0
         moved = 0
         for i, v in enumerate(verts):
             if v.co.y * fs < front_limit_y and v.co.z > chin_z - 0.04:
                 continue
-            d = fn(v.co)
+            d = fn(i, v.co)
             lmag = d.length
             if lmag > 1e-6:
                 sk.data[i].co = v.co + d
@@ -217,91 +288,91 @@ def add_v7_0_b_facial_shape_keys(
     stats: dict[str, dict[str, float]] = {}
 
     # ---------------- 15 DISTINCT ENGLISH SPEECH VISEMES ----------------
-    viseme_defs: list[tuple[str, Callable[[Vector], Vector]]] = [
-        ("viseme_sil", lambda c: Vector((0, 0, 0))),
+    viseme_defs: list[tuple[str, Callable[[int, Vector], Vector]]] = [
+        ("viseme_sil", lambda i, c: Vector((0, 0, 0))),
         # P, B, M: firm bilabial lip seal & subtle inward roll
-        ("viseme_PP", lambda c: Vector((
-            -0.0012 * c.x / max(0.01, abs(c.x)) * mouth_ring_w(c, 0.028, 0.012) if abs(c.x) > 0.004 else 0.0,
-            -0.0018 * fs * (upper_lip_w(c) + lower_lip_w(c)),
-            -0.0038 * upper_lip_w(c) + 0.0042 * lower_lip_w(c),
+        ("viseme_PP", lambda i, c: Vector((
+            -0.0014 * side_sign(c.x) * mouth_ring_w(c, 0.026, 0.010),
+            -0.0018 * fs * (upper_lip_w(i, c) + lower_lip_w(i, c)),
+            -0.0036 * upper_lip_w(i, c) + 0.0040 * lower_lip_w(i, c),
         ))),
         # F, V: lower lip tucked slightly up & back under upper teeth, upper lip raised slightly
-        ("viseme_FF", lambda c: Vector((
+        ("viseme_FF", lambda i, c: Vector((
             0.0,
-            -0.0042 * fs * lower_lip_w(c, 0.022, 0.009) + 0.0015 * fs * upper_lip_w(c),
-            0.0052 * lower_lip_w(c, 0.022, 0.009) + 0.0022 * upper_lip_w(c, 0.022, 0.009) - 0.0020 * jaw_weight(c),
+            -0.0040 * fs * lower_lip_w(i, c, 0.020, 0.007) + 0.0014 * fs * upper_lip_w(i, c),
+            0.0048 * lower_lip_w(i, c, 0.020, 0.007) + 0.0024 * upper_lip_w(i, c, 0.020, 0.006) - 0.0018 * jaw_weight(i, c),
         ))),
         # TH: narrow gentle jaw open with lip protrusion
-        ("viseme_TH", lambda c: Vector((
-            0.0012 * (1 if c.x >= 0 else -1) * mouth_ring_w(c, 0.026, 0.012),
-            0.0022 * fs * (upper_lip_w(c) + lower_lip_w(c)),
-            0.0018 * upper_lip_w(c) - 0.0035 * lower_lip_w(c) - 0.0042 * jaw_weight(c),
+        ("viseme_TH", lambda i, c: Vector((
+            0.0010 * side_sign(c.x) * mouth_ring_w(c, 0.025, 0.010),
+            0.0022 * fs * (upper_lip_w(i, c) + lower_lip_w(i, c)),
+            0.0020 * upper_lip_w(i, c) - 0.0032 * lower_lip_w(i, c) - 0.0042 * jaw_weight(i, c),
         ))),
         # T, D: crisp alveolar narrow separation + slight corner pull
-        ("viseme_DD", lambda c: Vector((
-            0.0024 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
-            0.0010 * fs * upper_lip_w(c),
-            0.0024 * upper_lip_w(c) - 0.0028 * lower_lip_w(c) - 0.0052 * jaw_weight(c),
+        ("viseme_DD", lambda i, c: Vector((
+            0.0026 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
+            0.0010 * fs * upper_lip_w(i, c),
+            0.0026 * upper_lip_w(i, c) - 0.0028 * lower_lip_w(i, c) - 0.0056 * jaw_weight(i, c),
         ))),
         # K, G: mid-open velar jaw drop, neutral lip rounding
-        ("viseme_kk", lambda c: Vector((
-            -0.0010 * c.x / max(0.01, abs(c.x)) * mouth_ring_w(c, 0.028, 0.013) if abs(c.x) > 0.005 else 0.0,
-            -0.0012 * fs * jaw_weight(c),
-            0.0015 * upper_lip_w(c) - 0.0022 * lower_lip_w(c) - 0.0085 * jaw_weight(c),
+        ("viseme_kk", lambda i, c: Vector((
+            -0.0012 * side_sign(c.x) * mouth_ring_w(c, 0.026, 0.011),
+            -0.0012 * fs * jaw_weight(i, c),
+            0.0018 * upper_lip_w(i, c) - 0.0024 * lower_lip_w(i, c) - 0.0090 * jaw_weight(i, c),
         ))),
         # CH, J, SH: flared rounded lip funnel + moderate open jaw
-        ("viseme_CH", lambda c: Vector((
-            -0.0052 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
-            0.0068 * fs * mouth_ring_w(c, 0.026, 0.015),
-            0.0032 * upper_lip_w(c, 0.024, 0.010) - 0.0035 * lower_lip_w(c, 0.024, 0.010) - 0.0055 * jaw_weight(c),
+        ("viseme_CH", lambda i, c: Vector((
+            -0.0050 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
+            0.0062 * fs * mouth_ring_w(c, 0.024, 0.011),
+            0.0034 * upper_lip_w(i, c, 0.022, 0.0065) - 0.0035 * lower_lip_w(i, c, 0.022, 0.0065) - 0.0058 * jaw_weight(i, c),
         ))),
         # S, Z: tight horizontal dental smile-like stretch, lips parted slightly
-        ("viseme_SS", lambda c: Vector((
-            0.0046 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
-            -0.0010 * fs * mouth_ring_w(c, 0.032, 0.012),
-            0.0024 * upper_lip_w(c, 0.026, 0.0085) - 0.0022 * lower_lip_w(c, 0.026, 0.0085) - 0.0026 * jaw_weight(c),
+        ("viseme_SS", lambda i, c: Vector((
+            0.0052 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
+            -0.0010 * fs * mouth_ring_w(c, 0.028, 0.010),
+            0.0026 * upper_lip_w(i, c, 0.024, 0.006) - 0.0022 * lower_lip_w(i, c, 0.024, 0.006) - 0.0028 * jaw_weight(i, c),
         ))),
         # N, L: light nasal/alveolar opening
-        ("viseme_nn", lambda c: Vector((
-            0.0018 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
+        ("viseme_nn", lambda i, c: Vector((
+            0.0018 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
             0.0,
-            0.0020 * upper_lip_w(c) - 0.0022 * lower_lip_w(c) - 0.0058 * jaw_weight(c),
+            0.0022 * upper_lip_w(i, c) - 0.0022 * lower_lip_w(i, c) - 0.0062 * jaw_weight(i, c),
         ))),
         # R: subtle rounded forward projection
-        ("viseme_RR", lambda c: Vector((
-            -0.0038 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
-            0.0052 * fs * mouth_ring_w(c, 0.026, 0.014),
-            0.0018 * upper_lip_w(c) - 0.0025 * lower_lip_w(c) - 0.0048 * jaw_weight(c),
+        ("viseme_RR", lambda i, c: Vector((
+            -0.0038 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
+            0.0050 * fs * mouth_ring_w(c, 0.024, 0.011),
+            0.0020 * upper_lip_w(i, c) - 0.0024 * lower_lip_w(i, c) - 0.0052 * jaw_weight(i, c),
         ))),
-        # AA: wide relaxed open jaw vowel ("father", "ah")
-        ("viseme_aa", lambda c: Vector((
-            -0.0014 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
-            -0.0025 * fs * jaw_weight(c),
-            0.0032 * upper_lip_w(c, 0.028, 0.010) - 0.0030 * lower_lip_w(c, 0.028, 0.010) - 0.0165 * jaw_weight(c),
+        # AA: wide relaxed open jaw vowel ("father", "ah") — upper lip stays lifted slightly!
+        ("viseme_aa", lambda i, c: Vector((
+            -0.0014 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
+            -0.0024 * fs * jaw_weight(i, c),
+            0.0036 * upper_lip_w(i, c, 0.024, 0.0065) - 0.0030 * lower_lip_w(i, c, 0.024, 0.007) - 0.0168 * jaw_weight(i, c),
         ))),
         # E: mid-open wide horizontal vowel ("bed", "eh")
-        ("viseme_E", lambda c: Vector((
-            0.0054 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
+        ("viseme_E", lambda i, c: Vector((
+            0.0062 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
             -0.0015 * fs * (corner_w(c, 1) + corner_w(c, -1)),
-            0.0030 * upper_lip_w(c, 0.028, 0.009) - 0.0026 * lower_lip_w(c, 0.028, 0.009) - 0.0098 * jaw_weight(c),
+            0.0032 * upper_lip_w(i, c, 0.026, 0.006) - 0.0026 * lower_lip_w(i, c, 0.026, 0.0065) - 0.0102 * jaw_weight(i, c),
         ))),
         # I: spread high smiling vowel ("see", "ee")
-        ("viseme_I", lambda c: Vector((
-            0.0074 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
+        ("viseme_I", lambda i, c: Vector((
+            0.0082 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
             -0.0020 * fs * (corner_w(c, 1) + corner_w(c, -1)),
-            0.0034 * upper_lip_w(c, 0.030, 0.009) - 0.0018 * lower_lip_w(c, 0.030, 0.009) - 0.0046 * jaw_weight(c),
+            0.0036 * upper_lip_w(i, c, 0.026, 0.006) - 0.0018 * lower_lip_w(i, c, 0.026, 0.0065) - 0.0052 * jaw_weight(i, c),
         ))),
         # O: tall open rounded vowel ("go", "oh")
-        ("viseme_O", lambda c: Vector((
-            -0.0068 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
-            0.0062 * fs * mouth_ring_w(c, 0.026, 0.018),
-            0.0028 * upper_lip_w(c, 0.022, 0.010) - 0.0032 * lower_lip_w(c, 0.022, 0.010) - 0.0132 * jaw_weight(c),
+        ("viseme_O", lambda i, c: Vector((
+            -0.0065 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
+            0.0056 * fs * mouth_ring_w(c, 0.024, 0.012),
+            0.0030 * upper_lip_w(i, c, 0.020, 0.0065) - 0.0032 * lower_lip_w(i, c, 0.020, 0.007) - 0.0135 * jaw_weight(i, c),
         ))),
         # U: tight pursed round vowel ("you", "oo")
-        ("viseme_U", lambda c: Vector((
-            -0.0088 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)),
-            0.0085 * fs * mouth_ring_w(c, 0.024, 0.014),
-            0.0008 * upper_lip_w(c, 0.020, 0.009) - 0.0014 * lower_lip_w(c, 0.020, 0.009) - 0.0042 * jaw_weight(c),
+        ("viseme_U", lambda i, c: Vector((
+            -0.0084 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)),
+            0.0075 * fs * mouth_ring_w(c, 0.022, 0.011),
+            0.0012 * upper_lip_w(i, c, 0.018, 0.006) - 0.0016 * lower_lip_w(i, c, 0.018, 0.0065) - 0.0046 * jaw_weight(i, c),
         ))),
     ]
 
@@ -311,58 +382,58 @@ def add_v7_0_b_facial_shape_keys(
         viseme_names.append(vn)
 
     # ---------------- 45 DISTINCT ARKit-SUBSET FACIAL / EXPRESSION CONTROLS ----------------
-    expr_defs: list[tuple[str, Callable[[Vector], Vector]]] = [
+    expr_defs: list[tuple[str, Callable[[int, Vector], Vector]]] = [
         # Jaw
-        ("jawOpen", lambda c: Vector((0.0, -0.0028 * fs * jaw_weight(c), -0.0180 * jaw_weight(c)))),
-        ("jawForward", lambda c: Vector((0.0, 0.0065 * fs * jaw_weight(c), 0.0))),
-        ("jawLeft", lambda c: Vector((0.0060 * jaw_weight(c), 0.0, 0.0))),
-        ("jawRight", lambda c: Vector((-0.0060 * jaw_weight(c), 0.0, 0.0))),
+        ("jawOpen", lambda i, c: Vector((0.0, -0.0028 * fs * jaw_weight(i, c), -0.0180 * jaw_weight(i, c)))),
+        ("jawForward", lambda i, c: Vector((0.0, 0.0065 * fs * jaw_weight(i, c), 0.0))),
+        ("jawLeft", lambda i, c: Vector((0.0060 * jaw_weight(i, c), 0.0, 0.0))),
+        ("jawRight", lambda i, c: Vector((-0.0060 * jaw_weight(i, c), 0.0, 0.0))),
         # Lips & Mouth
-        ("mouthClose", lambda c: Vector((0.0, -0.0012 * fs * lower_lip_w(c), 0.0068 * lower_lip_w(c) - 0.0022 * upper_lip_w(c)))),
-        ("mouthFunnel", lambda c: Vector((-0.0056 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)), 0.0072 * fs * mouth_ring_w(c, 0.026, 0.015), 0.0020 * upper_lip_w(c) - 0.0020 * lower_lip_w(c)))),
-        ("mouthPucker", lambda c: Vector((-0.0085 * (1 if c.x >= 0 else -1) * (corner_w(c, 1) + corner_w(c, -1)), 0.0090 * fs * mouth_ring_w(c, 0.023, 0.013), 0.0))),
-        ("mouthStretchLeft", lambda c: Vector((0.0062 * corner_w(c, 1), -0.0015 * fs * corner_w(c, 1), -0.0010 * corner_w(c, 1)))),
-        ("mouthStretchRight", lambda c: Vector((-0.0062 * corner_w(c, -1), -0.0015 * fs * corner_w(c, -1), -0.0010 * corner_w(c, -1)))),
-        ("mouthSmileLeft", lambda c: Vector((0.0042 * corner_w(c, 1), -0.0028 * fs * corner_w(c, 1), 0.0058 * corner_w(c, 1)))),
-        ("mouthSmileRight", lambda c: Vector((-0.0042 * corner_w(c, -1), -0.0028 * fs * corner_w(c, -1), 0.0058 * corner_w(c, -1)))),
-        ("mouthSmile", lambda c: Vector((0.0040 * (corner_w(c, 1) - corner_w(c, -1)), -0.0025 * fs * (corner_w(c, 1) + corner_w(c, -1)), 0.0055 * (corner_w(c, 1) + corner_w(c, -1))))),
-        ("mouthFrownLeft", lambda c: Vector((-0.0018 * corner_w(c, 1), 0.0010 * fs * corner_w(c, 1), -0.0052 * corner_w(c, 1)))),
-        ("mouthFrownRight", lambda c: Vector((0.0018 * corner_w(c, -1), 0.0010 * fs * corner_w(c, -1), -0.0052 * corner_w(c, -1)))),
-        ("mouthPressLeft", lambda c: Vector((0.0, -0.0024 * fs * (upper_lip_w(c) + lower_lip_w(c)) * smoothstep(-0.005, 0.015, c.x), -0.0022 * upper_lip_w(c) * smoothstep(-0.005, 0.015, c.x) + 0.0022 * lower_lip_w(c) * smoothstep(-0.005, 0.015, c.x)))),
-        ("mouthPressRight", lambda c: Vector((0.0, -0.0024 * fs * (upper_lip_w(c) + lower_lip_w(c)) * smoothstep(0.005, -0.015, c.x), -0.0022 * upper_lip_w(c) * smoothstep(0.005, -0.015, c.x) + 0.0022 * lower_lip_w(c) * smoothstep(0.005, -0.015, c.x)))),
-        ("mouthRollLower", lambda c: Vector((0.0, -0.0040 * fs * lower_lip_w(c), 0.0036 * lower_lip_w(c)))),
-        ("mouthRollUpper", lambda c: Vector((0.0, -0.0040 * fs * upper_lip_w(c), -0.0032 * upper_lip_w(c)))),
-        ("mouthLowerDownLeft", lambda c: Vector((0.0, -0.0012 * fs * lower_lip_w(c) * smoothstep(-0.004, 0.016, c.x), -0.0058 * lower_lip_w(c) * smoothstep(-0.004, 0.016, c.x)))),
-        ("mouthLowerDownRight", lambda c: Vector((0.0, -0.0012 * fs * lower_lip_w(c) * smoothstep(0.004, -0.016, c.x), -0.0058 * lower_lip_w(c) * smoothstep(0.004, -0.016, c.x)))),
-        ("mouthUpperUpLeft", lambda c: Vector((0.0, 0.0012 * fs * upper_lip_w(c) * smoothstep(-0.004, 0.016, c.x), 0.0052 * upper_lip_w(c) * smoothstep(-0.004, 0.016, c.x)))),
-        ("mouthUpperUpRight", lambda c: Vector((0.0, 0.0012 * fs * upper_lip_w(c) * smoothstep(0.004, -0.016, c.x), 0.0052 * upper_lip_w(c) * smoothstep(0.004, -0.016, c.x)))),
+        ("mouthClose", lambda i, c: Vector((0.0, -0.0012 * fs * lower_lip_w(i, c), 0.0068 * lower_lip_w(i, c) - 0.0022 * upper_lip_w(i, c)))),
+        ("mouthFunnel", lambda i, c: Vector((-0.0054 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)), 0.0064 * fs * mouth_ring_w(c, 0.024, 0.012), 0.0020 * upper_lip_w(i, c) - 0.0020 * lower_lip_w(i, c)))),
+        ("mouthPucker", lambda i, c: Vector((-0.0080 * side_sign(c.x) * (corner_w(c, 1) + corner_w(c, -1)), 0.0080 * fs * mouth_ring_w(c, 0.022, 0.011), 0.0))),
+        ("mouthStretchLeft", lambda i, c: Vector((0.0072 * corner_w(c, 1), -0.0015 * fs * corner_w(c, 1), -0.0010 * corner_w(c, 1)))),
+        ("mouthStretchRight", lambda i, c: Vector((-0.0072 * corner_w(c, -1), -0.0015 * fs * corner_w(c, -1), -0.0010 * corner_w(c, -1)))),
+        ("mouthSmileLeft", lambda i, c: Vector((0.0065 * corner_w(c, 1), -0.0032 * fs * corner_w(c, 1), 0.0088 * corner_w(c, 1)))),
+        ("mouthSmileRight", lambda i, c: Vector((-0.0065 * corner_w(c, -1), -0.0032 * fs * corner_w(c, -1), 0.0088 * corner_w(c, -1)))),
+        ("mouthSmile", lambda i, c: Vector((0.0062 * (corner_w(c, 1) - corner_w(c, -1)), -0.0030 * fs * (corner_w(c, 1) + corner_w(c, -1)), 0.0085 * (corner_w(c, 1) + corner_w(c, -1))))),
+        ("mouthFrownLeft", lambda i, c: Vector((-0.0024 * corner_w(c, 1), 0.0012 * fs * corner_w(c, 1), -0.0076 * corner_w(c, 1)))),
+        ("mouthFrownRight", lambda i, c: Vector((0.0024 * corner_w(c, -1), 0.0012 * fs * corner_w(c, -1), -0.0076 * corner_w(c, -1)))),
+        ("mouthPressLeft", lambda i, c: Vector((0.0, -0.0024 * fs * (upper_lip_w(i, c) + lower_lip_w(i, c)) * smoothstep(-0.005, 0.015, c.x), -0.0022 * upper_lip_w(i, c) * smoothstep(-0.005, 0.015, c.x) + 0.0022 * lower_lip_w(i, c) * smoothstep(-0.005, 0.015, c.x)))),
+        ("mouthPressRight", lambda i, c: Vector((0.0, -0.0024 * fs * (upper_lip_w(i, c) + lower_lip_w(i, c)) * smoothstep(0.005, -0.015, c.x), -0.0022 * upper_lip_w(i, c) * smoothstep(0.005, -0.015, c.x) + 0.0022 * lower_lip_w(i, c) * smoothstep(0.005, -0.015, c.x)))),
+        ("mouthRollLower", lambda i, c: Vector((0.0, -0.0040 * fs * lower_lip_w(i, c), 0.0036 * lower_lip_w(i, c)))),
+        ("mouthRollUpper", lambda i, c: Vector((0.0, -0.0040 * fs * upper_lip_w(i, c), -0.0032 * upper_lip_w(i, c)))),
+        ("mouthLowerDownLeft", lambda i, c: Vector((0.0, -0.0012 * fs * lower_lip_w(i, c) * smoothstep(-0.004, 0.016, c.x), -0.0058 * lower_lip_w(i, c) * smoothstep(-0.004, 0.016, c.x)))),
+        ("mouthLowerDownRight", lambda i, c: Vector((0.0, -0.0012 * fs * lower_lip_w(i, c) * smoothstep(0.004, -0.016, c.x), -0.0058 * lower_lip_w(i, c) * smoothstep(0.004, -0.016, c.x)))),
+        ("mouthUpperUpLeft", lambda i, c: Vector((0.0, 0.0012 * fs * upper_lip_w(i, c) * smoothstep(-0.004, 0.016, c.x), 0.0052 * upper_lip_w(i, c) * smoothstep(-0.004, 0.016, c.x)))),
+        ("mouthUpperUpRight", lambda i, c: Vector((0.0, 0.0012 * fs * upper_lip_w(i, c) * smoothstep(0.004, -0.016, c.x), 0.0052 * upper_lip_w(i, c) * smoothstep(0.004, -0.016, c.x)))),
         # Cheeks & Nose
-        ("cheekSquintLeft", lambda c: Vector((0.0, 0.0022 * fs * gauss(c.x - 0.036, 0.020) * gauss(c.z - (eye_l.z - 0.026), 0.018) * front_mask(c, 0.065), 0.0048 * gauss(c.x - 0.036, 0.020) * gauss(c.z - (eye_l.z - 0.026), 0.018) * front_mask(c, 0.065)))),
-        ("cheekSquintRight", lambda c: Vector((0.0, 0.0022 * fs * gauss(c.x + 0.036, 0.020) * gauss(c.z - (eye_r.z - 0.026), 0.018) * front_mask(c, 0.065), 0.0048 * gauss(c.x + 0.036, 0.020) * gauss(c.z - (eye_r.z - 0.026), 0.018) * front_mask(c, 0.065)))),
-        ("noseSneerLeft", lambda c: Vector((0.0008 * gauss(c.x - 0.016, 0.012) * gauss(c.z - (nose.z + 0.008), 0.012) * front_mask(c, 0.055), 0.0, 0.0038 * gauss(c.x - 0.016, 0.012) * gauss(c.z - (nose.z + 0.008), 0.012) * front_mask(c, 0.055)))),
-        ("noseSneerRight", lambda c: Vector((-0.0008 * gauss(c.x + 0.016, 0.012) * gauss(c.z - (nose.z + 0.008), 0.012) * front_mask(c, 0.055), 0.0, 0.0038 * gauss(c.x + 0.016, 0.012) * gauss(c.z - (nose.z + 0.008), 0.012) * front_mask(c, 0.055)))),
+        ("cheekSquintLeft", lambda i, c: Vector((0.0, 0.0022 * fs * gauss(c.x - 0.036, 0.020) * gauss(c.z - (eye_l.z - 0.026), 0.018) * front_mask(c, 0.065), 0.0048 * gauss(c.x - 0.036, 0.020) * gauss(c.z - (eye_l.z - 0.026), 0.018) * front_mask(c, 0.065)))),
+        ("cheekSquintRight", lambda i, c: Vector((0.0, 0.0022 * fs * gauss(c.x + 0.036, 0.020) * gauss(c.z - (eye_r.z - 0.026), 0.018) * front_mask(c, 0.065), 0.0048 * gauss(c.x + 0.036, 0.020) * gauss(c.z - (eye_r.z - 0.026), 0.018) * front_mask(c, 0.065)))),
+        ("noseSneerLeft", lambda i, c: Vector((0.0008 * gauss(c.x - 0.016, 0.012) * gauss(c.z - (nose.z + 0.008), 0.012) * front_mask(c, 0.055), 0.0, 0.0038 * gauss(c.x - 0.016, 0.012) * gauss(c.z - (nose.z + 0.008), 0.012) * front_mask(c, 0.055)))),
+        ("noseSneerRight", lambda i, c: Vector((-0.0008 * gauss(c.x + 0.016, 0.012) * gauss(c.z - (nose.z + 0.008), 0.012) * front_mask(c, 0.055), 0.0, 0.0038 * gauss(c.x + 0.016, 0.012) * gauss(c.z - (nose.z + 0.008), 0.012) * front_mask(c, 0.055)))),
         # Brows
-        ("browInnerUp", lambda c: Vector((0.0, 0.0, 0.0072 * (brow_w(c, 1, True) + brow_w(c, -1, True))))),
-        ("browOuterUpLeft", lambda c: Vector((0.0, 0.0, 0.0068 * brow_w(c, 1, False)))),
-        ("browOuterUpRight", lambda c: Vector((0.0, 0.0, 0.0068 * brow_w(c, -1, False)))),
-        ("browDownLeft", lambda c: Vector((-0.0014 * (brow_w(c, 1, True) + brow_w(c, 1, False)), 0.0, -0.0062 * (brow_w(c, 1, True) + brow_w(c, 1, False))))),
-        ("browDownRight", lambda c: Vector((0.0014 * (brow_w(c, -1, True) + brow_w(c, -1, False)), 0.0, -0.0062 * (brow_w(c, -1, True) + brow_w(c, -1, False))))),
+        ("browInnerUp", lambda i, c: Vector((0.0, 0.0, 0.0072 * (brow_w(c, 1, True) + brow_w(c, -1, True))))),
+        ("browOuterUpLeft", lambda i, c: Vector((0.0, 0.0, 0.0068 * brow_w(c, 1, False)))),
+        ("browOuterUpRight", lambda i, c: Vector((0.0, 0.0, 0.0068 * brow_w(c, -1, False)))),
+        ("browDownLeft", lambda i, c: Vector((-0.0014 * (brow_w(c, 1, True) + brow_w(c, 1, False)), 0.0, -0.0062 * (brow_w(c, 1, True) + brow_w(c, 1, False))))),
+        ("browDownRight", lambda i, c: Vector((0.0014 * (brow_w(c, -1, True) + brow_w(c, -1, False)), 0.0, -0.0062 * (brow_w(c, -1, True) + brow_w(c, -1, False))))),
         # Eyelids & Blinking
-        ("eyeSquintLeft", lambda c: Vector((0.0, 0.0, 0.0038 * lid_lower_w(c, eye_l) - 0.0015 * lid_upper_w(c, eye_l)))),
-        ("eyeSquintRight", lambda c: Vector((0.0, 0.0, 0.0038 * lid_lower_w(c, eye_r) - 0.0015 * lid_upper_w(c, eye_r)))),
-        ("eyeWideLeft", lambda c: Vector((0.0, 0.0, 0.0052 * lid_upper_w(c, eye_l) - 0.0016 * lid_lower_w(c, eye_l)))),
-        ("eyeWideRight", lambda c: Vector((0.0, 0.0, 0.0052 * lid_upper_w(c, eye_r) - 0.0016 * lid_lower_w(c, eye_r)))),
-        ("eyeBlinkLeft", lambda c: Vector((0.0, 0.0012 * fs * lid_upper_w(c, eye_l), -0.0108 * lid_upper_w(c, eye_l) + 0.0020 * lid_lower_w(c, eye_l)))),
-        ("eyeBlinkRight", lambda c: Vector((0.0, 0.0012 * fs * lid_upper_w(c, eye_r), -0.0108 * lid_upper_w(c, eye_r) + 0.0020 * lid_lower_w(c, eye_r)))),
+        ("eyeSquintLeft", lambda i, c: Vector((0.0, 0.0, 0.0038 * lid_lower_w(c, eye_l) - 0.0015 * lid_upper_w(c, eye_l)))),
+        ("eyeSquintRight", lambda i, c: Vector((0.0, 0.0, 0.0038 * lid_lower_w(c, eye_r) - 0.0015 * lid_upper_w(c, eye_r)))),
+        ("eyeWideLeft", lambda i, c: Vector((0.0, 0.0, 0.0052 * lid_upper_w(c, eye_l) - 0.0016 * lid_lower_w(c, eye_l)))),
+        ("eyeWideRight", lambda i, c: Vector((0.0, 0.0, 0.0052 * lid_upper_w(c, eye_r) - 0.0016 * lid_lower_w(c, eye_r)))),
+        ("eyeBlinkLeft", lambda i, c: Vector((0.0, 0.0008 * fs * lid_upper_w(c, eye_l), -0.0112 * lid_upper_w(c, eye_l) + 0.0022 * lid_lower_w(c, eye_l)))),
+        ("eyeBlinkRight", lambda i, c: Vector((0.0, 0.0008 * fs * lid_upper_w(c, eye_r), -0.0112 * lid_upper_w(c, eye_r) + 0.0022 * lid_lower_w(c, eye_r)))),
         # Gaze-coupled subtle lid tracking
-        ("eyeLookInLeft", lambda c: Vector((-0.0022 * (lid_upper_w(c, eye_l) + lid_lower_w(c, eye_l)), 0.0, 0.0))),
-        ("eyeLookOutLeft", lambda c: Vector((0.0022 * (lid_upper_w(c, eye_l) + lid_lower_w(c, eye_l)), 0.0, 0.0))),
-        ("eyeLookInRight", lambda c: Vector((0.0022 * (lid_upper_w(c, eye_r) + lid_lower_w(c, eye_r)), 0.0, 0.0))),
-        ("eyeLookOutRight", lambda c: Vector((-0.0022 * (lid_upper_w(c, eye_r) + lid_lower_w(c, eye_r)), 0.0, 0.0))),
-        ("eyeLookUpLeft", lambda c: Vector((0.0, 0.0, 0.0026 * lid_upper_w(c, eye_l)))),
-        ("eyeLookUpRight", lambda c: Vector((0.0, 0.0, 0.0026 * lid_upper_w(c, eye_r)))),
-        ("eyeLookDownLeft", lambda c: Vector((0.0, 0.0, -0.0032 * lid_upper_w(c, eye_l) - 0.0010 * lid_lower_w(c, eye_l)))),
-        ("eyeLookDownRight", lambda c: Vector((0.0, 0.0, -0.0032 * lid_upper_w(c, eye_r) - 0.0010 * lid_lower_w(c, eye_r)))),
+        ("eyeLookInLeft", lambda i, c: Vector((-0.0022 * (lid_upper_w(c, eye_l) + lid_lower_w(c, eye_l)), 0.0, 0.0))),
+        ("eyeLookOutLeft", lambda i, c: Vector((0.0022 * (lid_upper_w(c, eye_l) + lid_lower_w(c, eye_l)), 0.0, 0.0))),
+        ("eyeLookInRight", lambda i, c: Vector((0.0022 * (lid_upper_w(c, eye_r) + lid_lower_w(c, eye_r)), 0.0, 0.0))),
+        ("eyeLookOutRight", lambda i, c: Vector((-0.0022 * (lid_upper_w(c, eye_r) + lid_lower_w(c, eye_r)), 0.0, 0.0))),
+        ("eyeLookUpLeft", lambda i, c: Vector((0.0, 0.0, 0.0026 * lid_upper_w(c, eye_l)))),
+        ("eyeLookUpRight", lambda i, c: Vector((0.0, 0.0, 0.0026 * lid_upper_w(c, eye_r)))),
+        ("eyeLookDownLeft", lambda i, c: Vector((0.0, 0.0, -0.0032 * lid_upper_w(c, eye_l) - 0.0010 * lid_lower_w(c, eye_l)))),
+        ("eyeLookDownRight", lambda i, c: Vector((0.0, 0.0, -0.0032 * lid_upper_w(c, eye_r) - 0.0010 * lid_lower_w(c, eye_r)))),
     ]
 
     expr_names: list[str] = []
@@ -554,6 +625,75 @@ def refine_skin_and_eyes(basemesh: bpy.types.Object, loaded_objs: list[bpy.types
                             bsdf.inputs["Coat Roughness"].default_value = 0.04
 
 
+def add_draped_stethoscope_and_badge(arm_obj: bpy.types.Object) -> None:
+    """Create a realistic curved stethoscope draped snugly around the neck/collar (zero floating ear tubes)."""
+    chest_bn = base_builder.find_bone(arm_obj, ("spine02", "spine01", "chest"))
+    mat_tube = base_builder.make_pbr_material("Mat_Steth_Tube", (0.14, 0.34, 0.48, 1.0), roughness=0.40, metallic=0.05)
+    mat_metal = base_builder.make_pbr_material("Mat_Steth_Metal", (0.78, 0.82, 0.86, 1.0), roughness=0.18, metallic=0.92)
+    mat_badge = base_builder.make_pbr_material("Mat_Badge_Card", (0.88, 0.95, 0.99, 1.0), roughness=0.32, metallic=0.02)
+
+    # Curved tubing wrapping behind the collar & down over both white-coat lapels cleanly
+    curve_data = bpy.data.curves.new("Doctor_Stethoscope_Curve", type="CURVE")
+    curve_data.dimensions = "3D"
+    curve_data.bevel_depth = 0.0062
+    curve_data.bevel_resolution = 6
+    spline = curve_data.splines.new("BEZIER")
+    pts = [
+        (-0.088, -0.158, 0.345),  # left coat lapel end (chestpiece)
+        (-0.095, -0.145, 0.440),
+        (-0.086, -0.090, 0.525),
+        (-0.060, 0.005, 0.562),   # behind neck collar left
+        (0.000, 0.045, 0.568),    # back of collar center
+        (0.060, 0.005, 0.562),    # behind neck collar right
+        (0.086, -0.090, 0.525),
+        (0.095, -0.145, 0.440),
+        (0.088, -0.158, 0.365),   # right coat lapel end (eartip stem)
+    ]
+    spline.bezier_points.add(len(pts) - 1)
+    for i, co in enumerate(pts):
+        bp = spline.bezier_points[i]
+        bp.co = Vector(co)
+        bp.handle_left_type = "AUTO"
+        bp.handle_right_type = "AUTO"
+
+    tube_obj = bpy.data.objects.new("Doctor_Stethoscope_Tube", curve_data)
+    bpy.context.scene.collection.objects.link(tube_obj)
+    bpy.ops.object.select_all(action="DESELECT")
+    tube_obj.select_set(True)
+    bpy.context.view_layer.objects.active = tube_obj
+    bpy.ops.object.convert(target="MESH")
+    tube_obj = bpy.context.active_object
+    tube_obj.data.materials.append(mat_tube)
+
+    # Brushed steel diaphragm on left lapel
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.021, depth=0.009, location=(-0.088, -0.164, 0.335), rotation=(math.radians(80), 0.0, 0.0))
+    diaph = bpy.context.active_object
+    diaph.name = "Doctor_Stethoscope_Diaphragm"
+    diaph.data.materials.append(mat_metal)
+
+    # Steel eartip stem end-cap on right lapel
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.0085, depth=0.024, location=(0.088, -0.162, 0.355), rotation=(math.radians(8), 0.0, 0.0))
+    stem = bpy.context.active_object
+    stem.name = "Doctor_Stethoscope_Stem"
+    stem.data.materials.append(mat_metal)
+
+    # Compact Research Assistant ID badge card on left chest pocket
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.105, -0.164, 0.355), rotation=(math.radians(10), 0.0, math.radians(-10)))
+    badge = bpy.context.active_object
+    badge.scale = (0.044, 0.004, 0.028)
+    badge.name = "Doctor_Research_ID_Badge"
+    badge.data.materials.append(mat_badge)
+
+    if chest_bn and chest_bn in arm_obj.pose.bones:
+        pb = arm_obj.pose.bones[chest_bn]
+        inv = (arm_obj.matrix_world @ pb.matrix).inverted()
+        for prop in (tube_obj, diaph, stem, badge):
+            prop.parent = arm_obj
+            prop.parent_type = "BONE"
+            prop.parent_bone = chest_bn
+            prop.matrix_parent_inverse = inv
+
+
 def main() -> None:
     base_builder.clear_scene()
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
@@ -636,7 +776,7 @@ def main() -> None:
     viseme_names, expr_names, morph_stats = add_v7_0_b_facial_shape_keys(basemesh, teeth_obj, lm)
     all_morphs = viseme_names + expr_names
 
-    base_builder.add_stethoscope_and_badge(arm_obj, basemesh)
+    add_draped_stethoscope_and_badge(arm_obj)
     stylus_bone = add_stylus_pen_prop(arm_obj)
     clips_15, pose_check = base_builder.create_seated_animation_clips(arm_obj, basemesh)
     clips_17 = append_v7_0_b_clips(arm_obj, basemesh, clips_15)

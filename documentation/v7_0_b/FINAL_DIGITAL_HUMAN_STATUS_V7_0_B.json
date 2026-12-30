@@ -1,0 +1,112 @@
+{
+  "candidate_id": "SYMPAKIN_DIGITAL_HUMAN_V7_0_B_DEV",
+  "generated_at_utc": "2026-12-30T17:23:24Z",
+  "classification": "V7.0-B ADVANCED DIGITAL HUMAN OPERATIONAL WITH DOCUMENTED LIMITATIONS",
+  "engineering_gates_passed": 50,
+  "engineering_gates_failed": 0,
+  "engineering_gates_total": 50,
+  "external_clinical_blockers": 3,
+  "authentic_human_patient_speech_recordings": 0,
+  "default_tts_engine": "kokoro",
+  "default_tts_voice": "am_michael",
+  "default_tts_license": "Apache-2.0 (hexgrad/Kokoro-82M)",
+  "rig_summary": {
+    "bones": 163,
+    "body_morph_targets": 60,
+    "english_visemes": 15,
+    "arkit_subset_controls": 45,
+    "teeth_morph_targets": 9,
+    "animation_clips": 17,
+    "lod_triangles": {
+      "doctor_primary.glb": 64862,
+      "doctor_lod1.glb": 51473,
+      "doctor_lod2.glb": 40020
+    }
+  },
+  "lip_sync_eval_summary": {
+    "unique_utterances": 108,
+    "total_synthesis_runs": 126,
+    "viseme_coverage": "15/15",
+    "bilabial_preservation_rate": 1.0,
+    "dp_median_onset_error_ms": 120.0,
+    "dp_p95_onset_error_ms": 436.0,
+    "audio_clock_drift_ms": 0.0
+  },
+  "browser_e2e": {
+    "passed": 42,
+    "total": 42,
+    "csp_errors": 0,
+    "page_errors": 0,
+    "external_requests": 0
+  },
+  "sustained_workload": {
+    "duration_seconds": 647.7,
+    "cycles": 134,
+    "csp_console_errors": 0,
+    "pass": true
+  },
+  "hardware_gpu": {
+    "renderer": "ANGLE (Intel, Vulkan 1.4.323 (Intel(R) RaptorLake-S Mobile Graphics Controller (0x0000A788)), Intel Corporation)",
+    "high_fps": 60,
+    "is_hardware_gpu": true
+  },
+  "sqlite_integrity": [
+    "ok"
+  ],
+  "offline_verified": true,
+  "regression_totals": {
+    "main": {
+      "tests": 134,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 134
+    },
+    "nlp_cuda": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 7
+    },
+    "voice": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 14
+    },
+    "vitest": {
+      "passed": 38,
+      "total": 38,
+      "files": 8
+    }
+  },
+  "demo_mp4": {
+    "mp4_path": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\v7_0_b_digital_human_demo.mp4",
+    "size_bytes": 6014381,
+    "duration_sec": 179.88,
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "frames": 4472
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "frames": 4217
+      }
+    ],
+    "source_webm": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\page@33b5d816fe833aef054c104d208365fd.webm",
+    "source_webm_duration_sec": 178.88,
+    "audio_cues_muxed": 6,
+    "video_frames_written": 4472
+  },
+  "prohibited_claims": [
+    "No clinical diagnosis authority or clinician-equivalent competence",
+    "No independent human visual QA panel sign-off",
+    "No authentic human medical patient speech benchmark",
+    "Not qualified for multilingual Hindi/Marathi runtime yet (V7.1 scope)"
+  ]
+}

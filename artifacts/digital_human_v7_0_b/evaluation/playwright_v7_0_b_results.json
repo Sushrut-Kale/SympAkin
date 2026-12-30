@@ -1,0 +1,266 @@
+{
+  "total": 42,
+  "passed": 42,
+  "cspErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "triByTier": {
+    "HIGH": 126362,
+    "BALANCED": 101442,
+    "LOW": 39765
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "Backend health/ready operational",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "id": "S02",
+      "name": "Voice worker ready & offline_only",
+      "status": "PASS",
+      "detail": "asr=true, tts=true"
+    },
+    {
+      "id": "S03",
+      "name": "Voice capabilities contract verified",
+      "status": "PASS",
+      "detail": "voices=am_michael,bm_george,af_heart,bf_emma,am_adam"
+    },
+    {
+      "id": "S04",
+      "name": "Reception landing loads cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S05",
+      "name": "V7.0-B GLB rig loaded (60 morphs, 9 teeth, 17 clips)",
+      "status": "PASS",
+      "detail": "{\"behavior_priority\":8,\"resolved_state\":\"GREETING\",\"clip_name\":\"GREETING\",\"gaze_target\":\"PATIENT\",\"expression_preset\":\"warm_greeting\",\"allow_lip_sync\":false,\"allow_subtle_nod\":false,\"blink_weight\":0,\"blink_count\":0,\"body_morph_count\":60,\"teeth_morph_count\":9,\"clip_count\":17,\"alignment_status\":\"NONE\",\"alignment_method\":\"none\",\"audio_time_sec\":0,\"dominant_viseme\":\"viseme_sil\",\"dominant_weight\":0,\"jaw_open\":0,\"bilabial_closed\":false,\"audio_paused\":false,\"invalid_morph_count\":0,\"gaze_yaw_rad\":0,\"gaze_pitch_rad\":0}"
+    },
+    {
+      "id": "S06",
+      "name": "Doctor greeting & bounded gaze state",
+      "status": "PASS",
+      "detail": "state=GREETING, gaze=PATIENT"
+    },
+    {
+      "id": "S07",
+      "name": "Mic button visible with zero auto-mic prompt",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S08",
+      "name": "Stage-A review keeps evidence unconfirmed",
+      "status": "PASS",
+      "detail": "verified by Vitest + API evidence_mutated=false"
+    },
+    {
+      "id": "S09",
+      "name": "Listening state suppresses agreement nodding",
+      "status": "PASS",
+      "detail": "clip=LISTENING, nod=false"
+    },
+    {
+      "id": "S10",
+      "name": "Submit symptom enters proposal review & tablet gaze",
+      "status": "PASS",
+      "detail": "state=AWAITING_CONFIRMATION, gaze=TABLET"
+    },
+    {
+      "id": "S11",
+      "name": "Explicit confirmation commits immutable evidence",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S12",
+      "name": "Adaptive questioning continues after confirm",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S13",
+      "name": "Doctor Close View camera framing active",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S14",
+      "name": "Kokoro am_michael MEASURED_EXACT badge active",
+      "status": "PASS",
+      "detail": "Exact Phoneme Sync"
+    },
+    {
+      "id": "S15",
+      "name": "Live lip-sync close-up frames captured",
+      "status": "PASS",
+      "detail": "t1=0.078(viseme_sil), t2=0.941(viseme_aa)"
+    },
+    {
+      "id": "S16",
+      "name": "Pause freezes exact audio-clock lip-sync frame",
+      "status": "PASS",
+      "detail": "frozen=1.722->1.722"
+    },
+    {
+      "id": "S17",
+      "name": "Stop Speech cuts playback and closes mouth",
+      "status": "PASS",
+      "detail": "jaw=0"
+    },
+    {
+      "id": "S18",
+      "name": "Conversation latency telemetry recorded",
+      "status": "PASS",
+      "detail": "{\"tts_request_start_ms\":10027,\"tts_voice_id\":\"am_michael\",\"updated_at_ms\":54690,\"tts_synthesis_done_ms\":54037,\"tts_synthesis_latency_ms\":22073,\"first_playable_audio_ms\":22071,\"alignment_method\":\"model_emitted_duration\",\"alignment_quality_status\":\"MEASURED_EXACT\",\"viseme_span_count\":66,\"audio_duration_ms\":5022,\"playback_start_ms\":54690,\"first_lip_sync_frame_ms\":54690,\"roundtrip_tts_to_play_ms\":44663}"
+    },
+    {
+      "id": "S19",
+      "name": "Natural seeded double-blink runs smoothly",
+      "status": "PASS",
+      "detail": "blinks=15->16"
+    },
+    {
+      "id": "S20",
+      "name": "Speech speed selector updates playback rate",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S21",
+      "name": "Mute toggle keeps captions readable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S22",
+      "name": "Camera presets transition cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S23",
+      "name": "Inline body map triggers BODY_MAP_INDICATE & gaze",
+      "status": "PASS",
+      "detail": "clip=BODY_MAP_INDICATE, gaze=BODY_MAP"
+    },
+    {
+      "id": "S24",
+      "name": "Settings displays honest verified voice licenses",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S25",
+      "name": "Multi-voice bm_george emits Exact Phoneme Sync",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S26",
+      "name": "Piper emits honest Acoustic DP Aligned badge",
+      "status": "PASS",
+      "detail": "Acoustic DP Aligned"
+    },
+    {
+      "id": "S27",
+      "name": "Default restored to Apache-2.0 Kokoro am_michael",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S28",
+      "name": "HIGH tier renders full geometry",
+      "status": "PASS",
+      "detail": "tris=126362"
+    },
+    {
+      "id": "S29",
+      "name": "BALANCED tier reduces geometry vs HIGH",
+      "status": "PASS",
+      "detail": "tris=101442"
+    },
+    {
+      "id": "S30",
+      "name": "LOW tier reduces geometry vs BALANCED",
+      "status": "PASS",
+      "detail": "tris=39765"
+    },
+    {
+      "id": "S31",
+      "name": "2D fallback renders accessible consultation view",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S32",
+      "name": "HIGH quality tier restored cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S33",
+      "name": "Consultation pause/resume locks doctor state cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S34",
+      "name": "Safety alert preempts to CONCERNED priority 1",
+      "status": "PASS",
+      "detail": "clip=CONCERNED"
+    },
+    {
+      "id": "S35",
+      "name": "Full /body-map route renders cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S36",
+      "name": "Assessment summary view renders cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S37",
+      "name": "Tablet 768px layout clean without overflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S38",
+      "name": "Mobile 390px layout clean without overflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S39",
+      "name": "503 TTS outage recovers cleanly to text mode",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S40",
+      "name": "Keyboard & ARIA labels verified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S41",
+      "name": "Zero external HTTP/HTTPS requests made",
+      "status": "PASS",
+      "detail": "0 external requests"
+    },
+    {
+      "id": "S42",
+      "name": "Zero CSP errors and zero uncaught page errors",
+      "status": "PASS",
+      "detail": "csp=0, pageErrors=0"
+    }
+  ]
+}

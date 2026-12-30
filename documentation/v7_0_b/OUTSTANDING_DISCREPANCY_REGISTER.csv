@@ -1,0 +1,10 @@
+id,topic,finding,resolution_status,action_taken
+DISC_01,ASR numeric accuracy 85.71%,"Mixed formatting diffs ('ten days'->'10 days', '97 percent'->'97%') plus genuine acoustic errors.",RESOLVED_MITIGATED,Added Stage-A numericalSafety.ts review highlighter without auto-mutating text.
+DISC_02,ASR duration accuracy 86.21%,Formatting diffs plus word-boundary ambiguity ('four days').,RESOLVED_MITIGATED,Highlighted duration & range ambiguity explicitly in transcript review.
+DISC_03,CRITICAL_TRANSCRIPTION_ERROR_REGISTER (84 rows),"Included genuine acoustic errors (upper->lower back, cough->cult, ankle->angle, nausea->Nasala, paining->painting).",DOCUMENTED_OPEN,Retained human-editable Stage-A review; no silent auto-correction.
+DISC_04,Doctor GLB lip fissure/blink/stethoscope,"Visual inspection caught upper-lip tear, midline crease in viseme_O, nose-bridge blink drag, and floating ear-tubes.",RESOLVED,"Fixed via geodesic BFS lip split, tanh symmetry, tight eyelid masks, and curved collar stethoscope."
+DISC_05,DP aligner comparison index shift,Initial benchmark misaligned leading silence padding (64 matches).,RESOLVED,"Stripped synthetic edge silence tokens + added silence-valley anchoring (1,912 matched onsets, 120ms median)."
+DISC_06,TTFA vs total HTTP WAV latency,Full WAV HTTP payload returns complete waveform.,RESOLVED,Separated first_playable_audio_ms from total latency_ms in VoiceSynthesizeResponse.
+DISC_07,Missing lower-teeth morphs,Jaw dropped without lower teeth following.,RESOLVED,Authored 9 synchronized lower-teeth morphs on teeth_base.
+DISC_08,Post-CSP-fix sustained workload,V7.0-A 310s workload predated media-src 'self' blob:; fix (184 CSP errors).,RESOLVED,V7.0-B 647.7s final-build workload executed with 0 CSP errors.
+DISC_09,Piper voice licensing,Lessac/ryan carry research-only non-commercial restrictions; alan is Mycroft All Rights Reserved / non-commercial.,RESOLVED,Switched default voice to Apache-2.0 Kokoro am_michael; updated UI & worker metadata honestly.

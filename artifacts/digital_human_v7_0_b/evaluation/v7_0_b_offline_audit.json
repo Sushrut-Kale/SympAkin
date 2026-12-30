@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-30T17:07:31Z",
+  "processes_sandboxed": [
+    "nlp_worker_venv_nlp",
+    "voice_worker_venv_voice"
+  ],
+  "sandbox_mechanism": "sitecustomize.py blocking socket.connect & socket.getaddrinfo for non-loopback hosts",
+  "limitations": "Python-level socket/DNS hook; does not intercept OS-level firewall/native DLL raw sockets beyond standard Python/library paths.",
+  "nlp_worker_blocked_outbound": [],
+  "voice_worker_blocked_outbound": [],
+  "whisper_asr_ok": true,
+  "nlp_extract_entities": 0,
+  "kokoro_alignment_status": "MEASURED_EXACT",
+  "kokoro_visemes_count": 30,
+  "piper_alignment_status": "ALIGNED_APPROXIMATE",
+  "piper_phonemizer": "espeak_ng_piper",
+  "piper_visemes_count": 28,
+  "capabilities_timeline_version": "1.0.0",
+  "offline_verified": true
+}

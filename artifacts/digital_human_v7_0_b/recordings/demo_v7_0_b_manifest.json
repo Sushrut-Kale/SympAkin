@@ -1,0 +1,55 @@
+{
+  "raw_webm": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\page@33b5d816fe833aef054c104d208365fd.webm",
+  "total_duration_sec": 180.1,
+  "cue_count": 6,
+  "cues": [
+    {
+      "scene": "s02_greeting",
+      "offset_sec": 54.774,
+      "duration_sec": 9.887,
+      "wav": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\demo_wavs\\s02_greeting.wav",
+      "text": "Welcome to the SympAkin clinical research room. I am your local AI research assistant. Please describe what symptoms brought you here today.",
+      "voice_id": "am_michael"
+    },
+    {
+      "scene": "s06_question_sync",
+      "offset_sec": 97.593,
+      "duration_sec": 8.236,
+      "wav": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\demo_wavs\\s06_question_sync.wav",
+      "text": "Thank you for confirming those symptoms. Could you tell me if you also feel chills, body aches, or shortness of breath?",
+      "voice_id": "am_michael"
+    },
+    {
+      "scene": "s07_bilabial_medical",
+      "offset_sec": 110.551,
+      "duration_sec": 7.253,
+      "wav": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\demo_wavs\\s07_bilabial_medical.wav",
+      "text": "Please pause before replying. Do you feel persistent burning pain, palpitations, or nausea after meals?",
+      "voice_id": "bm_george"
+    },
+    {
+      "scene": "s08_bodymap",
+      "offset_sec": 122.768,
+      "duration_sec": 7.765,
+      "wav": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\demo_wavs\\s08_bodymap.wav",
+      "text": "You can also select the affected area on the interactive 3D body map so we record exact anatomical localization.",
+      "voice_id": "af_heart"
+    },
+    {
+      "scene": "s10_safety_alert",
+      "offset_sec": 145.27,
+      "duration_sec": 8.009,
+      "wav": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\demo_wavs\\s10_safety_alert.wav",
+      "text": "Urgent safety guidance is active. Please seek immediate emergency medical care. Normal questioning is paused.",
+      "voice_id": "am_michael"
+    },
+    {
+      "scene": "s12_farewell",
+      "offset_sec": 168.552,
+      "duration_sec": 8.171,
+      "wav": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\recordings\\demo_wavs\\s12_farewell.wav",
+      "text": "Thank you for completing this SympAkin research demo. Remember this prototype does not provide medical diagnoses.",
+      "voice_id": "am_michael"
+    }
+  ]
+}

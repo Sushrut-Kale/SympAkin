@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "priority_levels": [
+    {
+      "level": 1,
+      "state": "SAFETY_ALERT",
+      "clip": "CONCERNED",
+      "preempts_all": true
+    },
+    {
+      "level": 2,
+      "state": "COMPLETED",
+      "clip": "SUMMARY_EXPLAIN / FAREWELL"
+    },
+    {
+      "level": 3,
+      "state": "PAUSED / ERROR",
+      "clip": "IDLE_SEATED"
+    },
+    {
+      "level": 4,
+      "state": "SPEAKING",
+      "clip": "EXPLAINING / BODY_MAP_INDICATE / SUMMARY_EXPLAIN"
+    },
+    {
+      "level": 5,
+      "state": "LISTENING",
+      "clip": "LISTENING",
+      "allowSubtleNod": false
+    },
+    {
+      "level": 6,
+      "state": "CLARIFYING / AWAITING_CONFIRMATION",
+      "clip": "CLARIFYING / WAITING_FOR_CONFIRMATION"
+    },
+    {
+      "level": 7,
+      "state": "PROCESSING",
+      "clip": "PROCESSING"
+    },
+    {
+      "level": 8,
+      "state": "NOTE_TAKING / BODY_MAP / ASKING / GREETING",
+      "clip": "NOTE_TAKING / BODY_MAP_INDICATE / ASKING_QUESTION / GREETING"
+    },
+    {
+      "level": 9,
+      "state": "IDLE",
+      "clip": "IDLE_SEATED"
+    }
+  ]
+}

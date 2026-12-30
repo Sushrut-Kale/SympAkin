@@ -1,0 +1,493 @@
+{
+  "timestamp": "2026-12-30T16:56:11.481Z",
+  "duration_seconds": 647.7,
+  "target_seconds": 610,
+  "cycles_completed": 134,
+  "csp_console_errors": 0,
+  "page_errors": 0,
+  "api_errors": 0,
+  "invalid_morph_count": 0,
+  "rss_start_mb": 2817.61,
+  "rss_end_mb": 2399.8,
+  "rss_max_mb": 3249.61,
+  "rss_delta_mb": -417.81,
+  "samples": [
+    {
+      "timestamp": "2026-12-30T16:45:24.272Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2286,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2817.61
+    },
+    {
+      "timestamp": "2026-12-30T16:45:30.931Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 3249.61
+    },
+    {
+      "timestamp": "2026-12-30T16:45:39.565Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 3208.06
+    },
+    {
+      "timestamp": "2026-12-30T16:45:46.256Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 3212.13
+    },
+    {
+      "timestamp": "2026-12-30T16:45:54.394Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 3174.64
+    },
+    {
+      "timestamp": "2026-12-30T16:46:02.207Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 3109.77
+    },
+    {
+      "timestamp": "2026-12-30T16:46:09.635Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 3106.85
+    },
+    {
+      "timestamp": "2026-12-30T16:46:17.465Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 3011
+    },
+    {
+      "timestamp": "2026-12-30T16:46:25.826Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 3044.53
+    },
+    {
+      "timestamp": "2026-12-30T16:46:32.509Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2923.84
+    },
+    {
+      "timestamp": "2026-12-30T16:46:41.030Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2793.64
+    },
+    {
+      "timestamp": "2026-12-30T16:46:49.040Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2796.18
+    },
+    {
+      "timestamp": "2026-12-30T16:46:55.957Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2752.18
+    },
+    {
+      "timestamp": "2026-12-30T16:47:03.561Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2751.24
+    },
+    {
+      "timestamp": "2026-12-30T16:47:12.188Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2752.86
+    },
+    {
+      "timestamp": "2026-12-30T16:47:18.904Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2753.73
+    },
+    {
+      "timestamp": "2026-12-30T16:47:27.073Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2725.45
+    },
+    {
+      "timestamp": "2026-12-30T16:47:34.831Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2708.99
+    },
+    {
+      "timestamp": "2026-12-30T16:47:42.154Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2706.14
+    },
+    {
+      "timestamp": "2026-12-30T16:47:49.898Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2693.7
+    },
+    {
+      "timestamp": "2026-12-30T16:47:58.298Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2664.46
+    },
+    {
+      "timestamp": "2026-12-30T16:48:04.783Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2640.39
+    },
+    {
+      "timestamp": "2026-12-30T16:48:13.355Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2600.41
+    },
+    {
+      "timestamp": "2026-12-30T16:48:21.579Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2533.07
+    },
+    {
+      "timestamp": "2026-12-30T16:48:28.642Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2507.82
+    },
+    {
+      "timestamp": "2026-12-30T16:48:36.322Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2445.88
+    },
+    {
+      "timestamp": "2026-12-30T16:48:44.712Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2454.82
+    },
+    {
+      "timestamp": "2026-12-30T16:48:51.276Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2450.42
+    },
+    {
+      "timestamp": "2026-12-30T16:48:59.668Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2450.11
+    },
+    {
+      "timestamp": "2026-12-30T16:49:07.430Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2429.91
+    },
+    {
+      "timestamp": "2026-12-30T16:49:14.441Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2434.21
+    },
+    {
+      "timestamp": "2026-12-30T16:49:22.403Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2424.69
+    },
+    {
+      "timestamp": "2026-12-30T16:49:30.805Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2409.05
+    },
+    {
+      "timestamp": "2026-12-30T16:49:37.390Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2404.89
+    },
+    {
+      "timestamp": "2026-12-30T16:49:45.677Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2460.86
+    },
+    {
+      "timestamp": "2026-12-30T16:49:53.463Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2551.04
+    },
+    {
+      "timestamp": "2026-12-30T16:50:00.702Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2546.41
+    },
+    {
+      "timestamp": "2026-12-30T16:50:08.441Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2537.46
+    },
+    {
+      "timestamp": "2026-12-30T16:50:16.885Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2532.14
+    },
+    {
+      "timestamp": "2026-12-30T16:50:23.713Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2525.1
+    },
+    {
+      "timestamp": "2026-12-30T16:50:32.258Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2533.36
+    },
+    {
+      "timestamp": "2026-12-30T16:50:39.777Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2457.49
+    },
+    {
+      "timestamp": "2026-12-30T16:50:46.826Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2479.23
+    },
+    {
+      "timestamp": "2026-12-30T16:50:54.671Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2417.99
+    },
+    {
+      "timestamp": "2026-12-30T16:51:03.235Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2418.4
+    },
+    {
+      "timestamp": "2026-12-30T16:51:09.653Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2414.46
+    },
+    {
+      "timestamp": "2026-12-30T16:51:18.102Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2336.85
+    },
+    {
+      "timestamp": "2026-12-30T16:51:26.787Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2322.76
+    },
+    {
+      "timestamp": "2026-12-30T16:51:34.124Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2331.7
+    },
+    {
+      "timestamp": "2026-12-30T16:51:41.889Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2347.48
+    },
+    {
+      "timestamp": "2026-12-30T16:51:50.446Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2359.05
+    },
+    {
+      "timestamp": "2026-12-30T16:51:57.080Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2354.27
+    },
+    {
+      "timestamp": "2026-12-30T16:52:05.574Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2355.86
+    },
+    {
+      "timestamp": "2026-12-30T16:52:13.162Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2344.72
+    },
+    {
+      "timestamp": "2026-12-30T16:52:20.474Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2351.23
+    },
+    {
+      "timestamp": "2026-12-30T16:52:28.659Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2348.26
+    },
+    {
+      "timestamp": "2026-12-30T16:52:37.049Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2354.11
+    },
+    {
+      "timestamp": "2026-12-30T16:52:43.737Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2355.16
+    },
+    {
+      "timestamp": "2026-12-30T16:52:52.160Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2349.23
+    },
+    {
+      "timestamp": "2026-12-30T16:53:00.409Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2345.2
+    },
+    {
+      "timestamp": "2026-12-30T16:53:07.740Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2349.15
+    },
+    {
+      "timestamp": "2026-12-30T16:53:15.599Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2361.31
+    },
+    {
+      "timestamp": "2026-12-30T16:53:24.284Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2671,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2380.97
+    },
+    {
+      "timestamp": "2026-12-30T16:53:30.917Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2379.34
+    },
+    {
+      "timestamp": "2026-12-30T16:53:44.999Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2663,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2369.73
+    },
+    {
+      "timestamp": "2026-12-30T16:53:54.286Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2655,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2360.54
+    },
+    {
+      "timestamp": "2026-12-30T16:54:42.581Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2599,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2364.99
+    },
+    {
+      "timestamp": "2026-12-30T16:55:54.885Z",
+      "gpuName": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "vramUsedMb": 2581,
+      "vramTotalMb": 8151,
+      "stackRssMb": 2399.8
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "character_assets": {
+    "source": "MakeHuman / MPFB2 Community Assets",
+    "license": "CC0-1.0",
+    "redistribution_note": "No likeness of any real individual; fully local self-contained GLB exports.",
+    "blender_builder": "frontend/scripts/build_doctor_v7_0_b_glb.py"
+  },
+  "voice_assets": {
+    "kokoro_82m_weights": {
+      "license": "Apache-2.0",
+      "source": "hexgrad/Kokoro-82M (kokoro-v1.0.onnx + voices-v1.0.bin)",
+      "voices": [
+        "am_michael",
+        "bm_george",
+        "af_heart",
+        "bf_emma"
+      ],
+      "default": true
+    },
+    "kokoro_onnx_wrapper": {
+      "license": "MIT",
+      "source": "thewh1teagle/kokoro-onnx"
+    },
+    "piper_en_US_ryan_medium": {
+      "license": "RESTRICTED_RESEARCH_ONLY_NONCOMMERCIAL",
+      "source": "rhasspy/piper-voices (fine-tuned from Lessac dataset)",
+      "default": false
+    },
+    "piper_en_GB_alan_medium": {
+      "license": "NONCOMMERCIAL_RESTRICTED",
+      "source": "rhasspy/piper-voices (Mycroft Mimic3 apope_low All Rights Reserved)",
+      "default": false
+    },
+    "espeak_ng_phonemizer": {
+      "license": "GPL-3.0",
+      "role": "Local offline G2P phonemization dependency"
+    }
+  }
+}

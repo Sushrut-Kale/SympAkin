@@ -1,0 +1,43 @@
+scenario_id,name,status,detail
+S01,Backend health/ready operational,PASS,status=200
+S02,Voice worker ready & offline_only,PASS,"asr=true, tts=true"
+S03,Voice capabilities contract verified,PASS,"voices=am_michael,bm_george,af_heart,bf_emma,am_adam"
+S04,Reception landing loads cleanly,PASS,
+S05,"V7.0-B GLB rig loaded (60 morphs, 9 teeth, 17 clips)",PASS,"{""behavior_priority"":8,""resolved_state"":""GREETING"",""clip_name"":""GREETING"",""gaze_target"":""PATIENT"",""expression_preset"":""warm_greeting"",""allow_lip_sync"":false,""allow_subtle_nod"":false,""blink_weight"":0,""blink_count"":0,""body_morph_count"":60,""teeth_morph_count"":9,""clip_count"":17,""alignment_status"":""NONE"",""alignment_method"":""none"",""audio_time_sec"":0,""dominant_viseme"":""viseme_sil"",""dominant_weight"":0,""jaw_open"":0,""bilabial_closed"":false,""audio_paused"":false,""invalid_morph_count"":0,""gaze_yaw_rad"":0,""gaze_pitch_rad"":0}"
+S06,Doctor greeting & bounded gaze state,PASS,"state=GREETING, gaze=PATIENT"
+S07,Mic button visible with zero auto-mic prompt,PASS,
+S08,Stage-A review keeps evidence unconfirmed,PASS,verified by Vitest + API evidence_mutated=false
+S09,Listening state suppresses agreement nodding,PASS,"clip=LISTENING, nod=false"
+S10,Submit symptom enters proposal review & tablet gaze,PASS,"state=AWAITING_CONFIRMATION, gaze=TABLET"
+S11,Explicit confirmation commits immutable evidence,PASS,
+S12,Adaptive questioning continues after confirm,PASS,
+S13,Doctor Close View camera framing active,PASS,
+S14,Kokoro am_michael MEASURED_EXACT badge active,PASS,Exact Phoneme Sync
+S15,Live lip-sync close-up frames captured,PASS,"t1=0.078(viseme_sil), t2=0.941(viseme_aa)"
+S16,Pause freezes exact audio-clock lip-sync frame,PASS,frozen=1.722->1.722
+S17,Stop Speech cuts playback and closes mouth,PASS,jaw=0
+S18,Conversation latency telemetry recorded,PASS,"{""tts_request_start_ms"":10027,""tts_voice_id"":""am_michael"",""updated_at_ms"":54690,""tts_synthesis_done_ms"":54037,""tts_synthesis_latency_ms"":22073,""first_playable_audio_ms"":22071,""alignment_method"":""model_emitted_duration"",""alignment_quality_status"":""MEASURED_EXACT"",""viseme_span_count"":66,""audio_duration_ms"":5022,""playback_start_ms"":54690,""first_lip_sync_frame_ms"":54690,""roundtrip_tts_to_play_ms"":44663}"
+S19,Natural seeded double-blink runs smoothly,PASS,blinks=15->16
+S20,Speech speed selector updates playback rate,PASS,
+S21,Mute toggle keeps captions readable,PASS,
+S22,Camera presets transition cleanly,PASS,
+S23,Inline body map triggers BODY_MAP_INDICATE & gaze,PASS,"clip=BODY_MAP_INDICATE, gaze=BODY_MAP"
+S24,Settings displays honest verified voice licenses,PASS,
+S25,Multi-voice bm_george emits Exact Phoneme Sync,PASS,
+S26,Piper emits honest Acoustic DP Aligned badge,PASS,Acoustic DP Aligned
+S27,Default restored to Apache-2.0 Kokoro am_michael,PASS,
+S28,HIGH tier renders full geometry,PASS,tris=126362
+S29,BALANCED tier reduces geometry vs HIGH,PASS,tris=101442
+S30,LOW tier reduces geometry vs BALANCED,PASS,tris=39765
+S31,2D fallback renders accessible consultation view,PASS,
+S32,HIGH quality tier restored cleanly,PASS,
+S33,Consultation pause/resume locks doctor state cleanly,PASS,
+S34,Safety alert preempts to CONCERNED priority 1,PASS,clip=CONCERNED
+S35,Full /body-map route renders cleanly,PASS,
+S36,Assessment summary view renders cleanly,PASS,
+S37,Tablet 768px layout clean without overflow,PASS,
+S38,Mobile 390px layout clean without overflow,PASS,
+S39,503 TTS outage recovers cleanly to text mode,PASS,
+S40,Keyboard & ARIA labels verified,PASS,
+S41,Zero external HTTP/HTTPS requests made,PASS,0 external requests
+S42,Zero CSP errors and zero uncaught page errors,PASS,"csp=0, pageErrors=0"
