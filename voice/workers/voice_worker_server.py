@@ -79,10 +79,15 @@ class VoiceWorkerRuntime:
             errs.append(f"asr:{type(exc).__name__}:{exc}")
 
         try:
+            kokoro_default = (
+                self.settings.default_tts_voice
+                if self.settings.default_tts_voice.startswith(("am_", "bm_", "af_", "bf_"))
+                else "am_michael"
+            )
             self.kokoro_engine = KokoroTtsEngine(
                 self.settings.tts_kokoro_model,
                 self.settings.tts_kokoro_voices,
-                default_voice=self.settings.default_tts_voice,
+                default_voice=kokoro_default,
             )
             self.kokoro_engine.warmup()
         except Exception as exc:

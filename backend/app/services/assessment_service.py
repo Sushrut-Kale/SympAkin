@@ -119,44 +119,66 @@ class AssessmentService:
         self._reasoning_coordinator: Any | None = None
         self._coord_lock = __import__("threading").Lock()
         self._owns_worker = False
-        if nlp_pipeline is not None:
-            self.nlp_pipeline = nlp_pipeline
-        else:
-            worker_client = None
-            if settings.nlp_worker_url:
-                worker_client = LocalNLPWorkerClient(
-                    base_url=settings.nlp_worker_url,
-                    token=settings.nlp_worker_token,
-                    license_profile=settings.nlp_license_profile,
-                )
-            elif settings.nlp_auto_spawn_worker and settings.nlp_license_profile == "research_only":
-                try:
-                    worker_client = LocalNLPWorkerClient(
-                        license_profile=settings.nlp_license_profile,
-                        auto_spawn=True,
-                    )
-                    self._owns_worker = True
-                except WorkerUnavailableError:
-                    worker_client = None
-            self.nlp_pipeline = HybridMedicalNLPPipeline(
-                license_profile=settings.nlp_license_profile,
-                worker_client=worker_client,
-                allow_fallback_to_rules=True,
-            )
-
         self._owns_voice_worker = False
         self.voice_client: VoiceWorkerClient | None = None
+
+        spawn_nlp_auto = (
+            nlp_pipeline is None
+            and not settings.nlp_worker_url
+            and settings.nlp_auto_spawn_worker
+            and settings.nlp_license_profile == "research_only"
+        )
+        spawn_voice_auto = (not settings.voice_worker_url) and settings.voice_auto_spawn_worker
+
+        worker_client = None
+        if nlp_pipeline is None and settings.nlp_worker_url:
+            worker_client = LocalNLPWorkerClient(
+                base_url=settings.nlp_worker_url,
+                token=settings.nlp_worker_token,
+                license_profile=settings.nlp_license_profile,
+            )
         if settings.voice_worker_url:
             self.voice_client = VoiceWorkerClient(
                 base_url=settings.voice_worker_url,
                 token=settings.voice_worker_token,
             )
-        elif settings.voice_auto_spawn_worker:
-            try:
-                self.voice_client = VoiceWorkerClient(auto_spawn=True)
-                self._owns_voice_worker = True
-            except VoiceWorkerUnavailableError:
-                self.voice_client = None
+
+        if spawn_nlp_auto or spawn_voice_auto:
+            from concurrent.futures import ThreadPoolExecutor
+
+            def _boot_nlp():
+                try:
+                    c = LocalNLPWorkerClient(license_profile=settings.nlp_license_profile, auto_spawn=True)
+                    return c
+                except WorkerUnavailableError:
+                    return None
+
+            def _boot_voice():
+                try:
+                    return VoiceWorkerClient(auto_spawn=True)
+                except VoiceWorkerUnavailableError:
+                    return None
+
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                f_nlp = pool.submit(_boot_nlp) if spawn_nlp_auto else None
+                f_voice = pool.submit(_boot_voice) if spawn_voice_auto else None
+                if f_nlp is not None:
+                    worker_client = f_nlp.result()
+                    if worker_client is not None:
+                        self._owns_worker = True
+                if f_voice is not None:
+                    self.voice_client = f_voice.result()
+                    if self.voice_client is not None:
+                        self._owns_voice_worker = True
+
+        if nlp_pipeline is not None:
+            self.nlp_pipeline = nlp_pipeline
+        else:
+            self.nlp_pipeline = HybridMedicalNLPPipeline(
+                license_profile=settings.nlp_license_profile,
+                worker_client=worker_client,
+                allow_fallback_to_rules=True,
+            )
 
     def shutdown(self) -> None:
         if self._reasoning_coordinator is not None:

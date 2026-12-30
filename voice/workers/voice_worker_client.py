@@ -57,7 +57,7 @@ class VoiceWorkerClient:
             headers={"X-Worker-Token": self.token},
         )
 
-    def start_worker(self, startup_timeout_s: float = 120.0) -> dict[str, Any]:
+    def start_worker(self, startup_timeout_s: float = 180.0) -> dict[str, Any]:
         with self._lock:
             if self._proc is not None and self._proc.poll() is None and self._client is not None:
                 return self.health()
