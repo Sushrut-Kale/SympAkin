@@ -129,10 +129,14 @@ async function runSustainedVoiceWorkload300s() {
   const page = await context.newPage();
   const pageErrors = [];
   const consoleErrors = [];
+  const httpErrors = [];
   let activeSessionToken = "";
   page.on("pageerror", (e) => pageErrors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
   page.on("response", async (resp) => {
+    if (resp.status() >= 400) {
+      httpErrors.push({ url: resp.url(), status: resp.status(), cycle: 0 });
+    }
     if (resp.url().includes("/api/v1/conversation/start") && resp.status() === 200) {
       try {
         const j = await resp.json();
@@ -152,6 +156,7 @@ async function runSustainedVoiceWorkload300s() {
   });
 
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+  await page.getByTestId("reception-backend-ready").waitFor({ state: "visible", timeout: 30_000 });
   const t0 = Date.now();
   const samples = [];
   let cycle = 0;
@@ -160,7 +165,7 @@ async function runSustainedVoiceWorkload300s() {
     cycle += 1;
     if (cycle === 1 || /\/$/.test(page.url())) {
       await page.getByTestId("start-consultation-btn").click();
-      await page.waitForURL(/\/consultation\/sess_/, { waitUntil: "commit", timeout: 25_000 });
+      await page.waitForFunction(() => /\/consultation\/sess_/.test(window.location.pathname), null, { timeout: 25_000 });
     }
 
     // Exercise real authenticated /voice/transcribe, /voice/synthesize & /voice/status over loopback
@@ -212,6 +217,12 @@ async function runSustainedVoiceWorkload300s() {
     if (await confAll.isVisible().catch(() => false)) {
       await confAll.click();
       await page.waitForTimeout(500);
+    } else {
+      const confFirst = page.locator('[data-testid^="confirm-btn-"]').first();
+      if (await confFirst.isVisible().catch(() => false)) {
+        await confFirst.click();
+        await page.waitForTimeout(500);
+      }
     }
 
     await page.getByTestId("open-full-bodymap-link").click();
@@ -235,7 +246,8 @@ async function runSustainedVoiceWorkload300s() {
       await page.getByRole("link", { name: /Assessment Summary/i }).click();
       await page.waitForTimeout(400);
       await page.getByTestId("delete-session-btn").click();
-      await page.waitForURL(/\/$/, { waitUntil: "commit", timeout: 25_000 });
+      await page.waitForFunction(() => window.location.pathname === "/", null, { timeout: 25_000 });
+      await page.getByTestId("reception-backend-ready").waitFor({ state: "visible", timeout: 15_000 });
       await page.waitForTimeout(300);
     }
   }
@@ -252,6 +264,7 @@ async function runSustainedVoiceWorkload300s() {
       cycles_completed: cycle,
       unexpected_page_errors: pageErrors,
       unexpected_console_errors: consoleErrors,
+      http_errors: httpErrors,
       samples,
     }, null, 2),
   );

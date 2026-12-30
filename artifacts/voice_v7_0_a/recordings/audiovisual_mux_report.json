@@ -1,4 +1,23 @@
 {
-  "ok": false,
-  "reason": "Missing screen_only webm or spoken audio events"
+  "ok": true,
+  "file": "S:\\SympAkin\\artifacts\\voice_v7_0_a\\recordings\\v7_0_a_voice_consultation.mp4",
+  "bytes": 4579015,
+  "streams": [
+    {
+      "type": "video",
+      "codec": "h264",
+      "dur_s": 62.52
+    },
+    {
+      "type": "audio",
+      "codec": "aac",
+      "dur_s": 62.55
+    }
+  ],
+  "spoken_tracks_muxed": 3,
+  "unique_spoken_texts": [
+    "Hello. I am the SympAkin research symptom assessment assistant. Please describe the symptoms you are currently experiencing in your own words.",
+    "I understood that:. You have fever. Is this correct? Note: 'dry cough' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
+    "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis)."
+  ]
 }

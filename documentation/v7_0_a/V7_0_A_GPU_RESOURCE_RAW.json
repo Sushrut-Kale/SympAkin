@@ -1,0 +1,70 @@
+{
+  "generated_utc": "2026-12-30T14:13:29.707Z",
+  "gl": {
+    "webgl": true,
+    "vendor": "Google Inc. (NVIDIA)",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)"
+  },
+  "tiers": {
+    "HIGH": {
+      "doctor_only": {
+        "fps": 60,
+        "frameTimeMs": 16.67,
+        "p95FrameTimeMs": 18,
+        "drawCalls": 76,
+        "triangles": 119858,
+        "textures": 21,
+        "geometries": 49
+      },
+      "combined": {
+        "fps": 60,
+        "doctor_fps": 60,
+        "anatomy_fps": 60,
+        "triangles": 173420
+      }
+    },
+    "BALANCED": {
+      "doctor_only": {
+        "fps": 60,
+        "frameTimeMs": 16.67,
+        "p95FrameTimeMs": 18,
+        "drawCalls": 76,
+        "triangles": 91296,
+        "textures": 21,
+        "geometries": 49
+      },
+      "combined": {
+        "fps": 59.7,
+        "doctor_fps": 59.7,
+        "anatomy_fps": 60,
+        "triangles": 122502
+      }
+    },
+    "LOW": {
+      "doctor_only": {
+        "fps": 60,
+        "frameTimeMs": 16.67,
+        "p95FrameTimeMs": 18.1,
+        "drawCalls": 46,
+        "triangles": 33134,
+        "textures": 19,
+        "geometries": 47
+      },
+      "combined": {
+        "fps": 59.3,
+        "doctor_fps": 59.3,
+        "anatomy_fps": 60,
+        "triangles": 38825
+      }
+    }
+  },
+  "system_resources": {
+    "backend_rss_mb": 713.68,
+    "nlp_worker_rss_mb": 1337.9,
+    "voice_worker_rss_mb": 2780.58,
+    "node_rss_mb": 247.69,
+    "browser_rss_mb": 1745.77,
+    "combined_stack_rss_mb": 6825.61,
+    "gpu_vram_used_mb": 2217
+  }
+}
