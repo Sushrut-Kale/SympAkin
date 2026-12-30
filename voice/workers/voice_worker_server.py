@@ -54,6 +54,7 @@ class VoiceWorkerRuntime:
         self.kokoro_engine: KokoroTtsEngine | None = None
         self.piper_engine: PiperTtsEngine | None = None
         self.marathi_tts_engine: Any = None
+        self._last_marathi_tts_ts: float = 0.0
         self.vad_silero: SileroOnnxVad | None = None
         self.vad_webrtc: WebRtcVadDetector | None = None
         self.device_override = device
@@ -61,9 +62,14 @@ class VoiceWorkerRuntime:
         self._load_models()
 
     def _ensure_multilingual_asr(self) -> LocalWhisperEngine | None:
+        # V8.1: whisper-large-v3-turbo is natively multilingual; only fall back to whisper-small if needed
+        if self.asr_engine is not None and "turbo" in self.asr_engine.model_label.lower():
+            return self.asr_engine
         if self.asr_multilingual_engine is not None:
             return self.asr_multilingual_engine
         multi_dir = self.settings.asr_model_dir.parent / "whisper-small"
+        if not multi_dir.is_dir():
+            multi_dir = ROOT / "artifacts" / "voice_v7_0_a" / "models" / "asr" / "whisper-small"
         if multi_dir.is_dir():
             eng = LocalWhisperEngine(multi_dir, device=self.device_override, model_label="whisper-small-multilingual")
             eng.warmup()
@@ -71,15 +77,34 @@ class VoiceWorkerRuntime:
         return self.asr_multilingual_engine
 
     def _ensure_marathi_tts(self) -> Any:
+        self._last_marathi_tts_ts = time.monotonic()
         if self.marathi_tts_engine is not None:
             return self.marathi_tts_engine
         bol_dir = ROOT / "artifacts" / "multilingual_v7_1" / "models" / "tts" / "bol_tts_marathi_onnx"
-        if (bol_dir / "onnx" / "model.onnx").is_file():
+        onnx_name = "model_q8.onnx" if self.settings.marathi_tts_use_quantized else "model.onnx"
+        if (bol_dir / "onnx" / onnx_name).is_file():
             from voice.multilingual.tts.marathi_kokoro import MarathiBolTtsEngine
-            eng = MarathiBolTtsEngine(bol_dir, use_quantized=False, default_voice="mm_vivek", intra_threads=8)
+            eng = MarathiBolTtsEngine(
+                bol_dir,
+                use_quantized=self.settings.marathi_tts_use_quantized,
+                default_voice="mm_vivek",
+                intra_threads=self.settings.onnx_intra_threads,
+                inter_threads=self.settings.onnx_inter_threads,
+            )
             eng.warmup()
             self.marathi_tts_engine = eng
         return self.marathi_tts_engine
+
+    def maybe_evict_idle_models(self) -> bool:
+        """Evict optional lazily-loaded models when idle past marathi_idle_evict_seconds."""
+        evict_s = self.settings.marathi_idle_evict_seconds
+        if evict_s <= 0 or self.marathi_tts_engine is None or self._last_marathi_tts_ts <= 0:
+            return False
+        if (time.monotonic() - self._last_marathi_tts_ts) >= evict_s:
+            with self._tts_lock:
+                self.marathi_tts_engine = None
+            return True
+        return False
 
     def _load_models(self) -> None:
         errs: list[str] = []
@@ -111,10 +136,18 @@ class VoiceWorkerRuntime:
                 self.settings.tts_kokoro_model,
                 self.settings.tts_kokoro_voices,
                 default_voice=kokoro_default,
+                intra_threads=self.settings.onnx_intra_threads,
+                inter_threads=self.settings.onnx_inter_threads,
             )
             self.kokoro_engine.warmup()
         except Exception as exc:
             errs.append(f"kokoro:{type(exc).__name__}:{exc}")
+
+        # Pre-warm Marathi Bol Q8 TTS cleanly at startup so first user utterance never pays cold load penalty
+        try:
+            self._ensure_marathi_tts()
+        except Exception as exc:
+            errs.append(f"marathi_tts:{type(exc).__name__}")
 
         try:
             if self.settings.tts_piper_model.is_file():
@@ -158,9 +191,41 @@ class VoiceWorkerRuntime:
                     cancelled += 1
         return {"cancelled_count": cancelled, "request_id": req_id}
 
+    def _asr_identity(self, eng: LocalWhisperEngine | None, req_lang: str = "en", det_lang: str | None = None) -> dict[str, Any]:
+        if eng is None:
+            return {
+                "requested_language": req_lang,
+                "detected_language": det_lang or req_lang,
+                "selected_model_id": None,
+                "model_revision": None,
+                "artifact_hash": None,
+                "device": None,
+                "precision": None,
+                "qualification_status": "UNAVAILABLE",
+                "fallback_status": "TYPED_FALLBACK_REQUIRED",
+                "worker_ready": False,
+            }
+        lg = (det_lang or req_lang or "en").lower()[:2]
+        qual = "QUALIFIED_RESEARCH" if lg == "en" and "turbo" in eng.model_label.lower() else "RESTRICTED_EXPERIMENTAL_TYPED_FALLBACK"
+        fb = "TYPED_FALLBACK_AVAILABLE" if lg == "en" else "EXPERIMENTAL_DISABLED_BY_DEFAULT_TYPED_FALLBACK"
+        return {
+            "requested_language": req_lang,
+            "detected_language": det_lang or req_lang,
+            "selected_model_id": eng.model_label,
+            "model_revision": getattr(eng, "model_revision", "local"),
+            "artifact_hash": getattr(eng, "artifact_hash", "unknown"),
+            "device": eng.device_str,
+            "precision": getattr(eng, "precision", "float32"),
+            "qualification_status": qual,
+            "fallback_status": fb,
+            "worker_ready": self.state in ("VOICE_READY", "VOICE_PARTIAL"),
+        }
+
     def health(self) -> dict[str, Any]:
+        ident = self._asr_identity(self.asr_engine, req_lang="en", det_lang="en")
         return {
             "status": self.state,
+            "candidate_id": self.settings.candidate_id,
             "offline_only": self.settings.offline_only,
             "uptime_seconds": round(time.monotonic() - self.start_time, 2),
             "active_requests": self.active_requests,
@@ -168,23 +233,33 @@ class VoiceWorkerRuntime:
             "asr_ready": self.asr_engine is not None,
             "asr_model": self.asr_engine.model_label if self.asr_engine else None,
             "asr_device": self.asr_engine.device_str if self.asr_engine else None,
+            "asr_identity": ident,
             "tts_ready": (self.kokoro_engine is not None) or (self.piper_engine is not None),
             "tts_kokoro_ready": self.kokoro_engine is not None,
             "tts_piper_ready": self.piper_engine is not None,
+            "tts_marathi_ready": self.marathi_tts_engine is not None,
+            "tts_marathi_quantized_q8": self.settings.marathi_tts_use_quantized,
+            "onnx_intra_threads": self.settings.onnx_intra_threads,
+            "onnx_inter_threads": self.settings.onnx_inter_threads,
             "vad_ready": self.vad_silero is not None,
             "error": self.error_detail,
         }
 
     def capabilities(self) -> dict[str, Any]:
-        multi_asr_avail = (self.settings.asr_model_dir.parent / "whisper-small").is_dir()
-        mr_tts_avail = (ROOT / "artifacts" / "multilingual_v7_1" / "models" / "tts" / "bol_tts_marathi_onnx" / "onnx" / "model.onnx").is_file()
+        multi_asr_avail = (self.asr_engine is not None and "turbo" in self.asr_engine.model_label.lower()) or (self.settings.asr_model_dir.parent / "whisper-small").is_dir()
+        mr_onnx = "model_q8.onnx" if self.settings.marathi_tts_use_quantized else "model.onnx"
+        mr_tts_avail = (ROOT / "artifacts" / "multilingual_v7_1" / "models" / "tts" / "bol_tts_marathi_onnx" / "onnx" / mr_onnx).is_file()
         return {
             "candidate_id": self.settings.candidate_id,
             "offline_only": True,
-            "asr_models": [m for m in ([self.asr_engine.model_label] if self.asr_engine else []) + (["whisper-small-multilingual"] if multi_asr_avail else [])],
-            "asr_supported_languages": ["en", "hi", "mr", "auto"] if multi_asr_avail else ["en"],
+            "asr_models": [self.asr_engine.model_label] if self.asr_engine else [],
+            "asr_identity": self._asr_identity(self.asr_engine, req_lang="en", det_lang="en"),
+            "asr_supported_languages": ["en"],
+            "asr_experimental_languages": ["hi", "mr"] if multi_asr_avail else [],
+            "experimental_indic_asr_enabled": self.settings.experimental_indic_asr_enabled,
             "multilingual_interface_prepared": ["hi", "mr"],
-            "multilingual_qualified": bool(multi_asr_avail and self.kokoro_engine is not None and mr_tts_avail),
+            "multilingual_qualified": False,
+            "marathi_tts_quantized_q8": self.settings.marathi_tts_use_quantized,
             "tts_engines": [
                 name
                 for name, ready in (
@@ -240,7 +315,15 @@ class VoiceWorkerRuntime:
 
             content_type = str(data.get("content_type") or "audio/wav")
             language = str(data.get("language") or "en")[:8]
+            allow_experimental = bool(data.get("allow_experimental", False))
             use_prompt = bool(data.get("use_medical_prompt", True))
+
+            use_lang = language.lower()
+            if use_lang in ("hi", "mr", "hi-en", "mr-en", "mixed") and not (allow_experimental or self.settings.experimental_indic_asr_enabled):
+                raise AudioValidationError(
+                    "VOICE_LANGUAGE_RESTRICTED",
+                    "Hindi and Marathi voice recognition exceed the 20% WER threshold and are disabled by default; please use typed input or enable experimental mode explicitly.",
+                )
 
             decoded = decode_validated_audio(
                 raw_bytes,
@@ -285,12 +368,16 @@ class VoiceWorkerRuntime:
             prompt = SYMPTOM_BIAS_PROMPT if (use_prompt and language.lower().startswith("en")) else None
             use_lang = language.lower()
             active_asr = self.asr_engine
-            asr_lang_arg: str | None = use_lang
-            if use_lang in ("hi", "mr", "auto", "hi-en", "mr-en", "mixed"):
+            # Section 13: 'auto' NEVER silently activates unqualified Hindi/Marathi voice unless explicitly allowed
+            if use_lang == "auto" and not (allow_experimental or self.settings.experimental_indic_asr_enabled):
+                asr_lang_arg: str | None = "en"
+            elif use_lang in ("hi", "mr", "auto", "hi-en", "mr-en", "mixed"):
                 multi = self._ensure_multilingual_asr()
                 if multi is not None:
                     active_asr = multi
                 asr_lang_arg = None if use_lang in ("auto", "hi-en", "mr-en", "mixed") else use_lang[:2]
+            else:
+                asr_lang_arg = use_lang[:2] or "en"
             with self._asr_lock:
                 try:
                     asr_res = active_asr.transcribe_array(
@@ -326,6 +413,7 @@ class VoiceWorkerRuntime:
                 "confidence_note": asr_res.confidence_note,
                 "model_id": asr_res.model_id,
                 "device": asr_res.device,
+                "asr_identity": self._asr_identity(active_asr, req_lang=language, det_lang=asr_res.language),
                 "latency_ms": asr_res.latency_ms,
                 "audio_duration_sec": round(decoded.duration_seconds, 3),
                 "real_time_factor": asr_res.real_time_factor,

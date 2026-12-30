@@ -111,9 +111,21 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
   const [perf, setPerf] = useState<RuntimePerfSample | null>(null);
   const [showPerfHud, setShowPerfHud] = useState(false);
   const [glRendererLabel, setGlRendererLabel] = useState<string>("");
+  const [pageHidden, setPageHidden] = useState<boolean>(
+    typeof document !== "undefined" ? document.visibilityState === "hidden" : false,
+  );
+  useEffect(() => {
+    const onVis = () => setPageHidden(document.visibilityState === "hidden");
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
   const isSoftwareGl = /swiftshader|llvmpipe|software/i.test(glRendererLabel);
   const activeTier = !webglOk || contextLost || qualityMode === "2D_FALLBACK" ? "2D_FALLBACK" : resolvedTier;
-  const qualityPreset = QUALITY_PRESETS[activeTier];
+  const basePreset = QUALITY_PRESETS[activeTier];
+  // V8.1 software rendering protection: bounded DPR, shadows disabled, reduced animation cadence
+  const qualityPreset = isSoftwareGl
+    ? { ...basePreset, dpr: [0.75, 0.85] as [number, number], shadows: false, animationHz: 20 as const }
+    : basePreset;
   const activityLabel = DOCTOR_STATE_CLIP_MAP[doctorState]?.activityLabel ?? "Ready";
 
   const handleFallback = useCallback(
@@ -292,6 +304,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
         >
           <div className="h-full w-full">
             <Canvas
+              frameloop={pageHidden ? "demand" : "always"}
               shadows={qualityPreset.shadows}
               dpr={qualityPreset.dpr}
               camera={{ position: CAMERA_PRESETS.PATIENT_EYE.position, fov: CAMERA_PRESETS.PATIENT_EYE.fov }}
@@ -352,10 +365,31 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
         </ErrorBoundary>
       )}
 
-      {/* Uncluttered Bottom Viewport Footer: Research Identity + Optional Diagnostics Toggle */}
-      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#516575]">
-        <div className="pointer-events-auto rounded-lg border border-[#DCE8F0] bg-white/90 px-2.5 py-1 shadow-xs">
-          AI Research Assistant · Visual note-taking reflects confirmed &amp; proposed evidence, not human clinician review.
+      {/* Software WebGL Protection Banner (Section 7): warns user & offers instant 2D Accessible switch */}
+      {activeTier !== "2D_FALLBACK" && isSoftwareGl && (
+        <div
+          data-testid="software-gl-banner"
+          className="pointer-events-auto absolute inset-x-3 top-12 md:top-3 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5D08A] bg-[#FFF8EB]/95 px-3 py-1.5 text-[11px] text-[#8F5B00] shadow-xs"
+        >
+          <span>
+            <strong>Software 3D Rendering Active:</strong> Reduced graphics detail applied to protect voice &amp; reasoning responsiveness.
+          </span>
+          <button
+            type="button"
+            data-testid="switch-2d-from-sw-btn"
+            onClick={() => setQualityMode("2D_FALLBACK")}
+            className="rounded-lg bg-[#183247] px-2.5 py-0.5 text-[10.5px] font-semibold text-white hover:bg-[#234866]"
+          >
+            Switch to 2D Accessible View
+          </button>
+        </div>
+      )}
+
+      {/* Uncluttered Bottom Viewport Footer: compact on 360px mobile to prevent 3-line wrap */}
+      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[#516575]">
+        <div className="pointer-events-auto max-w-full rounded-lg border border-[#DCE8F0] bg-white/90 px-2.5 py-1 shadow-xs">
+          <span className="sm:hidden block truncate max-w-[205px]">AI Research Assistant · Not a clinician</span>
+          <span className="hidden sm:inline">AI Research Assistant · Visual note-taking reflects confirmed &amp; proposed evidence, not human clinician review.</span>
         </div>
         <button
           type="button"

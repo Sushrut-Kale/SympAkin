@@ -285,7 +285,7 @@ test("SympAkin V8.0 Full System — 105 Live Browser Scenarios & 32 Screenshots"
   ] as const) {
     await page.goto(`${FRONTEND}${rpath}`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(900);
-    rec(sid, `Route ${rpath} loads cleanly`, !new URL(page.url()).pathname.endsWith("/") || rpath === "/");
+    rec(sid, `Route ${rpath} loads cleanly`, new URL(page.url()).pathname === rpath);
     await snap(sname, sid, "1440x900");
   }
 

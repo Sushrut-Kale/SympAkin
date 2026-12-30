@@ -81,7 +81,14 @@ def compute_amplitude_envelope(samples: np.ndarray, sample_rate: int, step_ms: i
 class KokoroTtsEngine:
     """Offline Apache-2.0 Kokoro-82M v1.0 ONNX TTS engine running cleanly on CPU."""
 
-    def __init__(self, model_path: Path, voices_path: Path, default_voice: str = "am_michael") -> None:
+    def __init__(
+        self,
+        model_path: Path,
+        voices_path: Path,
+        default_voice: str = "am_michael",
+        intra_threads: int = 6,
+        inter_threads: int = 1,
+    ) -> None:
         if not model_path.is_file() or not voices_path.is_file():
             raise FileNotFoundError(f"Kokoro TTS artifacts missing: {model_path} / {voices_path}")
         import onnxruntime as ort
@@ -91,9 +98,10 @@ class KokoroTtsEngine:
         self.voices_path = voices_path
         self.default_voice = default_voice
         sess_opts = ort.SessionOptions()
-        # V7.1 benchmarked optimum on 28-logical-core hybrid CPU: 8 threads beats 6 by 32-33%
-        sess_opts.intra_op_num_threads = 8
-        sess_opts.inter_op_num_threads = 1
+        # V8.1 bounded thread budget across workers: avoids CPU oversubscription under concurrent WebGL/ASR
+        sess_opts.intra_op_num_threads = max(1, int(intra_threads))
+        sess_opts.inter_op_num_threads = max(1, int(inter_threads))
+        sess_opts.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
         sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         sess_opts.add_session_config_entry("session.intra_op.allow_spinning", "0")
         sess = ort.InferenceSession(str(model_path), sess_options=sess_opts, providers=["CPUExecutionProvider"])

@@ -56,6 +56,7 @@ export interface VoiceState {
   speechRate: number;
   selectedVoice: string;
   hasUserGestureConsent: boolean;
+  experimentalIndicVoice: boolean;
 
   activeViseme: VisemeFrame;
 
@@ -78,7 +79,7 @@ export interface VoiceState {
   }) => void;
   setPlaybackPosition: (posSec: number, envWeight?: number, coarticulated?: CoarticulatedFrame | null) => void;
   setAudioPaused: (paused: boolean) => void;
-  setPreferences: (prefs: Partial<Pick<VoiceState, "autoSpeakResponses" | "muted" | "volume" | "speechRate" | "selectedVoice" | "hasUserGestureConsent">>) => void;
+  setPreferences: (prefs: Partial<Pick<VoiceState, "autoSpeakResponses" | "muted" | "volume" | "speechRate" | "selectedVoice" | "hasUserGestureConsent" | "experimentalIndicVoice">>) => void;
   setVisemeFrame: (frame: Partial<VisemeFrame>) => void;
   interruptSpeech: () => void;
   resetAllVoiceState: () => void;
@@ -129,6 +130,7 @@ export const useVoiceStore = create<VoiceState>((set) => ({
   speechRate: 1.0,
   selectedVoice: "am_michael",
   hasUserGestureConsent: false,
+  experimentalIndicVoice: false,
 
   activeViseme: { ...DEFAULT_VISEME },
 

@@ -87,9 +87,18 @@ class LocalWhisperEngine:
         _disable_hub_kernels()
 
         self.model_dir = model_dir
-        self.model_label = model_label or model_dir.name
+        raw_name = model_dir.name
+        if model_label:
+            self.model_label = model_label
+        elif raw_name == "whisper-large-v3-turbo":
+            self.model_label = "openai/whisper-large-v3-turbo"
+        else:
+            self.model_label = raw_name
         self.device_str = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.torch_dtype = torch.float16 if self.device_str.startswith("cuda") else torch.float32
+        self.precision = "float16" if self.device_str.startswith("cuda") else "float32"
+        self.model_revision = self._read_model_revision(model_dir)
+        self.artifact_hash = self._compute_weight_sha256(model_dir)
 
         self.processor = AutoProcessor.from_pretrained(
             str(model_dir),
@@ -104,6 +113,31 @@ class LocalWhisperEngine:
             trust_remote_code=False,
         ).to(self.device_str)
         self.model.eval()
+
+    @staticmethod
+    def _read_model_revision(model_dir: Path) -> str:
+        # Read local snapshot metadata or config hash without any network calls
+        refs_main = model_dir / "refs" / "main"
+        if refs_main.is_file():
+            return refs_main.read_text(encoding="utf-8", errors="replace").strip()[:40]
+        cfg = model_dir / "config.json"
+        if cfg.is_file():
+            import hashlib
+            return f"local-cfg-{hashlib.sha256(cfg.read_bytes()).hexdigest()[:12]}"
+        return "local-unversioned"
+
+    @staticmethod
+    def _compute_weight_sha256(model_dir: Path) -> str:
+        import hashlib
+        for fname in ("model.safetensors", "pytorch_model.bin"):
+            wp = model_dir / fname
+            if wp.is_file():
+                h = hashlib.sha256()
+                with wp.open("rb") as fh:
+                    for chunk in iter(lambda: fh.read(4 * 1024 * 1024), b""):
+                        h.update(chunk)
+                return h.hexdigest()
+        return "unknown"
 
     def warmup(self) -> float:
         t0 = time.perf_counter()

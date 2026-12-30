@@ -24,7 +24,7 @@ export const SettingsPage: React.FC = () => {
     setTextScale,
     setHighContrast,
   } = usePreferencesStore();
-  const { selectedVoice, speechRate, autoSpeakResponses, setPreferences } = useVoiceStore();
+  const { selectedVoice, speechRate, autoSpeakResponses, experimentalIndicVoice, setPreferences } = useVoiceStore();
 
   return (
     <AppShell>
@@ -172,6 +172,23 @@ export const SettingsPage: React.FC = () => {
                 </div>
               </label>
             </div>
+            <label className="flex items-start gap-2.5 rounded-xl border border-[#F5D08A] bg-[#FFF8EB] p-3.5 cursor-pointer text-xs">
+              <input
+                type="checkbox"
+                data-testid="experimental-indic-voice-toggle"
+                checked={experimentalIndicVoice}
+                onChange={(e) => setPreferences({ experimentalIndicVoice: e.target.checked })}
+                className="mt-1 h-4 w-4 accent-[#8F5B00]"
+              />
+              <div>
+                <div className="font-semibold text-[#8F5B00]">
+                  Experimental Hindi/Marathi Voice Input (Unqualified · Default Off)
+                </div>
+                <p className="text-[11px] text-[#8F5B00]">
+                  Hindi (31.08% WER) &amp; Marathi (51.86% WER) exceed the 20% threshold and are NOT medically qualified; typed input remains the qualified default.
+                </p>
+              </div>
+            </label>
           </div>
         </section>
       </div>

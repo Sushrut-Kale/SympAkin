@@ -14,6 +14,7 @@ class VoiceTranscribeJsonRequest(BaseModel):
     content_type: str = Field(default="audio/wav", min_length=5, max_length=64)
     language: str = Field(default="en", min_length=2, max_length=16)
     use_medical_prompt: bool = True
+    allow_experimental: bool = False
     request_id: str | None = Field(default=None, max_length=64)
 
 
@@ -54,6 +55,7 @@ class VoiceTranscribeResponse(BaseModel):
     confidence_note: str
     model_id: str
     device: str
+    asr_identity: dict[str, Any] | None = None
     latency_ms: float
     audio_duration_sec: float
     real_time_factor: float

@@ -42,14 +42,22 @@ def _encode_wav_int16(samples: np.ndarray, sample_rate: int) -> bytes:
     return buf.getvalue()
 
 
+_ESPEAK_INITIALIZED = False
+_ESPEAK_LOCK = threading.Lock()
+
+
 def _phonemize_marathi(text: str) -> str:
     """Offline eSpeak-NG phonemization for Marathi + embedded English via espeakng_loader."""
+    global _ESPEAK_INITIALIZED
     import espeakng_loader
     from phonemizer.backend.espeak.wrapper import EspeakWrapper
     from phonemizer import phonemize
 
-    EspeakWrapper.set_library(espeakng_loader.get_library_path())
-    EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+    with _ESPEAK_LOCK:
+        if not _ESPEAK_INITIALIZED:
+            EspeakWrapper.set_library(espeakng_loader.get_library_path())
+            EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+            _ESPEAK_INITIALIZED = True
     ph = phonemize(
         text,
         language="mr",
@@ -64,7 +72,14 @@ def _phonemize_marathi(text: str) -> str:
 class MarathiBolTtsEngine:
     """Offline Apache-2.0 Kokoro-82M Marathi/Minglish ONNX TTS engine (supports FP32 & Q8 models)."""
 
-    def __init__(self, model_dir: Path, use_quantized: bool = False, default_voice: str = "mm_vivek", intra_threads: int = 8) -> None:
+    def __init__(
+        self,
+        model_dir: Path,
+        use_quantized: bool = True,
+        default_voice: str = "mm_vivek",
+        intra_threads: int = 6,
+        inter_threads: int = 1,
+    ) -> None:
         import onnxruntime as ort
         import torch
 
@@ -85,8 +100,9 @@ class MarathiBolTtsEngine:
             self._voices[pt.stem] = t.detach().cpu().numpy().astype(np.float32)
 
         so = ort.SessionOptions()
-        so.intra_op_num_threads = intra_threads
-        so.inter_op_num_threads = 1
+        so.intra_op_num_threads = max(1, int(intra_threads))
+        so.inter_op_num_threads = max(1, int(inter_threads))
+        so.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         so.add_session_config_entry("session.intra_op.allow_spinning", "0")
         self.sess = ort.InferenceSession(str(self.onnx_path), sess_options=so, providers=["CPUExecutionProvider"])

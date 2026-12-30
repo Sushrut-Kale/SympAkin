@@ -557,6 +557,7 @@ async def voice_transcribe(
         language = str(form.get("language") or "en").strip()
         request_id = str(form.get("request_id") or "").strip() or None
         use_prompt = str(form.get("use_medical_prompt") or "true").lower() != "false"
+        allow_experimental = str(form.get("allow_experimental") or "false").lower() == "true"
         up = form.get("audio_file")
         if up is None or not hasattr(up, "read"):
             raise ValidationInputError("audio_file upload part is required.")
@@ -577,6 +578,7 @@ async def voice_transcribe(
         up_ct = parsed.content_type
         language = parsed.language
         use_prompt = parsed.use_medical_prompt
+        allow_experimental = parsed.allow_experimental
         request_id = parsed.request_id
 
     if not session_id:
@@ -589,6 +591,7 @@ async def voice_transcribe(
         content_type=up_ct,
         language=language,
         use_medical_prompt=use_prompt,
+        allow_experimental=allow_experimental,
         request_id=request_id,
     )
 
@@ -623,7 +626,7 @@ def voice_cancel(
 
 
 @router.get("/api/v1/language/capabilities")
-def language_capabilities():
+def language_capabilities(svc: AssessmentService = Depends(get_service)):
     from pathlib import Path
     import json
 
@@ -647,14 +650,17 @@ def language_capabilities():
     if asr_ev_p.is_file():
         am = json.loads(asr_ev_p.read_text(encoding="utf-8"))
         asr_qual = am.get("qualification_by_language", {})
+    live_voice = svc.get_voice_status()
     return {
-        "schema_version": "2.0.0-v8.0",
+        "schema_version": "2.1.0-v8.1",
         "offline_only": True,
         "supported_input_modes": ["AUTO", "ENGLISH", "HINDI", "MARATHI"],
         "supported_response_languages": ["en", "hi", "mr"],
         "supported_scripts": ["Latn", "Deva", "Mixed"],
         "code_switching_supported": ["hi-en", "mr-en", "hi-Latn", "mr-Latn"],
         "asr_qualification_by_language": asr_qual,
+        "live_asr_identity": live_voice.get("asr_identity") or {"selected_model_id": live_voice.get("asr_model"), "worker_ready": bool(live_voice.get("asr_ready"))},
+        "experimental_indic_voice_default_enabled": False,
         "question_display_policy": "BILINGUAL_EN_FALLBACK_FOR_UNREVIEWED_MT",
         "voices_by_language": {
             "en": [{"voice_id": "am_michael", "engine": "kokoro", "license": "Apache-2.0"}, {"voice_id": "bm_george", "engine": "kokoro", "license": "Apache-2.0"}, {"voice_id": "af_heart", "engine": "kokoro", "license": "Apache-2.0"}],

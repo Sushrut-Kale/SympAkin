@@ -42,6 +42,7 @@ class VoiceWorkerClient:
         self._client: httpx.Client | None = None
         self._lock = threading.RLock()
         self.restart_count = 0
+        self._restart_timestamps: list[float] = []
 
         if auto_spawn and self.base_url is None:
             self.start_worker()
@@ -106,11 +107,16 @@ class VoiceWorkerClient:
             raise VoiceWorkerUnavailableError("Voice worker startup timed out.")
 
     def ensure_running(self) -> None:
-        """Recover transparently if a spawned worker process crashed cleanly."""
+        """Recover transparently if a spawned worker process crashed cleanly, with bounded restart cooldown."""
         with self._lock:
             if self.base_url and self._proc is None:
                 return
             if self._proc is not None and self._proc.poll() is not None:
+                now = time.monotonic()
+                self._restart_timestamps = [t for t in self._restart_timestamps if now - t < 120.0]
+                if len(self._restart_timestamps) >= 3:
+                    raise VoiceWorkerUnavailableError("Voice worker restart rate limit exceeded (3 restarts in 120s); typed fallback active.")
+                self._restart_timestamps.append(now)
                 self.restart_count += 1
                 self.start_worker()
 
@@ -173,6 +179,7 @@ class VoiceWorkerClient:
         content_type: str = "audio/wav",
         language: str = "en",
         use_medical_prompt: bool = True,
+        allow_experimental: bool = False,
         request_id: str | None = None,
     ) -> dict[str, Any]:
         self.ensure_running()
@@ -186,12 +193,16 @@ class VoiceWorkerClient:
                     "content_type": content_type,
                     "language": language,
                     "use_medical_prompt": use_medical_prompt,
+                    "allow_experimental": allow_experimental,
                     "request_id": request_id,
                 },
                 timeout=self.settings.asr_timeout_seconds,
             )
             return self._unwrap_response(r)
-        except (httpx.TimeoutException, httpx.ConnectError) as exc:
+        except httpx.TimeoutException as exc:
+            self.cancel(request_id)
+            raise VoiceWorkerUnavailableError(f"ASR request timed out: {type(exc).__name__}") from exc
+        except httpx.ConnectError as exc:
             raise VoiceWorkerUnavailableError(f"ASR request failed: {type(exc).__name__}") from exc
 
     def synthesize(
@@ -218,7 +229,10 @@ class VoiceWorkerClient:
                 timeout=self.settings.tts_timeout_seconds,
             )
             return self._unwrap_response(r)
-        except (httpx.TimeoutException, httpx.ConnectError) as exc:
+        except httpx.TimeoutException as exc:
+            self.cancel(request_id)
+            raise VoiceWorkerUnavailableError(f"TTS request timed out: {type(exc).__name__}") from exc
+        except httpx.ConnectError as exc:
             raise VoiceWorkerUnavailableError(f"TTS request failed: {type(exc).__name__}") from exc
 
     def cancel(self, request_id: str | None = None) -> dict[str, Any]:

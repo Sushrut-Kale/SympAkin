@@ -4,6 +4,7 @@ import { LocalMicrophoneRecorder, RecordedWavResult } from "@/features/voice/aud
 import { analyzeTranscriptQuantities, hasAmbiguousQuantityRisk } from "@/features/voice/numericalSafety";
 import { getApiErrorGuidance, sympakinApi } from "@/services/api/client";
 import { useDoctorAnimationStore } from "@/stores/doctorAnimationStore";
+import { useLanguageStore } from "@/stores/languageStore";
 import { useVoiceStore } from "@/stores/voiceStore";
 
 interface VoiceControlsPanelProps {
@@ -28,6 +29,9 @@ export const VoiceControlsPanel: React.FC<VoiceControlsPanelProps> = ({
   const recordingState = useVoiceStore((s) => s.recordingState);
   const recordingSeconds = useVoiceStore((s) => s.recordingSeconds);
   const waveformBins = useVoiceStore((s) => s.waveformBins);
+  const experimentalIndicVoice = useVoiceStore((s) => s.experimentalIndicVoice);
+  const interfaceLanguage = useLanguageStore((s) => s.interfaceLanguage);
+  const isIndicRestricted = (interfaceLanguage === "hi" || interfaceLanguage === "mr") && !experimentalIndicVoice;
   const transcriptionPreview = useVoiceStore((s) => s.transcriptionPreview);
   const lowConfidence = useVoiceStore((s) => s.lowConfidence);
   const transcriptionUncertainty = useVoiceStore((s) => s.transcriptionUncertainty);
@@ -207,23 +211,32 @@ export const VoiceControlsPanel: React.FC<VoiceControlsPanelProps> = ({
             </div>
           </div>
         ) : (
-          <button
-            type="button"
-            data-testid="voice-mic-btn"
-            disabled={disabled || recordingState === "PROCESSING_ASR" || recordingState === "REQUESTING_PERMISSION"}
-            onClick={handleStartRecording}
-            aria-label="Record symptoms using local offline microphone"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#398DC5] bg-[#E1EFF8] px-3 py-1.5 text-xs font-semibold text-[#183247] hover:bg-[#CFE6F5] disabled:opacity-50"
-          >
-            {microphonePermission === "DENIED" ? <MicOff className="h-3.5 w-3.5 text-[#B42318]" /> : <Mic className="h-3.5 w-3.5 text-[#398DC5]" />}
-            <span>
-              {recordingState === "REQUESTING_PERMISSION"
-                ? "Requesting Mic..."
-                : recordingState === "PROCESSING_ASR"
-                  ? "Transcribing Locally..."
-                  : "Speak (Local Mic)"}
-            </span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-testid="voice-mic-btn"
+              disabled={disabled || isIndicRestricted || recordingState === "PROCESSING_ASR" || recordingState === "REQUESTING_PERMISSION"}
+              onClick={handleStartRecording}
+              aria-label="Record symptoms using local offline microphone"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#398DC5] bg-[#E1EFF8] px-3 py-1.5 text-xs font-semibold text-[#183247] hover:bg-[#CFE6F5] disabled:opacity-50"
+            >
+              {microphonePermission === "DENIED" ? <MicOff className="h-3.5 w-3.5 text-[#B42318]" /> : <Mic className="h-3.5 w-3.5 text-[#398DC5]" />}
+              <span>
+                {isIndicRestricted
+                  ? `Mic Disabled for ${interfaceLanguage.toUpperCase()} (Experimental)`
+                  : recordingState === "REQUESTING_PERMISSION"
+                    ? "Requesting Mic..."
+                    : recordingState === "PROCESSING_ASR"
+                      ? "Transcribing Locally..."
+                      : "Speak (Local Mic · EN)"}
+              </span>
+            </button>
+            {isIndicRestricted && (
+              <span data-testid="indic-voice-restricted-note" className="text-[11px] text-[#8F5B00]">
+                Hindi/Marathi ASR exceeds 20% WER — reliable typed input is active below.
+              </span>
+            )}
+          </div>
         )}
       </div>
 

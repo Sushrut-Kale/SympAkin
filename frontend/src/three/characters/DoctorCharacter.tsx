@@ -164,6 +164,15 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
       if (obj instanceof THREE.Mesh) {
         obj.castShadow = quality.shadows;
         obj.receiveShadow = quality.shadows;
+        // V8.1 visual polish: eliminate alpha-sorting hairline card-edge spots on forehead hair/brow meshes
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          if (m && (m.transparent || /hair|brow|lash/i.test(`${obj.name} ${m.name || ""}`))) {
+            m.alphaTest = Math.max(m.alphaTest || 0, 0.45);
+            m.depthWrite = true;
+            m.needsUpdate = true;
+          }
+        }
       }
     });
     return root;

@@ -2133,6 +2133,7 @@ class AssessmentService:
         content_type: str = "audio/wav",
         language: str = "en",
         use_medical_prompt: bool = True,
+        allow_experimental: bool = False,
         request_id: str | None = None,
     ) -> dict[str, Any]:
         # Enforce strict session ownership cleanly before processing audio
@@ -2145,6 +2146,7 @@ class AssessmentService:
                 content_type=content_type,
                 language=language,
                 use_medical_prompt=use_medical_prompt,
+                allow_experimental=allow_experimental,
                 request_id=request_id,
             )
         except VoiceWorkerUnavailableError as exc:

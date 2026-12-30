@@ -428,6 +428,9 @@ export const VoiceStatusResponseSchema = z
     text_fallback_ready: z.boolean().default(true),
     asr_model: z.string().nullable().optional(),
     asr_device: z.string().nullable().optional(),
+    asr_identity: z.record(z.string(), z.any()).nullable().optional(),
+    tts_marathi_quantized_q8: z.boolean().optional(),
+    onnx_intra_threads: z.number().optional(),
   })
   .passthrough();
 export type VoiceStatusResponse = z.infer<typeof VoiceStatusResponseSchema>;

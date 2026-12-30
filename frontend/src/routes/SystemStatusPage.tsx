@@ -53,7 +53,9 @@ export const SystemStatusPage: React.FC = () => {
               <div>Registered engines: <strong>{reasonQ.data?.registered_engines_count ?? "—"}</strong></div>
               <div>Offline only: <strong>{String(reasonQ.data?.offline_only ?? true)}</strong></div>
               <div>NLP license profile: <strong>{String(nlpQ.data?.license_profile ?? "—")}</strong></div>
-              <div>Voice worker: <strong>{voiceQ.data?.status ?? "Checking..."}</strong> (ASR: {voiceQ.data?.asr_model ?? "offline"})</div>
+              <div>Voice worker: <strong>{voiceQ.data?.status ?? "Checking..."}</strong> (ASR: {voiceQ.data?.asr_identity?.selected_model_id ?? voiceQ.data?.asr_model ?? "offline"})</div>
+              <div>ASR precision / qual: <strong>{voiceQ.data?.asr_identity?.precision ?? "—"}</strong> · <strong>{voiceQ.data?.asr_identity?.qualification_status ?? "—"}</strong></div>
+              <div>Marathi Bol TTS Q8: <strong>{String(voiceQ.data?.tts_marathi_quantized_q8 ?? true)}</strong> (threads: {voiceQ.data?.onnx_intra_threads ?? 6})</div>
             </div>
           </div>
         </section>
