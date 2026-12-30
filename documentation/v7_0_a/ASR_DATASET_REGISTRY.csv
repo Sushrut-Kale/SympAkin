@@ -1,0 +1,7 @@
+dataset_name,subset,license,population_type,utterance_count,status
+openslr/librispeech_asr,clean/test,cc-by-4.0,authentic_human_general,50,EVALUATED
+SPRINGLab/IndicTTS-English,train_subset,cc-by-4.0,authentic_human_indian_english,25,EVALUATED
+google/fleurs,en_us/test,cc-by-4.0,authentic_human_general,0,UNAVAILABLE_HF_HTTP_422
+SympAkin Synthetic Medical Clean,en_US-lessac-medium,mit (local piper),synthetic_engineering_clean,209,EVALUATED
+SympAkin Synthetic Medical Noisy 15dB,15dB SNR additive,mit (local piper),synthetic_engineering_noisy,40,EVALUATED
+Authentic Clinical Patient Speech,N/A,N/A,authentic_human_medical,0,UNAVAILABLE_EXTERNAL_BLOCKER

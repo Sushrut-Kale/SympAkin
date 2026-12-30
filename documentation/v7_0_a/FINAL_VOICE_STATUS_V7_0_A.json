@@ -1,0 +1,108 @@
+{
+  "candidate_id": "SYMPAKIN_OFFLINE_VOICE_V7_0_A_DEV",
+  "classification": "V7.0-A OFFLINE VOICE ENGINEERING QUALIFIED FOR ADVANCED DOCTOR SPEECH ANIMATION",
+  "generated_utc": "2026-12-30T14:31:41Z",
+  "selected_asr_model": "openai/whisper-small.en (Safetensors CUDA)",
+  "selected_tts_model": "piper_onnx (en_US-ryan-medium MIT default real-time; kokoro-v1.0 Apache-2.0 selectable)",
+  "selected_vad_model": "silero_vad.onnx (MIT) + webrtcvad fallback",
+  "datasets": {
+    "authentic_general_librispeech": 50,
+    "authentic_indian_english_indictts": 25,
+    "authentic_medical_patient_speech": 0,
+    "synthetic_medical_clean": 209,
+    "synthetic_medical_noisy_15db": 40
+  },
+  "asr_metrics_selected": {
+    "librispeech_wer": 0.0387,
+    "indian_english_wer": 0.086,
+    "medical_clean_wer": 0.0245,
+    "medical_prompted_wer": 0.0202,
+    "medical_noisy_wer": 0.031,
+    "prompted_concept_precision": 1.0,
+    "prompted_concept_recall": 1.0,
+    "prompted_critical_term_error_rate": 0.0,
+    "prompted_negation_preservation": 1.0,
+    "prompted_laterality_preservation": 1.0,
+    "prompted_numeric_preservation": 0.8571,
+    "prompted_duration_preservation": 0.8621,
+    "cuda_prompted_p50_ms": 353.02,
+    "cuda_prompted_p95_ms": 473.75,
+    "cuda_prompted_p99_ms": 522.49,
+    "cuda_prompted_rtf": 0.1312,
+    "cpu_med_p50_ms": 9395.96
+  },
+  "tts_metrics": {
+    "piper_ryan_short_ttfa_ms": 147.02,
+    "piper_ryan_med_ttfa_ms": 254.18,
+    "kokoro_am_michael_short_ttfa_ms": 1169.8,
+    "kokoro_am_michael_med_ttfa_ms": 2077.53
+  },
+  "tests": {
+    "venv_suite": {
+      "tests": 134,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 272.272
+    },
+    "nlp_cuda_suite": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 14.901
+    },
+    "voice_suite": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 107.068
+    },
+    "venv_suite_breakdown": {
+      "backend": 48,
+      "ml": 28,
+      "medical_data_repository": 20,
+      "nlp_rules": 38
+    },
+    "vitest_passed": 27,
+    "vitest_total": 27,
+    "python_total_passed": 148,
+    "playwright_voice_scenarios_passed": 32
+  },
+  "hardware_and_workload": {
+    "gpu_renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)",
+    "high_combined_fps": 60,
+    "balanced_combined_fps": 59.7,
+    "low_combined_fps": 59.3,
+    "combined_stack_rss_mb": 6825.61,
+    "gpu_vram_used_mb": 2217,
+    "sustained_seconds": 310,
+    "sustained_cycles": 58,
+    "workload_asr_p50_ms": 324.77,
+    "workload_asr_p95_ms": 423.51,
+    "workload_tts_p50_ms": 70.9,
+    "workload_tts_p95_ms": 109.76,
+    "workload_rss_max_mb": 7760.27,
+    "workload_pre_csp_fix_console_errors": 184,
+    "e2e_post_csp_fix_console_errors": 0
+  },
+  "offline_child_audit": {
+    "processes_sandboxed": [
+      "backend_fastapi_venv",
+      "nlp_worker_venv_nlp",
+      "voice_worker_venv_voice"
+    ],
+    "nlp_worker_blocked_outbound": [],
+    "voice_worker_blocked_outbound": [],
+    "asr_transcript": "I have had a dry cough since yesterday morning.",
+    "nlp_entities_count": 0,
+    "tts_duration_s": 0.708,
+    "offline_verified": true
+  },
+  "external_clinical_blockers": {
+    "clinician_nlp_reviews": "0/750",
+    "red_flag_rules_requiring_review": 4,
+    "prospective_clinical_evaluations": 0
+  }
+}

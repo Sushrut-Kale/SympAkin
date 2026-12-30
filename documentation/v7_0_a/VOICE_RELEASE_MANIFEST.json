@@ -1,0 +1,88 @@
+{
+  "candidate_id": "SYMPAKIN_OFFLINE_VOICE_V7_0_A_DEV",
+  "classification": "V7.0-A OFFLINE VOICE ENGINEERING QUALIFIED FOR ADVANCED DOCTOR SPEECH ANIMATION",
+  "generated_utc": "2026-12-30T14:31:41Z",
+  "checksums": {
+    "voice/configs/settings.py": {
+      "bytes": 2415,
+      "sha256": "0a7e968513e289374d3812a687ad3d9e6b9273be2f6df246ed67d86f8e99bd0b"
+    },
+    "voice/audio/validation.py": {
+      "bytes": 8406,
+      "sha256": "466795c3c58e63ad96e30ba4581c91e4c1617ff46285850b7ae5458183dc1c29"
+    },
+    "voice/audio/preprocessing.py": {
+      "bytes": 2795,
+      "sha256": "c4203deb0c663eaa43747fc7ba050ff0332627b31d31deb62dc2b3dd558825c5"
+    },
+    "voice/vad/vad_engine.py": {
+      "bytes": 5380,
+      "sha256": "27dba1f0445fd2cdfc1c264da0901b2a4dbd75da61eead0d1803472f1e2fadd3"
+    },
+    "voice/stt/whisper_engine.py": {
+      "bytes": 10757,
+      "sha256": "02c7d1d5157f4ef783ca8d29be2f7f347090bb4f299040b24ded572ee673a575"
+    },
+    "voice/stt/vocabulary.py": {
+      "bytes": 4831,
+      "sha256": "dff8ef99bb0f5d9ed264d80fa241dd9fc483d137aba657acd5eb73967c98d1be"
+    },
+    "voice/tts/tts_engine.py": {
+      "bytes": 9584,
+      "sha256": "9b8d7551566ee6cca09d9dcd553c2ed5fa26ad78a5f594c87b4a33132b132210"
+    },
+    "voice/tts/pronunciation.py": {
+      "bytes": 1617,
+      "sha256": "5e6969d73bf4457c89ad5cdc987df3faccd78cd688e67273b2fa5522770c40f5"
+    },
+    "voice/workers/voice_worker_server.py": {
+      "bytes": 20033,
+      "sha256": "de8a06c7adfcc11fbc2ffd76a3a7aaa6b41636cbe8d8e31942e87e7c0a320650"
+    },
+    "voice/workers/voice_worker_client.py": {
+      "bytes": 9865,
+      "sha256": "2c86688571a31f73e527606878a8af2861f40bdb769f6390595e74bef5fdfc3e"
+    },
+    "backend/app/schemas/voice.py": {
+      "bytes": 2457,
+      "sha256": "8403d3c7cb897d46fa521c35c6c443a34d21452989709478cb1cfca7f1aca091"
+    },
+    "backend/app/api/v1/routes.py": {
+      "bytes": 20291,
+      "sha256": "178ed17816609b7b248ae000760333f07b52ab723102e6fce8e37b182e4f7ad0"
+    },
+    "backend/app/services/assessment_service.py": {
+      "bytes": 109702,
+      "sha256": "6e4f732b113d2d3b3efd5fc5a7a27b4d1907715b697a643ec66ba68e900e72c8"
+    },
+    "frontend/index.html": {
+      "bytes": 735,
+      "sha256": "317e9ec7f62f0cefcd0dee1423196f484f52a75011643055f0b15faf4aa18eb5"
+    },
+    "frontend/src/features/voice/audioCapture.ts": {
+      "bytes": 6666,
+      "sha256": "6261a59824e200b794bdebae8deab8a1ae87d7573b16e4ab885a88d1f4c832fc"
+    },
+    "frontend/src/features/voice/VoiceControlsPanel.tsx": {
+      "bytes": 14302,
+      "sha256": "8145aaf04f8670f8431f181ae26e6527aa5c32c906bbb1df9e9260f32fc86720"
+    },
+    "frontend/src/features/voice/VoicePlaybackBar.tsx": {
+      "bytes": 12108,
+      "sha256": "02c640ef5e61870c1628ebeaa6cf16b5dec6f7e8dda480c0e9f0e1e47d1905ea"
+    },
+    "frontend/src/stores/voiceStore.ts": {
+      "bytes": 7380,
+      "sha256": "0d012fd1c2dd4cecbced6f1bb8a74084aaf3cfcdda40dab78c64b47641975d8c"
+    },
+    "frontend/public/assets/characters/doctor/models/doctor_primary.glb": {
+      "bytes": 8289228,
+      "sha256": "79455b277001c938745ef71a0201bdcda3de3ece344e789f89aab633e99295fc"
+    }
+  },
+  "artifacts_totals": {
+    "models_mb": 5279.42,
+    "eval_mb": 44.43,
+    "total_mb": 5355.04
+  }
+}

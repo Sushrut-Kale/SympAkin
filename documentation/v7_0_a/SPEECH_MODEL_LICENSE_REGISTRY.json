@@ -1,0 +1,201 @@
+{
+  "generated_utc": "2026-12-30T14:31:41Z",
+  "models": [
+    {
+      "role": "ASR",
+      "name": "whisper-tiny.en",
+      "source": "openai/whisper-tiny.en",
+      "revision": "87c7102498dcde7456f24cfd30239ca606ed9063",
+      "license": "apache-2.0",
+      "redistribution": "Permitted under upstream open license with attribution",
+      "weight_files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/model.safetensors",
+          "bytes": 151060136,
+          "sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad"
+        }
+      ],
+      "total_bytes": 155019178,
+      "safe_serialization": true
+    },
+    {
+      "role": "ASR",
+      "name": "whisper-base.en",
+      "source": "openai/whisper-base.en",
+      "revision": "911407f4214e0e1d82085af863093ec0b66f9cd6",
+      "license": "apache-2.0",
+      "redistribution": "Permitted under upstream open license with attribution",
+      "weight_files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/model.safetensors",
+          "bytes": 290401888,
+          "sha256": "d4dd5542fd6a1d35639e21384238f3bfe6c557c849d392b5905d33ee29e71db5"
+        }
+      ],
+      "total_bytes": 294360825,
+      "safe_serialization": true
+    },
+    {
+      "role": "ASR",
+      "name": "whisper-small.en",
+      "source": "openai/whisper-small.en",
+      "revision": "e8727524f962ee844a7319d92be39ac1bd25655a",
+      "license": "apache-2.0",
+      "redistribution": "Permitted under upstream open license with attribution",
+      "weight_files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/model.safetensors",
+          "bytes": 966992008,
+          "sha256": "6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066"
+        }
+      ],
+      "total_bytes": 970951342,
+      "safe_serialization": true
+    },
+    {
+      "role": "ASR",
+      "name": "distil-small.en",
+      "source": "distil-whisper/distil-small.en",
+      "revision": "9e4a67ca4569c30be43a3fe7fba1621e504f0093",
+      "license": "mit",
+      "redistribution": "Permitted under upstream open license with attribution",
+      "weight_files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/model.fp32.safetensors",
+          "bytes": 664561848,
+          "sha256": "73ace7d54a06f532ddb8a865488a061eea97093e7931d26c5e2dd90daeeaaf1b"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/model.safetensors",
+          "bytes": 332297344,
+          "sha256": "b1312c5e27c750ea877235ae51b47b9b42d1298d17d387bec4b58a00fe644f50"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model.onnx",
+          "bytes": 312110390,
+          "sha256": "e66463191601bbd1cad460433dfba364b6a329a6370b6f92aabdcea21fdb2729"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_merged.onnx",
+          "bytes": 312283332,
+          "sha256": "b0dbb4be7ad95608c78e95e40aeeaa295318eeecfe2ba2ee62173016f083fa18"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_merged_quantized.onnx",
+          "bytes": 79750697,
+          "sha256": "c9b2f6ad89dfded7c52f2744accb15a413c425ba339ca560fd88d1c6187d6b43"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_quantized.onnx",
+          "bytes": 79483034,
+          "sha256": "c975f0f8d12abc14584d385dd66f0fd47b9aa37dcde2c72e73596b2c9e8563d3"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_with_past_model.onnx",
+          "bytes": 293196105,
+          "sha256": "d29285fd429c1d6c4bde447048190a0dc9f87f8023aa3b128b08b1dea5751181"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_with_past_model_quantized.onnx",
+          "bytes": 74706640,
+          "sha256": "f3ff77a9ab54987d2cef3a951142489c3a1125f2876e940c62bcc97ce0127d5e"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/encoder_model.onnx",
+          "bytes": 352839390,
+          "sha256": "a4965e975c7a3fdd353d00228fba9a1a02ffc4aebc279219b2b27b11b360ce9f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/encoder_model_quantized.onnx",
+          "bytes": 92324820,
+          "sha256": "3b5945b90be2ae313f688f5f8b2ccc28626961a423adcc1dabc0c3c5dcdaac99"
+        }
+      ],
+      "total_bytes": 2598557058,
+      "safe_serialization": true
+    },
+    {
+      "role": "ASR",
+      "name": "whisper-small",
+      "source": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "license": "apache-2.0",
+      "redistribution": "Permitted under upstream open license with attribution",
+      "weight_files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/model.safetensors",
+          "bytes": 966995080,
+          "sha256": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b"
+        }
+      ],
+      "total_bytes": 971393671,
+      "safe_serialization": true
+    },
+    {
+      "role": "TTS",
+      "name": "kokoro_v1_0",
+      "source": "thewh1teagle/kokoro-onnx (hexgrad/Kokoro-82M weights)",
+      "revision": "model-files-v1.1",
+      "license": "apache-2.0",
+      "redistribution": "Permitted under upstream open license with attribution",
+      "weight_files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/kokoro_v1_0/kokoro-v1.0.onnx",
+          "bytes": 325505369,
+          "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/kokoro_v1_0/voices-v1.0.bin",
+          "bytes": 28214398,
+          "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+        }
+      ],
+      "total_bytes": 353719767,
+      "safe_serialization": true
+    },
+    {
+      "role": "TTS",
+      "name": "piper_voices",
+      "source": "rhasspy/piper-voices",
+      "revision": "6992629d6fdfcf57cbf19cae34e747a532a390f6",
+      "license": "mit",
+      "redistribution": "Permitted under upstream open license with attribution",
+      "weight_files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_GB-alan-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "149984ff0aedb53d9d5a0051f5ce5d0532bca5237d7a8f16ec624d4d98904dd1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_US-lessac-medium.onnx",
+          "bytes": 63201294,
+          "sha256": "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_US-ryan-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "33b53106e049f68a51f014e4fa10bf5a04e0f7d6668692dc05228cc4554c1d71"
+        }
+      ],
+      "total_bytes": 189662780,
+      "safe_serialization": true
+    },
+    {
+      "role": "VAD",
+      "name": "silero_vad",
+      "source": "silero-vad==6.3",
+      "revision": "silero-vad==6.3",
+      "license": "mit",
+      "redistribution": "Permitted under upstream open license with attribution",
+      "weight_files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/vad/silero_vad.onnx",
+          "bytes": 2204103,
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+        }
+      ],
+      "total_bytes": 2204103,
+      "safe_serialization": true
+    }
+  ]
+}

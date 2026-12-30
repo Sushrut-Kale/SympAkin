@@ -1,152 +1,155 @@
 {
+  "generated_utc": "2026-12-30T14:31:41Z",
   "scanned_files": [
-    "index-BhObc3rs.js",
-    "index-BoHByImF.css",
+    "index-Bbx8j0Iq.js",
+    "index-CsneU0dI.css",
     "query-state-4kVsNtOp.js",
     "react-vendor-CnpSCq52.js",
     "rolldown-runtime-BLXQ4ufn.js",
     "three-vendor-D7vkBRQY.js"
   ],
-  "unexpected_urls": [
+  "all_literal_url_matches_count": 35,
+  "unexpected_runtime_api_endpoints": [],
+  "benign_xml_doc_matches": [
     [
-      "index-BhObc3rs.js",
-      "http://www.w3.org/"
+      "index-Bbx8j0Iq.js",
+      "http://www.w3.org/2000/svg"
     ],
     [
-      "index-BoHByImF.css",
-      "https://tailwindc"
-    ],
-    [
-      "query-state-4kVsNtOp.js",
-      "http://[${e}]`"
-    ],
-    [
-      "query-state-4kVsNtOp.js",
-      "https://j"
+      "index-CsneU0dI.css",
+      "https://tailwindcss.com"
     ],
     [
       "query-state-4kVsNtOp.js",
-      "http://j"
+      "http://[${e}]"
     ],
     [
       "query-state-4kVsNtOp.js",
-      "http://j"
+      "https://json-schema.org/draft/2020-12/schema"
+    ],
+    [
+      "query-state-4kVsNtOp.js",
+      "http://json-schema.org/draft-07/schema#"
+    ],
+    [
+      "query-state-4kVsNtOp.js",
+      "http://json-schema.org/draft-04/schema#"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "https://react.dev/error"
+      "https://react.dev/errors/"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "https://react.dev/error"
+      "https://react.dev/errors/"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/"
+      "http://www.w3.org/2000/svg"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1998/Math/MathML`,i"
+      "http://www.w3.org/1998/Math/MathML"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/"
+      "http://www.w3.org/2000/svg"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1998/Math/MathML`,i"
+      "http://www.w3.org/1998/Math/MathML"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/"
+      "http://www.w3.org/2000/svg"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1999/"
+      "http://www.w3.org/1999/xlink"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1999/"
+      "http://www.w3.org/1999/xlink"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1999/"
+      "http://www.w3.org/1999/xlink"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1999/"
+      "http://www.w3.org/1999/xlink"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1999/"
+      "http://www.w3.org/1999/xlink"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1999/"
+      "http://www.w3.org/1999/xlink"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1999/"
+      "http://www.w3.org/1999/xlink"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/XML/1998/name"
+      "http://www.w3.org/XML/1998/namespace"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/XML/1998/name"
+      "http://www.w3.org/XML/1998/namespace"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/XML/1998/name"
+      "http://www.w3.org/XML/1998/namespace"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/"
+      "http://www.w3.org/2000/svg"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/1998/Math/MathML`:return "
+      "http://www.w3.org/1998/Math/MathML"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://www.w3.org/"
+      "http://www.w3.org/2000/svg"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://localho"
+      "http://localhost"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "http://localho"
+      "http://localhost"
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "https://reactrouter.com/en/main/router"
+      "https://reactrouter.com/en/main/routers/picking-a-router."
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "https://reactrouter.com/en/main/router"
+      "https://reactrouter.com/en/main/routers/picking-a-router."
     ],
     [
       "react-vendor-CnpSCq52.js",
-      "https://github.com/react-"
+      "https://github.com/react-spring/react-use-measure/#resize-observer-polyfills"
     ],
     [
       "three-vendor-D7vkBRQY.js",
-      "http://www.w3.org/1999/"
+      "http://www.w3.org/1999/xhtml"
     ],
     [
       "three-vendor-D7vkBRQY.js",
-      "https://react.dev/error"
+      "https://react.dev/errors/"
     ],
     [
       "three-vendor-D7vkBRQY.js",
-      "https://doc"
+      "https://docs.pmnd.rs/react-three-fiber/api/objects#using-3rd-party-objects-declaratively"
     ],
     [
       "three-vendor-D7vkBRQY.js",
-      "https://www.g"
+      "https://www.gstatic.com/draco/versioned/decoders/1.5.5/"
     ]
   ]
 }

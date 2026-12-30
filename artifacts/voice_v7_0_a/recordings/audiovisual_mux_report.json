@@ -1,17 +1,17 @@
 {
   "ok": true,
   "file": "S:\\SympAkin\\artifacts\\voice_v7_0_a\\recordings\\v7_0_a_voice_consultation.mp4",
-  "bytes": 4579015,
+  "bytes": 4472188,
   "streams": [
     {
       "type": "video",
       "codec": "h264",
-      "dur_s": 62.52
+      "dur_s": 62.12
     },
     {
       "type": "audio",
       "codec": "aac",
-      "dur_s": 62.55
+      "dur_s": 62.12
     }
   ],
   "spoken_tracks_muxed": 3,

@@ -1,0 +1,43 @@
+{
+  "doctor_states": [
+    "BOOTING",
+    "IDLE",
+    "GREETING",
+    "LISTENING",
+    "NOTE_TAKING",
+    "PROCESSING",
+    "ASKING",
+    "CLARIFYING",
+    "AWAITING_CONFIRMATION",
+    "EXPLAINING",
+    "SPEAKING",
+    "SAFETY_ALERT",
+    "PAUSED",
+    "COMPLETED",
+    "ERROR"
+  ],
+  "tts_playback_states": [
+    "IDLE",
+    "SYNTHESIZING",
+    "PLAYING",
+    "PAUSED",
+    "INTERRUPTED",
+    "ERROR"
+  ],
+  "recording_states": [
+    "IDLE",
+    "REQUESTING_PERMISSION",
+    "RECORDING",
+    "PROCESSING_ASR",
+    "REVIEW_TRANSCRIPT",
+    "ERROR"
+  ],
+  "voice_to_doctor_mappings": {
+    "microphone_active": "LISTENING",
+    "asr_processing": "AWAITING_CONFIRMATION (attentive waiting)",
+    "transcript_submitted": "NOTE_TAKING -> PROCESSING",
+    "tts_audio_playing": "SPEAKING (preliminary envelope_50ms jaw modulation)",
+    "tts_stopped_or_ended": "Restores IDLE unless SAFETY_ALERT / PAUSED / COMPLETED active",
+    "safety_escalation": "Immediate SAFETY_ALERT (preempts TTS & blocks auto-speak)"
+  }
+}

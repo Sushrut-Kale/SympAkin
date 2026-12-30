@@ -1,81 +1,74 @@
 {
   "spoken_audio_events": [
     {
-      "offset_ms": 1088,
-      "utterance_id": "utt_4849f08f09dd",
+      "offset_ms": 1647,
+      "utterance_id": "utt_4406c4f7e956",
       "text": "Hello. I am the SympAkin research symptom assessment assistant. Please describe the symptoms you are currently experiencing in your own words.",
-      "duration_seconds": 6.996,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_4849f08f09dd.wav"
+      "duration_seconds": 6.973,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_4406c4f7e956.wav"
     },
     {
-      "offset_ms": 2980,
-      "utterance_id": "utt_e59f505d6736",
-      "text": "Hello. I am the SympAkin research symptom assessment assistant. Please describe the symptoms you are currently experiencing in your own words.",
-      "duration_seconds": 6.891,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_e59f505d6736.wav"
-    },
-    {
-      "offset_ms": 13217,
-      "utterance_id": "utt_c06b99008098",
+      "offset_ms": 13322,
+      "utterance_id": "utt_b7fde6ff71f6",
       "text": "I understood that:. You have fever. Is this correct? Note: 'dry cough' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
-      "duration_seconds": 11.64,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_c06b99008098.wav"
+      "duration_seconds": 11.802,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_b7fde6ff71f6.wav"
     },
     {
-      "offset_ms": 13687,
-      "utterance_id": "utt_7f20ef8aee0d",
+      "offset_ms": 13715,
+      "utterance_id": "utt_5f69f6761916",
       "text": "I understood that:. You have fever. Is this correct? Note: 'dry cough' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
-      "duration_seconds": 11.686,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_7f20ef8aee0d.wav"
+      "duration_seconds": 11.593,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_5f69f6761916.wav"
     },
     {
-      "offset_ms": 14662,
-      "utterance_id": "utt_6cffaa1a842e",
+      "offset_ms": 14660,
+      "utterance_id": "utt_cdfb3b19a497",
       "text": "I understood that:. You have fever. Is this correct? Note: 'dry cough' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
-      "duration_seconds": 10.885,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_6cffaa1a842e.wav"
+      "duration_seconds": 10.897,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_cdfb3b19a497.wav"
     },
     {
-      "offset_ms": 17588,
-      "utterance_id": "utt_f44ee53f311e",
+      "offset_ms": 17884,
+      "utterance_id": "utt_bafa5c2a856e",
       "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
-      "duration_seconds": 10.47,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_f44ee53f311e.wav"
+      "duration_seconds": 10.679,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_bafa5c2a856e.wav"
     },
     {
-      "offset_ms": 18776,
-      "utterance_id": "utt_76bbc2c9dcf7",
-      "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
-      "duration_seconds": 10.725,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_76bbc2c9dcf7.wav"
-    },
-    {
-      "offset_ms": 19463,
-      "utterance_id": "utt_777ff98055b9",
-      "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
-      "duration_seconds": 10.713,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_777ff98055b9.wav"
-    },
-    {
-      "offset_ms": 19996,
-      "utterance_id": "utt_de723c35c4ec",
-      "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
-      "duration_seconds": 10.772,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_de723c35c4ec.wav"
-    },
-    {
-      "offset_ms": 20263,
-      "utterance_id": "utt_8d940e891167",
-      "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
-      "duration_seconds": 10.725,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_8d940e891167.wav"
-    },
-    {
-      "offset_ms": 20782,
-      "utterance_id": "utt_9a051a65f113",
+      "offset_ms": 18853,
+      "utterance_id": "utt_8cc3e351df30",
       "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
       "duration_seconds": 10.667,
-      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_9a051a65f113.wav"
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_8cc3e351df30.wav"
+    },
+    {
+      "offset_ms": 19783,
+      "utterance_id": "utt_a42ccc328184",
+      "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
+      "duration_seconds": 10.679,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_a42ccc328184.wav"
+    },
+    {
+      "offset_ms": 20268,
+      "utterance_id": "utt_cebe42a8e8bd",
+      "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
+      "duration_seconds": 10.713,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_cebe42a8e8bd.wav"
+    },
+    {
+      "offset_ms": 20695,
+      "utterance_id": "utt_cd4f1c1fab58",
+      "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
+      "duration_seconds": 10.586,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_cd4f1c1fab58.wav"
+    },
+    {
+      "offset_ms": 21194,
+      "utterance_id": "utt_3cd8c43a7ec9",
+      "text": "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
+      "duration_seconds": 10.864,
+      "wav_file": "S:/SympAkin/artifacts/voice_v7_0_a/recordings/live_utt_3cd8c43a7ec9.wav"
     }
   ]
 }

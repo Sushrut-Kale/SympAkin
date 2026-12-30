@@ -1,0 +1,106 @@
+{
+  "generated_utc": "2026-12-30T14:31:41Z",
+  "screenshots_count": 14,
+  "screenshots": [
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/01_mic_inactive.png",
+      "bytes": 244182,
+      "sha256": "f6007af9660a8bed47fa6a938024abe15871dd80ec140d034b6e5ccac24204b9"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/02_recording_active.png",
+      "bytes": 246687,
+      "sha256": "74cae7057f86711e57d10d1de7e4e2e70cfdccbc8ba687fdf9a06ed56785ad12"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/03_audio_waveform.png",
+      "bytes": 246701,
+      "sha256": "c1c9161ee794446811d3ad14edfde944ad4729beabfd89571b35b900055e9934"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/04_transcription_processing.png",
+      "bytes": 239260,
+      "sha256": "55d988220ae877e50b17b9553f911be93f360b5b37171a5b17af5a46d1901372"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/05_transcription_review.png",
+      "bytes": 244396,
+      "sha256": "32235bafd7b60ae5bd0fdf50fd954661c5feaed53ab786c4dd7662e7eece5dd4"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/06_edited_transcription.png",
+      "bytes": 249630,
+      "sha256": "e4e99a7c1af1fbfebb4c038b82b840b3cafda18511267ef6fe40206d13906db1"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/07_pending_medical_observations.png",
+      "bytes": 268596,
+      "sha256": "31a6a708aa5467ce9a9369bec31c9c51f533a97760554665954b2b0bfb579948"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/08_doctor_speaking.png",
+      "bytes": 269371,
+      "sha256": "94e293117fac9ef1bd417e579debb5787cf3da849ca71fc3920ac1e54bd4c4ce"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/09_playback_controls.png",
+      "bytes": 269369,
+      "sha256": "d74a19c9e31e9923ed1fa6cc438fa78a65678c163315df232fcc99a89089dfa5"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/10_voice_error_recovery.png",
+      "bytes": 250224,
+      "sha256": "e4fd4e03068b422f3cd37e3e88545739499129fce5cf86a2fb6e610cef8cb43e"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/11_mobile_voice_interface.png",
+      "bytes": 95761,
+      "sha256": "96ff9ac48305971950b66dddc29135abdacbe9322c2c2dc543166e74ec1814e3"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/12_safety_interruption.png",
+      "bytes": 252137,
+      "sha256": "dd41acde9748c595595c77a50b485290935763abca6e376dfac406351a82283c"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/13_mixed_voice_anatomy_consultation.png",
+      "bytes": 259757,
+      "sha256": "bd5f901ce820d6259a394b8734b5f3a1e5aca7e83330294659512ed2319464dc"
+    },
+    {
+      "file": "artifacts/voice_v7_0_a/screenshots/14_final_research_summary.png",
+      "bytes": 153161,
+      "sha256": "1b3e759b63ba26cc014e1d1ad127f37a86d7937dd534ae8c88fb63ed3303210f"
+    }
+  ],
+  "screen_recording_webm": {
+    "file": "artifacts/voice_v7_0_a/recordings/v7_0_a_screen_only.webm",
+    "bytes": 15393325,
+    "sha256": "d763706754f316a10b9586185181dbb6e6c5e5e0c13f154ca2d0a57096590bcc"
+  },
+  "muxed_audiovisual_mp4": {
+    "ok": true,
+    "file": "S:\\SympAkin\\artifacts\\voice_v7_0_a\\recordings\\v7_0_a_voice_consultation.mp4",
+    "bytes": 4472188,
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "dur_s": 62.12
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "dur_s": 62.12
+      }
+    ],
+    "spoken_tracks_muxed": 3,
+    "unique_spoken_texts": [
+      "Hello. I am the SympAkin research symptom assessment assistant. Please describe the symptoms you are currently experiencing in your own words.",
+      "I understood that:. You have fever. Is this correct? Note: 'dry cough' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis).",
+      "When you said 'that', were you referring to dry cough or fever? Note: 'symptom' was recognized and recorded as an unsupported observation outside the 49-condition Bayesian research model (not converted into a diagnosis)."
+    ],
+    "sha256": "f62859b9b6ad3ef22fbd88dc86cb7565606aec3db5adf9ee9d6183d5a68f5395"
+  },
+  "spoken_audio_events_count": 10
+}

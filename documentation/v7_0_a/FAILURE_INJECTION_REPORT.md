@@ -1,0 +1,2 @@
+# Failure Injection Verification Report
+- Verified in `test_voice_pipeline.py`, `test_worker_and_failure_injection.py`, `test_v7_0_a_voice_api.py`, and Playwright: empty/oversized/corrupted WAV (422), unauthorized worker token (401), wrong session token (403), missing worker / HTTP 503 voice outage, mic permission denied (`NotAllowedError`), worker `SIGKILL` crash auto-recovery (`restart_count=1`), and cooperative cancellation.

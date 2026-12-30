@@ -1,0 +1,85 @@
+dataset,case_id,category,reference,hypothesis,latency_ms
+clean_no_prompt,MED_011,critical_confusion,The rash is present on my upper back.,The rash is present on my lover pack.,332.39
+clean_no_prompt,MED_018,critical_confusion,The cough has lasted ten days now.,The cough has lasted 10 days now.,306.78
+clean_no_prompt,MED_021,critical_confusion,I took ibuprofen 400 milligrams this morning.,I took ibuprofen 400mg this morning.,390.64
+clean_no_prompt,MED_025,symptom_description,I have palpitations and a racing heart rate.,I have palpitations at a racing heart rate.,381.2
+clean_no_prompt,MED_036,symptom_description,I feel lightheaded whenever I stand up quickly.,I feel light at it whenever I stand up quickly.,363.92
+clean_no_prompt,MED_055,negation,"There is no nausea, vomiting, or diarrhea.","There is no Nausea, vomiting or diarrhea.",321.58
+clean_no_prompt,MED_058,negation,I do not smoke and never used tobacco.,I do not smoke and never use tobacco.,250.02
+clean_no_prompt,MED_074,uncertainty,I cannot tell if the pain started two or three days ago.,I cannot tell if the pain started 2 or 3 days ago.,317.89
+clean_no_prompt,MED_079,uncertainty,"I think my cough might be dryer than yesterday, hard to tell.","I think my cough might be drier than yesterday, hard to tell.",343.05
+clean_no_prompt,MED_085,uncertainty,"Maybe both shoulders ache, or just the right one.","Maybe both shoulders ache, were just the right one.",354.43
+clean_no_prompt,MED_089,anatomy_laterality,Dull ache across the right upper quadrant of my abdomen.,dullache across the right upper quadrant of my abdomen.,422.45
+clean_no_prompt,MED_101,anatomy_laterality,Redness around my right ankle joint.,redness around my right angle joint.,354.47
+clean_no_prompt,MED_103,anatomy_laterality,Soreness centered in the epigastric region.,Sorna is centered in the epigastric region.,360.18
+clean_no_prompt,MED_108,durations,It started abruptly two hours ago.,It started appropriately two hours ago.,284.52
+clean_no_prompt,MED_111,durations,This knee stiffness has lasted three weeks now.,This knee stiffness has lasted 3 weeks now.,295.05
+clean_no_prompt,MED_116,durations,I had a similar sore throat six months ago.,I had a similar sore throat 6 months ago.,240.19
+clean_no_prompt,MED_120,durations,Since yesterday evening around 9 PM my stomach has hurt.,since yesterday evening around 9 p.m. My stomach has hurt.,422.22
+clean_no_prompt,MED_123,numerical_values,"On a pain scale from zero to ten, it is a 7.","On a pain scale from 0 to 10, it is a 7.",374.72
+clean_no_prompt,MED_130,numerical_values,I drank only 2 glasses of water since morning.,I drank only two glasses of water since morning.,317.01
+clean_no_prompt,MED_131,numerical_values,I took 650 milligrams of acetaminophen at noon.,I took 650 mg of acetaminophen at noon.,384.79
+clean_no_prompt,MED_132,numerical_values,My pulse oximeter read 97 percent on room air.,My pulse oximeter read 97% on room air.,351.06
+clean_no_prompt,MED_133,numerical_values,I slept 4 hours last night because of the cough.,I slept four hours last night because of the cough.,301.74
+clean_no_prompt,MED_134,numerical_values,The severity dropped from 8 down to 3 after resting.,The severity dropped from eight down to three after resting.,353.97
+clean_no_prompt,MED_136,numerical_values,Blood sugar tested at 118 milligrams per deciliter.,Blood sugar tested at 118 mg per deciliter.,315.81
+clean_no_prompt,MED_137,numerical_values,It happened 3 separate times within 24 hours.,It happened three separate times within 24 hours.,316.14
+clean_no_prompt,MED_139,multi_symptom,"I woke up with headache, sore throat, muscle aches, and chills, with no nausea.","I woke up with headache, sore throat, muscle aches and chills with no nausea.",570.23
+clean_no_prompt,MED_145,multi_symptom,I feel burning upper abdominal pain after meals along with mild nausea.,I feel burning upper abdominal pain after meals along with mild Nasala.,391.32
+clean_no_prompt,MED_146,multi_symptom,Sudden right knee swelling and stiffness after running 5 miles on Tuesday.,Sudden right knee swelling and stiffness after running five miles on Tuesday.,403.33
+clean_no_prompt,MED_147,multi_symptom,"Persistent fatigue, headache rated 5, and watery left eye over four days.","persistent fatigue, headache rated 5, and watery left to eye over four days.",487.87
+clean_no_prompt,MED_148,multi_symptom,"Dry cough for 12 days, mild chest tightness, and no fever at home.","Dry cough for 12 days, mild chest tightness and no fever at home.",423.91
+clean_no_prompt,MED_149,multi_symptom,Crushing upper chest pain radiating to my left shoulder with sweating.,Prushing upper chest pain radiating to my left shoulder with sweating.,442.33
+clean_no_prompt,MED_153,correction_and_short_answers,"Wait, let me correct that: I do not have fever anymore.","Wait, let me correct that. I do not have fever anymore.",421.01
+clean_no_prompt,MED_155,correction_and_short_answers,"Correction: my headache started five days ago, not two days ago.","Correction. My headache started five days ago, not two days ago.",411.2
+clean_no_prompt,MED_158,correction_and_short_answers,"Skip that question, I am unsure.",Skip that question. I am unsure.,207.24
+clean_no_prompt,MED_160,correction_and_short_answers,Moderate pain rated 5 out of 10.,Moderate paying rated 5 out of 10.,318.27
+clean_no_prompt,MED_162,correction_and_short_answers,Mostly white colored sputum.,mostly white-colored sputum.,309.92
+clean_no_prompt,MED_168,indian_english_colloquial,I am having severe body pain and mild fever since yesterday night.,I'm having severe body pain and mild fever since yesterday night.,437.41
+clean_no_prompt,MED_169,indian_english_colloquial,Having giddiness and weakness after standing in the sun.,having goodness and weakness after standing in the sun.,295.37
+clean_no_prompt,MED_178,indian_english_colloquial,High grade fever around 103 degrees with shivering and headache.,High-grade fever around 103 degrees with shivering and headache.,391.58
+clean_no_prompt,MED_182,indian_english_colloquial,Severe pain near lower back radiating down the left leg.,Severe pain your lower back radiating down the left leg.,393.68
+clean_no_prompt,MED_186,indian_english_colloquial,It reduces slightly after taking paracetamol 500 milligrams.,It reduces slightly after taking paracetamol 500 mg.,359.85
+clean_no_prompt,MED_189,indian_english_colloquial,"Doctor, my left ear is paining from last two days.","Doctor, my left ear is painting from last two days.",325.92
+clean_no_prompt,MED_206,extra_clinical_checks,My resting heart rate jumped to 112 beats per minute.,my resting heart rate jump to 112 beats per minute.,396.88
+clean_medical_prompt,MED_011,critical_confusion,The rash is present on my upper back.,The rash is present on my lower back.,258.02
+clean_medical_prompt,MED_018,critical_confusion,The cough has lasted ten days now.,The cough has lasted 10 days now.,325.44
+clean_medical_prompt,MED_021,critical_confusion,I took ibuprofen 400 milligrams this morning.,I took ibuprofen 400 mg this morning.,435.5
+clean_medical_prompt,MED_025,symptom_description,I have palpitations and a racing heart rate.,I have palpitations at a racing heart rate.,415.25
+clean_medical_prompt,MED_036,symptom_description,I feel lightheaded whenever I stand up quickly.,I feel light at it whenever I stand up quickly.,289.01
+clean_medical_prompt,MED_058,negation,I do not smoke and never used tobacco.,I do not smoke and never use tobacco.,248.56
+clean_medical_prompt,MED_079,uncertainty,"I think my cough might be dryer than yesterday, hard to tell.","I think my cough might be drier than yesterday, hard to tell.",487.65
+clean_medical_prompt,MED_085,uncertainty,"Maybe both shoulders ache, or just the right one.","Maybe both shoulders ache, were just the right one.",447.52
+clean_medical_prompt,MED_101,anatomy_laterality,Redness around my right ankle joint.,Retinous around my right ankle joint.,325.69
+clean_medical_prompt,MED_103,anatomy_laterality,Soreness centered in the epigastric region.,Sorna is centered in the epigastric region.,408.24
+clean_medical_prompt,MED_108,durations,It started abruptly two hours ago.,It started appropriately two hours ago.,297.42
+clean_medical_prompt,MED_109,durations,I have felt this cough continuously for 4 days.,I have felt this cough continuously for four days.,376.24
+clean_medical_prompt,MED_120,durations,Since yesterday evening around 9 PM my stomach has hurt.,Since yesterday evening around 9 p.m. my stomach has hurt.,405.51
+clean_medical_prompt,MED_123,numerical_values,"On a pain scale from zero to ten, it is a 7.","On a pain scale from 0 to 10, it is a 7.",411.99
+clean_medical_prompt,MED_130,numerical_values,I drank only 2 glasses of water since morning.,I drank only two glasses of water since morning.,294.76
+clean_medical_prompt,MED_131,numerical_values,I took 650 milligrams of acetaminophen at noon.,I took 650 mg of acetaminophen at noon.,329.66
+clean_medical_prompt,MED_132,numerical_values,My pulse oximeter read 97 percent on room air.,My pulse oximeter read 97% on room air.,361.72
+clean_medical_prompt,MED_133,numerical_values,I slept 4 hours last night because of the cough.,I slept four hours last night because of the cough.,329.05
+clean_medical_prompt,MED_134,numerical_values,The severity dropped from 8 down to 3 after resting.,The severity dropped from eight down to three after resting.,332.64
+clean_medical_prompt,MED_136,numerical_values,Blood sugar tested at 118 milligrams per deciliter.,Blood sugar tested at 118 mg per deciliter.,319.52
+clean_medical_prompt,MED_137,numerical_values,It happened 3 separate times within 24 hours.,It happened three separate times within 24 hours.,335.84
+clean_medical_prompt,MED_139,multi_symptom,"I woke up with headache, sore throat, muscle aches, and chills, with no nausea.","I woke up with headache, sore throat, muscle aches and chills with no nausea.",497.12
+clean_medical_prompt,MED_146,multi_symptom,Sudden right knee swelling and stiffness after running 5 miles on Tuesday.,Sudden right knee swelling and stiffness after running five miles on Tuesday.,433.4
+clean_medical_prompt,MED_147,multi_symptom,"Persistent fatigue, headache rated 5, and watery left eye over four days.","Persistent fatigue, headache rated 5, and watery left to eye over 4 days.",409.01
+clean_medical_prompt,MED_148,multi_symptom,"Dry cough for 12 days, mild chest tightness, and no fever at home.","Dry cough for 12 days, mild chest tightness and no fever at home.",430.43
+clean_medical_prompt,MED_149,multi_symptom,Crushing upper chest pain radiating to my left shoulder with sweating.,Prushing upper chest pain radiating to my left shoulder with sweating.,461.56
+clean_medical_prompt,MED_153,correction_and_short_answers,"Wait, let me correct that: I do not have fever anymore.","Wait, let me correct that. I do not have fever anymore.",383.85
+clean_medical_prompt,MED_154,correction_and_short_answers,"Actually the knee pain is on the right side, not the left side.","Actually, the knee pain is on the right side, not the left side.",392.26
+clean_medical_prompt,MED_155,correction_and_short_answers,"Correction: my headache started five days ago, not two days ago.","Correction, my headache started five days ago, not two days ago.",412.87
+clean_medical_prompt,MED_162,correction_and_short_answers,Mostly white colored sputum.,Mostly white-colored sputum.,287.2
+clean_medical_prompt,MED_168,indian_english_colloquial,I am having severe body pain and mild fever since yesterday night.,I'm having severe body pain and mild fever since yesterday night.,436.81
+clean_medical_prompt,MED_178,indian_english_colloquial,High grade fever around 103 degrees with shivering and headache.,High-grade fever around 103 degrees with shivering and headache.,440.56
+clean_medical_prompt,MED_182,indian_english_colloquial,Severe pain near lower back radiating down the left leg.,severe pain your lower back radiating down the left leg.,445.31
+clean_medical_prompt,MED_186,indian_english_colloquial,It reduces slightly after taking paracetamol 500 milligrams.,It reduces slightly after taking paracetamol 500 mg.,450.02
+clean_medical_prompt,MED_189,indian_english_colloquial,"Doctor, my left ear is paining from last two days.","Doctor, my left ear is painting from last two days.",465.98
+clean_medical_prompt,MED_199,indian_english_colloquial,"Wait, change right knee to left knee in my notes.","weight, change right knee to left knee in my notes.",464.79
+clean_medical_prompt,MED_206,extra_clinical_checks,My resting heart rate jumped to 112 beats per minute.,my resting heart rate jump to 112 beats per minute.,440.74
+noisy_15db,MED_018_NOISY,critical_confusion,The cough has lasted ten days now.,The cult has lasted 10 days now.,326.34
+noisy_15db,MED_021_NOISY,critical_confusion,I took ibuprofen 400 milligrams this morning.,I took ibuprofen 400mg this morning.,412.55
+noisy_15db,MED_022_NOISY,critical_confusion,I took acetaminophen 500 milligrams six hours ago.,I took acetaminophen 500mg 6 hours ago.,359.39
+noisy_15db,MED_036_NOISY,symptom_description,I feel lightheaded whenever I stand up quickly.,I feel light at it whenever I stand up quickly.,396.79

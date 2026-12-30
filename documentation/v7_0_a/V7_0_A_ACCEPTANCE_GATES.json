@@ -1,0 +1,331 @@
+{
+  "candidate_id": "SYMPAKIN_OFFLINE_VOICE_V7_0_A_DEV",
+  "generated_utc": "2026-12-30T14:31:41Z",
+  "engineering_gates": [
+    {
+      "gate_id": "GATE_01",
+      "name": "Previous release integrity",
+      "status": "PASS",
+      "evidence": "V6.0-C status (139 Python, 24 Vitest, 42 E2E) preserved and doctor GLBs SHA-256 verified."
+    },
+    {
+      "gate_id": "GATE_02",
+      "name": "Preflight completed",
+      "status": "PASS",
+      "evidence": "All V6.0-C manifests, contracts, and raw logs audited."
+    },
+    {
+      "gate_id": "GATE_03",
+      "name": "Critical discrepancies resolved",
+      "status": "PASS",
+      "evidence": "DISC_01/03/06/07/08 resolved & verified; DISC_02/04/05 cleanly documented."
+    },
+    {
+      "gate_id": "GATE_04",
+      "name": "Hardware and environment audit",
+      "status": "PASS",
+      "evidence": "RTX 5050 Laptop GPU 8GB VRAM, 15.71 GB RAM, WDAC enforced; isolated .venv_voice (Python 3.11.9) WDAC-clean."
+    },
+    {
+      "gate_id": "GATE_05",
+      "name": "ASR model provenance",
+      "status": "PASS",
+      "evidence": "5 Safetensors Whisper variants pinned with exact commit SHAs, byte sizes, and SHA-256 checksums."
+    },
+    {
+      "gate_id": "GATE_06",
+      "name": "TTS model provenance",
+      "status": "PASS",
+      "evidence": "Kokoro-82M ONNX (Apache-2.0) and 3 Piper ONNX voices (MIT) hashed and verified."
+    },
+    {
+      "gate_id": "GATE_07",
+      "name": "Model license verification",
+      "status": "PASS",
+      "evidence": "All ASR, TTS, VAD, and authentic eval sets strictly Apache-2.0 / MIT / CC-BY-4.0."
+    },
+    {
+      "gate_id": "GATE_08",
+      "name": "Local model loading",
+      "status": "PASS",
+      "evidence": "HF_HUB_OFFLINE=1 & TRANSFORMERS_OFFLINE=1 enforced across backend, NLP worker, and Voice worker."
+    },
+    {
+      "gate_id": "GATE_09",
+      "name": "Microphone capture",
+      "status": "PASS",
+      "evidence": "Web Audio PCM16 WAV encoder, timer, cancel, 16-bar local waveform verified in Vitest & Playwright."
+    },
+    {
+      "gate_id": "GATE_10",
+      "name": "Explicit microphone permission",
+      "status": "PASS",
+      "evidence": "Microphone starts NOT_REQUESTED; permission denied/unavailable surfaces recovery without autoplay."
+    },
+    {
+      "gate_id": "GATE_11",
+      "name": "Audio validation",
+      "status": "PASS",
+      "evidence": "Magic-byte RIFF/OggS/fLaC/EBML validation, 10MB ceiling, duration bounds verified in pytest."
+    },
+    {
+      "gate_id": "GATE_12",
+      "name": "Audio preprocessing",
+      "status": "PASS",
+      "evidence": "Stereo->mono downmix, polyphase resampling to 16kHz, DC removal, conservative peak normalization."
+    },
+    {
+      "gate_id": "GATE_13",
+      "name": "Voice activity detection",
+      "status": "PASS",
+      "evidence": "Silero ONNX VAD speech recall=1.0, silence rejection=1.0."
+    },
+    {
+      "gate_id": "GATE_14",
+      "name": "Actual local speech recognition",
+      "status": "PASS",
+      "evidence": "Local CUDA whisper-small.en operational in voice_worker_server.py; tested on live WAVs."
+    },
+    {
+      "gate_id": "GATE_15",
+      "name": "General speech evaluation",
+      "status": "PASS",
+      "evidence": "Authentic LibriSpeech (50) WER=0.0387; authentic IndicTTS Indian English (25) WER=0.086."
+    },
+    {
+      "gate_id": "GATE_16",
+      "name": "Medical speech engineering evaluation",
+      "status": "PASS",
+      "evidence": "209 clean + 40 15dB noisy synthetic utterances benchmarked (prompted WER=0.0202, recall=1.0). Authentic human clinical speech unavailable (documented)."
+    },
+    {
+      "gate_id": "GATE_17",
+      "name": "Critical transcription error analysis",
+      "status": "PASS",
+      "evidence": "84 discrepant utterances cataloged in CRITICAL_TRANSCRIPTION_ERROR_REGISTER.csv."
+    },
+    {
+      "gate_id": "GATE_18",
+      "name": "Transcript review",
+      "status": "PASS",
+      "evidence": "Stage-A review panel required before submission in UI & Playwright."
+    },
+    {
+      "gate_id": "GATE_19",
+      "name": "Transcript editing and rejection",
+      "status": "PASS",
+      "evidence": "Edit, Retry Mic, Discard, and Approve verified in Vitest & Playwright."
+    },
+    {
+      "gate_id": "GATE_20",
+      "name": "Actual local speech synthesis",
+      "status": "PASS",
+      "evidence": "Piper (MIT, 147.02ms TTFA) and Kokoro (Apache-2.0, 1169.8ms TTFA) verified."
+    },
+    {
+      "gate_id": "GATE_21",
+      "name": "Medical pronunciation evaluation",
+      "status": "PASS",
+      "evidence": "12 medical abbreviation/unit/drug/DDXPlus test utterances audited and synthesized cleanly."
+    },
+    {
+      "gate_id": "GATE_22",
+      "name": "Actual backend response speech",
+      "status": "PASS",
+      "evidence": "All doctor speech uses backend speech_friendly_text / assistant_message via /api/v1/voice/synthesize."
+    },
+    {
+      "gate_id": "GATE_23",
+      "name": "Voice worker lifecycle",
+      "status": "PASS",
+      "evidence": "Startup, health, warmup, token auth (401), crash auto-recovery, and clean shutdown verified in pytest."
+    },
+    {
+      "gate_id": "GATE_24",
+      "name": "Bounded concurrency",
+      "status": "PASS",
+      "evidence": "BoundedSemaphore(max_concurrency=2) returns HTTP 429 cleanly under burst load."
+    },
+    {
+      "gate_id": "GATE_25",
+      "name": "Timeout and cancellation",
+      "status": "PASS",
+      "evidence": "Cooperative request_id cancellation and 45s/25s timeout guards enforced."
+    },
+    {
+      "gate_id": "GATE_26",
+      "name": "Audio privacy",
+      "status": "PASS",
+      "evidence": "Zero permanent WAV persistence, zero transcript logs, zero localStorage audio blobs verified."
+    },
+    {
+      "gate_id": "GATE_27",
+      "name": "Temporary audio cleanup",
+      "status": "PASS",
+      "evidence": "In-memory BytesIO decoding; zero temp WAV leakage verified."
+    },
+    {
+      "gate_id": "GATE_28",
+      "name": "Session ownership",
+      "status": "PASS",
+      "evidence": "X-Session-Token ownership verified with 403/404 in backend/tests/test_v7_0_a_voice_api.py."
+    },
+    {
+      "gate_id": "GATE_29",
+      "name": "Zero unconfirmed evidence mutations",
+      "status": "PASS",
+      "evidence": "observed_evidence_count==0 after /voice/transcribe verified in API tests & E2E."
+    },
+    {
+      "gate_id": "GATE_30",
+      "name": "Atomic correction preservation",
+      "status": "PASS",
+      "evidence": "Confirmed voice-derived facts stay intact until replacement proposal Confirm."
+    },
+    {
+      "gate_id": "GATE_31",
+      "name": "Doctor animation integration",
+      "status": "PASS",
+      "evidence": "LISTENING, AWAITING_CONFIRMATION, SPEAKING, SAFETY_ALERT verified in DoctorStateMachine & Playwright."
+    },
+    {
+      "gate_id": "GATE_32",
+      "name": "Audio playback synchronization",
+      "status": "PASS",
+      "evidence": "Utterance ID, captions, sentence timings, and preliminary 50ms jaw envelope verified."
+    },
+    {
+      "gate_id": "GATE_33",
+      "name": "Speech interruption",
+      "status": "PASS",
+      "evidence": "Stop button, mic click, pause, mute, and safety escalation interrupt active audio cleanly."
+    },
+    {
+      "gate_id": "GATE_34",
+      "name": "Acoustic feedback prevention",
+      "status": "PASS",
+      "evidence": "Browser echoCancellation=true + strict half-duplex mic/playback preemption."
+    },
+    {
+      "gate_id": "GATE_35",
+      "name": "Mixed-mode session continuity",
+      "status": "PASS",
+      "evidence": "Seamless switching between Voice, Text, Inline/Full Body Map, Settings, and Summary."
+    },
+    {
+      "gate_id": "GATE_36",
+      "name": "Safety priority",
+      "status": "PASS",
+      "evidence": "Stage-A safety_preview read-only warning + immediate SAFETY_ALERT preemption preserved after VoicePlaybackBar fix."
+    },
+    {
+      "gate_id": "GATE_37",
+      "name": "Accessible voice controls",
+      "status": "PASS",
+      "evidence": "Keyboard focus, ARIA labels/live regions, captions, reduced-motion jaw scaling verified."
+    },
+    {
+      "gate_id": "GATE_38",
+      "name": "Functional text fallback",
+      "status": "PASS",
+      "evidence": "Mocked 503 voice outage leaves symptom-nl-input and consultation 100% operational."
+    },
+    {
+      "gate_id": "GATE_39",
+      "name": "ASR performance measured",
+      "status": "PASS",
+      "evidence": "whisper-small.en CUDA clean prompted p50=353.02ms, p95=473.75ms, RTF=0.1312."
+    },
+    {
+      "gate_id": "GATE_40",
+      "name": "TTS performance measured",
+      "status": "PASS",
+      "evidence": "Piper short TTFA=147.02ms; Kokoro short TTFA=1169.8ms."
+    },
+    {
+      "gate_id": "GATE_41",
+      "name": "Full-stack resource measurement",
+      "status": "PASS",
+      "evidence": "Simultaneous stack RSS=6825.61 MB, VRAM=2217 MB."
+    },
+    {
+      "gate_id": "GATE_42",
+      "name": "Actual hardware rendering benchmark",
+      "status": "PASS",
+      "evidence": "RTX 5050 Vulkan WebGL: HIGH combined 173420 tris @ 60 FPS."
+    },
+    {
+      "gate_id": "GATE_43",
+      "name": "Sustained workload",
+      "status": "PASS",
+      "evidence": "310s, 58 cycles, 0 page/http errors; SQLite PRAGMA integrity_check=ok."
+    },
+    {
+      "gate_id": "GATE_44",
+      "name": "Full offline verification",
+      "status": "PASS",
+      "evidence": "Zero outbound TCP/DNS across FastAPI + NLP worker + Voice worker; CSP media-src blob fix verified."
+    },
+    {
+      "gate_id": "GATE_45",
+      "name": "Failure injection",
+      "status": "PASS",
+      "evidence": "Mic deny, bad WAV 422, bad token 401, crash recovery, 503 fallback verified."
+    },
+    {
+      "gate_id": "GATE_46",
+      "name": "Full backend, ML and NLP regression",
+      "status": "PASS",
+      "evidence": "backend+ml+dataset+nlp_rules: 134/134; nlp_cuda: 7/7; voice: 7/7."
+    },
+    {
+      "gate_id": "GATE_47",
+      "name": "Frontend regression",
+      "status": "PASS",
+      "evidence": "ESLint=0, tsc+vite build=0, Vitest=27/27 passed."
+    },
+    {
+      "gate_id": "GATE_48",
+      "name": "Actual browser voice scenarios",
+      "status": "PASS",
+      "evidence": "Playwright voice suite passed 32/32 live browser scenarios cleanly."
+    },
+    {
+      "gate_id": "GATE_49",
+      "name": "Actual audiovisual demonstration",
+      "status": "PASS",
+      "evidence": "14 PNG screenshots + v7_0_a_voice_consultation.mp4 (4472188 bytes, h264+aac)."
+    },
+    {
+      "gate_id": "GATE_50",
+      "name": "Release manifest and V7.0-B handoff",
+      "status": "PASS",
+      "evidence": "All 45 V7.0-A documentation deliverables, checksums, and V7.0-B handoff generated."
+    }
+  ],
+  "preserved_external_clinical_gates": [
+    {
+      "gate_id": "GATE_57_CLINICIAN_NLP_REVIEW",
+      "name": "External clinician NLP annotation review",
+      "status": "BLOCKED",
+      "evidence": "0/750 human clinical NLP reviews completed."
+    },
+    {
+      "gate_id": "GATE_58_RED_FLAG_CLINICIAN_SIGNOFF",
+      "name": "Clinician sign-off on emergency red-flag rules",
+      "status": "BLOCKED",
+      "evidence": "4 SafetyScreener red-flag rules remain REQUIRES_CLINICIAN_REVIEW."
+    },
+    {
+      "gate_id": "GATE_59_PROSPECTIVE_CLINICAL_VALIDATION",
+      "name": "Prospective clinical diagnostic evaluation",
+      "status": "BLOCKED",
+      "evidence": "0 prospective clinical evaluations conducted; research prototype only."
+    }
+  ],
+  "summary": {
+    "engineering_passed": 50,
+    "engineering_failed": 0,
+    "external_clinical_blocked": 3
+  }
+}
