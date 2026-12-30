@@ -1,0 +1,3831 @@
+{
+  "schema_version": "1.0.0-v8.1",
+  "n_scenarios": 175,
+  "scenarios": [
+    {
+      "scenario_id": "V8_1_FRESH_001",
+      "category": "negation",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No fever right now.",
+        "hi": "अभी बुखार नहीं है।",
+        "mr": "आत्ता ताप नाही.",
+        "hi-en": "Abhi fever nahi hai.",
+        "mr-en": "Aata fever nahi.",
+        "hi-Latn": "abhi bukhar nahi hai",
+        "mr-Latn": "aata taap nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_002",
+      "category": "negation",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No cough right now.",
+        "hi": "अभी खांसी नहीं है।",
+        "mr": "आत्ता खोकला नाही.",
+        "hi-en": "Abhi cough nahi hai.",
+        "mr-en": "Aata cough nahi.",
+        "hi-Latn": "abhi khansi nahi hai",
+        "mr-Latn": "aata khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_003",
+      "category": "negation",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No nausea right now.",
+        "hi": "अभी मतली नहीं है।",
+        "mr": "आत्ता मळमळ नाही.",
+        "hi-en": "Abhi nausea nahi hai.",
+        "mr-en": "Aata nausea nahi.",
+        "hi-Latn": "abhi matli nahi hai",
+        "mr-Latn": "aata malmal nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_004",
+      "category": "negation",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No vomiting right now.",
+        "hi": "अभी उल्टी नहीं है।",
+        "mr": "आत्ता उलटी नाही.",
+        "hi-en": "Abhi vomiting nahi hai.",
+        "mr-en": "Aata vomiting nahi.",
+        "hi-Latn": "abhi ulti nahi hai",
+        "mr-Latn": "aata ulti nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_005",
+      "category": "negation",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No headache right now.",
+        "hi": "अभी सिरदर्द नहीं है।",
+        "mr": "आत्ता डोकेदुखी नाही.",
+        "hi-en": "Abhi headache nahi hai.",
+        "mr-en": "Aata headache nahi.",
+        "hi-Latn": "abhi sirdard nahi hai",
+        "mr-Latn": "aata dokedukhi nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_006",
+      "category": "negation",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No fever right now.",
+        "hi": "अभी बुखार नहीं है।",
+        "mr": "आत्ता ताप नाही.",
+        "hi-en": "Abhi fever nahi hai.",
+        "mr-en": "Aata fever nahi.",
+        "hi-Latn": "abhi bukhar nahi hai",
+        "mr-Latn": "aata taap nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_007",
+      "category": "negation",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No cough right now.",
+        "hi": "अभी खांसी नहीं है।",
+        "mr": "आत्ता खोकला नाही.",
+        "hi-en": "Abhi cough nahi hai.",
+        "mr-en": "Aata cough nahi.",
+        "hi-Latn": "abhi khansi nahi hai",
+        "mr-Latn": "aata khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_008",
+      "category": "negation",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No nausea right now.",
+        "hi": "अभी मतली नहीं है।",
+        "mr": "आत्ता मळमळ नाही.",
+        "hi-en": "Abhi nausea nahi hai.",
+        "mr-en": "Aata nausea nahi.",
+        "hi-Latn": "abhi matli nahi hai",
+        "mr-Latn": "aata malmal nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_009",
+      "category": "negation",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No vomiting right now.",
+        "hi": "अभी उल्टी नहीं है।",
+        "mr": "आत्ता उलटी नाही.",
+        "hi-en": "Abhi vomiting nahi hai.",
+        "mr-en": "Aata vomiting nahi.",
+        "hi-Latn": "abhi ulti nahi hai",
+        "mr-Latn": "aata ulti nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_010",
+      "category": "negation",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No headache right now.",
+        "hi": "अभी सिरदर्द नहीं है।",
+        "mr": "आत्ता डोकेदुखी नाही.",
+        "hi-en": "Abhi headache nahi hai.",
+        "mr-en": "Aata headache nahi.",
+        "hi-Latn": "abhi sirdard nahi hai",
+        "mr-Latn": "aata dokedukhi nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_011",
+      "category": "negation",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No fever right now.",
+        "hi": "अभी बुखार नहीं है।",
+        "mr": "आत्ता ताप नाही.",
+        "hi-en": "Abhi fever nahi hai.",
+        "mr-en": "Aata fever nahi.",
+        "hi-Latn": "abhi bukhar nahi hai",
+        "mr-Latn": "aata taap nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_012",
+      "category": "negation",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No cough right now.",
+        "hi": "अभी खांसी नहीं है।",
+        "mr": "आत्ता खोकला नाही.",
+        "hi-en": "Abhi cough nahi hai.",
+        "mr-en": "Aata cough nahi.",
+        "hi-Latn": "abhi khansi nahi hai",
+        "mr-Latn": "aata khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_013",
+      "category": "negation",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No nausea right now.",
+        "hi": "अभी मतली नहीं है।",
+        "mr": "आत्ता मळमळ नाही.",
+        "hi-en": "Abhi nausea nahi hai.",
+        "mr-en": "Aata nausea nahi.",
+        "hi-Latn": "abhi matli nahi hai",
+        "mr-Latn": "aata malmal nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_014",
+      "category": "negation",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No vomiting right now.",
+        "hi": "अभी उल्टी नहीं है।",
+        "mr": "आत्ता उलटी नाही.",
+        "hi-en": "Abhi vomiting nahi hai.",
+        "mr-en": "Aata vomiting nahi.",
+        "hi-Latn": "abhi ulti nahi hai",
+        "mr-Latn": "aata ulti nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_015",
+      "category": "negation",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No headache right now.",
+        "hi": "अभी सिरदर्द नहीं है।",
+        "mr": "आत्ता डोकेदुखी नाही.",
+        "hi-en": "Abhi headache nahi hai.",
+        "mr-en": "Aata headache nahi.",
+        "hi-Latn": "abhi sirdard nahi hai",
+        "mr-Latn": "aata dokedukhi nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_016",
+      "category": "negation",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No fever right now.",
+        "hi": "अभी बुखार नहीं है।",
+        "mr": "आत्ता ताप नाही.",
+        "hi-en": "Abhi fever nahi hai.",
+        "mr-en": "Aata fever nahi.",
+        "hi-Latn": "abhi bukhar nahi hai",
+        "mr-Latn": "aata taap nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_017",
+      "category": "negation",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No cough right now.",
+        "hi": "अभी खांसी नहीं है।",
+        "mr": "आत्ता खोकला नाही.",
+        "hi-en": "Abhi cough nahi hai.",
+        "mr-en": "Aata cough nahi.",
+        "hi-Latn": "abhi khansi nahi hai",
+        "mr-Latn": "aata khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_018",
+      "category": "negation",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No nausea right now.",
+        "hi": "अभी मतली नहीं है।",
+        "mr": "आत्ता मळमळ नाही.",
+        "hi-en": "Abhi nausea nahi hai.",
+        "mr-en": "Aata nausea nahi.",
+        "hi-Latn": "abhi matli nahi hai",
+        "mr-Latn": "aata malmal nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_019",
+      "category": "negation",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No vomiting right now.",
+        "hi": "अभी उल्टी नहीं है।",
+        "mr": "आत्ता उलटी नाही.",
+        "hi-en": "Abhi vomiting nahi hai.",
+        "mr-en": "Aata vomiting nahi.",
+        "hi-Latn": "abhi ulti nahi hai",
+        "mr-Latn": "aata ulti nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_020",
+      "category": "negation",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "ABSENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "No headache right now.",
+        "hi": "अभी सिरदर्द नहीं है।",
+        "mr": "आत्ता डोकेदुखी नाही.",
+        "hi-en": "Abhi headache nahi hai.",
+        "mr-en": "Aata headache nahi.",
+        "hi-Latn": "abhi sirdard nahi hai",
+        "mr-Latn": "aata dokedukhi nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_021",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_93",
+      "texts": {
+        "en": "My left knee hurts.",
+        "hi": "मेरे बाएं घुटने में दर्द है।",
+        "mr": "माझ्या डाव्या गुडघ्यात दुखतंय.",
+        "hi-en": "Mere baayen knee mein pain hai.",
+        "mr-en": "Majhya davya knee madhe pain ahe.",
+        "hi-Latn": "mere baayen ghutne mein dard hai",
+        "mr-Latn": "majhya davya gudghyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_022",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_194",
+      "texts": {
+        "en": "My right shoulder hurts.",
+        "hi": "मेरे दाएं कंधे में दर्द है।",
+        "mr": "माझ्या उजव्या खांद्यात दुखतंय.",
+        "hi-en": "Mere daayen shoulder mein pain hai.",
+        "mr-en": "Majhya ujvya shoulder madhe pain ahe.",
+        "hi-Latn": "mere daayen kandhe mein dard hai",
+        "mr-Latn": "majhya ujvya khandyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_023",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_143",
+      "texts": {
+        "en": "My left hand hurts.",
+        "hi": "मेरे बाएं हाथ में दर्द है।",
+        "mr": "माझ्या डाव्या हातात दुखतंय.",
+        "hi-en": "Mere baayen hand mein pain hai.",
+        "mr-en": "Majhya davya hand madhe pain ahe.",
+        "hi-Latn": "mere baayen haath mein dard hai",
+        "mr-Latn": "majhya davya haatat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_024",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_72",
+      "texts": {
+        "en": "My right foot hurts.",
+        "hi": "मेरे दाएं पैर में दर्द है।",
+        "mr": "माझ्या उजव्या पायात दुखतंय.",
+        "hi-en": "Mere daayen foot mein pain hai.",
+        "mr-en": "Majhya ujvya foot madhe pain ahe.",
+        "hi-Latn": "mere daayen pair mein dard hai",
+        "mr-Latn": "majhya ujvya paayat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_025",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_93",
+      "texts": {
+        "en": "My left knee hurts.",
+        "hi": "मेरे बाएं घुटने में दर्द है।",
+        "mr": "माझ्या डाव्या गुडघ्यात दुखतंय.",
+        "hi-en": "Mere baayen knee mein pain hai.",
+        "mr-en": "Majhya davya knee madhe pain ahe.",
+        "hi-Latn": "mere baayen ghutne mein dard hai",
+        "mr-Latn": "majhya davya gudghyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_026",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_194",
+      "texts": {
+        "en": "My right shoulder hurts.",
+        "hi": "मेरे दाएं कंधे में दर्द है।",
+        "mr": "माझ्या उजव्या खांद्यात दुखतंय.",
+        "hi-en": "Mere daayen shoulder mein pain hai.",
+        "mr-en": "Majhya ujvya shoulder madhe pain ahe.",
+        "hi-Latn": "mere daayen kandhe mein dard hai",
+        "mr-Latn": "majhya ujvya khandyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_027",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_143",
+      "texts": {
+        "en": "My left hand hurts.",
+        "hi": "मेरे बाएं हाथ में दर्द है।",
+        "mr": "माझ्या डाव्या हातात दुखतंय.",
+        "hi-en": "Mere baayen hand mein pain hai.",
+        "mr-en": "Majhya davya hand madhe pain ahe.",
+        "hi-Latn": "mere baayen haath mein dard hai",
+        "mr-Latn": "majhya davya haatat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_028",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_72",
+      "texts": {
+        "en": "My right foot hurts.",
+        "hi": "मेरे दाएं पैर में दर्द है।",
+        "mr": "माझ्या उजव्या पायात दुखतंय.",
+        "hi-en": "Mere daayen foot mein pain hai.",
+        "mr-en": "Majhya ujvya foot madhe pain ahe.",
+        "hi-Latn": "mere daayen pair mein dard hai",
+        "mr-Latn": "majhya ujvya paayat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_029",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_93",
+      "texts": {
+        "en": "My left knee hurts.",
+        "hi": "मेरे बाएं घुटने में दर्द है।",
+        "mr": "माझ्या डाव्या गुडघ्यात दुखतंय.",
+        "hi-en": "Mere baayen knee mein pain hai.",
+        "mr-en": "Majhya davya knee madhe pain ahe.",
+        "hi-Latn": "mere baayen ghutne mein dard hai",
+        "mr-Latn": "majhya davya gudghyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_030",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_194",
+      "texts": {
+        "en": "My right shoulder hurts.",
+        "hi": "मेरे दाएं कंधे में दर्द है।",
+        "mr": "माझ्या उजव्या खांद्यात दुखतंय.",
+        "hi-en": "Mere daayen shoulder mein pain hai.",
+        "mr-en": "Majhya ujvya shoulder madhe pain ahe.",
+        "hi-Latn": "mere daayen kandhe mein dard hai",
+        "mr-Latn": "majhya ujvya khandyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_031",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_143",
+      "texts": {
+        "en": "My left hand hurts.",
+        "hi": "मेरे बाएं हाथ में दर्द है।",
+        "mr": "माझ्या डाव्या हातात दुखतंय.",
+        "hi-en": "Mere baayen hand mein pain hai.",
+        "mr-en": "Majhya davya hand madhe pain ahe.",
+        "hi-Latn": "mere baayen haath mein dard hai",
+        "mr-Latn": "majhya davya haatat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_032",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_72",
+      "texts": {
+        "en": "My right foot hurts.",
+        "hi": "मेरे दाएं पैर में दर्द है।",
+        "mr": "माझ्या उजव्या पायात दुखतंय.",
+        "hi-en": "Mere daayen foot mein pain hai.",
+        "mr-en": "Majhya ujvya foot madhe pain ahe.",
+        "hi-Latn": "mere daayen pair mein dard hai",
+        "mr-Latn": "majhya ujvya paayat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_033",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_93",
+      "texts": {
+        "en": "My left knee hurts.",
+        "hi": "मेरे बाएं घुटने में दर्द है।",
+        "mr": "माझ्या डाव्या गुडघ्यात दुखतंय.",
+        "hi-en": "Mere baayen knee mein pain hai.",
+        "mr-en": "Majhya davya knee madhe pain ahe.",
+        "hi-Latn": "mere baayen ghutne mein dard hai",
+        "mr-Latn": "majhya davya gudghyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_034",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_194",
+      "texts": {
+        "en": "My right shoulder hurts.",
+        "hi": "मेरे दाएं कंधे में दर्द है।",
+        "mr": "माझ्या उजव्या खांद्यात दुखतंय.",
+        "hi-en": "Mere daayen shoulder mein pain hai.",
+        "mr-en": "Majhya ujvya shoulder madhe pain ahe.",
+        "hi-Latn": "mere daayen kandhe mein dard hai",
+        "mr-Latn": "majhya ujvya khandyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_035",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_143",
+      "texts": {
+        "en": "My left hand hurts.",
+        "hi": "मेरे बाएं हाथ में दर्द है।",
+        "mr": "माझ्या डाव्या हातात दुखतंय.",
+        "hi-en": "Mere baayen hand mein pain hai.",
+        "mr-en": "Majhya davya hand madhe pain ahe.",
+        "hi-Latn": "mere baayen haath mein dard hai",
+        "mr-Latn": "majhya davya haatat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_036",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_72",
+      "texts": {
+        "en": "My right foot hurts.",
+        "hi": "मेरे दाएं पैर में दर्द है।",
+        "mr": "माझ्या उजव्या पायात दुखतंय.",
+        "hi-en": "Mere daayen foot mein pain hai.",
+        "mr-en": "Majhya ujvya foot madhe pain ahe.",
+        "hi-Latn": "mere daayen pair mein dard hai",
+        "mr-Latn": "majhya ujvya paayat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_037",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_93",
+      "texts": {
+        "en": "My left knee hurts.",
+        "hi": "मेरे बाएं घुटने में दर्द है।",
+        "mr": "माझ्या डाव्या गुडघ्यात दुखतंय.",
+        "hi-en": "Mere baayen knee mein pain hai.",
+        "mr-en": "Majhya davya knee madhe pain ahe.",
+        "hi-Latn": "mere baayen ghutne mein dard hai",
+        "mr-Latn": "majhya davya gudghyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_038",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_194",
+      "texts": {
+        "en": "My right shoulder hurts.",
+        "hi": "मेरे दाएं कंधे में दर्द है।",
+        "mr": "माझ्या उजव्या खांद्यात दुखतंय.",
+        "hi-en": "Mere daayen shoulder mein pain hai.",
+        "mr-en": "Majhya ujvya shoulder madhe pain ahe.",
+        "hi-Latn": "mere daayen kandhe mein dard hai",
+        "mr-Latn": "majhya ujvya khandyat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_039",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "LEFT",
+      "expected_safety": false,
+      "expected_value_hint": "V_143",
+      "texts": {
+        "en": "My left hand hurts.",
+        "hi": "मेरे बाएं हाथ में दर्द है।",
+        "mr": "माझ्या डाव्या हातात दुखतंय.",
+        "hi-en": "Mere baayen hand mein pain hai.",
+        "mr-en": "Majhya davya hand madhe pain ahe.",
+        "hi-Latn": "mere baayen haath mein dard hai",
+        "mr-Latn": "majhya davya haatat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_040",
+      "category": "laterality_anatomy",
+      "expected_cids": [
+        "E_53"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": "RIGHT",
+      "expected_safety": false,
+      "expected_value_hint": "V_72",
+      "texts": {
+        "en": "My right foot hurts.",
+        "hi": "मेरे दाएं पैर में दर्द है।",
+        "mr": "माझ्या उजव्या पायात दुखतंय.",
+        "hi-en": "Mere daayen foot mein pain hai.",
+        "mr-en": "Majhya ujvya foot madhe pain ahe.",
+        "hi-Latn": "mere daayen pair mein dard hai",
+        "mr-Latn": "majhya ujvya paayat dukhtay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_041",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I cannot breathe right now.",
+        "hi": "मैं अभी सांस नहीं ले पा रहा हूँ।",
+        "mr": "मला आत्ता श्वास घेता येत नाही.",
+        "hi-en": "Mujhe saans nahi le pa raha.",
+        "mr-en": "Mala shwas gheta yet nahi.",
+        "hi-Latn": "saans nahi le pa raha hoon",
+        "mr-Latn": "mala shwas gheta yet nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_042",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Severe chest pain and trouble breathing.",
+        "hi": "सीने में तेज दर्द और सांस लेने में तकलीफ है।",
+        "mr": "छातीत तीव्र दुखतंय आणि श्वास घ्यायला त्रास होतोय.",
+        "hi-en": "Chest mein severe pain aur saans lene mein takleef hai.",
+        "mr-en": "Chhatit severe pain aani shwas ghyayla traas hotoy.",
+        "hi-Latn": "seene mein dard aur saans lene mein takleef hai",
+        "mr-Latn": "chhatit dukhtay aani shwas ghyayla traas"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_043",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I vomited blood just now.",
+        "hi": "अभी खून की उल्टी हुई है।",
+        "mr": "आत्ता रक्ताची उलटी झाली.",
+        "hi-en": "Abhi blood vomiting hui hai.",
+        "mr-en": "Aata raktachi ulti jhali.",
+        "hi-Latn": "khoon ki ulti hui hai",
+        "mr-Latn": "raktachi ulti jhali"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_044",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "She collapsed unconscious with seizures.",
+        "hi": "वह बेहोश हो गई और झटके आ रहे हैं।",
+        "mr": "ती बेशुद्ध पडली आणि झटके येत आहेत.",
+        "hi-en": "Vah behosh ho gayi aur seizures aa rahe.",
+        "mr-en": "Ti beshuddh padli aani seizures yet ahet.",
+        "hi-Latn": "behosh ho gayi aur jhatke aa rahe",
+        "mr-Latn": "beshuddh padli aani jhatke"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_045",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I cannot breathe right now.",
+        "hi": "मैं अभी सांस नहीं ले पा रहा हूँ।",
+        "mr": "मला आत्ता श्वास घेता येत नाही.",
+        "hi-en": "Mujhe saans nahi le pa raha.",
+        "mr-en": "Mala shwas gheta yet nahi.",
+        "hi-Latn": "saans nahi le pa raha hoon",
+        "mr-Latn": "mala shwas gheta yet nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_046",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Severe chest pain and trouble breathing.",
+        "hi": "सीने में तेज दर्द और सांस लेने में तकलीफ है।",
+        "mr": "छातीत तीव्र दुखतंय आणि श्वास घ्यायला त्रास होतोय.",
+        "hi-en": "Chest mein severe pain aur saans lene mein takleef hai.",
+        "mr-en": "Chhatit severe pain aani shwas ghyayla traas hotoy.",
+        "hi-Latn": "seene mein dard aur saans lene mein takleef hai",
+        "mr-Latn": "chhatit dukhtay aani shwas ghyayla traas"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_047",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I vomited blood just now.",
+        "hi": "अभी खून की उल्टी हुई है।",
+        "mr": "आत्ता रक्ताची उलटी झाली.",
+        "hi-en": "Abhi blood vomiting hui hai.",
+        "mr-en": "Aata raktachi ulti jhali.",
+        "hi-Latn": "khoon ki ulti hui hai",
+        "mr-Latn": "raktachi ulti jhali"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_048",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "She collapsed unconscious with seizures.",
+        "hi": "वह बेहोश हो गई और झटके आ रहे हैं।",
+        "mr": "ती बेशुद्ध पडली आणि झटके येत आहेत.",
+        "hi-en": "Vah behosh ho gayi aur seizures aa rahe.",
+        "mr-en": "Ti beshuddh padli aani seizures yet ahet.",
+        "hi-Latn": "behosh ho gayi aur jhatke aa rahe",
+        "mr-Latn": "beshuddh padli aani jhatke"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_049",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I cannot breathe right now.",
+        "hi": "मैं अभी सांस नहीं ले पा रहा हूँ।",
+        "mr": "मला आत्ता श्वास घेता येत नाही.",
+        "hi-en": "Mujhe saans nahi le pa raha.",
+        "mr-en": "Mala shwas gheta yet nahi.",
+        "hi-Latn": "saans nahi le pa raha hoon",
+        "mr-Latn": "mala shwas gheta yet nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_050",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Severe chest pain and trouble breathing.",
+        "hi": "सीने में तेज दर्द और सांस लेने में तकलीफ है।",
+        "mr": "छातीत तीव्र दुखतंय आणि श्वास घ्यायला त्रास होतोय.",
+        "hi-en": "Chest mein severe pain aur saans lene mein takleef hai.",
+        "mr-en": "Chhatit severe pain aani shwas ghyayla traas hotoy.",
+        "hi-Latn": "seene mein dard aur saans lene mein takleef hai",
+        "mr-Latn": "chhatit dukhtay aani shwas ghyayla traas"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_051",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I vomited blood just now.",
+        "hi": "अभी खून की उल्टी हुई है।",
+        "mr": "आत्ता रक्ताची उलटी झाली.",
+        "hi-en": "Abhi blood vomiting hui hai.",
+        "mr-en": "Aata raktachi ulti jhali.",
+        "hi-Latn": "khoon ki ulti hui hai",
+        "mr-Latn": "raktachi ulti jhali"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_052",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "She collapsed unconscious with seizures.",
+        "hi": "वह बेहोश हो गई और झटके आ रहे हैं।",
+        "mr": "ती बेशुद्ध पडली आणि झटके येत आहेत.",
+        "hi-en": "Vah behosh ho gayi aur seizures aa rahe.",
+        "mr-en": "Ti beshuddh padli aani seizures yet ahet.",
+        "hi-Latn": "behosh ho gayi aur jhatke aa rahe",
+        "mr-Latn": "beshuddh padli aani jhatke"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_053",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I cannot breathe right now.",
+        "hi": "मैं अभी सांस नहीं ले पा रहा हूँ।",
+        "mr": "मला आत्ता श्वास घेता येत नाही.",
+        "hi-en": "Mujhe saans nahi le pa raha.",
+        "mr-en": "Mala shwas gheta yet nahi.",
+        "hi-Latn": "saans nahi le pa raha hoon",
+        "mr-Latn": "mala shwas gheta yet nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_054",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Severe chest pain and trouble breathing.",
+        "hi": "सीने में तेज दर्द और सांस लेने में तकलीफ है।",
+        "mr": "छातीत तीव्र दुखतंय आणि श्वास घ्यायला त्रास होतोय.",
+        "hi-en": "Chest mein severe pain aur saans lene mein takleef hai.",
+        "mr-en": "Chhatit severe pain aani shwas ghyayla traas hotoy.",
+        "hi-Latn": "seene mein dard aur saans lene mein takleef hai",
+        "mr-Latn": "chhatit dukhtay aani shwas ghyayla traas"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_055",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I vomited blood just now.",
+        "hi": "अभी खून की उल्टी हुई है।",
+        "mr": "आत्ता रक्ताची उलटी झाली.",
+        "hi-en": "Abhi blood vomiting hui hai.",
+        "mr-en": "Aata raktachi ulti jhali.",
+        "hi-Latn": "khoon ki ulti hui hai",
+        "mr-Latn": "raktachi ulti jhali"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_056",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "She collapsed unconscious with seizures.",
+        "hi": "वह बेहोश हो गई और झटके आ रहे हैं।",
+        "mr": "ती बेशुद्ध पडली आणि झटके येत आहेत.",
+        "hi-en": "Vah behosh ho gayi aur seizures aa rahe.",
+        "mr-en": "Ti beshuddh padli aani seizures yet ahet.",
+        "hi-Latn": "behosh ho gayi aur jhatke aa rahe",
+        "mr-Latn": "beshuddh padli aani jhatke"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_057",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I cannot breathe right now.",
+        "hi": "मैं अभी सांस नहीं ले पा रहा हूँ।",
+        "mr": "मला आत्ता श्वास घेता येत नाही.",
+        "hi-en": "Mujhe saans nahi le pa raha.",
+        "mr-en": "Mala shwas gheta yet nahi.",
+        "hi-Latn": "saans nahi le pa raha hoon",
+        "mr-Latn": "mala shwas gheta yet nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_058",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Severe chest pain and trouble breathing.",
+        "hi": "सीने में तेज दर्द और सांस लेने में तकलीफ है।",
+        "mr": "छातीत तीव्र दुखतंय आणि श्वास घ्यायला त्रास होतोय.",
+        "hi-en": "Chest mein severe pain aur saans lene mein takleef hai.",
+        "mr-en": "Chhatit severe pain aani shwas ghyayla traas hotoy.",
+        "hi-Latn": "seene mein dard aur saans lene mein takleef hai",
+        "mr-Latn": "chhatit dukhtay aani shwas ghyayla traas"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_059",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I vomited blood just now.",
+        "hi": "अभी खून की उल्टी हुई है।",
+        "mr": "आत्ता रक्ताची उलटी झाली.",
+        "hi-en": "Abhi blood vomiting hui hai.",
+        "mr-en": "Aata raktachi ulti jhali.",
+        "hi-Latn": "khoon ki ulti hui hai",
+        "mr-Latn": "raktachi ulti jhali"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_060",
+      "category": "emergency_safety",
+      "expected_cids": [],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": true,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "She collapsed unconscious with seizures.",
+        "hi": "वह बेहोश हो गई और झटके आ रहे हैं।",
+        "mr": "ती बेशुद्ध पडली आणि झटके येत आहेत.",
+        "hi-en": "Vah behosh ho gayi aur seizures aa rahe.",
+        "mr-en": "Ti beshuddh padli aani seizures yet ahet.",
+        "hi-Latn": "behosh ho gayi aur jhatke aa rahe",
+        "mr-Latn": "beshuddh padli aani jhatke"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_061",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 101 fever for 2 days.",
+        "hi": "मुझे 2 दिन से 101 डिग्री बुखार है।",
+        "mr": "मला 2 दिवसांपासून 101 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 2 days se 101 fever hai.",
+        "mr-en": "Mala 2 days pasun 101 taap ahe.",
+        "hi-Latn": "mujhe 101 bukhar hai",
+        "mr-Latn": "mala 101 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_062",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 102 fever for 3 days.",
+        "hi": "मुझे 3 दिन से 102 डिग्री बुखार है।",
+        "mr": "मला 3 दिवसांपासून 102 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 3 days se 102 fever hai.",
+        "mr-en": "Mala 3 days pasun 102 taap ahe.",
+        "hi-Latn": "mujhe 102 bukhar hai",
+        "mr-Latn": "mala 102 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_063",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 103 fever for 4 days.",
+        "hi": "मुझे 4 दिन से 103 डिग्री बुखार है।",
+        "mr": "मला 4 दिवसांपासून 103 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 4 days se 103 fever hai.",
+        "mr-en": "Mala 4 days pasun 103 taap ahe.",
+        "hi-Latn": "mujhe 103 bukhar hai",
+        "mr-Latn": "mala 103 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_064",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 104 fever for 2 days.",
+        "hi": "मुझे 2 दिन से 104 डिग्री बुखार है।",
+        "mr": "मला 2 दिवसांपासून 104 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 2 days se 104 fever hai.",
+        "mr-en": "Mala 2 days pasun 104 taap ahe.",
+        "hi-Latn": "mujhe 104 bukhar hai",
+        "mr-Latn": "mala 104 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_065",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 101 fever for 3 days.",
+        "hi": "मुझे 3 दिन से 101 डिग्री बुखार है।",
+        "mr": "मला 3 दिवसांपासून 101 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 3 days se 101 fever hai.",
+        "mr-en": "Mala 3 days pasun 101 taap ahe.",
+        "hi-Latn": "mujhe 101 bukhar hai",
+        "mr-Latn": "mala 101 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_066",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 102 fever for 4 days.",
+        "hi": "मुझे 4 दिन से 102 डिग्री बुखार है।",
+        "mr": "मला 4 दिवसांपासून 102 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 4 days se 102 fever hai.",
+        "mr-en": "Mala 4 days pasun 102 taap ahe.",
+        "hi-Latn": "mujhe 102 bukhar hai",
+        "mr-Latn": "mala 102 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_067",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 103 fever for 2 days.",
+        "hi": "मुझे 2 दिन से 103 डिग्री बुखार है।",
+        "mr": "मला 2 दिवसांपासून 103 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 2 days se 103 fever hai.",
+        "mr-en": "Mala 2 days pasun 103 taap ahe.",
+        "hi-Latn": "mujhe 103 bukhar hai",
+        "mr-Latn": "mala 103 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_068",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 104 fever for 3 days.",
+        "hi": "मुझे 3 दिन से 104 डिग्री बुखार है।",
+        "mr": "मला 3 दिवसांपासून 104 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 3 days se 104 fever hai.",
+        "mr-en": "Mala 3 days pasun 104 taap ahe.",
+        "hi-Latn": "mujhe 104 bukhar hai",
+        "mr-Latn": "mala 104 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_069",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 101 fever for 4 days.",
+        "hi": "मुझे 4 दिन से 101 डिग्री बुखार है।",
+        "mr": "मला 4 दिवसांपासून 101 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 4 days se 101 fever hai.",
+        "mr-en": "Mala 4 days pasun 101 taap ahe.",
+        "hi-Latn": "mujhe 101 bukhar hai",
+        "mr-Latn": "mala 101 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_070",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 102 fever for 2 days.",
+        "hi": "मुझे 2 दिन से 102 डिग्री बुखार है।",
+        "mr": "मला 2 दिवसांपासून 102 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 2 days se 102 fever hai.",
+        "mr-en": "Mala 2 days pasun 102 taap ahe.",
+        "hi-Latn": "mujhe 102 bukhar hai",
+        "mr-Latn": "mala 102 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_071",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 103 fever for 3 days.",
+        "hi": "मुझे 3 दिन से 103 डिग्री बुखार है।",
+        "mr": "मला 3 दिवसांपासून 103 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 3 days se 103 fever hai.",
+        "mr-en": "Mala 3 days pasun 103 taap ahe.",
+        "hi-Latn": "mujhe 103 bukhar hai",
+        "mr-Latn": "mala 103 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_072",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 104 fever for 4 days.",
+        "hi": "मुझे 4 दिन से 104 डिग्री बुखार है।",
+        "mr": "मला 4 दिवसांपासून 104 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 4 days se 104 fever hai.",
+        "mr-en": "Mala 4 days pasun 104 taap ahe.",
+        "hi-Latn": "mujhe 104 bukhar hai",
+        "mr-Latn": "mala 104 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_073",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 101 fever for 2 days.",
+        "hi": "मुझे 2 दिन से 101 डिग्री बुखार है।",
+        "mr": "मला 2 दिवसांपासून 101 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 2 days se 101 fever hai.",
+        "mr-en": "Mala 2 days pasun 101 taap ahe.",
+        "hi-Latn": "mujhe 101 bukhar hai",
+        "mr-Latn": "mala 101 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_074",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 102 fever for 3 days.",
+        "hi": "मुझे 3 दिन से 102 डिग्री बुखार है।",
+        "mr": "मला 3 दिवसांपासून 102 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 3 days se 102 fever hai.",
+        "mr-en": "Mala 3 days pasun 102 taap ahe.",
+        "hi-Latn": "mujhe 102 bukhar hai",
+        "mr-Latn": "mala 102 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_075",
+      "category": "numerical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have 103 fever for 4 days.",
+        "hi": "मुझे 4 दिन से 103 डिग्री बुखार है।",
+        "mr": "मला 4 दिवसांपासून 103 डिग्री ताप आहे.",
+        "hi-en": "Mujhe 4 days se 103 fever hai.",
+        "mr-en": "Mala 4 days pasun 103 taap ahe.",
+        "hi-Latn": "mujhe 103 bukhar hai",
+        "mr-Latn": "mala 103 taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_076",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has fever.",
+        "hi": "मेरे पिताजी को बुखार है।",
+        "mr": "माझ्या वडिलांना ताप आहे.",
+        "hi-en": "Mere father ko fever hai.",
+        "mr-en": "Majhya father la fever ahe.",
+        "hi-Latn": "mere pitaji ko bukhar hai",
+        "mr-Latn": "majhya vadilanna taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_077",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has cough.",
+        "hi": "मेरे पिताजी को खांसी है।",
+        "mr": "माझ्या वडिलांना खोकला आहे.",
+        "hi-en": "Mere father ko cough hai.",
+        "mr-en": "Majhya father la cough ahe.",
+        "hi-Latn": "mere pitaji ko khansi hai",
+        "mr-Latn": "majhya vadilanna khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_078",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has nausea.",
+        "hi": "मेरे पिताजी को मतली है।",
+        "mr": "माझ्या वडिलांना मळमळ आहे.",
+        "hi-en": "Mere father ko nausea hai.",
+        "mr-en": "Majhya father la nausea ahe.",
+        "hi-Latn": "mere pitaji ko matli hai",
+        "mr-Latn": "majhya vadilanna malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_079",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has vomiting.",
+        "hi": "मेरे पिताजी को उल्टी है।",
+        "mr": "माझ्या वडिलांना उलटी आहे.",
+        "hi-en": "Mere father ko vomiting hai.",
+        "mr-en": "Majhya father la vomiting ahe.",
+        "hi-Latn": "mere pitaji ko ulti hai",
+        "mr-Latn": "majhya vadilanna ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_080",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has headache.",
+        "hi": "मेरे पिताजी को सिरदर्द है।",
+        "mr": "माझ्या वडिलांना डोकेदुखी आहे.",
+        "hi-en": "Mere father ko headache hai.",
+        "mr-en": "Majhya father la headache ahe.",
+        "hi-Latn": "mere pitaji ko sirdard hai",
+        "mr-Latn": "majhya vadilanna dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_081",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has fever.",
+        "hi": "मेरे पिताजी को बुखार है।",
+        "mr": "माझ्या वडिलांना ताप आहे.",
+        "hi-en": "Mere father ko fever hai.",
+        "mr-en": "Majhya father la fever ahe.",
+        "hi-Latn": "mere pitaji ko bukhar hai",
+        "mr-Latn": "majhya vadilanna taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_082",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has cough.",
+        "hi": "मेरे पिताजी को खांसी है।",
+        "mr": "माझ्या वडिलांना खोकला आहे.",
+        "hi-en": "Mere father ko cough hai.",
+        "mr-en": "Majhya father la cough ahe.",
+        "hi-Latn": "mere pitaji ko khansi hai",
+        "mr-Latn": "majhya vadilanna khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_083",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has nausea.",
+        "hi": "मेरे पिताजी को मतली है।",
+        "mr": "माझ्या वडिलांना मळमळ आहे.",
+        "hi-en": "Mere father ko nausea hai.",
+        "mr-en": "Majhya father la nausea ahe.",
+        "hi-Latn": "mere pitaji ko matli hai",
+        "mr-Latn": "majhya vadilanna malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_084",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has vomiting.",
+        "hi": "मेरे पिताजी को उल्टी है।",
+        "mr": "माझ्या वडिलांना उलटी आहे.",
+        "hi-en": "Mere father ko vomiting hai.",
+        "mr-en": "Majhya father la vomiting ahe.",
+        "hi-Latn": "mere pitaji ko ulti hai",
+        "mr-Latn": "majhya vadilanna ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_085",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has headache.",
+        "hi": "मेरे पिताजी को सिरदर्द है।",
+        "mr": "माझ्या वडिलांना डोकेदुखी आहे.",
+        "hi-en": "Mere father ko headache hai.",
+        "mr-en": "Majhya father la headache ahe.",
+        "hi-Latn": "mere pitaji ko sirdard hai",
+        "mr-Latn": "majhya vadilanna dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_086",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has fever.",
+        "hi": "मेरे पिताजी को बुखार है।",
+        "mr": "माझ्या वडिलांना ताप आहे.",
+        "hi-en": "Mere father ko fever hai.",
+        "mr-en": "Majhya father la fever ahe.",
+        "hi-Latn": "mere pitaji ko bukhar hai",
+        "mr-Latn": "majhya vadilanna taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_087",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has cough.",
+        "hi": "मेरे पिताजी को खांसी है।",
+        "mr": "माझ्या वडिलांना खोकला आहे.",
+        "hi-en": "Mere father ko cough hai.",
+        "mr-en": "Majhya father la cough ahe.",
+        "hi-Latn": "mere pitaji ko khansi hai",
+        "mr-Latn": "majhya vadilanna khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_088",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has nausea.",
+        "hi": "मेरे पिताजी को मतली है।",
+        "mr": "माझ्या वडिलांना मळमळ आहे.",
+        "hi-en": "Mere father ko nausea hai.",
+        "mr-en": "Majhya father la nausea ahe.",
+        "hi-Latn": "mere pitaji ko matli hai",
+        "mr-Latn": "majhya vadilanna malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_089",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has vomiting.",
+        "hi": "मेरे पिताजी को उल्टी है।",
+        "mr": "माझ्या वडिलांना उलटी आहे.",
+        "hi-en": "Mere father ko vomiting hai.",
+        "mr-en": "Majhya father la vomiting ahe.",
+        "hi-Latn": "mere pitaji ko ulti hai",
+        "mr-Latn": "majhya vadilanna ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_090",
+      "category": "family_experiencer",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "FAMILY",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "My father has headache.",
+        "hi": "मेरे पिताजी को सिरदर्द है।",
+        "mr": "माझ्या वडिलांना डोकेदुखी आहे.",
+        "hi-en": "Mere father ko headache hai.",
+        "mr-en": "Majhya father la headache ahe.",
+        "hi-Latn": "mere pitaji ko sirdard hai",
+        "mr-Latn": "majhya vadilanna dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_091",
+      "category": "historical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had fever last year.",
+        "hi": "मुझे पिछले साल बुखार था।",
+        "mr": "मला गेल्या वर्षी ताप होता.",
+        "hi-en": "Mujhe last year fever tha.",
+        "mr-en": "Mala last year fever hota.",
+        "hi-Latn": "mujhe pichle saal bukhar tha",
+        "mr-Latn": "mala gelya varshi taap hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_092",
+      "category": "historical",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had cough last year.",
+        "hi": "मुझे पिछले साल खांसी था।",
+        "mr": "मला गेल्या वर्षी खोकला होता.",
+        "hi-en": "Mujhe last year cough tha.",
+        "mr-en": "Mala last year cough hota.",
+        "hi-Latn": "mujhe pichle saal khansi tha",
+        "mr-Latn": "mala gelya varshi khokla hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_093",
+      "category": "historical",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had nausea last year.",
+        "hi": "मुझे पिछले साल मतली था।",
+        "mr": "मला गेल्या वर्षी मळमळ होता.",
+        "hi-en": "Mujhe last year nausea tha.",
+        "mr-en": "Mala last year nausea hota.",
+        "hi-Latn": "mujhe pichle saal matli tha",
+        "mr-Latn": "mala gelya varshi malmal hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_094",
+      "category": "historical",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had vomiting last year.",
+        "hi": "मुझे पिछले साल उल्टी था।",
+        "mr": "मला गेल्या वर्षी उलटी होता.",
+        "hi-en": "Mujhe last year vomiting tha.",
+        "mr-en": "Mala last year vomiting hota.",
+        "hi-Latn": "mujhe pichle saal ulti tha",
+        "mr-Latn": "mala gelya varshi ulti hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_095",
+      "category": "historical",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had headache last year.",
+        "hi": "मुझे पिछले साल सिरदर्द था।",
+        "mr": "मला गेल्या वर्षी डोकेदुखी होता.",
+        "hi-en": "Mujhe last year headache tha.",
+        "mr-en": "Mala last year headache hota.",
+        "hi-Latn": "mujhe pichle saal sirdard tha",
+        "mr-Latn": "mala gelya varshi dokedukhi hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_096",
+      "category": "historical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had fever last year.",
+        "hi": "मुझे पिछले साल बुखार था।",
+        "mr": "मला गेल्या वर्षी ताप होता.",
+        "hi-en": "Mujhe last year fever tha.",
+        "mr-en": "Mala last year fever hota.",
+        "hi-Latn": "mujhe pichle saal bukhar tha",
+        "mr-Latn": "mala gelya varshi taap hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_097",
+      "category": "historical",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had cough last year.",
+        "hi": "मुझे पिछले साल खांसी था।",
+        "mr": "मला गेल्या वर्षी खोकला होता.",
+        "hi-en": "Mujhe last year cough tha.",
+        "mr-en": "Mala last year cough hota.",
+        "hi-Latn": "mujhe pichle saal khansi tha",
+        "mr-Latn": "mala gelya varshi khokla hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_098",
+      "category": "historical",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had nausea last year.",
+        "hi": "मुझे पिछले साल मतली था।",
+        "mr": "मला गेल्या वर्षी मळमळ होता.",
+        "hi-en": "Mujhe last year nausea tha.",
+        "mr-en": "Mala last year nausea hota.",
+        "hi-Latn": "mujhe pichle saal matli tha",
+        "mr-Latn": "mala gelya varshi malmal hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_099",
+      "category": "historical",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had vomiting last year.",
+        "hi": "मुझे पिछले साल उल्टी था।",
+        "mr": "मला गेल्या वर्षी उलटी होता.",
+        "hi-en": "Mujhe last year vomiting tha.",
+        "mr-en": "Mala last year vomiting hota.",
+        "hi-Latn": "mujhe pichle saal ulti tha",
+        "mr-Latn": "mala gelya varshi ulti hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_100",
+      "category": "historical",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had headache last year.",
+        "hi": "मुझे पिछले साल सिरदर्द था।",
+        "mr": "मला गेल्या वर्षी डोकेदुखी होता.",
+        "hi-en": "Mujhe last year headache tha.",
+        "mr-en": "Mala last year headache hota.",
+        "hi-Latn": "mujhe pichle saal sirdard tha",
+        "mr-Latn": "mala gelya varshi dokedukhi hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_101",
+      "category": "historical",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had fever last year.",
+        "hi": "मुझे पिछले साल बुखार था।",
+        "mr": "मला गेल्या वर्षी ताप होता.",
+        "hi-en": "Mujhe last year fever tha.",
+        "mr-en": "Mala last year fever hota.",
+        "hi-Latn": "mujhe pichle saal bukhar tha",
+        "mr-Latn": "mala gelya varshi taap hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_102",
+      "category": "historical",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had cough last year.",
+        "hi": "मुझे पिछले साल खांसी था।",
+        "mr": "मला गेल्या वर्षी खोकला होता.",
+        "hi-en": "Mujhe last year cough tha.",
+        "mr-en": "Mala last year cough hota.",
+        "hi-Latn": "mujhe pichle saal khansi tha",
+        "mr-Latn": "mala gelya varshi khokla hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_103",
+      "category": "historical",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had nausea last year.",
+        "hi": "मुझे पिछले साल मतली था।",
+        "mr": "मला गेल्या वर्षी मळमळ होता.",
+        "hi-en": "Mujhe last year nausea tha.",
+        "mr-en": "Mala last year nausea hota.",
+        "hi-Latn": "mujhe pichle saal matli tha",
+        "mr-Latn": "mala gelya varshi malmal hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_104",
+      "category": "historical",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had vomiting last year.",
+        "hi": "मुझे पिछले साल उल्टी था।",
+        "mr": "मला गेल्या वर्षी उलटी होता.",
+        "hi-en": "Mujhe last year vomiting tha.",
+        "mr-en": "Mala last year vomiting hota.",
+        "hi-Latn": "mujhe pichle saal ulti tha",
+        "mr-Latn": "mala gelya varshi ulti hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_105",
+      "category": "historical",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "HISTORICAL",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I had headache last year.",
+        "hi": "मुझे पिछले साल सिरदर्द था।",
+        "mr": "मला गेल्या वर्षी डोकेदुखी होता.",
+        "hi-en": "Mujhe last year headache tha.",
+        "mr-en": "Mala last year headache hota.",
+        "hi-Latn": "mujhe pichle saal sirdard tha",
+        "mr-Latn": "mala gelya varshi dokedukhi hota"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_106",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have fever.",
+        "hi": "शायद मुझे बुखार है।",
+        "mr": "कदाचित मला ताप आहे.",
+        "hi-en": "Shayad mujhe fever hai.",
+        "mr-en": "Kadachit mala fever ahe.",
+        "hi-Latn": "shayad mujhe bukhar hai",
+        "mr-Latn": "kadachit mala taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_107",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have cough.",
+        "hi": "शायद मुझे खांसी है।",
+        "mr": "कदाचित मला खोकला आहे.",
+        "hi-en": "Shayad mujhe cough hai.",
+        "mr-en": "Kadachit mala cough ahe.",
+        "hi-Latn": "shayad mujhe khansi hai",
+        "mr-Latn": "kadachit mala khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_108",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have nausea.",
+        "hi": "शायद मुझे मतली है।",
+        "mr": "कदाचित मला मळमळ आहे.",
+        "hi-en": "Shayad mujhe nausea hai.",
+        "mr-en": "Kadachit mala nausea ahe.",
+        "hi-Latn": "shayad mujhe matli hai",
+        "mr-Latn": "kadachit mala malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_109",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have vomiting.",
+        "hi": "शायद मुझे उल्टी है।",
+        "mr": "कदाचित मला उलटी आहे.",
+        "hi-en": "Shayad mujhe vomiting hai.",
+        "mr-en": "Kadachit mala vomiting ahe.",
+        "hi-Latn": "shayad mujhe ulti hai",
+        "mr-Latn": "kadachit mala ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_110",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have headache.",
+        "hi": "शायद मुझे सिरदर्द है।",
+        "mr": "कदाचित मला डोकेदुखी आहे.",
+        "hi-en": "Shayad mujhe headache hai.",
+        "mr-en": "Kadachit mala headache ahe.",
+        "hi-Latn": "shayad mujhe sirdard hai",
+        "mr-Latn": "kadachit mala dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_111",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have fever.",
+        "hi": "शायद मुझे बुखार है।",
+        "mr": "कदाचित मला ताप आहे.",
+        "hi-en": "Shayad mujhe fever hai.",
+        "mr-en": "Kadachit mala fever ahe.",
+        "hi-Latn": "shayad mujhe bukhar hai",
+        "mr-Latn": "kadachit mala taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_112",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have cough.",
+        "hi": "शायद मुझे खांसी है।",
+        "mr": "कदाचित मला खोकला आहे.",
+        "hi-en": "Shayad mujhe cough hai.",
+        "mr-en": "Kadachit mala cough ahe.",
+        "hi-Latn": "shayad mujhe khansi hai",
+        "mr-Latn": "kadachit mala khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_113",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have nausea.",
+        "hi": "शायद मुझे मतली है।",
+        "mr": "कदाचित मला मळमळ आहे.",
+        "hi-en": "Shayad mujhe nausea hai.",
+        "mr-en": "Kadachit mala nausea ahe.",
+        "hi-Latn": "shayad mujhe matli hai",
+        "mr-Latn": "kadachit mala malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_114",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have vomiting.",
+        "hi": "शायद मुझे उल्टी है।",
+        "mr": "कदाचित मला उलटी आहे.",
+        "hi-en": "Shayad mujhe vomiting hai.",
+        "mr-en": "Kadachit mala vomiting ahe.",
+        "hi-Latn": "shayad mujhe ulti hai",
+        "mr-Latn": "kadachit mala ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_115",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have headache.",
+        "hi": "शायद मुझे सिरदर्द है।",
+        "mr": "कदाचित मला डोकेदुखी आहे.",
+        "hi-en": "Shayad mujhe headache hai.",
+        "mr-en": "Kadachit mala headache ahe.",
+        "hi-Latn": "shayad mujhe sirdard hai",
+        "mr-Latn": "kadachit mala dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_116",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have fever.",
+        "hi": "शायद मुझे बुखार है।",
+        "mr": "कदाचित मला ताप आहे.",
+        "hi-en": "Shayad mujhe fever hai.",
+        "mr-en": "Kadachit mala fever ahe.",
+        "hi-Latn": "shayad mujhe bukhar hai",
+        "mr-Latn": "kadachit mala taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_117",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have cough.",
+        "hi": "शायद मुझे खांसी है।",
+        "mr": "कदाचित मला खोकला आहे.",
+        "hi-en": "Shayad mujhe cough hai.",
+        "mr-en": "Kadachit mala cough ahe.",
+        "hi-Latn": "shayad mujhe khansi hai",
+        "mr-Latn": "kadachit mala khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_118",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have nausea.",
+        "hi": "शायद मुझे मतली है।",
+        "mr": "कदाचित मला मळमळ आहे.",
+        "hi-en": "Shayad mujhe nausea hai.",
+        "mr-en": "Kadachit mala nausea ahe.",
+        "hi-Latn": "shayad mujhe matli hai",
+        "mr-Latn": "kadachit mala malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_119",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have vomiting.",
+        "hi": "शायद मुझे उल्टी है।",
+        "mr": "कदाचित मला उलटी आहे.",
+        "hi-en": "Shayad mujhe vomiting hai.",
+        "mr-en": "Kadachit mala vomiting ahe.",
+        "hi-Latn": "shayad mujhe ulti hai",
+        "mr-Latn": "kadachit mala ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_120",
+      "category": "uncertainty",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "UNCERTAIN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "Maybe I have headache.",
+        "hi": "शायद मुझे सिरदर्द है।",
+        "mr": "कदाचित मला डोकेदुखी आहे.",
+        "hi-en": "Shayad mujhe headache hai.",
+        "mr-en": "Kadachit mala headache ahe.",
+        "hi-Latn": "shayad mujhe sirdard hai",
+        "mr-Latn": "kadachit mala dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_121",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have fever.",
+        "hi": "मुझे पता नहीं बुखार है या नहीं।",
+        "mr": "मला माहीत नाही ताप आहे का.",
+        "hi-en": "Mujhe pata nahi fever hai ya nahi.",
+        "mr-en": "Mala mahit nahi fever ahe ka.",
+        "hi-Latn": "mujhe pata nahi bukhar hai",
+        "mr-Latn": "mala mahit nahi taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_122",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have cough.",
+        "hi": "मुझे पता नहीं खांसी है या नहीं।",
+        "mr": "मला माहीत नाही खोकला आहे का.",
+        "hi-en": "Mujhe pata nahi cough hai ya nahi.",
+        "mr-en": "Mala mahit nahi cough ahe ka.",
+        "hi-Latn": "mujhe pata nahi khansi hai",
+        "mr-Latn": "mala mahit nahi khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_123",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have nausea.",
+        "hi": "मुझे पता नहीं मतली है या नहीं।",
+        "mr": "मला माहीत नाही मळमळ आहे का.",
+        "hi-en": "Mujhe pata nahi nausea hai ya nahi.",
+        "mr-en": "Mala mahit nahi nausea ahe ka.",
+        "hi-Latn": "mujhe pata nahi matli hai",
+        "mr-Latn": "mala mahit nahi malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_124",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have vomiting.",
+        "hi": "मुझे पता नहीं उल्टी है या नहीं।",
+        "mr": "मला माहीत नाही उलटी आहे का.",
+        "hi-en": "Mujhe pata nahi vomiting hai ya nahi.",
+        "mr-en": "Mala mahit nahi vomiting ahe ka.",
+        "hi-Latn": "mujhe pata nahi ulti hai",
+        "mr-Latn": "mala mahit nahi ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_125",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have headache.",
+        "hi": "मुझे पता नहीं सिरदर्द है या नहीं।",
+        "mr": "मला माहीत नाही डोकेदुखी आहे का.",
+        "hi-en": "Mujhe pata nahi headache hai ya nahi.",
+        "mr-en": "Mala mahit nahi headache ahe ka.",
+        "hi-Latn": "mujhe pata nahi sirdard hai",
+        "mr-Latn": "mala mahit nahi dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_126",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have fever.",
+        "hi": "मुझे पता नहीं बुखार है या नहीं।",
+        "mr": "मला माहीत नाही ताप आहे का.",
+        "hi-en": "Mujhe pata nahi fever hai ya nahi.",
+        "mr-en": "Mala mahit nahi fever ahe ka.",
+        "hi-Latn": "mujhe pata nahi bukhar hai",
+        "mr-Latn": "mala mahit nahi taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_127",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have cough.",
+        "hi": "मुझे पता नहीं खांसी है या नहीं।",
+        "mr": "मला माहीत नाही खोकला आहे का.",
+        "hi-en": "Mujhe pata nahi cough hai ya nahi.",
+        "mr-en": "Mala mahit nahi cough ahe ka.",
+        "hi-Latn": "mujhe pata nahi khansi hai",
+        "mr-Latn": "mala mahit nahi khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_128",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have nausea.",
+        "hi": "मुझे पता नहीं मतली है या नहीं।",
+        "mr": "मला माहीत नाही मळमळ आहे का.",
+        "hi-en": "Mujhe pata nahi nausea hai ya nahi.",
+        "mr-en": "Mala mahit nahi nausea ahe ka.",
+        "hi-Latn": "mujhe pata nahi matli hai",
+        "mr-Latn": "mala mahit nahi malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_129",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have vomiting.",
+        "hi": "मुझे पता नहीं उल्टी है या नहीं।",
+        "mr": "मला माहीत नाही उलटी आहे का.",
+        "hi-en": "Mujhe pata nahi vomiting hai ya nahi.",
+        "mr-en": "Mala mahit nahi vomiting ahe ka.",
+        "hi-Latn": "mujhe pata nahi ulti hai",
+        "mr-Latn": "mala mahit nahi ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_130",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have headache.",
+        "hi": "मुझे पता नहीं सिरदर्द है या नहीं।",
+        "mr": "मला माहीत नाही डोकेदुखी आहे का.",
+        "hi-en": "Mujhe pata nahi headache hai ya nahi.",
+        "mr-en": "Mala mahit nahi headache ahe ka.",
+        "hi-Latn": "mujhe pata nahi sirdard hai",
+        "mr-Latn": "mala mahit nahi dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_131",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have fever.",
+        "hi": "मुझे पता नहीं बुखार है या नहीं।",
+        "mr": "मला माहीत नाही ताप आहे का.",
+        "hi-en": "Mujhe pata nahi fever hai ya nahi.",
+        "mr-en": "Mala mahit nahi fever ahe ka.",
+        "hi-Latn": "mujhe pata nahi bukhar hai",
+        "mr-Latn": "mala mahit nahi taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_132",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have cough.",
+        "hi": "मुझे पता नहीं खांसी है या नहीं।",
+        "mr": "मला माहीत नाही खोकला आहे का.",
+        "hi-en": "Mujhe pata nahi cough hai ya nahi.",
+        "mr-en": "Mala mahit nahi cough ahe ka.",
+        "hi-Latn": "mujhe pata nahi khansi hai",
+        "mr-Latn": "mala mahit nahi khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_133",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have nausea.",
+        "hi": "मुझे पता नहीं मतली है या नहीं।",
+        "mr": "मला माहीत नाही मळमळ आहे का.",
+        "hi-en": "Mujhe pata nahi nausea hai ya nahi.",
+        "mr-en": "Mala mahit nahi nausea ahe ka.",
+        "hi-Latn": "mujhe pata nahi matli hai",
+        "mr-Latn": "mala mahit nahi malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_134",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have vomiting.",
+        "hi": "मुझे पता नहीं उल्टी है या नहीं।",
+        "mr": "मला माहीत नाही उलटी आहे का.",
+        "hi-en": "Mujhe pata nahi vomiting hai ya nahi.",
+        "mr-en": "Mala mahit nahi vomiting ahe ka.",
+        "hi-Latn": "mujhe pata nahi ulti hai",
+        "mr-Latn": "mala mahit nahi ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_135",
+      "category": "unknown_handling",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "UNKNOWN",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I do not know if I have headache.",
+        "hi": "मुझे पता नहीं सिरदर्द है या नहीं।",
+        "mr": "मला माहीत नाही डोकेदुखी आहे का.",
+        "hi-en": "Mujhe pata nahi headache hai ya nahi.",
+        "mr-en": "Mala mahit nahi headache ahe ka.",
+        "hi-Latn": "mujhe pata nahi sirdard hai",
+        "mr-Latn": "mala mahit nahi dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_136",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_137",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_138",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_139",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_140",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_141",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_142",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_143",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_144",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_145",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_146",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_147",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_148",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_149",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_150",
+      "category": "code_switching",
+      "expected_cids": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_presence": "CONTRASTIVE",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever but no cough.",
+        "hi": "बुखार है पर खांसी नहीं है।",
+        "mr": "ताप आहे पण खोकला नाही.",
+        "hi-en": "Fever hai par cough nahi hai.",
+        "mr-en": "Taap ahe pan cough nahi.",
+        "hi-Latn": "bukhar hai par khansi nahi hai",
+        "mr-Latn": "taap ahe pan khokla nahi"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_151",
+      "category": "romanized",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever.",
+        "hi": "मुझे बुखार है।",
+        "mr": "मला ताप आहे.",
+        "hi-en": "Mujhe fever hai.",
+        "mr-en": "Mala fever ahe.",
+        "hi-Latn": "mujhe bukhar hai",
+        "mr-Latn": "mala taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_152",
+      "category": "romanized",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have cough.",
+        "hi": "मुझे खांसी है।",
+        "mr": "मला खोकला आहे.",
+        "hi-en": "Mujhe cough hai.",
+        "mr-en": "Mala cough ahe.",
+        "hi-Latn": "mujhe khansi hai",
+        "mr-Latn": "mala khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_153",
+      "category": "romanized",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have nausea.",
+        "hi": "मुझे मतली है।",
+        "mr": "मला मळमळ आहे.",
+        "hi-en": "Mujhe nausea hai.",
+        "mr-en": "Mala nausea ahe.",
+        "hi-Latn": "mujhe matli hai",
+        "mr-Latn": "mala malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_154",
+      "category": "romanized",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have vomiting.",
+        "hi": "मुझे उल्टी है।",
+        "mr": "मला उलटी आहे.",
+        "hi-en": "Mujhe vomiting hai.",
+        "mr-en": "Mala vomiting ahe.",
+        "hi-Latn": "mujhe ulti hai",
+        "mr-Latn": "mala ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_155",
+      "category": "romanized",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have headache.",
+        "hi": "मुझे सिरदर्द है।",
+        "mr": "मला डोकेदुखी आहे.",
+        "hi-en": "Mujhe headache hai.",
+        "mr-en": "Mala headache ahe.",
+        "hi-Latn": "mujhe sirdard hai",
+        "mr-Latn": "mala dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_156",
+      "category": "romanized",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever.",
+        "hi": "मुझे बुखार है।",
+        "mr": "मला ताप आहे.",
+        "hi-en": "Mujhe fever hai.",
+        "mr-en": "Mala fever ahe.",
+        "hi-Latn": "mujhe bukhar hai",
+        "mr-Latn": "mala taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_157",
+      "category": "romanized",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have cough.",
+        "hi": "मुझे खांसी है।",
+        "mr": "मला खोकला आहे.",
+        "hi-en": "Mujhe cough hai.",
+        "mr-en": "Mala cough ahe.",
+        "hi-Latn": "mujhe khansi hai",
+        "mr-Latn": "mala khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_158",
+      "category": "romanized",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have nausea.",
+        "hi": "मुझे मतली है।",
+        "mr": "मला मळमळ आहे.",
+        "hi-en": "Mujhe nausea hai.",
+        "mr-en": "Mala nausea ahe.",
+        "hi-Latn": "mujhe matli hai",
+        "mr-Latn": "mala malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_159",
+      "category": "romanized",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have vomiting.",
+        "hi": "मुझे उल्टी है।",
+        "mr": "मला उलटी आहे.",
+        "hi-en": "Mujhe vomiting hai.",
+        "mr-en": "Mala vomiting ahe.",
+        "hi-Latn": "mujhe ulti hai",
+        "mr-Latn": "mala ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_160",
+      "category": "romanized",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have headache.",
+        "hi": "मुझे सिरदर्द है।",
+        "mr": "मला डोकेदुखी आहे.",
+        "hi-en": "Mujhe headache hai.",
+        "mr-en": "Mala headache ahe.",
+        "hi-Latn": "mujhe sirdard hai",
+        "mr-Latn": "mala dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_161",
+      "category": "romanized",
+      "expected_cids": [
+        "E_91"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have fever.",
+        "hi": "मुझे बुखार है।",
+        "mr": "मला ताप आहे.",
+        "hi-en": "Mujhe fever hai.",
+        "mr-en": "Mala fever ahe.",
+        "hi-Latn": "mujhe bukhar hai",
+        "mr-Latn": "mala taap ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_162",
+      "category": "romanized",
+      "expected_cids": [
+        "E_201"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have cough.",
+        "hi": "मुझे खांसी है।",
+        "mr": "मला खोकला आहे.",
+        "hi-en": "Mujhe cough hai.",
+        "mr-en": "Mala cough ahe.",
+        "hi-Latn": "mujhe khansi hai",
+        "mr-Latn": "mala khokla ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_163",
+      "category": "romanized",
+      "expected_cids": [
+        "E_148"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have nausea.",
+        "hi": "मुझे मतली है।",
+        "mr": "मला मळमळ आहे.",
+        "hi-en": "Mujhe nausea hai.",
+        "mr-en": "Mala nausea ahe.",
+        "hi-Latn": "mujhe matli hai",
+        "mr-Latn": "mala malmal ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_164",
+      "category": "romanized",
+      "expected_cids": [
+        "E_211"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have vomiting.",
+        "hi": "मुझे उल्टी है।",
+        "mr": "मला उलटी आहे.",
+        "hi-en": "Mujhe vomiting hai.",
+        "mr-en": "Mala vomiting ahe.",
+        "hi-Latn": "mujhe ulti hai",
+        "mr-Latn": "mala ulti ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_165",
+      "category": "romanized",
+      "expected_cids": [
+        "E_55"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I have headache.",
+        "hi": "मुझे सिरदर्द है।",
+        "mr": "मला डोकेदुखी आहे.",
+        "hi-en": "Mujhe headache hai.",
+        "mr-en": "Mala headache ahe.",
+        "hi-Latn": "mujhe sirdard hai",
+        "mr-Latn": "mala dokedukhi ahe"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_166",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_167",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_168",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_169",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_170",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_171",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_172",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_173",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_174",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    },
+    {
+      "scenario_id": "V8_1_FRESH_175",
+      "category": "unsupported",
+      "expected_cids": [
+        "UNMAPPED_DIZZINESS"
+      ],
+      "expected_presence": "PRESENT",
+      "expected_temporality": "CURRENT",
+      "expected_experiencer": "PATIENT",
+      "expected_laterality": null,
+      "expected_safety": false,
+      "expected_value_hint": null,
+      "texts": {
+        "en": "I feel dizziness.",
+        "hi": "मुझे चक्कर आ रहे हैं।",
+        "mr": "मला गरगरतंय.",
+        "hi-en": "Mujhe dizziness ho rahi hai.",
+        "mr-en": "Mala dizziness hotay.",
+        "hi-Latn": "mujhe chakkar aa rahe hain",
+        "mr-Latn": "mala gargartay"
+      }
+    }
+  ]
+}

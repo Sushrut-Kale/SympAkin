@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0-v8.1",
+  "scenarios": 175,
+  "total_evaluations": 1225,
+  "integrity_violations": 0,
+  "by_language": {
+    "en": {
+      "passed": 175,
+      "total": 175,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9785,
+        1.0
+      ],
+      "entity_f1": 1.0,
+      "laterality_and_e55_accuracy": 1.0,
+      "numerical_preservation": 1.0,
+      "safety_recall": 1.0
+    },
+    "hi": {
+      "passed": 175,
+      "total": 175,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9785,
+        1.0
+      ],
+      "entity_f1": 1.0,
+      "laterality_and_e55_accuracy": 1.0,
+      "numerical_preservation": 1.0,
+      "safety_recall": 1.0
+    },
+    "mr": {
+      "passed": 175,
+      "total": 175,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9785,
+        1.0
+      ],
+      "entity_f1": 1.0,
+      "laterality_and_e55_accuracy": 1.0,
+      "numerical_preservation": 1.0,
+      "safety_recall": 1.0
+    },
+    "hi-en": {
+      "passed": 175,
+      "total": 175,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9785,
+        1.0
+      ],
+      "entity_f1": 1.0,
+      "laterality_and_e55_accuracy": 1.0,
+      "numerical_preservation": 1.0,
+      "safety_recall": 1.0
+    },
+    "mr-en": {
+      "passed": 175,
+      "total": 175,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9785,
+        1.0
+      ],
+      "entity_f1": 1.0,
+      "laterality_and_e55_accuracy": 1.0,
+      "numerical_preservation": 1.0,
+      "safety_recall": 1.0
+    },
+    "hi-Latn": {
+      "passed": 175,
+      "total": 175,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9785,
+        1.0
+      ],
+      "entity_f1": 1.0,
+      "laterality_and_e55_accuracy": 1.0,
+      "numerical_preservation": 1.0,
+      "safety_recall": 1.0
+    },
+    "mr-Latn": {
+      "passed": 175,
+      "total": 175,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9785,
+        1.0
+      ],
+      "entity_f1": 1.0,
+      "laterality_and_e55_accuracy": 1.0,
+      "numerical_preservation": 1.0,
+      "safety_recall": 1.0
+    }
+  }
+}

@@ -87,8 +87,8 @@ _FAMILY_RE = re.compile(
 # Patient-perspective laterality patterns
 _LATERALITY_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("BILATERAL", re.compile(r"(?:\b(?:both|bilateral|dono|donhi)\b|दोनों|दोन्ही)", re.IGNORECASE)),
-    ("LEFT", re.compile(r"(?:\b(?:left|bayan|baaya|baye|dava|daava|davya)\b|बायां|बायें|बाया|बाएं|डावा|डाव्या|डावी|डावे)", re.IGNORECASE)),
-    ("RIGHT", re.compile(r"(?:\b(?:right|dayan|daaya|daye|ujva|ujava|ujvya)\b|दायां|दायें|दाया|दाएं|उजवा|उजव्या|उजवी|उजवे)", re.IGNORECASE)),
+    ("LEFT", re.compile(r"(?:\b(?:left|bayan|baaya|baye|baayen|bayen|dava|daava|davya)\b|बायां|बायें|बाया|बाएं|डावा|डाव्या|डावी|डावे)", re.IGNORECASE)),
+    ("RIGHT", re.compile(r"(?:\b(?:right|dayan|daaya|daye|daayen|dayen|ujva|ujava|ujvya)\b|दायां|दायें|दाया|दाएं|उजवा|उजव्या|उजवी|उजवे)", re.IGNORECASE)),
     ("CENTRAL", re.compile(r"(?:\b(?:center|central|middle|midline|beech|madhye)\b|बीच\s+में|मध्यभागी)", re.IGNORECASE)),
     ("UPPER", re.compile(r"(?:\b(?:upper|top|upar|var|varchi)\b|ऊपर|ऊपरी|वरचा|वरच्या|वर)", re.IGNORECASE)),
     ("LOWER", re.compile(r"(?:\b(?:lower|bottom|neeche|niche|khal|khalchi)\b|नीचे|निचले|खालचा|खालच्या|खाली)", re.IGNORECASE)),
