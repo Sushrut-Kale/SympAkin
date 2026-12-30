@@ -1,0 +1,584 @@
+{
+  "candidate_id": "SYMPAKIN_DIGITAL_HUMAN_V7_0_B_DEV",
+  "blender_version": "5.3.1",
+  "license": "CC0-1.0 (MakeHuman / MPFB2 community assets)",
+  "bone_count": 163,
+  "removed_helper_vertices": 5778,
+  "stylus_parent_bone": "wrist.R",
+  "landmarks": {
+    "forward_sign": -1.0,
+    "front_y": -0.1691,
+    "max_z": 0.9341,
+    "mouth": [
+      0.0,
+      -0.1574,
+      0.7554
+    ],
+    "eye_l": [
+      0.0304,
+      -0.1336,
+      0.823
+    ],
+    "eye_r": [
+      -0.0304,
+      -0.1336,
+      0.823
+    ],
+    "brow_z": 0.8333,
+    "nose": [
+      0.0,
+      -0.1691,
+      0.7828
+    ],
+    "chin_z": 0.7021,
+    "mouth_half_w": 0.028
+  },
+  "viseme_targets_count": 15,
+  "expression_targets_count": 45,
+  "total_morph_targets": 60,
+  "viseme_names": [
+    "viseme_sil",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+  ],
+  "expression_names": [
+    "jawOpen",
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "mouthClose",
+    "mouthFunnel",
+    "mouthPucker",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthSmile",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "browDownLeft",
+    "browDownRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookInLeft",
+    "eyeLookOutLeft",
+    "eyeLookInRight",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight"
+  ],
+  "morph_deformation_stats": {
+    "viseme_sil": {
+      "moved_verts": 0,
+      "max_disp_mm": 0.0
+    },
+    "viseme_PP": {
+      "moved_verts": 1132,
+      "max_disp_mm": 4.57
+    },
+    "viseme_FF": {
+      "moved_verts": 1188,
+      "max_disp_mm": 5.9
+    },
+    "viseme_TH": {
+      "moved_verts": 1207,
+      "max_disp_mm": 8.08
+    },
+    "viseme_DD": {
+      "moved_verts": 1310,
+      "max_disp_mm": 8.06
+    },
+    "viseme_kk": {
+      "moved_verts": 1222,
+      "max_disp_mm": 10.77
+    },
+    "viseme_CH": {
+      "moved_verts": 1550,
+      "max_disp_mm": 11.33
+    },
+    "viseme_SS": {
+      "moved_verts": 1375,
+      "max_disp_mm": 5.79
+    },
+    "viseme_nn": {
+      "moved_verts": 1284,
+      "max_disp_mm": 8.03
+    },
+    "viseme_RR": {
+      "moved_verts": 1395,
+      "max_disp_mm": 8.97
+    },
+    "viseme_aa": {
+      "moved_verts": 1266,
+      "max_disp_mm": 19.67
+    },
+    "viseme_E": {
+      "moved_verts": 1383,
+      "max_disp_mm": 12.62
+    },
+    "viseme_I": {
+      "moved_verts": 1423,
+      "max_disp_mm": 9.03
+    },
+    "viseme_O": {
+      "moved_verts": 2248,
+      "max_disp_mm": 17.68
+    },
+    "viseme_U": {
+      "moved_verts": 1473,
+      "max_disp_mm": 10.86
+    },
+    "jawOpen": {
+      "moved_verts": 672,
+      "max_disp_mm": 18.22
+    },
+    "jawForward": {
+      "moved_verts": 672,
+      "max_disp_mm": 6.5
+    },
+    "jawLeft": {
+      "moved_verts": 672,
+      "max_disp_mm": 6.0
+    },
+    "jawRight": {
+      "moved_verts": 672,
+      "max_disp_mm": 6.0
+    },
+    "mouthClose": {
+      "moved_verts": 1110,
+      "max_disp_mm": 6.9
+    },
+    "mouthFunnel": {
+      "moved_verts": 1524,
+      "max_disp_mm": 7.64
+    },
+    "mouthPucker": {
+      "moved_verts": 1402,
+      "max_disp_mm": 10.04
+    },
+    "mouthStretchLeft": {
+      "moved_verts": 1183,
+      "max_disp_mm": 6.44
+    },
+    "mouthStretchRight": {
+      "moved_verts": 1183,
+      "max_disp_mm": 6.44
+    },
+    "mouthSmileLeft": {
+      "moved_verts": 1199,
+      "max_disp_mm": 7.67
+    },
+    "mouthSmileRight": {
+      "moved_verts": 1199,
+      "max_disp_mm": 7.67
+    },
+    "mouthSmile": {
+      "moved_verts": 1376,
+      "max_disp_mm": 7.24
+    },
+    "mouthFrownLeft": {
+      "moved_verts": 1171,
+      "max_disp_mm": 5.58
+    },
+    "mouthFrownRight": {
+      "moved_verts": 1171,
+      "max_disp_mm": 5.58
+    },
+    "mouthPressLeft": {
+      "moved_verts": 612,
+      "max_disp_mm": 3.55
+    },
+    "mouthPressRight": {
+      "moved_verts": 612,
+      "max_disp_mm": 3.55
+    },
+    "mouthRollLower": {
+      "moved_verts": 605,
+      "max_disp_mm": 5.38
+    },
+    "mouthRollUpper": {
+      "moved_verts": 648,
+      "max_disp_mm": 5.12
+    },
+    "mouthLowerDownLeft": {
+      "moved_verts": 324,
+      "max_disp_mm": 4.88
+    },
+    "mouthLowerDownRight": {
+      "moved_verts": 324,
+      "max_disp_mm": 4.88
+    },
+    "mouthUpperUpLeft": {
+      "moved_verts": 356,
+      "max_disp_mm": 4.43
+    },
+    "mouthUpperUpRight": {
+      "moved_verts": 356,
+      "max_disp_mm": 4.43
+    },
+    "cheekSquintLeft": {
+      "moved_verts": 2256,
+      "max_disp_mm": 5.12
+    },
+    "cheekSquintRight": {
+      "moved_verts": 2256,
+      "max_disp_mm": 5.12
+    },
+    "noseSneerLeft": {
+      "moved_verts": 1595,
+      "max_disp_mm": 3.87
+    },
+    "noseSneerRight": {
+      "moved_verts": 1595,
+      "max_disp_mm": 3.87
+    },
+    "browInnerUp": {
+      "moved_verts": 1835,
+      "max_disp_mm": 9.24
+    },
+    "browOuterUpLeft": {
+      "moved_verts": 1181,
+      "max_disp_mm": 6.77
+    },
+    "browOuterUpRight": {
+      "moved_verts": 1181,
+      "max_disp_mm": 6.77
+    },
+    "browDownLeft": {
+      "moved_verts": 1678,
+      "max_disp_mm": 9.47
+    },
+    "browDownRight": {
+      "moved_verts": 1678,
+      "max_disp_mm": 9.47
+    },
+    "eyeSquintLeft": {
+      "moved_verts": 1283,
+      "max_disp_mm": 3.8
+    },
+    "eyeSquintRight": {
+      "moved_verts": 1283,
+      "max_disp_mm": 3.8
+    },
+    "eyeWideLeft": {
+      "moved_verts": 1287,
+      "max_disp_mm": 5.2
+    },
+    "eyeWideRight": {
+      "moved_verts": 1287,
+      "max_disp_mm": 5.2
+    },
+    "eyeBlinkLeft": {
+      "moved_verts": 1337,
+      "max_disp_mm": 10.86
+    },
+    "eyeBlinkRight": {
+      "moved_verts": 1337,
+      "max_disp_mm": 10.86
+    },
+    "eyeLookInLeft": {
+      "moved_verts": 1276,
+      "max_disp_mm": 3.0
+    },
+    "eyeLookOutLeft": {
+      "moved_verts": 1276,
+      "max_disp_mm": 3.0
+    },
+    "eyeLookInRight": {
+      "moved_verts": 1276,
+      "max_disp_mm": 3.0
+    },
+    "eyeLookOutRight": {
+      "moved_verts": 1276,
+      "max_disp_mm": 3.0
+    },
+    "eyeLookUpLeft": {
+      "moved_verts": 653,
+      "max_disp_mm": 2.6
+    },
+    "eyeLookUpRight": {
+      "moved_verts": 653,
+      "max_disp_mm": 2.6
+    },
+    "eyeLookDownLeft": {
+      "moved_verts": 1247,
+      "max_disp_mm": 3.36
+    },
+    "eyeLookDownRight": {
+      "moved_verts": 1247,
+      "max_disp_mm": 3.36
+    }
+  },
+  "teeth_morph_targets": [
+    "jawOpen",
+    "viseme_aa",
+    "viseme_O",
+    "viseme_E",
+    "viseme_kk",
+    "viseme_DD",
+    "viseme_CH",
+    "viseme_TH",
+    "viseme_nn"
+  ],
+  "animation_clips_count": 17,
+  "animation_clips": [
+    {
+      "name": "IDLE_SEATED",
+      "frames": 60,
+      "duration_seconds": 2.0
+    },
+    {
+      "name": "GREETING",
+      "frames": 45,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "LISTENING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ATTENTIVE_NOD",
+      "frames": 30,
+      "duration_seconds": 1.0
+    },
+    {
+      "name": "NOTE_TAKING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "TABLET_READING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "PROCESSING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ASKING_QUESTION",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "EXPLAINING",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "CLARIFYING",
+      "frames": 45,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "WAITING_FOR_CONFIRMATION",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "ACKNOWLEDGING",
+      "frames": 32,
+      "duration_seconds": 1.07
+    },
+    {
+      "name": "CONCERNED",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "SESSION_COMPLETE",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "FAREWELL",
+      "frames": 45,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "BODY_MAP_INDICATE",
+      "frames": 48,
+      "duration_seconds": 1.6
+    },
+    {
+      "name": "SUMMARY_EXPLAIN",
+      "frames": 54,
+      "duration_seconds": 1.8
+    }
+  ],
+  "pose_check": {
+    "upperleg01.L": [
+      0.101,
+      -0.029,
+      0.066
+    ],
+    "lowerleg01.L": [
+      0.125,
+      -0.366,
+      0.038
+    ],
+    "foot.L": [
+      0.129,
+      -0.411,
+      -0.337
+    ],
+    "upperarm01.L": [
+      0.233,
+      -0.021,
+      0.547
+    ],
+    "lowerarm01.L": [
+      0.247,
+      -0.088,
+      0.321
+    ],
+    "wrist.L": [
+      0.206,
+      -0.247,
+      0.376
+    ],
+    "upperarm01.R": [
+      -0.233,
+      -0.021,
+      0.547
+    ],
+    "lowerarm01.R": [
+      -0.25,
+      -0.087,
+      0.321
+    ],
+    "wrist.R": [
+      -0.215,
+      -0.25,
+      0.372
+    ]
+  },
+  "meshes_lod2_snapshot": [
+    {
+      "name": "Doctor_Stethoscope_Tube",
+      "vertices": 108,
+      "polygons": 96,
+      "morph_targets": 0
+    },
+    {
+      "name": "SympAkin_Doctor_Body",
+      "vertices": 13380,
+      "polygons": 13378,
+      "morph_targets": 60
+    },
+    {
+      "name": "SympAkin_Doctor_Body.low-poly",
+      "vertices": 96,
+      "polygons": 86,
+      "morph_targets": 0
+    },
+    {
+      "name": "SympAkin_Doctor_Body.teeth_base",
+      "vertices": 3868,
+      "polygons": 3560,
+      "morph_targets": 9
+    },
+    {
+      "name": "SympAkin_Doctor_Body.eyebrow002",
+      "vertices": 124,
+      "polygons": 96,
+      "morph_targets": 0
+    },
+    {
+      "name": "SympAkin_Doctor_Body.eyelashes01",
+      "vertices": 250,
+      "polygons": 184,
+      "morph_targets": 0
+    },
+    {
+      "name": "SympAkin_Doctor_Body.short02",
+      "vertices": 321,
+      "polygons": 510,
+      "morph_targets": 0
+    },
+    {
+      "name": "SympAkin_Doctor_Body.toigo_male_suit_tie_and_jacket",
+      "vertices": 1813,
+      "polygons": 2736,
+      "morph_targets": 0
+    },
+    {
+      "name": "SympAkin_Doctor_Body.shoes03",
+      "vertices": 437,
+      "polygons": 585,
+      "morph_targets": 0
+    },
+    {
+      "name": "Doctor_Stethoscope_Diaphragm",
+      "vertices": 64,
+      "polygons": 34,
+      "morph_targets": 0
+    },
+    {
+      "name": "Doctor_Research_ID_Badge",
+      "vertices": 8,
+      "polygons": 6,
+      "morph_targets": 0
+    },
+    {
+      "name": "Doctor_Stylus_Pen",
+      "vertices": 128,
+      "polygons": 68,
+      "morph_targets": 0
+    }
+  ],
+  "blend_file": {
+    "path": "S:\\SympAkin\\artifacts\\digital_human_v7_0_b\\models\\sympakin_doctor_v7_0_b.blend",
+    "bytes": 3058177,
+    "sha256": "a67a43ecc17e5151eaddcdad4e7418cb42407ecfb3aef2da79266ef118ce309f"
+  },
+  "glb_outputs": {
+    "doctor_primary.glb": {
+      "bytes": 9200804,
+      "sha256": "712c015e2e39ac1c7be2773b86fdc664e6ee1aa5edfbc87cc004ab6d565468de"
+    },
+    "doctor_lod1.glb": {
+      "bytes": 8824612,
+      "sha256": "dc57c8096d965cd4395cb8d0d8f077ceecdb7adaff5f06aed35db817ad8236d2"
+    },
+    "doctor_lod2.glb": {
+      "bytes": 8485520,
+      "sha256": "075400796c43c175f00d1d89099721ccdb8762b5eaa1ba519cbd18883379bc35"
+    }
+  }
+}

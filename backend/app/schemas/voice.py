@@ -73,10 +73,13 @@ class VoiceSynthesizeResponse(BaseModel):
     duration_seconds: float
     latency_ms: float
     time_to_first_audio_ms: float
+    first_playable_audio_ms: float | None = None
     engine: str
     voice_id: str
+    voice_license: str | None = None
     speech_rate: float
     original_text: str
     normalized_text: str
     sentence_timings: list[dict[str, Any]]
     envelope_50ms: list[float]
+    speech_timeline: dict[str, Any] | None = None

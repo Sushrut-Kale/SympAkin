@@ -479,6 +479,44 @@ export const VoiceTranscribeResponseSchema = z
   .passthrough();
 export type VoiceTranscribeResponse = z.infer<typeof VoiceTranscribeResponseSchema>;
 
+export const SpeechVisemeSpanSchema = z.object({
+  viseme_id: z.string(),
+  start_sec: z.number(),
+  end_sec: z.number(),
+  jaw_hint: z.number().optional(),
+  is_bilabial: z.boolean().optional(),
+  phonemes: z.array(z.string()).default([]),
+});
+
+export const SpeechAnimationTimelineSchema = z
+  .object({
+    timeline_version: z.string().default("1.0.0"),
+    utterance_id: z.string(),
+    session_id: z.string().nullable().optional(),
+    audio_id: z.string().optional(),
+    normalized_text: z.string().default(""),
+    voice_id: z.string().default(""),
+    sample_rate: z.number().default(24000),
+    audio_duration_sec: z.number(),
+    alignment_method: z.string(),
+    alignment_quality_status: z.string(),
+    phonemizer: z.string().optional(),
+    phonemes: z
+      .array(
+        z.object({
+          phoneme: z.string(),
+          viseme_id: z.string(),
+          start_sec: z.number(),
+          end_sec: z.number(),
+        }),
+      )
+      .default([]),
+    visemes: z.array(SpeechVisemeSpanSchema).default([]),
+    valid: z.boolean().default(true),
+  })
+  .passthrough();
+export type SpeechAnimationTimeline = z.infer<typeof SpeechAnimationTimelineSchema>;
+
 export const VoiceSynthesizeResponseSchema = z
   .object({
     request_id: z.string(),
@@ -489,8 +527,10 @@ export const VoiceSynthesizeResponseSchema = z
     duration_seconds: z.number(),
     latency_ms: z.number(),
     time_to_first_audio_ms: z.number(),
+    first_playable_audio_ms: z.number().nullable().optional(),
     engine: z.string(),
     voice_id: z.string(),
+    voice_license: z.string().nullable().optional(),
     speech_rate: z.number(),
     original_text: z.string(),
     normalized_text: z.string(),
@@ -505,6 +545,7 @@ export const VoiceSynthesizeResponseSchema = z
       )
       .default([]),
     envelope_50ms: z.array(z.number()).default([]),
+    speech_timeline: SpeechAnimationTimelineSchema.nullable().optional(),
   })
   .passthrough();
 export type VoiceSynthesizeResponse = z.infer<typeof VoiceSynthesizeResponseSchema>;

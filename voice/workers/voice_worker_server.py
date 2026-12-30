@@ -308,7 +308,13 @@ class VoiceWorkerRuntime:
                 raise RuntimeError(self.error_detail or "TTS engine unavailable")
 
             with self._tts_lock:
-                res = engine_obj.synthesize(text=text, voice_id=voice_id, speed=speed, cancel_event=cancel_ev)
+                res = engine_obj.synthesize(
+                    text=text,
+                    voice_id=voice_id,
+                    speed=speed,
+                    cancel_event=cancel_ev,
+                    session_id=data.get("session_id"),
+                )
 
             return {
                 "request_id": req_id,
@@ -319,8 +325,10 @@ class VoiceWorkerRuntime:
                 "duration_seconds": res.duration_seconds,
                 "latency_ms": res.latency_ms,
                 "time_to_first_audio_ms": res.time_to_first_audio_ms,
+                "first_playable_audio_ms": res.first_playable_audio_ms,
                 "engine": res.engine,
                 "voice_id": res.voice_id,
+                "voice_license": res.voice_license,
                 "speech_rate": res.speech_rate,
                 "original_text": res.original_text,
                 "normalized_text": res.normalized_text,
@@ -329,6 +337,7 @@ class VoiceWorkerRuntime:
                     for st in res.sentence_timings
                 ],
                 "envelope_50ms": list(res.envelope_50ms),
+                "speech_timeline": res.speech_timeline,
             }
         finally:
             self.finish_cancel(req_id)

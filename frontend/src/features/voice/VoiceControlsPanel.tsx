@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
-import { AlertTriangle, Check, Mic, MicOff, RotateCcw, Send, ShieldAlert, Square, Trash2 } from "lucide-react";
+import { AlertTriangle, Check, Hash, Mic, MicOff, RotateCcw, Send, ShieldAlert, Square, Trash2 } from "lucide-react";
 import { LocalMicrophoneRecorder, RecordedWavResult } from "@/features/voice/audioCapture";
+import { analyzeTranscriptQuantities, hasAmbiguousQuantityRisk } from "@/features/voice/numericalSafety";
 import { getApiErrorGuidance, sympakinApi } from "@/services/api/client";
 import { useDoctorAnimationStore } from "@/stores/doctorAnimationStore";
 import { useVoiceStore } from "@/stores/voiceStore";
@@ -296,6 +297,56 @@ export const VoiceControlsPanel: React.FC<VoiceControlsPanelProps> = ({
             placeholder="No clear words recognized — type or retry recording..."
             className="w-full rounded-lg border border-[#DCE8F0] bg-white px-3 py-2 text-sm text-[#183247]"
           />
+
+          {(() => {
+            const qtyFlags = analyzeTranscriptQuantities(transcriptionPreview);
+            if (qtyFlags.length === 0) return null;
+            const ambiguous = hasAmbiguousQuantityRisk(qtyFlags);
+            return (
+              <div
+                data-testid="quantity-safety-review"
+                className={`space-y-1.5 rounded-lg border p-2 text-[11px] ${
+                  ambiguous
+                    ? "border-[#F5D08A] bg-[#FFF8EB] text-[#8F5B00]"
+                    : "border-[#DCE8F0] bg-white text-[#183247]"
+                }`}
+              >
+                <div className="flex items-center gap-1.5 font-semibold">
+                  <Hash className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    Recognized Quantities &amp; Units ({qtyFlags.length}) — Verify exact values before approving (never auto-inferred)
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {qtyFlags.map((f) => (
+                    <span
+                      key={f.id}
+                      data-testid={`qty-flag-${f.category}`}
+                      className={`rounded-full border px-2 py-0.5 font-medium ${
+                        f.missingUnitHint || f.category === "RANGE"
+                          ? "border-[#F5D08A] bg-[#FEF3C7] text-[#92400E]"
+                          : f.negated
+                            ? "border-[#FECDCA] bg-[#FEF2F2] text-[#991B1B]"
+                            : "border-[#CFE6F5] bg-[#E1EFF8] text-[#183247]"
+                      }`}
+                    >
+                      {f.category.replace("_", " ")}: &ldquo;{f.spanText}&rdquo;
+                      {f.negated ? " (negated)" : ""}
+                    </span>
+                  ))}
+                </div>
+                {qtyFlags.some((f) => f.clarificationPrompt) && (
+                  <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
+                    {qtyFlags
+                      .filter((f) => f.clarificationPrompt)
+                      .map((f) => (
+                        <li key={`${f.id}_p`}>{f.clarificationPrompt}</li>
+                      ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })()}
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
