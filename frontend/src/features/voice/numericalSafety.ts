@@ -28,7 +28,7 @@ export interface ExtractedQuantityFlag {
 const NUMBER_WORDS =
   "zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred";
 
-const NEGATION_PREFIX_RE = /\b(no|not|never|without|zero|none|denies|denied)\s+(?:any\s+|a\s+)?$/i;
+const NEGATION_PREFIX_RE = /\b(?:no|not|never|without|zero|none|denies|denied)\b[^.;,?!]{0,24}$/i;
 
 const RULES: Array<{ category: QuantityCategory; re: RegExp; missingUnitCheck?: (s: string) => string | null }> = [
   {
@@ -116,7 +116,7 @@ export function analyzeTranscriptQuantities(text: string): ExtractedQuantityFlag
       }
       const start = m.index;
       const end = m.index + m[0].length;
-      const prefix = input.slice(Math.max(0, start - 26), start);
+      const prefix = input.slice(Math.max(0, start - 36), start);
       const negated = NEGATION_PREFIX_RE.test(prefix) || /^(?:no|zero)\b/i.test(spanText);
 
       // Avoid double-flagging inner sub-spans already captured by higher-priority categories

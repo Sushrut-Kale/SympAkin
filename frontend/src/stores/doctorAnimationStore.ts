@@ -10,7 +10,7 @@ export interface DoctorAnimationStoreState {
   animationState: DoctorAnimationState;
   activeClip: string;
   activityLabel: string;
-  gazeTarget: "PATIENT" | "TABLET" | "DESK_SCREEN" | "NEUTRAL";
+  gazeTarget: "PATIENT" | "TABLET" | "DESK_SCREEN" | "BODY_MAP" | "NEUTRAL";
   assetStatus: "LOADING" | "READY" | "FALLBACK_2D" | "ERROR";
   assetDetail: string | null;
   lastTransitionReason: string;

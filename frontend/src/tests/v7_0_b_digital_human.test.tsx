@@ -28,22 +28,22 @@ const SAMPLE_TIMELINE: SpeechAnimationTimeline = {
 describe("V7.0-B numericalSafety (Stage-A conservative review)", () => {
   it("flags bare temperature without explicit F/C unit as uncertain", () => {
     const items = analyzeTranscriptQuantities("I have had a temperature of 102 since yesterday.");
-    expect(items.some((q) => q.kind === "temperature" && q.needsReview)).toBe(true);
+    expect(items.some((q) => q.category === "TEMPERATURE" && Boolean(q.missingUnitHint))).toBe(true);
     expect(hasAmbiguousQuantityRisk(items)).toBe(true);
   });
 
   it("extracts durations, pain scales, dosages, vitals, and number words cleanly", () => {
     const txt = "Pain is 8 out of 10 for four days, took 400 mg ibuprofen, BP 140/90, SpO2 97%.";
     const items = analyzeTranscriptQuantities(txt);
-    expect(items.some((q) => q.kind === "pain_scale")).toBe(true);
-    expect(items.some((q) => q.kind === "duration")).toBe(true);
-    expect(items.some((q) => q.kind === "medication_dose")).toBe(true);
-    expect(items.some((q) => q.kind === "vital_sign")).toBe(true);
+    expect(items.some((q) => q.category === "PAIN_SEVERITY")).toBe(true);
+    expect(items.some((q) => q.category === "DURATION")).toBe(true);
+    expect(items.some((q) => q.category === "MEDICATION_DOSE")).toBe(true);
+    expect(items.some((q) => q.category === "VITAL_MEASUREMENT")).toBe(true);
   });
 
   it("marks negated quantities explicitly without dropping negation cue", () => {
     const items = analyzeTranscriptQuantities("No fever of 101 F today, no vomiting.");
-    const temp = items.find((q) => q.kind === "temperature");
+    const temp = items.find((q) => q.category === "TEMPERATURE");
     expect(temp?.negated).toBe(true);
   });
 });

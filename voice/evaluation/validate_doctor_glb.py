@@ -74,22 +74,44 @@ def parse_glb(path: Path) -> tuple[dict[str, Any], bytes]:
 
 def read_accessor_floats(gltf: dict[str, Any], bin_chunk: bytes, acc_idx: int) -> np.ndarray:
     acc = gltf["accessors"][acc_idx]
-    bv = gltf["bufferViews"][acc["bufferView"]]
     comp_type = acc["componentType"]
     dtype = COMPONENT_DTYPE[comp_type]
     n_comp = TYPE_COMPONENTS[acc["type"]]
     count = int(acc["count"])
-    offset = int(bv.get("byteOffset", 0)) + int(acc.get("byteOffset", 0))
-    stride = bv.get("byteStride")
-    item_size = np.dtype(dtype).itemsize * n_comp
-    if stride and stride != item_size:
-        out = np.empty((count, n_comp), dtype=dtype)
-        for i in range(count):
-            start = offset + i * stride
-            out[i] = np.frombuffer(bin_chunk, dtype=dtype, count=n_comp, offset=start)
-        return out.astype(np.float32)
-    arr = np.frombuffer(bin_chunk, dtype=dtype, count=count * n_comp, offset=offset)
-    return arr.reshape((count, n_comp)).astype(np.float32)
+
+    if "bufferView" in acc:
+        bv = gltf["bufferViews"][acc["bufferView"]]
+        offset = int(bv.get("byteOffset", 0)) + int(acc.get("byteOffset", 0))
+        stride = bv.get("byteStride")
+        item_size = np.dtype(dtype).itemsize * n_comp
+        if stride and stride != item_size:
+            out = np.empty((count, n_comp), dtype=dtype)
+            for i in range(count):
+                start = offset + i * stride
+                out[i] = np.frombuffer(bin_chunk, dtype=dtype, count=n_comp, offset=start)
+            base = out.astype(np.float32)
+        else:
+            arr = np.frombuffer(bin_chunk, dtype=dtype, count=count * n_comp, offset=offset)
+            base = arr.reshape((count, n_comp)).astype(np.float32).copy()
+    else:
+        base = np.zeros((count, n_comp), dtype=np.float32)
+
+    sparse = acc.get("sparse")
+    if sparse:
+        scount = int(sparse["count"])
+        idx_info = sparse["indices"]
+        idx_bv = gltf["bufferViews"][idx_info["bufferView"]]
+        idx_dtype = COMPONENT_DTYPE[idx_info["componentType"]]
+        idx_off = int(idx_bv.get("byteOffset", 0)) + int(idx_info.get("byteOffset", 0))
+        indices = np.frombuffer(bin_chunk, dtype=idx_dtype, count=scount, offset=idx_off).astype(np.int64)
+
+        val_info = sparse["values"]
+        val_bv = gltf["bufferViews"][val_info["bufferView"]]
+        val_off = int(val_bv.get("byteOffset", 0)) + int(val_info.get("byteOffset", 0))
+        values = np.frombuffer(bin_chunk, dtype=dtype, count=scount * n_comp, offset=val_off).reshape((scount, n_comp)).astype(np.float32)
+        base[indices] = values
+
+    return base
 
 
 def validate_one_glb(path: Path) -> dict[str, Any]:
