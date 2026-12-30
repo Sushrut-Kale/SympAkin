@@ -136,6 +136,7 @@ function startBackend(dbPath, logPath) {
     SYMPAKIN_VOICE_ASR_TIMEOUT_S: "35",
     SYMPAKIN_MARATHI_TTS_Q8: "1",
     SYMPAKIN_ONNX_INTRA_THREADS: "6",
+    SYMPAKIN_RATE_LIMIT_PER_MIN: "600",
     SYMPAKIN_SESSION_DB_PATH: dbPath,
   };
   const proc = spawn(path.join(ROOT, ".venv", "Scripts", "python.exe"), [

@@ -1,0 +1,109 @@
+{
+  "total_sec": 297.712,
+  "cues": [
+    {
+      "id": "c01_reception",
+      "start_sec": 0.97,
+      "end_sec": 18.97,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "Welcome to SympAkin Version 8.1 Release Candidate One, an offline multilingual medical research consultation prototype."
+    },
+    {
+      "id": "c02_doctor_3d",
+      "start_sec": 19.21,
+      "end_sec": 41.22,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "Our rigged three D digital doctor responds to real backend events, with natural blinking, gaze, and audio-synchronized speech."
+    },
+    {
+      "id": "c03_closeup",
+      "start_sec": 41.26,
+      "end_sec": 59.26,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "Hairline rendering artifacts were resolved using alpha testing, and the desktop camera toolbar stays cleanly above the viewport."
+    },
+    {
+      "id": "c04_en_voice_asr",
+      "start_sec": 59.32,
+      "end_sec": 85.33,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "English speech recognition now uses Whisper Large V3 Turbo locally on GPU at five point zero four percent word error rate, always requiring user transcript review."
+    },
+    {
+      "id": "c05_confirm_evidence",
+      "start_sec": 85.45,
+      "end_sec": 107.46,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "Extracted symptoms remain pending proposals until you explicitly confirm, reject, or correct them."
+    },
+    {
+      "id": "c06_adaptive_eig",
+      "start_sec": 110.01,
+      "end_sec": 134.01,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "With confirmed observations recorded, the frozen Bayesian and expected information gain engine selects the next diagnostic question."
+    },
+    {
+      "id": "c07_hi_typed",
+      "start_sec": 134.07,
+      "end_sec": 160.08,
+      "lang": "hi",
+      "voice_id": "hm_omega",
+      "text": "हिंदी में आवाज़ पहचान प्रयोगात्मक होने के कारण डिफ़ॉल्ट रूप से बंद है, ताकि विश्वसनीय टाइप किया गया संवाद सुरक्षित रहे।"
+    },
+    {
+      "id": "c08_mr_typed_q8",
+      "start_sec": 163.2,
+      "end_sec": 189.21,
+      "lang": "mr_q8",
+      "voice_id": "mm_vivek",
+      "text": "मराठी भाषेसाठी आठ बिट क्वांटाइज्ड बोल मॉडेल डिफ़ॉल्ट केले आहे, ज्यामुळे टाइमआउटशिवाय वेगवान संवाद होतो."
+    },
+    {
+      "id": "c09_bodymap",
+      "start_sec": 195.39,
+      "end_sec": 221.39,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "The interactive three D patient anatomy maps sixty six regions with verified DDXPlus pain location tokens and patient-perspective laterality."
+    },
+    {
+      "id": "c10_system_status",
+      "start_sec": 222.95,
+      "end_sec": 242.95,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "System Status exposes the live loaded Whisper Large V3 Turbo checkpoint, artifact hash, precision, and Marathi Q8 configuration consistently."
+    },
+    {
+      "id": "c11_settings",
+      "start_sec": 244.49,
+      "end_sec": 260.5,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "Settings keeps experimental Hindi and Marathi voice input disabled by default and discloses every voice license transparently."
+    },
+    {
+      "id": "c12_summary",
+      "start_sec": 264.13,
+      "end_sec": 284.15,
+      "lang": "en",
+      "voice_id": "am_michael",
+      "text": "The structured research summary separates confirmed, negative, and unknown observations and clearly states that this is a research prototype only."
+    },
+    {
+      "id": "c13_delete_exit",
+      "start_sec": 285.69,
+      "end_sec": 297.7,
+      "lang": "mr",
+      "voice_id": "mm_vivek",
+      "text": "सत्र संपल्यावर रुग्ण डेटा त्वरित हटवला जातो. सिम्पअकिन वापरल्याबद्दल धन्यवाद."
+    }
+  ]
+}

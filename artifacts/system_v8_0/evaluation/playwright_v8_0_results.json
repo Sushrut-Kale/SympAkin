@@ -187,7 +187,7 @@
     },
     {
       "id": "S004",
-      "name": "Language API v8.0 schema",
+      "name": "Language API v8.0+ schema",
       "status": "PASS",
       "detail": ""
     },
@@ -723,7 +723,7 @@
       "id": "S093",
       "name": "Live EN Kokoro TTS ok",
       "status": "PASS",
-      "detail": "dur=3.669s"
+      "detail": "dur=3.691s"
     },
     {
       "id": "S094",
@@ -735,7 +735,7 @@
       "id": "S095",
       "name": "Live MR Bol TTS emits MODEL_DERIVED_DURATION",
       "status": "PASS",
-      "detail": "dur=4.065s"
+      "detail": "dur=3.965s"
     },
     {
       "id": "S096",
