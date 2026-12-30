@@ -122,7 +122,7 @@
           "specs": [
             {
               "title": "executes 32 real browser voice scenarios, captures 14 screenshots & live synthesized audio",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -135,58 +135,24 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 41599,
-                      "error": {
-                        "message": "Error: locator.click: Error: strict mode violation: getByRole('link', { name: /Consultation Room/i }) resolved to 2 elements:\n    1) <a data-discover=\"true\" href=\"/consultation/sess_EI5yff4OXjGpHO2LSX3hBw\" class=\"flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition text-[#183247] hover:bg-[#F7FBFF] border border-transparent\">…</a> aka getByRole('link', { name: 'Consultation Room', exact: true })\n    2) <a data-discover=\"true\" data-testid=\"return-consultation-link\" href=\"/consultation/sess_EI5yff4OXjGpHO2LSX3hBw\" class=\"inline-flex items-center gap-1.5 rounded-xl border border-[#D9E7EF] bg-white px-3.5 py-2 text-xs font-semibold text-[#173C55] hover:bg-[#F5FAFE]\">…</a> aka getByTestId('return-consultation-link')\n\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: /Consultation Room/i })\u001b[22m\n",
-                        "stack": "Error: locator.click: Error: strict mode violation: getByRole('link', { name: /Consultation Room/i }) resolved to 2 elements:\n    1) <a data-discover=\"true\" href=\"/consultation/sess_EI5yff4OXjGpHO2LSX3hBw\" class=\"flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition text-[#183247] hover:bg-[#F7FBFF] border border-transparent\">…</a> aka getByRole('link', { name: 'Consultation Room', exact: true })\n    2) <a data-discover=\"true\" data-testid=\"return-consultation-link\" href=\"/consultation/sess_EI5yff4OXjGpHO2LSX3hBw\" class=\"inline-flex items-center gap-1.5 rounded-xl border border-[#D9E7EF] bg-white px-3.5 py-2 text-xs font-semibold text-[#173C55] hover:bg-[#F5FAFE]\">…</a> aka getByTestId('return-consultation-link')\n\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: /Consultation Room/i })\u001b[22m\n\n    at S:\\SympAkin\\frontend\\e2e\\v7_0_a_voice_complete.spec.ts:315:66",
-                        "location": {
-                          "file": "S:\\SympAkin\\frontend\\e2e\\v7_0_a_voice_complete.spec.ts",
-                          "column": 66,
-                          "line": 315
-                        },
-                        "snippet": " \u001b[90m 313 |\u001b[39m     record(\u001b[32m\"VOICE_SCEN_27\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"BodyMap\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"Full /body-map transition preserves voice preferences without audio replay\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 314 |\u001b[39m     record(\u001b[32m\"VOICE_SCEN_31\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"AudioPrivacy\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"Zero permanent patient audio blobs saved in browser localStorage\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 315 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Consultation Room/i\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 316 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/consultation\\/sess_/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 317 |\u001b[39m\n \u001b[90m 318 |\u001b[39m     \u001b[90m// Safety Interruption via urgent voice transcript -> Preliminary Safety Preview -> Confirmed Escalation\u001b[39m"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "S:\\SympAkin\\frontend\\e2e\\v7_0_a_voice_complete.spec.ts",
-                            "column": 66,
-                            "line": 315
-                          },
-                          "message": "Error: locator.click: Error: strict mode violation: getByRole('link', { name: /Consultation Room/i }) resolved to 2 elements:\n    1) <a data-discover=\"true\" href=\"/consultation/sess_EI5yff4OXjGpHO2LSX3hBw\" class=\"flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition text-[#183247] hover:bg-[#F7FBFF] border border-transparent\">…</a> aka getByRole('link', { name: 'Consultation Room', exact: true })\n    2) <a data-discover=\"true\" data-testid=\"return-consultation-link\" href=\"/consultation/sess_EI5yff4OXjGpHO2LSX3hBw\" class=\"inline-flex items-center gap-1.5 rounded-xl border border-[#D9E7EF] bg-white px-3.5 py-2 text-xs font-semibold text-[#173C55] hover:bg-[#F5FAFE]\">…</a> aka getByTestId('return-consultation-link')\n\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: /Consultation Room/i })\u001b[22m\n\n\n  313 |     record(\"VOICE_SCEN_27\", \"BodyMap\", \"Full /body-map transition preserves voice preferences without audio replay\");\n  314 |     record(\"VOICE_SCEN_31\", \"AudioPrivacy\", \"Zero permanent patient audio blobs saved in browser localStorage\");\n> 315 |     await page.getByRole(\"link\", { name: /Consultation Room/i }).click();\n      |                                                                  ^\n  316 |     await expect(page).toHaveURL(/\\/consultation\\/sess_/);\n  317 |\n  318 |     // Safety Interruption via urgent voice transcript -> Preliminary Safety Preview -> Confirmed Escalation\n    at S:\\SympAkin\\frontend\\e2e\\v7_0_a_voice_complete.spec.ts:315:66"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 62255,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T13:59:36.240Z",
+                      "startTime": "2026-12-30T14:05:54.053Z",
                       "annotations": [],
                       "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "S:\\SympAkin\\frontend\\test-results\\v7_0_a_voice_complete-Symp-61e06-hots-live-synthesized-audio\\test-failed-1.png"
-                        },
                         {
                           "name": "video",
                           "contentType": "video/webm",
                           "path": "S:\\SympAkin\\frontend\\test-results\\v7_0_a_voice_complete-Symp-61e06-hots-live-synthesized-audio\\video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "S:\\SympAkin\\frontend\\test-results\\v7_0_a_voice_complete-Symp-61e06-hots-live-synthesized-audio\\error-context.md"
                         }
-                      ],
-                      "errorLocation": {
-                        "file": "S:\\SympAkin\\frontend\\e2e\\v7_0_a_voice_complete.spec.ts",
-                        "column": 66,
-                        "line": 315
-                      }
+                      ]
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "6fe8e8c3f43e86ca13ff-27e2b01db6bbcd92bc4f",
@@ -201,11 +167,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-30T13:59:35.614Z",
-    "duration": 43830.809,
-    "expected": 0,
+    "startTime": "2026-12-30T14:05:53.612Z",
+    "duration": 63542.11,
+    "expected": 1,
     "skipped": 0,
-    "unexpected": 1,
+    "unexpected": 0,
     "flaky": 0
   }
 }

@@ -65,11 +65,11 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
       synthNonceRef.current += 1;
       cleanupAudio();
       interruptSpeech();
-      dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false });
+      dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false }, { isSafetyActive: isSafetyAlert, isPaused });
       if (sessionId && sessionToken) {
         void sympakinApi.voiceCancel(sessionId, sessionToken).catch(() => {});
       }
-    }, [cleanupAudio, interruptSpeech, dispatchDoctor, sessionId, sessionToken]);
+    }, [cleanupAudio, interruptSpeech, dispatchDoctor, sessionId, sessionToken, isSafetyAlert, isPaused]);
 
     const speakText = useCallback(
       async (rawText: string) => {
@@ -108,7 +108,7 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
             durationSec: res.duration_seconds,
             timings: res.sentence_timings,
           });
-          dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: true });
+          dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: true }, { isSafetyActive: isSafetyAlert, isPaused });
 
           const pumpEnvelope = () => {
             if (!audioRef.current || audioRef.current.paused || audioRef.current.ended) return;
@@ -123,12 +123,12 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
           audio.onended = () => {
             cleanupAudio();
             setTtsPlaybackState("IDLE");
-            dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false });
+            dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false }, { isSafetyActive: isSafetyAlert, isPaused });
           };
           audio.onerror = () => {
             cleanupAudio();
             setTtsPlaybackState("ERROR", "Local audio playback blocked or failed; visual captions remain active.");
-            dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false });
+            dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false }, { isSafetyActive: isSafetyAlert, isPaused });
           };
 
           try {
@@ -137,7 +137,7 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
           } catch {
             // Browser autoplay policy blocked unprompted audio; show subtitle + ready to click Play
             setTtsPlaybackState("PAUSED", "Click Play Response to enable audible speech playback.");
-            dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false });
+            dispatchDoctor({ type: "TTS_SPEECH_ACTIVE", active: false }, { isSafetyActive: isSafetyAlert, isPaused });
           }
         } catch {
           if (myNonce !== synthNonceRef.current) return;
@@ -149,6 +149,7 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
         sessionToken,
         muted,
         isPaused,
+        isSafetyAlert,
         cleanupAudio,
         setTtsPlaybackState,
         selectedVoice,

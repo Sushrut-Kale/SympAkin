@@ -87,9 +87,17 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
 
     // Deterministic synthetic speech-fixture injection into standard Web Audio getUserMedia -> AudioContext -> WAV capture
     // Labeled explicitly as browser synthetic audio fixture playing real local Piper speech WAVs (Section 46)
-    const wavFever = wavToFloatBase64(path.join(SYNTH_MED_DIR, "MED_023.wav")); // "I have had a dry cough since yesterday morning."
-    const wavUrgent = wavToFloatBase64(path.join(SYNTH_MED_DIR, "MED_170.wav")); // "Crushing upper chest pain radiating to my left shoulder with sweating."
-    const wavYes = wavToFloatBase64(path.join(SYNTH_MED_DIR, "MED_176.wav")); // "Yes, that symptom is present."
+    const cleanRows = JSON.parse(
+      fs.readFileSync(path.join(SYNTH_MED_DIR, "clean_metadata.json"), "utf-8"),
+    ) as Array<{ id: string; reference_text: string; audio_path: string }>;
+    const pickWav = (needle: string) => {
+      const hit = cleanRows.find((r) => r.reference_text.toLowerCase().includes(needle.toLowerCase()));
+      if (!hit) throw new Error(`Missing synthetic benchmark WAV matching: ${needle}`);
+      return wavToFloatBase64(path.resolve(__dirname, "../..", hit.audio_path));
+    };
+    const wavFever = pickWav("dry cough since yesterday morning");
+    const wavUrgent = pickWav("crushing upper chest pain radiating to my left shoulder with sweating");
+    const wavYes = pickWav("yes, that symptom is present");
 
     await page.addInitScript(
       ({ defaultWavB64 }) => {
@@ -323,7 +331,7 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
       { urgB64: wavUrgent.b64 },
     );
     await page.getByTestId("voice-mic-btn").click();
-    await page.waitForTimeout(2600);
+    await page.waitForTimeout(4800);
     await page.getByTestId("voice-stop-btn").click();
     await expect(page.getByTestId("transcription-review-card")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("voice-safety-preview")).toBeVisible({ timeout: 10_000 });
