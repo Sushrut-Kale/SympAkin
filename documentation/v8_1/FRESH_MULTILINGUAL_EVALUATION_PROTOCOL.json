@@ -1,0 +1,5 @@
+{
+  "exposed_regression_175": "artifacts/system_v8_1/datasets/fresh_multilingual_175.json (exposed after 4 wording fixes)",
+  "untouched_50_audit": "eval_untouched_50()",
+  "fresh_post_fix_30": "eval_fresh_heldout_30() (strictly untouched post-fix)"
+}

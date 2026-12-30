@@ -1,0 +1,8 @@
+{
+  "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_1_RC1",
+  "generated_at_utc": "2026-12-30T23:30:51Z",
+  "classification": "V8.1 RESTRICTED RESEARCH RELEASE CANDIDATE ENGINEERING QUALIFIED FOR V9.0 PACKAGING",
+  "offline_only": true,
+  "public_clinical_deployment": false,
+  "git_commit_or_push_performed": false
+}

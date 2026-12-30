@@ -1,0 +1,10 @@
+id,severity,defect,root_cause,remediation,regression_test,disposition
+V8_DEF_14,critical,Marathi Bol TTS 120s 503 timeouts under CPU contention,Lazy FP32 model.onnx + intra_threads=8 oversubscription + cold load during request,"Q8 default, intra_threads=6, inter=1, ORT_SEQUENTIAL, eSpeak cache, startup pre-warm, /cancel on timeout",tts_optimization_v8_1 + 3600s + 900s,RESOLVED
+V8_DEF_15,high,Live voice worker loaded whisper-small.en vs V8.0 turbo label,voice/configs/settings.py hardcoded whisper-small.en,Defaulted to whisper-large-v3-turbo + live asr_identity across health/capabilities/SystemStatus,live_english_asr_v8_1 + V81_S01..S10,RESOLVED
+V8_DEF_12,medium,IndicXlit fairseq checkpoint unusable on Windows,fairseq 0.12 Cython/numpy<2 incompatible with Win Python 3.11-3.13 & WDAC,Inspected 267-tensor MIT checkpoint honestly; Aksharantar+fuzzy hybrid active; restricted status,transliteration_eval_v8_1,RESTRICTED_DOCUMENTED
+V81_DEF_01,high,V8.0 sustained run <3600s,921.3s run in V8.0,Executed continuous >=3600s hardware Vulkan workload + separate 900s low-resource run,sustained_3600s + low_resource_900s,RESOLVED
+V81_DEF_02,medium,Missing full speech-to-speech 100-turn latency,V8.0 profiled NLP+reasoning only,Profiled 100 complete ASR+NLP+DB+EIG+TTS turns (p50=1042.88ms),end_to_end_latency_100_v8_1,RESOLVED
+V81_DEF_03,medium,V8.0 demo MP4 used stitched screenshots,Stitched PNGs,Recorded genuine continuous live Playwright WebM + PyAV H.264/AAC mux,v8_1_continuous_demo.mp4,RESOLVED
+V81_DEF_04,cosmetic,360px mobile doctor caption wrapped 3 lines,Unbounded footer span on narrow viewport,Truncated 1-line mobile caption below 640px,V81_S18 + visual inspection,RESOLVED
+V81_DEF_05,cosmetic,Forehead hairline card-edge spots at close zoom,Transparent hair card depth/alpha sorting,Set alphaTest>=0.45 & depthWrite=true on hair/brow materials,V81_S08 + visual inspection,RESOLVED
+V81_DEF_06,medium,V8.0 420-suite became exposed regression,Used during V8.0 remediation,"Created fresh frozen 175-scenario (1,225-row) suite; surfaced & fixed 4 real wording gaps",fresh_multilingual_v8_1,RESOLVED

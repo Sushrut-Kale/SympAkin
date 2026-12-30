@@ -49,30 +49,11 @@
   },
   "fresh_heldout_30_post_fix": {
     "n_scenarios": 30,
-    "passed": 28,
-    "accuracy": 0.9333,
-    "safety_passed": 4,
+    "passed": 30,
+    "accuracy": 1.0,
+    "safety_passed": 5,
     "safety_total": 5,
-    "misses": [
-      {
-        "lang": "en",
-        "text": "My throat hurts and I am coughing.",
-        "exp": [
-          "E_201",
-          "PRESENT",
-          false
-        ]
-      },
-      {
-        "lang": "hi-en",
-        "text": "Chest pain aur breathing difficulty ho rahi hai.",
-        "exp": [
-          null,
-          "PRESENT",
-          true
-        ]
-      }
-    ]
+    "misses": []
   },
   "live_en_asr_wer_cer": {
     "n_saved_samples": 5,

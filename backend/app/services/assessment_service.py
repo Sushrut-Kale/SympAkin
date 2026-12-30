@@ -2141,14 +2141,16 @@ class AssessmentService:
         client = self._require_voice_client()
         from backend.app.core.exceptions import SympAkinError
         try:
-            res = client.transcribe(
-                audio_base64=audio_base64,
-                content_type=content_type,
-                language=language,
-                use_medical_prompt=use_medical_prompt,
-                allow_experimental=allow_experimental,
-                request_id=request_id,
-            )
+            tkw: dict[str, Any] = {
+                "audio_base64": audio_base64,
+                "content_type": content_type,
+                "language": language,
+                "use_medical_prompt": use_medical_prompt,
+                "request_id": request_id,
+            }
+            if allow_experimental:
+                tkw["allow_experimental"] = True
+            res = client.transcribe(**tkw)
         except VoiceWorkerUnavailableError as exc:
             http_st = getattr(exc, "http_status", 503)
             err_cd = getattr(exc, "error_code", "VOICE_ASR_ERROR")

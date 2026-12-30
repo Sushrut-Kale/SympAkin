@@ -1,0 +1,129 @@
+{
+  "v8_def_15_reproduction": {
+    "defect_id": "V8_DEF_15",
+    "configured_asr_model_dir": "S:\\SympAkin\\artifacts\\voice_v7_0_a\\models\\asr\\whisper-small.en",
+    "configured_asr_label": "whisper-small.en",
+    "qualified_v8_0_en_model": "openai/whisper-large-v3-turbo",
+    "qualified_v8_0_en_dir": "S:\\SympAkin\\artifacts\\system_v8_0\\models\\asr\\whisper-large-v3-turbo",
+    "reproduced_mismatch": true,
+    "root_cause": "voice/configs/settings.py hardcodes VOICE_MODELS_DIR / 'asr' / 'whisper-small.en', while /api/v1/language/capabilities reads asr_independent_evaluation.json."
+  },
+  "worker_health": {
+    "status": "VOICE_READY",
+    "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_1_RC1",
+    "offline_only": true,
+    "uptime_seconds": 234.97,
+    "active_requests": 0,
+    "max_concurrency": 2,
+    "asr_ready": true,
+    "asr_model": "openai/whisper-large-v3-turbo",
+    "asr_device": "cuda",
+    "asr_identity": {
+      "requested_language": "en",
+      "detected_language": "en",
+      "selected_model_id": "openai/whisper-large-v3-turbo",
+      "model_revision": "local-cfg-c5b526b3e3cd",
+      "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+      "device": "cuda",
+      "precision": "float16",
+      "qualification_status": "QUALIFIED_RESEARCH",
+      "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+      "worker_ready": true
+    },
+    "tts_ready": true,
+    "tts_kokoro_ready": true,
+    "tts_piper_ready": true,
+    "tts_marathi_ready": true,
+    "tts_marathi_quantized_q8": true,
+    "onnx_intra_threads": 6,
+    "onnx_inter_threads": 1,
+    "vad_ready": true,
+    "error": null,
+    "restart_count": 0
+  },
+  "worker_capabilities": {
+    "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_1_RC1",
+    "offline_only": true,
+    "asr_models": [
+      "openai/whisper-large-v3-turbo"
+    ],
+    "asr_identity": {
+      "requested_language": "en",
+      "detected_language": "en",
+      "selected_model_id": "openai/whisper-large-v3-turbo",
+      "model_revision": "local-cfg-c5b526b3e3cd",
+      "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+      "device": "cuda",
+      "precision": "float16",
+      "qualification_status": "QUALIFIED_RESEARCH",
+      "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+      "worker_ready": true
+    },
+    "asr_supported_languages": [
+      "en"
+    ],
+    "asr_experimental_languages": [
+      "hi",
+      "mr"
+    ],
+    "experimental_indic_asr_enabled": false,
+    "multilingual_interface_prepared": [
+      "hi",
+      "mr"
+    ],
+    "multilingual_qualified": false,
+    "marathi_tts_quantized_q8": true,
+    "tts_engines": [
+      "kokoro",
+      "piper",
+      "bol_tts_marathi"
+    ],
+    "tts_voices": [
+      "am_michael",
+      "bm_george",
+      "af_heart",
+      "bf_emma",
+      "am_adam",
+      "hm_omega",
+      "hm_psi",
+      "hf_alpha",
+      "hf_beta",
+      "mm_vivek",
+      "mf_asha",
+      "mf_mukta",
+      "mm_dnyanesh"
+    ],
+    "voice_licenses": {
+      "am_michael": "Apache-2.0 (Kokoro-82M)",
+      "bm_george": "Apache-2.0 (Kokoro-82M)",
+      "af_heart": "Apache-2.0 (Kokoro-82M)",
+      "bf_emma": "Apache-2.0 (Kokoro-82M)",
+      "hm_omega": "Apache-2.0 (Kokoro-82M Hindi)",
+      "hm_psi": "Apache-2.0 (Kokoro-82M Hindi)",
+      "hf_alpha": "Apache-2.0 (Kokoro-82M Hindi)",
+      "hf_beta": "Apache-2.0 (Kokoro-82M Hindi)",
+      "mm_vivek": "Apache-2.0 (bol-tts-marathi-onnx; Rasa/IndicVoices-R/IndicTTS_Marathi)",
+      "mf_asha": "Apache-2.0 (bol-tts-marathi-onnx; Rasa/IndicVoices-R/IndicTTS_Marathi)",
+      "en_US-ryan-medium": "Research-Only / Non-Commercial (Lessac lineage)",
+      "en_GB-alan-medium": "Non-Commercial / Restricted (Mycroft Mimic3 apope_low)"
+    },
+    "timeline_version": "1.0.0",
+    "alignment_modes": {
+      "kokoro": "MODEL_DERIVED_DURATION (legacy status MEASURED_EXACT; onnx duration tensor)",
+      "bol_tts_marathi": "MODEL_DERIVED_DURATION (onnx pred_dur tensor, BOS/EOS stripped)",
+      "piper": "ALIGNED_APPROXIMATE (eSpeak-NG IPA + acoustic RMS DP)"
+    },
+    "speech_rate_range": [
+      0.75,
+      1.35
+    ],
+    "max_audio_bytes": 10485760,
+    "max_audio_seconds": 60.0,
+    "allowed_content_types": [
+      "audio/wav",
+      "audio/webm",
+      "audio/ogg",
+      "audio/flac"
+    ]
+  }
+}

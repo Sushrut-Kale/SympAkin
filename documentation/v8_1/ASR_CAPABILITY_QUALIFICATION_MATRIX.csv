@@ -1,0 +1,5 @@
+language,model,license,locked_wer,threshold,status,default_behavior
+en,openai/whisper-large-v3-turbo,MIT,5.04%,<=10%,QUALIFIED_RESEARCH,Enabled; transcript review required
+hi,openai/whisper-large-v3-turbo,MIT,31.08% (FLEURS) / 33.17% (Kathbath),<=20%,RESTRICTED_EXPERIMENTAL,Disabled by default; typed fallback active
+mr,steja/whisper-small-marathi,Apache-2.0,51.86% (stripped),<=20%,RESTRICTED_EXPERIMENTAL,Disabled by default; typed fallback active
+code-mixed,N/A,N/A,N/A (0 clinical clips),<=20%,UNQUALIFIED_NO_DATA,Disabled by default; typed fallback active

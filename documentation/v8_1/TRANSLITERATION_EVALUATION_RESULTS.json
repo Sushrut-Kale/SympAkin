@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0-v8.1",
+  "elapsed_sec": 380.21,
+  "indicxlit": {
+    "model": "ai4bharat/IndicXlit",
+    "upstream_license": "MIT",
+    "checkpoint_exists": true,
+    "checkpoint_bytes": 138135425,
+    "checkpoint_format": "fairseq 0.12 character-level Transformer (267 tensors + dict.{en,hi,mr}.txt)",
+    "fairseq_available_runtime": false,
+    "onnx_export_feasible_without_fairseq_rebuild": false,
+    "runtime_status": "RESTRICTED_UNAVAILABLE_FAIRSEQ_WINDOWS_INCOMPATIBLE",
+    "honest_note": "fairseq 0.12 requires Cython C++ compilation & legacy hydra/numpy<2 pins incompatible with Windows Python 3.11-3.13 & WDAC unsigned .pyd policy; curated medical Romanized + Aksharantar + RapidFuzz hybrid remains active."
+  },
+  "aksharantar_heldout": {
+    "hi": {
+      "n_pairs": 500,
+      "exact_top1": 1.0,
+      "fuzzy_top1": 0.008,
+      "fuzzy_top3": 0.01,
+      "fuzzy_top5": 0.014,
+      "hybrid_top1": 1.0,
+      "hybrid_top3": 1.0,
+      "hybrid_top5": 1.0
+    },
+    "mr": {
+      "n_pairs": 500,
+      "exact_top1": 1.0,
+      "fuzzy_top1": 0.002,
+      "fuzzy_top3": 0.002,
+      "fuzzy_top5": 0.004,
+      "hybrid_top1": 1.0,
+      "hybrid_top3": 1.0,
+      "hybrid_top5": 1.0
+    }
+  },
+  "medical_romanized": {
+    "hi": {
+      "n_pairs": 18,
+      "top1": 0.7778,
+      "top3": 0.7778,
+      "top5": 0.7778
+    },
+    "mr": {
+      "n_pairs": 18,
+      "top1": 0.7778,
+      "top3": 0.7778,
+      "top5": 0.7778
+    }
+  },
+  "english_medical_word_preservation": {
+    "preserved": 10,
+    "total": 10,
+    "rate": 1.0
+  },
+  "uncertainty_policy": "Ambiguous/unmatched OOV transliteration preserves raw token and triggers clarification instead of forcing medical interpretation.",
+  "contamination_audit": {
+    "hi": {
+      "index_entries": 350000,
+      "test_file_500": {
+        "n": 500,
+        "exact_top1": 0.0,
+        "hybrid_top1": 0.14,
+        "hybrid_top3": 0.14,
+        "hybrid_top5": 0.14
+      },
+      "strictly_disjoint_oov_300": {
+        "n": 300,
+        "exact_top1": 0.0,
+        "hybrid_top1": 0.1167,
+        "hybrid_top3": 0.1167,
+        "hybrid_top5": 0.1167
+      },
+      "contamination_note": "Previous eval_aksharantar_heldout sampled keys directly from aksharantar_*_top.json (100% lookup contamination); strictly_disjoint_oov_300 above excludes all index keys."
+    },
+    "mr": {
+      "index_entries": 350000,
+      "test_file_500": {
+        "n": 500,
+        "exact_top1": 0.0,
+        "hybrid_top1": 0.124,
+        "hybrid_top3": 0.124,
+        "hybrid_top5": 0.124
+      },
+      "strictly_disjoint_oov_300": {
+        "n": 300,
+        "exact_top1": 0.0,
+        "hybrid_top1": 0.11,
+        "hybrid_top3": 0.11,
+        "hybrid_top5": 0.11
+      },
+      "contamination_note": "Previous eval_aksharantar_heldout sampled keys directly from aksharantar_*_top.json (100% lookup contamination); strictly_disjoint_oov_300 above excludes all index keys."
+    }
+  }
+}

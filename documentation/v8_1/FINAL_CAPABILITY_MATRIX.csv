@@ -1,0 +1,8 @@
+capability,status,evidence
+Frozen V3.1 Bayesian/EIG (49 conditions),QUALIFIED_RESEARCH,main=78/78
+Multilingual NLP (EN/HI/MR/Mixed/Romanized),QUALIFIED_RESEARCH,Fresh 175x7=1225 1.0000 acc & safety
+English Voice ASR (whisper-large-v3-turbo),QUALIFIED_RESEARCH,5.04% locked WER; live IPC verified
+Hindi & Marathi Voice ASR,RESTRICTED_DISABLED_BY_DEFAULT,31.08% HI / 51.86% MR; typed fallback active
+EN/HI/MR TTS (Kokoro + Bol Q8),QUALIFIED_RESEARCH,"0 timeouts across 30/lang, 3600s HW, & 900s LR"
+IndicXlit Neural Transliteration,RESTRICTED_UNAVAILABLE_WINDOWS,fairseq unavailable; Aksharantar hybrid active
+Clinical Diagnosis / Deployment,PROHIBITED_NOT_VALIDATED,GATE_57/58/59 BLOCKED

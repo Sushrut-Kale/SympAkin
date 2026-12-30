@@ -1,0 +1,954 @@
+{
+  "timestamp": "2026-12-30T23:04:11.642Z",
+  "duration_seconds": 3600.8,
+  "target_seconds": 3600,
+  "cycles_completed": 1386,
+  "asr_calls": 231,
+  "tts_calls": 462,
+  "nlp_calls": 1386,
+  "api_errors": 0,
+  "tts_timeouts": 0,
+  "csp_errors": 0,
+  "page_errors": 0,
+  "worker_restarts": 0,
+  "sqlite_integrity_ok": true,
+  "rss_start_mb": 4309.68,
+  "rss_end_mb": 1923.26,
+  "rss_max_mb": 4344.01,
+  "vram_start_mb": 2262,
+  "vram_end_mb": 2262,
+  "vram_max_mb": 2270,
+  "tts_p50_ms": 2947,
+  "asr_p50_ms": 852,
+  "samples": [
+    {
+      "elapsed_sec": 9,
+      "cycles": 1,
+      "rss_mb": 4309.68,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 41,
+      "cycles": 13,
+      "rss_mb": 4344.01,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 73,
+      "cycles": 25,
+      "rss_mb": 4311.83,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 106,
+      "cycles": 37,
+      "rss_mb": 4250.14,
+      "vram_used_mb": 2262,
+      "fps": 59.9,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 138,
+      "cycles": 49,
+      "rss_mb": 3937.62,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 169,
+      "cycles": 61,
+      "rss_mb": 3502.63,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 201,
+      "cycles": 73,
+      "rss_mb": 3349.04,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 233,
+      "cycles": 85,
+      "rss_mb": 3325.95,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 265,
+      "cycles": 97,
+      "rss_mb": 3267.67,
+      "vram_used_mb": 2270,
+      "fps": 60.1,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 297,
+      "cycles": 109,
+      "rss_mb": 3197.96,
+      "vram_used_mb": 2270,
+      "fps": 60.1,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 330,
+      "cycles": 121,
+      "rss_mb": 3197.69,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 362,
+      "cycles": 133,
+      "rss_mb": 3203.56,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 394,
+      "cycles": 145,
+      "rss_mb": 2818.41,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 426,
+      "cycles": 157,
+      "rss_mb": 1670.57,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 458,
+      "cycles": 169,
+      "rss_mb": 1668.41,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 490,
+      "cycles": 181,
+      "rss_mb": 1673.36,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 521,
+      "cycles": 193,
+      "rss_mb": 1798.91,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 553,
+      "cycles": 205,
+      "rss_mb": 1799.81,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 584,
+      "cycles": 217,
+      "rss_mb": 1742.5,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 616,
+      "cycles": 229,
+      "rss_mb": 1667.15,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 648,
+      "cycles": 241,
+      "rss_mb": 1675.91,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 680,
+      "cycles": 253,
+      "rss_mb": 1684.38,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 712,
+      "cycles": 265,
+      "rss_mb": 1684.12,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 745,
+      "cycles": 277,
+      "rss_mb": 1601.26,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 777,
+      "cycles": 289,
+      "rss_mb": 1611.19,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 811,
+      "cycles": 301,
+      "rss_mb": 1730.71,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 844,
+      "cycles": 313,
+      "rss_mb": 1737.52,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 875,
+      "cycles": 325,
+      "rss_mb": 1681.2,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 907,
+      "cycles": 337,
+      "rss_mb": 1612.03,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 939,
+      "cycles": 349,
+      "rss_mb": 1612.27,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 971,
+      "cycles": 361,
+      "rss_mb": 1610.74,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1004,
+      "cycles": 373,
+      "rss_mb": 1612.41,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1036,
+      "cycles": 385,
+      "rss_mb": 1613.2,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1069,
+      "cycles": 397,
+      "rss_mb": 1621.92,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1101,
+      "cycles": 409,
+      "rss_mb": 1755.16,
+      "vram_used_mb": 2270,
+      "fps": 60.1,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1133,
+      "cycles": 421,
+      "rss_mb": 1746.33,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1165,
+      "cycles": 433,
+      "rss_mb": 1698.71,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1198,
+      "cycles": 445,
+      "rss_mb": 1621.29,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1225,
+      "cycles": 457,
+      "rss_mb": 1624.66,
+      "vram_used_mb": 2270,
+      "fps": 60.1,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1255,
+      "cycles": 469,
+      "rss_mb": 1621.89,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1287,
+      "cycles": 481,
+      "rss_mb": 1627.5,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1319,
+      "cycles": 493,
+      "rss_mb": 1630.19,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1351,
+      "cycles": 505,
+      "rss_mb": 1630.98,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1384,
+      "cycles": 517,
+      "rss_mb": 1630.14,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1416,
+      "cycles": 529,
+      "rss_mb": 1988.01,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1449,
+      "cycles": 541,
+      "rss_mb": 1990.61,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1481,
+      "cycles": 553,
+      "rss_mb": 1933.73,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1513,
+      "cycles": 565,
+      "rss_mb": 1849.61,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1545,
+      "cycles": 577,
+      "rss_mb": 1857.84,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1578,
+      "cycles": 589,
+      "rss_mb": 1841.47,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1611,
+      "cycles": 601,
+      "rss_mb": 1857.24,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1644,
+      "cycles": 613,
+      "rss_mb": 1803.13,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1677,
+      "cycles": 625,
+      "rss_mb": 1804.21,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1709,
+      "cycles": 637,
+      "rss_mb": 1929.79,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1740,
+      "cycles": 649,
+      "rss_mb": 1938.57,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1773,
+      "cycles": 661,
+      "rss_mb": 1881.88,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1805,
+      "cycles": 673,
+      "rss_mb": 1812.94,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1837,
+      "cycles": 685,
+      "rss_mb": 1815.46,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1870,
+      "cycles": 697,
+      "rss_mb": 1805.72,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1901,
+      "cycles": 709,
+      "rss_mb": 1815.16,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1934,
+      "cycles": 721,
+      "rss_mb": 1617.97,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1967,
+      "cycles": 733,
+      "rss_mb": 1613.21,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 1998,
+      "cycles": 745,
+      "rss_mb": 1675.88,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2031,
+      "cycles": 757,
+      "rss_mb": 1757.62,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2063,
+      "cycles": 769,
+      "rss_mb": 1704.09,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2095,
+      "cycles": 781,
+      "rss_mb": 1615.13,
+      "vram_used_mb": 2270,
+      "fps": 60.1,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2127,
+      "cycles": 793,
+      "rss_mb": 1622.26,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2160,
+      "cycles": 805,
+      "rss_mb": 1619.55,
+      "vram_used_mb": 2270,
+      "fps": 60.1,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2192,
+      "cycles": 817,
+      "rss_mb": 1611.51,
+      "vram_used_mb": 2270,
+      "fps": 59.9,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2224,
+      "cycles": 829,
+      "rss_mb": 1620.46,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2257,
+      "cycles": 841,
+      "rss_mb": 1564.38,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2288,
+      "cycles": 853,
+      "rss_mb": 1560.85,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2320,
+      "cycles": 865,
+      "rss_mb": 1680.61,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2353,
+      "cycles": 877,
+      "rss_mb": 1693.19,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2385,
+      "cycles": 889,
+      "rss_mb": 1644.3,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2418,
+      "cycles": 901,
+      "rss_mb": 1569.78,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2450,
+      "cycles": 913,
+      "rss_mb": 1574.38,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2483,
+      "cycles": 925,
+      "rss_mb": 1585.65,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2517,
+      "cycles": 937,
+      "rss_mb": 1591.63,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2549,
+      "cycles": 949,
+      "rss_mb": 1580.9,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2581,
+      "cycles": 961,
+      "rss_mb": 1585.87,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2613,
+      "cycles": 973,
+      "rss_mb": 1706.16,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2645,
+      "cycles": 985,
+      "rss_mb": 1713.07,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2677,
+      "cycles": 997,
+      "rss_mb": 1664.73,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2709,
+      "cycles": 1009,
+      "rss_mb": 1594.52,
+      "vram_used_mb": 2270,
+      "fps": 60.1,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2741,
+      "cycles": 1021,
+      "rss_mb": 1595.34,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2773,
+      "cycles": 1033,
+      "rss_mb": 1603.03,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2805,
+      "cycles": 1045,
+      "rss_mb": 1599.1,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2837,
+      "cycles": 1057,
+      "rss_mb": 1642.22,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2869,
+      "cycles": 1069,
+      "rss_mb": 1607.93,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2901,
+      "cycles": 1081,
+      "rss_mb": 1756.18,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2934,
+      "cycles": 1093,
+      "rss_mb": 1754.7,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2968,
+      "cycles": 1105,
+      "rss_mb": 1696.29,
+      "vram_used_mb": 2270,
+      "fps": 53.5,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 2992,
+      "cycles": 1117,
+      "rss_mb": 1614.33,
+      "vram_used_mb": 2270,
+      "fps": 59.9,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3017,
+      "cycles": 1129,
+      "rss_mb": 1630.33,
+      "vram_used_mb": 2270,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3063,
+      "cycles": 1141,
+      "rss_mb": 1631.5,
+      "vram_used_mb": 2262,
+      "fps": 57.4,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3096,
+      "cycles": 1153,
+      "rss_mb": 1615.74,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3120,
+      "cycles": 1165,
+      "rss_mb": 1606.02,
+      "vram_used_mb": 2262,
+      "fps": 59.9,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3144,
+      "cycles": 1177,
+      "rss_mb": 1608.36,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3168,
+      "cycles": 1189,
+      "rss_mb": 1606.98,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3191,
+      "cycles": 1201,
+      "rss_mb": 1603.3,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3215,
+      "cycles": 1213,
+      "rss_mb": 1742.46,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3254,
+      "cycles": 1225,
+      "rss_mb": 2136.45,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3303,
+      "cycles": 1237,
+      "rss_mb": 1938.96,
+      "vram_used_mb": 2262,
+      "fps": 59.9,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3332,
+      "cycles": 1249,
+      "rss_mb": 1893.95,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3355,
+      "cycles": 1261,
+      "rss_mb": 1887.89,
+      "vram_used_mb": 2262,
+      "fps": 60.1,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3379,
+      "cycles": 1273,
+      "rss_mb": 1900.89,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3403,
+      "cycles": 1285,
+      "rss_mb": 1899.94,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3426,
+      "cycles": 1297,
+      "rss_mb": 1904.43,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3450,
+      "cycles": 1309,
+      "rss_mb": 1904.58,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3473,
+      "cycles": 1321,
+      "rss_mb": 2015.55,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3497,
+      "cycles": 1333,
+      "rss_mb": 1957.79,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3521,
+      "cycles": 1345,
+      "rss_mb": 2050.69,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3544,
+      "cycles": 1357,
+      "rss_mb": 2058.54,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3568,
+      "cycles": 1369,
+      "rss_mb": 2000.18,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    },
+    {
+      "elapsed_sec": 3591,
+      "cycles": 1381,
+      "rss_mb": 1923.26,
+      "vram_used_mb": 2262,
+      "fps": 60,
+      "sqlite_ok": true
+    }
+  ],
+  "pass": true
+}

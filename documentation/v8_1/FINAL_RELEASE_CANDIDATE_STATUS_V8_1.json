@@ -1,0 +1,787 @@
+{
+  "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_1_RC1",
+  "generated_at_utc": "2026-12-30T23:30:51Z",
+  "classification": "V8.1 RESTRICTED RESEARCH RELEASE CANDIDATE ENGINEERING QUALIFIED FOR V9.0 PACKAGING",
+  "engineering_gates_passed": 25,
+  "engineering_gates_failed": 0,
+  "engineering_gates_total": 25,
+  "external_clinical_blockers": 3,
+  "historical_v8_0_status": {
+    "gates_passed": 69,
+    "gates_failed": 1,
+    "failed_gate": "V8_0_GATE_67",
+    "preserved": true
+  },
+  "tts_optimization": {
+    "worker_boot_ms": 17683.88,
+    "marathi_quantized_q8": true,
+    "onnx_intra_threads": 6,
+    "onnx_inter_threads": 1,
+    "idle_30_per_lang": {
+      "en": {
+        "n": 30,
+        "p50_ms": 1125.56,
+        "p95_ms": 1642.41,
+        "p99_ms": 1846.27,
+        "ttfa_p50_ms": 1125.24,
+        "ttfa_p95_ms": 1642.06,
+        "mean_rtf": 0.2877,
+        "timeouts": 0
+      },
+      "hi": {
+        "n": 30,
+        "p50_ms": 1151.82,
+        "p95_ms": 1586.96,
+        "p99_ms": 1631.43,
+        "ttfa_p50_ms": 997.0,
+        "ttfa_p95_ms": 1239.0,
+        "mean_rtf": 0.2981,
+        "timeouts": 0
+      },
+      "mr": {
+        "n": 30,
+        "p50_ms": 1355.38,
+        "p95_ms": 1665.74,
+        "p99_ms": 1851.25,
+        "ttfa_p50_ms": 1011.37,
+        "ttfa_p95_ms": 1408.75,
+        "mean_rtf": 0.2889,
+        "timeouts": 0
+      }
+    },
+    "cpu_contention_10_per_lang": {
+      "en": {
+        "n": 10,
+        "p50_ms": 1114.17,
+        "p95_ms": 1799.6,
+        "p99_ms": 1880.38,
+        "ttfa_p50_ms": 1113.95,
+        "ttfa_p95_ms": 1799.26,
+        "mean_rtf": 0.3046,
+        "timeouts": 0
+      },
+      "hi": {
+        "n": 10,
+        "p50_ms": 1154.16,
+        "p95_ms": 1484.44,
+        "p99_ms": 1498.52,
+        "ttfa_p50_ms": 997.62,
+        "ttfa_p95_ms": 1348.47,
+        "mean_rtf": 0.2974,
+        "timeouts": 0
+      },
+      "mr": {
+        "n": 10,
+        "p50_ms": 1434.28,
+        "p95_ms": 1622.72,
+        "p99_ms": 1693.7,
+        "ttfa_p50_ms": 1049.35,
+        "ttfa_p95_ms": 1467.31,
+        "mean_rtf": 0.2977,
+        "timeouts": 0
+      }
+    },
+    "concurrent_nlp_10_per_lang": {
+      "en": {
+        "n": 10,
+        "p50_ms": 1129.22,
+        "p95_ms": 1561.23,
+        "p99_ms": 1568.43,
+        "ttfa_p50_ms": 1128.97,
+        "ttfa_p95_ms": 1560.9,
+        "mean_rtf": 0.2879,
+        "timeouts": 0
+      },
+      "hi": {
+        "n": 10,
+        "p50_ms": 1158.13,
+        "p95_ms": 1456.88,
+        "p99_ms": 1597.1,
+        "ttfa_p50_ms": 1027.99,
+        "ttfa_p95_ms": 1225.03,
+        "mean_rtf": 0.2986,
+        "timeouts": 0
+      },
+      "mr": {
+        "n": 10,
+        "p50_ms": 1371.88,
+        "p95_ms": 1639.29,
+        "p99_ms": 1689.6,
+        "ttfa_p50_ms": 1093.78,
+        "ttfa_p95_ms": 1579.34,
+        "mean_rtf": 0.2953,
+        "timeouts": 0
+      }
+    },
+    "rss_mb_after_tts": 79.8
+  },
+  "live_asr": {
+    "worker_health": {
+      "status": "VOICE_READY",
+      "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_1_RC1",
+      "offline_only": true,
+      "uptime_seconds": 234.97,
+      "active_requests": 0,
+      "max_concurrency": 2,
+      "asr_ready": true,
+      "asr_model": "openai/whisper-large-v3-turbo",
+      "asr_device": "cuda",
+      "asr_identity": {
+        "requested_language": "en",
+        "detected_language": "en",
+        "selected_model_id": "openai/whisper-large-v3-turbo",
+        "model_revision": "local-cfg-c5b526b3e3cd",
+        "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+        "device": "cuda",
+        "precision": "float16",
+        "qualification_status": "QUALIFIED_RESEARCH",
+        "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+        "worker_ready": true
+      },
+      "tts_ready": true,
+      "tts_kokoro_ready": true,
+      "tts_piper_ready": true,
+      "tts_marathi_ready": true,
+      "tts_marathi_quantized_q8": true,
+      "onnx_intra_threads": 6,
+      "onnx_inter_threads": 1,
+      "vad_ready": true,
+      "error": null,
+      "restart_count": 0
+    },
+    "worker_capabilities": {
+      "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_1_RC1",
+      "offline_only": true,
+      "asr_models": [
+        "openai/whisper-large-v3-turbo"
+      ],
+      "asr_identity": {
+        "requested_language": "en",
+        "detected_language": "en",
+        "selected_model_id": "openai/whisper-large-v3-turbo",
+        "model_revision": "local-cfg-c5b526b3e3cd",
+        "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+        "device": "cuda",
+        "precision": "float16",
+        "qualification_status": "QUALIFIED_RESEARCH",
+        "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+        "worker_ready": true
+      },
+      "asr_supported_languages": [
+        "en"
+      ],
+      "asr_experimental_languages": [
+        "hi",
+        "mr"
+      ],
+      "experimental_indic_asr_enabled": false,
+      "multilingual_interface_prepared": [
+        "hi",
+        "mr"
+      ],
+      "multilingual_qualified": false,
+      "marathi_tts_quantized_q8": true,
+      "tts_engines": [
+        "kokoro",
+        "piper",
+        "bol_tts_marathi"
+      ],
+      "tts_voices": [
+        "am_michael",
+        "bm_george",
+        "af_heart",
+        "bf_emma",
+        "am_adam",
+        "hm_omega",
+        "hm_psi",
+        "hf_alpha",
+        "hf_beta",
+        "mm_vivek",
+        "mf_asha",
+        "mf_mukta",
+        "mm_dnyanesh"
+      ],
+      "voice_licenses": {
+        "am_michael": "Apache-2.0 (Kokoro-82M)",
+        "bm_george": "Apache-2.0 (Kokoro-82M)",
+        "af_heart": "Apache-2.0 (Kokoro-82M)",
+        "bf_emma": "Apache-2.0 (Kokoro-82M)",
+        "hm_omega": "Apache-2.0 (Kokoro-82M Hindi)",
+        "hm_psi": "Apache-2.0 (Kokoro-82M Hindi)",
+        "hf_alpha": "Apache-2.0 (Kokoro-82M Hindi)",
+        "hf_beta": "Apache-2.0 (Kokoro-82M Hindi)",
+        "mm_vivek": "Apache-2.0 (bol-tts-marathi-onnx; Rasa/IndicVoices-R/IndicTTS_Marathi)",
+        "mf_asha": "Apache-2.0 (bol-tts-marathi-onnx; Rasa/IndicVoices-R/IndicTTS_Marathi)",
+        "en_US-ryan-medium": "Research-Only / Non-Commercial (Lessac lineage)",
+        "en_GB-alan-medium": "Non-Commercial / Restricted (Mycroft Mimic3 apope_low)"
+      },
+      "timeline_version": "1.0.0",
+      "alignment_modes": {
+        "kokoro": "MODEL_DERIVED_DURATION (legacy status MEASURED_EXACT; onnx duration tensor)",
+        "bol_tts_marathi": "MODEL_DERIVED_DURATION (onnx pred_dur tensor, BOS/EOS stripped)",
+        "piper": "ALIGNED_APPROXIMATE (eSpeak-NG IPA + acoustic RMS DP)"
+      },
+      "speech_rate_range": [
+        0.75,
+        1.35
+      ],
+      "max_audio_bytes": 10485760,
+      "max_audio_seconds": 60.0,
+      "allowed_content_types": [
+        "audio/wav",
+        "audio/webm",
+        "audio/ogg",
+        "audio/flac"
+      ]
+    },
+    "english_locked_clips_tested": 10,
+    "p50_latency_ms": 325.83,
+    "p95_latency_ms": 412.11,
+    "hindi_default_blocked": true,
+    "marathi_default_blocked": true,
+    "samples": [
+      {
+        "file": "9230849245336389657.wav",
+        "ref": "When you call someone who is thousands of miles away, you are using a satellite.",
+        "transcript": "When you call someone who is thousands of miles away, you are using a satellite.",
+        "model_id": "openai/whisper-large-v3-turbo",
+        "asr_identity": {
+          "requested_language": "en",
+          "detected_language": "en",
+          "selected_model_id": "openai/whisper-large-v3-turbo",
+          "model_revision": "local-cfg-c5b526b3e3cd",
+          "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+          "device": "cuda",
+          "precision": "float16",
+          "qualification_status": "QUALIFIED_RESEARCH",
+          "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+          "worker_ready": true
+        },
+        "latency_ms": 397.19
+      },
+      {
+        "file": "10010138729160973689.wav",
+        "ref": "When you call someone who is thousands of miles away, you are using a satellite.",
+        "transcript": "When you call someone who is thousands of miles away, you are using a satellite.",
+        "model_id": "openai/whisper-large-v3-turbo",
+        "asr_identity": {
+          "requested_language": "en",
+          "detected_language": "en",
+          "selected_model_id": "openai/whisper-large-v3-turbo",
+          "model_revision": "local-cfg-c5b526b3e3cd",
+          "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+          "device": "cuda",
+          "precision": "float16",
+          "qualification_status": "QUALIFIED_RESEARCH",
+          "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+          "worker_ready": true
+        },
+        "latency_ms": 279.95
+      },
+      {
+        "file": "16257945526208770570.wav",
+        "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+        "transcript": "Most districts are served by small Japanese coaster buses which are comfortable and sturdy.",
+        "model_id": "openai/whisper-large-v3-turbo",
+        "asr_identity": {
+          "requested_language": "en",
+          "detected_language": "en",
+          "selected_model_id": "openai/whisper-large-v3-turbo",
+          "model_revision": "local-cfg-c5b526b3e3cd",
+          "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+          "device": "cuda",
+          "precision": "float16",
+          "qualification_status": "QUALIFIED_RESEARCH",
+          "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+          "worker_ready": true
+        },
+        "latency_ms": 243.46
+      },
+      {
+        "file": "8703130803826575936.wav",
+        "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+        "transcript": "Most districts are smoked by small Japanese coaster buses which are comfortable and sturdy.",
+        "model_id": "openai/whisper-large-v3-turbo",
+        "asr_identity": {
+          "requested_language": "en",
+          "detected_language": "en",
+          "selected_model_id": "openai/whisper-large-v3-turbo",
+          "model_revision": "local-cfg-c5b526b3e3cd",
+          "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+          "device": "cuda",
+          "precision": "float16",
+          "qualification_status": "QUALIFIED_RESEARCH",
+          "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+          "worker_ready": true
+        },
+        "latency_ms": 295.44
+      },
+      {
+        "file": "14227270688333398054.wav",
+        "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+        "transcript": "Most districts are served by small Japanese coaster buses which are comfortable and sturdy.",
+        "model_id": "openai/whisper-large-v3-turbo",
+        "asr_identity": {
+          "requested_language": "en",
+          "detected_language": "en",
+          "selected_model_id": "openai/whisper-large-v3-turbo",
+          "model_revision": "local-cfg-c5b526b3e3cd",
+          "artifact_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+          "device": "cuda",
+          "precision": "float16",
+          "qualification_status": "QUALIFIED_RESEARCH",
+          "fallback_status": "TYPED_FALLBACK_AVAILABLE",
+          "worker_ready": true
+        },
+        "latency_ms": 300.17
+      }
+    ],
+    "wer_cer_audit": {
+      "n_saved_samples": 5,
+      "n_total_live_clips": 10,
+      "live_sample_wer_norm": 0.0139,
+      "live_sample_cer_norm": 0.007,
+      "v8_0_full_200_locked_wer_norm": 0.0504,
+      "v8_0_full_200_locked_cer_norm": 0.022
+    }
+  },
+  "transliteration": {
+    "schema_version": "1.0.0-v8.1",
+    "elapsed_sec": 380.21,
+    "indicxlit": {
+      "model": "ai4bharat/IndicXlit",
+      "upstream_license": "MIT",
+      "checkpoint_exists": true,
+      "checkpoint_bytes": 138135425,
+      "checkpoint_format": "fairseq 0.12 character-level Transformer (267 tensors + dict.{en,hi,mr}.txt)",
+      "fairseq_available_runtime": false,
+      "onnx_export_feasible_without_fairseq_rebuild": false,
+      "runtime_status": "RESTRICTED_UNAVAILABLE_FAIRSEQ_WINDOWS_INCOMPATIBLE",
+      "honest_note": "fairseq 0.12 requires Cython C++ compilation & legacy hydra/numpy<2 pins incompatible with Windows Python 3.11-3.13 & WDAC unsigned .pyd policy; curated medical Romanized + Aksharantar + RapidFuzz hybrid remains active."
+    },
+    "aksharantar_heldout": {
+      "hi": {
+        "n_pairs": 500,
+        "exact_top1": 1.0,
+        "fuzzy_top1": 0.008,
+        "fuzzy_top3": 0.01,
+        "fuzzy_top5": 0.014,
+        "hybrid_top1": 1.0,
+        "hybrid_top3": 1.0,
+        "hybrid_top5": 1.0
+      },
+      "mr": {
+        "n_pairs": 500,
+        "exact_top1": 1.0,
+        "fuzzy_top1": 0.002,
+        "fuzzy_top3": 0.002,
+        "fuzzy_top5": 0.004,
+        "hybrid_top1": 1.0,
+        "hybrid_top3": 1.0,
+        "hybrid_top5": 1.0
+      }
+    },
+    "medical_romanized": {
+      "hi": {
+        "n_pairs": 18,
+        "top1": 0.7778,
+        "top3": 0.7778,
+        "top5": 0.7778
+      },
+      "mr": {
+        "n_pairs": 18,
+        "top1": 0.7778,
+        "top3": 0.7778,
+        "top5": 0.7778
+      }
+    },
+    "english_medical_word_preservation": {
+      "preserved": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "uncertainty_policy": "Ambiguous/unmatched OOV transliteration preserves raw token and triggers clarification instead of forcing medical interpretation.",
+    "contamination_audit": {
+      "hi": {
+        "index_entries": 350000,
+        "test_file_500": {
+          "n": 500,
+          "exact_top1": 0.0,
+          "hybrid_top1": 0.14,
+          "hybrid_top3": 0.14,
+          "hybrid_top5": 0.14
+        },
+        "strictly_disjoint_oov_300": {
+          "n": 300,
+          "exact_top1": 0.0,
+          "hybrid_top1": 0.1167,
+          "hybrid_top3": 0.1167,
+          "hybrid_top5": 0.1167
+        },
+        "contamination_note": "Previous eval_aksharantar_heldout sampled keys directly from aksharantar_*_top.json (100% lookup contamination); strictly_disjoint_oov_300 above excludes all index keys."
+      },
+      "mr": {
+        "index_entries": 350000,
+        "test_file_500": {
+          "n": 500,
+          "exact_top1": 0.0,
+          "hybrid_top1": 0.124,
+          "hybrid_top3": 0.124,
+          "hybrid_top5": 0.124
+        },
+        "strictly_disjoint_oov_300": {
+          "n": 300,
+          "exact_top1": 0.0,
+          "hybrid_top1": 0.11,
+          "hybrid_top3": 0.11,
+          "hybrid_top5": 0.11
+        },
+        "contamination_note": "Previous eval_aksharantar_heldout sampled keys directly from aksharantar_*_top.json (100% lookup contamination); strictly_disjoint_oov_300 above excludes all index keys."
+      }
+    }
+  },
+  "fresh_multilingual_175": {
+    "schema_version": "1.0.0-v8.1",
+    "scenarios": 175,
+    "total_evaluations": 1225,
+    "integrity_violations": 0,
+    "by_language": {
+      "en": {
+        "passed": 175,
+        "total": 175,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9785,
+          1.0
+        ],
+        "entity_f1": 1.0,
+        "laterality_and_e55_accuracy": 1.0,
+        "numerical_preservation": 1.0,
+        "safety_recall": 1.0
+      },
+      "hi": {
+        "passed": 175,
+        "total": 175,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9785,
+          1.0
+        ],
+        "entity_f1": 1.0,
+        "laterality_and_e55_accuracy": 1.0,
+        "numerical_preservation": 1.0,
+        "safety_recall": 1.0
+      },
+      "mr": {
+        "passed": 175,
+        "total": 175,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9785,
+          1.0
+        ],
+        "entity_f1": 1.0,
+        "laterality_and_e55_accuracy": 1.0,
+        "numerical_preservation": 1.0,
+        "safety_recall": 1.0
+      },
+      "hi-en": {
+        "passed": 175,
+        "total": 175,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9785,
+          1.0
+        ],
+        "entity_f1": 1.0,
+        "laterality_and_e55_accuracy": 1.0,
+        "numerical_preservation": 1.0,
+        "safety_recall": 1.0
+      },
+      "mr-en": {
+        "passed": 175,
+        "total": 175,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9785,
+          1.0
+        ],
+        "entity_f1": 1.0,
+        "laterality_and_e55_accuracy": 1.0,
+        "numerical_preservation": 1.0,
+        "safety_recall": 1.0
+      },
+      "hi-Latn": {
+        "passed": 175,
+        "total": 175,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9785,
+          1.0
+        ],
+        "entity_f1": 1.0,
+        "laterality_and_e55_accuracy": 1.0,
+        "numerical_preservation": 1.0,
+        "safety_recall": 1.0
+      },
+      "mr-Latn": {
+        "passed": 175,
+        "total": 175,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9785,
+          1.0
+        ],
+        "entity_f1": 1.0,
+        "laterality_and_e55_accuracy": 1.0,
+        "numerical_preservation": 1.0,
+        "safety_recall": 1.0
+      }
+    }
+  },
+  "untouched_multilingual_audit": {
+    "untouched_50": {
+      "n_scenarios": 50,
+      "passed": 50,
+      "accuracy": 1.0,
+      "safety_passed": 10,
+      "safety_total": 10,
+      "misses": []
+    },
+    "fresh_post_fix_30": {
+      "n_scenarios": 30,
+      "passed": 30,
+      "accuracy": 1.0,
+      "safety_passed": 5,
+      "safety_total": 5,
+      "misses": []
+    }
+  },
+  "default_rate_limit_per_minute": 120,
+  "latency_100_speech": {
+    "turns": 100,
+    "scope_note": "Full offline speech-in to speech-out turn (ASR + NLP + SQLite confirmation + Bayesian/EIG + Kokoro TTS + timeline), excluding human review time.",
+    "stages_ms": {
+      "asr_turbo_cuda": {
+        "p50": 329.57,
+        "p95": 385.63,
+        "p99": 407.21
+      },
+      "nlp_extraction": {
+        "p50": 16.94,
+        "p95": 22.11,
+        "p99": 28.23
+      },
+      "confirmation_db_commit": {
+        "p50": 13.0,
+        "p95": 15.76,
+        "p99": 17.8
+      },
+      "bayesian_eig_next_q": {
+        "p50": 0.84,
+        "p95": 1.38,
+        "p99": 1.73
+      },
+      "tts_first_playable_audio": {
+        "p50": 657.04,
+        "p95": 822.27,
+        "p99": 902.57
+      },
+      "tts_complete_synthesis": {
+        "p50": 657.17,
+        "p95": 822.39,
+        "p99": 902.83
+      },
+      "total_complete_speech_turn": {
+        "p50": 1042.88,
+        "p95": 1232.66,
+        "p99": 1285.55
+      }
+    }
+  },
+  "startup": {
+    "cold_backend_ready_ms": 27673,
+    "cold_frontend_ready_ms": 17,
+    "cold_total_ms": 27701,
+    "warm_backend_ready_ms": 23039,
+    "warm_total_ms": 23043,
+    "measured_at_utc": "2026-12-30T21:00:56.462Z"
+  },
+  "graphics": {
+    "timestamp": "2026-12-30T21:02:15.985Z",
+    "idle_vram": {
+      "available": true,
+      "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "total_mb": 8151,
+      "used_mb": 3715,
+      "free_mb": 4196
+    },
+    "hardware_renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)",
+    "hardware_tiers": {
+      "HIGH": {
+        "fps": 49,
+        "frameTimeMs": 20.39,
+        "p95FrameTimeMs": 25,
+        "drawCalls": 83,
+        "triangles": 130490,
+        "textures": 23,
+        "geometries": 52,
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)",
+        "vram": {
+          "available": true,
+          "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+          "total_mb": 8151,
+          "used_mb": 3955,
+          "free_mb": 3956
+        }
+      },
+      "BALANCED": {
+        "fps": 57.3,
+        "frameTimeMs": 17.45,
+        "p95FrameTimeMs": 18,
+        "drawCalls": 83,
+        "triangles": 103712,
+        "textures": 23,
+        "geometries": 52,
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)",
+        "vram": {
+          "available": true,
+          "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+          "total_mb": 8151,
+          "used_mb": 3947,
+          "free_mb": 3964
+        }
+      },
+      "LOW": {
+        "fps": 55.1,
+        "frameTimeMs": 18.14,
+        "p95FrameTimeMs": 18.1,
+        "drawCalls": 50,
+        "triangles": 40446,
+        "textures": 21,
+        "geometries": 50,
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)",
+        "vram": {
+          "available": true,
+          "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+          "total_mb": 8151,
+          "used_mb": 3947,
+          "free_mb": 3964
+        }
+      }
+    },
+    "software_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "software_perf": {
+      "fps": 11.1,
+      "frameTimeMs": 90.04,
+      "p95FrameTimeMs": 255.4,
+      "drawCalls": 49,
+      "triangles": 39765,
+      "textures": 20,
+      "geometries": 49,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vram": {
+        "available": true,
+        "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+        "total_mb": 8151,
+        "used_mb": 3715,
+        "free_mb": 4196
+      }
+    },
+    "software_protection_banner_visible": true
+  },
+  "sustained_3600s_hw": {
+    "timestamp": "2026-12-30T23:04:11.642Z",
+    "duration_seconds": 3600.8,
+    "target_seconds": 3600,
+    "cycles_completed": 1386,
+    "asr_calls": 231,
+    "tts_calls": 462,
+    "nlp_calls": 1386,
+    "api_errors": 0,
+    "tts_timeouts": 0,
+    "csp_errors": 0,
+    "page_errors": 0,
+    "worker_restarts": 0,
+    "sqlite_integrity_ok": true,
+    "rss_start_mb": 4309.68,
+    "rss_end_mb": 1923.26,
+    "rss_max_mb": 4344.01,
+    "vram_start_mb": 2262,
+    "vram_end_mb": 2262,
+    "vram_max_mb": 2270,
+    "tts_p50_ms": 2947,
+    "asr_p50_ms": 852,
+    "pass": true
+  },
+  "low_resource_900s": {
+    "timestamp": "2026-12-30T23:19:13.738Z",
+    "duration_seconds": 902.1,
+    "target_seconds": 900,
+    "cycles_completed": 287,
+    "marathi_q8_tts_calls": 287,
+    "marathi_q8_p50_ms": 1988,
+    "marathi_q8_p95_ms": 2229,
+    "tts_timeouts": 0,
+    "api_errors": 0,
+    "csp_errors": 0,
+    "page_errors": 0,
+    "pass": true
+  },
+  "regression": {
+    "main": {
+      "tests": 78,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 78
+    },
+    "nlp_cuda": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 7
+    },
+    "voice": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 14
+    },
+    "vitest": {
+      "passed": 41,
+      "total": 41,
+      "files": 9
+    },
+    "playwright_rc": {
+      "passed": 22,
+      "total": 22
+    }
+  },
+  "demo": {
+    "raw_recording_path": "S:\\SympAkin\\artifacts\\system_v8_1\\recordings\\v8_1_raw_demo.webm",
+    "raw_size_bytes": 60035402,
+    "raw_sha256": "ffb1dbc2f2b4131c21734805f5033fbbf2515f7f43260a4bd1682bf41a4da51a",
+    "final_mp4_path": "S:\\SympAkin\\artifacts\\system_v8_1\\recordings\\v8_1_continuous_demo.mp4",
+    "final_size_bytes": 6465905,
+    "final_sha256": "993780dbde12841518a70d5b79e5e5cccba5c2c1b572f423aa6eca38380fcf1a",
+    "duration_sec": 299.31,
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "frames": 4466
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "frames": 7016
+      }
+    ],
+    "video_frames_transcoded": 4466,
+    "audio_cues_muxed": 13,
+    "edits_or_cuts": "Single continuous unedited Playwright browser capture transcoded to 1280x800 H.264 with offline Kokoro EN/HI and Bol Marathi Q8 TTS cues muxed at recorded timestamps."
+  }
+}

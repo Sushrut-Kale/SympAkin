@@ -1,0 +1,7 @@
+{
+  "sandbox_mechanism": "Python socket.connect + socket.getaddrinfo blocking non-loopback hosts",
+  "native_dll_limitation": "Does NOT intercept raw OS sockets inside native C/C++ DLLs (ONNX Runtime, eSpeak-NG, PyTorch CUDA). No kernel/firewall bypass attempted.",
+  "blocked_outbound_attempts": [],
+  "offline_verified": true,
+  "v8_1_browser_external_requests": []
+}

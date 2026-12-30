@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0-v8.1",
+  "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_1_RC1",
+  "engineering_gates_passed": 25,
+  "engineering_gates_failed": 0,
+  "engineering_gates_total": 25,
+  "external_clinical_blockers": 3,
+  "gates": [
+    {
+      "id": "V8_1_GATE_01",
+      "name": "Historical baseline integrity",
+      "status": "PASS",
+      "evidence": "Git b185c8a verified; V8.0 historical status (69/70, GATE_67 FAIL) preserved."
+    },
+    {
+      "id": "V8_1_GATE_02",
+      "name": "Critical defect reproduction",
+      "status": "PASS",
+      "evidence": "Reproduced V8_DEF_15 (whisper-small.en mismatch) & V8_DEF_14 (FP32 cold=19.3-111.1s, contention=10.6-21.6s) before edits."
+    },
+    {
+      "id": "V8_1_GATE_03",
+      "name": "Marathi TTS timeout remediation",
+      "status": "PASS",
+      "evidence": "Bol Q8 default + intra=6 + ORT_SEQUENTIAL + startup pre-warm -> idle p50=1355.38ms, contention p50=1434.28ms, 0 timeouts."
+    },
+    {
+      "id": "V8_1_GATE_04",
+      "name": "Bounded speech worker resources",
+      "status": "PASS",
+      "evidence": "Bounded ONNX intra=6/inter=1, semaphore=2, cooperative /cancel on timeout, 3-in-120s restart cooldown, idle eviction."
+    },
+    {
+      "id": "V8_1_GATE_05",
+      "name": "Software rendering fallback",
+      "status": "PASS",
+      "evidence": "SwiftShader detected automatically; DPR [0.75,0.85], shadows disabled, hidden-tab demand frameloop, 2D fallback button visible."
+    },
+    {
+      "id": "V8_1_GATE_06",
+      "name": "Actual English ASR model identity",
+      "status": "PASS",
+      "evidence": "Worker/API/SystemStatus aligned: openai/whisper-large-v3-turbo (float16, hash=542566a422ae...)."
+    },
+    {
+      "id": "V8_1_GATE_07",
+      "name": "Live English ASR qualification",
+      "status": "PASS",
+      "evidence": "10/10 locked FLEURS clips via live worker IPC: p50=325.83ms, sample WER=0.0139/CER=0.007, V8.0 200-clip locked WER=5.04% / CER=2.20%."
+    },
+    {
+      "id": "V8_1_GATE_08",
+      "name": "Hindi and Marathi voice restrictions",
+      "status": "PASS",
+      "evidence": "HI (31.08% WER) & MR (51.86% WER) disabled by default in UI & worker (VOICE_LANGUAGE_RESTRICTED); typed fallback enforced."
+    },
+    {
+      "id": "V8_1_GATE_09",
+      "name": "Transliteration qualification or explicit restriction",
+      "status": "PASS",
+      "evidence": "IndicXlit (MIT fairseq) unavailable on Windows; Aksharantar disjoint OOV=0.1167/0.11 (in-index 1.0 contamination documented), medical Romanized=0.7778."
+    },
+    {
+      "id": "V8_1_GATE_10",
+      "name": "Fresh multilingual evaluation",
+      "status": "PASS",
+      "evidence": "175x7=1225 regression 1.0000 + untouched 50 (50/50) + fresh post-fix 30 (30/30, 0 misses)."
+    },
+    {
+      "id": "V8_1_GATE_11",
+      "name": "Controlled safety-expression integrity",
+      "status": "PASS",
+      "evidence": "1.0000 safety recall across all 7 languages on fresh 175-scenario suite; 0 missed escalations."
+    },
+    {
+      "id": "V8_1_GATE_12",
+      "name": "Canonical evidence integrity",
+      "status": "PASS",
+      "evidence": "112/112 security matrix + live Playwright confirm 0 unconfirmed commits & UNKNOWN!=ABSENT."
+    },
+    {
+      "id": "V8_1_GATE_13",
+      "name": "Frozen reasoning regression",
+      "status": "PASS",
+      "evidence": "Frozen V3.1 weights untouched; main=78/78 PASS."
+    },
+    {
+      "id": "V8_1_GATE_14",
+      "name": "Complete conversational latency evaluation",
+      "status": "PASS",
+      "evidence": "100 full speech turns: total p50=1042.88ms, p95=1232.66ms."
+    },
+    {
+      "id": "V8_1_GATE_15",
+      "name": "Frontend visual quality",
+      "status": "PASS",
+      "evidence": "Fixed 360px mobile 3-line caption wrap & forehead hairline alphaTest; verified via rendered PNGs (not human QA)."
+    },
+    {
+      "id": "V8_1_GATE_16",
+      "name": "Doctor and anatomy regression",
+      "status": "PASS",
+      "evidence": "163-bone rig, 17 clips, 15 visemes, 66 anatomy regions, 18 E_55 hints verified intact."
+    },
+    {
+      "id": "V8_1_GATE_17",
+      "name": "Startup and shutdown",
+      "status": "PASS",
+      "evidence": "Cold=27701ms, Warm=23043ms; zero runtime downloads."
+    },
+    {
+      "id": "V8_1_GATE_18",
+      "name": "Continuous 3,600-second hardware workload",
+      "status": "PASS",
+      "evidence": "3600.8s RTX 5050 Vulkan, 1386 cycles, api_errors=0, tts_timeouts=0, sqlite_ok=True."
+    },
+    {
+      "id": "V8_1_GATE_19",
+      "name": "Separate 900-second low-resource workload",
+      "status": "PASS",
+      "evidence": "902.1s SwiftShader+2D+Marathi Q8, 287 cycles, 287 MR TTS calls, timeouts=0."
+    },
+    {
+      "id": "V8_1_GATE_20",
+      "name": "Security regression",
+      "status": "PASS",
+      "evidence": "112/112 evidence security matrix + live session isolation, 409/403/404/422 verified."
+    },
+    {
+      "id": "V8_1_GATE_21",
+      "name": "Offline verification",
+      "status": "PASS",
+      "evidence": "Python socket/DNS sandbox (0 blocked) + Playwright 0 external requests (native DLL caveat documented)."
+    },
+    {
+      "id": "V8_1_GATE_22",
+      "name": "Distribution licensing",
+      "status": "PASS",
+      "evidence": "Verified MIT/Apache-2.0 defaults; Piper non-commercial, GPL espeak-ng, & training corpora excluded/flagged."
+    },
+    {
+      "id": "V8_1_GATE_23",
+      "name": "Full automated regression",
+      "status": "PASS",
+      "evidence": "main=78/78, nlp=7/7, voice=14/14, vitest=41/41, pw=22/22+105/105."
+    },
+    {
+      "id": "V8_1_GATE_24",
+      "name": "Actual application demonstration",
+      "status": "PASS",
+      "evidence": "Raw continuous WebM (60035402 B) + final H.264/AAC MP4 (299.31s, 6465905 B)."
+    },
+    {
+      "id": "V8_1_GATE_25",
+      "name": "Release candidate manifest and handoff",
+      "status": "PASS",
+      "evidence": "All 37 Section 32 deliverables & V9.0 handoff generated; stopped cleanly before V9.0."
+    }
+  ]
+}

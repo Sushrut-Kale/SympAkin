@@ -1,0 +1,103 @@
+{
+  "worker_boot_ms": 17683.88,
+  "marathi_quantized_q8": true,
+  "onnx_intra_threads": 6,
+  "onnx_inter_threads": 1,
+  "idle_30_per_lang": {
+    "en": {
+      "n": 30,
+      "p50_ms": 1125.56,
+      "p95_ms": 1642.41,
+      "p99_ms": 1846.27,
+      "ttfa_p50_ms": 1125.24,
+      "ttfa_p95_ms": 1642.06,
+      "mean_rtf": 0.2877,
+      "timeouts": 0
+    },
+    "hi": {
+      "n": 30,
+      "p50_ms": 1151.82,
+      "p95_ms": 1586.96,
+      "p99_ms": 1631.43,
+      "ttfa_p50_ms": 997.0,
+      "ttfa_p95_ms": 1239.0,
+      "mean_rtf": 0.2981,
+      "timeouts": 0
+    },
+    "mr": {
+      "n": 30,
+      "p50_ms": 1355.38,
+      "p95_ms": 1665.74,
+      "p99_ms": 1851.25,
+      "ttfa_p50_ms": 1011.37,
+      "ttfa_p95_ms": 1408.75,
+      "mean_rtf": 0.2889,
+      "timeouts": 0
+    }
+  },
+  "cpu_contention_10_per_lang": {
+    "en": {
+      "n": 10,
+      "p50_ms": 1114.17,
+      "p95_ms": 1799.6,
+      "p99_ms": 1880.38,
+      "ttfa_p50_ms": 1113.95,
+      "ttfa_p95_ms": 1799.26,
+      "mean_rtf": 0.3046,
+      "timeouts": 0
+    },
+    "hi": {
+      "n": 10,
+      "p50_ms": 1154.16,
+      "p95_ms": 1484.44,
+      "p99_ms": 1498.52,
+      "ttfa_p50_ms": 997.62,
+      "ttfa_p95_ms": 1348.47,
+      "mean_rtf": 0.2974,
+      "timeouts": 0
+    },
+    "mr": {
+      "n": 10,
+      "p50_ms": 1434.28,
+      "p95_ms": 1622.72,
+      "p99_ms": 1693.7,
+      "ttfa_p50_ms": 1049.35,
+      "ttfa_p95_ms": 1467.31,
+      "mean_rtf": 0.2977,
+      "timeouts": 0
+    }
+  },
+  "concurrent_nlp_10_per_lang": {
+    "en": {
+      "n": 10,
+      "p50_ms": 1129.22,
+      "p95_ms": 1561.23,
+      "p99_ms": 1568.43,
+      "ttfa_p50_ms": 1128.97,
+      "ttfa_p95_ms": 1560.9,
+      "mean_rtf": 0.2879,
+      "timeouts": 0
+    },
+    "hi": {
+      "n": 10,
+      "p50_ms": 1158.13,
+      "p95_ms": 1456.88,
+      "p99_ms": 1597.1,
+      "ttfa_p50_ms": 1027.99,
+      "ttfa_p95_ms": 1225.03,
+      "mean_rtf": 0.2986,
+      "timeouts": 0
+    },
+    "mr": {
+      "n": 10,
+      "p50_ms": 1371.88,
+      "p95_ms": 1639.29,
+      "p99_ms": 1689.6,
+      "ttfa_p50_ms": 1093.78,
+      "ttfa_p95_ms": 1579.34,
+      "mean_rtf": 0.2953,
+      "timeouts": 0
+    }
+  },
+  "rss_mb_after_tts": 79.8
+}

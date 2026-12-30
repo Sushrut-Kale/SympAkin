@@ -1,0 +1,30 @@
+scenario_id,name,status,detail
+V81_S01,Voice status reports whisper-large-v3-turbo,PASS,"{""requested_language"":""en"",""detected_language"":""en"",""selected_model_id"":""openai/whisper-large-v3-turbo"",""model_revision"":""local-cfg-c5b526b3e3cd"",""artifact_hash"":""542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1"",""device"":""cuda"",""precision"":""float16"",""qualification_status"":""QUALIFIED_RESEARCH"",""fallback_status"":""TYPED_FALLBACK_AVAILABLE"",""worker_ready"":true}"
+V81_S02,Marathi Bol TTS Q8 default enabled,PASS,q8=true
+V81_S03,Language capabilities schema 2.1.0-v8.1,PASS,
+V81_S04,Live ASR identity matches across language & voice APIs,PASS,
+V81_S05,Experimental Indic voice disabled by default,PASS,
+V81_S06,Reception loads cleanly,PASS,
+V81_S07,EN consultation room ready,PASS,
+V81_S08,Doctor closeup hairline alphaTest fix rendered,PASS,
+V81_S09,System Status shows openai/whisper-large-v3-turbo,PASS,"Restricted Technical Backend Status
+
+Public read-only operational readiness (zero administrative credentials embedded).
+
+Offline Loopback Mode
+Core Assessment & Safety Readiness
+Health status: ready
+S"
+V81_S10,System Status shows QUALIFIED_RESEARCH & Q8 true,PASS,
+V81_S11,Experimental Indic voice toggle default OFF,PASS,
+V81_S12,Hindi mode disables voice mic by default,PASS,
+V81_S13,Hindi mode displays typed fallback note,PASS,
+V81_S14,Marathi mode disables voice mic by default,PASS,
+V81_S15,EN mode keeps voice mic enabled,PASS,
+V81_S16,Pending proposals require explicit confirmation,PASS,
+V81_S17,Confirmed proposals advance adaptive questioning,PASS,
+V81_S18,Mobile 360x800 zero overflow & compact caption,PASS,
+V81_S19,2D fallback renders cleanly,PASS,
+V81_S20,Zero CSP console errors,PASS,0
+V81_S21,Zero uncaught page errors,PASS,0
+V81_S22,Zero external HTTP requests,PASS,0
