@@ -1,0 +1,29 @@
+{
+  "candidate_id": "SYMPAKIN_MULTILINGUAL_V7_1_DEV",
+  "generated_at_utc": "2026-12-30T18:45:14Z",
+  "classification": "V7.1 MULTILINGUAL ENGINEERING OPERATIONAL — CRITICAL REMEDIATION REQUIRED",
+  "demo_mp4": {
+    "mp4_path": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\v7_1_multilingual_demo.mp4",
+    "size_bytes": 2024110,
+    "duration_sec": 180.01,
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "frames": 2160
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "frames": 4220
+      }
+    ],
+    "audio_cues_muxed": 8,
+    "video_frames_written": 2160,
+    "note": "Actual rendered V7.1 application screenshots synchronized with live offline Kokoro EN, Kokoro HI, and Bol Marathi TTS audio cues (PyAV muxed; unsigned ffmpeg blocked by WDAC).",
+    "sha256": "abfafe801740f33a96fcf92eeee2dee7403d53d9ee34027827173e6b4ef74708"
+  },
+  "offline_only": true,
+  "public_clinical_deployment": false,
+  "git_commit_or_push_performed": false
+}

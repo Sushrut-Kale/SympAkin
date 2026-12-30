@@ -1,0 +1,15 @@
+{
+  "frozen_before_final_selection": true,
+  "asr_targets": {
+    "en_max_wer_norm": 0.1,
+    "hi_max_wer_norm": 0.2,
+    "mr_max_wer_norm": 0.2
+  },
+  "asr_partitions": {
+    "exposed": "0..9",
+    "dev_val": "10..39",
+    "locked": "40..end"
+  },
+  "nlp_suite": "420 distinct scenarios x 7 languages = 2,940 rows (disjoint from V7.1)",
+  "parity_suite": "100 distinct sequences x 7 languages (300 live backend sessions)"
+}

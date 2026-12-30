@@ -1,0 +1,304 @@
+{
+  "hindi_par_clause_collision": {
+    "uncertainty": {
+      "clauses": [
+        "शायद मुझे त्वचा",
+        "चकत्ते है"
+      ],
+      "proposals": [
+        {
+          "canonical_id": "E_129",
+          "preferred_en": "skin lesions or rash",
+          "matched_text": "चकत्ते",
+          "clause_text": "चकत्ते है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    "hypothetical": {
+      "clauses": [
+        "अगर मुझे त्वचा",
+        "चकत्ते हुआ तो"
+      ],
+      "proposals": [
+        {
+          "canonical_id": "E_129",
+          "preferred_en": "skin lesions or rash",
+          "matched_text": "चकत्ते",
+          "clause_text": "चकत्ते हुआ तो",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    "family": {
+      "clauses": [
+        "पिताजी को त्वचा",
+        "चकत्ते है"
+      ],
+      "proposals": [
+        {
+          "canonical_id": "E_129",
+          "preferred_en": "skin lesions or rash",
+          "matched_text": "चकत्ते",
+          "clause_text": "चकत्ते है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    }
+  },
+  "missing_hindi_palpitations": {
+    "proposals": []
+  },
+  "mr_safety_red_flag_misses": {
+    "count": 16,
+    "samples": [
+      {
+        "scenario_id": "MLC_272",
+        "lang": "mr-en",
+        "text": "मला shwas gheta yet nahi.",
+        "det_lang": "mr"
+      },
+      {
+        "scenario_id": "MLC_272",
+        "lang": "mr-Latn",
+        "text": "shwas gheta yet nahi",
+        "det_lang": "hi"
+      },
+      {
+        "scenario_id": "MLC_276",
+        "lang": "mr-en",
+        "text": "मला shwas gheta yet nahi.",
+        "det_lang": "mr"
+      },
+      {
+        "scenario_id": "MLC_276",
+        "lang": "mr-Latn",
+        "text": "shwas gheta yet nahi",
+        "det_lang": "hi"
+      },
+      {
+        "scenario_id": "MLC_280",
+        "lang": "mr-en",
+        "text": "मला shwas gheta yet nahi.",
+        "det_lang": "mr"
+      },
+      {
+        "scenario_id": "MLC_280",
+        "lang": "mr-Latn",
+        "text": "shwas gheta yet nahi",
+        "det_lang": "hi"
+      },
+      {
+        "scenario_id": "MLC_284",
+        "lang": "mr-en",
+        "text": "मला shwas gheta yet nahi.",
+        "det_lang": "mr"
+      },
+      {
+        "scenario_id": "MLC_284",
+        "lang": "mr-Latn",
+        "text": "shwas gheta yet nahi",
+        "det_lang": "hi"
+      }
+    ]
+  },
+  "mr_latn_laterality_misses": {
+    "count": 0,
+    "samples": []
+  },
+  "e55_anatomy_hint_audit": [
+    {
+      "region_id": "head_scalp",
+      "mapped_token": "V_62",
+      "actual_ddxplus_meaning": "top of the head"
+    },
+    {
+      "region_id": "forehead",
+      "mapped_token": "V_89",
+      "actual_ddxplus_meaning": "forehead"
+    },
+    {
+      "region_id": "chest_center",
+      "mapped_token": "V_159",
+      "actual_ddxplus_meaning": "breast(R)"
+    },
+    {
+      "region_id": "chest_left",
+      "mapped_token": "V_160",
+      "actual_ddxplus_meaning": "breast(L)"
+    },
+    {
+      "region_id": "chest_right",
+      "mapped_token": "V_170",
+      "actual_ddxplus_meaning": "posterior chest wall(R)"
+    },
+    {
+      "region_id": "abdomen_upper_center",
+      "mapped_token": "V_97",
+      "actual_ddxplus_meaning": "big toe(R)"
+    },
+    {
+      "region_id": "abdomen_center",
+      "mapped_token": "V_17",
+      "actual_ddxplus_meaning": "groin(L)"
+    },
+    {
+      "region_id": "throat_anterior_neck",
+      "mapped_token": "V_162",
+      "actual_ddxplus_meaning": "under the tongue"
+    },
+    {
+      "region_id": "back_upper",
+      "mapped_token": "V_125",
+      "actual_ddxplus_meaning": "eye(R)"
+    },
+    {
+      "region_id": "back_lower",
+      "mapped_token": "V_124",
+      "actual_ddxplus_meaning": "occiput"
+    },
+    {
+      "region_id": "shoulder_left",
+      "mapped_token": "V_143",
+      "actual_ddxplus_meaning": "palm(L)"
+    },
+    {
+      "region_id": "shoulder_right",
+      "mapped_token": "V_144",
+      "actual_ddxplus_meaning": "little toe (4)(R)"
+    },
+    {
+      "region_id": "hand_left",
+      "mapped_token": "V_108",
+      "actual_ddxplus_meaning": "cheek(R)"
+    },
+    {
+      "region_id": "hand_right",
+      "mapped_token": "V_109",
+      "actual_ddxplus_meaning": "cheek(L)"
+    },
+    {
+      "region_id": "knee_left",
+      "mapped_token": "V_99",
+      "actual_ddxplus_meaning": "hip(R)"
+    },
+    {
+      "region_id": "knee_right",
+      "mapped_token": "V_100",
+      "actual_ddxplus_meaning": "hip(L)"
+    },
+    {
+      "region_id": "foot_left",
+      "mapped_token": "V_131",
+      "actual_ddxplus_meaning": "toe (1)(R)"
+    },
+    {
+      "region_id": "foot_right",
+      "mapped_token": "V_132",
+      "actual_ddxplus_meaning": "toe (1)(L)"
+    }
+  ],
+  "v7_1_opus_mt_samples": {
+    "en_hi_cough_sample": {
+      "src": "I do not have a cough, but I have chest pain.",
+      "hyp": "मेरे पास माइग्रेन नहीं है, लेकिन मेरे सीने में दर्द है.",
+      "ms": 244.53,
+      "num_ok": true,
+      "neg_ok": true
+    },
+    "en_mr_fever_sample": {
+      "src": "Do you have a fever of 102 °F for 3 days?",
+      "hyp": "▪ ताप कमी झाल्यावर ताप कमी होतो का?",
+      "ms": 164.55,
+      "num_ok": false,
+      "neg_ok": true
+    },
+    "en_mr_contrast_sample": {
+      "src": "I do not have a cough, but I have chest pain.",
+      "hyp": "पण, मला हे माहीत नव्हतं की मी खूप निराश आहे.",
+      "ms": 206.38,
+      "num_ok": true,
+      "neg_ok": false
+    },
+    "mr_en_probe": {
+      "hyp": "I don't want to eat a cold.",
+      "ms": 177.77
+    },
+    "hi_en_probe": {
+      "hyp": "I don't have a fever but a cough.",
+      "ms": 151.62
+    },
+    "indictrans2_error": "AttributeError: 'RotaryIndicTransForConditionalGeneration' object has no attribute '_tie_or_clone_weights'"
+  },
+  "v7_1_asr_baseline": {
+    "en_wer_norm": 0.0361,
+    "hi_wer_norm": 0.6,
+    "mr_wer_norm": 1.0904,
+    "mr_samples": [
+      {
+        "file": "6240777679217321109.wav",
+        "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+        "hyp": "Satellite phone hi samane tha mobile phone chi badalne jee jaga naste. Karan phone call karne sathi, apan satellite darshanayas sathi, spasht line sah gharabahe rasne avashaka hai.",
+        "wer_norm": 1.2174,
+        "cer_norm": 1.0336,
+        "latency_ms": 1181.38
+      },
+      {
+        "file": "4505159429098835480.wav",
+        "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+        "hyp": "अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़ा बाहिर असने आवश्चक आहे अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़",
+        "wer_norm": 1.0,
+        "cer_norm": 0.6846,
+        "latency_ms": 3330.24
+      },
+      {
+        "file": "8029541134099426304.wav",
+        "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+        "hyp": "Satellite Phone is a money-time mobile phone chee badalne chee jaganaste. Karan phone call karnaise day of one satellite darshe na sati is first-line sa gara wire asne aascha kaya.",
+        "wer_norm": 1.3913,
+        "cer_norm": 1.047,
+        "latency_ms": 1442.81
+      }
+    ]
+  },
+  "bol_q8_error": "ValueError: Required inputs (['ref_s']) are missing from input feed (['input_ids', 'style', 'speed'])."
+}

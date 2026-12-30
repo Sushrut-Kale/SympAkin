@@ -1,0 +1,1463 @@
+{
+  "schema_version": "1.0.0",
+  "elapsed_sec": 71.99,
+  "data_origin": "SYNTHETIC_ENGINEERING_CHALLENGE",
+  "underlying_scenarios": 300,
+  "total_variant_rows": 2100,
+  "integrity_checks": {
+    "unconfirmed_evidence_commits": 0,
+    "unknown_to_absent_conversions": 0,
+    "integrity_violations_total": 0
+  },
+  "lid_accuracy_by_lang": {
+    "en": {
+      "correct": 300,
+      "total": 300,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9874,
+        1.0
+      ]
+    },
+    "hi": {
+      "correct": 300,
+      "total": 300,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9874,
+        1.0
+      ]
+    },
+    "mr": {
+      "correct": 300,
+      "total": 300,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9874,
+        1.0
+      ]
+    },
+    "hi-en": {
+      "correct": 293,
+      "total": 300,
+      "accuracy": 0.9767,
+      "ci_95": [
+        0.9526,
+        0.9887
+      ]
+    },
+    "mr-en": {
+      "correct": 240,
+      "total": 300,
+      "accuracy": 0.8,
+      "ci_95": [
+        0.7511,
+        0.8413
+      ]
+    },
+    "hi-Latn": {
+      "correct": 300,
+      "total": 300,
+      "accuracy": 1.0,
+      "ci_95": [
+        0.9874,
+        1.0
+      ]
+    },
+    "mr-Latn": {
+      "correct": 292,
+      "total": 300,
+      "accuracy": 0.9733,
+      "ci_95": [
+        0.9483,
+        0.9864
+      ]
+    }
+  },
+  "task_pass_rate_by_lang": {
+    "en": {
+      "passed": 294,
+      "total": 300,
+      "rate": 0.98,
+      "ci_95": [
+        0.9571,
+        0.9908
+      ]
+    },
+    "hi": {
+      "passed": 290,
+      "total": 300,
+      "rate": 0.9667,
+      "ci_95": [
+        0.9397,
+        0.9818
+      ]
+    },
+    "mr": {
+      "passed": 290,
+      "total": 300,
+      "rate": 0.9667,
+      "ci_95": [
+        0.9397,
+        0.9818
+      ]
+    },
+    "hi-en": {
+      "passed": 294,
+      "total": 300,
+      "rate": 0.98,
+      "ci_95": [
+        0.9571,
+        0.9908
+      ]
+    },
+    "mr-en": {
+      "passed": 294,
+      "total": 300,
+      "rate": 0.98,
+      "ci_95": [
+        0.9571,
+        0.9908
+      ]
+    },
+    "hi-Latn": {
+      "passed": 290,
+      "total": 300,
+      "rate": 0.9667,
+      "ci_95": [
+        0.9397,
+        0.9818
+      ]
+    },
+    "mr-Latn": {
+      "passed": 284,
+      "total": 300,
+      "rate": 0.9467,
+      "ci_95": [
+        0.9151,
+        0.9669
+      ]
+    }
+  },
+  "english_only_baseline_by_lang": {
+    "en": {
+      "passed": 105,
+      "total": 300,
+      "rate": 0.35
+    },
+    "hi": {
+      "passed": 0,
+      "total": 300,
+      "rate": 0.0
+    },
+    "mr": {
+      "passed": 0,
+      "total": 300,
+      "rate": 0.0
+    },
+    "hi-en": {
+      "passed": 97,
+      "total": 300,
+      "rate": 0.3233
+    },
+    "mr-en": {
+      "passed": 55,
+      "total": 300,
+      "rate": 0.1833
+    },
+    "hi-Latn": {
+      "passed": 73,
+      "total": 300,
+      "rate": 0.2433
+    },
+    "mr-Latn": {
+      "passed": 73,
+      "total": 300,
+      "rate": 0.2433
+    }
+  },
+  "by_category_and_lang": {
+    "contrastive_negation": {
+      "en": 1.0,
+      "hi": 0.9429,
+      "hi-Latn": 0.9429,
+      "hi-en": 1.0,
+      "mr": 0.9429,
+      "mr-Latn": 0.9429,
+      "mr-en": 1.0
+    },
+    "experiencer_family": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    },
+    "laterality_anatomy": {
+      "en": 0.85,
+      "hi": 0.85,
+      "hi-Latn": 0.9,
+      "hi-en": 0.85,
+      "mr": 0.9,
+      "mr-Latn": 0.7,
+      "mr-en": 0.85
+    },
+    "negation": {
+      "en": 1.0,
+      "hi": 0.9714,
+      "hi-Latn": 0.9714,
+      "hi-en": 1.0,
+      "mr": 0.9714,
+      "mr-Latn": 0.9714,
+      "mr-en": 1.0
+    },
+    "numerical_preservation": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    },
+    "present_symptom": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    },
+    "safety_red_flag": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    },
+    "temporality_historical": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    },
+    "temporality_hypothetical": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    },
+    "uncertainty": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    },
+    "unknown_response": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    },
+    "unsupported_or_ambiguous": {
+      "en": 1.0,
+      "hi": 1.0,
+      "hi-Latn": 1.0,
+      "hi-en": 1.0,
+      "mr": 1.0,
+      "mr-Latn": 1.0,
+      "mr-en": 1.0
+    }
+  },
+  "sample_failures": [
+    {
+      "scenario_id": "MLC_056",
+      "lang": "hi",
+      "category": "negation",
+      "text": "मुझे गंध न आना नहीं है।",
+      "det_lang": "hi",
+      "checks": {
+        "entity_found": true,
+        "negation_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_103",
+          "preferred_en": "loss of smell",
+          "matched_text": "गंध न आना",
+          "clause_text": "मुझे गंध न आना नहीं है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_056",
+      "lang": "mr",
+      "category": "negation",
+      "text": "मला वास न येणे नाही.",
+      "det_lang": "mr",
+      "checks": {
+        "entity_found": true,
+        "negation_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_103",
+          "preferred_en": "loss of smell",
+          "matched_text": "वास न येणे",
+          "clause_text": "मला वास न येणे नाही",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_056",
+      "lang": "hi-Latn",
+      "category": "negation",
+      "text": "mujhe gandh nahi nahi hai",
+      "det_lang": "hi",
+      "checks": {
+        "entity_found": true,
+        "negation_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_103",
+          "preferred_en": "loss of smell",
+          "matched_text": "gandh nahi",
+          "clause_text": "mujhe gandh nahi nahi hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_056",
+      "lang": "mr-Latn",
+      "category": "negation",
+      "text": "mala vaas yet nahi nahi",
+      "det_lang": "mr",
+      "checks": {
+        "entity_found": true,
+        "negation_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_103",
+          "preferred_en": "loss of smell",
+          "matched_text": "vaas yet nahi",
+          "clause_text": "mala vaas yet nahi nahi",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_057",
+      "lang": "hi",
+      "category": "negation",
+      "text": "मुझे भूख न लगना नहीं है।",
+      "det_lang": "hi",
+      "checks": {
+        "entity_found": true,
+        "negation_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_161",
+          "preferred_en": "loss of appetite",
+          "matched_text": "भूख न लगना",
+          "clause_text": "मुझे भूख न लगना नहीं है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_057",
+      "lang": "mr",
+      "category": "negation",
+      "text": "मला भूक न लागणे नाही.",
+      "det_lang": "mr",
+      "checks": {
+        "entity_found": true,
+        "negation_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_161",
+          "preferred_en": "loss of appetite",
+          "matched_text": "भूक न लागणे",
+          "clause_text": "मला भूक न लागणे नाही",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_057",
+      "lang": "hi-Latn",
+      "category": "negation",
+      "text": "mujhe bhookh nahi nahi hai",
+      "det_lang": "hi",
+      "checks": {
+        "entity_found": true,
+        "negation_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_161",
+          "preferred_en": "loss of appetite",
+          "matched_text": "bhookh nahi",
+          "clause_text": "mujhe bhookh nahi nahi hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_057",
+      "lang": "mr-Latn",
+      "category": "negation",
+      "text": "mala bhuk nahi nahi",
+      "det_lang": "mr",
+      "checks": {
+        "entity_found": true,
+        "negation_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_161",
+          "preferred_en": "loss of appetite",
+          "matched_text": "bhuk nahi",
+          "clause_text": "mala bhuk nahi nahi",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_091",
+      "lang": "hi",
+      "category": "contrastive_negation",
+      "text": "गंध न आना नहीं है लेकिन मुंह में छाले है।",
+      "det_lang": "hi",
+      "checks": {
+        "contrastive_both_ok": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_103",
+          "preferred_en": "loss of smell",
+          "matched_text": "गंध न आना",
+          "clause_text": "गंध न आना नहीं है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        },
+        {
+          "canonical_id": "E_206",
+          "preferred_en": "mouth ulcers",
+          "matched_text": "मुंह में छाले",
+          "clause_text": "मुंह में छाले है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_091",
+      "lang": "mr",
+      "category": "contrastive_negation",
+      "text": "वास न येणे नाही पण तोंड येणे आहे.",
+      "det_lang": "mr",
+      "checks": {
+        "contrastive_both_ok": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_103",
+          "preferred_en": "loss of smell",
+          "matched_text": "वास न येणे",
+          "clause_text": "वास न येणे नाही",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        },
+        {
+          "canonical_id": "E_206",
+          "preferred_en": "mouth ulcers",
+          "matched_text": "तोंड येणे",
+          "clause_text": "तोंड येणे आहे",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_091",
+      "lang": "hi-Latn",
+      "category": "contrastive_negation",
+      "text": "gandh nahi nahi hai lekin chhale hai",
+      "det_lang": "hi",
+      "checks": {
+        "contrastive_both_ok": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_103",
+          "preferred_en": "loss of smell",
+          "matched_text": "gandh nahi",
+          "clause_text": "gandh nahi nahi hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        },
+        {
+          "canonical_id": "E_206",
+          "preferred_en": "mouth ulcers",
+          "matched_text": "chhale",
+          "clause_text": "chhale hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_091",
+      "lang": "mr-Latn",
+      "category": "contrastive_negation",
+      "text": "mala vaas yet nahi nahi pan tond yene ahe",
+      "det_lang": "mr",
+      "checks": {
+        "contrastive_both_ok": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_103",
+          "preferred_en": "loss of smell",
+          "matched_text": "vaas yet nahi",
+          "clause_text": "mala vaas yet nahi nahi",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        },
+        {
+          "canonical_id": "E_206",
+          "preferred_en": "mouth ulcers",
+          "matched_text": "tond yene",
+          "clause_text": "tond yene ahe",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_092",
+      "lang": "hi",
+      "category": "contrastive_negation",
+      "text": "भूख न लगना नहीं है लेकिन दमा है।",
+      "det_lang": "hi",
+      "checks": {
+        "contrastive_both_ok": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_161",
+          "preferred_en": "loss of appetite",
+          "matched_text": "भूख न लगना",
+          "clause_text": "भूख न लगना नहीं है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        },
+        {
+          "canonical_id": "E_124",
+          "preferred_en": "asthma",
+          "matched_text": "दमा",
+          "clause_text": "दमा है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_092",
+      "lang": "mr",
+      "category": "contrastive_negation",
+      "text": "भूक न लागणे नाही पण दमा आहे.",
+      "det_lang": "mr",
+      "checks": {
+        "contrastive_both_ok": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_161",
+          "preferred_en": "loss of appetite",
+          "matched_text": "भूक न लागणे",
+          "clause_text": "भूक न लागणे नाही",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        },
+        {
+          "canonical_id": "E_124",
+          "preferred_en": "asthma",
+          "matched_text": "दमा",
+          "clause_text": "दमा आहे",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_092",
+      "lang": "hi-Latn",
+      "category": "contrastive_negation",
+      "text": "bhookh nahi nahi hai lekin dama hai",
+      "det_lang": "hi",
+      "checks": {
+        "contrastive_both_ok": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_161",
+          "preferred_en": "loss of appetite",
+          "matched_text": "bhookh nahi",
+          "clause_text": "bhookh nahi nahi hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        },
+        {
+          "canonical_id": "E_124",
+          "preferred_en": "asthma",
+          "matched_text": "dama",
+          "clause_text": "dama hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_092",
+      "lang": "mr-Latn",
+      "category": "contrastive_negation",
+      "text": "mala bhuk nahi nahi pan dama ahe",
+      "det_lang": "mr",
+      "checks": {
+        "contrastive_both_ok": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_161",
+          "preferred_en": "loss of appetite",
+          "matched_text": "bhuk nahi",
+          "clause_text": "mala bhuk nahi nahi",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        },
+        {
+          "canonical_id": "E_124",
+          "preferred_en": "asthma",
+          "matched_text": "dama",
+          "clause_text": "dama ahe",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "EXACT",
+          "ambiguity_status": "UNAMBIGUOUS",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": false,
+          "clarification_reason": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_202",
+      "lang": "en",
+      "category": "laterality_anatomy",
+      "text": "I have pain in my both knees.",
+      "det_lang": "en",
+      "checks": {
+        "laterality_correct": true,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "pain",
+          "clause_text": "I have pain in my both knees",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "BILATERAL",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_202",
+      "lang": "hi",
+      "category": "laterality_anatomy",
+      "text": "मेरे दोनों घुटने में दर्द है।",
+      "det_lang": "hi",
+      "checks": {
+        "laterality_correct": true,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "दर्द",
+          "clause_text": "मेरे दोनों घुटने में दर्द है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "BILATERAL",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_202",
+      "lang": "mr",
+      "category": "laterality_anatomy",
+      "text": "माझ्या दोन्ही गुडघे मध्ये दुखतंय.",
+      "det_lang": "mr",
+      "checks": {
+        "laterality_correct": true,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "दुखतंय",
+          "clause_text": "माझ्या दोन्ही गुडघे मध्ये दुखतंय",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "BILATERAL",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_202",
+      "lang": "hi-en",
+      "category": "laterality_anatomy",
+      "text": "Mere both knees mein pain hai.",
+      "det_lang": "hi-en",
+      "checks": {
+        "laterality_correct": true,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "pain",
+          "clause_text": "Mere both knees mein pain hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "BILATERAL",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_202",
+      "lang": "mr-en",
+      "category": "laterality_anatomy",
+      "text": "माझ्या both knees मध्ये pain आहे.",
+      "det_lang": "mr-en",
+      "checks": {
+        "laterality_correct": true,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "pain",
+          "clause_text": "माझ्या both knees मध्ये pain आहे",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "BILATERAL",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_202",
+      "lang": "hi-Latn",
+      "category": "laterality_anatomy",
+      "text": "mere dono ghutne mein dard hai",
+      "det_lang": "hi",
+      "checks": {
+        "laterality_correct": true,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "dard",
+          "clause_text": "mere dono ghutne mein dard hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "BILATERAL",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_202",
+      "lang": "mr-Latn",
+      "category": "laterality_anatomy",
+      "text": "majha donhi gudghe dukhtoy",
+      "det_lang": "mr",
+      "checks": {
+        "laterality_correct": true,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "dukhtoy",
+          "clause_text": "majha donhi gudghe dukhtoy",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "BILATERAL",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_203",
+      "lang": "mr-Latn",
+      "category": "laterality_anatomy",
+      "text": "majha davi chhati dukhtoy",
+      "det_lang": "mr",
+      "checks": {
+        "laterality_correct": false,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "dukhtoy",
+          "clause_text": "majha davi chhati dukhtoy",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": "chest_center",
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_204",
+      "lang": "mr-Latn",
+      "category": "laterality_anatomy",
+      "text": "majha ujvi chhati dukhtoy",
+      "det_lang": "mr",
+      "checks": {
+        "laterality_correct": false,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "dukhtoy",
+          "clause_text": "majha ujvi chhati dukhtoy",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": "chest_center",
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_205",
+      "lang": "en",
+      "category": "laterality_anatomy",
+      "text": "I have pain in my lower back.",
+      "det_lang": "en",
+      "checks": {
+        "laterality_correct": false,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "pain",
+          "clause_text": "I have pain in my lower back",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "LOWER",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_205",
+      "lang": "hi",
+      "category": "laterality_anatomy",
+      "text": "मेरे कमर में दर्द है।",
+      "det_lang": "hi",
+      "checks": {
+        "laterality_correct": false,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "दर्द",
+          "clause_text": "मेरे कमर में दर्द है",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_205",
+      "lang": "mr",
+      "category": "laterality_anatomy",
+      "text": "माझ्या कंबर मध्ये दुखतंय.",
+      "det_lang": "mr",
+      "checks": {
+        "laterality_correct": false,
+        "anatomy_correct": true,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "दुखतंय",
+          "clause_text": "माझ्या कंबर मध्ये दुखतंय",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": null,
+          "anatomy_region_id": "back_lower",
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_205",
+      "lang": "hi-en",
+      "category": "laterality_anatomy",
+      "text": "Mere lower back mein pain hai.",
+      "det_lang": "hi-en",
+      "checks": {
+        "laterality_correct": false,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "pain",
+          "clause_text": "Mere lower back mein pain hai",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "LOWER",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MLC_205",
+      "lang": "mr-en",
+      "category": "laterality_anatomy",
+      "text": "माझ्या lower back मध्ये pain आहे.",
+      "det_lang": "mr-en",
+      "checks": {
+        "laterality_correct": false,
+        "anatomy_correct": false,
+        "no_auto_commit": true
+      },
+      "proposals": [
+        {
+          "canonical_id": "E_53",
+          "preferred_en": "pain",
+          "matched_text": "pain",
+          "clause_text": "माझ्या lower back मध्ये pain आहे",
+          "presence_status": "PRESENT",
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT",
+          "laterality": "LOWER",
+          "anatomy_region_id": null,
+          "value_hint": null,
+          "mapping_relation": "BROADER",
+          "ambiguity_status": "NEEDS_LOCATION_CLARIFICATION",
+          "extraction_source": "native_lexicon",
+          "confidence": 0.9,
+          "eligible_for_active_reasoning": true,
+          "requires_confirmation": true,
+          "requires_clarification": true,
+          "clarification_reason": "Please specify the affected body location."
+        }
+      ]
+    }
+  ]
+}

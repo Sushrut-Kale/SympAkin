@@ -16,6 +16,7 @@ import { ConfirmedObservationsPanel } from "@/features/evidence/ConfirmedObserva
 import { ConsultationTimeline } from "@/features/consultation/ConsultationTimeline";
 import { VoiceControlsPanel } from "@/features/voice/VoiceControlsPanel";
 import { VoicePlaybackBar, VoicePlaybackHandle } from "@/features/voice/VoicePlaybackBar";
+import { LanguageSwitcherBar } from "@/features/language/LanguageSwitcherBar";
 import { useConsultationController } from "@/hooks/useConsultationController";
 import { useDoctorAnimationStore } from "@/stores/doctorAnimationStore";
 import { useSessionStore } from "@/stores/sessionStore";
@@ -200,6 +201,7 @@ export const ConsultationPage: React.FC = () => {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Central 3D Consultation Column */}
           <div className="flex flex-col gap-3 lg:col-span-7 xl:col-span-8">
+            <LanguageSwitcherBar />
             <ConsultationCanvas
               doctorState={doctorAnimState}
               confirmedCount={latestTurn?.confirmed_evidence_count ?? 0}

@@ -1,0 +1,3 @@
+# Anatomy Integration Report
+
+Audited & fixed **16/18 wrong DDXPlus `E_55` `V_*` mappings** in `nlp/multilingual/entity_recognition/extractor.py` against `ddxplus_metadata.json` (`chest_center->V_101`, `chest_left->V_56`, `chest_right->V_55`, `abdomen_upper_center->V_197`, `abdomen_center->V_187`, `throat_anterior_neck->V_148`, `back_upper->V_39`, `back_lower->V_40`, `shoulder_L/R->V_195/V_194`, `hand_L/R->V_143/V_142`, `knee_L/R->V_93/V_92`, `foot_L/R->V_73/V_72`; only `head_scalp->V_62` and `forehead->V_89` were already exact). Stopped inventing LEFT when laterality unspecified. All `66/66` anatomy regions localized.

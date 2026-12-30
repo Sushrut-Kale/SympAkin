@@ -1,0 +1,29 @@
+{
+  "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_0_DEV",
+  "generated_at_utc": "2026-12-30T20:12:17Z",
+  "classification": "V8.0 RESEARCH SYSTEM OPERATIONAL WITH RESTRICTED FEATURES",
+  "demo_mp4": {
+    "mp4_path": "S:\\SympAkin\\artifacts\\system_v8_0\\recordings\\v8_0_full_system_demo.mp4",
+    "size_bytes": 4530186,
+    "duration_sec": 320.0,
+    "sha256": "9177e4e2c5b2a66b921ccc673a44c1731600f1cf8e1aabeff5c48b62103d25bd",
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "frames": 3840
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "frames": 7501
+      }
+    ],
+    "audio_cues_muxed": 14,
+    "video_frames_written": 3840,
+    "note": "Actual rendered V8.0 application screenshots synchronized with live offline Kokoro EN, Kokoro HI, and Bol Marathi (FP32 & Q8) TTS audio cues via signed PyAV + NumPy (unsigned ffmpeg blocked by WDAC)."
+  },
+  "offline_only": true,
+  "public_clinical_deployment": false,
+  "git_commit_or_push_performed": false
+}

@@ -1,0 +1,9 @@
+dataset,partition,status,notes
+"google/fleurs (en_us, hi_in, mr_in)",dev rows 0..9,EXPOSED_BENCHMARK,Used in V7.1 baseline selection; excluded from V8.0 independent scoring.
+"google/fleurs (en_us, hi_in, mr_in)",dev rows 10..39,DEVELOPMENT_VALIDATION,Used strictly for V8.0 ASR candidate selection (30 clips/lang).
+"google/fleurs (en_us, hi_in, mr_in)",dev rows 40..end,LOCKED_INDEPENDENT_EVALUATION,"Fresh authentic read speech: en=354, hi=199, mr=403 clips."
+Trelis/vistaar-hi-kathbath-test,test parquet,LOCKED_INDEPENDENT_EVALUATION,Authentic CC0-1.0 Hindi cross-corpus check.
+V7.1 MLC_001..MLC_300 challenge,all,EXPOSED_BENCHMARK,Used for defect reproduction & regression only.
+V8.0 V8_IND_001..V8_IND_420 suite,all 2940 rows,LOCKED_INDEPENDENT_EVALUATION,Disjoint synthetic templates grouped by scenario_id.
+DDXPlus V2 frozen splits,train/cal/val/test,TRAINING_AND_HISTORICAL,Frozen V3.1 model untouched.
+Authentic medical patient speech,en/hi/mr/code-mixed,EXTERNAL_REVIEW_REQUIRED,0 recordings available.

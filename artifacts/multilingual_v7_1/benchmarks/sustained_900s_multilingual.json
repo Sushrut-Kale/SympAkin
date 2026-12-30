@@ -1,0 +1,345 @@
+{
+  "timestamp": "2026-12-30T18:36:31.497Z",
+  "duration_seconds": 910.9,
+  "target_seconds": 910,
+  "cycles_completed": 318,
+  "csp_console_errors": 0,
+  "page_errors": 0,
+  "api_errors": 0,
+  "rss_start_mb": 4197,
+  "rss_end_mb": 4061.42,
+  "rss_max_mb": 4392.71,
+  "rss_delta_mb": -135.58,
+  "tts_calls": 106,
+  "tts_p50_ms": 1802,
+  "analyze_mean_ms_by_lang": {
+    "en": 21,
+    "hi": 20.7,
+    "mr": 20.7,
+    "hi-en": 21.1,
+    "mr-en": 21.1
+  },
+  "samples": [
+    {
+      "elapsed_sec": 9,
+      "cycles": 1,
+      "rss_mb": 4197
+    },
+    {
+      "elapsed_sec": 22,
+      "cycles": 6,
+      "rss_mb": 4196.66
+    },
+    {
+      "elapsed_sec": 38,
+      "cycles": 11,
+      "rss_mb": 4217.38
+    },
+    {
+      "elapsed_sec": 53,
+      "cycles": 16,
+      "rss_mb": 4290.2
+    },
+    {
+      "elapsed_sec": 66,
+      "cycles": 21,
+      "rss_mb": 4301.3
+    },
+    {
+      "elapsed_sec": 81,
+      "cycles": 26,
+      "rss_mb": 4339.64
+    },
+    {
+      "elapsed_sec": 95,
+      "cycles": 31,
+      "rss_mb": 4372.38
+    },
+    {
+      "elapsed_sec": 108,
+      "cycles": 36,
+      "rss_mb": 4383.38
+    },
+    {
+      "elapsed_sec": 123,
+      "cycles": 41,
+      "rss_mb": 4384.29
+    },
+    {
+      "elapsed_sec": 139,
+      "cycles": 46,
+      "rss_mb": 4384.89
+    },
+    {
+      "elapsed_sec": 151,
+      "cycles": 51,
+      "rss_mb": 4385.42
+    },
+    {
+      "elapsed_sec": 166,
+      "cycles": 56,
+      "rss_mb": 4386.18
+    },
+    {
+      "elapsed_sec": 181,
+      "cycles": 61,
+      "rss_mb": 4386.85
+    },
+    {
+      "elapsed_sec": 194,
+      "cycles": 66,
+      "rss_mb": 4386.99
+    },
+    {
+      "elapsed_sec": 208,
+      "cycles": 71,
+      "rss_mb": 4387.71
+    },
+    {
+      "elapsed_sec": 223,
+      "cycles": 76,
+      "rss_mb": 4388.08
+    },
+    {
+      "elapsed_sec": 236,
+      "cycles": 81,
+      "rss_mb": 4387.91
+    },
+    {
+      "elapsed_sec": 251,
+      "cycles": 86,
+      "rss_mb": 4389.36
+    },
+    {
+      "elapsed_sec": 266,
+      "cycles": 91,
+      "rss_mb": 4390.98
+    },
+    {
+      "elapsed_sec": 278,
+      "cycles": 96,
+      "rss_mb": 4390.9
+    },
+    {
+      "elapsed_sec": 293,
+      "cycles": 101,
+      "rss_mb": 4391.45
+    },
+    {
+      "elapsed_sec": 308,
+      "cycles": 106,
+      "rss_mb": 4391.97
+    },
+    {
+      "elapsed_sec": 321,
+      "cycles": 111,
+      "rss_mb": 4392.65
+    },
+    {
+      "elapsed_sec": 336,
+      "cycles": 116,
+      "rss_mb": 4391.26
+    },
+    {
+      "elapsed_sec": 351,
+      "cycles": 121,
+      "rss_mb": 4392
+    },
+    {
+      "elapsed_sec": 363,
+      "cycles": 126,
+      "rss_mb": 4392.25
+    },
+    {
+      "elapsed_sec": 378,
+      "cycles": 131,
+      "rss_mb": 4392.38
+    },
+    {
+      "elapsed_sec": 394,
+      "cycles": 136,
+      "rss_mb": 4392.54
+    },
+    {
+      "elapsed_sec": 406,
+      "cycles": 141,
+      "rss_mb": 4392.71
+    },
+    {
+      "elapsed_sec": 421,
+      "cycles": 146,
+      "rss_mb": 4264.93
+    },
+    {
+      "elapsed_sec": 436,
+      "cycles": 151,
+      "rss_mb": 4259.39
+    },
+    {
+      "elapsed_sec": 448,
+      "cycles": 156,
+      "rss_mb": 4260.46
+    },
+    {
+      "elapsed_sec": 462,
+      "cycles": 161,
+      "rss_mb": 4057.51
+    },
+    {
+      "elapsed_sec": 478,
+      "cycles": 166,
+      "rss_mb": 4057.77
+    },
+    {
+      "elapsed_sec": 490,
+      "cycles": 171,
+      "rss_mb": 4057.99
+    },
+    {
+      "elapsed_sec": 505,
+      "cycles": 176,
+      "rss_mb": 4058.33
+    },
+    {
+      "elapsed_sec": 519,
+      "cycles": 181,
+      "rss_mb": 4058.72
+    },
+    {
+      "elapsed_sec": 532,
+      "cycles": 186,
+      "rss_mb": 4058.05
+    },
+    {
+      "elapsed_sec": 547,
+      "cycles": 191,
+      "rss_mb": 4055.61
+    },
+    {
+      "elapsed_sec": 563,
+      "cycles": 196,
+      "rss_mb": 4055.61
+    },
+    {
+      "elapsed_sec": 576,
+      "cycles": 201,
+      "rss_mb": 4055.67
+    },
+    {
+      "elapsed_sec": 591,
+      "cycles": 206,
+      "rss_mb": 4056.19
+    },
+    {
+      "elapsed_sec": 605,
+      "cycles": 211,
+      "rss_mb": 4056.67
+    },
+    {
+      "elapsed_sec": 618,
+      "cycles": 216,
+      "rss_mb": 4056.73
+    },
+    {
+      "elapsed_sec": 633,
+      "cycles": 221,
+      "rss_mb": 4056.91
+    },
+    {
+      "elapsed_sec": 648,
+      "cycles": 226,
+      "rss_mb": 4057.92
+    },
+    {
+      "elapsed_sec": 660,
+      "cycles": 231,
+      "rss_mb": 4058.57
+    },
+    {
+      "elapsed_sec": 676,
+      "cycles": 236,
+      "rss_mb": 4059.52
+    },
+    {
+      "elapsed_sec": 690,
+      "cycles": 241,
+      "rss_mb": 4060.21
+    },
+    {
+      "elapsed_sec": 703,
+      "cycles": 246,
+      "rss_mb": 4058.82
+    },
+    {
+      "elapsed_sec": 719,
+      "cycles": 251,
+      "rss_mb": 4059.44
+    },
+    {
+      "elapsed_sec": 734,
+      "cycles": 256,
+      "rss_mb": 4059.73
+    },
+    {
+      "elapsed_sec": 746,
+      "cycles": 261,
+      "rss_mb": 4060.21
+    },
+    {
+      "elapsed_sec": 762,
+      "cycles": 266,
+      "rss_mb": 4060.28
+    },
+    {
+      "elapsed_sec": 777,
+      "cycles": 271,
+      "rss_mb": 4060.89
+    },
+    {
+      "elapsed_sec": 790,
+      "cycles": 276,
+      "rss_mb": 4060.36
+    },
+    {
+      "elapsed_sec": 805,
+      "cycles": 281,
+      "rss_mb": 4061.04
+    },
+    {
+      "elapsed_sec": 820,
+      "cycles": 286,
+      "rss_mb": 4061.26
+    },
+    {
+      "elapsed_sec": 833,
+      "cycles": 291,
+      "rss_mb": 4061.55
+    },
+    {
+      "elapsed_sec": 848,
+      "cycles": 296,
+      "rss_mb": 4061.9
+    },
+    {
+      "elapsed_sec": 863,
+      "cycles": 301,
+      "rss_mb": 4060.17
+    },
+    {
+      "elapsed_sec": 876,
+      "cycles": 306,
+      "rss_mb": 4060.82
+    },
+    {
+      "elapsed_sec": 891,
+      "cycles": 311,
+      "rss_mb": 4061.21
+    },
+    {
+      "elapsed_sec": 905,
+      "cycles": 316,
+      "rss_mb": 4061.42
+    }
+  ],
+  "pass": true
+}

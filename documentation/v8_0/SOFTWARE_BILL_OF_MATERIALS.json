@@ -1,0 +1,841 @@
+{
+  "schema_version": "1.0.0-v8.0",
+  "python_main_packages_count": 97,
+  "python_main_packages": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license": "MIT"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license": "MIT"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "license": "MIT"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "license": "MIT License"
+    },
+    {
+      "name": "bleach",
+      "version": "6.4.0",
+      "license": "Apache Software License"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "chardet",
+      "version": "7.7.0",
+      "license": "0BSD"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "license": "MIT"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "license": "See dist-info"
+    },
+    {
+      "name": "coverage",
+      "version": "7.18.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "duckdb",
+      "version": "2.0.1",
+      "license": "See dist-info"
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.168.4",
+      "license": "MIT"
+    },
+    {
+      "name": "fastjsonschema",
+      "version": "2.22.3",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "fastobo",
+      "version": "0.14.2",
+      "license": "See dist-info"
+    },
+    {
+      "name": "filelock",
+      "version": "4.6.1",
+      "license": "MIT"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "license": "Apache 2.0"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "gdown",
+      "version": "7.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license": "MIT"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "2.8.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "license": "MIT"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "license": "MIT"
+    },
+    {
+      "name": "jupyter_core",
+      "version": "5.9.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "jupytext",
+      "version": "1.19.8",
+      "license": "MIT License\n\nCopyright (c) 2018-2026 Marc Wouts\n\nPermission is hereby granted, free of charge, to any person obtaining a"
+    },
+    {
+      "name": "kaggle",
+      "version": "2.2.5",
+      "license": "Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licens"
+    },
+    {
+      "name": "kagglesdk",
+      "version": "0.1.40",
+      "license": "Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licens"
+    },
+    {
+      "name": "lightgbm",
+      "version": "4.7.0",
+      "license": "MIT"
+    },
+    {
+      "name": "lxml",
+      "version": "6.2.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "license": "See dist-info"
+    },
+    {
+      "name": "mdit-py-plugins",
+      "version": "0.8.0",
+      "license": "See dist-info"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "license": "See dist-info"
+    },
+    {
+      "name": "narwhals",
+      "version": "2.31.0",
+      "license": "MIT"
+    },
+    {
+      "name": "nbformat",
+      "version": "5.11.1",
+      "license": "BSD 3-Clause License\n\n- Copyright (c) 2001-2015, IPython Development Team\n- Copyright (c) 2015-, Jupyter Development Tea"
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    },
+    {
+      "name": "obonet",
+      "version": "1.4.0",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "license": "MIT License"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "license": "MIT"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause"
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.15.1",
+      "license": "MIT"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license": "MIT"
+    },
+    {
+      "name": "pronto",
+      "version": "2.7.4",
+      "license": "MIT License\n\nCopyright (c) 2016-2026 Martin Larralde <martin.larralde@embl.de>\n\nPermission is hereby granted, free of ch"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.37.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license": "MIT"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license": "MIT"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "pymupdf",
+      "version": "2.2",
+      "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License"
+    },
+    {
+      "name": "pymupdf4llm",
+      "version": "2.2",
+      "license": "See dist-info"
+    },
+    {
+      "name": "pymupdf_layout",
+      "version": "2.2",
+      "license": "See dist-info"
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "license": "MIT"
+    },
+    {
+      "name": "PySocks",
+      "version": "1.7.1",
+      "license": "BSD"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "license": "Dual License"
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "python-slugify",
+      "version": "9.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "license": "MIT"
+    },
+    {
+      "name": "RapidFuzz",
+      "version": "4.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "rdflib",
+      "version": "7.6.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "license": "MIT"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "license": "MIT"
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.10.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.\n All rights reserved.\n\n Redistribution and use in source"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "license": "MIT"
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "license": "Apache 2.0"
+    },
+    {
+      "name": "soupsieve",
+      "version": "4.1.5",
+      "license": "MIT"
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "tabulate",
+      "version": "0.10.0",
+      "license": "MIT"
+    },
+    {
+      "name": "text-unidecode",
+      "version": "1.3",
+      "license": "Artistic License"
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.2",
+      "license": "MPL-2.0 AND MIT"
+    },
+    {
+      "name": "traitlets",
+      "version": "5.16.1",
+      "license": "BSD 3-Clause License\n\n- Copyright (c) 2001-, IPython Development Team\n\nAll rights reserved.\n\nRedistribution and use in s"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "license": "MIT"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license": "MIT"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1",
+      "license": "MIT"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "webencodings",
+      "version": "0.6.1",
+      "license": "See dist-info"
+    }
+  ],
+  "frontend_packages_count": 32,
+  "frontend_packages": [
+    {
+      "name": "@fontsource-variable/inter",
+      "version": "^6.0.0",
+      "scope": "runtime"
+    },
+    {
+      "name": "@fontsource-variable/noto-sans-devanagari",
+      "version": "^6.0.1",
+      "scope": "runtime"
+    },
+    {
+      "name": "@fontsource/noto-sans-devanagari",
+      "version": "^6.0.1",
+      "scope": "runtime"
+    },
+    {
+      "name": "@react-three/drei",
+      "version": "^10.7.9",
+      "scope": "runtime"
+    },
+    {
+      "name": "@react-three/fiber",
+      "version": "^9.8.2",
+      "scope": "runtime"
+    },
+    {
+      "name": "@tanstack/react-query",
+      "version": "^5.108.9",
+      "scope": "runtime"
+    },
+    {
+      "name": "lucide-react",
+      "version": "^1.96.0",
+      "scope": "runtime"
+    },
+    {
+      "name": "motion",
+      "version": "^15.0.3",
+      "scope": "runtime"
+    },
+    {
+      "name": "react",
+      "version": "^19.3.1",
+      "scope": "runtime"
+    },
+    {
+      "name": "react-dom",
+      "version": "^19.3.1",
+      "scope": "runtime"
+    },
+    {
+      "name": "react-router-dom",
+      "version": "^7.18.8",
+      "scope": "runtime"
+    },
+    {
+      "name": "three",
+      "version": "^0.188.0",
+      "scope": "runtime"
+    },
+    {
+      "name": "zod",
+      "version": "^4.6.7",
+      "scope": "runtime"
+    },
+    {
+      "name": "zustand",
+      "version": "^5.1.1",
+      "scope": "runtime"
+    },
+    {
+      "name": "@eslint/js",
+      "version": "^9.26.0",
+      "scope": "dev"
+    },
+    {
+      "name": "@playwright/test",
+      "version": "^1.66.1",
+      "scope": "dev"
+    },
+    {
+      "name": "@tailwindcss/vite",
+      "version": "^4.3.5",
+      "scope": "dev"
+    },
+    {
+      "name": "@testing-library/jest-dom",
+      "version": "^6.6.3",
+      "scope": "dev"
+    },
+    {
+      "name": "@testing-library/react",
+      "version": "^16.3.3",
+      "scope": "dev"
+    },
+    {
+      "name": "@testing-library/user-event",
+      "version": "^14.6.1",
+      "scope": "dev"
+    },
+    {
+      "name": "@types/node",
+      "version": "^24.0.0",
+      "scope": "dev"
+    },
+    {
+      "name": "@types/react",
+      "version": "^19.1.2",
+      "scope": "dev"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "^19.1.2",
+      "scope": "dev"
+    },
+    {
+      "name": "@types/three",
+      "version": "^0.188.0",
+      "scope": "dev"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "^5.0.0",
+      "scope": "dev"
+    },
+    {
+      "name": "eslint",
+      "version": "^9.26.0",
+      "scope": "dev"
+    },
+    {
+      "name": "eslint-plugin-react-hooks",
+      "version": "^5.2.0",
+      "scope": "dev"
+    },
+    {
+      "name": "jsdom",
+      "version": "^26.1.0",
+      "scope": "dev"
+    },
+    {
+      "name": "tailwindcss",
+      "version": "^4.3.5",
+      "scope": "dev"
+    },
+    {
+      "name": "typescript",
+      "version": "^5.8.3",
+      "scope": "dev"
+    },
+    {
+      "name": "typescript-eslint",
+      "version": "^8.32.1",
+      "scope": "dev"
+    },
+    {
+      "name": "vitest",
+      "version": "^5.1.2",
+      "scope": "dev"
+    }
+  ],
+  "acquired_models_and_datasets": [
+    {
+      "name": "prajdabre/rotary-indictrans2-en-indic-dist-200M",
+      "kind": "model",
+      "license": "mit",
+      "total_mb": 855.51,
+      "revision": "23249dd48107a6207a4ac1fba62789c884458f0f",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "prajdabre/rotary-indictrans2-indic-en-dist-200M",
+      "kind": "model",
+      "license": "mit",
+      "total_mb": 855.53,
+      "revision": "00213ee82929050694b162123bb26a8dc177cdae",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "Helsinki-NLP/opus-mt-en-hi",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 309.81,
+      "revision": "a6cef4330d4e40d291868f19caca357e61ec2c73",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "Helsinki-NLP/opus-mt-hi-en",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 308.07,
+      "revision": "30fa2258ba1955d6ab0d6250d1d6696e54c43329",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "Helsinki-NLP/opus-mt-en-mr",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 309.56,
+      "revision": "923acf414996ba208e822d697a8197f3dfcd8ecd",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "Helsinki-NLP/opus-mt-mr-en",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 309.56,
+      "revision": "a86d736dfa5f09c88c6ef29489836024fb58c222",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 499.56,
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "shreyask/bol-tts-marathi-onnx",
+      "kind": "model",
+      "license": "apache-2.0 (model weights; datasets note: Rasa, IndicVoices-R, IndicTTS_Marathi)",
+      "total_mb": 610.79,
+      "revision": "985c7c42652bc9353598cc7ea8e086512bb04643",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "rhasspy/piper-voices (hi_IN-rohan-medium, mr_IN-google-medium)",
+      "kind": "model",
+      "license": "hi_IN-rohan: IITM IndicTTS (research/non-commercial); mr_IN-google: CC-BY-SA-4.0 (OpenSLR 64)",
+      "total_mb": 140.0,
+      "revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "google/fleurs (dev: en_us, hi_in, mr_in)",
+      "kind": "dataset",
+      "license": "cc-by-4.0",
+      "total_mb": 596.44,
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "ai4bharat/Aksharantar (hin, mar)",
+      "kind": "dataset",
+      "license": "cc (per HuggingFace dataset card; mined+crowdsourced+Dakshina)",
+      "total_mb": 509.53,
+      "revision": "e418c1fc928d9f5393af33268472cf20c1891be8",
+      "source_phase": "v7_1",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "openai/whisper-large-v3-turbo",
+      "kind": "model",
+      "license": "mit",
+      "total_mb": 1622.44,
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "Oriserve/Whisper-Hindi2Hinglish-Apex",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 1623.47,
+      "revision": "f3214eed20b4e4d4144e739982d911f87b9cb223",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "Oriserve/Whisper-Hindi2Hinglish-Swift",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 296.19,
+      "revision": "cd0d4d013062d542569135460a79025337df1982",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "steja/whisper-small-marathi",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 968.9,
+      "revision": "0cbb265e18fd337c1961c526b6933b4b18060fc7",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "durgesh10/whisper-medium-marathi",
+      "kind": "model",
+      "license": "apache-2.0",
+      "total_mb": 3057.45,
+      "revision": "5faae45660c458abd2ed5530d653e27aed615272",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "intfloat/multilingual-e5-small",
+      "kind": "model",
+      "license": "mit",
+      "total_mb": 514.95,
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "l3cube-pune/marathi-sentence-bert-nli",
+      "kind": "model",
+      "license": "cc-by-4.0",
+      "total_mb": 959.87,
+      "revision": "3b7d9ceeae5a18833236d9cadb1d69ec90c08a39",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "ai4bharat/IndicXlit",
+      "kind": "model",
+      "license": "mit",
+      "total_mb": 138.15,
+      "revision": "e7049fe725b11c0a187d42edeb2f56aa1ffee5fd",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    },
+    {
+      "name": "Trelis/vistaar-hi-kathbath-test",
+      "kind": "dataset",
+      "license": "cc0-1.0",
+      "total_mb": 336.8,
+      "revision": "8176e7f6746a7293fec6c09a26bd70c662ac1945",
+      "source_phase": "v8_0",
+      "status": "DOWNLOADED"
+    }
+  ],
+  "native_runtime_notes": [
+    "ONNX Runtime (MIT)",
+    "PyAV/FFmpeg LGPL/GPL build (check codec flags before redistribution)",
+    "espeak-ng (GPL-3.0)"
+  ]
+}

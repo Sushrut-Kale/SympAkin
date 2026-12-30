@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-30T18:21:20.641Z",
+  "hardware_renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)",
+  "hardware_tiers": {
+    "HIGH": {
+      "fps": 47.3,
+      "frameTimeMs": 21.15,
+      "p95FrameTimeMs": 28,
+      "drawCalls": 83,
+      "triangles": 130490,
+      "textures": 23,
+      "geometries": 52,
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)"
+    },
+    "BALANCED": {
+      "fps": 54.3,
+      "frameTimeMs": 18.4,
+      "p95FrameTimeMs": 19.2,
+      "drawCalls": 82,
+      "triangles": 101442,
+      "textures": 23,
+      "geometries": 52,
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)"
+    },
+    "LOW": {
+      "fps": 53,
+      "frameTimeMs": 18.87,
+      "p95FrameTimeMs": 20.6,
+      "drawCalls": 50,
+      "triangles": 40446,
+      "textures": 21,
+      "geometries": 50,
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)"
+    }
+  },
+  "software_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "software_perf": {
+    "fps": 9.9,
+    "frameTimeMs": 101.4,
+    "p95FrameTimeMs": 299.5,
+    "drawCalls": 49,
+    "triangles": 39765,
+    "textures": 20,
+    "geometries": 49,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "discrete_gpu_note": "Check hardware_renderer honestly (Intel iGPU selected when laptop on battery/Optimus powers down RTX 5050)."
+}

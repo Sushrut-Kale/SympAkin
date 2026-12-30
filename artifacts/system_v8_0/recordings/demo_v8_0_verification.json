@@ -1,0 +1,135 @@
+{
+  "mp4_path": "S:\\SympAkin\\artifacts\\system_v8_0\\recordings\\v8_0_full_system_demo.mp4",
+  "size_bytes": 4530186,
+  "duration_sec": 320.0,
+  "sha256": "9177e4e2c5b2a66b921ccc673a44c1731600f1cf8e1aabeff5c48b62103d25bd",
+  "streams": [
+    {
+      "type": "video",
+      "codec": "h264",
+      "frames": 3840
+    },
+    {
+      "type": "audio",
+      "codec": "aac",
+      "frames": 7501
+    }
+  ],
+  "audio_cues_muxed": 14,
+  "video_frames_written": 3840,
+  "cues": [
+    {
+      "id": "c01_en_reception",
+      "mode": "en",
+      "voice_id": "am_michael",
+      "duration_sec": 8.349,
+      "gen_ms": 14660.04,
+      "screenshot": "v8_0_01_reception_1920.png"
+    },
+    {
+      "id": "c02_en_consult",
+      "mode": "en",
+      "voice_id": "am_michael",
+      "duration_sec": 8.832,
+      "gen_ms": 13934.43,
+      "screenshot": "v8_0_03_consult_en_1440.png"
+    },
+    {
+      "id": "c03_en_closeup",
+      "mode": "en",
+      "voice_id": "am_michael",
+      "duration_sec": 8.875,
+      "gen_ms": 13532.94,
+      "screenshot": "v8_0_04_doctor_closeup.png"
+    },
+    {
+      "id": "c04_hi_devanagari",
+      "mode": "hi",
+      "voice_id": "hm_omega",
+      "duration_sec": 7.692,
+      "gen_ms": 14683.78,
+      "screenshot": "v8_0_08_consult_hi_devanagari.png"
+    },
+    {
+      "id": "c05_hi_palp",
+      "mode": "hi",
+      "voice_id": "hm_omega",
+      "duration_sec": 7.132,
+      "gen_ms": 12168.22,
+      "screenshot": "v8_0_08_consult_hi_devanagari.png"
+    },
+    {
+      "id": "c06_mr_devanagari",
+      "mode": "mr",
+      "voice_id": "mm_vivek",
+      "duration_sec": 7.34,
+      "gen_ms": 10648.68,
+      "screenshot": "v8_0_09_consult_mr_devanagari.png"
+    },
+    {
+      "id": "c07_mr_q8_compare",
+      "mode": "mr_q8",
+      "voice_id": "mm_vivek",
+      "duration_sec": 7.99,
+      "gen_ms": 11148.22,
+      "screenshot": "v8_0_10_hinglish_input.png"
+    },
+    {
+      "id": "c08_mr_safety",
+      "mode": "mr",
+      "voice_id": "mm_vivek",
+      "duration_sec": 7.9,
+      "gen_ms": 5326.45,
+      "screenshot": "v8_0_11_safety_phrase_input.png"
+    },
+    {
+      "id": "c09_en_anatomy",
+      "mode": "en",
+      "voice_id": "am_michael",
+      "duration_sec": 8.811,
+      "gen_ms": 2194.79,
+      "screenshot": "v8_0_19_body_map_front.png"
+    },
+    {
+      "id": "c10_en_cat_values",
+      "mode": "en",
+      "voice_id": "am_michael",
+      "duration_sec": 8.107,
+      "gen_ms": 1748.07,
+      "screenshot": "v8_0_20_body_map_laterality.png"
+    },
+    {
+      "id": "c11_en_settings",
+      "mode": "en",
+      "voice_id": "am_michael",
+      "duration_sec": 9.748,
+      "gen_ms": 2209.13,
+      "screenshot": "v8_0_14_settings_voices.png"
+    },
+    {
+      "id": "c12_en_fallback",
+      "mode": "en",
+      "voice_id": "am_michael",
+      "duration_sec": 8.427,
+      "gen_ms": 2245.7,
+      "screenshot": "v8_0_17_2d_fallback.png"
+    },
+    {
+      "id": "c13_en_summary",
+      "mode": "en",
+      "voice_id": "am_michael",
+      "duration_sec": 8.213,
+      "gen_ms": 2211.43,
+      "screenshot": "v8_0_21_summary.png"
+    },
+    {
+      "id": "c14_mr_farewell",
+      "mode": "mr",
+      "voice_id": "mm_vivek",
+      "duration_sec": 10.09,
+      "gen_ms": 2650.67,
+      "screenshot": "v8_0_28_vp_768x1024.png"
+    }
+  ],
+  "note": "Actual rendered V8.0 application screenshots synchronized with live offline Kokoro EN, Kokoro HI, and Bol Marathi (FP32 & Q8) TTS audio cues via signed PyAV + NumPy (unsigned ffmpeg blocked by WDAC)."
+}

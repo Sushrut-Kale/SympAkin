@@ -137,20 +137,20 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
   }, [setAssetStatus]);
 
   const cameraButtons = (
-    <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#DCE8F0] bg-white/95 px-2 py-1 shadow-xs">
+    <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#DCE8F0] bg-white/95 px-1.5 py-0.5 shadow-xs">
       {(Object.keys(CAMERA_PRESETS) as CameraPresetId[]).map((cid) => (
         <button
           key={cid}
           type="button"
           onClick={() => setPreset(cid)}
           disabled={activeTier === "2D_FALLBACK"}
-          className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+          className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-medium transition ${
             preset === cid
               ? "bg-[#398DC5] text-white"
               : "text-[#183247] hover:bg-[#E1EFF8] disabled:opacity-45"
           }`}
         >
-          {CAMERA_PRESETS[cid].label}
+          {CAMERA_PRESETS[cid].label.replace("Consultation ", "").replace("Patient ", "")}
         </button>
       ))}
       <button
@@ -166,12 +166,12 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
         type="button"
         onClick={() => setReducedMotion(!reducedMotion)}
         aria-pressed={reducedMotion}
-        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium ${
+        className={`inline-flex whitespace-nowrap items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
           reducedMotion ? "bg-[#183247] text-white" : "text-[#516575] hover:bg-[#E1EFF8]"
         }`}
       >
         <Sparkles className="h-3 w-3" />
-        <span>{reducedMotion ? "Reduced Motion" : "Standard Motion"}</span>
+        <span>{reducedMotion ? "Reduced" : "Motion"}</span>
       </button>
       <button
         type="button"
@@ -186,19 +186,42 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
 
   return (
     <div className="space-y-1.5">
+      {/* V7.1 VIS_05 fix: Keep desktop camera toolbar cleanly ABOVE the 3D viewport so it never overlaps the wall plaque */}
+      <div className="hidden md:flex flex-wrap items-center justify-between gap-1.5 px-0.5">
+        <div
+          data-testid="doctor-activity-badge"
+          data-doctor-state={doctorState}
+          data-asset-status={activeTier === "2D_FALLBACK" ? "FALLBACK_2D" : doctorMounted ? "READY" : "LOADING"}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE8F0] bg-white px-2.5 py-1 text-[11px] font-medium text-[#183247] shadow-xs whitespace-nowrap"
+        >
+          <span
+            className={`h-2 w-2 shrink-0 rounded-full ${
+              isSafetyAlert
+                ? "bg-[#B42318]"
+                : doctorState === "PROCESSING" || doctorState === "NOTE_TAKING"
+                  ? "bg-[#398DC5]"
+                  : "bg-[#1E6B52]"
+            }`}
+            aria-hidden="true"
+          />
+          <span className="font-semibold">AI Doctor:</span>
+          <span>{activityLabel}</span>
+        </div>
+        {cameraButtons}
+      </div>
       <div
         data-testid="consultation-viewport"
         className={`relative flex flex-col overflow-hidden rounded-xl border border-[#DCE8F0] bg-[#F1F7FC] ${
           fullscreen ? "fixed inset-4 z-40 shadow-2xl" : "h-[360px] md:h-[440px] lg:h-[520px]"
         }`}
       >
-        {/* Top Viewport HUD: Compact Status + Desktop Camera Controls */}
+        {/* Top Viewport HUD: compact state badge only (zero wall-plaque overlap at 1440px!) */}
         <div className="pointer-events-none absolute inset-x-3 top-2.5 z-10 flex items-start justify-between gap-2">
           <div
-            data-testid="doctor-activity-badge"
+            data-testid="doctor-activity-badge-mobile"
             data-doctor-state={doctorState}
             data-asset-status={activeTier === "2D_FALLBACK" ? "FALLBACK_2D" : doctorMounted ? "READY" : "LOADING"}
-            className="pointer-events-auto inline-flex max-w-[280px] xl:max-w-[330px] items-center gap-1.5 rounded-full border border-[#DCE8F0] bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#183247] shadow-xs whitespace-nowrap"
+            className="pointer-events-auto inline-flex md:hidden max-w-[280px] items-center gap-1.5 rounded-full border border-[#DCE8F0] bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#183247] shadow-xs whitespace-nowrap"
           >
             <span
               className={`h-2 w-2 shrink-0 rounded-full ${
@@ -212,10 +235,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
             />
             <span className="shrink-0 font-semibold">AI Doctor:</span>
             <span className="truncate">{activityLabel}</span>
-            <span className="hidden xl:inline shrink-0 text-[#516575]">({doctorState})</span>
           </div>
-
-          <div className="pointer-events-auto hidden md:block">{cameraButtons}</div>
         </div>
 
       {/* Actual Readiness Indicator while 3D Doctor Model streams (Section 25 — zero fake percentages) */}

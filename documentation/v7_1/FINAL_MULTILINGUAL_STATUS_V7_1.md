@@ -1,0 +1,11 @@
+# SympAkin V7.1 Final Multilingual Status
+- **Candidate ID:** `SYMPAKIN_MULTILINGUAL_V7_1_DEV`
+- **Classification:** `V7.1 MULTILINGUAL ENGINEERING OPERATIONAL — CRITICAL REMEDIATION REQUIRED`
+- **Engineering Gates:** **54/55 PASS**, **1/55 FAIL** (`GATE_31`: Marathi `whisper-small` norm WER `1.0904` / `109.0%` on authentic FLEURS `mr_in`)
+- **External Clinical Blockers Preserved:** **3 BLOCKED** (`GATE_57`, `GATE_58`, `GATE_59`)
+- **Cross-Language Parity:** `max_posterior_delta=0.0`, next EIG question=`E_130`
+- **Live Browser E2E:** `52/52` PASS, `0` CSP errors, `0` external requests
+- **Hardware Graphics Benchmark:** `ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)` (`HIGH=47.3 FPS / 130490 tris`, `BAL=54.3 FPS / 101442 tris`, `LOW=53 FPS / 40446 tris`)
+- **Sustained Workload:** `910.9s`, `318` cycles, `pass=True`
+- **Demo MP4:** `180.01s`, `2024110 bytes` (`h264+aac`, 8 live EN/HI/MR TTS cues)
+- **Note:** Prototype research software only. Machine-translated terms, general-speech FLEURS evaluations, and synthetic challenge suites do NOT constitute clinical validation.

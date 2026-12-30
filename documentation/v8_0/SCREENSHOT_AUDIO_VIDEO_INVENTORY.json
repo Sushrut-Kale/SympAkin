@@ -1,0 +1,185 @@
+{
+  "screenshots": [
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_01_reception_1920.png",
+      "viewport": "1920x1080",
+      "scenario_id": "S047"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_02_reception_1440.png",
+      "viewport": "1440x900",
+      "scenario_id": "S048"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_03_consult_en_1440.png",
+      "viewport": "1440x900",
+      "scenario_id": "S049"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_04_doctor_closeup.png",
+      "viewport": "1440x900",
+      "scenario_id": "S051"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_05_room_wide.png",
+      "viewport": "1440x900",
+      "scenario_id": "S052"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_06_tablet_view.png",
+      "viewport": "1440x900",
+      "scenario_id": "S053"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_07_eye_view.png",
+      "viewport": "1440x900",
+      "scenario_id": "S054"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_08_consult_hi_devanagari.png",
+      "viewport": "1440x900",
+      "scenario_id": "S055"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_09_consult_mr_devanagari.png",
+      "viewport": "1440x900",
+      "scenario_id": "S056"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_10_hinglish_input.png",
+      "viewport": "1440x900",
+      "scenario_id": "S057"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_11_safety_phrase_input.png",
+      "viewport": "1440x900",
+      "scenario_id": "S058"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_12_reduced_motion.png",
+      "viewport": "1440x900",
+      "scenario_id": "S060"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_13_consult_after_submit.png",
+      "viewport": "1440x900",
+      "scenario_id": "S061"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_14_settings_voices.png",
+      "viewport": "1440x900",
+      "scenario_id": "S067"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_15_tier_LOW.png",
+      "viewport": "1440x900",
+      "scenario_id": "S068"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_16_tier_BALANCED.png",
+      "viewport": "1440x900",
+      "scenario_id": "S069"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_17_2d_fallback.png",
+      "viewport": "1440x900",
+      "scenario_id": "S070"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_18_tier_HIGH.png",
+      "viewport": "1440x900",
+      "scenario_id": "S071"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_19_body_map_front.png",
+      "viewport": "1440x900",
+      "scenario_id": "S072"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_20_body_map_laterality.png",
+      "viewport": "1440x900",
+      "scenario_id": "S072"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_21_summary.png",
+      "viewport": "1440x900",
+      "scenario_id": "S073"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_22_privacy.png",
+      "viewport": "1440x900",
+      "scenario_id": "S074"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_23_research.png",
+      "viewport": "1440x900",
+      "scenario_id": "S075"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_24_vp_1920x1080.png",
+      "viewport": "1920x1080",
+      "scenario_id": "S076"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_25_vp_1440x900.png",
+      "viewport": "1440x900",
+      "scenario_id": "S077"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_26_vp_1366x768.png",
+      "viewport": "1366x768",
+      "scenario_id": "S078"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_27_vp_1024x768.png",
+      "viewport": "1024x768",
+      "scenario_id": "S079"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_28_vp_768x1024.png",
+      "viewport": "768x1024",
+      "scenario_id": "S080"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_29_vp_390x844.png",
+      "viewport": "390x844",
+      "scenario_id": "S081"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_30_vp_360x800.png",
+      "viewport": "360x800",
+      "scenario_id": "S082"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_31_mobile_mr_360.png",
+      "viewport": "360x800",
+      "scenario_id": "S082"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_32_settings_mr_1440.png",
+      "viewport": "1440x900",
+      "scenario_id": "S082"
+    }
+  ],
+  "demo_mp4": {
+    "mp4_path": "S:\\SympAkin\\artifacts\\system_v8_0\\recordings\\v8_0_full_system_demo.mp4",
+    "size_bytes": 4530186,
+    "duration_sec": 320.0,
+    "sha256": "9177e4e2c5b2a66b921ccc673a44c1731600f1cf8e1aabeff5c48b62103d25bd",
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "frames": 3840
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "frames": 7501
+      }
+    ],
+    "audio_cues_muxed": 14,
+    "video_frames_written": 3840,
+    "note": "Actual rendered V8.0 application screenshots synchronized with live offline Kokoro EN, Kokoro HI, and Bol Marathi (FP32 & Q8) TTS audio cues via signed PyAV + NumPy (unsigned ffmpeg blocked by WDAC)."
+  }
+}

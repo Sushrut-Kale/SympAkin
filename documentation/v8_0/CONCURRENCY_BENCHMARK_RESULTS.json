@@ -1,0 +1,56 @@
+{
+  "scope_note": "Local TestClient multi-threaded stress only — NOT production multi-user capacity.",
+  "levels": [
+    {
+      "concurrent_sessions": 1,
+      "requests_total": 6,
+      "wall_sec": 3.929,
+      "throughput_sessions_per_sec": 0.25,
+      "p50_session_ms": 3927.71,
+      "p95_session_ms": 3927.71,
+      "p99_session_ms": 3927.71,
+      "errors": 0
+    },
+    {
+      "concurrent_sessions": 5,
+      "requests_total": 30,
+      "wall_sec": 0.475,
+      "throughput_sessions_per_sec": 10.53,
+      "p50_session_ms": 456.41,
+      "p95_session_ms": 468.95,
+      "p99_session_ms": 470.05,
+      "errors": 0
+    },
+    {
+      "concurrent_sessions": 10,
+      "requests_total": 60,
+      "wall_sec": 0.913,
+      "throughput_sessions_per_sec": 10.95,
+      "p50_session_ms": 774.27,
+      "p95_session_ms": 902.41,
+      "p99_session_ms": 909.09,
+      "errors": 0
+    },
+    {
+      "concurrent_sessions": 20,
+      "requests_total": 120,
+      "wall_sec": 1.805,
+      "throughput_sessions_per_sec": 11.08,
+      "p50_session_ms": 1185.03,
+      "p95_session_ms": 1636.93,
+      "p99_session_ms": 1648.06,
+      "errors": 0
+    },
+    {
+      "concurrent_sessions": 50,
+      "requests_total": 300,
+      "wall_sec": 4.5,
+      "throughput_sessions_per_sec": 11.11,
+      "p50_session_ms": 1265.59,
+      "p95_session_ms": 2123.41,
+      "p99_session_ms": 2499.25,
+      "errors": 0
+    }
+  ],
+  "total_errors": 0
+}

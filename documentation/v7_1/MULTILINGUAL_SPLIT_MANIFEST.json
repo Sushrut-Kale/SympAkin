@@ -1,0 +1,9 @@
+{
+  "grouping_key": "scenario_id",
+  "split_counts": {
+    "train": 120,
+    "val": 60,
+    "locked_test": 120
+  },
+  "zero_translation_pair_leakage": true
+}

@@ -1,0 +1,6 @@
+dataset,language,license,partition,clips
+google/fleurs dev,en_us,CC-BY-4.0,exposed/dev/locked,10/30/354
+google/fleurs dev,hi_in,CC-BY-4.0,exposed/dev/locked,10/30/199
+google/fleurs dev,mr_in,CC-BY-4.0,exposed/dev/locked,10/30/403
+Trelis/vistaar-hi-kathbath-test,hi,CC0-1.0,locked cross-corpus,up to 100
+Authentic clinical patient speech,en/hi/mr/mixed,N/A,unavailable,0

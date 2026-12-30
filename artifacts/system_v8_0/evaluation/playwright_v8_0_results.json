@@ -1,0 +1,801 @@
+{
+  "total": 105,
+  "passed": 105,
+  "cspErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "screenshots": [
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_01_reception_1920.png",
+      "viewport": "1920x1080",
+      "scenario_id": "S047"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_02_reception_1440.png",
+      "viewport": "1440x900",
+      "scenario_id": "S048"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_03_consult_en_1440.png",
+      "viewport": "1440x900",
+      "scenario_id": "S049"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_04_doctor_closeup.png",
+      "viewport": "1440x900",
+      "scenario_id": "S051"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_05_room_wide.png",
+      "viewport": "1440x900",
+      "scenario_id": "S052"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_06_tablet_view.png",
+      "viewport": "1440x900",
+      "scenario_id": "S053"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_07_eye_view.png",
+      "viewport": "1440x900",
+      "scenario_id": "S054"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_08_consult_hi_devanagari.png",
+      "viewport": "1440x900",
+      "scenario_id": "S055"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_09_consult_mr_devanagari.png",
+      "viewport": "1440x900",
+      "scenario_id": "S056"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_10_hinglish_input.png",
+      "viewport": "1440x900",
+      "scenario_id": "S057"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_11_safety_phrase_input.png",
+      "viewport": "1440x900",
+      "scenario_id": "S058"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_12_reduced_motion.png",
+      "viewport": "1440x900",
+      "scenario_id": "S060"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_13_consult_after_submit.png",
+      "viewport": "1440x900",
+      "scenario_id": "S061"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_14_settings_voices.png",
+      "viewport": "1440x900",
+      "scenario_id": "S067"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_15_tier_LOW.png",
+      "viewport": "1440x900",
+      "scenario_id": "S068"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_16_tier_BALANCED.png",
+      "viewport": "1440x900",
+      "scenario_id": "S069"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_17_2d_fallback.png",
+      "viewport": "1440x900",
+      "scenario_id": "S070"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_18_tier_HIGH.png",
+      "viewport": "1440x900",
+      "scenario_id": "S071"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_19_body_map_front.png",
+      "viewport": "1440x900",
+      "scenario_id": "S072"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_20_body_map_laterality.png",
+      "viewport": "1440x900",
+      "scenario_id": "S072"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_21_summary.png",
+      "viewport": "1440x900",
+      "scenario_id": "S073"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_22_privacy.png",
+      "viewport": "1440x900",
+      "scenario_id": "S074"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_23_research.png",
+      "viewport": "1440x900",
+      "scenario_id": "S075"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_24_vp_1920x1080.png",
+      "viewport": "1920x1080",
+      "scenario_id": "S076"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_25_vp_1440x900.png",
+      "viewport": "1440x900",
+      "scenario_id": "S077"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_26_vp_1366x768.png",
+      "viewport": "1366x768",
+      "scenario_id": "S078"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_27_vp_1024x768.png",
+      "viewport": "1024x768",
+      "scenario_id": "S079"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_28_vp_768x1024.png",
+      "viewport": "768x1024",
+      "scenario_id": "S080"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_29_vp_390x844.png",
+      "viewport": "390x844",
+      "scenario_id": "S081"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_30_vp_360x800.png",
+      "viewport": "360x800",
+      "scenario_id": "S082"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_31_mobile_mr_360.png",
+      "viewport": "360x800",
+      "scenario_id": "S082"
+    },
+    {
+      "file": "artifacts/system_v8_0/screenshots/v8_0_32_settings_mr_1440.png",
+      "viewport": "1440x900",
+      "scenario_id": "S082"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S001",
+      "name": "Backend health/ready",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "id": "S002",
+      "name": "Voice worker reachable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S003",
+      "name": "Voice capabilities offline_only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S004",
+      "name": "Language API v8.0 schema",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S005",
+      "name": "Categorical values 764/764 exposed",
+      "status": "PASS",
+      "detail": "{\"ddxplus_evidence_count\":223,\"ddxplus_evidence_with_hi_mr\":223,\"anatomy_region_total\":66,\"anatomy_region_localized\":66,\"categorical_value_token_total\":764,\"categorical_value_token_localized\":764}"
+    },
+    {
+      "id": "S006",
+      "name": "Categorical values query E_55",
+      "status": "PASS",
+      "detail": "n=165"
+    },
+    {
+      "id": "S007",
+      "name": "Terminology registry 223 evidences",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S008",
+      "name": "Anatomy registry 66 regions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S009",
+      "name": "Unknown/traversal template rejected 404",
+      "status": "PASS",
+      "detail": "status=404"
+    },
+    {
+      "id": "S010",
+      "name": "Extra auto_commit field rejected 422",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S011",
+      "name": "EN fever+cough",
+      "status": "PASS",
+      "detail": "det=en"
+    },
+    {
+      "id": "S012",
+      "name": "HI fever Devanagari",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S013",
+      "name": "MR fever Devanagari",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S014",
+      "name": "HI-EN Hinglish",
+      "status": "PASS",
+      "detail": "det=hi-en"
+    },
+    {
+      "id": "S015",
+      "name": "MR-EN code-switch",
+      "status": "PASS",
+      "detail": "det=mr-en"
+    },
+    {
+      "id": "S016",
+      "name": "HI-Latn Romanized",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S017",
+      "name": "MR-Latn Romanized",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S018",
+      "name": "HI पर postposition uncertainty fixed",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S019",
+      "name": "HI पर postposition hypothetical fixed",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S020",
+      "name": "HI पर postposition family fixed",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S021",
+      "name": "HI nukta palpitations fixed",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S022",
+      "name": "HI contrastive negation पर",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S023",
+      "name": "MR contrastive negation पण",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S024",
+      "name": "MR yet nahi emergency fixed",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S025",
+      "name": "MR-Latn yet nahi emergency fixed",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S026",
+      "name": "HI-Latn airway emergency fixed",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S027",
+      "name": "HI Devanagari airway emergency",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S028",
+      "name": "MR Devanagari airway emergency",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S029",
+      "name": "HI chest+dyspnea combo",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S030",
+      "name": "MR bleeding emergency",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S031",
+      "name": "MR neuro emergency",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S032",
+      "name": "HI UNKNOWN never ABSENT",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S033",
+      "name": "MR UNKNOWN never ABSENT",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S034",
+      "name": "HI Devanagari missing unit warn",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S035",
+      "name": "MR Devanagari fraction",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S036",
+      "name": "MR LEFT laterality",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S037",
+      "name": "MR RIGHT laterality",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S038",
+      "name": "E_55 knee(R) verified V_92",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S039",
+      "name": "E_55 shoulder(L) verified V_195",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S040",
+      "name": "Unsupported dizziness isolated",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S041",
+      "name": "Localized SAFETY_ESCALATION (en)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S042",
+      "name": "Localized SAFETY_ESCALATION (hi)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S043",
+      "name": "Localized SAFETY_ESCALATION (mr)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S044",
+      "name": "Localized UNKNOWN_RECORDED (hi)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S045",
+      "name": "Localized UNKNOWN_RECORDED (mr)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S046",
+      "name": "Localized RESEARCH_DISCLAIMER (en)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S047",
+      "name": "Reception 1920x1080 loads offline",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S048",
+      "name": "Reception 1440x900 no overflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S049",
+      "name": "Consultation room & 3D doctor loaded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S050",
+      "name": "Desktop camera bar above viewport (VIS_05)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S051",
+      "name": "Camera preset Doctor Close View",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S052",
+      "name": "Camera preset Room",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S053",
+      "name": "Camera preset Tablet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S054",
+      "name": "Camera preset Eye View",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S055",
+      "name": "Mid-session switch to Hindi Devanagari",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S056",
+      "name": "Mid-session switch to Marathi Devanagari",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S057",
+      "name": "Hinglish typed input accepted",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S058",
+      "name": "Marathi-English safety input entered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S059",
+      "name": "Noto Sans Devanagari bundled locally",
+      "status": "PASS",
+      "detail": "\"Noto Sans Devanagari Variable\", \"Noto Sans Deva"
+    },
+    {
+      "id": "S060",
+      "name": "Reduced motion mode active",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S061",
+      "name": "Consultation submission interaction operable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S062",
+      "name": "Accessible main landmark present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S063",
+      "name": "Skip navigation link present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S064",
+      "name": "Settings exposes EN Apache-2.0 voices",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S065",
+      "name": "Settings exposes HI hm_omega",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S066",
+      "name": "Settings exposes MR mm_vivek",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S067",
+      "name": "Settings discloses Piper non-commercial",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S068",
+      "name": "LOW graphics tier renders cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S069",
+      "name": "BALANCED graphics tier renders cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S070",
+      "name": "2D accessible fallback renders cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S071",
+      "name": "HIGH graphics tier restored",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S072",
+      "name": "3D Body Map route renders",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S073",
+      "name": "Route /assessment/demo-preview loads cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S074",
+      "name": "Route /privacy loads cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S075",
+      "name": "Route /system loads cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S076",
+      "name": "Viewport 1920x1080 zero overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S077",
+      "name": "Viewport 1440x900 zero overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S078",
+      "name": "Viewport 1366x768 zero overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S079",
+      "name": "Viewport 1024x768 zero overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S080",
+      "name": "Viewport 768x1024 zero overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S081",
+      "name": "Viewport 390x844 zero overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S082",
+      "name": "Viewport 360x800 zero overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S083",
+      "name": "Live session started",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S084",
+      "name": "Wrong token rejected 401/403",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S085",
+      "name": "Explicit answer E_201=PRESENT",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S086",
+      "name": "Stale revision rejected 409",
+      "status": "PASS",
+      "detail": "status=409"
+    },
+    {
+      "id": "S087",
+      "name": "UNKNOWN answer preserved distinctly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S088",
+      "name": "Switch to HI preserves clinical revision",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S089",
+      "name": "Switch to MR preserves clinical revision",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S090",
+      "name": "Differential endpoint returns top candidates",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S091",
+      "name": "Adaptive EIG next-question returned",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S092",
+      "name": "Revision matches confirmed answers only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S093",
+      "name": "Live EN Kokoro TTS ok",
+      "status": "PASS",
+      "detail": "dur=3.669s"
+    },
+    {
+      "id": "S094",
+      "name": "Live HI Kokoro TTS emits MODEL_DERIVED_DURATION",
+      "status": "PASS",
+      "detail": "dur=3.191s"
+    },
+    {
+      "id": "S095",
+      "name": "Live MR Bol TTS emits MODEL_DERIVED_DURATION",
+      "status": "PASS",
+      "detail": "dur=4.065s"
+    },
+    {
+      "id": "S096",
+      "name": "Corrupt audio rejected safely",
+      "status": "PASS",
+      "detail": "status=422"
+    },
+    {
+      "id": "S097",
+      "name": "Voice cancel/preemption endpoint ok",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "id": "S098",
+      "name": "Session deletion ok",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S099",
+      "name": "Deleted session inaccessible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S100",
+      "name": "X-Content-Type-Options nosniff",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S101",
+      "name": "X-Frame-Options DENY",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S102",
+      "name": "Zero unexpected external HTTP/HTTPS requests",
+      "status": "PASS",
+      "detail": "0 external"
+    },
+    {
+      "id": "S103",
+      "name": "Zero CSP console errors",
+      "status": "PASS",
+      "detail": "0 csp"
+    },
+    {
+      "id": "S104",
+      "name": "Zero uncaught page errors",
+      "status": "PASS",
+      "detail": "0 pageErrors"
+    },
+    {
+      "id": "S105",
+      "name": "Captured >=30 live screenshots",
+      "status": "PASS",
+      "detail": "count=32"
+    }
+  ]
+}

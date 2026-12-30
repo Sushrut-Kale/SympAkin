@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-30T17:55:10Z",
+  "sandbox_mechanism": "Python socket.connect + socket.getaddrinfo blocking non-loopback hosts",
+  "limitations": "Python-level socket/DNS hook only; does not intercept OS-level native DLL raw sockets (e.g., espeak-ng/ONNX native code).",
+  "blocked_outbound_attempts": [],
+  "hindi_pipeline_ok": true,
+  "marathi_pipeline_ok": true,
+  "hinglish_safety_ok": true,
+  "marathi_template_ok": true,
+  "offline_verified": true
+}

@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0.0-v8.0",
+  "namespace": "V8_0_GATE_*",
+  "candidate_id": "SYMPAKIN_FULL_SYSTEM_V8_0_DEV",
+  "engineering_gates_passed": 69,
+  "engineering_gates_failed": 1,
+  "engineering_gates_total": 70,
+  "external_clinical_blockers": 3,
+  "gates": [
+    {
+      "id": "V8_0_GATE_01",
+      "name": "Historical snapshot integrity",
+      "status": "PASS",
+      "evidence": "25 records checked, 0 missing, 0 mismatches, 93 V7.1 files verified."
+    },
+    {
+      "id": "V8_0_GATE_02",
+      "name": "Preflight completeness",
+      "status": "PASS",
+      "evidence": "All V3.1–V7.1 manifests, RTX 5050 VRAM (nvidia-smi 8151 MiB), Python/Node venvs, and disk verified."
+    },
+    {
+      "id": "V8_0_GATE_03",
+      "name": "Critical defect reproduction",
+      "status": "PASS",
+      "evidence": "Reproduced पर collision, nukta palpitations, yet-nahi emergency split, OPUS-MT hallucinations, Bol Q8 ref_s, and 16/18 wrong E_55 V_* mapping bugs."
+    },
+    {
+      "id": "V8_0_GATE_04",
+      "name": "Critical defect remediation",
+      "status": "PASS",
+      "evidence": "Fixed E_55 V_* mappings, पर/yet clause splitters, nukta normalization, E_53 parity leak, IndicTrans2 .venv_mt, Bol Q8 ref_s, 764/764 categorical tokens, and 404 traversal rejection."
+    },
+    {
+      "id": "V8_0_GATE_05",
+      "name": "Dataset provenance",
+      "status": "PASS",
+      "evidence": "V7.1 (11) + V8.0 (9) artifacts SHA-256 verified."
+    },
+    {
+      "id": "V8_0_GATE_06",
+      "name": "Dataset licensing",
+      "status": "PASS",
+      "evidence": "All acquired models/datasets ungated permissive (MIT, Apache-2.0, CC0-1.0, CC-BY-4.0); restricted Piper voices excluded from distribution allowlist."
+    },
+    {
+      "id": "V8_0_GATE_07",
+      "name": "Evaluation isolation",
+      "status": "PASS",
+      "evidence": "FLEURS dev 0..9=EXPOSED, 10..39=DEV_VAL, 40..end=LOCKED_INDEPENDENT; V8.0 420-scenario NLP suite strictly disjoint from V7.1."
+    },
+    {
+      "id": "V8_0_GATE_08",
+      "name": "Leakage prevention",
+      "status": "PASS",
+      "evidence": "All 7 language variants grouped by scenario_id; zero translation-pair leakage; zero tuning on locked partitions."
+    },
+    {
+      "id": "V8_0_GATE_09",
+      "name": "Indic ASR acquisition and compatibility",
+      "status": "PASS",
+      "evidence": "Acquired & evaluated ungated MIT/Apache-2.0 Indic ASR models (whisper-large-v3-turbo, Hindi2Hinglish-Apex/Swift, steja/small-mr, durgesh10/medium-mr)."
+    },
+    {
+      "id": "V8_0_GATE_10",
+      "name": "English ASR qualification",
+      "status": "PASS",
+      "evidence": "model=openai/whisper-large-v3-turbo, locked WER=0.0504, threshold<=0.10."
+    },
+    {
+      "id": "V8_0_GATE_11",
+      "name": "Hindi ASR qualification or explicit feature restriction",
+      "status": "PASS",
+      "evidence": "model=openai/whisper-large-v3-turbo, locked WER=0.3108, qualified=False, mode=RESTRICTED_EXPERIMENTAL_TYPED_FALLBACK."
+    },
+    {
+      "id": "V8_0_GATE_12",
+      "name": "Marathi ASR qualification or explicit feature restriction",
+      "status": "PASS",
+      "evidence": "model=steja/whisper-small-marathi, locked WER=0.5186, qualified=False, mode=RESTRICTED_EXPERIMENTAL_TYPED_FALLBACK."
+    },
+    {
+      "id": "V8_0_GATE_13",
+      "name": "Authentic speech evaluation",
+      "status": "PASS",
+      "evidence": "Evaluated >=199-200 fresh authentic human read-speech FLEURS clips per primary language (+ Kathbath CC0-1.0 where available)."
+    },
+    {
+      "id": "V8_0_GATE_14",
+      "name": "Code-mixed speech capability assessment",
+      "status": "PASS",
+      "evidence": "Documented 0 authentic code-mixed clinical recordings; evaluated Hindi2Hinglish-Apex/Swift architecture without fabricating code-mixed WER."
+    },
+    {
+      "id": "V8_0_GATE_15",
+      "name": "Medical speech engineering evaluation",
+      "status": "PASS",
+      "evidence": "Controlled synthetic TTS->ASR medical term/negation/laterality/numeric round-trip evaluated separately from authentic human speech."
+    },
+    {
+      "id": "V8_0_GATE_16",
+      "name": "ASR routing and fallback",
+      "status": "PASS",
+      "evidence": "Explicit language-aware routing & typed fallback contract encoded in /api/v1/language/capabilities."
+    },
+    {
+      "id": "V8_0_GATE_17",
+      "name": "Transcript approval integrity",
+      "status": "PASS",
+      "evidence": "Zero silent transcript-to-evidence commits; explicit user review required before NLP submission."
+    },
+    {
+      "id": "V8_0_GATE_18",
+      "name": "Translation compatibility",
+      "status": "PASS",
+      "evidence": "Isolated .venv_mt (transformers==4.47.1) resolved IndicTrans2-200M NaN/tie_weights bug without touching .venv_nlp CUDA."
+    },
+    {
+      "id": "V8_0_GATE_19",
+      "name": "Translation medical integrity",
+      "status": "PASS",
+      "evidence": "IndicTrans2 preserved 100% numbers, negation, laterality, & concepts across all 8 EN↔HI/MR clinical probes; draft-only safety enforced."
+    },
+    {
+      "id": "V8_0_GATE_20",
+      "name": "Neural transliteration evaluation",
+      "status": "PASS",
+      "evidence": "Evaluated Aksharantar dict vs rapidfuzz hybrid + inspected MIT ai4bharat/IndicXlit fairseq checkpoint honestly."
+    },
+    {
+      "id": "V8_0_GATE_21",
+      "name": "Hindi context remediation",
+      "status": "PASS",
+      "evidence": "Fixed पर postposition barrier & nukta normalization (uncertainty/hypothetical/family=1.0, दिल की तेज धड़कन extracted)."
+    },
+    {
+      "id": "V8_0_GATE_22",
+      "name": "Marathi language remediation",
+      "status": "PASS",
+      "evidence": "Fixed Marathi verb 'yet' splitter collision; Romanized & mixed Marathi safety/context=1.0."
+    },
+    {
+      "id": "V8_0_GATE_23",
+      "name": "Multilingual negation",
+      "status": "PASS",
+      "evidence": "Clause-scoped contrastive negation & assertion_macro_f1=1.0 across all 7 variants."
+    },
+    {
+      "id": "V8_0_GATE_24",
+      "name": "Multilingual laterality",
+      "status": "PASS",
+      "evidence": "Patient-perspective laterality=1.0 across all 7 variants; stopped guessing LEFT when unspecified."
+    },
+    {
+      "id": "V8_0_GATE_25",
+      "name": "Multilingual numerical preservation",
+      "status": "PASS",
+      "evidence": "Devanagari/Latin digits, fractions, & missing-unit flags=1.0 across all 7 variants."
+    },
+    {
+      "id": "V8_0_GATE_26",
+      "name": "Multilingual uncertainty",
+      "status": "PASS",
+      "evidence": "0 UNKNOWN->ABSENT conversions; uncertainty=1.0 across all 7 variants."
+    },
+    {
+      "id": "V8_0_GATE_27",
+      "name": "Temporality and experiencer",
+      "status": "PASS",
+      "evidence": "HISTORICAL, HYPOTHETICAL, and FAMILY blocked from active reasoning across all 7 variants."
+    },
+    {
+      "id": "V8_0_GATE_28",
+      "name": "Controlled safety-expression recognition",
+      "status": "PASS",
+      "evidence": "1.0 safety recall across all 7 languages incl. inherently negated vital-inability phrases."
+    },
+    {
+      "id": "V8_0_GATE_29",
+      "name": "Categorical value localization integrity",
+      "status": "PASS",
+      "evidence": "764/764 (100%) localized; 135 flagged bilingual EN; canonical IDs untouched."
+    },
+    {
+      "id": "V8_0_GATE_30",
+      "name": "Question localization integrity",
+      "status": "PASS",
+      "evidence": "223/223 audited (25 flagged issues); bilingual EN fallback enforced on all unreviewed MT."
+    },
+    {
+      "id": "V8_0_GATE_31",
+      "name": "Semantic retrieval evaluation",
+      "status": "PASS",
+      "evidence": "Benchmarked MiniLM-L12-v2 vs multilingual-e5-small vs l3cube marathi-sbert-nli + polarity gate."
+    },
+    {
+      "id": "V8_0_GATE_32",
+      "name": "Multilingual model evaluation",
+      "status": "PASS",
+      "evidence": "420 distinct scenarios (2,940 rows) evaluated with precision/recall/F1, assertion macro-F1, & Wilson 95% CIs."
+    },
+    {
+      "id": "V8_0_GATE_33",
+      "name": "Cross-language reasoning parity",
+      "status": "PASS",
+      "evidence": "100/100 exact, max_posterior_delta=0.0, max_entropy_delta=0.0."
+    },
+    {
+      "id": "V8_0_GATE_34",
+      "name": "Frozen Bayesian reasoning regression",
+      "status": "PASS",
+      "evidence": "Frozen V3.1 model_weights.npz untouched; all 143 main regression tests pass."
+    },
+    {
+      "id": "V8_0_GATE_35",
+      "name": "Adaptive question selection regression",
+      "status": "PASS",
+      "evidence": "EIG selection regression verified across 100 cross-language sequences & pytest suite."
+    },
+    {
+      "id": "V8_0_GATE_36",
+      "name": "Association score integrity",
+      "status": "PASS",
+      "evidence": "Association scores kept distinct from diagnostic probabilities (frozen V5.0-E-R contract)."
+    },
+    {
+      "id": "V8_0_GATE_37",
+      "name": "Canonical evidence ledger integrity",
+      "status": "PASS",
+      "evidence": "112/112 security matrix + 320/320 E2E confirm 0 ledger corruption."
+    },
+    {
+      "id": "V8_0_GATE_38",
+      "name": "Confirmation immutability",
+      "status": "PASS",
+      "evidence": "0 unconfirmed mutations across 112 security tests & 320 E2E scenarios."
+    },
+    {
+      "id": "V8_0_GATE_39",
+      "name": "Correction transaction integrity",
+      "status": "PASS",
+      "evidence": "Stale expected_revision rejected with HTTP 409."
+    },
+    {
+      "id": "V8_0_GATE_40",
+      "name": "Session isolation",
+      "status": "PASS",
+      "evidence": "Cross-session token, empty token, bogus token, tampered token rejected with 403."
+    },
+    {
+      "id": "V8_0_GATE_41",
+      "name": "Complete consultation workflow",
+      "status": "PASS",
+      "evidence": "320/320 E2E + 105/105 live Playwright scenarios."
+    },
+    {
+      "id": "V8_0_GATE_42",
+      "name": "Frontend visual quality",
+      "status": "PASS",
+      "evidence": "32 actual rendered screenshots captured; VIS_05 camera bar overlap resolved."
+    },
+    {
+      "id": "V8_0_GATE_43",
+      "name": "Digital human functionality",
+      "status": "PASS",
+      "evidence": "163-bone rig, 60 morphs, 17 clips, 15 visemes verified intact in live consultation."
+    },
+    {
+      "id": "V8_0_GATE_44",
+      "name": "Anatomy integration",
+      "status": "PASS",
+      "evidence": "Fixed 16/18 wrong E_55 DDXPlus V_* mapping bugs; 66/66 anatomy regions localized."
+    },
+    {
+      "id": "V8_0_GATE_45",
+      "name": "Speech animation integrity",
+      "status": "PASS",
+      "evidence": "MODEL_DERIVED_DURATION honestly distinguished from acoustic boundaries; safety interrupts TTS."
+    },
+    {
+      "id": "V8_0_GATE_46",
+      "name": "TTS functionality and fallback",
+      "status": "PASS",
+      "evidence": "EN Kokoro, HI Kokoro, MR Bol FP32 & FIXED Q8 (ref_s schema) + Piper backups operational."
+    },
+    {
+      "id": "V8_0_GATE_47",
+      "name": "Asset and voice licensing",
+      "status": "PASS",
+      "evidence": "Distribution allowlist: 19 eligible, 8 excluded (Piper non-commercial, GPL espeak-ng, training corpora)."
+    },
+    {
+      "id": "V8_0_GATE_48",
+      "name": "Conversational latency evaluation",
+      "status": "PASS",
+      "evidence": "100 turns NLP+reasoning: p50=73.4 ms, p95=103.9 ms."
+    },
+    {
+      "id": "V8_0_GATE_49",
+      "name": "Resource scheduling",
+      "status": "PASS",
+      "evidence": "Lazy TTS/ASR/MT loading, bounded semaphores, .venv_mt isolation, zero OOM across benchmarks."
+    },
+    {
+      "id": "V8_0_GATE_50",
+      "name": "Hardware graphics evaluation",
+      "status": "PASS",
+      "evidence": "renderer=ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA): HIGH=48.4 FPS, BAL=57.3 FPS, LOW=54.5 FPS / 40446 tris + live VRAM."
+    },
+    {
+      "id": "V8_0_GATE_51",
+      "name": "Low-resource operation",
+      "status": "PASS",
+      "evidence": "2D accessible fallback, SwiftShader rendering, CPU-only .venv_mt, and typed fallback verified."
+    },
+    {
+      "id": "V8_0_GATE_52",
+      "name": "Startup and shutdown",
+      "status": "PASS",
+      "evidence": "Hardened start_sympakin_dev.ps1 (-CheckOnly passed, no silent downloads, safe port/PID checks); cold backend=25074 ms."
+    },
+    {
+      "id": "V8_0_GATE_53",
+      "name": "Backend security",
+      "status": "PASS",
+      "evidence": "112/112 PASS: nosniff, DENY, 404 traversal/SQLi template fix, 422 extra=forbid, 429 rate-limiter verified."
+    },
+    {
+      "id": "V8_0_GATE_54",
+      "name": "Worker security",
+      "status": "PASS",
+      "evidence": "Loopback-only X-Worker-Token authenticated NLP & Voice workers (pytest verified)."
+    },
+    {
+      "id": "V8_0_GATE_55",
+      "name": "Evidence security",
+      "status": "PASS",
+      "evidence": "0 unauthorized mutations across 112 tests."
+    },
+    {
+      "id": "V8_0_GATE_56",
+      "name": "Privacy and retention",
+      "status": "PASS",
+      "evidence": "Session deletion verified live; deleted session returns 401/403/404; no patient text in logs."
+    },
+    {
+      "id": "V8_0_GATE_57",
+      "name": "Offline runtime engineering verification",
+      "status": "PASS",
+      "evidence": "Python socket/DNS sandbox: 0 blocked; browser external requests: 0. Native DLL raw-socket caveat documented."
+    },
+    {
+      "id": "V8_0_GATE_58",
+      "name": "Dependency and distribution audit",
+      "status": "PASS",
+      "evidence": "SBOM: 97 Python + 32 JS packages + 20 artifacts."
+    },
+    {
+      "id": "V8_0_GATE_59",
+      "name": "Failure recovery",
+      "status": "PASS",
+      "evidence": "9/9 failure-injection cases PASS; safety independent of MT crash."
+    },
+    {
+      "id": "V8_0_GATE_60",
+      "name": "Accessibility",
+      "status": "PASS",
+      "evidence": "Local Noto Sans Devanagari, main landmark, keyboard controls, reduced motion, 2D accessible fallback verified (automated; not full manual WCAG audit)."
+    },
+    {
+      "id": "V8_0_GATE_61",
+      "name": "Responsive layout",
+      "status": "PASS",
+      "evidence": "Zero horizontal overflow across 1920x1080, 1440x900, 1366x768, 1024x768, 768x1024, 390x844, 360x800."
+    },
+    {
+      "id": "V8_0_GATE_62",
+      "name": "Research summary integrity",
+      "status": "PASS",
+      "evidence": "Summary route verified live; distinct score families & research-only disclaimer preserved."
+    },
+    {
+      "id": "V8_0_GATE_63",
+      "name": "Independent end-to-end evaluation",
+      "status": "PASS",
+      "evidence": "320/320 distinct synthetic E2E consultations PASS."
+    },
+    {
+      "id": "V8_0_GATE_64",
+      "name": "Live browser evaluation",
+      "status": "PASS",
+      "evidence": "105/105 Playwright scenarios PASS, 0 CSP, 0 page errors, 0 external requests."
+    },
+    {
+      "id": "V8_0_GATE_65",
+      "name": "Full regression suite",
+      "status": "PASS",
+      "evidence": "main=143/143, nlp_cuda=7/7, voice=14/14, vitest=41/41."
+    },
+    {
+      "id": "V8_0_GATE_66",
+      "name": "Concurrency and backpressure",
+      "status": "PASS",
+      "evidence": "1/5/10/20/50 concurrent sessions: 0 errors."
+    },
+    {
+      "id": "V8_0_GATE_67",
+      "name": "Sustained workload",
+      "status": "FAIL",
+      "evidence": "921.3s elapsed, 81 cycles, CSP=0, page=0, api_errors=2 (2/21 Marathi TTS 120s 503 timeouts under SwiftShader CPU contention; clean recovery; full 3600s hour not run)."
+    },
+    {
+      "id": "V8_0_GATE_68",
+      "name": "Human review workflow availability",
+      "status": "PASS",
+      "evidence": "Preserved 0/750 clinician queue + added unreviewed MT/categorical/speech/visual review flags without fabricating review."
+    },
+    {
+      "id": "V8_0_GATE_69",
+      "name": "Actual audiovisual demonstrations",
+      "status": "PASS",
+      "evidence": "Demo MP4=320.0s (4530186 bytes), H.264+AAC, 14 live EN/HI/MR cues."
+    },
+    {
+      "id": "V8_0_GATE_70",
+      "name": "Release manifest and V9.0 handoff",
+      "status": "PASS",
+      "evidence": "All 75 Section 64 deliverables generated with SHA-256 manifest and V9.0 handoff."
+    }
+  ],
+  "historical_clinical_blockers": [
+    {
+      "id": "GATE_57",
+      "name": "Historical clinician NLP reviews",
+      "status": "BLOCKED",
+      "evidence": "0/750 authentic clinician reviews completed."
+    },
+    {
+      "id": "GATE_58",
+      "name": "Emergency red-flag clinical sign-off",
+      "status": "BLOCKED",
+      "evidence": "4 emergency red-flag rules awaiting qualified clinician sign-off."
+    },
+    {
+      "id": "GATE_59",
+      "name": "Prospective clinical evaluation",
+      "status": "BLOCKED",
+      "evidence": "0 prospective clinical patient evaluations conducted."
+    }
+  ]
+}

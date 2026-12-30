@@ -1,0 +1,19 @@
+{
+  "sequences_tested": 100,
+  "languages_compared": [
+    "en",
+    "hi",
+    "mr",
+    "hi-en",
+    "mr-en",
+    "hi-Latn",
+    "mr-Latn"
+  ],
+  "total_nlp_evaluations": 700,
+  "total_live_backend_sessions": 300,
+  "exact_parity_sequences": 100,
+  "max_posterior_delta": 0.0,
+  "max_entropy_delta_bits": 0.0,
+  "mismatches": [],
+  "parity_pass": true
+}

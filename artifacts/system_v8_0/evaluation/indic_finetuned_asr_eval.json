@@ -1,0 +1,296 @@
+{
+  "dev": {
+    "Oriserve/Whisper-Hindi2Hinglish-Apex": {
+      "available": true,
+      "model": "Oriserve/Whisper-Hindi2Hinglish-Apex",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex",
+      "language": "hi",
+      "n_clips": 30,
+      "device": "cuda",
+      "load_sec": 4.59,
+      "peak_vram_mb": 1598.2,
+      "wer_raw": 1.025,
+      "wer_norm": 1.0131,
+      "cer_norm": 0.981,
+      "substitutions": 681,
+      "deletions": 6,
+      "insertions": 10,
+      "ref_words": 688,
+      "latin_script_outputs": 30,
+      "p50_latency_ms": 657.3,
+      "p95_latency_ms": 1048.0,
+      "mean_rtf": 0.0662,
+      "samples": [
+        {
+          "file": "13048108448713953932.wav",
+          "ref": "प्रकृतिवादियों और दार्शनिकों ने शास्त्रीय ग्रंथों पर और विशेष रूप से लैटिन में लिखे बाइबिल पर ध्यान दिया।",
+          "hyp": "Prakrtivaadiyon aur daarshikon, daarshanikon ne shaastriy granthon par aur vishesh roop se Latin mein likhe Bible par dhyaan diya.",
+          "wer_norm": 1.0556,
+          "latency_ms": 1468.4
+        },
+        {
+          "file": "5970385275581202904.wav",
+          "ref": "प्रकृतिवादियों और दार्शनिकों ने शास्त्रीय ग्रंथों पर और विशेष रूप से लैटिन में लिखे बाइबिल पर ध्यान दिया।",
+          "hyp": "Prakrtivaadiyon aur daarshanikon ne shaastriy granthon par aur vishesh roop se Latin mein likhe Bible par dhyaan diya.",
+          "wer_norm": 1.0,
+          "latency_ms": 585.0
+        },
+        {
+          "file": "2639257374884274256.wav",
+          "ref": "मूल आबादी में किसी तरह का बदलाव नहीं हुआ है, अभी भी वह पहले की तरह ही अनुकूलता चाहते हैं.",
+          "hyp": "Mool aabaadi mein kis tarah ka badlaav nahin hua hai abhi bhi vah pahle ki tarah hi anukoolta chaahte hain.",
+          "wer_norm": 1.0,
+          "latency_ms": 623.5
+        },
+        {
+          "file": "13629914666057077485.wav",
+          "ref": "खारे पानी के मगरमच्छ समुद्र में आम तौर पर नहीं रहते हैं. ये अक्सर रॉकम्प्टन के उत्तर में नदी के मुहाने पर देखे जा सकते हैं.",
+          "hyp": "Khaade paani ke magramach samudr mein aamtaur par nahin rahte hain. Yah aksar rockamton ke uttar mein nadi ke muhaane par dekhe ja sakte hain.",
+          "wer_norm": 1.0,
+          "latency_ms": 710.5
+        },
+        {
+          "file": "10429326314841370948.wav",
+          "ref": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं, तो आप ध्रुवीय रात का अनुभव करेंगे, जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है।",
+          "hyp": "Yadi aap sardiyon mein arctic ya Antarctic kshetron mein jaate hain to aap dhruviy raat ka anubhav karenge jiska arth hai ki sooraj sthiti se oopar nahin ugta hai.",
+          "wer_norm": 1.0,
+          "latency_ms": 761.6
+        }
+      ]
+    },
+    "Oriserve/Whisper-Hindi2Hinglish-Swift": {
+      "available": true,
+      "model": "Oriserve/Whisper-Hindi2Hinglish-Swift",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift",
+      "language": "hi",
+      "n_clips": 30,
+      "device": "cuda",
+      "load_sec": 1.02,
+      "peak_vram_mb": 173.5,
+      "wer_raw": 1.0382,
+      "wer_norm": 1.0262,
+      "cer_norm": 0.9831,
+      "substitutions": 683,
+      "deletions": 4,
+      "insertions": 19,
+      "ref_words": 688,
+      "latin_script_outputs": 30,
+      "p50_latency_ms": 512.6,
+      "p95_latency_ms": 913.9,
+      "mean_rtf": 0.0538,
+      "samples": [
+        {
+          "file": "13048108448713953932.wav",
+          "ref": "प्रकृतिवादियों और दार्शनिकों ने शास्त्रीय ग्रंथों पर और विशेष रूप से लैटिन में लिखे बाइबिल पर ध्यान दिया।",
+          "hyp": "Prakrti vaadiyon aur darshikon darshakon ne shaastriy granthon par aur vishesh roop se Latin mein likh ke Bible par dhyaan diya.",
+          "wer_norm": 1.1667,
+          "latency_ms": 725.7
+        },
+        {
+          "file": "5970385275581202904.wav",
+          "ref": "प्रकृतिवादियों और दार्शनिकों ने शास्त्रीय ग्रंथों पर और विशेष रूप से लैटिन में लिखे बाइबिल पर ध्यान दिया।",
+          "hyp": "Prakrti vaadiyon aur darshanikon ne shaastriy granthon par aur vishesh roop se Latin mein likhie Bible par dhyaan diya.",
+          "wer_norm": 1.0556,
+          "latency_ms": 567.1
+        },
+        {
+          "file": "2639257374884274256.wav",
+          "ref": "मूल आबादी में किसी तरह का बदलाव नहीं हुआ है, अभी भी वह पहले की तरह ही अनुकूलता चाहते हैं.",
+          "hyp": "Mool aabaadi mein kis tarah ka badlaav nahin hua hai abhi bhi vah pahle ki tarah hi anukoolta chaahte hain.",
+          "wer_norm": 1.0,
+          "latency_ms": 545.0
+        },
+        {
+          "file": "13629914666057077485.wav",
+          "ref": "खारे पानी के मगरमच्छ समुद्र में आम तौर पर नहीं रहते हैं. ये अक्सर रॉकम्प्टन के उत्तर में नदी के मुहाने पर देखे जा सकते हैं.",
+          "hyp": "Khaade paani ke magar mat samudr mein aam taur par nahin rahte hain. Yaksar rockham ton ke uttar mein nadi ke muhane par dekhe ja sakte hain.",
+          "wer_norm": 1.0385,
+          "latency_ms": 720.2
+        },
+        {
+          "file": "10429326314841370948.wav",
+          "ref": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं, तो आप ध्रुवीय रात का अनुभव करेंगे, जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है।",
+          "hyp": "Yadi aap sardiyon mein RTK Antarctic kshetron mein jaate hain to aap durvy raat ka anubhav karenge jiska arth hai ki sooraj city se oopar nahin ugta hai.",
+          "wer_norm": 1.0,
+          "latency_ms": 786.4
+        }
+      ]
+    },
+    "steja/whisper-small-marathi": {
+      "available": true,
+      "model": "steja/whisper-small-marathi",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-small-marathi",
+      "language": "mr",
+      "n_clips": 30,
+      "device": "cuda",
+      "load_sec": 0.83,
+      "peak_vram_mb": 514.9,
+      "wer_raw": 0.6655,
+      "wer_norm": 0.6608,
+      "cer_norm": 0.5024,
+      "substitutions": 298,
+      "deletions": 59,
+      "insertions": 17,
+      "ref_words": 566,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 2709.6,
+      "p95_latency_ms": 3081.6,
+      "mean_rtf": 0.1883,
+      "samples": [
+        {
+          "file": "4522207654741871585.wav",
+          "ref": "जखमींना रुग्णालयात हलविल्यानंतर लढाई थांबली तेव्हा उर्वरित सुमारे 40 कैदी यार्डमध्येच थांबले आणि त्यांनी त्यांच्या सेलकडे परत जाण्यास नकार दिला.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>जखमीन नारुणालायात हल्विल्यानंतर लढाय थामली तेव्हा उर्वरीच सुमारे चाळीस कैदी यार्डमध्ये थामले आणि त्यांनी त्यांच्या सेलकडे परत जाण्यास नकार दिला.",
+          "wer_norm": 0.45,
+          "latency_ms": 2955.3
+        },
+        {
+          "file": "9174037328737055724.wav",
+          "ref": "जखमींना रुग्णालयात हलविल्यानंतर लढाई थांबली तेव्हा उर्वरित सुमारे 40 कैदी यार्डमध्येच थांबले आणि त्यांनी त्यांच्या सेलकडे परत जाण्यास नकार दिला.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>जखमींना रुगणालयात हलविल्यानंतर लढाई थांबली तेव्हा उर्वरीत सुमारे चाळीसकैदी याडमध्येच थांबले आणि त्यांनी त्यांच्या सेलकडे परत जाण्यास नकार दिला.",
+          "wer_norm": 0.3,
+          "latency_ms": 2959.8
+        },
+        {
+          "file": "12279956939721942360.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>उपसंस्कृतीच्या सबासव त्यांचे सदसेत्व वेगळ्या प्रकरच्या आणि प्रतिकात्मक शैलीने दर्श होतात, ज्या मध्ये फ्याशन चाली रित्याणि बोलीभाषेचं समाविश होतो.",
+          "wer_norm": 0.8235,
+          "latency_ms": 2676.9
+        },
+        {
+          "file": "13705342063766525078.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>उपसंस्कृतीचे सभासद त्यांचे सदसत्य वेगळ्या प्रकारच्या आणि प्रतिकात्मकशैलीने दर्शावतात ज्यामध्ये फॅष्यन चालीरीती आणि बोली भाषेचा समावेश होतो.",
+          "wer_norm": 0.4706,
+          "latency_ms": 2850.7
+        },
+        {
+          "file": "16682408320293279298.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>ओपसंस्कृतीचे सभासत त्यांचे सदसत्य वेगळ प्रकारच्या आणि प्रतिकात्मात शैलीने दर्शवितात जामध्य भ्याशयन, चालिरेती आणि बोलीवाशेचा समावेश होतो.",
+          "wer_norm": 0.5882,
+          "latency_ms": 2620.1
+        }
+      ]
+    },
+    "durgesh10/whisper-medium-marathi": {
+      "available": true,
+      "model": "durgesh10/whisper-medium-marathi",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-medium-marathi",
+      "language": "mr",
+      "n_clips": 30,
+      "device": "cuda",
+      "load_sec": 6.07,
+      "peak_vram_mb": 1634.5,
+      "wer_raw": 1.0,
+      "wer_norm": 1.0,
+      "cer_norm": 1.0,
+      "substitutions": 0,
+      "deletions": 566,
+      "insertions": 0,
+      "ref_words": 566,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 4945.9,
+      "p95_latency_ms": 8095.6,
+      "mean_rtf": 0.4656,
+      "samples": [
+        {
+          "file": "4522207654741871585.wav",
+          "ref": "जखमींना रुग्णालयात हलविल्यानंतर लढाई थांबली तेव्हा उर्वरित सुमारे 40 कैदी यार्डमध्येच थांबले आणि त्यांनी त्यांच्या सेलकडे परत जाण्यास नकार दिला.",
+          "hyp": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "wer_norm": 1.0,
+          "latency_ms": 5023.8
+        },
+        {
+          "file": "9174037328737055724.wav",
+          "ref": "जखमींना रुग्णालयात हलविल्यानंतर लढाई थांबली तेव्हा उर्वरित सुमारे 40 कैदी यार्डमध्येच थांबले आणि त्यांनी त्यांच्या सेलकडे परत जाण्यास नकार दिला.",
+          "hyp": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "wer_norm": 1.0,
+          "latency_ms": 4678.7
+        },
+        {
+          "file": "12279956939721942360.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "wer_norm": 1.0,
+          "latency_ms": 4955.9
+        },
+        {
+          "file": "13705342063766525078.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "wer_norm": 1.0,
+          "latency_ms": 4757.7
+        },
+        {
+          "file": "16682408320293279298.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "wer_norm": 1.0,
+          "latency_ms": 4897.9
+        }
+      ]
+    }
+  },
+  "locked": {
+    "steja/whisper-small-marathi": {
+      "available": true,
+      "model": "steja/whisper-small-marathi",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-small-marathi",
+      "language": "mr",
+      "n_clips": 200,
+      "device": "cuda",
+      "load_sec": 0.85,
+      "peak_vram_mb": 514.9,
+      "wer_raw": 0.5845,
+      "wer_norm": 0.5517,
+      "cer_norm": 0.4712,
+      "substitutions": 1590,
+      "deletions": 252,
+      "insertions": 96,
+      "ref_words": 3513,
+      "latin_script_outputs": 3,
+      "p50_latency_ms": 2646.2,
+      "p95_latency_ms": 5296.1,
+      "mean_rtf": 0.2438,
+      "samples": [
+        {
+          "file": "18117920517017905257.wav",
+          "ref": "उदाहरणार्थ, â€इलर्निंगâ€� आणि â€समाजीकरणâ€� ला इंटरनेट वापरासाठी  (जेम्स एट अल., 1995) महत्त्वपूर्ण प्रेरणा म्हणून सूचित केले आहे.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>उदाहरणार्थ इलर्नेग आणि समाजीकरण ला इंटरनेट वापरासाठी जेम्स एट एल नैंटिनटनिफाय महत्त्व पोर्ण प्रेरणा म्हणून सुचेत केले आहे.",
+          "wer_norm": 0.4706,
+          "latency_ms": 2333.4
+        },
+        {
+          "file": "3120589126500496995.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>महिलांनी हे सामजा लावे कीत ज्ञाला ते छळ सामातात, ते सांस्कृतिक स्फर्कमण यासोजकते, आणि पाठलांकरणे हात पकडे, त्यांधीया काहीसा असामान्या गष्टी नाहीत.",
+          "wer_norm": 0.72,
+          "latency_ms": 2648.5
+        },
+        {
+          "file": "18010176744638784628.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>मेला नाये समजायला हवे की, जरात एक छळ समजतात त्या सांस्कृतिक फरकामुण्या सु शक्ते आणि पाठलाकरणे हात फकरणेई तेधिकाया गोविवोष्ट या सामरणे वोष्टी नाये.",
+          "wer_norm": 0.72,
+          "latency_ms": 2766.4
+        },
+        {
+          "file": "13319414134306056285.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>महिलांनी ह्या समजाल आवे की ज्याला ते छळ समजता ते सांस्कृती फरकामुळ असू शकते आणि पाठलाक करणे, हात पकरणे इत्यादी या काही असामान्या गष्टी नायेत.",
+          "wer_norm": 0.48,
+          "latency_ms": 2536.8
+        },
+        {
+          "file": "17481516805771772954.wav",
+          "ref": "विज्ञानाचा मुख्य उद्देश हा जग वैज्ञानिक पद्धतीद्वारे कार्य कसे करते हे शोधणे आहे. ही पद्धत वास्तविक बहुतांश वैज्ञानिक संशोधनांना मार्गदर्शन करते.",
+          "hyp": "<|mr|><|transcribe|><|notimestamps|>विज्ञानाजा मुख्य उद्देश हा जग वैज्ञानिक पद्धतीद्वार एकारेकसे करते हे शोधने आहे. ही पद्धत वास्तविक बवतावश वैज्ञानिक संशातानांना मारात दर्शन करते.",
+          "wer_norm": 0.4286,
+          "latency_ms": 2878.5
+        }
+      ]
+    }
+  }
+}

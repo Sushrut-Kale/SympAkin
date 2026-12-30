@@ -1,0 +1,106 @@
+scenario_id,name,status,detail
+S001,Backend health/ready,PASS,status=200
+S002,Voice worker reachable,PASS,
+S003,Voice capabilities offline_only,PASS,
+S004,Language API v8.0 schema,PASS,
+S005,Categorical values 764/764 exposed,PASS,"{""ddxplus_evidence_count"":223,""ddxplus_evidence_with_hi_mr"":223,""anatomy_region_total"":66,""anatomy_region_localized"":66,""categorical_value_token_total"":764,""categorical_value_token_localized"":764}"
+S006,Categorical values query E_55,PASS,n=165
+S007,Terminology registry 223 evidences,PASS,
+S008,Anatomy registry 66 regions,PASS,
+S009,Unknown/traversal template rejected 404,PASS,status=404
+S010,Extra auto_commit field rejected 422,PASS,
+S011,EN fever+cough,PASS,det=en
+S012,HI fever Devanagari,PASS,det=hi
+S013,MR fever Devanagari,PASS,det=mr
+S014,HI-EN Hinglish,PASS,det=hi-en
+S015,MR-EN code-switch,PASS,det=mr-en
+S016,HI-Latn Romanized,PASS,det=hi
+S017,MR-Latn Romanized,PASS,det=mr
+S018,HI पर postposition uncertainty fixed,PASS,det=hi
+S019,HI पर postposition hypothetical fixed,PASS,det=hi
+S020,HI पर postposition family fixed,PASS,det=hi
+S021,HI nukta palpitations fixed,PASS,det=hi
+S022,HI contrastive negation पर,PASS,det=hi
+S023,MR contrastive negation पण,PASS,det=mr
+S024,MR yet nahi emergency fixed,PASS,det=mr
+S025,MR-Latn yet nahi emergency fixed,PASS,det=hi
+S026,HI-Latn airway emergency fixed,PASS,det=hi
+S027,HI Devanagari airway emergency,PASS,det=hi
+S028,MR Devanagari airway emergency,PASS,det=mr
+S029,HI chest+dyspnea combo,PASS,det=hi
+S030,MR bleeding emergency,PASS,det=mr
+S031,MR neuro emergency,PASS,det=mr
+S032,HI UNKNOWN never ABSENT,PASS,det=hi
+S033,MR UNKNOWN never ABSENT,PASS,det=mr
+S034,HI Devanagari missing unit warn,PASS,det=hi
+S035,MR Devanagari fraction,PASS,det=mr
+S036,MR LEFT laterality,PASS,det=mr
+S037,MR RIGHT laterality,PASS,det=mr
+S038,E_55 knee(R) verified V_92,PASS,det=mr
+S039,E_55 shoulder(L) verified V_195,PASS,det=hi
+S040,Unsupported dizziness isolated,PASS,det=mr
+S041,Localized SAFETY_ESCALATION (en),PASS,
+S042,Localized SAFETY_ESCALATION (hi),PASS,
+S043,Localized SAFETY_ESCALATION (mr),PASS,
+S044,Localized UNKNOWN_RECORDED (hi),PASS,
+S045,Localized UNKNOWN_RECORDED (mr),PASS,
+S046,Localized RESEARCH_DISCLAIMER (en),PASS,
+S047,Reception 1920x1080 loads offline,PASS,
+S048,Reception 1440x900 no overflow,PASS,
+S049,Consultation room & 3D doctor loaded,PASS,
+S050,Desktop camera bar above viewport (VIS_05),PASS,
+S051,Camera preset Doctor Close View,PASS,
+S052,Camera preset Room,PASS,
+S053,Camera preset Tablet,PASS,
+S054,Camera preset Eye View,PASS,
+S055,Mid-session switch to Hindi Devanagari,PASS,
+S056,Mid-session switch to Marathi Devanagari,PASS,
+S057,Hinglish typed input accepted,PASS,
+S058,Marathi-English safety input entered,PASS,
+S059,Noto Sans Devanagari bundled locally,PASS,"""Noto Sans Devanagari Variable"", ""Noto Sans Deva"
+S060,Reduced motion mode active,PASS,
+S061,Consultation submission interaction operable,PASS,
+S062,Accessible main landmark present,PASS,
+S063,Skip navigation link present,PASS,
+S064,Settings exposes EN Apache-2.0 voices,PASS,
+S065,Settings exposes HI hm_omega,PASS,
+S066,Settings exposes MR mm_vivek,PASS,
+S067,Settings discloses Piper non-commercial,PASS,
+S068,LOW graphics tier renders cleanly,PASS,
+S069,BALANCED graphics tier renders cleanly,PASS,
+S070,2D accessible fallback renders cleanly,PASS,
+S071,HIGH graphics tier restored,PASS,
+S072,3D Body Map route renders,PASS,
+S073,Route /assessment/demo-preview loads cleanly,PASS,
+S074,Route /privacy loads cleanly,PASS,
+S075,Route /system loads cleanly,PASS,
+S076,Viewport 1920x1080 zero overflow,PASS,overflow=false
+S077,Viewport 1440x900 zero overflow,PASS,overflow=false
+S078,Viewport 1366x768 zero overflow,PASS,overflow=false
+S079,Viewport 1024x768 zero overflow,PASS,overflow=false
+S080,Viewport 768x1024 zero overflow,PASS,overflow=false
+S081,Viewport 390x844 zero overflow,PASS,overflow=false
+S082,Viewport 360x800 zero overflow,PASS,overflow=false
+S083,Live session started,PASS,
+S084,Wrong token rejected 401/403,PASS,
+S085,Explicit answer E_201=PRESENT,PASS,
+S086,Stale revision rejected 409,PASS,status=409
+S087,UNKNOWN answer preserved distinctly,PASS,
+S088,Switch to HI preserves clinical revision,PASS,
+S089,Switch to MR preserves clinical revision,PASS,
+S090,Differential endpoint returns top candidates,PASS,
+S091,Adaptive EIG next-question returned,PASS,
+S092,Revision matches confirmed answers only,PASS,
+S093,Live EN Kokoro TTS ok,PASS,dur=3.669s
+S094,Live HI Kokoro TTS emits MODEL_DERIVED_DURATION,PASS,dur=3.191s
+S095,Live MR Bol TTS emits MODEL_DERIVED_DURATION,PASS,dur=4.065s
+S096,Corrupt audio rejected safely,PASS,status=422
+S097,Voice cancel/preemption endpoint ok,PASS,status=200
+S098,Session deletion ok,PASS,
+S099,Deleted session inaccessible,PASS,
+S100,X-Content-Type-Options nosniff,PASS,
+S101,X-Frame-Options DENY,PASS,
+S102,Zero unexpected external HTTP/HTTPS requests,PASS,0 external
+S103,Zero CSP console errors,PASS,0 csp
+S104,Zero uncaught page errors,PASS,0 pageErrors
+S105,Captured >=30 live screenshots,PASS,count=32

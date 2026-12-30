@@ -1,0 +1,19 @@
+{
+  "streaming": {
+    "monolithic_full_ms": 2934.76,
+    "monolithic_audio_sec": 9.255,
+    "streaming_chunk0_ttfa_ms": 898.4,
+    "chunk0_audio_sec": 2.389,
+    "clause_count": 3,
+    "ttfa_speedup_x": 3.27,
+    "threads": 8
+  },
+  "sustained_analyze_mean_ms_by_lang": {
+    "en": 21,
+    "hi": 20.7,
+    "mr": 20.7,
+    "hi-en": 21.1,
+    "mr-en": 21.1
+  },
+  "sustained_tts_p50_ms": 1802
+}

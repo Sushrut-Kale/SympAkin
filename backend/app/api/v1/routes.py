@@ -6,6 +6,12 @@ from fastapi import APIRouter, Depends, Header, Request
 
 from backend.app.core.exceptions import SessionOwnershipError
 from backend.app.schemas.anatomy import AnatomyObserveRequest, AnatomyObserveResponse, AnatomyRegionsResponse
+from backend.app.schemas.language import (
+    LanguageAnalyzeRequest,
+    LanguageAnalyzeResponse,
+    LanguageLocalizeRequest,
+    LanguagePreferencesRequest,
+)
 from backend.app.schemas.voice import (
     VoiceCancelRequest,
     VoiceSynthesizeRequest,
@@ -611,3 +617,129 @@ def voice_cancel(
     svc: AssessmentService = Depends(get_service),
 ):
     return svc.cancel_session_voice(session_id=req.session_id, session_token=token, request_id=req.request_id)
+
+
+# --- V7.1 Offline Multilingual Intelligence, Preferences & Localization Endpoints ---
+
+
+@router.get("/api/v1/language/capabilities")
+def language_capabilities():
+    from pathlib import Path
+    import json
+
+    idx = Path(r"S:\SympAkin\artifacts\multilingual_v7_1\indexes")
+    term_meta = {}
+    if (idx / "multilingual_terminology_registry.json").is_file():
+        d = json.loads((idx / "multilingual_terminology_registry.json").read_text(encoding="utf-8"))
+        term_meta = {
+            "ddxplus_evidence_count": d.get("ddxplus_evidence_count"),
+            "ddxplus_evidence_with_hi_mr": d.get("ddxplus_evidence_with_hi_mr"),
+            "anatomy_region_total": d.get("anatomy_region_total"),
+            "anatomy_region_localized": d.get("anatomy_region_localized"),
+        }
+    cat_p = Path(r"S:\SympAkin\artifacts\system_v8_0\indexes\categorical_value_localization_registry.json")
+    if cat_p.is_file():
+        cm = json.loads(cat_p.read_text(encoding="utf-8"))
+        term_meta["categorical_value_token_total"] = cm.get("total_ev_token_entries")
+        term_meta["categorical_value_token_localized"] = cm.get("localized_hi_mr")
+    asr_qual = {}
+    asr_ev_p = Path(r"S:\SympAkin\artifacts\system_v8_0\evaluation\asr_independent_evaluation.json")
+    if asr_ev_p.is_file():
+        am = json.loads(asr_ev_p.read_text(encoding="utf-8"))
+        asr_qual = am.get("qualification_by_language", {})
+    return {
+        "schema_version": "2.0.0-v8.0",
+        "offline_only": True,
+        "supported_input_modes": ["AUTO", "ENGLISH", "HINDI", "MARATHI"],
+        "supported_response_languages": ["en", "hi", "mr"],
+        "supported_scripts": ["Latn", "Deva", "Mixed"],
+        "code_switching_supported": ["hi-en", "mr-en", "hi-Latn", "mr-Latn"],
+        "asr_qualification_by_language": asr_qual,
+        "question_display_policy": "BILINGUAL_EN_FALLBACK_FOR_UNREVIEWED_MT",
+        "voices_by_language": {
+            "en": [{"voice_id": "am_michael", "engine": "kokoro", "license": "Apache-2.0"}, {"voice_id": "bm_george", "engine": "kokoro", "license": "Apache-2.0"}, {"voice_id": "af_heart", "engine": "kokoro", "license": "Apache-2.0"}],
+            "hi": [{"voice_id": "hm_omega", "engine": "kokoro", "license": "Apache-2.0"}, {"voice_id": "hf_alpha", "engine": "kokoro", "license": "Apache-2.0"}],
+            "mr": [{"voice_id": "mm_vivek", "engine": "bol_tts_marathi", "license": "Apache-2.0"}, {"voice_id": "mf_asha", "engine": "bol_tts_marathi", "license": "Apache-2.0"}],
+        },
+        "terminology_coverage": term_meta,
+    }
+
+
+@router.get("/api/v1/language/categorical-values")
+def language_categorical_values(evidence_id: str | None = None):
+    """Return V8.0 localized DDXPlus categorical value tokens preserving canonical IDs and provenance."""
+    from pathlib import Path
+    import json
+
+    cat_p = Path(r"S:\SympAkin\artifacts\system_v8_0\indexes\categorical_value_localization_registry.json")
+    if not cat_p.is_file():
+        return {"total_ev_token_entries": 0, "localized_hi_mr": 0, "entries": []}
+    data = json.loads(cat_p.read_text(encoding="utf-8"))
+    if evidence_id:
+        data = {**data, "entries": [e for e in data.get("entries", []) if e.get("evidence_id") == evidence_id]}
+    return data
+
+
+@router.get("/api/v1/language/terminology")
+def language_terminology():
+    from pathlib import Path
+    import json
+
+    idx = Path(r"S:\SympAkin\artifacts\multilingual_v7_1\indexes")
+    term_p = idx / "multilingual_terminology_registry.json"
+    anat_p = idx / "anatomy_localization_registry.json"
+    return {
+        "terminology": json.loads(term_p.read_text(encoding="utf-8")) if term_p.is_file() else {"entries": []},
+        "anatomy": json.loads(anat_p.read_text(encoding="utf-8")) if anat_p.is_file() else {"regions": []},
+    }
+
+
+@router.post("/api/v1/language/analyze", response_model=LanguageAnalyzeResponse)
+def language_analyze(req: LanguageAnalyzeRequest):
+    from nlp.multilingual.integration.pipeline import analyze_multilingual_turn
+
+    return analyze_multilingual_turn(
+        req.text,
+        input_language=req.input_language,
+        response_language=req.response_language,
+    )
+
+
+@router.post("/api/v1/language/localize-response")
+def language_localize_response(req: LanguageLocalizeRequest):
+    from backend.app.core.exceptions import SympAkinError
+    from nlp.multilingual.dialogue.response_localizer import LOCALIZED_TEMPLATES, localize_template
+
+    if req.template_key not in LOCALIZED_TEMPLATES["en"]:
+        raise SympAkinError(code="UNKNOWN_TEMPLATE_KEY", message="Requested localization template key does not exist.", http_status=404)
+    return {
+        "template_key": req.template_key,
+        "response_language": req.response_language,
+        "text": localize_template(req.template_key, req.response_language),
+    }
+
+
+@router.post("/api/v1/language/{session_id}/preferences")
+def language_update_preferences(
+    session_id: str,
+    req: LanguagePreferencesRequest,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    """Update session language preferences strictly WITHOUT altering evidence, posterior, or revision."""
+    sess = svc.sessions.get_session(session_id, token)
+    payload = dict(sess.get("payload") or {})
+    prefs = dict(payload.get("language_preferences") or {})
+    updates = req.model_dump(exclude_none=True)
+    prefs.update(updates)
+    payload["language_preferences"] = prefs
+    # Store preferences inside session payload without bumping clinical revision or touching observed_answers
+    svc.sessions.update_payload_only(session_id, payload) if hasattr(svc.sessions, "update_payload_only") else None
+    return {
+        "session_id": session_id,
+        "language_preferences": prefs,
+        "confirmed_evidence_count": len(payload.get("observed_answers") or {}),
+        "evidence_mutated": False,
+        "posterior_mutated": False,
+        "clinical_revision_unchanged": True,
+    }

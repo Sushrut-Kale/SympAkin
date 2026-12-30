@@ -1,0 +1,354 @@
+{
+  "model": "openai/whisper-large-v3-turbo",
+  "license": "mit",
+  "partitions": {
+    "en_us_dev_30": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "en",
+      "n_clips": 30,
+      "device": "cuda",
+      "load_sec": 5.14,
+      "peak_vram_mb": 1598.2,
+      "wer_raw": 0.1248,
+      "wer_norm": 0.0886,
+      "cer_norm": 0.0393,
+      "substitutions": 42,
+      "deletions": 9,
+      "insertions": 6,
+      "ref_words": 643,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 438.7,
+      "p95_latency_ms": 694.9,
+      "mean_rtf": 0.0541,
+      "samples": [
+        {
+          "file": "3165540733904730243.wav",
+          "ref": "Robin Uthappa made the innings highest score, 70 runs in just 41 balls by hitting 11 fours and 2 sixes.",
+          "hyp": "Robin U. Hoppe made the inning's highest score, 70 runs in just 41 balls by hitting 11 fours and two sixes.",
+          "wer_norm": 0.25,
+          "latency_ms": 2584.9
+        },
+        {
+          "file": "13432781409214475589.wav",
+          "ref": "Robin Uthappa made the innings highest score, 70 runs in just 41 balls by hitting 11 fours and 2 sixes.",
+          "hyp": "Robin Utapa made the inning's highest score, 70 runs and just 41 balls by hitting 11 fours and two sixes.",
+          "wer_norm": 0.25,
+          "latency_ms": 470.3
+        },
+        {
+          "file": "6055213138267211441.wav",
+          "ref": "Robin Uthappa made the innings highest score, 70 runs in just 41 balls by hitting 11 fours and 2 sixes.",
+          "hyp": "Robin Ujapa made the innings highest score, 70 runs in just 41 balls by hitting 11 forwards and two sixes.",
+          "wer_norm": 0.15,
+          "latency_ms": 471.2
+        },
+        {
+          "file": "9882585482935912523.wav",
+          "ref": "Scientists think that ocelots follow and find animals to eat (prey) by smell, sniffing for where they've been on the ground.",
+          "hyp": "Scientists think that ocelots follow and find animals to eat prey by smell sniffing for where they've been on the ground.",
+          "wer_norm": 0.0,
+          "latency_ms": 452.5
+        },
+        {
+          "file": "4061126165286017165.wav",
+          "ref": "Scientists think that ocelots follow and find animals to eat (prey) by smell, sniffing for where they've been on the ground.",
+          "hyp": "Scientists think that ocelots follow and find animals to eat prey by smell sniffing for where they've been on the ground.",
+          "wer_norm": 0.0,
+          "latency_ms": 446.9
+        }
+      ]
+    },
+    "en_us_locked_200": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "en",
+      "n_clips": 200,
+      "device": "cuda",
+      "load_sec": 3.25,
+      "peak_vram_mb": 1598.4,
+      "wer_raw": 0.1083,
+      "wer_norm": 0.0504,
+      "cer_norm": 0.022,
+      "substitutions": 145,
+      "deletions": 31,
+      "insertions": 23,
+      "ref_words": 3945,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 384.1,
+      "p95_latency_ms": 553.7,
+      "mean_rtf": 0.0468,
+      "samples": [
+        {
+          "file": "9230849245336389657.wav",
+          "ref": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "hyp": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "wer_norm": 0.0,
+          "latency_ms": 328.4
+        },
+        {
+          "file": "10010138729160973689.wav",
+          "ref": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "hyp": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "wer_norm": 0.0,
+          "latency_ms": 344.6
+        },
+        {
+          "file": "16257945526208770570.wav",
+          "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+          "hyp": "Most districts are served by small Japanese coaster buses which are comfortable and sturdy.",
+          "wer_norm": 0.0,
+          "latency_ms": 318.0
+        },
+        {
+          "file": "8703130803826575936.wav",
+          "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+          "hyp": "Most districts are smoked by small Japanese coaster buses which are comfortable and sturdy.",
+          "wer_norm": 0.0714,
+          "latency_ms": 315.2
+        },
+        {
+          "file": "14227270688333398054.wav",
+          "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+          "hyp": "Most districts are served by small Japanese coaster buses, which are comfortable and sturdy.",
+          "wer_norm": 0.0,
+          "latency_ms": 332.6
+        }
+      ]
+    },
+    "hi_in_dev_30": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "hi",
+      "n_clips": 30,
+      "device": "cuda",
+      "load_sec": 4.25,
+      "peak_vram_mb": 1598.4,
+      "wer_raw": 0.3656,
+      "wer_norm": 0.2776,
+      "cer_norm": 0.1099,
+      "substitutions": 161,
+      "deletions": 19,
+      "insertions": 11,
+      "ref_words": 688,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 963.4,
+      "p95_latency_ms": 1364.3,
+      "mean_rtf": 0.0947,
+      "samples": [
+        {
+          "file": "13048108448713953932.wav",
+          "ref": "प्रकृतिवादियों और दार्शनिकों ने शास्त्रीय ग्रंथों पर और विशेष रूप से लैटिन में लिखे बाइबिल पर ध्यान दिया।",
+          "hyp": "प्रकरती वादियों और दार्शनिकों ने शास्त्रिय ग्रंतों पर और विशेश रूप से लेटिन में लिखे बाईबल पर ध्यान दिया।",
+          "wer_norm": 0.3889,
+          "latency_ms": 1415.1
+        },
+        {
+          "file": "5970385275581202904.wav",
+          "ref": "प्रकृतिवादियों और दार्शनिकों ने शास्त्रीय ग्रंथों पर और विशेष रूप से लैटिन में लिखे बाइबिल पर ध्यान दिया।",
+          "hyp": "प्रक्रती वादियों और दार्शनिकों ने शास्त्री ग्रंतों पर और विशेश रूप से लाटन में लिखे बाईबल पर ध्यान दिया।",
+          "wer_norm": 0.3889,
+          "latency_ms": 1404.2
+        },
+        {
+          "file": "2639257374884274256.wav",
+          "ref": "मूल आबादी में किसी तरह का बदलाव नहीं हुआ है, अभी भी वह पहले की तरह ही अनुकूलता चाहते हैं.",
+          "hyp": "मूलावादी में किस तरह का बदलाव नहीं हुआ है अभी भी वे है पहले की तरह ही अनुकूलता चाहते हैं",
+          "wer_norm": 0.25,
+          "latency_ms": 1041.5
+        },
+        {
+          "file": "13629914666057077485.wav",
+          "ref": "खारे पानी के मगरमच्छ समुद्र में आम तौर पर नहीं रहते हैं. ये अक्सर रॉकम्प्टन के उत्तर में नदी के मुहाने पर देखे जा सकते हैं.",
+          "hyp": "खाड़े पानी के मगरमच समुद्र में आम तोर पर नहीं रहते हैं ये अक्सर रौकमटन के उत्तर में नदी के मुहाने पर देखे जा सकते हैं",
+          "wer_norm": 0.1538,
+          "latency_ms": 1043.4
+        },
+        {
+          "file": "10429326314841370948.wav",
+          "ref": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं, तो आप ध्रुवीय रात का अनुभव करेंगे, जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है।",
+          "hyp": "यदि आप सर्दियों में आर्टिक या अंटार्टिक शेत्रों में जाते हैं तो आप दुरूविय रात का अनुभव करेंगे जिसका अर्थ है कि सूरत शिती से उपर नहीं उपता है",
+          "wer_norm": 0.2759,
+          "latency_ms": 1090.6
+        }
+      ]
+    },
+    "hi_in_locked_199": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "hi",
+      "n_clips": 199,
+      "device": "cuda",
+      "load_sec": 2.66,
+      "peak_vram_mb": 1598.4,
+      "wer_raw": 0.3951,
+      "wer_norm": 0.3108,
+      "cer_norm": 0.1349,
+      "substitutions": 1159,
+      "deletions": 114,
+      "insertions": 137,
+      "ref_words": 4537,
+      "latin_script_outputs": 4,
+      "p50_latency_ms": 1084.5,
+      "p95_latency_ms": 1965.0,
+      "mean_rtf": 0.113,
+      "samples": [
+        {
+          "file": "13627157508190734060.wav",
+          "ref": "सफ़ारी शायद अफ्रीका में सबसे बड़े पर्यटन केंद्र हैं और ये कई आगंतुकों को आकर्षित करते है.",
+          "hyp": "सफारी शायद अफ्रीका में सबसे बड़े परेटन केंद्र हैं और यह कई आंगतुकों को आकशित करते हैं",
+          "wer_norm": 0.2941,
+          "latency_ms": 725.7
+        },
+        {
+          "file": "5027019452924149700.wav",
+          "ref": "तिब्बती बौद्ध धर्म बुद्ध की शिक्षाओं पर आधारित है, लेकिन प्रेम के महायान मार्ग और भारतीय योग से बहुत सारी तकनीकों द्वारा इसे बढ़ाया गया.",
+          "hyp": "तिब्रती बाउद धर्म भुद्ध की शिक्षाओं पर आधारित है लेगिन प्रेम की महायान मार्ग और भारतिय योग से बहुत सारी तक्निकु द्वारा इसे बढ़ाया गया है।",
+          "wer_norm": 0.32,
+          "latency_ms": 1092.4
+        },
+        {
+          "file": "17631628548706552877.wav",
+          "ref": "तिब्बती बौद्ध धर्म बुद्ध की शिक्षाओं पर आधारित है, लेकिन प्रेम के महायान मार्ग और भारतीय योग से बहुत सारी तकनीकों द्वारा इसे बढ़ाया गया.",
+          "hyp": "तिब्बती बहुत दर्म बुद्ध की सिक्साओं पर आधारित है लेकिन प्रेम के महायान मार्ग और भारतिय योग से बहुत सारी तक्निकों द्वारा इसे बढ़ाया गया।",
+          "wer_norm": 0.2,
+          "latency_ms": 1040.1
+        },
+        {
+          "file": "8436775100040002569.wav",
+          "ref": "तिब्बती बौद्ध धर्म बुद्ध की शिक्षाओं पर आधारित है, लेकिन प्रेम के महायान मार्ग और भारतीय योग से बहुत सारी तकनीकों द्वारा इसे बढ़ाया गया.",
+          "hyp": "तिबती बोध धर्म बुद्ध की शिक्षाओं पर आधारित है लेकिन प्रेम के महायान, मार्ग और भारतिय योग से बहुत सारी तकनीकों दुआरा इसे बढ़ाया गया।",
+          "wer_norm": 0.16,
+          "latency_ms": 1068.9
+        },
+        {
+          "file": "5925791718184013355.wav",
+          "ref": "इससे पहले कि कोई संगठन नवोन्मेषी हो सके, लीडरशिप को नवोन्मेष की संस्कृति बनाने के साथ ही साझा ज्ञान और संगठनात्मक शिक्षण भी तैयार करना होगा.",
+          "hyp": "इससे पहले कि कोई संगटन नवोनमेशी हो सके, लीडर्शिप को नवोनमेश की संस्कृती बनाने के साथ ही साजा ग्यान और संगटात्मक शिक्षन भी तयार करना होगा।",
+          "wer_norm": 0.3846,
+          "latency_ms": 1062.6
+        }
+      ]
+    },
+    "mr_in_dev_30": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "mr",
+      "n_clips": 30,
+      "device": "cuda",
+      "load_sec": 4.85,
+      "peak_vram_mb": 1598.4,
+      "wer_raw": 0.9141,
+      "wer_norm": 0.8728,
+      "cer_norm": 0.3235,
+      "substitutions": 374,
+      "deletions": 42,
+      "insertions": 78,
+      "ref_words": 566,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 1144.6,
+      "p95_latency_ms": 1663.5,
+      "mean_rtf": 0.0848,
+      "samples": [
+        {
+          "file": "4522207654741871585.wav",
+          "ref": "जखमींना रुग्णालयात हलविल्यानंतर लढाई थांबली तेव्हा उर्वरित सुमारे 40 कैदी यार्डमध्येच थांबले आणि त्यांनी त्यांच्या सेलकडे परत जाण्यास नकार दिला.",
+          "hyp": "जखमीन ना रुग्णालायात हल विल्यान अंतर लढाय थामली तेभा उर्वरीच सुमारे चालीज कैदी यार्ड मधे थामले अणी त्यानी त्यांचा सेल कडे परत जान्यास नकार दिला",
+          "wer_norm": 1.0,
+          "latency_ms": 1952.5
+        },
+        {
+          "file": "9174037328737055724.wav",
+          "ref": "जखमींना रुग्णालयात हलविल्यानंतर लढाई थांबली तेव्हा उर्वरित सुमारे 40 कैदी यार्डमध्येच थांबले आणि त्यांनी त्यांच्या सेलकडे परत जाण्यास नकार दिला.",
+          "hyp": "जकमीन ना रुग्णालयात हल्विल्यानंतर लढाई थामली तेवा उर्वरीच्चु मारे चालीस कैदी याड मधेच थामले अणी त्यानी त्यांचा सेल कडे परत जान्यास नकार दिला।",
+          "wer_norm": 0.85,
+          "latency_ms": 1829.3
+        },
+        {
+          "file": "12279956939721942360.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "उप संस्कृती छे सबसर त्यांचे सदसेत्तु वेगल्या प्रकर्चा आनी प्रतिकात्मक शेलीने दर्शाउतात। जा मदे फ्हेशन चाली रिति आनी बुली भाषेचा समवेश होत।",
+          "wer_norm": 1.2353,
+          "latency_ms": 1460.9
+        },
+        {
+          "file": "13705342063766525078.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "उपसंस्कुरुतीचे सभासद त्यांचे सदस्सत्य वेग्लया प्रकारचा आणी प्रतिकात्मक शयलीने दर्शावतात जाममधे फैशन, चाली रीती आणी बोली भाशेचा समावेश होतो",
+          "wer_norm": 0.8824,
+          "latency_ms": 1226.8
+        },
+        {
+          "file": "16682408320293279298.wav",
+          "ref": "उपसंस्कृतीचे सभासद त्यांचे सदस्यत्व वेगळ्या प्रकारच्या आणि प्रतीकात्मक शैलीने दर्शवतात, ज्यामध्ये फॅशन, चालीरीती आणि बोलीभाषेचा समावेश होतो.",
+          "hyp": "उप संस्कुरतीचे सभासत त्यांचे सदस्यत्य वेगले प्रकारच्या आनी प्रतिकात्मक शैलीने दर्शेवितात जामदे भैश्यान चालीरिती आनी बोली वाशेचा समावेश होतो।",
+          "wer_norm": 0.8235,
+          "latency_ms": 1150.7
+        }
+      ]
+    },
+    "mr_in_locked_200": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "mr",
+      "n_clips": 200,
+      "device": "cuda",
+      "load_sec": 3.72,
+      "peak_vram_mb": 1598.4,
+      "wer_raw": 0.8699,
+      "wer_norm": 0.8192,
+      "cer_norm": 0.2528,
+      "substitutions": 2329,
+      "deletions": 81,
+      "insertions": 468,
+      "ref_words": 3513,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 983.2,
+      "p95_latency_ms": 1948.8,
+      "mean_rtf": 0.0887,
+      "samples": [
+        {
+          "file": "18117920517017905257.wav",
+          "ref": "उदाहरणार्थ, â€इलर्निंगâ€� आणि â€समाजीकरणâ€� ला इंटरनेट वापरासाठी  (जेम्स एट अल., 1995) महत्त्वपूर्ण प्रेरणा म्हणून सूचित केले आहे.",
+          "hyp": "उदार्नार्थ इलर्निंग आणी समाजी करण ला इंटर्नेट वापरा साथी जेम्स एटल 1995 महत्वपोर्ण प्रेर्णा म्हणों सुचित केले आहे",
+          "wer_norm": 0.8235,
+          "latency_ms": 1503.7
+        },
+        {
+          "file": "3120589126500496995.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "मैला निह समझाला हवे के जाला ते छळ समाता ते सांस्कुरतिक्स पर कमल या सुचकते अनि पाठला करने हाथ पकड़े त्या दिया काही सा अ सामान्य गोश्टी नाईत।",
+          "wer_norm": 0.92,
+          "latency_ms": 1640.4
+        },
+        {
+          "file": "18010176744638784628.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "प्रवावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावाव",
+          "wer_norm": 1.0,
+          "latency_ms": 2179.4
+        },
+        {
+          "file": "13319414134306056285.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "महिला निहा समझाला हुए कि जाला ते छळ समालता ते सांस्कृती फरकामला सुशकते औनी पाठला करने हात पकरने त्या दिया काई असामान्य गोष्टी नाएत।",
+          "wer_norm": 0.76,
+          "latency_ms": 1658.3
+        },
+        {
+          "file": "17481516805771772954.wav",
+          "ref": "विज्ञानाचा मुख्य उद्देश हा जग वैज्ञानिक पद्धतीद्वारे कार्य कसे करते हे शोधणे आहे. ही पद्धत वास्तविक बहुतांश वैज्ञानिक संशोधनांना मार्गदर्शन करते.",
+          "hyp": "विद्न्यानाचा मुख्य उद्धेश हाद जग वैद्न्यानिक पद्धती द्वारेकारेकसे करते ही शोध्ने आही ही पद्धत वास्तवीक बउताश वैद्न्यानिक संश्यादानाना मारत दर्शन करते है",
+          "wer_norm": 0.8095,
+          "latency_ms": 2096.7
+        }
+      ]
+    }
+  }
+}

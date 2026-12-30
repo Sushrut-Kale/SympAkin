@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-12-30T20:07:52.046Z",
+  "duration_seconds": 921.3,
+  "target_seconds": 900,
+  "full_3600s_requested_completed": false,
+  "cycles_completed": 81,
+  "csp_console_errors": 0,
+  "page_errors": 0,
+  "api_errors": 2,
+  "rss_start_mb": 5378.72,
+  "rss_end_mb": 1904.66,
+  "rss_max_mb": 5542.99,
+  "rss_delta_mb": -3474.06,
+  "vram_start_mb": 670,
+  "vram_end_mb": 774,
+  "vram_max_mb": 803,
+  "tts_calls": 19,
+  "tts_p50_ms": 1927,
+  "analyze_mean_ms_by_lang": {
+    "en": 433.9,
+    "hi": 394.9,
+    "mr": 670.4,
+    "hi-en": 1465.1,
+    "mr-en": 849.2
+  },
+  "samples": [
+    {
+      "elapsed_sec": 7,
+      "cycles": 1,
+      "rss_mb": 5378.72,
+      "vram_used_mb": 670
+    },
+    {
+      "elapsed_sec": 27,
+      "cycles": 9,
+      "rss_mb": 5442.27,
+      "vram_used_mb": 670
+    },
+    {
+      "elapsed_sec": 46,
+      "cycles": 17,
+      "rss_mb": 5450.06,
+      "vram_used_mb": 670
+    },
+    {
+      "elapsed_sec": 66,
+      "cycles": 25,
+      "rss_mb": 5542.99,
+      "vram_used_mb": 670
+    },
+    {
+      "elapsed_sec": 95,
+      "cycles": 33,
+      "rss_mb": 5321.84,
+      "vram_used_mb": 670
+    },
+    {
+      "elapsed_sec": 115,
+      "cycles": 41,
+      "rss_mb": 4640.8,
+      "vram_used_mb": 670
+    },
+    {
+      "elapsed_sec": 134,
+      "cycles": 49,
+      "rss_mb": 4084.17,
+      "vram_used_mb": 670
+    },
+    {
+      "elapsed_sec": 441,
+      "cycles": 57,
+      "rss_mb": 1335.14,
+      "vram_used_mb": 792
+    },
+    {
+      "elapsed_sec": 715,
+      "cycles": 65,
+      "rss_mb": 1839.6,
+      "vram_used_mb": 787
+    },
+    {
+      "elapsed_sec": 735,
+      "cycles": 73,
+      "rss_mb": 1889.98,
+      "vram_used_mb": 803
+    },
+    {
+      "elapsed_sec": 920,
+      "cycles": 81,
+      "rss_mb": 1904.66,
+      "vram_used_mb": 774
+    }
+  ],
+  "pass": false
+}

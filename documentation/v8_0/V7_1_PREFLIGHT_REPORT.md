@@ -1,0 +1,3 @@
+# V7.1 Preflight Report
+
+Verified V7.1 (`V7.1 MULTILINGUAL ENGINEERING OPERATIONAL — CRITICAL REMEDIATION REQUIRED`, `54/55` PASS, `GATE_31 FAIL`), V7.0-B (`50/50`), V6.0-C (`50/50`), V5.0-E-R (`57/60`, 3 BLOCKED), and RTX 5050 `nvidia-smi` live (`8151 MiB` total VRAM, driver `610.74`).

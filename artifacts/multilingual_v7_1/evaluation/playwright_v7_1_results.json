@@ -1,0 +1,321 @@
+{
+  "total": 52,
+  "passed": 52,
+  "cspErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "Backend health/ready operational",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "id": "S02",
+      "name": "Voice worker reachable",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "id": "S03",
+      "name": "Voice capabilities offline_only",
+      "status": "PASS",
+      "detail": "[\"en\",\"hi\",\"mr\",\"auto\"]"
+    },
+    {
+      "id": "S04",
+      "name": "Language capabilities expose EN/HI/MR",
+      "status": "PASS",
+      "detail": "[\"en\",\"hi\",\"mr\"]"
+    },
+    {
+      "id": "S05",
+      "name": "Terminology registry loaded via API",
+      "status": "PASS",
+      "detail": "entries=223"
+    },
+    {
+      "id": "S06",
+      "name": "Analyze English fever",
+      "status": "PASS",
+      "detail": "det=en"
+    },
+    {
+      "id": "S07",
+      "name": "Analyze Hindi Devanagari",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S08",
+      "name": "Analyze Marathi Devanagari",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S09",
+      "name": "Analyze Hinglish code-switch",
+      "status": "PASS",
+      "detail": "det=hi-en"
+    },
+    {
+      "id": "S10",
+      "name": "Analyze Marathi-English code-switch",
+      "status": "PASS",
+      "detail": "det=mr-en"
+    },
+    {
+      "id": "S11",
+      "name": "Analyze Romanized Hindi",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S12",
+      "name": "Analyze Romanized Marathi",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S13",
+      "name": "Contrastive negation Hindi",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S14",
+      "name": "UNKNOWN Marathi never ABSENT",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S15",
+      "name": "Devanagari digit missing-unit warning",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S16",
+      "name": "Family history blocked from active reasoning",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S17",
+      "name": "Historical Marathi blocked from active reasoning",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S18",
+      "name": "Hypothetical Hindi blocked",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S19",
+      "name": "Patient-perspective right laterality Marathi",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S20",
+      "name": "Emergency chest+dyspnea Hindi red flag",
+      "status": "PASS",
+      "detail": "det=hi"
+    },
+    {
+      "id": "S21",
+      "name": "Inherently negated airway Marathi emergency",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S22",
+      "name": "Severe bleeding Marathi emergency",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S23",
+      "name": "Unsupported dizziness preserved",
+      "status": "PASS",
+      "detail": "det=mr"
+    },
+    {
+      "id": "S24",
+      "name": "Safety template localized (en)",
+      "status": "PASS",
+      "detail": "URGENT SAFETY NOTICE: Your description includes "
+    },
+    {
+      "id": "S25",
+      "name": "Safety template localized (hi)",
+      "status": "PASS",
+      "detail": "अत्यावश्यक सुरक्षा सूचना: आपके विवरण में संभावित"
+    },
+    {
+      "id": "S26",
+      "name": "Safety template localized (mr)",
+      "status": "PASS",
+      "detail": "तातडीची सुरक्षा सूचना: तुमच्या वर्णनात संभाव्य आ"
+    },
+    {
+      "id": "S27",
+      "name": "Rejects extra field auto_commit (422)",
+      "status": "PASS",
+      "detail": "status=422"
+    },
+    {
+      "id": "S28",
+      "name": "Reception loads offline cleanly",
+      "status": "PASS",
+      "detail": "fonts=Inter Variable"
+    },
+    {
+      "id": "S29",
+      "name": "LanguageSwitcherBar visible in consultation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S30",
+      "name": "VIS_05 fixed: camera bar cleanly above viewport",
+      "status": "PASS",
+      "detail": "camAbove=true"
+    },
+    {
+      "id": "S31",
+      "name": "Mid-session switch to Hindi preserves session",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S32",
+      "name": "Mid-session switch to Marathi preserves session",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S33",
+      "name": "Hinglish input accepted cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S34",
+      "name": "Marathi-English mixed input rendered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S35",
+      "name": "Local Noto Sans Devanagari font applied",
+      "status": "PASS",
+      "detail": "\"Noto Sans Devanagari Variable\", \"Noto Sans Devanagari\", \"In"
+    },
+    {
+      "id": "S36",
+      "name": "Reduced motion toggle operable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S37",
+      "name": "Settings exposes Hindi Kokoro voice hm_omega",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S38",
+      "name": "Settings exposes Marathi Bol voice mm_vivek",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S39",
+      "name": "Settings marks Piper voices non-commercial honestly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S40",
+      "name": "LOW graphics tier selectable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S41",
+      "name": "2D accessible fallback renders cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S42",
+      "name": "HIGH graphics tier restored",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S43",
+      "name": "Body map route renders cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S44",
+      "name": "Tablet 768px zero horizontal overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S45",
+      "name": "Mobile 390px zero horizontal overflow",
+      "status": "PASS",
+      "detail": "overflow=false"
+    },
+    {
+      "id": "S46",
+      "name": "API language switch leaves evidence/revision unchanged",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S47",
+      "name": "Live Hindi Kokoro TTS emits MODEL_DERIVED_DURATION",
+      "status": "PASS",
+      "detail": "dur=3.191s"
+    },
+    {
+      "id": "S48",
+      "name": "Live Marathi Bol TTS emits MODEL_DERIVED_DURATION",
+      "status": "PASS",
+      "detail": "dur=4.065s"
+    },
+    {
+      "id": "S49",
+      "name": "Session deletion succeeds cleanly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S50",
+      "name": "Zero external HTTP/HTTPS requests",
+      "status": "PASS",
+      "detail": "0 external"
+    },
+    {
+      "id": "S51",
+      "name": "Zero CSP console errors",
+      "status": "PASS",
+      "detail": "0 csp"
+    },
+    {
+      "id": "S52",
+      "name": "Zero uncaught page errors",
+      "status": "PASS",
+      "detail": "0 pageErrors"
+    }
+  ]
+}

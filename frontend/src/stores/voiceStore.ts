@@ -40,7 +40,7 @@ export interface VoiceState {
   activeSentenceTimings: SentenceTimingSpan[];
   activeTimeline: SpeechAnimationTimeline | null;
   activeEnvelope50ms: number[];
-  alignmentStatus: "MEASURED_EXACT" | "ALIGNED_APPROXIMATE" | "ENVELOPE_FALLBACK" | "NONE";
+  alignmentStatus: "MEASURED_EXACT" | "MODEL_DERIVED_DURATION" | "ALIGNED_APPROXIMATE" | "ENVELOPE_FALLBACK" | "NONE";
   alignmentMethod: string;
   voiceLicense: string;
   audioDurationSec: number;
@@ -191,7 +191,9 @@ export const useVoiceStore = create<VoiceState>((set) => ({
       timeline && timeline.valid !== false && timeline.visemes?.length
         ? timeline.alignment_quality_status === "MEASURED_EXACT"
           ? "MEASURED_EXACT"
-          : "ALIGNED_APPROXIMATE"
+          : timeline.alignment_quality_status === "MODEL_DERIVED_DURATION"
+            ? "MODEL_DERIVED_DURATION"
+            : "ALIGNED_APPROXIMATE"
         : envelope50ms.length > 0
           ? "ENVELOPE_FALLBACK"
           : "NONE";

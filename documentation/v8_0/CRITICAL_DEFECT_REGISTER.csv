@@ -1,0 +1,16 @@
+id,priority,defect,root_cause,remediation,status
+V8_DEF_01,P0,Marathi ASR WER 109.04%,whisper-small 244M model capacity limit (not task='translate'),Evaluated ungated Indic/Turbo models -> steja/whisper-small-marathi locked WER=0.5186,MITIGATED_RESTRICTED
+V8_DEF_02,P0,Hindi ASR WER 60.0%,whisper-small 244M capacity limit,Evaluated ungated Indic/Turbo models -> openai/whisper-large-v3-turbo locked WER=0.3108,MITIGATED_RESTRICTED
+V8_DEF_03,P0,mr-en/mr-Latn safety 73.33%,English 'yet' in CLAUSE_SPLIT_RE split Marathi 'shwas gheta yet nahi',Context-aware 'yet' guard + expanded vital-inability triggers -> 1.0000 recall,RESOLVED
+V8_DEF_04,P0,OPUS-MT cough->migraine & negation/num loss,Low-capacity OPUS-MT training data,Fixed IndicTrans2-200M in isolated .venv_mt (transformers==4.47.1); draft-only policy,RESOLVED
+V8_DEF_05,P0,16/18 wrong DDXPlus E_55 V_* anatomy hints,Hardcoded wrong V_* tokens in extractor.py,Audited & fixed all 18 mappings directly vs ddxplus_metadata.json; stopped guessing LEFT,RESOLVED
+V8_DEF_06,P1,Hindi पर postposition clause split,CLAUSE_SPLIT_RE treated 'पर' ('on') as 'but',Require finite clause ending before splitting on 'पर'/'par',RESOLVED
+V8_DEF_07,P1,Missing Hindi 'दिल की तेज धड़कन',Nukta mismatch 0x921+0x93c vs 0x95c,Normalize all lexicon/anatomy/safety patterns via normalize_text(),RESOLVED
+V8_DEF_08,P1,0/764 categorical value tokens localized,Not implemented in V7.1,Built deterministic 764/764 registry (135 flagged bilingual EN),RESOLVED
+V8_DEF_09,P1,Bol Marathi Q8 ref_s mismatch,Hardcoded 'style'+'speed' feed,"Dynamic ONNX schema binding (ref_s, optional speed); 10.89% latency speedup & 13.0% smaller vs FP32",RESOLVED
+V8_DEF_10,P1,Cross-language E_53 duplicate leak,transliterated_lexicon leaked generic E_53 alongside E_144,Suppress E_53 when E_55/E_144 matched in clause -> 100/100 exact parity,RESOLVED
+V8_DEF_11,P1,localize-response silent 200 on traversal key,Returned empty string instead of 404,Added template allowlist returning HTTP 404 UNKNOWN_TEMPLATE_KEY,RESOLVED
+V8_DEF_12,P1,IndicXlit fairseq Windows incompatibility,fairseq checkpoint not HF AutoModel,Inspected MIT checkpoint honestly; Aksharantar+fuzzy+curated hybrid active,OPEN_V9_0
+V8_DEF_13,P2,Native DLL raw-socket audit & acoustic alignment,Python hooks only; ONNX pred_dur model-derived,Documented explicitly; no false coverage or clinical alignment claims,DOCUMENTED_OPEN
+V8_DEF_14,P1,2/21 Marathi Bol TTS 120s 503 timeouts during 921.3s sustained load,Bol TTS CPU ONNX competing with SwiftShader software WebGL,"Clean fail-safe HTTP 503 recovery (19/21 TTS OK, 0 crashes, 0 CSP/page errors); V8_0_GATE_67 kept strictly FAIL. Tune intra_threads & Q8 default in V9.0",OPEN_V9_0
+V8_DEF_15,P2,/system page shows legacy voice worker ASR label whisper-small.en,V7.0-A voice worker config not yet switched to turbo checkpoint,Documented honestly; /api/v1/language/capabilities exposes V8.0 asr_qualification_by_language separately,OPEN_V9_0

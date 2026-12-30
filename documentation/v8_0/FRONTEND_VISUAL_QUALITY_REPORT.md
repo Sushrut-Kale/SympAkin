@@ -1,0 +1,3 @@
+# Frontend Visual Quality Report
+
+White and sky-blue virtual hospital aesthetic preserved. `VIS_05` desktop camera bar cleanly above viewport. Captured **32** Playwright screenshots (+3 RTX 5050/SwiftShader GPU tier screenshots = `35` PNGs; note `v8_0_gpu_tier_LOW.png` reflects the subsequent SwiftShader LOW pass) across 7 viewports. Minor visual QA findings observed directly from rendered PNGs: (1) at `360x800` narrow mobile width, the bottom doctor caption overlay wraps across 3 lines inside the 3D frame (zero horizontal overflow); (2) in `v8_0_04_doctor_closeup.png`, faint forehead hairline card-edge spots are visible at tight zoom. Automated + agent inspection only — **NOT** independent human visual QA.

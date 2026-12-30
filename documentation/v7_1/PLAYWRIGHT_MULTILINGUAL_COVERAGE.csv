@@ -1,0 +1,53 @@
+scenario_id,name,status,detail
+S01,Backend health/ready operational,PASS,status=200
+S02,Voice worker reachable,PASS,status=200
+S03,Voice capabilities offline_only,PASS,"[""en"",""hi"",""mr"",""auto""]"
+S04,Language capabilities expose EN/HI/MR,PASS,"[""en"",""hi"",""mr""]"
+S05,Terminology registry loaded via API,PASS,entries=223
+S06,Analyze English fever,PASS,det=en
+S07,Analyze Hindi Devanagari,PASS,det=hi
+S08,Analyze Marathi Devanagari,PASS,det=mr
+S09,Analyze Hinglish code-switch,PASS,det=hi-en
+S10,Analyze Marathi-English code-switch,PASS,det=mr-en
+S11,Analyze Romanized Hindi,PASS,det=hi
+S12,Analyze Romanized Marathi,PASS,det=mr
+S13,Contrastive negation Hindi,PASS,det=hi
+S14,UNKNOWN Marathi never ABSENT,PASS,det=mr
+S15,Devanagari digit missing-unit warning,PASS,det=hi
+S16,Family history blocked from active reasoning,PASS,det=hi
+S17,Historical Marathi blocked from active reasoning,PASS,det=mr
+S18,Hypothetical Hindi blocked,PASS,det=hi
+S19,Patient-perspective right laterality Marathi,PASS,det=mr
+S20,Emergency chest+dyspnea Hindi red flag,PASS,det=hi
+S21,Inherently negated airway Marathi emergency,PASS,det=mr
+S22,Severe bleeding Marathi emergency,PASS,det=mr
+S23,Unsupported dizziness preserved,PASS,det=mr
+S24,Safety template localized (en),PASS,URGENT SAFETY NOTICE: Your description includes 
+S25,Safety template localized (hi),PASS,अत्यावश्यक सुरक्षा सूचना: आपके विवरण में संभावित
+S26,Safety template localized (mr),PASS,तातडीची सुरक्षा सूचना: तुमच्या वर्णनात संभाव्य आ
+S27,Rejects extra field auto_commit (422),PASS,status=422
+S28,Reception loads offline cleanly,PASS,fonts=Inter Variable
+S29,LanguageSwitcherBar visible in consultation,PASS,
+S30,VIS_05 fixed: camera bar cleanly above viewport,PASS,camAbove=true
+S31,Mid-session switch to Hindi preserves session,PASS,
+S32,Mid-session switch to Marathi preserves session,PASS,
+S33,Hinglish input accepted cleanly,PASS,
+S34,Marathi-English mixed input rendered,PASS,
+S35,Local Noto Sans Devanagari font applied,PASS,"""Noto Sans Devanagari Variable"", ""Noto Sans Devanagari"", ""In"
+S36,Reduced motion toggle operable,PASS,
+S37,Settings exposes Hindi Kokoro voice hm_omega,PASS,
+S38,Settings exposes Marathi Bol voice mm_vivek,PASS,
+S39,Settings marks Piper voices non-commercial honestly,PASS,
+S40,LOW graphics tier selectable,PASS,
+S41,2D accessible fallback renders cleanly,PASS,
+S42,HIGH graphics tier restored,PASS,
+S43,Body map route renders cleanly,PASS,
+S44,Tablet 768px zero horizontal overflow,PASS,overflow=false
+S45,Mobile 390px zero horizontal overflow,PASS,overflow=false
+S46,API language switch leaves evidence/revision unchanged,PASS,
+S47,Live Hindi Kokoro TTS emits MODEL_DERIVED_DURATION,PASS,dur=3.191s
+S48,Live Marathi Bol TTS emits MODEL_DERIVED_DURATION,PASS,dur=4.065s
+S49,Session deletion succeeds cleanly,PASS,
+S50,Zero external HTTP/HTTPS requests,PASS,0 external
+S51,Zero CSP console errors,PASS,0 csp
+S52,Zero uncaught page errors,PASS,0 pageErrors

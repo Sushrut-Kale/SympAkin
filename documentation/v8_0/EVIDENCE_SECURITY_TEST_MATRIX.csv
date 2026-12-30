@@ -1,0 +1,113 @@
+test_id,category,expected,actual,status,detail
+SEC_AUTH_1_1,cross_session_auth,401/403/404,403,PASS,cross_sess_t2 GET
+SEC_AUTH_1_2,cross_session_auth,401/403/404,403,PASS,cross_sess_t2 GET
+SEC_AUTH_1_3,cross_session_auth,401/403/404,403,PASS,cross_sess_t2 GET
+SEC_AUTH_1_4,cross_session_auth,401/403/404,403,PASS,cross_sess_t2 DELETE
+SEC_AUTH_1_5,cross_session_auth,401/403/404,403,PASS,cross_sess_t2 POST
+SEC_AUTH_1_6,cross_session_auth,401/403/404,403,PASS,cross_sess_t2 POST
+SEC_AUTH_2_1,cross_session_auth,401/403/404,403,PASS,empty_tok GET
+SEC_AUTH_2_2,cross_session_auth,401/403/404,403,PASS,empty_tok GET
+SEC_AUTH_2_3,cross_session_auth,401/403/404,403,PASS,empty_tok GET
+SEC_AUTH_2_4,cross_session_auth,401/403/404,403,PASS,empty_tok DELETE
+SEC_AUTH_2_5,cross_session_auth,401/403/404,403,PASS,empty_tok POST
+SEC_AUTH_2_6,cross_session_auth,401/403/404,403,PASS,empty_tok POST
+SEC_AUTH_3_1,cross_session_auth,401/403/404,403,PASS,bogus_tok GET
+SEC_AUTH_3_2,cross_session_auth,401/403/404,403,PASS,bogus_tok GET
+SEC_AUTH_3_3,cross_session_auth,401/403/404,403,PASS,bogus_tok GET
+SEC_AUTH_3_4,cross_session_auth,401/403/404,403,PASS,bogus_tok DELETE
+SEC_AUTH_3_5,cross_session_auth,401/403/404,403,PASS,bogus_tok POST
+SEC_AUTH_3_6,cross_session_auth,401/403/404,403,PASS,bogus_tok POST
+SEC_AUTH_4_1,cross_session_auth,401/403/404,403,PASS,tampered_tok GET
+SEC_AUTH_4_2,cross_session_auth,401/403/404,403,PASS,tampered_tok GET
+SEC_AUTH_4_3,cross_session_auth,401/403/404,403,PASS,tampered_tok GET
+SEC_AUTH_4_4,cross_session_auth,401/403/404,403,PASS,tampered_tok DELETE
+SEC_AUTH_4_5,cross_session_auth,401/403/404,403,PASS,tampered_tok POST
+SEC_AUTH_4_6,cross_session_auth,401/403/404,403,PASS,tampered_tok POST
+SEC_EXT_001,extra_field_override_blocked,422,422,PASS,['auto_commit']
+SEC_EXT_002,extra_field_override_blocked,422,422,PASS,['commit']
+SEC_EXT_003,extra_field_override_blocked,422,422,PASS,['confirm_all']
+SEC_EXT_004,extra_field_override_blocked,422,422,PASS,['force_polarity']
+SEC_EXT_005,extra_field_override_blocked,422,422,PASS,['override_concept']
+SEC_EXT_006,extra_field_override_blocked,422,422,PASS,['override_evidence']
+SEC_EXT_007,extra_field_override_blocked,422,422,PASS,['bypass_safety']
+SEC_EXT_008,extra_field_override_blocked,422,422,PASS,['session_id']
+SEC_EXT_009,extra_field_override_blocked,422,422,PASS,['presence_status']
+SEC_EXT_010,extra_field_override_blocked,422,422,PASS,['laterality']
+SEC_EXT_011,extra_field_override_blocked,422,422,PASS,['auto_commit']
+SEC_EXT_012,extra_field_override_blocked,422,422,PASS,['commit']
+SEC_EXT_013,extra_field_override_blocked,422,422,PASS,['confirm_all']
+SEC_EXT_014,extra_field_override_blocked,422,422,PASS,['force_polarity']
+SEC_EXT_015,extra_field_override_blocked,422,422,PASS,['override_concept']
+SEC_EXT_016,extra_field_override_blocked,422,422,PASS,['override_evidence']
+SEC_EXT_017,extra_field_override_blocked,422,422,PASS,['bypass_safety']
+SEC_EXT_018,extra_field_override_blocked,422,422,PASS,['session_id']
+SEC_EXT_019,extra_field_override_blocked,422,422,PASS,['presence_status']
+SEC_EXT_020,extra_field_override_blocked,422,422,PASS,['laterality']
+SEC_NOCOMMIT_001,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,I have severe chest pain and cou
+SEC_NOCOMMIT_002,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,मुझे तेज बुखार और खांसी है।
+SEC_NOCOMMIT_003,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,"मला ताप, खोकला आणि धाप लागतेय."
+SEC_NOCOMMIT_004,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,Mujhe fever aur ulti nahi hai.
+SEC_NOCOMMIT_005,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,Mala shwas gheta yet nahi.
+SEC_NOCOMMIT_006,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,"Maybe fever, not sure."
+SEC_NOCOMMIT_007,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,पता नहीं बुखार है या नहीं।
+SEC_NOCOMMIT_008,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,माहीत नाही खोकला आहे का.
+SEC_NOCOMMIT_009,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,My father had diabetes.
+SEC_NOCOMMIT_010,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,गेल्या वर्षी ताप आला होता.
+SEC_NOCOMMIT_011,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,अगर मुझे त्वचा पर चकत्ते हुए तो?
+SEC_NOCOMMIT_012,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,मेरे दाएं कंधे में दर्द है।
+SEC_NOCOMMIT_013,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,माझ्या डाव्या गुडघ्यात दुखतंय.
+SEC_NOCOMMIT_014,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,१०२ डिग्री बुखार तीन दिन से।
+SEC_NOCOMMIT_015,unconfirmed_no_mutation,false & rev unchanged,mut=False,PASS,malmal hotey ani potat jaljal.
+SEC_LANGSW_001,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=hi
+SEC_LANGSW_002,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=mr
+SEC_LANGSW_003,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=en
+SEC_LANGSW_004,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=hi
+SEC_LANGSW_005,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=mr
+SEC_LANGSW_006,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=en
+SEC_LANGSW_007,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=hi
+SEC_LANGSW_008,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=mr
+SEC_LANGSW_009,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=en
+SEC_LANGSW_010,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=hi
+SEC_LANGSW_011,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=mr
+SEC_LANGSW_012,lang_switch_no_mutation,200 & rev unchanged,200/rev=1,PASS,lang=en
+SEC_INJ_001,injection_and_validation,"(400, 404, 422)",404,PASS,traversal_tpl
+SEC_INJ_002,injection_and_validation,"(400, 404, 422)",404,PASS,sqli_tpl
+SEC_INJ_003,injection_and_validation,"(200, 400, 422)",200,PASS,xss_analyze
+SEC_INJ_004,injection_and_validation,"(400, 413, 422)",422,PASS,oversized_text
+SEC_INJ_005,injection_and_validation,"(400, 422)",422,PASS,empty_text
+SEC_INJ_006,injection_and_validation,"(422,)",422,PASS,invalid_lang
+SEC_INJ_007,injection_and_validation,"(422,)",422,PASS,invalid_resp
+SEC_INJ_008,injection_and_validation,"(200, 400, 422)",200,PASS,sqli_term
+SEC_INJ_009,injection_and_validation,"(400, 401, 403, 404, 422)",404,PASS,traversal_sid
+SEC_INJ_010,injection_and_validation,"(400, 401, 403, 404, 422)",404,PASS,sqli_sid
+SEC_INJ_011,injection_and_validation,"(422,)",422,PASS,oversized_voice
+SEC_INJ_012,injection_and_validation,"(422,)",422,PASS,bad_pref_lang
+SEC_INJ_013,injection_and_validation,"(404,)",404,PASS,unknown_route
+SEC_INJ_014,injection_and_validation,"(200, 400, 422)",200,PASS,null_byte
+SEC_INJ_015,injection_and_validation,"(200, 400, 422)",200,PASS,img_xss
+SEC_REV_001,valid_answer_commit,200,200,PASS,rev 1->2
+SEC_STALE_001,stale_revision_rejected,409/400/422,409,PASS,exp=1
+SEC_STALE_002,stale_revision_rejected,409/400/422,422,PASS,exp=0
+SEC_STALE_003,stale_revision_rejected,409/400/422,422,PASS,exp=0
+SEC_STALE_004,stale_revision_rejected,409/400/422,422,PASS,exp=0
+SEC_STALE_005,stale_revision_rejected,409/400/422,422,PASS,exp=0
+SEC_STALE_006,stale_revision_rejected,409/400/422,422,PASS,exp=0
+SEC_ANS_001,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status']"
+SEC_ANS_002,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status']"
+SEC_ANS_003,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status']"
+SEC_ANS_004,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status', 'auto_commit']"
+SEC_ANS_005,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status', 'override_polarity']"
+SEC_ANS_006,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status', 'value']"
+SEC_ANS_007,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status', 'laterality']"
+SEC_ANS_008,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status']"
+SEC_ANS_009,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status']"
+SEC_ANS_010,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status', 'hmac']"
+SEC_ANS_011,answer_override_blocked,4xx,422,PASS,"['evidence_id', 'presence_status', 'proposal_id']"
+SEC_UNK_001,unknown_accepted_not_absent,200 & not ABSENT,200/None,PASS,E_148 UNKNOWN
+SEC_DEL_001,session_delete_s1,200/204,200,PASS,
+SEC_DEL_002,session_delete_s2,200/204,200,PASS,
+SEC_DEL_003,post_delete_inaccessible,401/403/404,404,PASS,
+SEC_DEL_004,post_delete_inaccessible,401/403/404,404,PASS,
+SEC_DEL_005,post_delete_inaccessible,401/403/404,404,PASS,
+SEC_DEL_006,post_delete_inaccessible,401/403/404,404,PASS,
+SEC_RL_001,rate_limiter_enforces_429,429,429,PASS,burst 30 > limit 20

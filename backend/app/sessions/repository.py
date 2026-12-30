@@ -281,6 +281,23 @@ class SessionRepository:
 
         return {"revision": new_rev, "updated_at": now_s, "state": new_state}
 
+    def update_payload_only(self, session_id: str, new_payload: dict[str, Any]) -> None:
+        """Persist non-clinical session metadata (e.g., language preferences) without bumping clinical revision."""
+        now_s = _fmt(_utc_now())
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            conn.execute(
+                "UPDATE assessment_sessions SET payload_json = ?, updated_at = ? WHERE session_id = ?;",
+                (json.dumps(new_payload), now_s, session_id),
+            )
+            conn.execute("COMMIT;")
+        except Exception:
+            conn.execute("ROLLBACK;")
+            raise
+        finally:
+            conn.close()
+
     def delete_session(self, session_id: str, session_token: str) -> None:
         _ = self.get_session(session_id, session_token)
         conn = self._connect()

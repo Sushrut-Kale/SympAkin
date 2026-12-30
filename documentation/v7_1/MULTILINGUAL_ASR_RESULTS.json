@@ -1,0 +1,175 @@
+{
+  "device_mode": "cuda",
+  "datasets": {
+    "fleurs_en_us_forced_en": {
+      "source": "google/fleurs (CC-BY-4.0, authentic human read speech)",
+      "model": "openai/whisper-small (multilingual, Apache-2.0)",
+      "n_samples": 10,
+      "mean_wer_raw": 0.0928,
+      "mean_cer_raw": 0.0287,
+      "mean_wer_norm": 0.0361,
+      "mean_cer_norm": 0.0127,
+      "p50_latency_ms": 511.93,
+      "p95_latency_ms": 1856.07,
+      "mean_rtf": 0.0776,
+      "samples": [
+        {
+          "file": "15158676295442294624.wav",
+          "ref": "The main local beer is 'Number One', it is not a complex beer, but pleasant and refreshing. The other local beer is called \"Manta\".",
+          "hyp": "The main local beer is number one. It is not a complex beer but pleasant and refreshing. The other local beer is called Manta.",
+          "wer_norm": 0.0,
+          "cer_norm": 0.0,
+          "latency_ms": 2798.1
+        },
+        {
+          "file": "12952903060751652532.wav",
+          "ref": "The main local beer is 'Number One', it is not a complex beer, but pleasant and refreshing. The other local beer is called \"Manta\".",
+          "hyp": "The main local beer is number one. It is not a complex beer but pleasant and refreshing. The other local beer is called Manta.",
+          "wer_norm": 0.0,
+          "cer_norm": 0.0,
+          "latency_ms": 704.71
+        },
+        {
+          "file": "16131823300806444840.wav",
+          "ref": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "hyp": "The insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "wer_norm": 0.037,
+          "cer_norm": 0.0268,
+          "latency_ms": 654.55
+        },
+        {
+          "file": "2606692427476446963.wav",
+          "ref": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "hyp": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "wer_norm": 0.0,
+          "cer_norm": 0.0,
+          "latency_ms": 586.36
+        },
+        {
+          "file": "2812938565630042744.wav",
+          "ref": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "hyp": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "wer_norm": 0.0,
+          "cer_norm": 0.0,
+          "latency_ms": 534.32
+        }
+      ]
+    },
+    "fleurs_hi_in_forced_hi": {
+      "source": "google/fleurs (CC-BY-4.0, authentic human read speech)",
+      "model": "openai/whisper-small (multilingual, Apache-2.0)",
+      "n_samples": 10,
+      "mean_wer_raw": 0.6295,
+      "mean_cer_raw": 0.2891,
+      "mean_wer_norm": 0.6,
+      "mean_cer_norm": 0.281,
+      "p50_latency_ms": 2266.9,
+      "p95_latency_ms": 2859.29,
+      "mean_rtf": 0.2385,
+      "samples": [
+        {
+          "file": "14584887621258891555.wav",
+          "ref": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hyp": "इतालवी बासा में उच्चारन करना तुलनात्मक रुब से असान है किंकों कि जाज़ा तर शब्तों का उच्चारन वैसे ही किया जाता है जैसे उने लिखा",
+          "wer_norm": 0.52,
+          "cer_norm": 0.2074,
+          "latency_ms": 2078.96
+        },
+        {
+          "file": "10691214664103820058.wav",
+          "ref": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hyp": "इताल बिवाशान उचरन करना तुल्नात्मक रुप सी आसान है किवके जयादाता शब्दों को उचरन वैसे ही किया जाथे हो ने लिखा जाता है",
+          "wer_norm": 0.6,
+          "cer_norm": 0.3037,
+          "latency_ms": 2866.67
+        },
+        {
+          "file": "2790069619537345490.wav",
+          "ref": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hyp": "अगर बाज़ा न वो ज़ाँप नाख्मग वुप्षे अजा तो जगे ता सब बगजा न वेसे न ती अगर ज़े ज़े ज़े ज़े न वरीख अगर ग़ा �",
+          "wer_norm": 1.08,
+          "cer_norm": 0.7333,
+          "latency_ms": 2850.26
+        },
+        {
+          "file": "5958463932227431376.wav",
+          "ref": "इसे मंगलवार को काटना तय किया गया था, लेकिन एक आपातकालीन अदालत के फ़ैसले के बाद इसे बचा लिया गया था.",
+          "hyp": "इसे मंगल्वार को काटना तैक या गया ता लेकिन एक आप्ता कालीन अदालत के फैसले के बाद इसे बचालिया गया ता",
+          "wer_norm": 0.4762,
+          "cer_norm": 0.1134,
+          "latency_ms": 2517.58
+        },
+        {
+          "file": "1826521854378082525.wav",
+          "ref": "इसे मंगलवार को काटना तय किया गया था, लेकिन एक आपातकालीन अदालत के फ़ैसले के बाद इसे बचा लिया गया था.",
+          "hyp": "इसे मंगल्वार को काटना तए किया गया लेकिन अपात कालीन अदालत के फैसले के बाद इसे बचालिया गया गया",
+          "wer_norm": 0.4286,
+          "cer_norm": 0.1443,
+          "latency_ms": 2642.51
+        }
+      ]
+    },
+    "fleurs_mr_in_forced_mr": {
+      "source": "google/fleurs (CC-BY-4.0, authentic human read speech)",
+      "model": "openai/whisper-small (multilingual, Apache-2.0)",
+      "n_samples": 10,
+      "mean_wer_raw": 1.0817,
+      "mean_cer_raw": 0.6312,
+      "mean_wer_norm": 1.0904,
+      "mean_cer_norm": 0.6247,
+      "p50_latency_ms": 2891.66,
+      "p95_latency_ms": 3212.65,
+      "mean_rtf": 0.1983,
+      "samples": [
+        {
+          "file": "6240777679217321109.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+          "hyp": "Satellite phone hi samane tha mobile phone chi badalne jee jaga naste. Karan phone call karne sathi, apan satellite darshanayas sathi, spasht line sah gharabahe rasne avashaka hai.",
+          "wer_norm": 1.2174,
+          "cer_norm": 1.0336,
+          "latency_ms": 1181.38
+        },
+        {
+          "file": "4505159429098835480.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+          "hyp": "अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़ा बाहिर असने आवश्चक आहे अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़",
+          "wer_norm": 1.0,
+          "cer_norm": 0.6846,
+          "latency_ms": 3330.24
+        },
+        {
+          "file": "8029541134099426304.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+          "hyp": "Satellite Phone is a money-time mobile phone chee badalne chee jaganaste. Karan phone call karnaise day of one satellite darshe na sati is first-line sa gara wire asne aascha kaya.",
+          "wer_norm": 1.3913,
+          "cer_norm": 1.047,
+          "latency_ms": 1442.81
+        },
+        {
+          "file": "15202642097924799046.wav",
+          "ref": "AI मधील संशोधनात, ज्यासाठी बुद्धीचा वापर करावा लागतो अशी क्रिया स्वयंचलित करणारी यंत्रे तयार करणे अंतर्भूत आहे.",
+          "hyp": "ये आई मदिल सशो दनता जा साटी बुद्दिज़ वाप्वर करावा लक्तो शिक्रिया सोझें चलित करना रियंप्र तयार करने अंतर भूता है",
+          "wer_norm": 1.1176,
+          "cer_norm": 0.3853,
+          "latency_ms": 2996.64
+        },
+        {
+          "file": "5606187684528431267.wav",
+          "ref": "AI मधील संशोधनात, ज्यासाठी बुद्धीचा वापर करावा लागतो अशी क्रिया स्वयंचलित करणारी यंत्रे तयार करणे अंतर्भूत आहे.",
+          "hyp": "आई मदिल संशो दनात जा साथी बुद्दीचा वापर करावा लक्तो अशिक्रिया सुएम चलित करनारी यंतरे तयार करने अंतर भूता है",
+          "wer_norm": 1.0,
+          "cer_norm": 0.2385,
+          "latency_ms": 2746.86
+        }
+      ]
+    },
+    "fleurs_en_us_whisper_small_en": {
+      "source": "google/fleurs (CC-BY-4.0)",
+      "model": "openai/whisper-small.en (Apache-2.0)",
+      "n_samples": 10,
+      "mean_wer_norm": 0.0514,
+      "mean_cer_norm": 0.0184,
+      "p50_latency_ms": 752.76
+    }
+  }
+}

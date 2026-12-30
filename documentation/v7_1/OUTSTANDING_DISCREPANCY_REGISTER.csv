@@ -1,0 +1,14 @@
+id,topic,status,evidence
+V71_DISC_01,V7.0-B latency 11.96-16.33s,MITIGATED,Profiled Kokoro CPU thread contention (6->8 threads: -32% to -33%) + sentence-level streaming chunk-0 TTFA.
+V71_DISC_02,V7.0-B concurrent TTS 9.45-14.03s,MITIGATED,Benchmarked chunk-0 streaming vs monolithic synthesis; thread contention reduced.
+V71_DISC_03,DP aligner median 120 ms / p95 436 ms,DOCUMENTED_OPEN,Model-derived durations prioritized for EN/HI/MR; Piper stays labeled ALIGNED_APPROXIMATE.
+V71_DISC_04,MEASURED_EXACT terminology,REMEDIATED,Added honest MODEL_DERIVED_DURATION label and independent_acoustic_validation=false (preserving legacy V7.0-B tests).
+V71_DISC_05,V7.0-B LOW mid-swap 0 tris,RESOLVED,Re-benchmarked waiting for 3 consecutive nonzero frames: LOW=40446 tris.
+V71_DISC_06,Intel iGPU vs RTX 5050,RESOLVED_ON_AC,"Earlier battery (54%) session powered down RTX 5050 (PnP Status=Unknown, torch.cuda=False); final benchmark ran natively on ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA) (HIGH=47.3 FPS / 130490 tris, BAL=54.3 FPS / 101442 tris, LOW=53 FPS / 40446 tris)."
+V71_DISC_07,Piper non-commercial licenses,MITIGATED,"Default voices across EN/HI/MR are all Apache-2.0 (Kokoro EN, Kokoro HI, Bol Marathi ONNX)."
+V71_DISC_08,Python-only offline socket audit,DOCUMENTED_LIMITATION,Native DLL raw sockets (espeak-ng/ONNX) remain outside Python socket hooks.
+V71_DISC_09,VIS_05 camera toolbar overlap,RESOLVED,Moved desktop camera toolbar cleanly above the 3D consultation viewport (verified in Playwright S30).
+V71_DISC_10,Authentic medical patient speech,OPEN_EXTERNAL,0 authentic patient medical speech recordings for EN/HI/MR; FLEURS general read speech evaluated separately.
+V71_DISC_11,Independent human visual/linguistic QA,OPEN_EXTERNAL,Zero human panel sign-off claimed; automated + agent inspection only.
+V71_DISC_12,Post-TTS-edit regression suites,RESOLVED,"Full regression suites re-executed after final V7.1 edits: main=143/143, nlp_cuda=7/7, voice=14/14."
+V71_DISC_13,Inherently negated airway emergencies,RESOLVED_CRITICAL_FIX,Fixed suppressor bug where 'सांस नहीं ले पा रहा' / 'श्वास घेता येत नाही' could be negated into ABSENT.

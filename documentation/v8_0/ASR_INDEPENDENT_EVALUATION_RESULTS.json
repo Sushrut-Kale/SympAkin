@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.0.0-v8.0",
+  "evaluation_isolation": {
+    "fleurs_exposed_v7_1": "rows[0:10]",
+    "fleurs_dev_validation": "rows[10:40]",
+    "fleurs_locked_independent": "rows[40:240] (hi_in: 199 available)",
+    "kathbath_hi_cross_corpus": "even stride 100 of 1929 (CC0-1.0)"
+  },
+  "authentic_medical_patient_speech_recordings": {
+    "en": 0,
+    "hi": 0,
+    "mr": 0,
+    "code_mixed": 0
+  },
+  "qualification_by_language": {
+    "en": {
+      "model": "openai/whisper-large-v3-turbo",
+      "license": "MIT",
+      "dataset": "google/fleurs en_us dev[40:240]",
+      "n_clips": 200,
+      "wer_norm": 0.0504,
+      "cer_norm": 0.022,
+      "p50_latency_ms": 384.1,
+      "target_max_wer": 0.1,
+      "qualified": true,
+      "default_mode": "QUALIFIED_RESEARCH",
+      "notes": "Beats <=10% EN target on 200 fresh authentic clips (5.04% WER, 2.20% CER). Not clinically validated."
+    },
+    "hi": {
+      "model": "openai/whisper-large-v3-turbo",
+      "license": "MIT",
+      "dataset": "google/fleurs hi_in dev[40:239] + Kathbath CC0-1.0 (100)",
+      "n_clips": 199,
+      "wer_norm": 0.3108,
+      "kathbath_wer_norm": 0.3317,
+      "cer_norm": 0.1349,
+      "p50_latency_ms": 1084.5,
+      "target_max_wer": 0.2,
+      "qualified": false,
+      "default_mode": "RESTRICTED_EXPERIMENTAL_TYPED_FALLBACK",
+      "notes": "Nearly halved V7.1 whisper-small (60.0% -> 31.08% FLEURS, 33.17% Kathbath CC0), but exceeds <=20% qualification target. Draft-only transcript review + typed fallback enforced."
+    },
+    "mr": {
+      "model": "steja/whisper-small-marathi",
+      "license": "Apache-2.0",
+      "dataset": "google/fleurs mr_in dev[40:240]",
+      "n_clips": 200,
+      "wer_norm": 0.5186,
+      "wer_norm_raw_with_prefix": 0.5517,
+      "turbo_reference_wer_norm": 0.8192,
+      "turbo_reference_cer_norm": 0.2528,
+      "cer_norm": 0.1699,
+      "p50_latency_ms": 2276.1,
+      "target_max_wer": 0.2,
+      "qualified": false,
+      "default_mode": "RESTRICTED_EXPERIMENTAL_TYPED_FALLBACK",
+      "notes": "Cut V7.1 whisper-small (109.04% -> 51.86% stripped / 55.17% raw; special <|mr|> prefix stripped before scoring), while whisper-large-v3-turbo reached 25.28% CER. Exceeds <=20% target -> draft-only experimental mode with typed fallback enforced. Note durgesh10/whisper-medium-marathi collapsed ('!' loop, WER=1.0) and was rejected."
+    }
+  },
+  "locked_results": {
+    "en_us_locked_200_turbo": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "en",
+      "n_clips": 200,
+      "device": "cuda",
+      "load_sec": 3.25,
+      "peak_vram_mb": 1598.4,
+      "wer_raw": 0.1083,
+      "wer_norm": 0.0504,
+      "cer_norm": 0.022,
+      "substitutions": 145,
+      "deletions": 31,
+      "insertions": 23,
+      "ref_words": 3945,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 384.1,
+      "p95_latency_ms": 553.7,
+      "mean_rtf": 0.0468,
+      "samples": [
+        {
+          "file": "9230849245336389657.wav",
+          "ref": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "hyp": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "wer_norm": 0.0,
+          "latency_ms": 328.4
+        },
+        {
+          "file": "10010138729160973689.wav",
+          "ref": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "hyp": "When you call someone who is thousands of miles away, you are using a satellite.",
+          "wer_norm": 0.0,
+          "latency_ms": 344.6
+        },
+        {
+          "file": "16257945526208770570.wav",
+          "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+          "hyp": "Most districts are served by small Japanese coaster buses which are comfortable and sturdy.",
+          "wer_norm": 0.0,
+          "latency_ms": 318.0
+        },
+        {
+          "file": "8703130803826575936.wav",
+          "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+          "hyp": "Most districts are smoked by small Japanese coaster buses which are comfortable and sturdy.",
+          "wer_norm": 0.0714,
+          "latency_ms": 315.2
+        },
+        {
+          "file": "14227270688333398054.wav",
+          "ref": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+          "hyp": "Most districts are served by small Japanese coaster buses, which are comfortable and sturdy.",
+          "wer_norm": 0.0,
+          "latency_ms": 332.6
+        }
+      ]
+    },
+    "hi_in_locked_199_turbo": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "hi",
+      "n_clips": 199,
+      "device": "cuda",
+      "load_sec": 2.66,
+      "peak_vram_mb": 1598.4,
+      "wer_raw": 0.3951,
+      "wer_norm": 0.3108,
+      "cer_norm": 0.1349,
+      "substitutions": 1159,
+      "deletions": 114,
+      "insertions": 137,
+      "ref_words": 4537,
+      "latin_script_outputs": 4,
+      "p50_latency_ms": 1084.5,
+      "p95_latency_ms": 1965.0,
+      "mean_rtf": 0.113,
+      "samples": [
+        {
+          "file": "13627157508190734060.wav",
+          "ref": "सफ़ारी शायद अफ्रीका में सबसे बड़े पर्यटन केंद्र हैं और ये कई आगंतुकों को आकर्षित करते है.",
+          "hyp": "सफारी शायद अफ्रीका में सबसे बड़े परेटन केंद्र हैं और यह कई आंगतुकों को आकशित करते हैं",
+          "wer_norm": 0.2941,
+          "latency_ms": 725.7
+        },
+        {
+          "file": "5027019452924149700.wav",
+          "ref": "तिब्बती बौद्ध धर्म बुद्ध की शिक्षाओं पर आधारित है, लेकिन प्रेम के महायान मार्ग और भारतीय योग से बहुत सारी तकनीकों द्वारा इसे बढ़ाया गया.",
+          "hyp": "तिब्रती बाउद धर्म भुद्ध की शिक्षाओं पर आधारित है लेगिन प्रेम की महायान मार्ग और भारतिय योग से बहुत सारी तक्निकु द्वारा इसे बढ़ाया गया है।",
+          "wer_norm": 0.32,
+          "latency_ms": 1092.4
+        },
+        {
+          "file": "17631628548706552877.wav",
+          "ref": "तिब्बती बौद्ध धर्म बुद्ध की शिक्षाओं पर आधारित है, लेकिन प्रेम के महायान मार्ग और भारतीय योग से बहुत सारी तकनीकों द्वारा इसे बढ़ाया गया.",
+          "hyp": "तिब्बती बहुत दर्म बुद्ध की सिक्साओं पर आधारित है लेकिन प्रेम के महायान मार्ग और भारतिय योग से बहुत सारी तक्निकों द्वारा इसे बढ़ाया गया।",
+          "wer_norm": 0.2,
+          "latency_ms": 1040.1
+        },
+        {
+          "file": "8436775100040002569.wav",
+          "ref": "तिब्बती बौद्ध धर्म बुद्ध की शिक्षाओं पर आधारित है, लेकिन प्रेम के महायान मार्ग और भारतीय योग से बहुत सारी तकनीकों द्वारा इसे बढ़ाया गया.",
+          "hyp": "तिबती बोध धर्म बुद्ध की शिक्षाओं पर आधारित है लेकिन प्रेम के महायान, मार्ग और भारतिय योग से बहुत सारी तकनीकों दुआरा इसे बढ़ाया गया।",
+          "wer_norm": 0.16,
+          "latency_ms": 1068.9
+        },
+        {
+          "file": "5925791718184013355.wav",
+          "ref": "इससे पहले कि कोई संगठन नवोन्मेषी हो सके, लीडरशिप को नवोन्मेष की संस्कृति बनाने के साथ ही साझा ज्ञान और संगठनात्मक शिक्षण भी तैयार करना होगा.",
+          "hyp": "इससे पहले कि कोई संगटन नवोनमेशी हो सके, लीडर्शिप को नवोनमेश की संस्कृती बनाने के साथ ही साजा ग्यान और संगटात्मक शिक्षन भी तयार करना होगा।",
+          "wer_norm": 0.3846,
+          "latency_ms": 1062.6
+        }
+      ]
+    },
+    "hi_kathbath_locked_100_turbo": {
+      "available": true,
+      "dataset": "Trelis/vistaar-hi-kathbath-test",
+      "license": "cc0-1.0",
+      "partition": "LOCKED_CROSS_CORPUS_EVEN_STRIDE_100_OF_1929",
+      "model": "openai/whisper-large-v3-turbo",
+      "language": "hi",
+      "n_clips": 100,
+      "device": "cuda",
+      "load_sec": 3.85,
+      "peak_vram_mb": 1598.2,
+      "wer_raw": 0.3634,
+      "wer_norm": 0.3317,
+      "wer_norm_boot95_ci": [
+        0.2967,
+        0.3695
+      ],
+      "cer_norm": 0.1096,
+      "substitutions": 331,
+      "deletions": 26,
+      "insertions": 40,
+      "ref_words": 1197,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 793.5,
+      "p95_latency_ms": 1078.6,
+      "mean_rtf": 0.1511,
+      "samples": [
+        {
+          "row_idx": 0,
+          "ref": "सुधीर मिश्रा की ये फिल्म लेखक शरत चंद्र चट्टोपाध्याय के उपन्यास देवदास पर आधारित होगी",
+          "hyp": "सुधीर मिश्रा की ये फिर्म लेखेक शरत चेंद्र चटोपाध्या के पर्न्यास देवदास पराधरित होगे",
+          "wer_norm": 0.5333,
+          "latency_ms": 1693.5
+        },
+        {
+          "row_idx": 19,
+          "ref": "चोर स्टेज से ले उड़ा नोटों से भरा हुआ बैग",
+          "hyp": "चोर स्टेज से ले उडानोटों से भरा हुआ बैग।",
+          "wer_norm": 0.2,
+          "latency_ms": 588.7
+        },
+        {
+          "row_idx": 38,
+          "ref": "फिल्टर के गंदे होने पर इंजन को पर्याप्त हवा नहीं मिलती है",
+          "hyp": "फिल्टर के गंदे होने पर इंजन को परियाप्थ हवा नहीं मिलती है।",
+          "wer_norm": 0.0833,
+          "latency_ms": 765.1
+        },
+        {
+          "row_idx": 57,
+          "ref": "मुर्गियों के बीच ओर्लोव झपट्टा आम तौर पर बहुत छोटे हैं",
+          "hyp": "मुर्गियों के बीच और लोग जपट्टा आम तोर पर बहुत छोटे हैं",
+          "wer_norm": 0.3636,
+          "latency_ms": 814.2
+        },
+        {
+          "row_idx": 76,
+          "ref": "मिथुन राशि के लोग आलस्य का परित्याग करें और अपने कर्म पथ पे चलें",
+          "hyp": "मेथुन राशी के लोग आलस्य का परिताग्य करे और अपने कर्मपत्य पेचले",
+          "wer_norm": 0.5714,
+          "latency_ms": 837.8
+        }
+      ]
+    },
+    "mr_in_locked_200_turbo": {
+      "available": true,
+      "model": "openai/whisper-large-v3-turbo",
+      "model_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "language": "mr",
+      "n_clips": 200,
+      "device": "cuda",
+      "load_sec": 3.72,
+      "peak_vram_mb": 1598.4,
+      "wer_raw": 0.8699,
+      "wer_norm": 0.8192,
+      "cer_norm": 0.2528,
+      "substitutions": 2329,
+      "deletions": 81,
+      "insertions": 468,
+      "ref_words": 3513,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 983.2,
+      "p95_latency_ms": 1948.8,
+      "mean_rtf": 0.0887,
+      "samples": [
+        {
+          "file": "18117920517017905257.wav",
+          "ref": "उदाहरणार्थ, â€इलर्निंगâ€� आणि â€समाजीकरणâ€� ला इंटरनेट वापरासाठी  (जेम्स एट अल., 1995) महत्त्वपूर्ण प्रेरणा म्हणून सूचित केले आहे.",
+          "hyp": "उदार्नार्थ इलर्निंग आणी समाजी करण ला इंटर्नेट वापरा साथी जेम्स एटल 1995 महत्वपोर्ण प्रेर्णा म्हणों सुचित केले आहे",
+          "wer_norm": 0.8235,
+          "latency_ms": 1503.7
+        },
+        {
+          "file": "3120589126500496995.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "मैला निह समझाला हवे के जाला ते छळ समाता ते सांस्कुरतिक्स पर कमल या सुचकते अनि पाठला करने हाथ पकड़े त्या दिया काही सा अ सामान्य गोश्टी नाईत।",
+          "wer_norm": 0.92,
+          "latency_ms": 1640.4
+        },
+        {
+          "file": "18010176744638784628.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "प्रवावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावावाव",
+          "wer_norm": 1.0,
+          "latency_ms": 2179.4
+        },
+        {
+          "file": "13319414134306056285.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp": "महिला निहा समझाला हुए कि जाला ते छळ समालता ते सांस्कृती फरकामला सुशकते औनी पाठला करने हात पकरने त्या दिया काई असामान्य गोष्टी नाएत।",
+          "wer_norm": 0.76,
+          "latency_ms": 1658.3
+        },
+        {
+          "file": "17481516805771772954.wav",
+          "ref": "विज्ञानाचा मुख्य उद्देश हा जग वैज्ञानिक पद्धतीद्वारे कार्य कसे करते हे शोधणे आहे. ही पद्धत वास्तविक बहुतांश वैज्ञानिक संशोधनांना मार्गदर्शन करते.",
+          "hyp": "विद्न्यानाचा मुख्य उद्धेश हाद जग वैद्न्यानिक पद्धती द्वारेकारेकसे करते ही शोध्ने आही ही पद्धत वास्तवीक बउताश वैद्न्यानिक संश्यादानाना मारत दर्शन करते है",
+          "wer_norm": 0.8095,
+          "latency_ms": 2096.7
+        }
+      ]
+    },
+    "mr_in_locked_200_steja_stripped": {
+      "available": true,
+      "dataset": "google/fleurs mr_in dev[40:240]",
+      "license": "cc-by-4.0",
+      "model": "steja/whisper-small-marathi",
+      "language": "mr",
+      "n_clips": 200,
+      "device": "cuda",
+      "load_sec": 1.24,
+      "peak_vram_mb": 514.9,
+      "special_tag_prefix_clips": 200,
+      "wer_norm_raw_with_prefix": 0.5517,
+      "wer_norm_stripped": 0.5186,
+      "wer_norm_stripped_boot95_ci": [
+        0.4924,
+        0.5447
+      ],
+      "cer_norm_stripped": 0.1699,
+      "substitutions_stripped": 1474,
+      "deletions_stripped": 252,
+      "insertions_stripped": 96,
+      "ref_words": 3513,
+      "latin_script_outputs": 0,
+      "p50_latency_ms": 2276.1,
+      "p95_latency_ms": 3278.3,
+      "mean_rtf": 0.192,
+      "samples": [
+        {
+          "file": "18117920517017905257.wav",
+          "ref": "उदाहरणार्थ, â€इलर्निंगâ€� आणि â€समाजीकरणâ€� ला इंटरनेट वापरासाठी  (जेम्स एट अल., 1995) महत्त्वपूर्ण प्रेरणा म्हणून सूचित केले आहे.",
+          "hyp_raw": "<|mr|><|transcribe|><|notimestamps|>उदाहरणार्थ इलर्नेग आणि समाजीकरण ला इंटरनेट वापरासाठी जेम्स एट एल नैंटिनटनिफाय महत्त्व पोर्ण प्रेरणा म्हणून सुचेत केले आहे.",
+          "hyp_stripped": "उदाहरणार्थ इलर्नेग आणि समाजीकरण ला इंटरनेट वापरासाठी जेम्स एट एल नैंटिनटनिफाय महत्त्व पोर्ण प्रेरणा म्हणून सुचेत केले आहे.",
+          "wer_norm_stripped": 0.4118,
+          "latency_ms": 2404.2
+        },
+        {
+          "file": "3120589126500496995.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp_raw": "<|mr|><|transcribe|><|notimestamps|>महिलांनी हे सामजा लावे कीत ज्ञाला ते छळ सामातात, ते सांस्कृतिक स्फर्कमण यासोजकते, आणि पाठलांकरणे हात पकडे, त्यांधीया काहीसा असामान्या गष्टी नाहीत.",
+          "hyp_stripped": "महिलांनी हे सामजा लावे कीत ज्ञाला ते छळ सामातात, ते सांस्कृतिक स्फर्कमण यासोजकते, आणि पाठलांकरणे हात पकडे, त्यांधीया काहीसा असामान्या गष्टी नाहीत.",
+          "wer_norm_stripped": 0.68,
+          "latency_ms": 2547.3
+        },
+        {
+          "file": "18010176744638784628.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp_raw": "<|mr|><|transcribe|><|notimestamps|>मेला नाये समजायला हवे की, जरात एक छळ समजतात त्या सांस्कृतिक फरकामुण्या सु शक्ते आणि पाठलाकरणे हात फकरणेई तेधिकाया गोविवोष्ट या सामरणे वोष्टी नाये.",
+          "hyp_stripped": "मेला नाये समजायला हवे की, जरात एक छळ समजतात त्या सांस्कृतिक फरकामुण्या सु शक्ते आणि पाठलाकरणे हात फकरणेई तेधिकाया गोविवोष्ट या सामरणे वोष्टी नाये.",
+          "wer_norm_stripped": 0.72,
+          "latency_ms": 2752.1
+        },
+        {
+          "file": "13319414134306056285.wav",
+          "ref": "महिलांनी हे समजायला हवे की ज्याला ते छळ समजतात ते सांकृतिक फरकामुळे असू शकते आणि पाठलाग करणे, हात पकडणे इत्यादी  या काही असामान्य गोष्टी नाहीत.",
+          "hyp_raw": "<|mr|><|transcribe|><|notimestamps|>महिलांनी ह्या समजाल आवे की ज्याला ते छळ समजता ते सांस्कृती फरकामुळ असू शकते आणि पाठलाक करणे, हात पकरणे इत्यादी या काही असामान्या गष्टी नायेत.",
+          "hyp_stripped": "महिलांनी ह्या समजाल आवे की ज्याला ते छळ समजता ते सांस्कृती फरकामुळ असू शकते आणि पाठलाक करणे, हात पकरणे इत्यादी या काही असामान्या गष्टी नायेत.",
+          "wer_norm_stripped": 0.44,
+          "latency_ms": 2463.2
+        },
+        {
+          "file": "17481516805771772954.wav",
+          "ref": "विज्ञानाचा मुख्य उद्देश हा जग वैज्ञानिक पद्धतीद्वारे कार्य कसे करते हे शोधणे आहे. ही पद्धत वास्तविक बहुतांश वैज्ञानिक संशोधनांना मार्गदर्शन करते.",
+          "hyp_raw": "<|mr|><|transcribe|><|notimestamps|>विज्ञानाजा मुख्य उद्देश हा जग वैज्ञानिक पद्धतीद्वार एकारेकसे करते हे शोधने आहे. ही पद्धत वास्तविक बवतावश वैज्ञानिक संशातानांना मारात दर्शन करते.",
+          "hyp_stripped": "विज्ञानाजा मुख्य उद्देश हा जग वैज्ञानिक पद्धतीद्वार एकारेकसे करते हे शोधने आहे. ही पद्धत वास्तविक बवतावश वैज्ञानिक संशातानांना मारात दर्शन करते.",
+          "wer_norm_stripped": 0.4286,
+          "latency_ms": 2728.5
+        }
+      ]
+    }
+  },
+  "rejected_or_specialized_candidates": {
+    "Oriserve/Whisper-Hindi2Hinglish-Apex": {
+      "license": "Apache-2.0",
+      "output_script": "Romanized Hinglish (latin=30/30)",
+      "dev_deva_wer_norm": 1.0131,
+      "p50_latency_ms": 657.3,
+      "status": "SPECIALIZED_ROMANIZED_HINGLISH_CANDIDATE"
+    },
+    "Oriserve/Whisper-Hindi2Hinglish-Swift": {
+      "license": "Apache-2.0",
+      "output_script": "Romanized Hinglish (latin=30/30)",
+      "dev_deva_wer_norm": 1.0262,
+      "p50_latency_ms": 512.6,
+      "status": "SPECIALIZED_ROMANIZED_HINGLISH_LIGHTWEIGHT"
+    },
+    "durgesh10/whisper-medium-marathi": {
+      "license": "Apache-2.0",
+      "dev_wer_norm": 1.0,
+      "dev_cer_norm": 1.0,
+      "status": "REJECTED_COLLAPSED_OUTPUT"
+    }
+  }
+}

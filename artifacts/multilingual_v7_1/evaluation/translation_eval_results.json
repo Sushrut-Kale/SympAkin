@@ -1,0 +1,197 @@
+{
+  "benchmarks": {
+    "opus_mt_fp32": {
+      "backend": "opus_mt",
+      "quantize_int8_cpu": false,
+      "pairs": {
+        "en->hin": {
+          "n": 8,
+          "mean_latency_ms": 301.7,
+          "p50_latency_ms": 238.7,
+          "numeric_preservation_rate": 1.0,
+          "negation_preservation_rate": 1.0,
+          "samples": [
+            {
+              "src": "Do you have a fever of 102 °F for 3 days?",
+              "hyp": "क्या आपको 3 दिन तक 102 डिग्री ° का बुखार है?",
+              "ms": 929.68,
+              "num_ok": true,
+              "neg_ok": true
+            },
+            {
+              "src": "I do not have a cough, but I have chest pain.",
+              "hyp": "मेरे पास माइग्रेन नहीं है, लेकिन मेरे सीने में दर्द है.",
+              "ms": 244.53,
+              "num_ok": true,
+              "neg_ok": true
+            },
+            {
+              "src": "Are you experiencing shortness of breath when lying down?",
+              "hyp": "क्या आप नीचे लेट जाते वक्‍त साँस की कमी महसूस कर रहे हैं?",
+              "ms": 276.99,
+              "num_ok": true,
+              "neg_ok": true
+            },
+            {
+              "src": "My father had diabetes last year.",
+              "hyp": "पिछले साल मेरे पिता डायबिटीज़ से पीड़ित थे ।",
+              "ms": 159.59,
+              "num_ok": true,
+              "neg_ok": true
+            }
+          ]
+        },
+        "en->mar": {
+          "n": 8,
+          "mean_latency_ms": 139.3,
+          "p50_latency_ms": 132.7,
+          "numeric_preservation_rate": 0.75,
+          "negation_preservation_rate": 0.875,
+          "samples": [
+            {
+              "src": "Do you have a fever of 102 °F for 3 days?",
+              "hyp": "▪ ताप कमी झाल्यावर ताप कमी होतो का?",
+              "ms": 164.55,
+              "num_ok": false,
+              "neg_ok": true
+            },
+            {
+              "src": "I do not have a cough, but I have chest pain.",
+              "hyp": "पण, मला हे माहीत नव्हतं की मी खूप निराश आहे.",
+              "ms": 206.38,
+              "num_ok": true,
+              "neg_ok": false
+            },
+            {
+              "src": "Are you experiencing shortness of breath when lying down?",
+              "hyp": "तुम्ही सांत्वन कसे मिळवू शकता?",
+              "ms": 112.48,
+              "num_ok": true,
+              "neg_ok": true
+            },
+            {
+              "src": "My father had diabetes last year.",
+              "hyp": "माझे वडील आजारी पडले.",
+              "ms": 99.13,
+              "num_ok": true,
+              "neg_ok": true
+            }
+          ]
+        }
+      },
+      "indic_to_en_probe": {
+        "hi->en": {
+          "hyp": "I don't have a fever but a cough.",
+          "ms": 151.62
+        },
+        "mr->en": {
+          "hyp": "I don't want to eat a cold.",
+          "ms": 177.77
+        }
+      }
+    },
+    "opus_mt_int8": {
+      "backend": "opus_mt",
+      "quantize_int8_cpu": true,
+      "pairs": {
+        "en->hin": {
+          "n": 8,
+          "mean_latency_ms": 136.8,
+          "p50_latency_ms": 141.1,
+          "numeric_preservation_rate": 1.0,
+          "negation_preservation_rate": 1.0,
+          "samples": [
+            {
+              "src": "Do you have a fever of 102 °F for 3 days?",
+              "hyp": "क्या आपको 3 दिन तक 102 डिग्री ° का बुखार है?",
+              "ms": 197.53,
+              "num_ok": true,
+              "neg_ok": true
+            },
+            {
+              "src": "I do not have a cough, but I have chest pain.",
+              "hyp": "मेरे पास माइग्रेन नहीं है, लेकिन मेरे सीने में दर्द है.",
+              "ms": 148.9,
+              "num_ok": true,
+              "neg_ok": true
+            },
+            {
+              "src": "Are you experiencing shortness of breath when lying down?",
+              "hyp": "क्या आप नीचे लेट जाते वक्‍त साँस की कमी महसूस कर रहे हैं?",
+              "ms": 150.11,
+              "num_ok": true,
+              "neg_ok": true
+            },
+            {
+              "src": "My father had diabetes last year.",
+              "hyp": "पिछले साल मेरे पिता डायबिटीज़ से पीड़ित थे ।",
+              "ms": 92.64,
+              "num_ok": true,
+              "neg_ok": true
+            }
+          ]
+        },
+        "en->mar": {
+          "n": 8,
+          "mean_latency_ms": 122.2,
+          "p50_latency_ms": 114.7,
+          "numeric_preservation_rate": 0.75,
+          "negation_preservation_rate": 0.875,
+          "samples": [
+            {
+              "src": "Do you have a fever of 102 °F for 3 days?",
+              "hyp": "▪ ताप कमी झाल्यावर ताप कमी होतो का?",
+              "ms": 93.95,
+              "num_ok": false,
+              "neg_ok": true
+            },
+            {
+              "src": "I do not have a cough, but I have chest pain.",
+              "hyp": "पण, मला हे माहीत नव्हतं की मी खूप निराश आहे.",
+              "ms": 149.86,
+              "num_ok": true,
+              "neg_ok": false
+            },
+            {
+              "src": "Are you experiencing shortness of breath when lying down?",
+              "hyp": "तुम्ही सांत्वन कसे मिळवू शकता?",
+              "ms": 109.44,
+              "num_ok": true,
+              "neg_ok": true
+            },
+            {
+              "src": "My father had diabetes last year.",
+              "hyp": "माझे वडील आजारी पडले.",
+              "ms": 102.25,
+              "num_ok": true,
+              "neg_ok": true
+            }
+          ]
+        }
+      },
+      "indic_to_en_probe": {
+        "hi->en": {
+          "hyp": "I don't have a fever but a cough.",
+          "ms": 196.53
+        },
+        "mr->en": {
+          "hyp": "I don't want to eat a cold.",
+          "ms": 110.01
+        }
+      }
+    },
+    "indictrans2_fp32": {
+      "backend": "indictrans2",
+      "quantize_int8_cpu": false,
+      "error": "AttributeError: 'RotaryIndicTransForConditionalGeneration' object has no attribute '_tie_or_clone_weights'"
+    }
+  },
+  "registry_localization": {
+    "backend_used": "opus_mt",
+    "elapsed_sec": 27.28,
+    "cache_path": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\indexes\\indictrans2_mt_cache.json",
+    "evidence_localized": 223,
+    "anatomy_localized": 66,
+    "pathologies_localized": 49
+  }
+}

@@ -1,0 +1,687 @@
+{
+  "candidate_id": "SYMPAKIN_MULTILINGUAL_V7_1_DEV",
+  "generated_at_utc": "2026-12-30T18:45:14Z",
+  "classification": "V7.1 MULTILINGUAL ENGINEERING OPERATIONAL — CRITICAL REMEDIATION REQUIRED",
+  "engineering_gates_passed": 54,
+  "engineering_gates_failed": 1,
+  "engineering_gates_total": 55,
+  "external_clinical_blockers": 3,
+  "authentic_medical_patient_speech_recordings": {
+    "en": 0,
+    "hi": 0,
+    "mr": 0
+  },
+  "authentic_general_speech_eval": {
+    "fleurs_en_us_forced_en": {
+      "source": "google/fleurs (CC-BY-4.0, authentic human read speech)",
+      "model": "openai/whisper-small (multilingual, Apache-2.0)",
+      "n_samples": 10,
+      "mean_wer_raw": 0.0928,
+      "mean_cer_raw": 0.0287,
+      "mean_wer_norm": 0.0361,
+      "mean_cer_norm": 0.0127,
+      "p50_latency_ms": 511.93,
+      "p95_latency_ms": 1856.07,
+      "mean_rtf": 0.0776,
+      "samples": [
+        {
+          "file": "15158676295442294624.wav",
+          "ref": "The main local beer is 'Number One', it is not a complex beer, but pleasant and refreshing. The other local beer is called \"Manta\".",
+          "hyp": "The main local beer is number one. It is not a complex beer but pleasant and refreshing. The other local beer is called Manta.",
+          "wer_norm": 0.0,
+          "cer_norm": 0.0,
+          "latency_ms": 2798.1
+        },
+        {
+          "file": "12952903060751652532.wav",
+          "ref": "The main local beer is 'Number One', it is not a complex beer, but pleasant and refreshing. The other local beer is called \"Manta\".",
+          "hyp": "The main local beer is number one. It is not a complex beer but pleasant and refreshing. The other local beer is called Manta.",
+          "wer_norm": 0.0,
+          "cer_norm": 0.0,
+          "latency_ms": 704.71
+        },
+        {
+          "file": "16131823300806444840.wav",
+          "ref": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "hyp": "The insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "wer_norm": 0.037,
+          "cer_norm": 0.0268,
+          "latency_ms": 654.55
+        },
+        {
+          "file": "2606692427476446963.wav",
+          "ref": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "hyp": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "wer_norm": 0.0,
+          "cer_norm": 0.0,
+          "latency_ms": 586.36
+        },
+        {
+          "file": "2812938565630042744.wav",
+          "ref": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "hyp": "Insects were the first animals to take to the air. Their ability to fly helped them evade enemies more easily and find food and mates more efficiently.",
+          "wer_norm": 0.0,
+          "cer_norm": 0.0,
+          "latency_ms": 534.32
+        }
+      ]
+    },
+    "fleurs_hi_in_forced_hi": {
+      "source": "google/fleurs (CC-BY-4.0, authentic human read speech)",
+      "model": "openai/whisper-small (multilingual, Apache-2.0)",
+      "n_samples": 10,
+      "mean_wer_raw": 0.6295,
+      "mean_cer_raw": 0.2891,
+      "mean_wer_norm": 0.6,
+      "mean_cer_norm": 0.281,
+      "p50_latency_ms": 2266.9,
+      "p95_latency_ms": 2859.29,
+      "mean_rtf": 0.2385,
+      "samples": [
+        {
+          "file": "14584887621258891555.wav",
+          "ref": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hyp": "इतालवी बासा में उच्चारन करना तुलनात्मक रुब से असान है किंकों कि जाज़ा तर शब्तों का उच्चारन वैसे ही किया जाता है जैसे उने लिखा",
+          "wer_norm": 0.52,
+          "cer_norm": 0.2074,
+          "latency_ms": 2078.96
+        },
+        {
+          "file": "10691214664103820058.wav",
+          "ref": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hyp": "इताल बिवाशान उचरन करना तुल्नात्मक रुप सी आसान है किवके जयादाता शब्दों को उचरन वैसे ही किया जाथे हो ने लिखा जाता है",
+          "wer_norm": 0.6,
+          "cer_norm": 0.3037,
+          "latency_ms": 2866.67
+        },
+        {
+          "file": "2790069619537345490.wav",
+          "ref": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hyp": "अगर बाज़ा न वो ज़ाँप नाख्मग वुप्षे अजा तो जगे ता सब बगजा न वेसे न ती अगर ज़े ज़े ज़े ज़े न वरीख अगर ग़ा �",
+          "wer_norm": 1.08,
+          "cer_norm": 0.7333,
+          "latency_ms": 2850.26
+        },
+        {
+          "file": "5958463932227431376.wav",
+          "ref": "इसे मंगलवार को काटना तय किया गया था, लेकिन एक आपातकालीन अदालत के फ़ैसले के बाद इसे बचा लिया गया था.",
+          "hyp": "इसे मंगल्वार को काटना तैक या गया ता लेकिन एक आप्ता कालीन अदालत के फैसले के बाद इसे बचालिया गया ता",
+          "wer_norm": 0.4762,
+          "cer_norm": 0.1134,
+          "latency_ms": 2517.58
+        },
+        {
+          "file": "1826521854378082525.wav",
+          "ref": "इसे मंगलवार को काटना तय किया गया था, लेकिन एक आपातकालीन अदालत के फ़ैसले के बाद इसे बचा लिया गया था.",
+          "hyp": "इसे मंगल्वार को काटना तए किया गया लेकिन अपात कालीन अदालत के फैसले के बाद इसे बचालिया गया गया",
+          "wer_norm": 0.4286,
+          "cer_norm": 0.1443,
+          "latency_ms": 2642.51
+        }
+      ]
+    },
+    "fleurs_mr_in_forced_mr": {
+      "source": "google/fleurs (CC-BY-4.0, authentic human read speech)",
+      "model": "openai/whisper-small (multilingual, Apache-2.0)",
+      "n_samples": 10,
+      "mean_wer_raw": 1.0817,
+      "mean_cer_raw": 0.6312,
+      "mean_wer_norm": 1.0904,
+      "mean_cer_norm": 0.6247,
+      "p50_latency_ms": 2891.66,
+      "p95_latency_ms": 3212.65,
+      "mean_rtf": 0.1983,
+      "samples": [
+        {
+          "file": "6240777679217321109.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+          "hyp": "Satellite phone hi samane tha mobile phone chi badalne jee jaga naste. Karan phone call karne sathi, apan satellite darshanayas sathi, spasht line sah gharabahe rasne avashaka hai.",
+          "wer_norm": 1.2174,
+          "cer_norm": 1.0336,
+          "latency_ms": 1181.38
+        },
+        {
+          "file": "4505159429098835480.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+          "hyp": "अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़ा बाहिर असने आवश्चक आहे अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़",
+          "wer_norm": 1.0,
+          "cer_norm": 0.6846,
+          "latency_ms": 3330.24
+        },
+        {
+          "file": "8029541134099426304.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्यासाठी आपण सॅटेलाइट दर्शवण्यासाठी स्पष्ट लाइन सह घराबाहेर असणे आवश्यक आहे",
+          "hyp": "Satellite Phone is a money-time mobile phone chee badalne chee jaganaste. Karan phone call karnaise day of one satellite darshe na sati is first-line sa gara wire asne aascha kaya.",
+          "wer_norm": 1.3913,
+          "cer_norm": 1.047,
+          "latency_ms": 1442.81
+        },
+        {
+          "file": "15202642097924799046.wav",
+          "ref": "AI मधील संशोधनात, ज्यासाठी बुद्धीचा वापर करावा लागतो अशी क्रिया स्वयंचलित करणारी यंत्रे तयार करणे अंतर्भूत आहे.",
+          "hyp": "ये आई मदिल सशो दनता जा साटी बुद्दिज़ वाप्वर करावा लक्तो शिक्रिया सोझें चलित करना रियंप्र तयार करने अंतर भूता है",
+          "wer_norm": 1.1176,
+          "cer_norm": 0.3853,
+          "latency_ms": 2996.64
+        },
+        {
+          "file": "5606187684528431267.wav",
+          "ref": "AI मधील संशोधनात, ज्यासाठी बुद्धीचा वापर करावा लागतो अशी क्रिया स्वयंचलित करणारी यंत्रे तयार करणे अंतर्भूत आहे.",
+          "hyp": "आई मदिल संशो दनात जा साथी बुद्दीचा वापर करावा लक्तो अशिक्रिया सुएम चलित करनारी यंतरे तयार करने अंतर भूता है",
+          "wer_norm": 1.0,
+          "cer_norm": 0.2385,
+          "latency_ms": 2746.86
+        }
+      ]
+    },
+    "fleurs_en_us_whisper_small_en": {
+      "source": "google/fleurs (CC-BY-4.0)",
+      "model": "openai/whisper-small.en (Apache-2.0)",
+      "n_samples": 10,
+      "mean_wer_norm": 0.0514,
+      "mean_cer_norm": 0.0184,
+      "p50_latency_ms": 752.76
+    }
+  },
+  "cross_language_parity": {
+    "canonical_signature_expected": [
+      [
+        "E_201",
+        "PRESENT"
+      ],
+      [
+        "E_211",
+        "ABSENT"
+      ],
+      [
+        "E_91",
+        "PRESENT"
+      ]
+    ],
+    "signatures_by_language": {
+      "en": [
+        [
+          "E_201",
+          "PRESENT"
+        ],
+        [
+          "E_211",
+          "ABSENT"
+        ],
+        [
+          "E_91",
+          "PRESENT"
+        ]
+      ],
+      "hi": [
+        [
+          "E_201",
+          "PRESENT"
+        ],
+        [
+          "E_211",
+          "ABSENT"
+        ],
+        [
+          "E_91",
+          "PRESENT"
+        ]
+      ],
+      "mr": [
+        [
+          "E_201",
+          "PRESENT"
+        ],
+        [
+          "E_211",
+          "ABSENT"
+        ],
+        [
+          "E_91",
+          "PRESENT"
+        ]
+      ],
+      "hi-en": [
+        [
+          "E_201",
+          "PRESENT"
+        ],
+        [
+          "E_211",
+          "ABSENT"
+        ],
+        [
+          "E_91",
+          "PRESENT"
+        ]
+      ],
+      "mr-en": [
+        [
+          "E_201",
+          "PRESENT"
+        ],
+        [
+          "E_211",
+          "ABSENT"
+        ],
+        [
+          "E_91",
+          "PRESENT"
+        ]
+      ],
+      "hi-Latn": [
+        [
+          "E_201",
+          "PRESENT"
+        ],
+        [
+          "E_211",
+          "ABSENT"
+        ],
+        [
+          "E_91",
+          "PRESENT"
+        ]
+      ],
+      "mr-Latn": [
+        [
+          "E_201",
+          "PRESENT"
+        ],
+        [
+          "E_211",
+          "ABSENT"
+        ],
+        [
+          "E_91",
+          "PRESENT"
+        ]
+      ]
+    },
+    "max_posterior_delta": 0.0,
+    "next_eig_question_all_languages": "E_130",
+    "top_candidates_en": {
+      "URTI": 0.247433,
+      "Viral pharyngitis": 0.157357,
+      "Influenza": 0.133216,
+      "Pneumonia": 0.116624,
+      "Bronchitis": 0.10114
+    },
+    "parity_exact": true
+  },
+  "tts_and_streaming": {
+    "en_streaming_comparison": {
+      "monolithic_full_ms": 2934.76,
+      "monolithic_audio_sec": 9.255,
+      "streaming_chunk0_ttfa_ms": 898.4,
+      "chunk0_audio_sec": 2.389,
+      "clause_count": 3,
+      "ttfa_speedup_x": 3.27,
+      "threads": 8
+    },
+    "hindi_kokoro_hm_omega": {
+      "license": "Apache-2.0",
+      "alignment_status": "MODEL_DERIVED_DURATION",
+      "utterances": 4,
+      "p50_latency_ms": 1634.49,
+      "mean_rtf": 0.3717,
+      "distinct_visemes_covered": 14,
+      "visemes": [
+        "viseme_CH",
+        "viseme_DD",
+        "viseme_E",
+        "viseme_FF",
+        "viseme_I",
+        "viseme_O",
+        "viseme_PP",
+        "viseme_RR",
+        "viseme_SS",
+        "viseme_U",
+        "viseme_aa",
+        "viseme_kk",
+        "viseme_nn",
+        "viseme_sil"
+      ]
+    },
+    "marathi_bol_fp32": {
+      "license": "Apache-2.0 (bol-tts-marathi-onnx; Rasa/IndicVoices-R/IndicTTS_Marathi)",
+      "alignment_status": "MODEL_DERIVED_DURATION",
+      "quantized_q8": false,
+      "utterances": 4,
+      "p50_latency_ms": 1368.77,
+      "mean_rtf": 0.28,
+      "distinct_visemes_covered": 14,
+      "visemes": [
+        "viseme_CH",
+        "viseme_DD",
+        "viseme_E",
+        "viseme_FF",
+        "viseme_I",
+        "viseme_O",
+        "viseme_PP",
+        "viseme_RR",
+        "viseme_SS",
+        "viseme_U",
+        "viseme_aa",
+        "viseme_kk",
+        "viseme_nn",
+        "viseme_sil"
+      ]
+    },
+    "marathi_bol_q8": {
+      "error": "ValueError: Required inputs (['ref_s']) are missing from input feed (['input_ids', 'style', 'speed'])."
+    },
+    "piper_hi_rohan": {
+      "license": "IITM IndicTTS license",
+      "latency_ms": 192.26,
+      "audio_sec": 3.03,
+      "rtf": 0.0635
+    },
+    "piper_mr_google": {
+      "license": "CC-BY-SA-4.0 (OpenSLR 64)",
+      "latency_ms": 130.84,
+      "audio_sec": 3.204,
+      "rtf": 0.0408
+    }
+  },
+  "nlp_challenge_summary": {
+    "lid_accuracy": {
+      "en": {
+        "correct": 300,
+        "total": 300,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9874,
+          1.0
+        ]
+      },
+      "hi": {
+        "correct": 300,
+        "total": 300,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9874,
+          1.0
+        ]
+      },
+      "mr": {
+        "correct": 300,
+        "total": 300,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9874,
+          1.0
+        ]
+      },
+      "hi-en": {
+        "correct": 293,
+        "total": 300,
+        "accuracy": 0.9767,
+        "ci_95": [
+          0.9526,
+          0.9887
+        ]
+      },
+      "mr-en": {
+        "correct": 240,
+        "total": 300,
+        "accuracy": 0.8,
+        "ci_95": [
+          0.7511,
+          0.8413
+        ]
+      },
+      "hi-Latn": {
+        "correct": 300,
+        "total": 300,
+        "accuracy": 1.0,
+        "ci_95": [
+          0.9874,
+          1.0
+        ]
+      },
+      "mr-Latn": {
+        "correct": 292,
+        "total": 300,
+        "accuracy": 0.9733,
+        "ci_95": [
+          0.9483,
+          0.9864
+        ]
+      }
+    },
+    "task_pass_rate": {
+      "en": {
+        "passed": 297,
+        "total": 300,
+        "rate": 0.99,
+        "ci_95": [
+          0.971,
+          0.9966
+        ]
+      },
+      "hi": {
+        "passed": 278,
+        "total": 300,
+        "rate": 0.9267,
+        "ci_95": [
+          0.8915,
+          0.9511
+        ]
+      },
+      "mr": {
+        "passed": 293,
+        "total": 300,
+        "rate": 0.9767,
+        "ci_95": [
+          0.9526,
+          0.9887
+        ]
+      },
+      "hi-en": {
+        "passed": 297,
+        "total": 300,
+        "rate": 0.99,
+        "ci_95": [
+          0.971,
+          0.9966
+        ]
+      },
+      "mr-en": {
+        "passed": 289,
+        "total": 300,
+        "rate": 0.9633,
+        "ci_95": [
+          0.9355,
+          0.9794
+        ]
+      },
+      "hi-Latn": {
+        "passed": 290,
+        "total": 300,
+        "rate": 0.9667,
+        "ci_95": [
+          0.9397,
+          0.9818
+        ]
+      },
+      "mr-Latn": {
+        "passed": 274,
+        "total": 300,
+        "rate": 0.9133,
+        "ci_95": [
+          0.876,
+          0.9402
+        ]
+      }
+    },
+    "en_only_baseline": {
+      "en": {
+        "passed": 105,
+        "total": 300,
+        "rate": 0.35
+      },
+      "hi": {
+        "passed": 0,
+        "total": 300,
+        "rate": 0.0
+      },
+      "mr": {
+        "passed": 0,
+        "total": 300,
+        "rate": 0.0
+      },
+      "hi-en": {
+        "passed": 97,
+        "total": 300,
+        "rate": 0.3233
+      },
+      "mr-en": {
+        "passed": 55,
+        "total": 300,
+        "rate": 0.1833
+      },
+      "hi-Latn": {
+        "passed": 73,
+        "total": 300,
+        "rate": 0.2433
+      },
+      "mr-Latn": {
+        "passed": 71,
+        "total": 300,
+        "rate": 0.2367
+      }
+    },
+    "integrity_checks": {
+      "unconfirmed_evidence_commits": 0,
+      "unknown_to_absent_conversions": 0,
+      "integrity_violations_total": 0
+    }
+  },
+  "graphics_benchmark": {
+    "timestamp": "2026-12-30T18:21:20.641Z",
+    "hardware_renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)",
+    "hardware_tiers": {
+      "HIGH": {
+        "fps": 47.3,
+        "frameTimeMs": 21.15,
+        "p95FrameTimeMs": 28,
+        "drawCalls": 83,
+        "triangles": 130490,
+        "textures": 23,
+        "geometries": 52,
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)"
+      },
+      "BALANCED": {
+        "fps": 54.3,
+        "frameTimeMs": 18.4,
+        "p95FrameTimeMs": 19.2,
+        "drawCalls": 82,
+        "triangles": 101442,
+        "textures": 23,
+        "geometries": 52,
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)"
+      },
+      "LOW": {
+        "fps": 53,
+        "frameTimeMs": 18.87,
+        "p95FrameTimeMs": 20.6,
+        "drawCalls": 50,
+        "triangles": 40446,
+        "textures": 21,
+        "geometries": 50,
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8)), NVIDIA)"
+      }
+    },
+    "software_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "software_perf": {
+      "fps": 9.9,
+      "frameTimeMs": 101.4,
+      "p95FrameTimeMs": 299.5,
+      "drawCalls": 49,
+      "triangles": 39765,
+      "textures": 20,
+      "geometries": 49,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "discrete_gpu_note": "Check hardware_renderer honestly (Intel iGPU selected when laptop on battery/Optimus powers down RTX 5050)."
+  },
+  "sustained_workload": {
+    "timestamp": "2026-12-30T18:36:31.497Z",
+    "duration_seconds": 910.9,
+    "target_seconds": 910,
+    "cycles_completed": 318,
+    "csp_console_errors": 0,
+    "page_errors": 0,
+    "api_errors": 0,
+    "rss_start_mb": 4197,
+    "rss_end_mb": 4061.42,
+    "rss_max_mb": 4392.71,
+    "rss_delta_mb": -135.58,
+    "tts_calls": 106,
+    "tts_p50_ms": 1802,
+    "analyze_mean_ms_by_lang": {
+      "en": 21,
+      "hi": 20.7,
+      "mr": 20.7,
+      "hi-en": 21.1,
+      "mr-en": 21.1
+    },
+    "pass": true
+  },
+  "playwright_e2e": {
+    "passed": 52,
+    "total": 52,
+    "cspErrors": 0,
+    "externalRequests": 0
+  },
+  "regression": {
+    "main": {
+      "tests": 143,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 143
+    },
+    "nlp_cuda": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 7
+    },
+    "voice": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 14
+    },
+    "vitest": {
+      "passed": 41,
+      "total": 41,
+      "files": 9
+    }
+  },
+  "demo_mp4": {
+    "mp4_path": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\v7_1_multilingual_demo.mp4",
+    "size_bytes": 2024110,
+    "duration_sec": 180.01,
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "frames": 2160
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "frames": 4220
+      }
+    ],
+    "audio_cues_muxed": 8,
+    "video_frames_written": 2160,
+    "note": "Actual rendered V7.1 application screenshots synchronized with live offline Kokoro EN, Kokoro HI, and Bol Marathi TTS audio cues (PyAV muxed; unsigned ffmpeg blocked by WDAC)."
+  },
+  "offline_verified": true
+}

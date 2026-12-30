@@ -1,0 +1,12 @@
+name,kind,license,total_mb,file_count
+prajdabre/rotary-indictrans2-en-indic-dist-200M,model,mit,855.51,14
+prajdabre/rotary-indictrans2-indic-en-dist-200M,model,mit,855.53,14
+Helsinki-NLP/opus-mt-en-hi,model,apache-2.0,309.81,10
+Helsinki-NLP/opus-mt-hi-en,model,apache-2.0,308.07,9
+Helsinki-NLP/opus-mt-en-mr,model,apache-2.0,309.56,9
+Helsinki-NLP/opus-mt-mr-en,model,apache-2.0,309.56,9
+sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,model,apache-2.0,499.56,13
+shreyask/bol-tts-marathi-onnx,model,"apache-2.0 (model weights; datasets note: Rasa, IndicVoices-R, IndicTTS_Marathi)",610.79,8
+"rhasspy/piper-voices (hi_IN-rohan-medium, mr_IN-google-medium)",model,hi_IN-rohan: IITM IndicTTS (research/non-commercial); mr_IN-google: CC-BY-SA-4.0 (OpenSLR 64),140.0,6
+"google/fleurs (dev: en_us, hi_in, mr_in)",dataset,cc-by-4.0,596.44,6
+"ai4bharat/Aksharantar (hin, mar)",dataset,cc (per HuggingFace dataset card; mined+crowdsourced+Dakshina),509.53,9

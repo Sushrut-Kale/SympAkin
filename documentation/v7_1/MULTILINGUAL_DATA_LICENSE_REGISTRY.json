@@ -1,0 +1,674 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-30T18:02:55Z",
+  "total_elapsed_sec": 553.52,
+  "artifacts": [
+    {
+      "kind": "model",
+      "name": "prajdabre/rotary-indictrans2-en-indic-dist-200M",
+      "revision": "23249dd48107a6207a4ac1fba62789c884458f0f",
+      "license": "mit",
+      "local_dir": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M",
+      "download_sec": 1.54,
+      "file_count": 14,
+      "total_bytes": 855507285,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/.gitattributes",
+          "bytes": 1565,
+          "sha256": "20fcfeb45de304335307c1ba9af2c6b4ec6d0b781f4b909d7dc804c34871fbef"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/config.json",
+          "bytes": 1463,
+          "sha256": "3b09a4926f4a62e58f3da296e91123510d8910829a642026294ba0a057b616fc"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/configuration_rotary_indictrans.py",
+          "bytes": 6556,
+          "sha256": "1f52df6092f2bdf94603c5fd479302e53c97d8f2d81d74efb53912ef9bf9f952"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/dict.SRC.json",
+          "bytes": 645314,
+          "sha256": "c6f65113581422c8777991d3770123c63447fe63dc5f3e8f4187eeff7553a689"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/dict.TGT.json",
+          "bytes": 3390440,
+          "sha256": "f7817850c9e4b99c59fad57d0611c7720f1921f215e6f247cf25d52eff7f1146"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/generation_config.json",
+          "bytes": 163,
+          "sha256": "ef78b1ec7fbbb8bd4c8d2621bc6147759747c797939e3cd25b7315f0a4bdc90e"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/model.SRC",
+          "bytes": 759425,
+          "sha256": "3cedc5cbcc740369b76201942a0f096fec7287fee039b55bdb956f301235b914"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/model.TGT",
+          "bytes": 3256903,
+          "sha256": "ac9257c8e76b8b607705b959cc3d075656ea33032f7a974e467b8941df6e98d4"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/modeling_rotary_indictrans.py",
+          "bytes": 68566,
+          "sha256": "23072891eee99b50141112876130e4b2120d24ffb13529f5cda5ee9d67e9230c"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/pytorch_model.bin",
+          "bytes": 847356994,
+          "sha256": "62fc971af4d806d3c3034587bcaee3c3bdfa7ec1400fe5b0f36787b14397886a"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/README.md",
+          "bytes": 10642,
+          "sha256": "cc34bab6769543be7bbf6624a6565287b3b710c9ca8604e9c63c9e6748b1aa34"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/special_tokens_map.json",
+          "bytes": 96,
+          "sha256": "9046da57c270c8e74d0f38832b4adce269c9d914ef21d2a0925e7772152dd793"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/tokenization_indictrans.py",
+          "bytes": 8044,
+          "sha256": "35396cf65b9fdc21379f8bc12cd658eec32fbe5de87a25fa5f4df190c5ffc4e3"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/tokenizer_config.json",
+          "bytes": 1114,
+          "sha256": "d3f64b0744c7cf21e6493c2d4fbf48ead9c23441bf16712a9548cdd50f4880c2"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "prajdabre/rotary-indictrans2-indic-en-dist-200M",
+      "revision": "00213ee82929050694b162123bb26a8dc177cdae",
+      "license": "mit",
+      "local_dir": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M",
+      "download_sec": 2.02,
+      "file_count": 14,
+      "total_bytes": 855531627,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/.gitattributes",
+          "bytes": 1565,
+          "sha256": "f24b81e0e0e73f6d6296c0d41a3d6f96bda85afebddc953e740f5719131a8216"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/config.json",
+          "bytes": 1462,
+          "sha256": "06dd19da284ef8478fcfb876fdadbacecd21e796dd11c8386c48f804b3cb0f86"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/configuration_rotary_indictrans.py",
+          "bytes": 6556,
+          "sha256": "1f52df6092f2bdf94603c5fd479302e53c97d8f2d81d74efb53912ef9bf9f952"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/dict.SRC.json",
+          "bytes": 3391208,
+          "sha256": "3d3b180702520742dec423a5a7f7b4e3dad399d69e40ca7df294a1567884bed5"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/dict.TGT.json",
+          "bytes": 644755,
+          "sha256": "13c3a162fe655dbe99c790a413675c5d0634cd771fadcefe8d407676a7d1a311"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/generation_config.json",
+          "bytes": 163,
+          "sha256": "ef78b1ec7fbbb8bd4c8d2621bc6147759747c797939e3cd25b7315f0a4bdc90e"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/model.SRC",
+          "bytes": 3256903,
+          "sha256": "ac9257c8e76b8b607705b959cc3d075656ea33032f7a974e467b8941df6e98d4"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/model.TGT",
+          "bytes": 759425,
+          "sha256": "3cedc5cbcc740369b76201942a0f096fec7287fee039b55bdb956f301235b914"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/modeling_rotary_indictrans.py",
+          "bytes": 68566,
+          "sha256": "23072891eee99b50141112876130e4b2120d24ffb13529f5cda5ee9d67e9230c"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/pytorch_model.bin",
+          "bytes": 847373378,
+          "sha256": "7dd9c49534c12a50da26222457d6b874d5473467be4a8afba5a0ea354b733341"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/README.md",
+          "bytes": 18392,
+          "sha256": "27db473409885b005d4c63fde293ad727b1c1b42fd2411af4b4b2cbbe4a1b54a"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/special_tokens_map.json",
+          "bytes": 96,
+          "sha256": "9046da57c270c8e74d0f38832b4adce269c9d914ef21d2a0925e7772152dd793"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/tokenization_indictrans.py",
+          "bytes": 8044,
+          "sha256": "35396cf65b9fdc21379f8bc12cd658eec32fbe5de87a25fa5f4df190c5ffc4e3"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/tokenizer_config.json",
+          "bytes": 1114,
+          "sha256": "ec33ff280f6c68887696398c1aac67ca2f9bf0774b55123f5c1284f5e2b89f5f"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "Helsinki-NLP/opus-mt-en-hi",
+      "revision": "a6cef4330d4e40d291868f19caca357e61ec2c73",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi",
+      "download_sec": 1.07,
+      "file_count": 10,
+      "total_bytes": 309810358,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/.gitattributes",
+          "bytes": 345,
+          "sha256": "9e5095cca6b09f837c602a130decaba2b5a2c824b36871ba5532046f34f10ffe"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/config.json",
+          "bytes": 1394,
+          "sha256": "46dc173b18926410535ce00d2a236794f454020a1d1ea8d2d3ec2292d1450b14"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/generation_config.json",
+          "bytes": 293,
+          "sha256": "3867e1793eb1a7d824bd5f298b922d165c6d80addcdab40c7cf9fdfbec01574a"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/metadata.json",
+          "bytes": 1085,
+          "sha256": "84f8232e209c9a22275cbda616b1774618abc2beeab2b01a737a457dfb97eb01"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/pytorch_model.bin",
+          "bytes": 305826357,
+          "sha256": "b07f16822d80aabd93e5ae05ac7e0dbda18989ecb3942e926214ef13ddb593dd"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/README.md",
+          "bytes": 2829,
+          "sha256": "ce5cb84b15a54c881fbf5b7377f5ad18e0259dd18f6624aca6f63e5edac3cc0d"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/source.spm",
+          "bytes": 812240,
+          "sha256": "fd4e951487aed00bae6a6c2ee4ef5d8d1db05fd098b19b608046c9334b58d24d"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/target.spm",
+          "bytes": 1067935,
+          "sha256": "f5529d3a72f8c1d5f7e357f1b6fd30e3cf58f6e1ba0401db135a118ac92f4a76"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/tokenizer_config.json",
+          "bytes": 44,
+          "sha256": "4014e88de4dd56ca55fc10c0a82b74f04e8658369a390fe5d93e8ade16fa6a8a"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/vocab.json",
+          "bytes": 2097836,
+          "sha256": "4126cbe0acd618982d6fe0c4f7866b6545617b0dfe0ebdd17b8a2dcd4d9a3a40"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "Helsinki-NLP/opus-mt-hi-en",
+      "revision": "30fa2258ba1955d6ab0d6250d1d6696e54c43329",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en",
+      "download_sec": 1.03,
+      "file_count": 9,
+      "total_bytes": 308069484,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/.gitattributes",
+          "bytes": 345,
+          "sha256": "9e5095cca6b09f837c602a130decaba2b5a2c824b36871ba5532046f34f10ffe"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/config.json",
+          "bytes": 1381,
+          "sha256": "52a945ef5f9c60709e1e3b96f0b511494bc0982e1104dba704ddce9dd7117a8d"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/generation_config.json",
+          "bytes": 293,
+          "sha256": "5aca4ef6053597b84f5eb48492d50ec1ad4df23417ebc992e67fb8d01d24e678"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/pytorch_model.bin",
+          "bytes": 304137561,
+          "sha256": "1f0cb6c0ebbf49e3a58a0d9f7b4f098caf7d055ff6fe40aee8582ba423f88210"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/README.md",
+          "bytes": 1591,
+          "sha256": "2f9f09570d55fd2e36e62aa13db1bb6e84f775f5f10982498154f1e4e060fef9"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/source.spm",
+          "bytes": 1057690,
+          "sha256": "dd20c408ec4568361d32b41080e3f6fa5b82895135bd25c2747b2c145e42d07b"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/target.spm",
+          "bytes": 813128,
+          "sha256": "5e29ae4dc88885934c6c9de3aa93755484485d8b4eb545ee5f46821621c11671"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/tokenizer_config.json",
+          "bytes": 42,
+          "sha256": "010c509c1beff4a26183f11cdcecb5116f2181e0fffe1907c97ff74200e2178d"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/vocab.json",
+          "bytes": 2057453,
+          "sha256": "bbc167fda76fc7c321331b91024aad4ea1132bed7fab4246ba9819b7cab5ad97"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "Helsinki-NLP/opus-mt-en-mr",
+      "revision": "923acf414996ba208e822d697a8197f3dfcd8ecd",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr",
+      "download_sec": 1.01,
+      "file_count": 9,
+      "total_bytes": 309556038,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/.gitattributes",
+          "bytes": 345,
+          "sha256": "9e5095cca6b09f837c602a130decaba2b5a2c824b36871ba5532046f34f10ffe"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/config.json",
+          "bytes": 1381,
+          "sha256": "dc27c675180ea8b4a2c9b58385592911d9dfc6fbe0663c3985b4fe1da14577e1"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/generation_config.json",
+          "bytes": 293,
+          "sha256": "e158bc3c0ae407d0e5de470379f4c788d08a2729c44f2b356e4dc5264481d095"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/pytorch_model.bin",
+          "bytes": 305260005,
+          "sha256": "7619e4ae0008aa04ff16af49ee61c0a8065c0b4a3c2017ae340795f929b85fdd"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/README.md",
+          "bytes": 1508,
+          "sha256": "7d6eea1201007cf37cc81099c39d180a41f849b8c3e79e7f68cc6cb36265f22b"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/source.spm",
+          "bytes": 813378,
+          "sha256": "75b035c59a9b588232d223722ef6e12fb7f49264902e876f2995f8ef30434f67"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/target.spm",
+          "bytes": 1172226,
+          "sha256": "ea7785ea471df76f2cb4fc43c2d78950d7fb57c4a5b202024dbf51a0dcc01f65"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/tokenizer_config.json",
+          "bytes": 42,
+          "sha256": "0053947c46e0bdbb8f169dc22e94b6d3050d8a119e49e648f60782622025a152"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/vocab.json",
+          "bytes": 2306860,
+          "sha256": "631086fe5445583bd44858969504a366288a89ec040cf3dbf317d95c98ec2521"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "Helsinki-NLP/opus-mt-mr-en",
+      "revision": "a86d736dfa5f09c88c6ef29489836024fb58c222",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en",
+      "download_sec": 0.94,
+      "file_count": 9,
+      "total_bytes": 309556038,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/.gitattributes",
+          "bytes": 345,
+          "sha256": "9e5095cca6b09f837c602a130decaba2b5a2c824b36871ba5532046f34f10ffe"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/config.json",
+          "bytes": 1381,
+          "sha256": "fc62a98e278abc76e06fccfed756c58d32e021e1de9d61a8e4fff11d3209bc95"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/generation_config.json",
+          "bytes": 293,
+          "sha256": "7dabc7729b32158117e252a73be5fc2f34c8c9c0dea41df3fa6b64272b518d78"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/pytorch_model.bin",
+          "bytes": 305260005,
+          "sha256": "c13141b235748a9e0ee5153d2ef0456cc1763b56cb18c3a5e9c4daa99f2538dc"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/README.md",
+          "bytes": 1508,
+          "sha256": "c84ade6d43c59e8604a0813042c47e004664774d043a7038ce0d3bb3fb5fba5e"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/source.spm",
+          "bytes": 1172226,
+          "sha256": "ea7785ea471df76f2cb4fc43c2d78950d7fb57c4a5b202024dbf51a0dcc01f65"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/target.spm",
+          "bytes": 813378,
+          "sha256": "75b035c59a9b588232d223722ef6e12fb7f49264902e876f2995f8ef30434f67"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/tokenizer_config.json",
+          "bytes": 42,
+          "sha256": "871c7e58a2c04288954c4673ff196aee9cd6c702ebd04898208a2559b6565041"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/vocab.json",
+          "bytes": 2306860,
+          "sha256": "631086fe5445583bd44858969504a366288a89ec040cf3dbf317d95c98ec2521"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2",
+      "download_sec": 2.84,
+      "file_count": 13,
+      "total_bytes": 499562317,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/.gitattributes",
+          "bytes": 1022,
+          "sha256": "fd3e5d862331ec272410eb6312742550c3149899ee61827169b78fd0d5889f2e"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/1_Pooling/config.json",
+          "bytes": 190,
+          "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/config.json",
+          "bytes": 645,
+          "sha256": "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/config_sentence_transformers.json",
+          "bytes": 122,
+          "sha256": "b8c64b5cece00d8424b4896ea75b512b6008576088497609dfeb6bd63e6d36b8"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/model.safetensors",
+          "bytes": 470641600,
+          "sha256": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/modules.json",
+          "bytes": 229,
+          "sha256": "8f4b264b80206c830bebbdcae377e137925650a433b689343a63bdc9b3145460"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/README.md",
+          "bytes": 3888,
+          "sha256": "1e98ea05b0de579fcaad3d625b62ea55647142ed674d5f5ebf1440e4bbbb6f23"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/sentence_bert_config.json",
+          "bytes": 53,
+          "sha256": "70f4448f31320443fe3557cacea5abf2dcc4915dda8c80646bec9f3bb0aa5a1f"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/sentencepiece.bpe.model",
+          "bytes": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/special_tokens_map.json",
+          "bytes": 239,
+          "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/tokenizer.json",
+          "bytes": 9081518,
+          "sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/tokenizer_config.json",
+          "bytes": 526,
+          "sha256": "5036ea374ffedd706e3bef33e2e0d6953cb868ef8a490e76e32ba0faa37a6b9b"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/unigram.json",
+          "bytes": 14763234,
+          "sha256": "71b44701d7efd054205115acfa6ef126c5d2f84bd3affe0c59e48163674d19a6"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "shreyask/bol-tts-marathi-onnx",
+      "revision": "985c7c42652bc9353598cc7ea8e086512bb04643",
+      "license": "apache-2.0 (model weights; datasets note: Rasa, IndicVoices-R, IndicTTS_Marathi)",
+      "local_dir": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx",
+      "download_sec": 313.84,
+      "file_count": 8,
+      "total_bytes": 610793198,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/config.json",
+          "bytes": 2613,
+          "sha256": "99ed14b703b54e114406a4ec608170f006ea6bbbbfa51c998e8504e38e8b2e63"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/onnx/model.onnx",
+          "bytes": 325500108,
+          "sha256": "9281f8616059bda80c18135a499071ed9fa9e67ea2f3cd5cf8027178c2f88a84"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/onnx/model_q8.onnx",
+          "bytes": 283189621,
+          "sha256": "5377c3fba0aeb5fe8363f9caa38f9ffa20959da50e40a49f501206b58becc1c3"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/README.md",
+          "bytes": 7146,
+          "sha256": "7b3b00b599b02d430f7ecdb10982e13c100b69666b5db11db07df46b9ba7be6f"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/voices/mf_asha.pt",
+          "bytes": 523420,
+          "sha256": "563090a5f61a8670f88c031cbf525bf627d56c3848431c38c3f95a29304a1937"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/voices/mf_mukta.pt",
+          "bytes": 523425,
+          "sha256": "07ce35cab66957efe28e6382e7ccc0b1bff160d7944900793af5868500bf1eb0"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/voices/mm_dnyanesh.pt",
+          "bytes": 523440,
+          "sha256": "02b98f5f2cdf5b34a75e6e801c19baf627b6e03dbe54242362f62660e00409db"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/voices/mm_vivek.pt",
+          "bytes": 523425,
+          "sha256": "b207976db2de9e3ae71ca85eb374f0712960d9945204b9c196b6107ffd8e75e1"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "rhasspy/piper-voices (hi_IN-rohan-medium, mr_IN-google-medium)",
+      "revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+      "license": "hi_IN-rohan: IITM IndicTTS (research/non-commercial); mr_IN-google: CC-BY-SA-4.0 (OpenSLR 64)",
+      "local_dir": "artifacts/multilingual_v7_1/models/tts/piper_indic",
+      "download_sec": 0.0,
+      "file_count": 6,
+      "total_bytes": 140003958,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/piper_indic/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "e82106e40596a508ee0fabea75cdcd0386cb2a7df87a26e81aef9b08d79eb592"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/piper_indic/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx.json",
+          "bytes": 6357,
+          "sha256": "1432f8a0649ffdd1ef43a78f2289028a5e2a9eecb9e4d3cb0071da26badc90ec"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/piper_indic/hi/hi_IN/rohan/medium/MODEL_CARD",
+          "bytes": 501,
+          "sha256": "d200b2d91fc176bb8280e381fd8f2429316d562ce19d0594ef8d2abf374b8ebf"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/piper_indic/mr/mr_IN/google/medium/MODEL_CARD",
+          "bytes": 470,
+          "sha256": "694ee402eaa48000d6df6e6fdc455aeb24e599c7f1c748606d14b0762b5dd8cf"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/piper_indic/mr/mr_IN/google/medium/mr_IN-google-medium.onnx",
+          "bytes": 76768179,
+          "sha256": "c6a6e32a2e0791e0651a2df6758c46d06f1edf7c7041a0c2671657836343ccf0"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/models/tts/piper_indic/mr/mr_IN/google/medium/mr_IN-google-medium.onnx.json",
+          "bytes": 6467,
+          "sha256": "69f67397abae6715d0f44366437817d7cbf8b3d72fe293be07d712f5979b05cc"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "name": "google/fleurs (dev: en_us, hi_in, mr_in)",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "license": "cc-by-4.0",
+      "local_dir": "artifacts/multilingual_v7_1/datasets/fleurs",
+      "download_sec": 0.0,
+      "file_count": 6,
+      "total_bytes": 596437217,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/fleurs/data/en_us/audio/dev.tar.gz",
+          "bytes": 171250900,
+          "sha256": "2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/fleurs/data/en_us/dev.tsv",
+          "bytes": 213065,
+          "sha256": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/fleurs/data/hi_in/audio/dev.tar.gz",
+          "bytes": 131741732,
+          "sha256": "9adbca6d6fc70e40c121910941bcd7c8906eee60b402b6d21b4bd160e20030c7"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/fleurs/data/hi_in/dev.tsv",
+          "bytes": 249853,
+          "sha256": "cea87c57a37a0d38ed0afce30e68a35ad7b3945414648430fee09a54ca7b72ba"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/fleurs/data/mr_in/audio/dev.tar.gz",
+          "bytes": 292468044,
+          "sha256": "a8cdc2253a0de4b1d43170e836313a2139c2451946a49344b43cef1a200fc6c1"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/fleurs/data/mr_in/dev.tsv",
+          "bytes": 513623,
+          "sha256": "aa8219008c8a14584acb7b7e3cd20c1c32b55c3fb96f45d6e901e8eacbe43c9c"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "name": "ai4bharat/Aksharantar (hin, mar)",
+      "revision": "e418c1fc928d9f5393af33268472cf20c1891be8",
+      "license": "cc (per HuggingFace dataset card; mined+crowdsourced+Dakshina)",
+      "local_dir": "artifacts/multilingual_v7_1/datasets/aksharantar",
+      "download_sec": 0.0,
+      "file_count": 9,
+      "total_bytes": 509533089,
+      "files": [
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/extracted/hin/hin_test.json",
+          "bytes": 1229890,
+          "sha256": "12eb3497f09391a31cd5b3457ec12089ae2a6e1b60c92d450b74fa810b03d269"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/extracted/hin/hin_train.json",
+          "bytes": 195791935,
+          "sha256": "888a7b5c8a9f7815d227c0ccf9eb52e45b892298f1b7f1fc81f9d654467561d6"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/extracted/hin/hin_valid.json",
+          "bytes": 890674,
+          "sha256": "e4649aa371337a2dd60c94e6c5f61ac7442a0bcaac017e61f0b6de745d8c2278"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/extracted/mar/mar_test.json",
+          "bytes": 1542433,
+          "sha256": "512a5b66a63c8bc8b55826801680ba34bb66719565f938c742c073eba442fa9f"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/extracted/mar/mar_train.json",
+          "bytes": 234035474,
+          "sha256": "e7b2e549b6cb6a63e8c2f52a87c86ef2b5ed3c70578e786054cfeb480f4fcd18"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/extracted/mar/mar_valid.json",
+          "bytes": 1112796,
+          "sha256": "259547775b32981615f48eeb1c82246996ac5aeaa5d020ca7caba6210b917187"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/hin.zip",
+          "bytes": 33100386,
+          "sha256": "208c2d1b128234e6dc777b750779b4f5e6214ab43244039349b530bf9868bdaf"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/mar.zip",
+          "bytes": 41821084,
+          "sha256": "47aab4119094f44e907d017a26aff5a33590bb42e115f19e79b957c5eb0056ef"
+        },
+        {
+          "file": "artifacts/multilingual_v7_1/datasets/aksharantar/README.md",
+          "bytes": 8417,
+          "sha256": "1846b06a04bbec6b7b4c0bd0cda3c62a0a8c050b7d69927f5dd23a98d3e8daeb"
+        }
+      ]
+    }
+  ]
+}

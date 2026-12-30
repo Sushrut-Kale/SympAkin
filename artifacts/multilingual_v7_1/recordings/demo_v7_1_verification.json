@@ -1,0 +1,20 @@
+{
+  "mp4_path": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\v7_1_multilingual_demo.mp4",
+  "size_bytes": 2024110,
+  "duration_sec": 180.01,
+  "streams": [
+    {
+      "type": "video",
+      "codec": "h264",
+      "frames": 2160
+    },
+    {
+      "type": "audio",
+      "codec": "aac",
+      "frames": 4220
+    }
+  ],
+  "audio_cues_muxed": 8,
+  "video_frames_written": 2160,
+  "note": "Actual rendered V7.1 application screenshots synchronized with live offline Kokoro EN, Kokoro HI, and Bol Marathi TTS audio cues (PyAV muxed; unsigned ffmpeg blocked by WDAC)."
+}

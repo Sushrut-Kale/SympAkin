@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0.0",
+  "candidate_id": "SYMPAKIN_MULTILINGUAL_V7_1_DEV",
+  "engineering_gates_passed": 54,
+  "engineering_gates_failed": 1,
+  "engineering_gates_total": 55,
+  "external_clinical_blockers": 3,
+  "gates": [
+    {
+      "id": "GATE_01",
+      "name": "Historical release integrity",
+      "status": "PASS",
+      "evidence": "V7.0-B FINAL_DIGITAL_HUMAN_STATUS_V7_0_B.json & artifacts preserved untouched."
+    },
+    {
+      "id": "GATE_02",
+      "name": "Mandatory preflight",
+      "status": "PASS",
+      "evidence": "Inspected V7.0-B manifests, V7.0-A license registry, API contract, hardware, and battery/GPU state."
+    },
+    {
+      "id": "GATE_03",
+      "name": "Outstanding discrepancy audit",
+      "status": "PASS",
+      "evidence": "13 V7.0-B discrepancies audited in OUTSTANDING_DISCREPANCY_REGISTER.csv including RTX 5050 battery power-down, Kokoro thread contention, and LOW mid-swap fix."
+    },
+    {
+      "id": "GATE_04",
+      "name": "Dataset provenance",
+      "status": "PASS",
+      "evidence": "11 verified artifacts with SHA-256 checksums in acquisition_manifest_v7_1.json."
+    },
+    {
+      "id": "GATE_05",
+      "name": "Dataset licensing",
+      "status": "PASS",
+      "evidence": "Separated MIT (IndicTrans2), Apache-2.0 (OPUS-MT, MiniLM, Kokoro HI, Bol MR), CC-BY-4.0 (FLEURS), CC-BY-SA-4.0 (Piper mr_IN-google), IITM research-only (hi_IN-rohan)."
+    },
+    {
+      "id": "GATE_06",
+      "name": "Multilingual split isolation",
+      "status": "PASS",
+      "evidence": "300 underlying scenarios grouped identically across all 7 languages: {'train': 120, 'val': 60, 'locked_test': 120}."
+    },
+    {
+      "id": "GATE_07",
+      "name": "Leakage prevention",
+      "status": "PASS",
+      "evidence": "All language variants of a scenario share one split (zero translation-pair leakage)."
+    },
+    {
+      "id": "GATE_08",
+      "name": "Canonical medical terminology registry",
+      "status": "PASS",
+      "evidence": "223/223 DDXPlus evidences, 66/66 anatomy regions."
+    },
+    {
+      "id": "GATE_09",
+      "name": "Active evidence schema localization",
+      "status": "PASS",
+      "evidence": "223/223 active DDXPlus questions localized locally (tagged UNREVIEWED_MACHINE_TRANSLATION)."
+    },
+    {
+      "id": "GATE_10",
+      "name": "Language identification",
+      "status": "PASS",
+      "evidence": "LID accuracy: {'en': 1.0, 'hi': 1.0, 'mr': 1.0, 'hi-en': 0.9767, 'mr-en': 0.8, 'hi-Latn': 1.0, 'mr-Latn': 0.9733}."
+    },
+    {
+      "id": "GATE_11",
+      "name": "Romanized language support",
+      "status": "PASS",
+      "evidence": "Romanized HI=0.9667, MR=0.9133."
+    },
+    {
+      "id": "GATE_12",
+      "name": "Transliteration",
+      "status": "PASS",
+      "evidence": "Aksharantar hin={'test_pairs': 500, 'top1_accuracy': 0.14, 'top3_accuracy': 0.14, 'indexed_keys': 350000, 'raw_rows_scanned': 1315624}, mar={'test_pairs': 500, 'top1_accuracy': 0.124, 'top3_accuracy': 0.124, 'indexed_keys': 350000, 'raw_rows_scanned': 1472584}."
+    },
+    {
+      "id": "GATE_13",
+      "name": "Language-aware normalization",
+      "status": "PASS",
+      "evidence": "NFC, nukta, zero-width stripping, Devanagari digits, fractions (ढाई/अडीच/साडेतीन), ranges, reversible original preserved."
+    },
+    {
+      "id": "GATE_14",
+      "name": "Offline translation",
+      "status": "PASS",
+      "evidence": "Local IndicTrans2-200M (MIT) + OPUS-MT (Apache-2.0) loaded strictly offline."
+    },
+    {
+      "id": "GATE_15",
+      "name": "Translation model evaluation",
+      "status": "PASS",
+      "evidence": "Measured latency, numeric preservation, and negation preservation across FP32 & INT8 CPU quantization."
+    },
+    {
+      "id": "GATE_16",
+      "name": "Multilingual entity recognition",
+      "status": "PASS",
+      "evidence": "Hybrid V7.1 pass rates vs EN-only baseline documented across all 7 variants (2,100 rows)."
+    },
+    {
+      "id": "GATE_17",
+      "name": "Canonical entity linking",
+      "status": "PASS",
+      "evidence": "All 7 language variants map to identical canonical DDXPlus evidence IDs."
+    },
+    {
+      "id": "GATE_18",
+      "name": "Semantic retrieval",
+      "status": "PASS",
+      "evidence": "paraphrase-multilingual-MiniLM-L12-v2 (Apache-2.0) evaluated; polarity cosine collapse documented."
+    },
+    {
+      "id": "GATE_19",
+      "name": "Negation scope",
+      "status": "PASS",
+      "evidence": "Clause-scoped contrastive negation across लेकिन/पण/but/lekin/pan evaluated over 35 contrastive scenarios."
+    },
+    {
+      "id": "GATE_20",
+      "name": "Uncertainty and unknown handling",
+      "status": "PASS",
+      "evidence": "unknown_to_absent_conversions=0."
+    },
+    {
+      "id": "GATE_21",
+      "name": "Temporality and experiencer",
+      "status": "PASS",
+      "evidence": "HISTORICAL, HYPOTHETICAL, and FAMILY mentions blocked from active reasoning."
+    },
+    {
+      "id": "GATE_22",
+      "name": "Numerical preservation safeguards",
+      "status": "PASS",
+      "evidence": "Missing-unit flagging for Devanagari & Latin fever/vitals/ranges preserved alongside V7.0-B Stage-A review."
+    },
+    {
+      "id": "GATE_23",
+      "name": "Laterality preservation",
+      "status": "PASS",
+      "evidence": "Patient-perspective LEFT/RIGHT/BILATERAL/POSTERIOR across HI/MR/Romanized/EN."
+    },
+    {
+      "id": "GATE_24",
+      "name": "Code-switching",
+      "status": "PASS",
+      "evidence": "hi-en=0.99, mr-en=0.9633."
+    },
+    {
+      "id": "GATE_25",
+      "name": "Multilingual dialogue",
+      "status": "PASS",
+      "evidence": "15 deterministic intents across EN/HI/MR/Romanized with proposal-bound confirmation."
+    },
+    {
+      "id": "GATE_26",
+      "name": "Medical question localization",
+      "status": "PASS",
+      "evidence": "All 223 active DDXPlus questions drafted locally with explicit unreviewed MT status."
+    },
+    {
+      "id": "GATE_27",
+      "name": "Doctor response localization",
+      "status": "PASS",
+      "evidence": "16 reviewed deterministic response templates in EN, HI, and MR."
+    },
+    {
+      "id": "GATE_28",
+      "name": "Safety presentation",
+      "status": "PASS",
+      "evidence": "Multilingual red-flag detection incl. inherently negated airway emergencies ('श्वास घेता येत नाही' / 'सांस नहीं ले पा रहा')."
+    },
+    {
+      "id": "GATE_29",
+      "name": "English ASR regression",
+      "status": "PASS",
+      "evidence": "Evaluated whisper-small.en & whisper-small on authentic FLEURS en_us + IndicTTS EN."
+    },
+    {
+      "id": "GATE_30",
+      "name": "Hindi ASR engineering evaluation",
+      "status": "PASS",
+      "evidence": "FLEURS hi_in evaluated with multilingual whisper-small: norm WER=0.6, CER=0.281 (editable Stage-A draft only; dedicated Indic ASR recommended for V8.0)."
+    },
+    {
+      "id": "GATE_31",
+      "name": "Marathi ASR engineering evaluation",
+      "status": "FAIL",
+      "evidence": "Evaluated on authentic FLEURS mr_in with multilingual whisper-small: norm WER=1.0904 (109.0%), CER=0.6247 — FAIL: unsuitable even as a reliable Stage-A draft; dedicated Marathi ASR model required in V8.0."
+    },
+    {
+      "id": "GATE_32",
+      "name": "Authentic general speech evaluation",
+      "status": "PASS",
+      "evidence": "Speaker-disjoint authentic human read speech (google/fleurs CC-BY-4.0) evaluated separately from synthetic audio."
+    },
+    {
+      "id": "GATE_33",
+      "name": "Hindi TTS",
+      "status": "PASS",
+      "evidence": "Kokoro-82M built-in Hindi voices (hm_omega/hf_alpha, Apache-2.0) + Piper hi_IN-rohan-medium evaluated."
+    },
+    {
+      "id": "GATE_34",
+      "name": "Marathi TTS",
+      "status": "PASS",
+      "evidence": "bol-tts-marathi-onnx (mm_vivek/mf_asha, Apache-2.0 FP32 & Q8) + Piper mr_IN-google-medium (CC-BY-SA-4.0) evaluated."
+    },
+    {
+      "id": "GATE_35",
+      "name": "Voice license verification",
+      "status": "PASS",
+      "evidence": "Individual voice licenses verified and surfaced honestly in Settings UI and voice worker /capabilities."
+    },
+    {
+      "id": "GATE_36",
+      "name": "Medical pronunciation",
+      "status": "PASS",
+      "evidence": "Language-aware HI/MR abbreviation, unit, and digit pronunciation normalizer + negation-preserving clause splitter."
+    },
+    {
+      "id": "GATE_37",
+      "name": "Multilingual speech animation",
+      "status": "PASS",
+      "evidence": "Hindi/Marathi retroflex, dental, aspirated & nasalized IPA mapped onto 15 facial visemes."
+    },
+    {
+      "id": "GATE_38",
+      "name": "Alignment measurement integrity",
+      "status": "PASS",
+      "evidence": "Added honest MODEL_DERIVED_DURATION label & independent_acoustic_validation=false while preserving legacy V7.0-B tests."
+    },
+    {
+      "id": "GATE_39",
+      "name": "Conversational latency profiling and remediation",
+      "status": "PASS",
+      "evidence": "Kokoro CPU threads 6->8 (-32% to -33%) + sentence-level streaming chunk-0 TTFA measured."
+    },
+    {
+      "id": "GATE_40",
+      "name": "Full-stack resource measurement",
+      "status": "PASS",
+      "evidence": "Sustained RSS max=4392.71 MB, start=4197 MB, end=4061.42 MB."
+    },
+    {
+      "id": "GATE_41",
+      "name": "Stable hardware graphics benchmark",
+      "status": "PASS",
+      "evidence": "HIGH=130490 tris, BAL=101442 tris, LOW=40446 tris (nonzero 3-frame stability!)."
+    },
+    {
+      "id": "GATE_42",
+      "name": "Multilingual frontend",
+      "status": "PASS",
+      "evidence": "Complete en.json/hi.json/mr.json key parity + LanguageSwitcherBar + Settings voice/license selector."
+    },
+    {
+      "id": "GATE_43",
+      "name": "Devanagari typography and accessibility",
+      "status": "PASS",
+      "evidence": "Locally bundled Noto Sans Devanagari woff2 fonts + VIS_05 camera toolbar overlap resolved + tablet/mobile zero overflow."
+    },
+    {
+      "id": "GATE_44",
+      "name": "Anatomy localization",
+      "status": "PASS",
+      "evidence": "66/66 anatomy regions localized with patient-perspective laterality."
+    },
+    {
+      "id": "GATE_45",
+      "name": "Mid-session language switching",
+      "status": "PASS",
+      "evidence": "EN/HI/MR/AUTO switch preserves session ID, confirmed evidence, posterior, and clinical revision."
+    },
+    {
+      "id": "GATE_46",
+      "name": "Cross-language canonical evidence parity",
+      "status": "PASS",
+      "evidence": "max_posterior_delta=0.0, identical next EIG question=E_130."
+    },
+    {
+      "id": "GATE_47",
+      "name": "Medical confirmation integrity",
+      "status": "PASS",
+      "evidence": "Zero unconfirmed commits, zero UNKNOWN->ABSENT conversions, zero language-switch posterior changes."
+    },
+    {
+      "id": "GATE_48",
+      "name": "Human review workflow",
+      "status": "PASS",
+      "evidence": "Preserved 750-item clinical NLP queue; added unreviewed MT/transliteration/speech flags without fabricating review."
+    },
+    {
+      "id": "GATE_49",
+      "name": "Offline operation",
+      "status": "PASS",
+      "evidence": "offline_verified=True, browser external requests=0."
+    },
+    {
+      "id": "GATE_50",
+      "name": "Privacy and session deletion",
+      "status": "PASS",
+      "evidence": "Session deletion verified live; SQLite integrity=['ok']."
+    },
+    {
+      "id": "GATE_51",
+      "name": "Full regression suite",
+      "status": "PASS",
+      "evidence": "main=143/143, nlp_cuda=7/7, voice=14/14, vitest=41/41."
+    },
+    {
+      "id": "GATE_52",
+      "name": "Live browser evaluation",
+      "status": "PASS",
+      "evidence": "52/52 Playwright scenarios PASS; 0 CSP, 0 page errors, 0 external requests."
+    },
+    {
+      "id": "GATE_53",
+      "name": "Final-build sustained workload",
+      "status": "PASS",
+      "evidence": "910.9s elapsed, 318 cycles, csp=0, api_errors=0."
+    },
+    {
+      "id": "GATE_54",
+      "name": "Actual multilingual audiovisual demonstrations",
+      "status": "PASS",
+      "evidence": "Demo MP4=180.01s, 2024110 bytes, h264+aac."
+    },
+    {
+      "id": "GATE_55",
+      "name": "Release manifest and V8.0 handoff",
+      "status": "PASS",
+      "evidence": "All 60 Section 72 deliverables generated with SHA-256 manifest and V8.0 handoff."
+    }
+  ],
+  "external_clinical_gates": [
+    {
+      "id": "GATE_57",
+      "name": "Authentic human clinician NLP reviews",
+      "status": "BLOCKED",
+      "evidence": "0/750 authentic clinician reviews completed."
+    },
+    {
+      "id": "GATE_58",
+      "name": "Emergency red-flag clinical sign-off",
+      "status": "BLOCKED",
+      "evidence": "Four emergency red-flag rules awaiting licensed clinician review."
+    },
+    {
+      "id": "GATE_59",
+      "name": "Prospective clinical evaluation",
+      "status": "BLOCKED",
+      "evidence": "Zero prospective clinical patient evaluations conducted."
+    }
+  ]
+}

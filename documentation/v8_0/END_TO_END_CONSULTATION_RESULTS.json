@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0-v8.0",
+  "data_origin": "SYNTHETIC_ENGINEERING_END_TO_END_SCENARIOS",
+  "elapsed_sec": 48.69,
+  "total_scenarios": 320,
+  "passed": 320,
+  "failed": 0,
+  "unconfirmed_evidence_leaks": 0,
+  "missed_expected_safety": 0,
+  "unknown_to_absent_conversions": 0,
+  "by_category": {
+    "typed_en": {
+      "passed": 20,
+      "total": 20
+    },
+    "typed_hi": {
+      "passed": 20,
+      "total": 20
+    },
+    "typed_mr": {
+      "passed": 20,
+      "total": 20
+    },
+    "typed_hi-en": {
+      "passed": 20,
+      "total": 20
+    },
+    "typed_mr-en": {
+      "passed": 20,
+      "total": 20
+    },
+    "typed_hi-Latn": {
+      "passed": 20,
+      "total": 20
+    },
+    "typed_mr-Latn": {
+      "passed": 20,
+      "total": 20
+    },
+    "unknown_handling": {
+      "passed": 40,
+      "total": 40
+    },
+    "safety_escalation": {
+      "passed": 50,
+      "total": 50
+    },
+    "anatomy_and_laterality": {
+      "passed": 40,
+      "total": 40
+    },
+    "non_active_isolation": {
+      "passed": 50,
+      "total": 50
+    }
+  },
+  "failures": []
+}

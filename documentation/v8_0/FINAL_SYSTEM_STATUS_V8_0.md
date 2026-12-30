@@ -1,0 +1,13 @@
+# SympAkin V8.0 Final System Status
+- **Candidate ID:** `SYMPAKIN_FULL_SYSTEM_V8_0_DEV`
+- **Classification:** `V8.0 RESEARCH SYSTEM OPERATIONAL WITH RESTRICTED FEATURES`
+- **Engineering Gates:** **69/70 PASS**, **1/70 FAIL** (`V8_0_GATE_*` namespace)
+- **Historical Clinical Blockers Preserved:** **3 BLOCKED** (`GATE_57`, `GATE_58`, `GATE_59`)
+- **ASR Qualification (Locked Authentic FLEURS):** EN `openai/whisper-large-v3-turbo` WER `0.0504` (`qualified=True`); HI `openai/whisper-large-v3-turbo` WER `0.3108` (`qualified=False`); MR `steja/whisper-small-marathi` WER `0.5186` (`qualified=False`).
+- **IndicTrans2-200M (`.venv_mt` `transformers==4.47.1`):** Fixed; 100% numeric/negation preservation on clinical probes.
+- **Cross-Language Parity (100 seqs):** `100/100`, `max_posterior_delta=0.0`.
+- **Security Matrix:** `112/112`, `0` unauthorized mutations.
+- **End-to-End & Browser:** `320/320` E2E, `105/105` Playwright (`32` screenshots).
+- **Regression:** main `143/143`, nlp_cuda `7/7`, voice `14/14`, Vitest `41/41`.
+- **Sustained Workload:** `921.3s`, `81 cycles`, `pass=False`.
+- **Prototype Notice:** Research prototype only — NOT a clinically validated autonomous doctor.

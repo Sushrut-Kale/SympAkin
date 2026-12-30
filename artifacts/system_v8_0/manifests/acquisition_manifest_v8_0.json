@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-30T19:26:34Z",
+  "total_elapsed_sec": 1980.47,
+  "artifacts": [
+    {
+      "kind": "model",
+      "name": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "license": "mit",
+      "local_dir": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "total_bytes": 1622443339,
+      "file_count": 11,
+      "download_sec": 355.64,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/added_tokens.json",
+          "bytes": 34648,
+          "sha256": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/config.json",
+          "bytes": 1256,
+          "sha256": "c5b526b3e3cd64cd8940dabb45e8ba726629e22d8ed389c29b552f9140daf04a"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/generation_config.json",
+          "bytes": 3772,
+          "sha256": "cce11bfe3aaa6ae9e072ea2637caaec8795e68d9b67e655a5af16ee509681a4c"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/merges.txt",
+          "bytes": 493869,
+          "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/model.safetensors",
+          "bytes": 1617824864,
+          "sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/preprocessor_config.json",
+          "bytes": 340,
+          "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/special_tokens_map.json",
+          "bytes": 2186,
+          "sha256": "baea4ea09372eb4fca86b4e4346139fd73cb807d5087e9de0948e971739c3e74"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/tokenizer.json",
+          "bytes": 2710337,
+          "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/tokenizer_config.json",
+          "bytes": 282843,
+          "sha256": "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/vocab.json",
+          "bytes": 1036558,
+          "sha256": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "Oriserve/Whisper-Hindi2Hinglish-Apex",
+      "revision": "f3214eed20b4e4d4144e739982d911f87b9cb223",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex",
+      "total_bytes": 1623465360,
+      "file_count": 12,
+      "download_sec": 344.96,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/added_tokens.json",
+          "bytes": 34648,
+          "sha256": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/config.json",
+          "bytes": 1194,
+          "sha256": "14209b98fb68fc127201bbfebd57cc9f834b0f1a0d0d463a561c8051800af9f4"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/convert_hf2openai.json",
+          "bytes": 2362,
+          "sha256": "401b522f2461ac0de492a239d2bbb0a1e9469b385ee47c11d233e71474b41831"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/generation_config.json",
+          "bytes": 3584,
+          "sha256": "ab32c08bdb83e3ce745c1dc72700b1d7d990aed2b7180a861177d826881061b1"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/merges.txt",
+          "bytes": 493869,
+          "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/model.safetensors",
+          "bytes": 1617825448,
+          "sha256": "5560830fe8fa09b8cdf1b5926d0cc39a2586eadaad685d809e156432c4ebca80"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/preprocessor_config.json",
+          "bytes": 357,
+          "sha256": "654cf18d3e163b948ceaf9766da56ce0b52de265d58673cf61c9376f126bd499"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/special_tokens_map.json",
+          "bytes": 2186,
+          "sha256": "baea4ea09372eb4fca86b4e4346139fd73cb807d5087e9de0948e971739c3e74"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/tokenizer.json",
+          "bytes": 3930645,
+          "sha256": "5c1bf30c9e716e1477bedef846b01be0013daecb89e9e3ef7ab89b23c178df1b"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/tokenizer_config.json",
+          "bytes": 282873,
+          "sha256": "3c75940dfce3a294fca7041a5faff011677f1b68fa85e47511bb8cf6dccaded6"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/vocab.json",
+          "bytes": 835528,
+          "sha256": "6788c80b082e9b0d1393147d3a3e62ba19285ac0c82ace8e5ef00f37ead58971"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "Oriserve/Whisper-Hindi2Hinglish-Swift",
+      "revision": "cd0d4d013062d542569135460a79025337df1982",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift",
+      "total_bytes": 296191548,
+      "file_count": 11,
+      "download_sec": 63.39,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/added_tokens.json",
+          "bytes": 34628,
+          "sha256": "51134c76dfe241e8b91f3121e544e09ecafc90e7bbfe2acc26755d625d555b7d"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/config.json",
+          "bytes": 1193,
+          "sha256": "b1cd6668658e95e2c035f6880ead5143feb17d68d25361bee5b0a647e35ebad8"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/convert_hf2openai.json",
+          "bytes": 2361,
+          "sha256": "8805651c06d8fe9f54a66e31338eb4a155f6631e33b188b19b3775ada0b9fecb"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/generation_config.json",
+          "bytes": 3562,
+          "sha256": "353dd45c70612377bce3517e10616a35d72739fc6bae3a5f4acb2cd78d5a9433"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/merges.txt",
+          "bytes": 493869,
+          "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/model.safetensors",
+          "bytes": 290403936,
+          "sha256": "235b2a5dfee28f64da3659954f8f644decc82dada8a07971b9a2246ded9594cb"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/preprocessor_config.json",
+          "bytes": 339,
+          "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/special_tokens_map.json",
+          "bytes": 2025,
+          "sha256": "4aa86de4dc6aa63d220010ac9f517856a35352dc0d34cff15b88a9f9db6c9a23"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/tokenizer.json",
+          "bytes": 3930462,
+          "sha256": "7e146198186d5e3b9ce7d9d7f131b69b44569eaed9ad64a5516629a6c6a865c4"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/tokenizer_config.json",
+          "bytes": 282615,
+          "sha256": "ff3f8f39ef66d6cae0f6f0ad8904acd3e9186bce72ae73155d60c6f4cc2e51f9"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/vocab.json",
+          "bytes": 1036558,
+          "sha256": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "steja/whisper-small-marathi",
+      "revision": "0cbb265e18fd337c1961c526b6933b4b18060fc7",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/system_v8_0/models/asr/whisper-small-marathi",
+      "total_bytes": 968903147,
+      "file_count": 13,
+      "download_sec": 201.04,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/added_tokens.json",
+          "bytes": 2108,
+          "sha256": "5687ef031827f4c9fa3e7cbdd7fd915de0d6c7c6416463a28c63cbe1cf99a07a"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/all_results.json",
+          "bytes": 348,
+          "sha256": "c8c9e19d2f7439da82ab16cf83135e33680c96833b31114017bc3ffec0ca5e78"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/config.json",
+          "bytes": 1000,
+          "sha256": "2c0b41f470e5e53240f28c9401dd8f8d733c17ec082cab6323a8ef9b722d18ae"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/eval_results.json",
+          "bytes": 199,
+          "sha256": "6fef510507d15ebb9383090be63e3423a3d492dbda6f6811daf74f5f20ed996b"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/merges.txt",
+          "bytes": 493864,
+          "sha256": "78f27f801feb4283ae969d4cadacb28fc051b655647402b1a252c7079ea11c46"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/preprocessor_config.json",
+          "bytes": 184990,
+          "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/pytorch_model.bin",
+          "bytes": 967102601,
+          "sha256": "71eef89c39dbbffde05acc0b9263f27e31b32e319ccc4c0d5f51b5f895daba73"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/special_tokens_map.json",
+          "bytes": 2064,
+          "sha256": "87870d95726faac1641b583cbbb6d8a0c22deab726bcaeac9bb06c350bc638b1"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/tokenizer_config.json",
+          "bytes": 829,
+          "sha256": "96517041b75e6037309356564e6038c9f94554e140d1c3495ae64ab4ef6f006f"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/train_results.json",
+          "bytes": 171,
+          "sha256": "e3e5616af41f56e644db2061b0599d69ed80fe828a2cf4d4e3004ca1db3af7fe"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/trainer_state.json",
+          "bytes": 25749,
+          "sha256": "feacb1af88c2ec526e8905eda733d4a63995529c5dc644a133ce70d82578f40a"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-small-marathi/vocab.json",
+          "bytes": 1036558,
+          "sha256": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "durgesh10/whisper-medium-marathi",
+      "revision": "5faae45660c458abd2ed5530d653e27aed615272",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/system_v8_0/models/asr/whisper-medium-marathi",
+      "total_bytes": 3057453273,
+      "file_count": 10,
+      "download_sec": 633.53,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/added_tokens.json",
+          "bytes": 34604,
+          "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/config.json",
+          "bytes": 2280,
+          "sha256": "69fae0912134c948f5bd886c43212011d4ba135011d41c6b87efbaf0b1e5b716"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/generation_config.json",
+          "bytes": 3750,
+          "sha256": "ca5916649c3942004f2634a37651a18290cb8cf1be551fbcaa07b86a133bc0dc"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/merges.txt",
+          "bytes": 493869,
+          "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/model.safetensors",
+          "bytes": 3055544304,
+          "sha256": "87855ffcce906ca8d3438e86c37699c40f52edfd86007c903199795da8d4ef2c"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/preprocessor_config.json",
+          "bytes": 339,
+          "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/special_tokens_map.json",
+          "bytes": 2194,
+          "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/tokenizer_config.json",
+          "bytes": 282683,
+          "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/vocab.json",
+          "bytes": 1036584,
+          "sha256": "50d6a919f0a0601d56a04eb583c780d18553aa388254ba3158eb6a00f13e2c1a"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "license": "mit",
+      "local_dir": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small",
+      "total_bytes": 514948334,
+      "file_count": 14,
+      "download_sec": 76.1,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/1_Pooling/config.json",
+          "bytes": 200,
+          "sha256": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/config.json",
+          "bytes": 655,
+          "sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/model.safetensors",
+          "bytes": 470641600,
+          "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/modules.json",
+          "bytes": 387,
+          "sha256": "c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/onnx/config.json",
+          "bytes": 653,
+          "sha256": "bbb7c1333fc4b3e27fbc9cd5d2070aabcc1d4dfb99917c3633e772f97545a6b6"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/onnx/sentencepiece.bpe.model",
+          "bytes": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/onnx/special_tokens_map.json",
+          "bytes": 167,
+          "sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/onnx/tokenizer.json",
+          "bytes": 17082730,
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/onnx/tokenizer_config.json",
+          "bytes": 443,
+          "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/sentence_bert_config.json",
+          "bytes": 57,
+          "sha256": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/sentencepiece.bpe.model",
+          "bytes": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/special_tokens_map.json",
+          "bytes": 167,
+          "sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/tokenizer.json",
+          "bytes": 17082730,
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/tokenizer_config.json",
+          "bytes": 443,
+          "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "l3cube-pune/marathi-sentence-bert-nli",
+      "revision": "3b7d9ceeae5a18833236d9cadb1d69ec90c08a39",
+      "license": "cc-by-4.0",
+      "local_dir": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli",
+      "total_bytes": 959865049,
+      "file_count": 10,
+      "download_sec": 195.52,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/1_Pooling/config.json",
+          "bytes": 190,
+          "sha256": "c9bef85e8bbf4b2eab4941b3fb62bd33f88686748b478f2e264d256472d9643b"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/config.json",
+          "bytes": 670,
+          "sha256": "26148e48ab254d76154edc14c1e970588a0f2aeeaabc3d008ecfe620a1cb2f90"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/config_sentence_transformers.json",
+          "bytes": 124,
+          "sha256": "60a9c4ef4155617f1b5c4decc7348363e9a7fb792f14f90b2e5f8540c4ced5ad"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/modules.json",
+          "bytes": 229,
+          "sha256": "8f4b264b80206c830bebbdcae377e137925650a433b689343a63bdc9b3145460"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/pytorch_model.bin",
+          "bytes": 950291505,
+          "sha256": "9a7f4ec8d2268a448037f255a09f66830bae83a4330fc00c941e5aa84bfcc191"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/sentence_bert_config.json",
+          "bytes": 53,
+          "sha256": "ec8e29d6dcb61b611b7d3fdd2982c4524e6ad985959fa7194eacfb655a8d0d51"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/special_tokens_map.json",
+          "bytes": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/tokenizer.json",
+          "bytes": 6408635,
+          "sha256": "677ed37c781a90998f7095d3951f70f09f0eddf2199f59ba5e0f91cfdbef33df"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/tokenizer_config.json",
+          "bytes": 519,
+          "sha256": "b2a6a7e85feda60f6c1221c884b825228035e7a2016919d20733efd28c31a246"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/vocab.txt",
+          "bytes": 3162999,
+          "sha256": "b96cc938b4009d063a605930cb82aef2c91ee52a94e94e6fcb78510d4ee5310b"
+        }
+      ]
+    },
+    {
+      "kind": "model",
+      "name": "ai4bharat/IndicXlit",
+      "revision": "e7049fe725b11c0a187d42edeb2f56aa1ffee5fd",
+      "license": "mit",
+      "local_dir": "artifacts/system_v8_0/models/transliteration/indicxlit",
+      "total_bytes": 138150939,
+      "file_count": 5,
+      "download_sec": 32.46,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/models/transliteration/indicxlit/indicxlit-en-indic-v1.0/corpus-bin/dict.en.txt",
+          "bytes": 302,
+          "sha256": "5ed7b43557095f70f20bad9fb0484ea9f2099001467bc8c732c8a9e6b3d7c34a"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/transliteration/indicxlit/indicxlit-en-indic-v1.0/corpus-bin/dict.hi.txt",
+          "bytes": 7594,
+          "sha256": "0fe786202f4418cec9d8fcd8413c715a2be7fabb5b58fdc47671e6227dde384f"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/transliteration/indicxlit/indicxlit-en-indic-v1.0/corpus-bin/dict.mr.txt",
+          "bytes": 7594,
+          "sha256": "0fe786202f4418cec9d8fcd8413c715a2be7fabb5b58fdc47671e6227dde384f"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/transliteration/indicxlit/indicxlit-en-indic-v1.0/transformer/indicxlit.pt",
+          "bytes": 138135425,
+          "sha256": "2f03fe0dfb2edc40f3c11f9293c4feda4fa8ed5366fec2981391606f224a09f7"
+        },
+        {
+          "file": "artifacts/system_v8_0/models/transliteration/indicxlit/README.md",
+          "bytes": 24,
+          "sha256": "d8d7a46d41a1a37fe4f0a5f637bf55c649310185329127d8a2204632e480be17"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "name": "Trelis/vistaar-hi-kathbath-test",
+      "revision": "8176e7f6746a7293fec6c09a26bd70c662ac1945",
+      "license": "cc0-1.0",
+      "local_dir": "artifacts/system_v8_0/datasets/vistaar_hi_kathbath_test",
+      "total_bytes": 336800313,
+      "file_count": 3,
+      "download_sec": 77.83,
+      "status": "DOWNLOADED",
+      "files": [
+        {
+          "file": "artifacts/system_v8_0/datasets/vistaar_hi_kathbath_test/.gitattributes",
+          "bytes": 2504,
+          "sha256": "9e75dd981de037ec3769f24f790e126bc5a160b6871f510214e68dc70649aeeb"
+        },
+        {
+          "file": "artifacts/system_v8_0/datasets/vistaar_hi_kathbath_test/data/test-00000-of-00001.parquet",
+          "bytes": 336797012,
+          "sha256": "2546229b97146394f69d80bef8412f72da94131101b69423b5114b2be0fe1153"
+        },
+        {
+          "file": "artifacts/system_v8_0/datasets/vistaar_hi_kathbath_test/README.md",
+          "bytes": 797,
+          "sha256": "1ec2c78e50387fc22af426a73b37dfbd56bfac0d7eead686b44c62158b605141"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "s01_en_greeting",
+    "lang": "en",
+    "image": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\screenshots\\v7_1_reception.png",
+    "wav": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\demo_wavs\\s01_en_greeting.wav",
+    "text": "Welcome to SympAkin Virtual Hospital. I am an AI research assistant, not a licensed doctor. You may speak or type in English, Hindi, Marathi, or mixed language.",
+    "duration_sec": 12.433,
+    "voice_id": "am_michael"
+  },
+  {
+    "name": "s02_en_consult",
+    "lang": "en",
+    "image": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\screenshots\\v7_1_consultation_en_1440.png",
+    "wav": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\demo_wavs\\s02_en_consult.wav",
+    "text": "Please describe your symptoms in your own words. All language understanding, reasoning, and speech synthesis run locally on this machine.",
+    "duration_sec": 9.365,
+    "voice_id": "am_michael"
+  },
+  {
+    "name": "s03_hi_devanagari",
+    "lang": "hi",
+    "image": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\screenshots\\v7_1_consultation_hi_devanagari.png",
+    "wav": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\demo_wavs\\s03_hi_devanagari.wav",
+    "text": "नमस्ते। मैंने आपकी पुष्टि की हुई जानकारी दर्ज कर ली है। क्या आपको बुखार, खांसी या सांस लेने में तकलीफ है?",
+    "duration_sec": 9.005,
+    "voice_id": "hm_omega"
+  },
+  {
+    "name": "s04_mr_devanagari",
+    "lang": "mr",
+    "image": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\screenshots\\v7_1_consultation_mr_devanagari.png",
+    "wav": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\demo_wavs\\s04_mr_devanagari.wav",
+    "text": "नमस्कार. तुमची पुष्टी केलेली माहिती तसेच सुरक्षित आहे. तुम्हाला ताप, खोकला किंवा धाप लागतेय का?",
+    "duration_sec": 9.98,
+    "voice_id": "mm_vivek"
+  },
+  {
+    "name": "s05_hi_unknown",
+    "lang": "hi",
+    "image": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\screenshots\\v7_1_settings_multilingual_voices.png",
+    "wav": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\demo_wavs\\s05_hi_unknown.wav",
+    "text": "ठीक है। मैंने इसे अज्ञात के रूप में दर्ज किया है, अनुपस्थित नहीं। सभी आवाज़ मॉडल ऑफ़लाइन और स्पष्ट लाइसेंस के साथ हैं।",
+    "duration_sec": 10.051,
+    "voice_id": "hm_omega"
+  },
+  {
+    "name": "s06_mr_bodymap",
+    "lang": "mr",
+    "image": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\screenshots\\v7_1_body_map.png",
+    "wav": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\demo_wavs\\s06_mr_bodymap.wav",
+    "text": "तुम्ही शरीर नकाशा वापरून दुखण्याची नेमकी जागा आणि बाजू निवडू शकता.",
+    "duration_sec": 6.725,
+    "voice_id": "mm_vivek"
+  },
+  {
+    "name": "s07_en_safety",
+    "lang": "en",
+    "image": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\screenshots\\v7_1_2d_fallback.png",
+    "wav": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\demo_wavs\\s07_en_safety.wav",
+    "text": "Safety alerts work independently of 3D rendering in accessible 2D mode. If emergency warning signs appear, seek immediate medical care.",
+    "duration_sec": 10.069,
+    "voice_id": "am_michael"
+  },
+  {
+    "name": "s08_mr_farewell",
+    "lang": "mr",
+    "image": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\screenshots\\v7_1_tablet_768px.png",
+    "wav": "S:\\SympAkin\\artifacts\\multilingual_v7_1\\recordings\\demo_wavs\\s08_mr_farewell.wav",
+    "text": "सिम्पअकिन संशोधन सहाय्यक वापरल्याबद्दल धन्यवाद. वैद्यकीय सल्ल्यासाठी कृपया नोंदणीकृत डॉक्टरांचा सल्ला घ्या.",
+    "duration_sec": 11.24,
+    "voice_id": "mm_vivek"
+  }
+]

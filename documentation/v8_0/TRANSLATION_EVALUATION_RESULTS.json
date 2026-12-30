@@ -1,0 +1,264 @@
+{
+  "runtime_env": ".venv_mt",
+  "transformers_version": "4.47.1",
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "indictrans2_en_to_indic": {
+    "hin_Deva": {
+      "n": 8,
+      "p50_ms": 1616.2,
+      "numeric_preservation": 1.0,
+      "negation_preservation": 1.0,
+      "samples": [
+        {
+          "src": "Do you have a fever of 102 °F for 3 days?",
+          "hyp": "क्या आपको 3 दिनों से 102 डिग्री फ़ारेनहाइट बुखार है",
+          "ms": 2219.2,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "I do not have a cough, but I have chest pain.",
+          "hyp": "मुझे खाँसी नहीं है लेकिन मुझे सीने में दर्द है ।",
+          "ms": 2220.3,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "Are you experiencing shortness of breath when lying down?",
+          "hyp": "क्या आपको लेटते समय सांस की तकलीफ महसूस होती है",
+          "ms": 1616.2,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "My father had diabetes last year.",
+          "hyp": "मेरे पिता को पिछले साल मधुमेह था ।",
+          "ms": 1363.4,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "Do you have pain in your right knee?",
+          "hyp": "क्या आपको दाहिने घुटने में दर्द है",
+          "ms": 1412.5,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "I cannot breathe right now.",
+          "hyp": "मैं अभी सांस नहीं ले पा रहा हूँ ।",
+          "ms": 1320.8,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "I have nausea without vomiting for 2 days.",
+          "hyp": "मुझे 2 दिनों से बिना उल्टी के मतली हो रही है ।",
+          "ms": 2049.1,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "Maybe I have a skin rash, I am not sure.",
+          "hyp": "शायद मुझे त्वचा पर दाने हैं । मुझे यकीन नहीं है ।",
+          "ms": 800.5,
+          "num_ok": true,
+          "neg_ok": true
+        }
+      ]
+    },
+    "mar_Deva": {
+      "n": 8,
+      "p50_ms": 585.6,
+      "numeric_preservation": 1.0,
+      "negation_preservation": 0.75,
+      "samples": [
+        {
+          "src": "Do you have a fever of 102 °F for 3 days?",
+          "hyp": "तुम्हाला 3 दिवस 102°F ताप आहे का",
+          "ms": 538.2,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "I do not have a cough, but I have chest pain.",
+          "hyp": "मला खोकला नाही पण छाती दुखत आहे .",
+          "ms": 585.6,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "Are you experiencing shortness of breath when lying down?",
+          "hyp": "झोपताना तुम्हाला श्वास घेण्यास त्रास होत आहे का ?",
+          "ms": 576.2,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "My father had diabetes last year.",
+          "hyp": "माझ्या वडिलांना गेल्या वर्षी मधुमेह होता .",
+          "ms": 446.0,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "Do you have pain in your right knee?",
+          "hyp": "तुम्हाला उजव्या गुडघ्यात वेदना होत आहेत का",
+          "ms": 525.4,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "I cannot breathe right now.",
+          "hyp": "मला आत्ता श्वास घेता येत नाही .",
+          "ms": 612.0,
+          "num_ok": true,
+          "neg_ok": true
+        },
+        {
+          "src": "I have nausea without vomiting for 2 days.",
+          "hyp": "मला 2 दिवस उलट्या न करता मळमळ होते आहे .",
+          "ms": 1441.1,
+          "num_ok": true,
+          "neg_ok": false
+        },
+        {
+          "src": "Maybe I have a skin rash, I am not sure.",
+          "hyp": "कदाचित मला त्वचेवर पुरळ आहे . . . मला खात्री नाही .",
+          "ms": 1506.1,
+          "num_ok": true,
+          "neg_ok": true
+        }
+      ]
+    }
+  },
+  "indictrans2_indic_to_en": [
+    {
+      "src_lang": "hin_Deva",
+      "src": "मुझे बुखार नहीं है लेकिन खांसी है।",
+      "gloss": "no fever, yes cough",
+      "hyp": "I don 't have a fever but I have a cough .",
+      "ms": 1302.4
+    },
+    {
+      "src_lang": "hin_Deva",
+      "src": "मुझे तीन दिन से 102 डिग्री बुखार है।",
+      "gloss": "102 fever 3 days",
+      "hyp": "I have had a 102 degree fever for three days .",
+      "ms": 721.3
+    },
+    {
+      "src_lang": "mar_Deva",
+      "src": "मला ताप नाही पण खोकला आहे.",
+      "gloss": "no fever, yes cough",
+      "hyp": "I don 't have a fever but I have a cough .",
+      "ms": 812.1
+    },
+    {
+      "src_lang": "mar_Deva",
+      "src": "मला श्वास घेता येत नाही.",
+      "gloss": "cannot breathe",
+      "hyp": "I can 't breathe .",
+      "ms": 519.6
+    },
+    {
+      "src_lang": "mar_Deva",
+      "src": "माझ्या उजव्या गुडघ्यात दुखतंय.",
+      "gloss": "right knee pain",
+      "hyp": "I have pain in my right knee .",
+      "ms": 573.8
+    }
+  ],
+  "opus_mt_v7_1_baseline": {
+    "backend": "opus_mt",
+    "quantize_int8_cpu": false,
+    "pairs": {
+      "en->hin": {
+        "n": 8,
+        "mean_latency_ms": 301.7,
+        "p50_latency_ms": 238.7,
+        "numeric_preservation_rate": 1.0,
+        "negation_preservation_rate": 1.0,
+        "samples": [
+          {
+            "src": "Do you have a fever of 102 °F for 3 days?",
+            "hyp": "क्या आपको 3 दिन तक 102 डिग्री ° का बुखार है?",
+            "ms": 929.68,
+            "num_ok": true,
+            "neg_ok": true
+          },
+          {
+            "src": "I do not have a cough, but I have chest pain.",
+            "hyp": "मेरे पास माइग्रेन नहीं है, लेकिन मेरे सीने में दर्द है.",
+            "ms": 244.53,
+            "num_ok": true,
+            "neg_ok": true
+          },
+          {
+            "src": "Are you experiencing shortness of breath when lying down?",
+            "hyp": "क्या आप नीचे लेट जाते वक्‍त साँस की कमी महसूस कर रहे हैं?",
+            "ms": 276.99,
+            "num_ok": true,
+            "neg_ok": true
+          },
+          {
+            "src": "My father had diabetes last year.",
+            "hyp": "पिछले साल मेरे पिता डायबिटीज़ से पीड़ित थे ।",
+            "ms": 159.59,
+            "num_ok": true,
+            "neg_ok": true
+          }
+        ]
+      },
+      "en->mar": {
+        "n": 8,
+        "mean_latency_ms": 139.3,
+        "p50_latency_ms": 132.7,
+        "numeric_preservation_rate": 0.75,
+        "negation_preservation_rate": 0.875,
+        "samples": [
+          {
+            "src": "Do you have a fever of 102 °F for 3 days?",
+            "hyp": "▪ ताप कमी झाल्यावर ताप कमी होतो का?",
+            "ms": 164.55,
+            "num_ok": false,
+            "neg_ok": true
+          },
+          {
+            "src": "I do not have a cough, but I have chest pain.",
+            "hyp": "पण, मला हे माहीत नव्हतं की मी खूप निराश आहे.",
+            "ms": 206.38,
+            "num_ok": true,
+            "neg_ok": false
+          },
+          {
+            "src": "Are you experiencing shortness of breath when lying down?",
+            "hyp": "तुम्ही सांत्वन कसे मिळवू शकता?",
+            "ms": 112.48,
+            "num_ok": true,
+            "neg_ok": true
+          },
+          {
+            "src": "My father had diabetes last year.",
+            "hyp": "माझे वडील आजारी पडले.",
+            "ms": 99.13,
+            "num_ok": true,
+            "neg_ok": true
+          }
+        ]
+      }
+    },
+    "indic_to_en_probe": {
+      "hi->en": {
+        "hyp": "I don't have a fever but a cough.",
+        "ms": 151.62
+      },
+      "mr->en": {
+        "hyp": "I don't want to eat a cold.",
+        "ms": 177.77
+      }
+    }
+  },
+  "safety_policy": "TRANSLATION_IS_DRAFT_ONLY_NEVER_WRITES_MEDICAL_EVIDENCE_DIRECTLY"
+}

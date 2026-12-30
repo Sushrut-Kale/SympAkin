@@ -1,0 +1,235 @@
+{
+  "generated_at_utc": "2026-12-30T18:54:31Z",
+  "historical_records_checked": 25,
+  "missing_files": [],
+  "hash_mismatches": [],
+  "v7_1_small_artifact_files_verified": 93,
+  "v7_1_small_artifact_mismatches": 0,
+  "records": [
+    {
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/ddxplus_metadata.json",
+      "category": "frozen_v3_1",
+      "exists": true,
+      "size_bytes": 120275,
+      "sha256": "c8a740b7ab4b6c3588d7cdc52225939f7499b9afcb382e5d6ff564d0e3121226",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "documentation/v3_1/FINAL_SYSTEM_STATUS_V3_1.json",
+      "category": "historical_manifest",
+      "exists": true,
+      "size_bytes": 6131,
+      "sha256": "a95d0ef01c7254fc7f86750fbf91475981984baf6f60309fccdc8ecd9ef1d552",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "documentation/v5_0_e_r/FINAL_REMEDIATION_STATUS_V5_0_E_R.json",
+      "category": "historical_manifest",
+      "exists": true,
+      "size_bytes": 1214,
+      "sha256": "9808edd4ed3921f7c2fc2bd284a99ddad595caf5a666578740bd30449264ee9c",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "documentation/v6_0_c/FINAL_FRONTEND_STATUS_V6_0_C.json",
+      "category": "historical_manifest",
+      "exists": true,
+      "size_bytes": 1840,
+      "sha256": "c5b97611c5e307da6361c5f12e6b8a9ba830779eeb06e4ae4deb0ff67785658b",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "documentation/v7_0_a/SPEECH_MODEL_LICENSE_REGISTRY.json",
+      "category": "historical_manifest",
+      "exists": true,
+      "size_bytes": 7872,
+      "sha256": "99a2a34c90989ef53b715fe0a0d9e05743fa25d370659073793ae4d80023a1df",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "documentation/v7_0_b/FINAL_DIGITAL_HUMAN_STATUS_V7_0_B.json",
+      "category": "historical_manifest",
+      "exists": true,
+      "size_bytes": 3113,
+      "sha256": "8e7e5d4e0ef50ee522dccf6a2ed46f4adef91c01096d7c295708cf8b1d15c144",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "documentation/v7_1/FINAL_MULTILINGUAL_STATUS_V7_1.json",
+      "category": "historical_manifest",
+      "exists": true,
+      "size_bytes": 23693,
+      "sha256": "fd254aaf6c9ece6981f317573377da344a1703f976c9c7a3cc09c307fc650aa3",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "documentation/v7_1/V7_1_ACCEPTANCE_GATES.json",
+      "category": "historical_manifest",
+      "exists": true,
+      "size_bytes": 13343,
+      "sha256": "5b6df4cc5dd5b587760d78e4412feb900f0f38f674300daf164932478a419749",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "documentation/v7_1/MULTILINGUAL_RELEASE_MANIFEST.json",
+      "category": "historical_manifest",
+      "exists": true,
+      "size_bytes": 1044,
+      "sha256": "0997d06b97ebcf23c06c51cabaa7d240f5ee0640012ae84d77959f006b43e147",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "artifacts\\multilingual_v7_1\\recordings\\v7_1_multilingual_demo.mp4",
+      "category": "historical_recording",
+      "exists": true,
+      "size_bytes": 2024110,
+      "sha256": "abfafe801740f33a96fcf92eeee2dee7403d53d9ee34027827173e6b4ef74708",
+      "expected_sha256": "abfafe801740f33a96fcf92eeee2dee7403d53d9ee34027827173e6b4ef74708",
+      "status": "VERIFIED_MATCH"
+    },
+    {
+      "path": "artifacts/digital_human_v7_0_b/recordings/v7_0_b_digital_human_demo.mp4",
+      "category": "historical_recording",
+      "exists": true,
+      "size_bytes": 6014381,
+      "sha256": "b8dcf3ab736e12233b23eecbd00042d05b0f56fafbbb8cba130d86a2137ee51d",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
+      "category": "frozen_v3_1",
+      "exists": true,
+      "size_bytes": 234952,
+      "sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_manifest.json",
+      "category": "frozen_v3_1",
+      "exists": true,
+      "size_bytes": 2309,
+      "sha256": "87f615172353dc710981f435bb42a73c122b7682679b6fe6110c0381ae0d8a6a",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "nlp/multilingual/context/assertion_and_context.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 12003,
+      "sha256": "2961e4b76e3fc3ef74c62abffe76b832516f6683be07ba9e0a1da97439f2e45f",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "nlp/multilingual/entity_recognition/extractor.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 17530,
+      "sha256": "3d46cb3cda06d25a7b47b0cfbb050f78b6ab64a8bdbc805ed633e20095835e42",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "nlp/multilingual/terminology/lexicon_seed.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 29326,
+      "sha256": "421aaddbe0fe540d8d5c1c66942a352a72ad6ec6a2955f911e679aff67056a17",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "nlp/multilingual/terminology/build_registry.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 10301,
+      "sha256": "abf3aff9365b4015a331417dab8fb00efd5fb487cd67b552f422436ec35d0bbc",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "nlp/multilingual/translation/local_translator.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 10449,
+      "sha256": "617357b8919383fbd6014321577ac2d43204860e2e819056ddc84c33a7b45b92",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "nlp/multilingual/transliteration/transliterator.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 13773,
+      "sha256": "1b2f73539e0822fb9aa157be3cf6576a9a152b1907a8f2a43a08a1253ddb8497",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "nlp/multilingual/language_detection/lid.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 17579,
+      "sha256": "2af26be9766144da14b79e4bba1f681a964cba74e98d0fb508a32da04dab3738",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "voice/multilingual/tts/marathi_kokoro.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 12353,
+      "sha256": "649d3dd2f1260e4224acda54a2b5e8b8a12dfdbe23cf07a6cbbe4c29183eaa64",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "voice/workers/voice_worker_server.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 25153,
+      "sha256": "fadcdf3df5bc101e6d1cb5077c8a782618d71dc0a5923ecd0e94ec65f22ed723",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "backend/app/api/v1/routes.py",
+      "category": "source_pre_v8",
+      "exists": true,
+      "size_bytes": 24713,
+      "sha256": "63a900a4cfd58613efa8cf463ec7ea69ac3b8ba29af559918ef91e0e1ba4d93d",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_manifest.json",
+      "category": "frozen_v3_1",
+      "exists": true,
+      "size_bytes": 2309,
+      "sha256": "87f615172353dc710981f435bb42a73c122b7682679b6fe6110c0381ae0d8a6a",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    },
+    {
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
+      "category": "frozen_v3_1",
+      "exists": true,
+      "size_bytes": 234952,
+      "sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+      "expected_sha256": null,
+      "status": "HASH_RECORDED"
+    }
+  ]
+}

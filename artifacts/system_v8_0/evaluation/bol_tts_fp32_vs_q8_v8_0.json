@@ -1,0 +1,33 @@
+{
+  "phrase": "नमस्कार. मला ताप, खोकला आणि उजव्या गुडघ्यात दुखतंय. श्वास घेता येत नाही.",
+  "fp32": {
+    "engine": "bol_tts_marathi_fp32",
+    "latency_ms": 2936.62,
+    "duration_seconds": 8.155,
+    "rtf": 0.3601,
+    "diagnostics": {
+      "quantized_q8": false,
+      "bos_eos_stripped": true,
+      "style_input_key": "style",
+      "supports_speed_input": true,
+      "speed_ignored_if_unsupported": false
+    },
+    "model_bytes": 325500108
+  },
+  "q8": {
+    "engine": "bol_tts_marathi_q8",
+    "latency_ms": 2616.91,
+    "duration_seconds": 7.53,
+    "rtf": 0.3475,
+    "diagnostics": {
+      "quantized_q8": true,
+      "bos_eos_stripped": true,
+      "style_input_key": "ref_s",
+      "supports_speed_input": false,
+      "speed_ignored_if_unsupported": false
+    },
+    "model_bytes": 283189621
+  },
+  "speedup_pct": 10.89,
+  "size_reduction_pct": 13.0
+}

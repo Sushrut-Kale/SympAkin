@@ -91,7 +91,8 @@ class KokoroTtsEngine:
         self.voices_path = voices_path
         self.default_voice = default_voice
         sess_opts = ort.SessionOptions()
-        sess_opts.intra_op_num_threads = 6
+        # V7.1 benchmarked optimum on 28-logical-core hybrid CPU: 8 threads beats 6 by 32-33%
+        sess_opts.intra_op_num_threads = 8
         sess_opts.inter_op_num_threads = 1
         sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         sess_opts.add_session_config_entry("session.intra_op.allow_spinning", "0")

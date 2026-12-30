@@ -135,12 +135,16 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) => setPreferences({ selectedVoice: e.target.value })}
                   className="w-full rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-xs text-[#173C55]"
                 >
-                  <option value="am_michael">Dr. Michael (Kokoro US Male · Apache-2.0 · Exact Phoneme Sync)</option>
-                  <option value="bm_george">Dr. George (Kokoro UK Male · Apache-2.0 · Exact Phoneme Sync)</option>
-                  <option value="af_heart">Dr. Heart (Kokoro US Female · Apache-2.0 · Exact Phoneme Sync)</option>
-                  <option value="bf_emma">Dr. Emma (Kokoro UK Female · Apache-2.0 · Exact Phoneme Sync)</option>
-                  <option value="en_US-ryan-medium">Ryan (Piper · Research-Only/Non-Commercial · Acoustic DP Sync)</option>
-                  <option value="en_GB-alan-medium">Alan (Piper · Non-Commercial/Restricted · Acoustic DP Sync)</option>
+                  <option value="am_michael">Dr. Michael (Kokoro EN-US Male · Apache-2.0 · Model-Derived Timing)</option>
+                  <option value="bm_george">Dr. George (Kokoro EN-GB Male · Apache-2.0 · Model-Derived Timing)</option>
+                  <option value="af_heart">Dr. Heart (Kokoro EN-US Female · Apache-2.0 · Model-Derived Timing)</option>
+                  <option value="bf_emma">Dr. Emma (Kokoro EN-GB Female · Apache-2.0 · Model-Derived Timing)</option>
+                  <option value="hm_omega">Dr. Omega (Kokoro Hindi Male · Apache-2.0 · Model-Derived Timing)</option>
+                  <option value="hf_alpha">Dr. Alpha (Kokoro Hindi Female · Apache-2.0 · Model-Derived Timing)</option>
+                  <option value="mm_vivek">Dr. Vivek (Bol Marathi/Minglish Male · Apache-2.0 · Model-Derived Timing)</option>
+                  <option value="mf_asha">Dr. Asha (Bol Marathi/Minglish Female · Apache-2.0 · Model-Derived Timing)</option>
+                  <option value="en_US-ryan-medium">Ryan (Piper EN · Research-Only/Non-Commercial · Acoustic DP Sync)</option>
+                  <option value="en_GB-alan-medium">Alan (Piper EN · Non-Commercial/Restricted · Acoustic DP Sync)</option>
                 </select>
               </div>
               <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 space-y-1.5">

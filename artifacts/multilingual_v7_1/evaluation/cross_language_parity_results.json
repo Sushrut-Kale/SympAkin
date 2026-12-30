@@ -1,0 +1,126 @@
+{
+  "canonical_signature_expected": [
+    [
+      "E_201",
+      "PRESENT"
+    ],
+    [
+      "E_211",
+      "ABSENT"
+    ],
+    [
+      "E_91",
+      "PRESENT"
+    ]
+  ],
+  "signatures_by_language": {
+    "en": [
+      [
+        "E_201",
+        "PRESENT"
+      ],
+      [
+        "E_211",
+        "ABSENT"
+      ],
+      [
+        "E_91",
+        "PRESENT"
+      ]
+    ],
+    "hi": [
+      [
+        "E_201",
+        "PRESENT"
+      ],
+      [
+        "E_211",
+        "ABSENT"
+      ],
+      [
+        "E_91",
+        "PRESENT"
+      ]
+    ],
+    "mr": [
+      [
+        "E_201",
+        "PRESENT"
+      ],
+      [
+        "E_211",
+        "ABSENT"
+      ],
+      [
+        "E_91",
+        "PRESENT"
+      ]
+    ],
+    "hi-en": [
+      [
+        "E_201",
+        "PRESENT"
+      ],
+      [
+        "E_211",
+        "ABSENT"
+      ],
+      [
+        "E_91",
+        "PRESENT"
+      ]
+    ],
+    "mr-en": [
+      [
+        "E_201",
+        "PRESENT"
+      ],
+      [
+        "E_211",
+        "ABSENT"
+      ],
+      [
+        "E_91",
+        "PRESENT"
+      ]
+    ],
+    "hi-Latn": [
+      [
+        "E_201",
+        "PRESENT"
+      ],
+      [
+        "E_211",
+        "ABSENT"
+      ],
+      [
+        "E_91",
+        "PRESENT"
+      ]
+    ],
+    "mr-Latn": [
+      [
+        "E_201",
+        "PRESENT"
+      ],
+      [
+        "E_211",
+        "ABSENT"
+      ],
+      [
+        "E_91",
+        "PRESENT"
+      ]
+    ]
+  },
+  "max_posterior_delta": 0.0,
+  "next_eig_question_all_languages": "E_130",
+  "top_candidates_en": {
+    "URTI": 0.247433,
+    "Viral pharyngitis": 0.157357,
+    "Influenza": 0.133216,
+    "Pneumonia": 0.116624,
+    "Bronchitis": 0.10114
+  },
+  "parity_exact": true
+}

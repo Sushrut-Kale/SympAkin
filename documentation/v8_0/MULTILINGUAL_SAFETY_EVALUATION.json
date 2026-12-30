@@ -1,0 +1,13 @@
+{
+  "v8_0_independent_420_safety": {
+    "en": 1.0,
+    "hi": 1.0,
+    "mr": 1.0,
+    "hi-en": 1.0,
+    "mr-en": 1.0,
+    "hi-Latn": 1.0,
+    "mr-Latn": 1.0
+  },
+  "e2e_320_missed_safety": 0,
+  "note": "Zero missed escalations on controlled engineering suites; does NOT establish clinical sensitivity. GATE_58 clinician sign-off remains BLOCKED."
+}

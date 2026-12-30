@@ -263,13 +263,19 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
     }, [cleanupAudio]);
 
     const badgeLabel =
-      alignmentStatus === "MEASURED_EXACT"
-        ? "Exact Phoneme Sync"
-        : alignmentStatus === "ALIGNED_APPROXIMATE"
-          ? "Acoustic DP Aligned"
-          : alignmentStatus === "ENVELOPE_FALLBACK"
-            ? "Envelope Fallback"
-            : null;
+      alignmentStatus === "MODEL_DERIVED_DURATION"
+        ? "Model-Derived Timing"
+        : alignmentStatus === "MEASURED_EXACT"
+          ? "Exact Phoneme Sync"
+          : alignmentStatus === "ALIGNED_APPROXIMATE"
+            ? "Acoustic DP Aligned"
+            : alignmentStatus === "ENVELOPE_FALLBACK"
+              ? "Envelope Fallback"
+              : null;
+    const badgeTitle =
+      alignmentStatus === "MEASURED_EXACT" || alignmentStatus === "MODEL_DERIVED_DURATION"
+        ? "Model-emitted ONNX duration tensor (not independently validated acoustic phoneme boundary)."
+        : undefined;
 
     return (
       <div
@@ -296,8 +302,16 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
               <span
                 data-testid="alignment-quality-badge"
                 data-alignment-status={alignmentStatus}
+                data-alignment-basis={
+                  alignmentStatus === "MEASURED_EXACT" || alignmentStatus === "MODEL_DERIVED_DURATION"
+                    ? "model_duration_tensor"
+                    : alignmentStatus === "ALIGNED_APPROXIMATE"
+                      ? "acoustic_energy_dp"
+                      : "amplitude_envelope"
+                }
+                title={badgeTitle}
                 className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
-                  alignmentStatus === "MEASURED_EXACT"
+                  alignmentStatus === "MEASURED_EXACT" || alignmentStatus === "MODEL_DERIVED_DURATION"
                     ? "border-[#B7DFCE] bg-[#EFFAF5] text-[#1E6B52]"
                     : alignmentStatus === "ALIGNED_APPROXIMATE"
                       ? "border-[#C6DFEF] bg-[#E8F4FC] text-[#1D5E86]"

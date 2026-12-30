@@ -1,0 +1,136 @@
+{
+  "v7_1_saved_sample_analysis": {
+    "fleurs_en_us_forced_en": {
+      "n_inspected_samples": 5,
+      "script_mismatch_latin_output_count": 0,
+      "repetition_loop_count": 0,
+      "substitutions": 0,
+      "deletions": 0,
+      "insertions": 1,
+      "ref_words": 129,
+      "wer_indic_norm": 0.0078,
+      "original_v7_1_wer_norm": 0.0361
+    },
+    "fleurs_hi_in_forced_hi": {
+      "n_inspected_samples": 5,
+      "script_mismatch_latin_output_count": 0,
+      "repetition_loop_count": 1,
+      "substitutions": 60,
+      "deletions": 7,
+      "insertions": 5,
+      "ref_words": 117,
+      "wer_indic_norm": 0.6154,
+      "original_v7_1_wer_norm": 0.6
+    },
+    "fleurs_mr_in_forced_mr": {
+      "n_inspected_samples": 5,
+      "script_mismatch_latin_output_count": 2,
+      "repetition_loop_count": 0,
+      "substitutions": 95,
+      "deletions": 3,
+      "insertions": 21,
+      "ref_words": 103,
+      "wer_indic_norm": 1.1553,
+      "original_v7_1_wer_norm": 1.0904
+    }
+  },
+  "live_whisper_small_config_probes": {
+    "language_mr_transcribe_greedy": {
+      "corpus_wer_norm": 1.1887,
+      "sub": 196,
+      "del": 0,
+      "ins": 56,
+      "ref_words": 212,
+      "latin_script_outputs": 2,
+      "repetition_loops": 0,
+      "examples": [
+        {
+          "file": "6240777679217321109.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्या",
+          "hyp": "Satellite phone hi samane tha mobile phone chi badalne jee jaga naste. Karan phone call karne sathi, apan satellite dars",
+          "wer": 1.2174
+        },
+        {
+          "file": "4505159429098835480.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्या",
+          "hyp": "अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़ा बाहिर असने आवश्चक आहे अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़ा बाहिर असने आवश",
+          "wer": 1.4783
+        }
+      ]
+    },
+    "language_mr_transcribe_beam5": {
+      "corpus_wer_norm": 1.0613,
+      "sub": 163,
+      "del": 33,
+      "ins": 29,
+      "ref_words": 212,
+      "latin_script_outputs": 1,
+      "repetition_loops": 1,
+      "examples": [
+        {
+          "file": "6240777679217321109.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्या",
+          "hyp": "Satellite Phon hi samane tha mobile phon chi badalnaji jaga naste. Karan, phon call karna sathi, apan Satellite dharsana",
+          "wer": 1.1739
+        },
+        {
+          "file": "4505159429098835480.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्या",
+          "hyp": "अपन साटलाइट गर शवनय साथी सपष्ष्ट लाईन सह गरा बाहिर असने आवशक आहे",
+          "wer": 0.9565
+        }
+      ]
+    },
+    "auto_detect_transcribe_greedy": {
+      "corpus_wer_norm": 1.1934,
+      "sub": 196,
+      "del": 0,
+      "ins": 57,
+      "ref_words": 212,
+      "latin_script_outputs": 2,
+      "repetition_loops": 0,
+      "examples": [
+        {
+          "file": "6240777679217321109.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्या",
+          "hyp": "Satellite phone hi samane tha mobile phone chi badalne jee jaga naste. Karan phone call karne sathi, apan satellite dars",
+          "wer": 1.2174
+        },
+        {
+          "file": "4505159429098835480.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्या",
+          "hyp": "अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़ा बाहिर असने आवश्चक आहे अपन साटलाइट गर शवनय साटी शबष्ट लाईन सभग़ा बाहिर असने आवश",
+          "wer": 1.4783
+        }
+      ]
+    },
+    "language_mr_translate_check": {
+      "corpus_wer_norm": 1.1415,
+      "sub": 178,
+      "del": 32,
+      "ins": 32,
+      "ref_words": 212,
+      "latin_script_outputs": 10,
+      "repetition_loops": 0,
+      "examples": [
+        {
+          "file": "6240777679217321109.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्या",
+          "hyp": "Satellite phones are not the place to change mobile phones. Because we need to stay out of the house on the first line t",
+          "wer": 1.2174
+        },
+        {
+          "file": "4505159429098835480.wav",
+          "ref": "सॅटेलाइट फोन ही सामान्यत: मोबाइल फोनची बदल्ण्याची जागा नसते, कारण फोन कॉल करण्या",
+          "hyp": "The phone is not available in the mobile phone's place, so we need to come out of the line to call the phone.",
+          "wer": 1.0435
+        }
+      ]
+    }
+  },
+  "whisper_engine_notes": {
+    "has_language_param": true,
+    "has_task_transcribe": false,
+    "device_used_for_probe": "cuda"
+  }
+}

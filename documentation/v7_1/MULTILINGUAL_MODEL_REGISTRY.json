@@ -1,0 +1,19 @@
+{
+  "lid": "sympakin_lid_lexicon_v7_1_0",
+  "transliteration": "aksharantar_hin_mar + curated_medical",
+  "embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (Apache-2.0)",
+  "translation": [
+    "prajdabre/rotary-indictrans2-*-dist-200M (MIT)",
+    "Helsinki-NLP/opus-mt-* (Apache-2.0)"
+  ],
+  "asr": [
+    "openai/whisper-small.en (Apache-2.0)",
+    "openai/whisper-small (Apache-2.0)"
+  ],
+  "tts": [
+    "hexgrad/Kokoro-82M EN+HI (Apache-2.0)",
+    "shreyask/bol-tts-marathi-onnx (Apache-2.0)",
+    "rhasspy/piper-voices mr_IN-google (CC-BY-SA-4.0)",
+    "rhasspy/piper-voices hi_IN-rohan (IITM IndicTTS)"
+  ]
+}

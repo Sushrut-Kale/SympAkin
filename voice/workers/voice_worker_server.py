@@ -50,13 +50,36 @@ class VoiceWorkerRuntime:
         self.state = "MODEL_LOADING"
         self.error_detail: str | None = None
         self.asr_engine: LocalWhisperEngine | None = None
+        self.asr_multilingual_engine: LocalWhisperEngine | None = None
         self.kokoro_engine: KokoroTtsEngine | None = None
         self.piper_engine: PiperTtsEngine | None = None
+        self.marathi_tts_engine: Any = None
         self.vad_silero: SileroOnnxVad | None = None
         self.vad_webrtc: WebRtcVadDetector | None = None
         self.device_override = device
 
         self._load_models()
+
+    def _ensure_multilingual_asr(self) -> LocalWhisperEngine | None:
+        if self.asr_multilingual_engine is not None:
+            return self.asr_multilingual_engine
+        multi_dir = self.settings.asr_model_dir.parent / "whisper-small"
+        if multi_dir.is_dir():
+            eng = LocalWhisperEngine(multi_dir, device=self.device_override, model_label="whisper-small-multilingual")
+            eng.warmup()
+            self.asr_multilingual_engine = eng
+        return self.asr_multilingual_engine
+
+    def _ensure_marathi_tts(self) -> Any:
+        if self.marathi_tts_engine is not None:
+            return self.marathi_tts_engine
+        bol_dir = ROOT / "artifacts" / "multilingual_v7_1" / "models" / "tts" / "bol_tts_marathi_onnx"
+        if (bol_dir / "onnx" / "model.onnx").is_file():
+            from voice.multilingual.tts.marathi_kokoro import MarathiBolTtsEngine
+            eng = MarathiBolTtsEngine(bol_dir, use_quantized=False, default_voice="mm_vivek", intra_threads=8)
+            eng.warmup()
+            self.marathi_tts_engine = eng
+        return self.marathi_tts_engine
 
     def _load_models(self) -> None:
         errs: list[str] = []
@@ -153,30 +176,46 @@ class VoiceWorkerRuntime:
         }
 
     def capabilities(self) -> dict[str, Any]:
+        multi_asr_avail = (self.settings.asr_model_dir.parent / "whisper-small").is_dir()
+        mr_tts_avail = (ROOT / "artifacts" / "multilingual_v7_1" / "models" / "tts" / "bol_tts_marathi_onnx" / "onnx" / "model.onnx").is_file()
         return {
             "candidate_id": self.settings.candidate_id,
             "offline_only": True,
-            "asr_models": [self.asr_engine.model_label] if self.asr_engine else [],
-            "asr_supported_languages": ["en"],
+            "asr_models": [m for m in ([self.asr_engine.model_label] if self.asr_engine else []) + (["whisper-small-multilingual"] if multi_asr_avail else [])],
+            "asr_supported_languages": ["en", "hi", "mr", "auto"] if multi_asr_avail else ["en"],
             "multilingual_interface_prepared": ["hi", "mr"],
-            "multilingual_qualified": False,
+            "multilingual_qualified": bool(multi_asr_avail and self.kokoro_engine is not None and mr_tts_avail),
             "tts_engines": [
                 name
-                for name, ready in (("kokoro", self.kokoro_engine is not None), ("piper", self.piper_engine is not None))
+                for name, ready in (
+                    ("kokoro", self.kokoro_engine is not None),
+                    ("piper", self.piper_engine is not None),
+                    ("bol_tts_marathi", mr_tts_avail),
+                )
                 if ready
             ],
-            "tts_voices": ["am_michael", "bm_george", "af_heart", "bf_emma", "am_adam"] if self.kokoro_engine else ["en_US-ryan-medium"],
+            "tts_voices": (
+                ["am_michael", "bm_george", "af_heart", "bf_emma", "am_adam", "hm_omega", "hm_psi", "hf_alpha", "hf_beta"]
+                if self.kokoro_engine else ["en_US-ryan-medium"]
+            ) + (["mm_vivek", "mf_asha", "mf_mukta", "mm_dnyanesh"] if mr_tts_avail else []),
             "voice_licenses": {
                 "am_michael": "Apache-2.0 (Kokoro-82M)",
                 "bm_george": "Apache-2.0 (Kokoro-82M)",
                 "af_heart": "Apache-2.0 (Kokoro-82M)",
                 "bf_emma": "Apache-2.0 (Kokoro-82M)",
+                "hm_omega": "Apache-2.0 (Kokoro-82M Hindi)",
+                "hm_psi": "Apache-2.0 (Kokoro-82M Hindi)",
+                "hf_alpha": "Apache-2.0 (Kokoro-82M Hindi)",
+                "hf_beta": "Apache-2.0 (Kokoro-82M Hindi)",
+                "mm_vivek": "Apache-2.0 (bol-tts-marathi-onnx; Rasa/IndicVoices-R/IndicTTS_Marathi)",
+                "mf_asha": "Apache-2.0 (bol-tts-marathi-onnx; Rasa/IndicVoices-R/IndicTTS_Marathi)",
                 "en_US-ryan-medium": "Research-Only / Non-Commercial (Lessac lineage)",
                 "en_GB-alan-medium": "Non-Commercial / Restricted (Mycroft Mimic3 apope_low)",
             },
             "timeline_version": "1.0.0",
             "alignment_modes": {
-                "kokoro": "MEASURED_EXACT (onnx duration tensor via create_timed)",
+                "kokoro": "MODEL_DERIVED_DURATION (legacy status MEASURED_EXACT; onnx duration tensor)",
+                "bol_tts_marathi": "MODEL_DERIVED_DURATION (onnx pred_dur tensor, BOS/EOS stripped)",
                 "piper": "ALIGNED_APPROXIMATE (eSpeak-NG IPA + acoustic RMS DP)",
             },
             "speech_rate_range": [self.settings.min_speech_rate, self.settings.max_speech_rate],
@@ -243,13 +282,21 @@ class VoiceWorkerRuntime:
                     "preprocessing_warnings": list(prep.warnings),
                 }
 
-            prompt = SYMPTOM_BIAS_PROMPT if use_prompt else None
+            prompt = SYMPTOM_BIAS_PROMPT if (use_prompt and language.lower().startswith("en")) else None
+            use_lang = language.lower()
+            active_asr = self.asr_engine
+            asr_lang_arg: str | None = use_lang
+            if use_lang in ("hi", "mr", "auto", "hi-en", "mr-en", "mixed"):
+                multi = self._ensure_multilingual_asr()
+                if multi is not None:
+                    active_asr = multi
+                asr_lang_arg = None if use_lang in ("auto", "hi-en", "mr-en", "mixed") else use_lang[:2]
             with self._asr_lock:
                 try:
-                    asr_res = self.asr_engine.transcribe_array(
+                    asr_res = active_asr.transcribe_array(
                         prep.samples_16k,
                         sample_rate=16000,
-                        language=language,
+                        language=asr_lang_arg or "en",
                         bias_prompt=prompt,
                         cancel_event=cancel_ev,
                     )
@@ -299,35 +346,47 @@ class VoiceWorkerRuntime:
             text = str(data.get("text") or "").strip()
             voice_id = data.get("voice_id")
             raw_engine = data.get("engine")
-            if raw_engine:
-                engine_pref = str(raw_engine).lower()
-            elif isinstance(voice_id, str) and voice_id.startswith(("am_", "bm_", "af_", "bf_")):
-                engine_pref = "kokoro"
-            elif isinstance(voice_id, str) and voice_id.startswith(("en_", "en-")):
-                engine_pref = "piper"
-            else:
-                engine_pref = str(self.settings.default_tts_engine).lower()
             speed = float(data.get("speed") or self.settings.default_speech_rate)
+            # V7.1 multilingual voice routing (Hindi Kokoro Apache-2.0 & Marathi Bol TTS Apache-2.0)
+            if isinstance(voice_id, str) and voice_id.startswith(("mm_", "mf_")):
+                mr_eng = self._ensure_marathi_tts()
+                if mr_eng is None:
+                    raise RuntimeError("Marathi Bol TTS model not found locally.")
+                with self._tts_lock:
+                    res = mr_eng.synthesize(text=text, voice_id=voice_id, speed=speed, cancel_event=cancel_ev, session_id=data.get("session_id"))
+            elif isinstance(voice_id, str) and voice_id.startswith(("hm_", "hf_")) and self.kokoro_engine is not None:
+                from voice.multilingual.tts.hindi_piper_or_kokoro import synthesize_hindi_with_kokoro
+                with self._tts_lock:
+                    res = synthesize_hindi_with_kokoro(self.kokoro_engine, text=text, voice_id=voice_id, speed=speed, cancel_event=cancel_ev, session_id=data.get("session_id"))
+            else:
+                if raw_engine:
+                    engine_pref = str(raw_engine).lower()
+                elif isinstance(voice_id, str) and voice_id.startswith(("am_", "bm_", "af_", "bf_")):
+                    engine_pref = "kokoro"
+                elif isinstance(voice_id, str) and voice_id.startswith(("en_", "en-")):
+                    engine_pref = "piper"
+                else:
+                    engine_pref = str(self.settings.default_tts_engine).lower()
 
-            engine_obj: KokoroTtsEngine | PiperTtsEngine | None = None
-            if engine_pref == "piper" and self.piper_engine is not None:
-                engine_obj = self.piper_engine
-            elif self.kokoro_engine is not None:
-                engine_obj = self.kokoro_engine
-            elif self.piper_engine is not None:
-                engine_obj = self.piper_engine
+                engine_obj: KokoroTtsEngine | PiperTtsEngine | None = None
+                if engine_pref == "piper" and self.piper_engine is not None:
+                    engine_obj = self.piper_engine
+                elif self.kokoro_engine is not None:
+                    engine_obj = self.kokoro_engine
+                elif self.piper_engine is not None:
+                    engine_obj = self.piper_engine
 
-            if engine_obj is None:
-                raise RuntimeError(self.error_detail or "TTS engine unavailable")
+                if engine_obj is None:
+                    raise RuntimeError(self.error_detail or "TTS engine unavailable")
 
-            with self._tts_lock:
-                res = engine_obj.synthesize(
-                    text=text,
-                    voice_id=voice_id,
-                    speed=speed,
-                    cancel_event=cancel_ev,
-                    session_id=data.get("session_id"),
-                )
+                with self._tts_lock:
+                    res = engine_obj.synthesize(
+                        text=text,
+                        voice_id=voice_id,
+                        speed=speed,
+                        cancel_event=cancel_ev,
+                        session_id=data.get("session_id"),
+                    )
 
             return {
                 "request_id": req_id,

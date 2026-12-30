@@ -26,7 +26,7 @@ export interface CoarticulatedFrame {
   dominantViseme: string;
   dominantWeight: number;
   isBilabialClosed: boolean;
-  source: "MEASURED_EXACT" | "ALIGNED_APPROXIMATE" | "ENVELOPE_FALLBACK" | "SILENCE";
+  source: "MEASURED_EXACT" | "MODEL_DERIVED_DURATION" | "ALIGNED_APPROXIMATE" | "ENVELOPE_FALLBACK" | "SILENCE";
   audioTimeSec: number;
   invalidWeightCount: number;
 }
@@ -181,7 +181,9 @@ export function sampleCoarticulatedVisemes(
   const src =
     timeline.alignment_quality_status === "MEASURED_EXACT"
       ? "MEASURED_EXACT"
-      : "ALIGNED_APPROXIMATE";
+      : timeline.alignment_quality_status === "MODEL_DERIVED_DURATION"
+        ? "MODEL_DERIVED_DURATION"
+        : "ALIGNED_APPROXIMATE";
 
   return {
     weights,

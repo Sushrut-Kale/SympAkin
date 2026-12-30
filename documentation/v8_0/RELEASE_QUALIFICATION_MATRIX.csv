@@ -1,0 +1,10 @@
+capability,status,detail
+Frozen V3.1 Bayesian/EIG (49 conditions),QUALIFIED_RESEARCH,"143/143 main pytest, 100/100 cross-language parity"
+Multilingual NLP (EN/HI/MR/Mixed/Romanized),QUALIFIED_RESEARCH,"420 scenarios / 2,940 rows, 1.0000 task/safety/laterality"
+IndicTrans2-200M (.venv_mt isolated),QUALIFIED_DRAFT_ONLY,"transformers==4.47.1, 100% numeric/negation probes"
+English ASR,QUALIFIED_RESEARCH,openai/whisper-large-v3-turbo WER=0.0504
+Hindi ASR,RESTRICTED_EXPERIMENTAL,openai/whisper-large-v3-turbo WER=0.3108
+Marathi ASR,RESTRICTED_EXPERIMENTAL,steja/whisper-small-marathi WER=0.5186
+Code-mixed clinical ASR,UNQUALIFIED_NO_DATA,0 authentic code-mixed recordings
+EN/HI/MR TTS (Apache-2.0 defaults),QUALIFIED_RESEARCH,Kokoro EN/HI + Bol MR FP32/Q8 operational
+Clinical Diagnosis / Deployment,PROHIBITED_NOT_VALIDATED,GATE_57/58/59 BLOCKED

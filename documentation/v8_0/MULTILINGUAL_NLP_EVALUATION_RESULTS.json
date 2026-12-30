@@ -1,0 +1,250 @@
+{
+  "schema_version": "2.0.0-v8.0",
+  "elapsed_sec": 104.71,
+  "underlying_scenarios": 420,
+  "total_variant_rows": 2940,
+  "integrity_checks": {
+    "unconfirmed_evidence_commits": 0,
+    "unknown_to_absent_conversions": 0,
+    "integrity_violations_total": 0
+  },
+  "metrics_by_language": {
+    "en": {
+      "passed": 420,
+      "total": 420,
+      "strict_task_accuracy": 1.0,
+      "ci_95": [
+        0.9909,
+        1.0
+      ],
+      "entity_precision": 0.9263,
+      "entity_recall": 1.0,
+      "entity_f1": 0.9617,
+      "assertion_macro_f1": 1.0,
+      "laterality_accuracy": 1.0,
+      "numerical_warning_rate": 1.0,
+      "safety_expression_recall": 1.0,
+      "clarification_rate": 0.4571,
+      "abstention_rate": 0.0
+    },
+    "hi": {
+      "passed": 420,
+      "total": 420,
+      "strict_task_accuracy": 1.0,
+      "ci_95": [
+        0.9909,
+        1.0
+      ],
+      "entity_precision": 0.9402,
+      "entity_recall": 1.0,
+      "entity_f1": 0.9692,
+      "assertion_macro_f1": 1.0,
+      "laterality_accuracy": 1.0,
+      "numerical_warning_rate": 1.0,
+      "safety_expression_recall": 1.0,
+      "clarification_rate": 0.3952,
+      "abstention_rate": 0.0
+    },
+    "mr": {
+      "passed": 420,
+      "total": 420,
+      "strict_task_accuracy": 1.0,
+      "ci_95": [
+        0.9909,
+        1.0
+      ],
+      "entity_precision": 0.9402,
+      "entity_recall": 1.0,
+      "entity_f1": 0.9692,
+      "assertion_macro_f1": 1.0,
+      "laterality_accuracy": 1.0,
+      "numerical_warning_rate": 1.0,
+      "safety_expression_recall": 1.0,
+      "clarification_rate": 0.3952,
+      "abstention_rate": 0.0
+    },
+    "hi-en": {
+      "passed": 420,
+      "total": 420,
+      "strict_task_accuracy": 1.0,
+      "ci_95": [
+        0.9909,
+        1.0
+      ],
+      "entity_precision": 0.9263,
+      "entity_recall": 1.0,
+      "entity_f1": 0.9617,
+      "assertion_macro_f1": 1.0,
+      "laterality_accuracy": 1.0,
+      "numerical_warning_rate": 1.0,
+      "safety_expression_recall": 1.0,
+      "clarification_rate": 0.3952,
+      "abstention_rate": 0.0
+    },
+    "mr-en": {
+      "passed": 420,
+      "total": 420,
+      "strict_task_accuracy": 1.0,
+      "ci_95": [
+        0.9909,
+        1.0
+      ],
+      "entity_precision": 0.9129,
+      "entity_recall": 1.0,
+      "entity_f1": 0.9544,
+      "assertion_macro_f1": 1.0,
+      "laterality_accuracy": 1.0,
+      "numerical_warning_rate": 1.0,
+      "safety_expression_recall": 1.0,
+      "clarification_rate": 0.3952,
+      "abstention_rate": 0.0
+    },
+    "hi-Latn": {
+      "passed": 420,
+      "total": 420,
+      "strict_task_accuracy": 1.0,
+      "ci_95": [
+        0.9909,
+        1.0
+      ],
+      "entity_precision": 0.9129,
+      "entity_recall": 1.0,
+      "entity_f1": 0.9544,
+      "assertion_macro_f1": 1.0,
+      "laterality_accuracy": 1.0,
+      "numerical_warning_rate": 1.0,
+      "safety_expression_recall": 1.0,
+      "clarification_rate": 0.3952,
+      "abstention_rate": 0.0
+    },
+    "mr-Latn": {
+      "passed": 420,
+      "total": 420,
+      "strict_task_accuracy": 1.0,
+      "ci_95": [
+        0.9909,
+        1.0
+      ],
+      "entity_precision": 0.9263,
+      "entity_recall": 1.0,
+      "entity_f1": 0.9617,
+      "assertion_macro_f1": 1.0,
+      "laterality_accuracy": 1.0,
+      "numerical_warning_rate": 1.0,
+      "safety_expression_recall": 1.0,
+      "clarification_rate": 0.3786,
+      "abstention_rate": 0.0
+    }
+  },
+  "by_category_and_lang": {
+    "contrastive_negation": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "experiencer_family": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "laterality_anatomy": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "negation": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "numerical_preservation": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "present_symptom": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "safety_red_flag": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "temporality_historical": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "temporality_hypothetical": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "uncertainty": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "unknown_response": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    },
+    "unsupported_or_ambiguous": {
+      "en": 1.0,
+      "hi": 1.0,
+      "mr": 1.0,
+      "hi-en": 1.0,
+      "mr-en": 1.0,
+      "hi-Latn": 1.0,
+      "mr-Latn": 1.0
+    }
+  },
+  "sample_failures": []
+}

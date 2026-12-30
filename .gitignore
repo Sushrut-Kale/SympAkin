@@ -9,6 +9,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv_mt/
 .venv_nlp/
 .venv_voice/
 .pytest_cache/
@@ -62,3 +63,20 @@ artifacts/voice_v7_0_a/**/*.webm
 artifacts/digital_human_v7_0_b/sessions/
 artifacts/digital_human_v7_0_b/evaluation/backend_live.log
 *.blend1
+
+# V7.1 & V8.0 downloaded local models, raw audio/parquet datasets, transient session DBs, PID files & live logs
+artifacts/multilingual_v7_1/models/
+artifacts/multilingual_v7_1/datasets/
+artifacts/multilingual_v7_1/sessions/
+artifacts/multilingual_v7_1/evaluation/backend_*.log
+artifacts/system_v8_0/models/
+artifacts/system_v8_0/datasets/
+artifacts/system_v8_0/sessions/
+artifacts/system_v8_0/run_pids/
+artifacts/system_v8_0/evaluation/backend_*.log
+artifacts/system_v8_0/recordings/*.wav
+artifacts/system_v8_0/recordings/*.flac
+artifacts/system_v8_0/recordings/*.webm
+artifacts/multilingual_v7_1/recordings/*.wav
+artifacts/multilingual_v7_1/recordings/*.flac
+artifacts/multilingual_v7_1/recordings/*.webm
