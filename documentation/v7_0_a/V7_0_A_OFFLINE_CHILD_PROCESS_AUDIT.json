@@ -1,0 +1,13 @@
+{
+  "processes_sandboxed": [
+    "backend_fastapi_venv",
+    "nlp_worker_venv_nlp",
+    "voice_worker_venv_voice"
+  ],
+  "nlp_worker_blocked_outbound": [],
+  "voice_worker_blocked_outbound": [],
+  "asr_transcript": "I have had a dry cough since yesterday morning.",
+  "nlp_entities_count": 0,
+  "tts_duration_s": 0.708,
+  "offline_verified": true
+}

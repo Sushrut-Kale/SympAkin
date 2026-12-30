@@ -50,9 +50,15 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
 
     const externalRequests: string[] = [];
     const pageErrors: string[] = [];
+    const cspErrors: string[] = [];
     const spokenAudioEvents: Array<{ offset_ms: number; utterance_id: string; text: string; duration_seconds: number; wav_file: string }> = [];
 
     page.on("pageerror", (err) => pageErrors.push(String(err)));
+    page.on("console", (msg) => {
+      if (msg.type() === "error" && msg.text().includes("Content Security Policy")) {
+        cspErrors.push(msg.text());
+      }
+    });
 
     await page.route("**/*", (route) => {
       const u = route.request().url();
@@ -376,6 +382,7 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
 
     expect(externalRequests).toEqual([]);
     expect(pageErrors).toEqual([]);
+    expect(cspErrors).toEqual([]);
 
     // Pad video cleanly >= 62s for Section 49 audiovisual demo requirement
     const elapsedSec = (Date.now() - startMs) / 1000;
