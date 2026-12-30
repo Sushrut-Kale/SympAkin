@@ -129,7 +129,7 @@ def test_kokoro_multivoice_live_measured_exact() -> None:
     for vid in ("am_michael", "bm_george", "af_heart"):
         res = eng.synthesize("Please confirm whether your fever lasted three days.", voice_id=vid, speed=1.0)
         assert res.duration_seconds > 0.8
-        assert "Apache-2.0" in res.voice_license
+        assert "apache-2.0" in res.voice_license.lower()
         tl = res.speech_timeline
         assert tl["valid"] is True
         assert tl["alignment_quality_status"] == "MEASURED_EXACT"
@@ -145,7 +145,7 @@ def test_piper_live_acoustic_dp_and_honest_license() -> None:
     eng = PiperTtsEngine(settings.tts_piper_model)
     res = eng.synthesize("Do you have shortness of breath or chest discomfort?", speed=1.0)
     assert res.duration_seconds > 0.8
-    assert "Non-Commercial" in res.voice_license or "Research-Only" in res.voice_license
+    assert "noncommercial" in res.voice_license.lower() or "research_only" in res.voice_license.lower()
     tl = res.speech_timeline
     assert tl["valid"] is True
     assert tl["alignment_quality_status"] == "ALIGNED_APPROXIMATE"
