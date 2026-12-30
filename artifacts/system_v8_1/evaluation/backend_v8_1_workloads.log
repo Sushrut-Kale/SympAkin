@@ -15089,3 +15089,1539 @@ INFO:     127.0.0.1:51219 - "POST /api/v1/assessment/sess_w6dayZ9nXwyrike8Qf3e0g
 INFO:     127.0.0.1:60793 - "GET /api/v1/assessment/sess_w6dayZ9nXwyrike8Qf3e0g/next-question HTTP/1.1" 200 OK
 2026-12-31T04:24:23Z | INFO | sympakin.api | corr_id=45b580aa63d397bd method=DELETE path=/api/v1/assessment/sess_w6dayZ9nXwyrike8Qf3e0g status=200
 INFO:     127.0.0.1:51219 - "DELETE /api/v1/assessment/sess_w6dayZ9nXwyrike8Qf3e0g HTTP/1.1" 200 OK
+2026-12-31T04:24:25Z | INFO | sympakin.api | corr_id=54a67a2d5dca6965 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:60793 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:25Z | INFO | sympakin.api | corr_id=6803dd83447c5348 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:25Z | INFO | sympakin.api | corr_id=74c9a7c99531d0c4 method=POST path=/api/v1/language/sess_3OnX5HyVFwlcf8r-6DlLlw/preferences status=200
+INFO:     127.0.0.1:60793 - "POST /api/v1/language/sess_3OnX5HyVFwlcf8r-6DlLlw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:25Z | INFO | sympakin.api | corr_id=a2e021e30a036b2a method=POST path=/api/v1/assessment/sess_3OnX5HyVFwlcf8r-6DlLlw/answer status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/assessment/sess_3OnX5HyVFwlcf8r-6DlLlw/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:25Z | INFO | sympakin.api | corr_id=fa74c03c91347209 method=GET path=/api/v1/assessment/sess_3OnX5HyVFwlcf8r-6DlLlw/next-question status=200
+INFO:     127.0.0.1:60793 - "GET /api/v1/assessment/sess_3OnX5HyVFwlcf8r-6DlLlw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:25Z | INFO | sympakin.api | corr_id=4e4bc16d1ede5464 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:24:27Z | INFO | sympakin.api | corr_id=52e8247c1305f584 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:60793 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:24:27Z | INFO | sympakin.api | corr_id=a0d68685b550f8ab method=DELETE path=/api/v1/assessment/sess_3OnX5HyVFwlcf8r-6DlLlw status=200
+INFO:     127.0.0.1:51219 - "DELETE /api/v1/assessment/sess_3OnX5HyVFwlcf8r-6DlLlw HTTP/1.1" 200 OK
+2026-12-31T04:24:28Z | INFO | sympakin.api | corr_id=2279a57422c16d3b method=GET path=/health/ready status=200
+INFO:     127.0.0.1:51219 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:24:29Z | INFO | sympakin.api | corr_id=8f04712373d66ea4 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:29Z | INFO | sympakin.api | corr_id=3b8803c7920ff8c6 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51225 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:29Z | INFO | sympakin.api | corr_id=0d555f12d88a8e7a method=POST path=/api/v1/language/sess_fnaPOQCTpKFLW37RVjX5jw/preferences status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/sess_fnaPOQCTpKFLW37RVjX5jw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:29Z | INFO | sympakin.api | corr_id=e528469e5cec09b6 method=POST path=/api/v1/assessment/sess_fnaPOQCTpKFLW37RVjX5jw/answer status=200
+INFO:     127.0.0.1:51225 - "POST /api/v1/assessment/sess_fnaPOQCTpKFLW37RVjX5jw/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:29Z | INFO | sympakin.api | corr_id=4f646542038eafd6 method=GET path=/api/v1/assessment/sess_fnaPOQCTpKFLW37RVjX5jw/next-question status=200
+INFO:     127.0.0.1:51219 - "GET /api/v1/assessment/sess_fnaPOQCTpKFLW37RVjX5jw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:29Z | INFO | sympakin.api | corr_id=1ad747985ca7e6f0 method=DELETE path=/api/v1/assessment/sess_fnaPOQCTpKFLW37RVjX5jw status=200
+INFO:     127.0.0.1:51225 - "DELETE /api/v1/assessment/sess_fnaPOQCTpKFLW37RVjX5jw HTTP/1.1" 200 OK
+2026-12-31T04:24:30Z | INFO | sympakin.api | corr_id=dd8947c4fc06a6ce method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:30Z | INFO | sympakin.api | corr_id=7194b32f9b5da71e method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51225 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:30Z | INFO | sympakin.api | corr_id=1fa2737050f83821 method=POST path=/api/v1/language/sess_7go0pZoYUFCxsdq1jhNM0w/preferences status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/sess_7go0pZoYUFCxsdq1jhNM0w/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:30Z | INFO | sympakin.api | corr_id=62b4a006c2c648a2 method=POST path=/api/v1/assessment/sess_7go0pZoYUFCxsdq1jhNM0w/answer status=200
+INFO:     127.0.0.1:51225 - "POST /api/v1/assessment/sess_7go0pZoYUFCxsdq1jhNM0w/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:30Z | INFO | sympakin.api | corr_id=d5e2a17ca857d20a method=GET path=/api/v1/assessment/sess_7go0pZoYUFCxsdq1jhNM0w/next-question status=200
+INFO:     127.0.0.1:51219 - "GET /api/v1/assessment/sess_7go0pZoYUFCxsdq1jhNM0w/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:30Z | INFO | sympakin.api | corr_id=6bd2a363806be20f method=POST path=/api/v1/anatomy/sess_7go0pZoYUFCxsdq1jhNM0w/observe status=422
+INFO:     127.0.0.1:51225 - "POST /api/v1/anatomy/sess_7go0pZoYUFCxsdq1jhNM0w/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:24:30Z | INFO | sympakin.api | corr_id=01e1ccc10735f7a7 method=DELETE path=/api/v1/assessment/sess_7go0pZoYUFCxsdq1jhNM0w status=200
+INFO:     127.0.0.1:51219 - "DELETE /api/v1/assessment/sess_7go0pZoYUFCxsdq1jhNM0w HTTP/1.1" 200 OK
+2026-12-31T04:24:32Z | INFO | sympakin.api | corr_id=9ceb847496cc55a9 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:32Z | INFO | sympakin.api | corr_id=7f6739f3a3298047 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51225 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:32Z | INFO | sympakin.api | corr_id=4e5691c1d6699b29 method=POST path=/api/v1/language/sess_7uT_Pk88TYa_Mkk4QiEuPg/preferences status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/sess_7uT_Pk88TYa_Mkk4QiEuPg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:32Z | INFO | sympakin.api | corr_id=26d5d078cba19f44 method=POST path=/api/v1/assessment/sess_7uT_Pk88TYa_Mkk4QiEuPg/answer status=200
+INFO:     127.0.0.1:51225 - "POST /api/v1/assessment/sess_7uT_Pk88TYa_Mkk4QiEuPg/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:32Z | INFO | sympakin.api | corr_id=a2e1647f9a3a133d method=GET path=/api/v1/assessment/sess_7uT_Pk88TYa_Mkk4QiEuPg/next-question status=200
+INFO:     127.0.0.1:51219 - "GET /api/v1/assessment/sess_7uT_Pk88TYa_Mkk4QiEuPg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:33Z | INFO | sympakin.api | corr_id=e99c3e9d9eeb7ad4 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:51225 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:24:33Z | INFO | sympakin.api | corr_id=964c657388b933b5 method=DELETE path=/api/v1/assessment/sess_7uT_Pk88TYa_Mkk4QiEuPg status=200
+INFO:     127.0.0.1:51219 - "DELETE /api/v1/assessment/sess_7uT_Pk88TYa_Mkk4QiEuPg HTTP/1.1" 200 OK
+2026-12-31T04:24:35Z | INFO | sympakin.api | corr_id=d3a1a0f3a1408526 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:35Z | INFO | sympakin.api | corr_id=0027a312fd19974f method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51229 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:35Z | INFO | sympakin.api | corr_id=824e7758349a40fd method=POST path=/api/v1/language/sess_MQyJpFqJPKkKFwJcqTytlw/preferences status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/sess_MQyJpFqJPKkKFwJcqTytlw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:35Z | INFO | sympakin.api | corr_id=3838d3801ada3576 method=POST path=/api/v1/assessment/sess_MQyJpFqJPKkKFwJcqTytlw/answer status=200
+INFO:     127.0.0.1:51229 - "POST /api/v1/assessment/sess_MQyJpFqJPKkKFwJcqTytlw/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:35Z | INFO | sympakin.api | corr_id=c4f503827b17d1c9 method=GET path=/api/v1/assessment/sess_MQyJpFqJPKkKFwJcqTytlw/next-question status=200
+INFO:     127.0.0.1:51219 - "GET /api/v1/assessment/sess_MQyJpFqJPKkKFwJcqTytlw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:35Z | INFO | sympakin.api | corr_id=9e73d4ea1434a25e method=DELETE path=/api/v1/assessment/sess_MQyJpFqJPKkKFwJcqTytlw status=200
+INFO:     127.0.0.1:51229 - "DELETE /api/v1/assessment/sess_MQyJpFqJPKkKFwJcqTytlw HTTP/1.1" 200 OK
+2026-12-31T04:24:36Z | INFO | sympakin.api | corr_id=8ec3bb6cecafba7a method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:36Z | INFO | sympakin.api | corr_id=aeeb62713cf33f16 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51229 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:36Z | INFO | sympakin.api | corr_id=066d03d678a2f09f method=POST path=/api/v1/language/sess_XjezNAWRThVjiHCarsWYfg/preferences status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/sess_XjezNAWRThVjiHCarsWYfg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:36Z | INFO | sympakin.api | corr_id=8519cd4bbe02c99d method=POST path=/api/v1/assessment/sess_XjezNAWRThVjiHCarsWYfg/answer status=200
+INFO:     127.0.0.1:51229 - "POST /api/v1/assessment/sess_XjezNAWRThVjiHCarsWYfg/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:36Z | INFO | sympakin.api | corr_id=caedcdeadcd55618 method=GET path=/api/v1/assessment/sess_XjezNAWRThVjiHCarsWYfg/next-question status=200
+INFO:     127.0.0.1:51219 - "GET /api/v1/assessment/sess_XjezNAWRThVjiHCarsWYfg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:36Z | INFO | sympakin.api | corr_id=e659516d998edb39 method=DELETE path=/api/v1/assessment/sess_XjezNAWRThVjiHCarsWYfg status=200
+INFO:     127.0.0.1:51229 - "DELETE /api/v1/assessment/sess_XjezNAWRThVjiHCarsWYfg HTTP/1.1" 200 OK
+2026-12-31T04:24:37Z | INFO | sympakin.api | corr_id=ca13bf971100803b method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:37Z | INFO | sympakin.api | corr_id=794289dadd5eaaa0 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51229 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:37Z | INFO | sympakin.api | corr_id=3b11ef708f4875d8 method=POST path=/api/v1/language/sess_4saWGXh_lCFREa7ahTeIsw/preferences status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/language/sess_4saWGXh_lCFREa7ahTeIsw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:37Z | INFO | sympakin.api | corr_id=d8f7cc9a5cdd0af5 method=POST path=/api/v1/assessment/sess_4saWGXh_lCFREa7ahTeIsw/answer status=200
+INFO:     127.0.0.1:51229 - "POST /api/v1/assessment/sess_4saWGXh_lCFREa7ahTeIsw/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:37Z | INFO | sympakin.api | corr_id=18b0d29eff4334b5 method=GET path=/api/v1/assessment/sess_4saWGXh_lCFREa7ahTeIsw/next-question status=200
+INFO:     127.0.0.1:51219 - "GET /api/v1/assessment/sess_4saWGXh_lCFREa7ahTeIsw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:38Z | INFO | sympakin.api | corr_id=559940b7327b3e59 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:51229 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:24:39Z | INFO | sympakin.api | corr_id=e0af5e8ee6b712ac method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:51219 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:24:39Z | INFO | sympakin.api | corr_id=e4b1ff49d1ec071b method=DELETE path=/api/v1/assessment/sess_4saWGXh_lCFREa7ahTeIsw status=200
+INFO:     127.0.0.1:51229 - "DELETE /api/v1/assessment/sess_4saWGXh_lCFREa7ahTeIsw HTTP/1.1" 200 OK
+2026-12-31T04:24:41Z | INFO | sympakin.api | corr_id=f97a7545571a7a02 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51235 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:41Z | INFO | sympakin.api | corr_id=bf1cb1ee13003f8b method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51234 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:41Z | INFO | sympakin.api | corr_id=9eba47949d544d5e method=POST path=/api/v1/language/sess_neccSjOlx5g0cC3rl6rJfg/preferences status=200
+INFO:     127.0.0.1:51235 - "POST /api/v1/language/sess_neccSjOlx5g0cC3rl6rJfg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:41Z | INFO | sympakin.api | corr_id=3ecda3378846e47a method=POST path=/api/v1/assessment/sess_neccSjOlx5g0cC3rl6rJfg/answer status=200
+INFO:     127.0.0.1:51234 - "POST /api/v1/assessment/sess_neccSjOlx5g0cC3rl6rJfg/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:41Z | INFO | sympakin.api | corr_id=f25ebab7ef1df513 method=GET path=/api/v1/assessment/sess_neccSjOlx5g0cC3rl6rJfg/next-question status=200
+INFO:     127.0.0.1:51235 - "GET /api/v1/assessment/sess_neccSjOlx5g0cC3rl6rJfg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:41Z | INFO | sympakin.api | corr_id=b761fac3dcea35be method=DELETE path=/api/v1/assessment/sess_neccSjOlx5g0cC3rl6rJfg status=200
+INFO:     127.0.0.1:51234 - "DELETE /api/v1/assessment/sess_neccSjOlx5g0cC3rl6rJfg HTTP/1.1" 200 OK
+2026-12-31T04:24:42Z | INFO | sympakin.api | corr_id=ad46bf19dadfe640 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51235 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:42Z | INFO | sympakin.api | corr_id=b5b98130eafcda1d method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51234 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:42Z | INFO | sympakin.api | corr_id=109743835fa4f13f method=POST path=/api/v1/language/sess_E-qrRZAkE-FSnE_FmtuliQ/preferences status=200
+INFO:     127.0.0.1:51235 - "POST /api/v1/language/sess_E-qrRZAkE-FSnE_FmtuliQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:42Z | INFO | sympakin.api | corr_id=c0cd043099eb5caa method=POST path=/api/v1/assessment/sess_E-qrRZAkE-FSnE_FmtuliQ/answer status=200
+INFO:     127.0.0.1:51234 - "POST /api/v1/assessment/sess_E-qrRZAkE-FSnE_FmtuliQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:42Z | INFO | sympakin.api | corr_id=55c84db3e1e6f28d method=GET path=/api/v1/assessment/sess_E-qrRZAkE-FSnE_FmtuliQ/next-question status=200
+INFO:     127.0.0.1:51235 - "GET /api/v1/assessment/sess_E-qrRZAkE-FSnE_FmtuliQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:42Z | INFO | sympakin.api | corr_id=a226359f225193ff method=DELETE path=/api/v1/assessment/sess_E-qrRZAkE-FSnE_FmtuliQ status=200
+INFO:     127.0.0.1:51234 - "DELETE /api/v1/assessment/sess_E-qrRZAkE-FSnE_FmtuliQ HTTP/1.1" 200 OK
+2026-12-31T04:24:44Z | INFO | sympakin.api | corr_id=4be65ece17d5a6ed method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51235 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:44Z | INFO | sympakin.api | corr_id=2dac199df8490dbd method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51234 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:44Z | INFO | sympakin.api | corr_id=2cb871b7af7e82c6 method=POST path=/api/v1/language/sess_gRmrCskvppBmTnGaNTOScg/preferences status=200
+INFO:     127.0.0.1:51235 - "POST /api/v1/language/sess_gRmrCskvppBmTnGaNTOScg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:44Z | INFO | sympakin.api | corr_id=c2ccadbf382d7c03 method=POST path=/api/v1/assessment/sess_gRmrCskvppBmTnGaNTOScg/answer status=200
+INFO:     127.0.0.1:51234 - "POST /api/v1/assessment/sess_gRmrCskvppBmTnGaNTOScg/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:44Z | INFO | sympakin.api | corr_id=6477e1d96bc138ad method=GET path=/api/v1/assessment/sess_gRmrCskvppBmTnGaNTOScg/next-question status=200
+INFO:     127.0.0.1:51235 - "GET /api/v1/assessment/sess_gRmrCskvppBmTnGaNTOScg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:54Z | INFO | sympakin.api | corr_id=03f43ddb3b5d2188 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:51234 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:24:54Z | INFO | sympakin.api | corr_id=359d5ae64dbf27b5 method=DELETE path=/api/v1/assessment/sess_gRmrCskvppBmTnGaNTOScg status=200
+INFO:     127.0.0.1:51244 - "DELETE /api/v1/assessment/sess_gRmrCskvppBmTnGaNTOScg HTTP/1.1" 200 OK
+2026-12-31T04:24:56Z | INFO | sympakin.api | corr_id=c85e830596a7e810 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51244 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:56Z | INFO | sympakin.api | corr_id=02210822e17a76c4 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51245 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:56Z | INFO | sympakin.api | corr_id=9f6be29fb2e59238 method=POST path=/api/v1/language/sess_2scdS8W475zqy4QdAdG6-w/preferences status=200
+INFO:     127.0.0.1:51244 - "POST /api/v1/language/sess_2scdS8W475zqy4QdAdG6-w/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:56Z | INFO | sympakin.api | corr_id=75b690d0ab43a142 method=POST path=/api/v1/assessment/sess_2scdS8W475zqy4QdAdG6-w/answer status=200
+INFO:     127.0.0.1:51245 - "POST /api/v1/assessment/sess_2scdS8W475zqy4QdAdG6-w/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:57Z | INFO | sympakin.api | corr_id=f4baafa3885dc8db method=GET path=/api/v1/assessment/sess_2scdS8W475zqy4QdAdG6-w/next-question status=200
+INFO:     127.0.0.1:51244 - "GET /api/v1/assessment/sess_2scdS8W475zqy4QdAdG6-w/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:57Z | INFO | sympakin.api | corr_id=4176a0c4c9bbbebe method=DELETE path=/api/v1/assessment/sess_2scdS8W475zqy4QdAdG6-w status=200
+INFO:     127.0.0.1:51245 - "DELETE /api/v1/assessment/sess_2scdS8W475zqy4QdAdG6-w HTTP/1.1" 200 OK
+2026-12-31T04:24:58Z | INFO | sympakin.api | corr_id=c82f7c4cc4c12a85 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51244 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:24:58Z | INFO | sympakin.api | corr_id=e5c589b81748eff2 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51245 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:24:58Z | INFO | sympakin.api | corr_id=b7c105707d0dce85 method=POST path=/api/v1/language/sess_nM456Mqr1-PhSAUcoac-VQ/preferences status=200
+INFO:     127.0.0.1:51244 - "POST /api/v1/language/sess_nM456Mqr1-PhSAUcoac-VQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:24:58Z | INFO | sympakin.api | corr_id=04941ac519fa8f1f method=POST path=/api/v1/assessment/sess_nM456Mqr1-PhSAUcoac-VQ/answer status=200
+INFO:     127.0.0.1:51245 - "POST /api/v1/assessment/sess_nM456Mqr1-PhSAUcoac-VQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:24:58Z | INFO | sympakin.api | corr_id=c0a75cab9857cfc9 method=GET path=/api/v1/assessment/sess_nM456Mqr1-PhSAUcoac-VQ/next-question status=200
+INFO:     127.0.0.1:51244 - "GET /api/v1/assessment/sess_nM456Mqr1-PhSAUcoac-VQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:24:58Z | INFO | sympakin.api | corr_id=e8493b610d2cba0f method=DELETE path=/api/v1/assessment/sess_nM456Mqr1-PhSAUcoac-VQ status=200
+INFO:     127.0.0.1:51245 - "DELETE /api/v1/assessment/sess_nM456Mqr1-PhSAUcoac-VQ HTTP/1.1" 200 OK
+2026-12-31T04:25:00Z | INFO | sympakin.api | corr_id=3da3d0ea95cf3ef6 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51244 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:00Z | INFO | sympakin.api | corr_id=aa4759e0a4a84d80 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51245 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:00Z | INFO | sympakin.api | corr_id=2c6005fc462bca72 method=POST path=/api/v1/language/sess_o9hMcaJHeRBDF68DsuYDkw/preferences status=200
+INFO:     127.0.0.1:51244 - "POST /api/v1/language/sess_o9hMcaJHeRBDF68DsuYDkw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:00Z | INFO | sympakin.api | corr_id=273b70362353437c method=POST path=/api/v1/assessment/sess_o9hMcaJHeRBDF68DsuYDkw/answer status=200
+INFO:     127.0.0.1:51245 - "POST /api/v1/assessment/sess_o9hMcaJHeRBDF68DsuYDkw/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:00Z | INFO | sympakin.api | corr_id=873812b0f75a508a method=GET path=/api/v1/assessment/sess_o9hMcaJHeRBDF68DsuYDkw/next-question status=200
+INFO:     127.0.0.1:51244 - "GET /api/v1/assessment/sess_o9hMcaJHeRBDF68DsuYDkw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:01Z | INFO | sympakin.api | corr_id=ae09187bd01012ff method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:51245 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:25:12Z | INFO | sympakin.api | corr_id=4c69e95b60d72a9a method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:51244 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:25:12Z | INFO | sympakin.api | corr_id=9b345b75371a3d38 method=POST path=/api/v1/anatomy/sess_o9hMcaJHeRBDF68DsuYDkw/observe status=422
+INFO:     127.0.0.1:51248 - "POST /api/v1/anatomy/sess_o9hMcaJHeRBDF68DsuYDkw/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:25:12Z | INFO | sympakin.api | corr_id=21dfcc720688d695 method=DELETE path=/api/v1/assessment/sess_o9hMcaJHeRBDF68DsuYDkw status=200
+INFO:     127.0.0.1:51249 - "DELETE /api/v1/assessment/sess_o9hMcaJHeRBDF68DsuYDkw HTTP/1.1" 200 OK
+2026-12-31T04:25:13Z | INFO | sympakin.api | corr_id=a1349bb0576dd031 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:51248 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:25:14Z | INFO | sympakin.api | corr_id=145a887b55780020 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:14Z | INFO | sympakin.api | corr_id=d1c6d44a3503ba44 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51249 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:14Z | INFO | sympakin.api | corr_id=f2ef7aff1504fe7c method=POST path=/api/v1/language/sess_OeS4P2q_oBwF-lw0Ex1Zfw/preferences status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/sess_OeS4P2q_oBwF-lw0Ex1Zfw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:14Z | INFO | sympakin.api | corr_id=e1ac429b9c1c6b5f method=POST path=/api/v1/assessment/sess_OeS4P2q_oBwF-lw0Ex1Zfw/answer status=200
+INFO:     127.0.0.1:51249 - "POST /api/v1/assessment/sess_OeS4P2q_oBwF-lw0Ex1Zfw/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:14Z | INFO | sympakin.api | corr_id=cba03cea39aa116b method=GET path=/api/v1/assessment/sess_OeS4P2q_oBwF-lw0Ex1Zfw/next-question status=200
+INFO:     127.0.0.1:51248 - "GET /api/v1/assessment/sess_OeS4P2q_oBwF-lw0Ex1Zfw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:14Z | INFO | sympakin.api | corr_id=8fbd68cd2f88d852 method=DELETE path=/api/v1/assessment/sess_OeS4P2q_oBwF-lw0Ex1Zfw status=200
+INFO:     127.0.0.1:51249 - "DELETE /api/v1/assessment/sess_OeS4P2q_oBwF-lw0Ex1Zfw HTTP/1.1" 200 OK
+2026-12-31T04:25:16Z | INFO | sympakin.api | corr_id=b5f0f26976f273eb method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:16Z | INFO | sympakin.api | corr_id=834a537d4a1d3402 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51249 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:16Z | INFO | sympakin.api | corr_id=c5616c3b01bc6d70 method=POST path=/api/v1/language/sess_5eTPbWGz3wBcIwtjN9Zagg/preferences status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/sess_5eTPbWGz3wBcIwtjN9Zagg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:16Z | INFO | sympakin.api | corr_id=41cd4c0849f52c91 method=POST path=/api/v1/assessment/sess_5eTPbWGz3wBcIwtjN9Zagg/answer status=200
+INFO:     127.0.0.1:51249 - "POST /api/v1/assessment/sess_5eTPbWGz3wBcIwtjN9Zagg/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:16Z | INFO | sympakin.api | corr_id=702380f7ef7f64b6 method=GET path=/api/v1/assessment/sess_5eTPbWGz3wBcIwtjN9Zagg/next-question status=200
+INFO:     127.0.0.1:51248 - "GET /api/v1/assessment/sess_5eTPbWGz3wBcIwtjN9Zagg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:16Z | INFO | sympakin.api | corr_id=467f219ec8dba79d method=DELETE path=/api/v1/assessment/sess_5eTPbWGz3wBcIwtjN9Zagg status=200
+INFO:     127.0.0.1:51249 - "DELETE /api/v1/assessment/sess_5eTPbWGz3wBcIwtjN9Zagg HTTP/1.1" 200 OK
+2026-12-31T04:25:17Z | INFO | sympakin.api | corr_id=1786c83dc021feb8 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:17Z | INFO | sympakin.api | corr_id=3d9a173bb1a965bd method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51249 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:17Z | INFO | sympakin.api | corr_id=7b98b3cd08440e30 method=POST path=/api/v1/language/sess_I8VZJ2O9kewpJh8um8bHAQ/preferences status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/sess_I8VZJ2O9kewpJh8um8bHAQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:17Z | INFO | sympakin.api | corr_id=f2fb0ebb7796549c method=POST path=/api/v1/assessment/sess_I8VZJ2O9kewpJh8um8bHAQ/answer status=200
+INFO:     127.0.0.1:51249 - "POST /api/v1/assessment/sess_I8VZJ2O9kewpJh8um8bHAQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:17Z | INFO | sympakin.api | corr_id=8ad018a19544b746 method=GET path=/api/v1/assessment/sess_I8VZJ2O9kewpJh8um8bHAQ/next-question status=200
+INFO:     127.0.0.1:51248 - "GET /api/v1/assessment/sess_I8VZJ2O9kewpJh8um8bHAQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:20Z | INFO | sympakin.api | corr_id=eb9a43b5ef5858ce method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:51249 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:25:20Z | INFO | sympakin.api | corr_id=36fb326afe6d68f3 method=DELETE path=/api/v1/assessment/sess_I8VZJ2O9kewpJh8um8bHAQ status=200
+INFO:     127.0.0.1:51248 - "DELETE /api/v1/assessment/sess_I8VZJ2O9kewpJh8um8bHAQ HTTP/1.1" 200 OK
+2026-12-31T04:25:22Z | INFO | sympakin.api | corr_id=c8e729db81a92f58 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:22Z | INFO | sympakin.api | corr_id=1b71596d80202e5d method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51252 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:22Z | INFO | sympakin.api | corr_id=107bb97b585f1193 method=POST path=/api/v1/language/sess_swL_KxJD8REXsKrqkccyRA/preferences status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/sess_swL_KxJD8REXsKrqkccyRA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:22Z | INFO | sympakin.api | corr_id=e01a0a9e5aab8dff method=POST path=/api/v1/assessment/sess_swL_KxJD8REXsKrqkccyRA/answer status=200
+INFO:     127.0.0.1:51252 - "POST /api/v1/assessment/sess_swL_KxJD8REXsKrqkccyRA/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:22Z | INFO | sympakin.api | corr_id=8f3a24b2fb9ba88c method=GET path=/api/v1/assessment/sess_swL_KxJD8REXsKrqkccyRA/next-question status=200
+INFO:     127.0.0.1:51248 - "GET /api/v1/assessment/sess_swL_KxJD8REXsKrqkccyRA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:22Z | INFO | sympakin.api | corr_id=f1adb0c2b8dc1364 method=DELETE path=/api/v1/assessment/sess_swL_KxJD8REXsKrqkccyRA status=200
+INFO:     127.0.0.1:51252 - "DELETE /api/v1/assessment/sess_swL_KxJD8REXsKrqkccyRA HTTP/1.1" 200 OK
+2026-12-31T04:25:23Z | INFO | sympakin.api | corr_id=732bc6c1bde157b0 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:23Z | INFO | sympakin.api | corr_id=6fac1cfff8a2bc00 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51252 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:23Z | INFO | sympakin.api | corr_id=40c8aacf45a2a7fb method=POST path=/api/v1/language/sess_mgJANdEtcsFDR39EKXEUnQ/preferences status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/sess_mgJANdEtcsFDR39EKXEUnQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:23Z | INFO | sympakin.api | corr_id=c3d32bed203cfc0a method=POST path=/api/v1/assessment/sess_mgJANdEtcsFDR39EKXEUnQ/answer status=200
+INFO:     127.0.0.1:51252 - "POST /api/v1/assessment/sess_mgJANdEtcsFDR39EKXEUnQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:23Z | INFO | sympakin.api | corr_id=44a73f3daf323c0a method=GET path=/api/v1/assessment/sess_mgJANdEtcsFDR39EKXEUnQ/next-question status=200
+INFO:     127.0.0.1:51248 - "GET /api/v1/assessment/sess_mgJANdEtcsFDR39EKXEUnQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:23Z | INFO | sympakin.api | corr_id=3f398bb200135467 method=DELETE path=/api/v1/assessment/sess_mgJANdEtcsFDR39EKXEUnQ status=200
+INFO:     127.0.0.1:51252 - "DELETE /api/v1/assessment/sess_mgJANdEtcsFDR39EKXEUnQ HTTP/1.1" 200 OK
+2026-12-31T04:25:25Z | INFO | sympakin.api | corr_id=430246126fba24f3 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:25Z | INFO | sympakin.api | corr_id=e8d91cb222227fc1 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:51252 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:25Z | INFO | sympakin.api | corr_id=942e654dfb73133c method=POST path=/api/v1/language/sess_POYFCv6vPsjnk8XufTyF2A/preferences status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/language/sess_POYFCv6vPsjnk8XufTyF2A/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:25Z | INFO | sympakin.api | corr_id=d06bae1d270083c5 method=POST path=/api/v1/assessment/sess_POYFCv6vPsjnk8XufTyF2A/answer status=200
+INFO:     127.0.0.1:51252 - "POST /api/v1/assessment/sess_POYFCv6vPsjnk8XufTyF2A/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:25Z | INFO | sympakin.api | corr_id=819f5f074aaeec24 method=GET path=/api/v1/assessment/sess_POYFCv6vPsjnk8XufTyF2A/next-question status=200
+INFO:     127.0.0.1:51248 - "GET /api/v1/assessment/sess_POYFCv6vPsjnk8XufTyF2A/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:26Z | INFO | sympakin.api | corr_id=3ec1a2de8526b360 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:51252 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:25:30Z | INFO | sympakin.api | corr_id=de9e47c1593a058a method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:51248 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:25:30Z | INFO | sympakin.api | corr_id=efe58d0ad9b7f8a0 method=DELETE path=/api/v1/assessment/sess_POYFCv6vPsjnk8XufTyF2A status=200
+INFO:     127.0.0.1:53817 - "DELETE /api/v1/assessment/sess_POYFCv6vPsjnk8XufTyF2A HTTP/1.1" 200 OK
+2026-12-31T04:25:32Z | INFO | sympakin.api | corr_id=fbb88625c77ce9db method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53817 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:32Z | INFO | sympakin.api | corr_id=60a2c5cbf0e35058 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53818 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:32Z | INFO | sympakin.api | corr_id=7cf2b510cd2d6f5d method=POST path=/api/v1/language/sess_VRAjagg815iosULKaFSZ5w/preferences status=200
+INFO:     127.0.0.1:53817 - "POST /api/v1/language/sess_VRAjagg815iosULKaFSZ5w/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:32Z | INFO | sympakin.api | corr_id=54fc9b8b37fd4978 method=POST path=/api/v1/assessment/sess_VRAjagg815iosULKaFSZ5w/answer status=200
+INFO:     127.0.0.1:53818 - "POST /api/v1/assessment/sess_VRAjagg815iosULKaFSZ5w/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:32Z | INFO | sympakin.api | corr_id=258370fa19d0d41a method=GET path=/api/v1/assessment/sess_VRAjagg815iosULKaFSZ5w/next-question status=200
+INFO:     127.0.0.1:53817 - "GET /api/v1/assessment/sess_VRAjagg815iosULKaFSZ5w/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:32Z | INFO | sympakin.api | corr_id=04c58e5b17386871 method=DELETE path=/api/v1/assessment/sess_VRAjagg815iosULKaFSZ5w status=200
+INFO:     127.0.0.1:53818 - "DELETE /api/v1/assessment/sess_VRAjagg815iosULKaFSZ5w HTTP/1.1" 200 OK
+2026-12-31T04:25:33Z | INFO | sympakin.api | corr_id=d400186521f710cc method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53817 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:33Z | INFO | sympakin.api | corr_id=0a2d4e27579be1d5 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53818 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:33Z | INFO | sympakin.api | corr_id=3eefc977a19cd0e6 method=POST path=/api/v1/language/sess_UL7timSBlc5mQjDinScMeQ/preferences status=200
+INFO:     127.0.0.1:53817 - "POST /api/v1/language/sess_UL7timSBlc5mQjDinScMeQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:33Z | INFO | sympakin.api | corr_id=4fe84a8a424117a8 method=POST path=/api/v1/assessment/sess_UL7timSBlc5mQjDinScMeQ/answer status=200
+INFO:     127.0.0.1:53818 - "POST /api/v1/assessment/sess_UL7timSBlc5mQjDinScMeQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:33Z | INFO | sympakin.api | corr_id=df84b98a8e1bc229 method=GET path=/api/v1/assessment/sess_UL7timSBlc5mQjDinScMeQ/next-question status=200
+INFO:     127.0.0.1:53817 - "GET /api/v1/assessment/sess_UL7timSBlc5mQjDinScMeQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:34Z | INFO | sympakin.api | corr_id=532b52f32cdae9d8 method=DELETE path=/api/v1/assessment/sess_UL7timSBlc5mQjDinScMeQ status=200
+INFO:     127.0.0.1:53818 - "DELETE /api/v1/assessment/sess_UL7timSBlc5mQjDinScMeQ HTTP/1.1" 200 OK
+2026-12-31T04:25:35Z | INFO | sympakin.api | corr_id=16f88416c63fdcc7 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53817 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:35Z | INFO | sympakin.api | corr_id=c3fb6fc1d01b4d4c method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53818 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:35Z | INFO | sympakin.api | corr_id=0e9750c35dc9ebfd method=POST path=/api/v1/language/sess_SOo0GRBel1MLmE2qQP0Azw/preferences status=200
+INFO:     127.0.0.1:53817 - "POST /api/v1/language/sess_SOo0GRBel1MLmE2qQP0Azw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:35Z | INFO | sympakin.api | corr_id=56e409423c80c660 method=POST path=/api/v1/assessment/sess_SOo0GRBel1MLmE2qQP0Azw/answer status=200
+INFO:     127.0.0.1:53818 - "POST /api/v1/assessment/sess_SOo0GRBel1MLmE2qQP0Azw/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:35Z | INFO | sympakin.api | corr_id=510d2850f19ed506 method=GET path=/api/v1/assessment/sess_SOo0GRBel1MLmE2qQP0Azw/next-question status=200
+INFO:     127.0.0.1:53817 - "GET /api/v1/assessment/sess_SOo0GRBel1MLmE2qQP0Azw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:40Z | INFO | sympakin.api | corr_id=4cd669283ba9b28d method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53818 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:25:40Z | INFO | sympakin.api | corr_id=7b4bf6bf5da794eb method=DELETE path=/api/v1/assessment/sess_SOo0GRBel1MLmE2qQP0Azw status=200
+INFO:     127.0.0.1:53820 - "DELETE /api/v1/assessment/sess_SOo0GRBel1MLmE2qQP0Azw HTTP/1.1" 200 OK
+2026-12-31T04:25:41Z | INFO | sympakin.api | corr_id=b4340227c2d5e934 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53820 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:41Z | INFO | sympakin.api | corr_id=4b0edcd1f2d91a68 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:41Z | INFO | sympakin.api | corr_id=2c727ceb70691965 method=POST path=/api/v1/language/sess_DU1d5gtUhHRVgw0bZEbOEw/preferences status=200
+INFO:     127.0.0.1:53820 - "POST /api/v1/language/sess_DU1d5gtUhHRVgw0bZEbOEw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:41Z | INFO | sympakin.api | corr_id=60ad7b9c7ac0b80d method=POST path=/api/v1/assessment/sess_DU1d5gtUhHRVgw0bZEbOEw/answer status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/assessment/sess_DU1d5gtUhHRVgw0bZEbOEw/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:41Z | INFO | sympakin.api | corr_id=e57381bc241f3652 method=GET path=/api/v1/assessment/sess_DU1d5gtUhHRVgw0bZEbOEw/next-question status=200
+INFO:     127.0.0.1:53820 - "GET /api/v1/assessment/sess_DU1d5gtUhHRVgw0bZEbOEw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:41Z | INFO | sympakin.api | corr_id=f49940b6e97882bc method=POST path=/api/v1/anatomy/sess_DU1d5gtUhHRVgw0bZEbOEw/observe status=422
+INFO:     127.0.0.1:53822 - "POST /api/v1/anatomy/sess_DU1d5gtUhHRVgw0bZEbOEw/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:25:41Z | INFO | sympakin.api | corr_id=d205514eb59cd399 method=DELETE path=/api/v1/assessment/sess_DU1d5gtUhHRVgw0bZEbOEw status=200
+INFO:     127.0.0.1:53820 - "DELETE /api/v1/assessment/sess_DU1d5gtUhHRVgw0bZEbOEw HTTP/1.1" 200 OK
+2026-12-31T04:25:43Z | INFO | sympakin.api | corr_id=5ef5a28bb1e94eb2 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53820 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:43Z | INFO | sympakin.api | corr_id=b3ab651445bf4bee method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:43Z | INFO | sympakin.api | corr_id=544c504c42d49fb0 method=POST path=/api/v1/language/sess_utWBe5OsdmIECjHBQquTzQ/preferences status=200
+INFO:     127.0.0.1:53820 - "POST /api/v1/language/sess_utWBe5OsdmIECjHBQquTzQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:43Z | INFO | sympakin.api | corr_id=c45a9051f290d431 method=POST path=/api/v1/assessment/sess_utWBe5OsdmIECjHBQquTzQ/answer status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/assessment/sess_utWBe5OsdmIECjHBQquTzQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:43Z | INFO | sympakin.api | corr_id=cdc0fcb84b885da9 method=GET path=/api/v1/assessment/sess_utWBe5OsdmIECjHBQquTzQ/next-question status=200
+INFO:     127.0.0.1:53820 - "GET /api/v1/assessment/sess_utWBe5OsdmIECjHBQquTzQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:43Z | INFO | sympakin.api | corr_id=0a81db5089288552 method=DELETE path=/api/v1/assessment/sess_utWBe5OsdmIECjHBQquTzQ status=200
+INFO:     127.0.0.1:53822 - "DELETE /api/v1/assessment/sess_utWBe5OsdmIECjHBQquTzQ HTTP/1.1" 200 OK
+2026-12-31T04:25:44Z | INFO | sympakin.api | corr_id=79ae04762b883b9b method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53820 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:44Z | INFO | sympakin.api | corr_id=3d0ec25c18eb1311 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:44Z | INFO | sympakin.api | corr_id=1334b2f577903883 method=POST path=/api/v1/language/sess_9ehxCKC2CchYJB7gCmmLjQ/preferences status=200
+INFO:     127.0.0.1:53820 - "POST /api/v1/language/sess_9ehxCKC2CchYJB7gCmmLjQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:44Z | INFO | sympakin.api | corr_id=d56d706a2f7f9046 method=POST path=/api/v1/assessment/sess_9ehxCKC2CchYJB7gCmmLjQ/answer status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/assessment/sess_9ehxCKC2CchYJB7gCmmLjQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:44Z | INFO | sympakin.api | corr_id=2838c25c1cbaa427 method=GET path=/api/v1/assessment/sess_9ehxCKC2CchYJB7gCmmLjQ/next-question status=200
+INFO:     127.0.0.1:53820 - "GET /api/v1/assessment/sess_9ehxCKC2CchYJB7gCmmLjQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:44Z | INFO | sympakin.api | corr_id=42dc8b337a3a0a52 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:25:46Z | INFO | sympakin.api | corr_id=501b9081af08862c method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53820 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:25:46Z | INFO | sympakin.api | corr_id=3d56e10337601322 method=DELETE path=/api/v1/assessment/sess_9ehxCKC2CchYJB7gCmmLjQ status=200
+INFO:     127.0.0.1:53822 - "DELETE /api/v1/assessment/sess_9ehxCKC2CchYJB7gCmmLjQ HTTP/1.1" 200 OK
+2026-12-31T04:25:47Z | INFO | sympakin.api | corr_id=a6c6030b84049b51 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:53822 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:25:48Z | INFO | sympakin.api | corr_id=c43f3e22d44d20e8 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:48Z | INFO | sympakin.api | corr_id=d777180d478268a3 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53835 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:48Z | INFO | sympakin.api | corr_id=0873ef18b635addb method=POST path=/api/v1/language/sess_8TpTRj5RpXZRMQSgk5KFpA/preferences status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/sess_8TpTRj5RpXZRMQSgk5KFpA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:48Z | INFO | sympakin.api | corr_id=7668861c9cd07a64 method=POST path=/api/v1/assessment/sess_8TpTRj5RpXZRMQSgk5KFpA/answer status=200
+INFO:     127.0.0.1:53835 - "POST /api/v1/assessment/sess_8TpTRj5RpXZRMQSgk5KFpA/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:48Z | INFO | sympakin.api | corr_id=1f653063e97040ff method=GET path=/api/v1/assessment/sess_8TpTRj5RpXZRMQSgk5KFpA/next-question status=200
+INFO:     127.0.0.1:53822 - "GET /api/v1/assessment/sess_8TpTRj5RpXZRMQSgk5KFpA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:48Z | INFO | sympakin.api | corr_id=6c4f210b12e77762 method=DELETE path=/api/v1/assessment/sess_8TpTRj5RpXZRMQSgk5KFpA status=200
+INFO:     127.0.0.1:53835 - "DELETE /api/v1/assessment/sess_8TpTRj5RpXZRMQSgk5KFpA HTTP/1.1" 200 OK
+2026-12-31T04:25:49Z | INFO | sympakin.api | corr_id=20d28f95fa5eb7b7 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:49Z | INFO | sympakin.api | corr_id=6ce544600b5f34f2 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53835 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:49Z | INFO | sympakin.api | corr_id=6c6e9a105b162c9c method=POST path=/api/v1/language/sess_93j54jVpdhIHWOQqKw6w4Q/preferences status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/sess_93j54jVpdhIHWOQqKw6w4Q/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:49Z | INFO | sympakin.api | corr_id=8a953032448517e7 method=POST path=/api/v1/assessment/sess_93j54jVpdhIHWOQqKw6w4Q/answer status=200
+INFO:     127.0.0.1:53835 - "POST /api/v1/assessment/sess_93j54jVpdhIHWOQqKw6w4Q/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:49Z | INFO | sympakin.api | corr_id=dea795b02111be5f method=GET path=/api/v1/assessment/sess_93j54jVpdhIHWOQqKw6w4Q/next-question status=200
+INFO:     127.0.0.1:53822 - "GET /api/v1/assessment/sess_93j54jVpdhIHWOQqKw6w4Q/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:49Z | INFO | sympakin.api | corr_id=e4f40e6731159959 method=DELETE path=/api/v1/assessment/sess_93j54jVpdhIHWOQqKw6w4Q status=200
+INFO:     127.0.0.1:53835 - "DELETE /api/v1/assessment/sess_93j54jVpdhIHWOQqKw6w4Q HTTP/1.1" 200 OK
+2026-12-31T04:25:51Z | INFO | sympakin.api | corr_id=fffe07eb3835f21a method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:51Z | INFO | sympakin.api | corr_id=1313d00224c52611 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53835 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:51Z | INFO | sympakin.api | corr_id=6f8d35dacd23ae7d method=POST path=/api/v1/language/sess_76THcyb9gwg5a9J6Adv4wA/preferences status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/sess_76THcyb9gwg5a9J6Adv4wA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:51Z | INFO | sympakin.api | corr_id=15b143335efc92f9 method=POST path=/api/v1/assessment/sess_76THcyb9gwg5a9J6Adv4wA/answer status=200
+INFO:     127.0.0.1:53835 - "POST /api/v1/assessment/sess_76THcyb9gwg5a9J6Adv4wA/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:51Z | INFO | sympakin.api | corr_id=7b9103067d4e67af method=GET path=/api/v1/assessment/sess_76THcyb9gwg5a9J6Adv4wA/next-question status=200
+INFO:     127.0.0.1:53822 - "GET /api/v1/assessment/sess_76THcyb9gwg5a9J6Adv4wA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:52Z | INFO | sympakin.api | corr_id=1d2bddb60164004f method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53835 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:25:52Z | INFO | sympakin.api | corr_id=4c5a2cbb1e91e503 method=DELETE path=/api/v1/assessment/sess_76THcyb9gwg5a9J6Adv4wA status=200
+INFO:     127.0.0.1:53822 - "DELETE /api/v1/assessment/sess_76THcyb9gwg5a9J6Adv4wA HTTP/1.1" 200 OK
+2026-12-31T04:25:53Z | INFO | sympakin.api | corr_id=e561ccd480c22a20 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:53Z | INFO | sympakin.api | corr_id=3f8aee38cdc32a3a method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53840 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:53Z | INFO | sympakin.api | corr_id=a170e46188f0462f method=POST path=/api/v1/language/sess_mr-_rudGgB449srezn2zbg/preferences status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/sess_mr-_rudGgB449srezn2zbg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:53Z | INFO | sympakin.api | corr_id=4f15da68ebed1720 method=POST path=/api/v1/assessment/sess_mr-_rudGgB449srezn2zbg/answer status=200
+INFO:     127.0.0.1:53840 - "POST /api/v1/assessment/sess_mr-_rudGgB449srezn2zbg/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:54Z | INFO | sympakin.api | corr_id=f9d46c820fbeb70f method=GET path=/api/v1/assessment/sess_mr-_rudGgB449srezn2zbg/next-question status=200
+INFO:     127.0.0.1:53822 - "GET /api/v1/assessment/sess_mr-_rudGgB449srezn2zbg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:54Z | INFO | sympakin.api | corr_id=e473b46c459f8e7e method=DELETE path=/api/v1/assessment/sess_mr-_rudGgB449srezn2zbg status=200
+INFO:     127.0.0.1:53840 - "DELETE /api/v1/assessment/sess_mr-_rudGgB449srezn2zbg HTTP/1.1" 200 OK
+2026-12-31T04:25:55Z | INFO | sympakin.api | corr_id=acb839ba636ed30c method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:55Z | INFO | sympakin.api | corr_id=89a9dbcb49a04949 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53840 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:55Z | INFO | sympakin.api | corr_id=6d5cc57c14071ca5 method=POST path=/api/v1/language/sess_3LlAbZq-XVIhhiODIaaxSQ/preferences status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/sess_3LlAbZq-XVIhhiODIaaxSQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:55Z | INFO | sympakin.api | corr_id=43ba28a855dbe1a1 method=POST path=/api/v1/assessment/sess_3LlAbZq-XVIhhiODIaaxSQ/answer status=200
+INFO:     127.0.0.1:53840 - "POST /api/v1/assessment/sess_3LlAbZq-XVIhhiODIaaxSQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:55Z | INFO | sympakin.api | corr_id=4e1222612237af7a method=GET path=/api/v1/assessment/sess_3LlAbZq-XVIhhiODIaaxSQ/next-question status=200
+INFO:     127.0.0.1:53822 - "GET /api/v1/assessment/sess_3LlAbZq-XVIhhiODIaaxSQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:55Z | INFO | sympakin.api | corr_id=c29eea75702c9d4d method=DELETE path=/api/v1/assessment/sess_3LlAbZq-XVIhhiODIaaxSQ status=200
+INFO:     127.0.0.1:53840 - "DELETE /api/v1/assessment/sess_3LlAbZq-XVIhhiODIaaxSQ HTTP/1.1" 200 OK
+2026-12-31T04:25:56Z | INFO | sympakin.api | corr_id=0873accd4bb4fee0 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:25:56Z | INFO | sympakin.api | corr_id=a03c57f5ff50ac44 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53840 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:25:56Z | INFO | sympakin.api | corr_id=3e81397adaabf554 method=POST path=/api/v1/language/sess_7cOfKGT80y0e-XhyQWC-OQ/preferences status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/language/sess_7cOfKGT80y0e-XhyQWC-OQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:25:56Z | INFO | sympakin.api | corr_id=1d848ed289476155 method=POST path=/api/v1/assessment/sess_7cOfKGT80y0e-XhyQWC-OQ/answer status=200
+INFO:     127.0.0.1:53840 - "POST /api/v1/assessment/sess_7cOfKGT80y0e-XhyQWC-OQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:25:56Z | INFO | sympakin.api | corr_id=4192a4ea092224bc method=GET path=/api/v1/assessment/sess_7cOfKGT80y0e-XhyQWC-OQ/next-question status=200
+INFO:     127.0.0.1:53822 - "GET /api/v1/assessment/sess_7cOfKGT80y0e-XhyQWC-OQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:25:57Z | INFO | sympakin.api | corr_id=d2597b8ffb476b1f method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53840 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:25:58Z | INFO | sympakin.api | corr_id=ccbc2b214d47cac9 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53822 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:25:58Z | INFO | sympakin.api | corr_id=0ab74aedceead286 method=DELETE path=/api/v1/assessment/sess_7cOfKGT80y0e-XhyQWC-OQ status=200
+INFO:     127.0.0.1:53846 - "DELETE /api/v1/assessment/sess_7cOfKGT80y0e-XhyQWC-OQ HTTP/1.1" 200 OK
+2026-12-31T04:26:00Z | INFO | sympakin.api | corr_id=357e78c446d0cace method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:00Z | INFO | sympakin.api | corr_id=e34ed0f61db965f2 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53845 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:00Z | INFO | sympakin.api | corr_id=adbb009bb05feeeb method=POST path=/api/v1/language/sess_peZmqoX6AV03gfB0Wbt8KQ/preferences status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/sess_peZmqoX6AV03gfB0Wbt8KQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:00Z | INFO | sympakin.api | corr_id=55418298bbcf3add method=POST path=/api/v1/assessment/sess_peZmqoX6AV03gfB0Wbt8KQ/answer status=200
+INFO:     127.0.0.1:53845 - "POST /api/v1/assessment/sess_peZmqoX6AV03gfB0Wbt8KQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:00Z | INFO | sympakin.api | corr_id=f14425cc859bd203 method=GET path=/api/v1/assessment/sess_peZmqoX6AV03gfB0Wbt8KQ/next-question status=200
+INFO:     127.0.0.1:53846 - "GET /api/v1/assessment/sess_peZmqoX6AV03gfB0Wbt8KQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:00Z | INFO | sympakin.api | corr_id=ca5dbfb352acc01d method=DELETE path=/api/v1/assessment/sess_peZmqoX6AV03gfB0Wbt8KQ status=200
+INFO:     127.0.0.1:53845 - "DELETE /api/v1/assessment/sess_peZmqoX6AV03gfB0Wbt8KQ HTTP/1.1" 200 OK
+2026-12-31T04:26:01Z | INFO | sympakin.api | corr_id=1af647e1bc442252 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:01Z | INFO | sympakin.api | corr_id=c2cb417d38694195 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53845 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:01Z | INFO | sympakin.api | corr_id=27c954a2a9bc23d4 method=POST path=/api/v1/language/sess_Xd_GBik-OVsEUUvZHtQORg/preferences status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/sess_Xd_GBik-OVsEUUvZHtQORg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:01Z | INFO | sympakin.api | corr_id=4287524f12e5c072 method=POST path=/api/v1/assessment/sess_Xd_GBik-OVsEUUvZHtQORg/answer status=200
+INFO:     127.0.0.1:53845 - "POST /api/v1/assessment/sess_Xd_GBik-OVsEUUvZHtQORg/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:01Z | INFO | sympakin.api | corr_id=e1cb796ab4f748a3 method=GET path=/api/v1/assessment/sess_Xd_GBik-OVsEUUvZHtQORg/next-question status=200
+INFO:     127.0.0.1:53846 - "GET /api/v1/assessment/sess_Xd_GBik-OVsEUUvZHtQORg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:01Z | INFO | sympakin.api | corr_id=4a4af0d42986ed64 method=POST path=/api/v1/anatomy/sess_Xd_GBik-OVsEUUvZHtQORg/observe status=422
+INFO:     127.0.0.1:53845 - "POST /api/v1/anatomy/sess_Xd_GBik-OVsEUUvZHtQORg/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:26:01Z | INFO | sympakin.api | corr_id=c66dc3e3a98ced5b method=DELETE path=/api/v1/assessment/sess_Xd_GBik-OVsEUUvZHtQORg status=200
+INFO:     127.0.0.1:53846 - "DELETE /api/v1/assessment/sess_Xd_GBik-OVsEUUvZHtQORg HTTP/1.1" 200 OK
+2026-12-31T04:26:02Z | INFO | sympakin.api | corr_id=0ac2e2d5ce81f197 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:02Z | INFO | sympakin.api | corr_id=d7dbd272d6c25ea2 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53845 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:02Z | INFO | sympakin.api | corr_id=d1395d5d2a008a3b method=POST path=/api/v1/language/sess_cEr-MHrt6tht6FrVBBqbKQ/preferences status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/sess_cEr-MHrt6tht6FrVBBqbKQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:02Z | INFO | sympakin.api | corr_id=2b64e79618cf0d4c method=POST path=/api/v1/assessment/sess_cEr-MHrt6tht6FrVBBqbKQ/answer status=200
+INFO:     127.0.0.1:53845 - "POST /api/v1/assessment/sess_cEr-MHrt6tht6FrVBBqbKQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:02Z | INFO | sympakin.api | corr_id=3fea6a2eaa53bb25 method=GET path=/api/v1/assessment/sess_cEr-MHrt6tht6FrVBBqbKQ/next-question status=200
+INFO:     127.0.0.1:53846 - "GET /api/v1/assessment/sess_cEr-MHrt6tht6FrVBBqbKQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:04Z | INFO | sympakin.api | corr_id=1d05cc51cade1384 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53845 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:04Z | INFO | sympakin.api | corr_id=bbef58f071a355a3 method=DELETE path=/api/v1/assessment/sess_cEr-MHrt6tht6FrVBBqbKQ status=200
+INFO:     127.0.0.1:53846 - "DELETE /api/v1/assessment/sess_cEr-MHrt6tht6FrVBBqbKQ HTTP/1.1" 200 OK
+2026-12-31T04:26:05Z | INFO | sympakin.api | corr_id=706b669c93faf589 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:05Z | INFO | sympakin.api | corr_id=a44f00a03cecb802 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:05Z | INFO | sympakin.api | corr_id=e1498db40782a41a method=POST path=/api/v1/language/sess_CV-OaLeI7WvDQcHa9l9m4A/preferences status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/sess_CV-OaLeI7WvDQcHa9l9m4A/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:05Z | INFO | sympakin.api | corr_id=22d9045585ac4dc8 method=POST path=/api/v1/assessment/sess_CV-OaLeI7WvDQcHa9l9m4A/answer status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/assessment/sess_CV-OaLeI7WvDQcHa9l9m4A/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:05Z | INFO | sympakin.api | corr_id=b8f39116ba8465a9 method=GET path=/api/v1/assessment/sess_CV-OaLeI7WvDQcHa9l9m4A/next-question status=200
+INFO:     127.0.0.1:53846 - "GET /api/v1/assessment/sess_CV-OaLeI7WvDQcHa9l9m4A/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:05Z | INFO | sympakin.api | corr_id=cd21bfcdda102daa method=DELETE path=/api/v1/assessment/sess_CV-OaLeI7WvDQcHa9l9m4A status=200
+INFO:     127.0.0.1:53853 - "DELETE /api/v1/assessment/sess_CV-OaLeI7WvDQcHa9l9m4A HTTP/1.1" 200 OK
+2026-12-31T04:26:07Z | INFO | sympakin.api | corr_id=b9f7faef909ff63e method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:07Z | INFO | sympakin.api | corr_id=02a7daf31f2a2b67 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:07Z | INFO | sympakin.api | corr_id=5c2ae05c4a04e8a7 method=POST path=/api/v1/language/sess_-4AZhpSPMYZoD-6wrSWNhw/preferences status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/sess_-4AZhpSPMYZoD-6wrSWNhw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:07Z | INFO | sympakin.api | corr_id=474005e757eb4e82 method=POST path=/api/v1/assessment/sess_-4AZhpSPMYZoD-6wrSWNhw/answer status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/assessment/sess_-4AZhpSPMYZoD-6wrSWNhw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:07Z | INFO | sympakin.api | corr_id=37abc6e46f856673 method=GET path=/api/v1/assessment/sess_-4AZhpSPMYZoD-6wrSWNhw/next-question status=200
+INFO:     127.0.0.1:53846 - "GET /api/v1/assessment/sess_-4AZhpSPMYZoD-6wrSWNhw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:07Z | INFO | sympakin.api | corr_id=ec3cdde8d60e07ee method=DELETE path=/api/v1/assessment/sess_-4AZhpSPMYZoD-6wrSWNhw status=200
+INFO:     127.0.0.1:53853 - "DELETE /api/v1/assessment/sess_-4AZhpSPMYZoD-6wrSWNhw HTTP/1.1" 200 OK
+2026-12-31T04:26:08Z | INFO | sympakin.api | corr_id=1e764883088a40b3 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:08Z | INFO | sympakin.api | corr_id=cd58431b0962ba29 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:08Z | INFO | sympakin.api | corr_id=61fea5e9aa03aa45 method=POST path=/api/v1/language/sess_ls_PJigd3YT4TpYuOiFjmw/preferences status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/language/sess_ls_PJigd3YT4TpYuOiFjmw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:08Z | INFO | sympakin.api | corr_id=96e8ef41d45977b3 method=POST path=/api/v1/assessment/sess_ls_PJigd3YT4TpYuOiFjmw/answer status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/assessment/sess_ls_PJigd3YT4TpYuOiFjmw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:08Z | INFO | sympakin.api | corr_id=ab520be70bac2bc2 method=GET path=/api/v1/assessment/sess_ls_PJigd3YT4TpYuOiFjmw/next-question status=200
+INFO:     127.0.0.1:53846 - "GET /api/v1/assessment/sess_ls_PJigd3YT4TpYuOiFjmw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:08Z | INFO | sympakin.api | corr_id=9255032035688cce method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:26:10Z | INFO | sympakin.api | corr_id=96a4623260428c08 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53846 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:10Z | INFO | sympakin.api | corr_id=cb09c67a30cc6b66 method=DELETE path=/api/v1/assessment/sess_ls_PJigd3YT4TpYuOiFjmw status=200
+INFO:     127.0.0.1:53853 - "DELETE /api/v1/assessment/sess_ls_PJigd3YT4TpYuOiFjmw HTTP/1.1" 200 OK
+2026-12-31T04:26:11Z | INFO | sympakin.api | corr_id=08c3226b95816221 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:53853 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:26:12Z | INFO | sympakin.api | corr_id=39f9234215b146aa method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:12Z | INFO | sympakin.api | corr_id=e9ad544970f9b7be method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53856 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:12Z | INFO | sympakin.api | corr_id=fe774b4cd27d5f94 method=POST path=/api/v1/language/sess_FLljLdL98dqi1flVXPD3LQ/preferences status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/sess_FLljLdL98dqi1flVXPD3LQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:12Z | INFO | sympakin.api | corr_id=26c6cf12507a7e05 method=POST path=/api/v1/assessment/sess_FLljLdL98dqi1flVXPD3LQ/answer status=200
+INFO:     127.0.0.1:53856 - "POST /api/v1/assessment/sess_FLljLdL98dqi1flVXPD3LQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:12Z | INFO | sympakin.api | corr_id=ad57aa7bd3c01607 method=GET path=/api/v1/assessment/sess_FLljLdL98dqi1flVXPD3LQ/next-question status=200
+INFO:     127.0.0.1:53853 - "GET /api/v1/assessment/sess_FLljLdL98dqi1flVXPD3LQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:12Z | INFO | sympakin.api | corr_id=acf1070bdcb1a234 method=DELETE path=/api/v1/assessment/sess_FLljLdL98dqi1flVXPD3LQ status=200
+INFO:     127.0.0.1:53856 - "DELETE /api/v1/assessment/sess_FLljLdL98dqi1flVXPD3LQ HTTP/1.1" 200 OK
+2026-12-31T04:26:13Z | INFO | sympakin.api | corr_id=dff3087acf439541 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:13Z | INFO | sympakin.api | corr_id=20c470264e409875 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53856 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:13Z | INFO | sympakin.api | corr_id=6285a6d604c2dd66 method=POST path=/api/v1/language/sess_s2NM4QG1wu57lZtGUCY2mw/preferences status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/sess_s2NM4QG1wu57lZtGUCY2mw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:13Z | INFO | sympakin.api | corr_id=abe70d0102f4cc1d method=POST path=/api/v1/assessment/sess_s2NM4QG1wu57lZtGUCY2mw/answer status=200
+INFO:     127.0.0.1:53856 - "POST /api/v1/assessment/sess_s2NM4QG1wu57lZtGUCY2mw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:13Z | INFO | sympakin.api | corr_id=19d865cbe72ed46c method=GET path=/api/v1/assessment/sess_s2NM4QG1wu57lZtGUCY2mw/next-question status=200
+INFO:     127.0.0.1:53853 - "GET /api/v1/assessment/sess_s2NM4QG1wu57lZtGUCY2mw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:13Z | INFO | sympakin.api | corr_id=88051353b89408cb method=DELETE path=/api/v1/assessment/sess_s2NM4QG1wu57lZtGUCY2mw status=200
+INFO:     127.0.0.1:53856 - "DELETE /api/v1/assessment/sess_s2NM4QG1wu57lZtGUCY2mw HTTP/1.1" 200 OK
+2026-12-31T04:26:14Z | INFO | sympakin.api | corr_id=dc69d520c7dd6ad6 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:14Z | INFO | sympakin.api | corr_id=dcc1de8eafcac60e method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53856 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:14Z | INFO | sympakin.api | corr_id=83cbd1abcbea66d1 method=POST path=/api/v1/language/sess_0ILJKXE9b35AErGkfb2Vmw/preferences status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/sess_0ILJKXE9b35AErGkfb2Vmw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:15Z | INFO | sympakin.api | corr_id=8ad15ca481e88592 method=POST path=/api/v1/assessment/sess_0ILJKXE9b35AErGkfb2Vmw/answer status=200
+INFO:     127.0.0.1:53856 - "POST /api/v1/assessment/sess_0ILJKXE9b35AErGkfb2Vmw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:15Z | INFO | sympakin.api | corr_id=aa0c35e85abeaea5 method=GET path=/api/v1/assessment/sess_0ILJKXE9b35AErGkfb2Vmw/next-question status=200
+INFO:     127.0.0.1:53853 - "GET /api/v1/assessment/sess_0ILJKXE9b35AErGkfb2Vmw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:16Z | INFO | sympakin.api | corr_id=d6175d690212a7f9 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53856 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:16Z | INFO | sympakin.api | corr_id=b1414702e46f807a method=DELETE path=/api/v1/assessment/sess_0ILJKXE9b35AErGkfb2Vmw status=200
+INFO:     127.0.0.1:53853 - "DELETE /api/v1/assessment/sess_0ILJKXE9b35AErGkfb2Vmw HTTP/1.1" 200 OK
+2026-12-31T04:26:17Z | INFO | sympakin.api | corr_id=fa50f00d23216cae method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:17Z | INFO | sympakin.api | corr_id=ce2d7bddd29ea1c3 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:17Z | INFO | sympakin.api | corr_id=03b27caba55b5b27 method=POST path=/api/v1/language/sess_hAq7ExJkJvhvOTWoof3DEg/preferences status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/sess_hAq7ExJkJvhvOTWoof3DEg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:17Z | INFO | sympakin.api | corr_id=55acc086ac595907 method=POST path=/api/v1/assessment/sess_hAq7ExJkJvhvOTWoof3DEg/answer status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/assessment/sess_hAq7ExJkJvhvOTWoof3DEg/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:17Z | INFO | sympakin.api | corr_id=f72442129f496b0a method=GET path=/api/v1/assessment/sess_hAq7ExJkJvhvOTWoof3DEg/next-question status=200
+INFO:     127.0.0.1:53853 - "GET /api/v1/assessment/sess_hAq7ExJkJvhvOTWoof3DEg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:17Z | INFO | sympakin.api | corr_id=c8920480313611a9 method=DELETE path=/api/v1/assessment/sess_hAq7ExJkJvhvOTWoof3DEg status=200
+INFO:     127.0.0.1:53858 - "DELETE /api/v1/assessment/sess_hAq7ExJkJvhvOTWoof3DEg HTTP/1.1" 200 OK
+2026-12-31T04:26:18Z | INFO | sympakin.api | corr_id=6654b19d564229f5 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:18Z | INFO | sympakin.api | corr_id=0699fad76b1a52bc method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:18Z | INFO | sympakin.api | corr_id=3a1c8a838d8a49ea method=POST path=/api/v1/language/sess_mMHFtaBkQ-IZAKxM8y5Yvw/preferences status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/sess_mMHFtaBkQ-IZAKxM8y5Yvw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:19Z | INFO | sympakin.api | corr_id=9ee07f18becfb871 method=POST path=/api/v1/assessment/sess_mMHFtaBkQ-IZAKxM8y5Yvw/answer status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/assessment/sess_mMHFtaBkQ-IZAKxM8y5Yvw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:19Z | INFO | sympakin.api | corr_id=1f28debcc1920c48 method=GET path=/api/v1/assessment/sess_mMHFtaBkQ-IZAKxM8y5Yvw/next-question status=200
+INFO:     127.0.0.1:53853 - "GET /api/v1/assessment/sess_mMHFtaBkQ-IZAKxM8y5Yvw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:19Z | INFO | sympakin.api | corr_id=e1829d1d27e5f73b method=DELETE path=/api/v1/assessment/sess_mMHFtaBkQ-IZAKxM8y5Yvw status=200
+INFO:     127.0.0.1:53858 - "DELETE /api/v1/assessment/sess_mMHFtaBkQ-IZAKxM8y5Yvw HTTP/1.1" 200 OK
+2026-12-31T04:26:20Z | INFO | sympakin.api | corr_id=e66b364d6896822c method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:20Z | INFO | sympakin.api | corr_id=5a001fd78ee19f44 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:20Z | INFO | sympakin.api | corr_id=19d7552cf03dea3e method=POST path=/api/v1/language/sess_kMOdOfzF8_zYqsCbdPnUhw/preferences status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/language/sess_kMOdOfzF8_zYqsCbdPnUhw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:20Z | INFO | sympakin.api | corr_id=be75c179f0052579 method=POST path=/api/v1/assessment/sess_kMOdOfzF8_zYqsCbdPnUhw/answer status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/assessment/sess_kMOdOfzF8_zYqsCbdPnUhw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:20Z | INFO | sympakin.api | corr_id=a05e61daa58d5876 method=GET path=/api/v1/assessment/sess_kMOdOfzF8_zYqsCbdPnUhw/next-question status=200
+INFO:     127.0.0.1:53853 - "GET /api/v1/assessment/sess_kMOdOfzF8_zYqsCbdPnUhw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:20Z | INFO | sympakin.api | corr_id=3e572c8d70d74b06 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:26:22Z | INFO | sympakin.api | corr_id=6ff037fbbf8cb6bf method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53853 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:22Z | INFO | sympakin.api | corr_id=09c7d81a8730abf7 method=POST path=/api/v1/anatomy/sess_kMOdOfzF8_zYqsCbdPnUhw/observe status=422
+INFO:     127.0.0.1:53858 - "POST /api/v1/anatomy/sess_kMOdOfzF8_zYqsCbdPnUhw/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:26:22Z | INFO | sympakin.api | corr_id=0593f4ce9f5a3b0f method=DELETE path=/api/v1/assessment/sess_kMOdOfzF8_zYqsCbdPnUhw status=200
+INFO:     127.0.0.1:53866 - "DELETE /api/v1/assessment/sess_kMOdOfzF8_zYqsCbdPnUhw HTTP/1.1" 200 OK
+2026-12-31T04:26:23Z | INFO | sympakin.api | corr_id=c5044a059f40e21e method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:23Z | INFO | sympakin.api | corr_id=2124197fbcd13d17 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53866 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:23Z | INFO | sympakin.api | corr_id=7a1334b44ea1b444 method=POST path=/api/v1/language/sess_bhqjHZvqdsyf-rbhz5CnyQ/preferences status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/sess_bhqjHZvqdsyf-rbhz5CnyQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:23Z | INFO | sympakin.api | corr_id=9f37521b59c22f1e method=POST path=/api/v1/assessment/sess_bhqjHZvqdsyf-rbhz5CnyQ/answer status=200
+INFO:     127.0.0.1:53866 - "POST /api/v1/assessment/sess_bhqjHZvqdsyf-rbhz5CnyQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:23Z | INFO | sympakin.api | corr_id=1f131222626d94e9 method=GET path=/api/v1/assessment/sess_bhqjHZvqdsyf-rbhz5CnyQ/next-question status=200
+INFO:     127.0.0.1:53858 - "GET /api/v1/assessment/sess_bhqjHZvqdsyf-rbhz5CnyQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:23Z | INFO | sympakin.api | corr_id=eeca229181b3c125 method=DELETE path=/api/v1/assessment/sess_bhqjHZvqdsyf-rbhz5CnyQ status=200
+INFO:     127.0.0.1:53866 - "DELETE /api/v1/assessment/sess_bhqjHZvqdsyf-rbhz5CnyQ HTTP/1.1" 200 OK
+2026-12-31T04:26:24Z | INFO | sympakin.api | corr_id=776f82387b3b7ae2 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:24Z | INFO | sympakin.api | corr_id=db392d558914c334 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53866 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:25Z | INFO | sympakin.api | corr_id=c1c2d5a29cf40203 method=POST path=/api/v1/language/sess_mR6Y8xhZ0qBRC7k4jBSMXA/preferences status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/sess_mR6Y8xhZ0qBRC7k4jBSMXA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:25Z | INFO | sympakin.api | corr_id=bac1ce2a9b5a0c28 method=POST path=/api/v1/assessment/sess_mR6Y8xhZ0qBRC7k4jBSMXA/answer status=200
+INFO:     127.0.0.1:53866 - "POST /api/v1/assessment/sess_mR6Y8xhZ0qBRC7k4jBSMXA/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:25Z | INFO | sympakin.api | corr_id=7690703941351431 method=GET path=/api/v1/assessment/sess_mR6Y8xhZ0qBRC7k4jBSMXA/next-question status=200
+INFO:     127.0.0.1:53858 - "GET /api/v1/assessment/sess_mR6Y8xhZ0qBRC7k4jBSMXA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:25Z | INFO | sympakin.api | corr_id=04a93097eab136a3 method=DELETE path=/api/v1/assessment/sess_mR6Y8xhZ0qBRC7k4jBSMXA status=200
+INFO:     127.0.0.1:53866 - "DELETE /api/v1/assessment/sess_mR6Y8xhZ0qBRC7k4jBSMXA HTTP/1.1" 200 OK
+2026-12-31T04:26:26Z | INFO | sympakin.api | corr_id=fe47fed8f6caf281 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:26Z | INFO | sympakin.api | corr_id=123d3a44fa9f6dcc method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53866 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:26Z | INFO | sympakin.api | corr_id=051ea96b0d84d09b method=POST path=/api/v1/language/sess_O4F6nBQifgc9UshgCdvVMQ/preferences status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/sess_O4F6nBQifgc9UshgCdvVMQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:26Z | INFO | sympakin.api | corr_id=50dc6eba27f74c6b method=POST path=/api/v1/assessment/sess_O4F6nBQifgc9UshgCdvVMQ/answer status=200
+INFO:     127.0.0.1:53866 - "POST /api/v1/assessment/sess_O4F6nBQifgc9UshgCdvVMQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:26Z | INFO | sympakin.api | corr_id=afdf4202b609d400 method=GET path=/api/v1/assessment/sess_O4F6nBQifgc9UshgCdvVMQ/next-question status=200
+INFO:     127.0.0.1:53858 - "GET /api/v1/assessment/sess_O4F6nBQifgc9UshgCdvVMQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:27Z | INFO | sympakin.api | corr_id=41a3d9581a89391c method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53866 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:27Z | INFO | sympakin.api | corr_id=8ba5d119989e23b6 method=DELETE path=/api/v1/assessment/sess_O4F6nBQifgc9UshgCdvVMQ status=200
+INFO:     127.0.0.1:53858 - "DELETE /api/v1/assessment/sess_O4F6nBQifgc9UshgCdvVMQ HTTP/1.1" 200 OK
+2026-12-31T04:26:29Z | INFO | sympakin.api | corr_id=d13ee14487458dfd method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:29Z | INFO | sympakin.api | corr_id=57ee300483c378be method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:29Z | INFO | sympakin.api | corr_id=73e03fc48cdfd773 method=POST path=/api/v1/language/sess_AgQF_7E3NKNuyxeVS46WXA/preferences status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/sess_AgQF_7E3NKNuyxeVS46WXA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:29Z | INFO | sympakin.api | corr_id=dff34b4388f6373b method=POST path=/api/v1/assessment/sess_AgQF_7E3NKNuyxeVS46WXA/answer status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/assessment/sess_AgQF_7E3NKNuyxeVS46WXA/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:29Z | INFO | sympakin.api | corr_id=4f705984dc67f53e method=GET path=/api/v1/assessment/sess_AgQF_7E3NKNuyxeVS46WXA/next-question status=200
+INFO:     127.0.0.1:53858 - "GET /api/v1/assessment/sess_AgQF_7E3NKNuyxeVS46WXA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:29Z | INFO | sympakin.api | corr_id=39a5865e7a85e012 method=DELETE path=/api/v1/assessment/sess_AgQF_7E3NKNuyxeVS46WXA status=200
+INFO:     127.0.0.1:53868 - "DELETE /api/v1/assessment/sess_AgQF_7E3NKNuyxeVS46WXA HTTP/1.1" 200 OK
+2026-12-31T04:26:30Z | INFO | sympakin.api | corr_id=ad6679f1e8a9e6bf method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:30Z | INFO | sympakin.api | corr_id=3659b05ce607abf4 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:30Z | INFO | sympakin.api | corr_id=d186bfe20d6779fd method=POST path=/api/v1/language/sess_mN7-4KV4Je-NnEJxVv6vMg/preferences status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/sess_mN7-4KV4Je-NnEJxVv6vMg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:30Z | INFO | sympakin.api | corr_id=bc2935e8ad0333ac method=POST path=/api/v1/assessment/sess_mN7-4KV4Je-NnEJxVv6vMg/answer status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/assessment/sess_mN7-4KV4Je-NnEJxVv6vMg/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:30Z | INFO | sympakin.api | corr_id=c0990f96bc25d584 method=GET path=/api/v1/assessment/sess_mN7-4KV4Je-NnEJxVv6vMg/next-question status=200
+INFO:     127.0.0.1:53858 - "GET /api/v1/assessment/sess_mN7-4KV4Je-NnEJxVv6vMg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:30Z | INFO | sympakin.api | corr_id=bc1a36d78b14522c method=DELETE path=/api/v1/assessment/sess_mN7-4KV4Je-NnEJxVv6vMg status=200
+INFO:     127.0.0.1:53868 - "DELETE /api/v1/assessment/sess_mN7-4KV4Je-NnEJxVv6vMg HTTP/1.1" 200 OK
+2026-12-31T04:26:31Z | INFO | sympakin.api | corr_id=957301a7a7434826 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:31Z | INFO | sympakin.api | corr_id=b99893d5101a99ac method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:31Z | INFO | sympakin.api | corr_id=06d0ba43f801b123 method=POST path=/api/v1/language/sess_wp72e5j6zuGhshvP5sq2iA/preferences status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/language/sess_wp72e5j6zuGhshvP5sq2iA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:31Z | INFO | sympakin.api | corr_id=8a1c7eaad7f4e461 method=POST path=/api/v1/assessment/sess_wp72e5j6zuGhshvP5sq2iA/answer status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/assessment/sess_wp72e5j6zuGhshvP5sq2iA/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:31Z | INFO | sympakin.api | corr_id=43e7ea6a2ff11ee6 method=GET path=/api/v1/assessment/sess_wp72e5j6zuGhshvP5sq2iA/next-question status=200
+INFO:     127.0.0.1:53858 - "GET /api/v1/assessment/sess_wp72e5j6zuGhshvP5sq2iA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:32Z | INFO | sympakin.api | corr_id=6ebdfe76654a5874 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:26:33Z | INFO | sympakin.api | corr_id=a214514b94001f57 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53858 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:33Z | INFO | sympakin.api | corr_id=0843ca4bc6fd1d49 method=DELETE path=/api/v1/assessment/sess_wp72e5j6zuGhshvP5sq2iA status=200
+INFO:     127.0.0.1:53868 - "DELETE /api/v1/assessment/sess_wp72e5j6zuGhshvP5sq2iA HTTP/1.1" 200 OK
+2026-12-31T04:26:34Z | INFO | sympakin.api | corr_id=04e862f445fc2976 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:53868 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:26:35Z | INFO | sympakin.api | corr_id=421ed3c27d3cb069 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:35Z | INFO | sympakin.api | corr_id=c9f28357872a033b method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53871 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:35Z | INFO | sympakin.api | corr_id=2b9bb4eea5308056 method=POST path=/api/v1/language/sess_mr3Hn-mYVE0CVBlYbs4CPQ/preferences status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/sess_mr3Hn-mYVE0CVBlYbs4CPQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:35Z | INFO | sympakin.api | corr_id=213dc7a5126ea95d method=POST path=/api/v1/assessment/sess_mr3Hn-mYVE0CVBlYbs4CPQ/answer status=200
+INFO:     127.0.0.1:53871 - "POST /api/v1/assessment/sess_mr3Hn-mYVE0CVBlYbs4CPQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:35Z | INFO | sympakin.api | corr_id=cd0f33dd887d4d40 method=GET path=/api/v1/assessment/sess_mr3Hn-mYVE0CVBlYbs4CPQ/next-question status=200
+INFO:     127.0.0.1:53868 - "GET /api/v1/assessment/sess_mr3Hn-mYVE0CVBlYbs4CPQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:35Z | INFO | sympakin.api | corr_id=696ba64a9e49307c method=DELETE path=/api/v1/assessment/sess_mr3Hn-mYVE0CVBlYbs4CPQ status=200
+INFO:     127.0.0.1:53871 - "DELETE /api/v1/assessment/sess_mr3Hn-mYVE0CVBlYbs4CPQ HTTP/1.1" 200 OK
+2026-12-31T04:26:37Z | INFO | sympakin.api | corr_id=722b52c990e7498e method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:37Z | INFO | sympakin.api | corr_id=5bc8b19539078965 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53871 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:37Z | INFO | sympakin.api | corr_id=2ec1f8620677ad1b method=POST path=/api/v1/language/sess_LKicVL3lOFX4oNbqo7N8Dw/preferences status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/sess_LKicVL3lOFX4oNbqo7N8Dw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:37Z | INFO | sympakin.api | corr_id=23a343d9ea3e0488 method=POST path=/api/v1/assessment/sess_LKicVL3lOFX4oNbqo7N8Dw/answer status=200
+INFO:     127.0.0.1:53871 - "POST /api/v1/assessment/sess_LKicVL3lOFX4oNbqo7N8Dw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:37Z | INFO | sympakin.api | corr_id=fb4d5cb6ace0f7cc method=GET path=/api/v1/assessment/sess_LKicVL3lOFX4oNbqo7N8Dw/next-question status=200
+INFO:     127.0.0.1:53868 - "GET /api/v1/assessment/sess_LKicVL3lOFX4oNbqo7N8Dw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:37Z | INFO | sympakin.api | corr_id=30f004e797bd8e4c method=DELETE path=/api/v1/assessment/sess_LKicVL3lOFX4oNbqo7N8Dw status=200
+INFO:     127.0.0.1:53871 - "DELETE /api/v1/assessment/sess_LKicVL3lOFX4oNbqo7N8Dw HTTP/1.1" 200 OK
+2026-12-31T04:26:38Z | INFO | sympakin.api | corr_id=c3d2e75d7f6430d9 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:38Z | INFO | sympakin.api | corr_id=b5274dc6980c5f19 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53871 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:38Z | INFO | sympakin.api | corr_id=1bac603884b23b85 method=POST path=/api/v1/language/sess_xC8zpv25pCmvwjLCUFsR1A/preferences status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/sess_xC8zpv25pCmvwjLCUFsR1A/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:38Z | INFO | sympakin.api | corr_id=16db5089c93d9a04 method=POST path=/api/v1/assessment/sess_xC8zpv25pCmvwjLCUFsR1A/answer status=200
+INFO:     127.0.0.1:53871 - "POST /api/v1/assessment/sess_xC8zpv25pCmvwjLCUFsR1A/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:38Z | INFO | sympakin.api | corr_id=a83dd57437b0b1b5 method=GET path=/api/v1/assessment/sess_xC8zpv25pCmvwjLCUFsR1A/next-question status=200
+INFO:     127.0.0.1:53868 - "GET /api/v1/assessment/sess_xC8zpv25pCmvwjLCUFsR1A/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:40Z | INFO | sympakin.api | corr_id=890070faefdc63f0 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53871 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:40Z | INFO | sympakin.api | corr_id=aecfcacd8e6821c0 method=DELETE path=/api/v1/assessment/sess_xC8zpv25pCmvwjLCUFsR1A status=200
+INFO:     127.0.0.1:53868 - "DELETE /api/v1/assessment/sess_xC8zpv25pCmvwjLCUFsR1A HTTP/1.1" 200 OK
+2026-12-31T04:26:41Z | INFO | sympakin.api | corr_id=6ffd1f3eba1fe0b7 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:41Z | INFO | sympakin.api | corr_id=cdf2efd62c0d8fa1 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53873 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:41Z | INFO | sympakin.api | corr_id=35f9ffcb5922eef0 method=POST path=/api/v1/language/sess_m3TN0m4N8DHoAI-TI8aYzw/preferences status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/sess_m3TN0m4N8DHoAI-TI8aYzw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:41Z | INFO | sympakin.api | corr_id=bb5128254d01a3e4 method=POST path=/api/v1/assessment/sess_m3TN0m4N8DHoAI-TI8aYzw/answer status=200
+INFO:     127.0.0.1:53873 - "POST /api/v1/assessment/sess_m3TN0m4N8DHoAI-TI8aYzw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:41Z | INFO | sympakin.api | corr_id=0e0e8d6d5f5934b8 method=GET path=/api/v1/assessment/sess_m3TN0m4N8DHoAI-TI8aYzw/next-question status=200
+INFO:     127.0.0.1:53868 - "GET /api/v1/assessment/sess_m3TN0m4N8DHoAI-TI8aYzw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:41Z | INFO | sympakin.api | corr_id=17b4cd99c168abb5 method=POST path=/api/v1/anatomy/sess_m3TN0m4N8DHoAI-TI8aYzw/observe status=422
+INFO:     127.0.0.1:53873 - "POST /api/v1/anatomy/sess_m3TN0m4N8DHoAI-TI8aYzw/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:26:41Z | INFO | sympakin.api | corr_id=6931b11a2360cf29 method=DELETE path=/api/v1/assessment/sess_m3TN0m4N8DHoAI-TI8aYzw status=200
+INFO:     127.0.0.1:53868 - "DELETE /api/v1/assessment/sess_m3TN0m4N8DHoAI-TI8aYzw HTTP/1.1" 200 OK
+2026-12-31T04:26:42Z | INFO | sympakin.api | corr_id=24fd55dc78fec4f4 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:42Z | INFO | sympakin.api | corr_id=2ab7aaaf2ddce4d7 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53873 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:42Z | INFO | sympakin.api | corr_id=70a78e7a2027ba80 method=POST path=/api/v1/language/sess_Bsha1SczJdUY6I71PCW9Aw/preferences status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/sess_Bsha1SczJdUY6I71PCW9Aw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:42Z | INFO | sympakin.api | corr_id=aa0691ad726910bf method=POST path=/api/v1/assessment/sess_Bsha1SczJdUY6I71PCW9Aw/answer status=200
+INFO:     127.0.0.1:53873 - "POST /api/v1/assessment/sess_Bsha1SczJdUY6I71PCW9Aw/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:42Z | INFO | sympakin.api | corr_id=bafd6aa6700f4340 method=GET path=/api/v1/assessment/sess_Bsha1SczJdUY6I71PCW9Aw/next-question status=200
+INFO:     127.0.0.1:53868 - "GET /api/v1/assessment/sess_Bsha1SczJdUY6I71PCW9Aw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:42Z | INFO | sympakin.api | corr_id=cb4297d7944210ca method=DELETE path=/api/v1/assessment/sess_Bsha1SczJdUY6I71PCW9Aw status=200
+INFO:     127.0.0.1:53873 - "DELETE /api/v1/assessment/sess_Bsha1SczJdUY6I71PCW9Aw HTTP/1.1" 200 OK
+2026-12-31T04:26:44Z | INFO | sympakin.api | corr_id=17c0a8232dcb19be method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:44Z | INFO | sympakin.api | corr_id=ad6715ddf23d0996 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53873 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:44Z | INFO | sympakin.api | corr_id=ab7930e96e9db8ac method=POST path=/api/v1/language/sess_mabQkYBxakDwbhcI2DtkoA/preferences status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/language/sess_mabQkYBxakDwbhcI2DtkoA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:44Z | INFO | sympakin.api | corr_id=8dce3ab7a5f9ea94 method=POST path=/api/v1/assessment/sess_mabQkYBxakDwbhcI2DtkoA/answer status=200
+INFO:     127.0.0.1:53873 - "POST /api/v1/assessment/sess_mabQkYBxakDwbhcI2DtkoA/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:44Z | INFO | sympakin.api | corr_id=2444f05c983cb14a method=GET path=/api/v1/assessment/sess_mabQkYBxakDwbhcI2DtkoA/next-question status=200
+INFO:     127.0.0.1:53868 - "GET /api/v1/assessment/sess_mabQkYBxakDwbhcI2DtkoA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:44Z | INFO | sympakin.api | corr_id=d152a5a064f7fc86 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53873 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:26:46Z | INFO | sympakin.api | corr_id=681c85379c6fc51e method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53868 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:46Z | INFO | sympakin.api | corr_id=77a3e10d7c38c89f method=DELETE path=/api/v1/assessment/sess_mabQkYBxakDwbhcI2DtkoA status=200
+INFO:     127.0.0.1:53879 - "DELETE /api/v1/assessment/sess_mabQkYBxakDwbhcI2DtkoA HTTP/1.1" 200 OK
+2026-12-31T04:26:47Z | INFO | sympakin.api | corr_id=cbe727136168bfbe method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:47Z | INFO | sympakin.api | corr_id=361b63a5efb84c84 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53878 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:47Z | INFO | sympakin.api | corr_id=f9d65880ca6f9005 method=POST path=/api/v1/language/sess_C3p0hw3vjC7fT-xfr-rkqQ/preferences status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/sess_C3p0hw3vjC7fT-xfr-rkqQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:47Z | INFO | sympakin.api | corr_id=587b64f6ce45c0b0 method=POST path=/api/v1/assessment/sess_C3p0hw3vjC7fT-xfr-rkqQ/answer status=200
+INFO:     127.0.0.1:53878 - "POST /api/v1/assessment/sess_C3p0hw3vjC7fT-xfr-rkqQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:47Z | INFO | sympakin.api | corr_id=db38d12caf8d0712 method=GET path=/api/v1/assessment/sess_C3p0hw3vjC7fT-xfr-rkqQ/next-question status=200
+INFO:     127.0.0.1:53879 - "GET /api/v1/assessment/sess_C3p0hw3vjC7fT-xfr-rkqQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:47Z | INFO | sympakin.api | corr_id=6e94ebe9703a6090 method=DELETE path=/api/v1/assessment/sess_C3p0hw3vjC7fT-xfr-rkqQ status=200
+INFO:     127.0.0.1:53878 - "DELETE /api/v1/assessment/sess_C3p0hw3vjC7fT-xfr-rkqQ HTTP/1.1" 200 OK
+2026-12-31T04:26:48Z | INFO | sympakin.api | corr_id=7d2a26fa013d92bc method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:49Z | INFO | sympakin.api | corr_id=35eaf32f8fbc9ca1 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53878 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:49Z | INFO | sympakin.api | corr_id=11a1bd55f2192ec3 method=POST path=/api/v1/language/sess_ffAt3M3XkXRnh3II7nPZZg/preferences status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/sess_ffAt3M3XkXRnh3II7nPZZg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:49Z | INFO | sympakin.api | corr_id=f33dedc7e1850406 method=POST path=/api/v1/assessment/sess_ffAt3M3XkXRnh3II7nPZZg/answer status=200
+INFO:     127.0.0.1:53878 - "POST /api/v1/assessment/sess_ffAt3M3XkXRnh3II7nPZZg/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:49Z | INFO | sympakin.api | corr_id=f9b0076450036a7a method=GET path=/api/v1/assessment/sess_ffAt3M3XkXRnh3II7nPZZg/next-question status=200
+INFO:     127.0.0.1:53879 - "GET /api/v1/assessment/sess_ffAt3M3XkXRnh3II7nPZZg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:49Z | INFO | sympakin.api | corr_id=1a7b182ab68b78f1 method=DELETE path=/api/v1/assessment/sess_ffAt3M3XkXRnh3II7nPZZg status=200
+INFO:     127.0.0.1:53878 - "DELETE /api/v1/assessment/sess_ffAt3M3XkXRnh3II7nPZZg HTTP/1.1" 200 OK
+2026-12-31T04:26:50Z | INFO | sympakin.api | corr_id=52e59b8f72421f78 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:50Z | INFO | sympakin.api | corr_id=12cc8d9991903f8f method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53878 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:50Z | INFO | sympakin.api | corr_id=42522dd8f0e70be2 method=POST path=/api/v1/language/sess_GTnLNx58zv6WWEiYLnqdBg/preferences status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/sess_GTnLNx58zv6WWEiYLnqdBg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:50Z | INFO | sympakin.api | corr_id=c07dd5bcbc4ad9dc method=POST path=/api/v1/assessment/sess_GTnLNx58zv6WWEiYLnqdBg/answer status=200
+INFO:     127.0.0.1:53878 - "POST /api/v1/assessment/sess_GTnLNx58zv6WWEiYLnqdBg/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:50Z | INFO | sympakin.api | corr_id=c92615cc2cbfdb9a method=GET path=/api/v1/assessment/sess_GTnLNx58zv6WWEiYLnqdBg/next-question status=200
+INFO:     127.0.0.1:53879 - "GET /api/v1/assessment/sess_GTnLNx58zv6WWEiYLnqdBg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:51Z | INFO | sympakin.api | corr_id=5e61fe7fbba938cd method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53878 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:51Z | INFO | sympakin.api | corr_id=2c15afcb53e18a0e method=DELETE path=/api/v1/assessment/sess_GTnLNx58zv6WWEiYLnqdBg status=200
+INFO:     127.0.0.1:53879 - "DELETE /api/v1/assessment/sess_GTnLNx58zv6WWEiYLnqdBg HTTP/1.1" 200 OK
+2026-12-31T04:26:53Z | INFO | sympakin.api | corr_id=bc3250a1ebe1a1de method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:53Z | INFO | sympakin.api | corr_id=832a9284d7ad7a17 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:53Z | INFO | sympakin.api | corr_id=fdcfa1d9f42eea8f method=POST path=/api/v1/language/sess_CkdzXyu-_VNODkBJB5ssHg/preferences status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/sess_CkdzXyu-_VNODkBJB5ssHg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:53Z | INFO | sympakin.api | corr_id=060dc38040e28e10 method=POST path=/api/v1/assessment/sess_CkdzXyu-_VNODkBJB5ssHg/answer status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/assessment/sess_CkdzXyu-_VNODkBJB5ssHg/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:53Z | INFO | sympakin.api | corr_id=44d6c35dacacbfda method=GET path=/api/v1/assessment/sess_CkdzXyu-_VNODkBJB5ssHg/next-question status=200
+INFO:     127.0.0.1:53879 - "GET /api/v1/assessment/sess_CkdzXyu-_VNODkBJB5ssHg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:53Z | INFO | sympakin.api | corr_id=c7cc5dfe3e2d1d53 method=DELETE path=/api/v1/assessment/sess_CkdzXyu-_VNODkBJB5ssHg status=200
+INFO:     127.0.0.1:53886 - "DELETE /api/v1/assessment/sess_CkdzXyu-_VNODkBJB5ssHg HTTP/1.1" 200 OK
+2026-12-31T04:26:54Z | INFO | sympakin.api | corr_id=b92b05d60102885e method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:54Z | INFO | sympakin.api | corr_id=88bdcc77ca0583af method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:54Z | INFO | sympakin.api | corr_id=a8e22b520cce3d3b method=POST path=/api/v1/language/sess_kuAqEfBaPIG28l3b6at0Fg/preferences status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/sess_kuAqEfBaPIG28l3b6at0Fg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:54Z | INFO | sympakin.api | corr_id=8db249de4de1c3ae method=POST path=/api/v1/assessment/sess_kuAqEfBaPIG28l3b6at0Fg/answer status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/assessment/sess_kuAqEfBaPIG28l3b6at0Fg/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:54Z | INFO | sympakin.api | corr_id=ccd7cf4323d76721 method=GET path=/api/v1/assessment/sess_kuAqEfBaPIG28l3b6at0Fg/next-question status=200
+INFO:     127.0.0.1:53879 - "GET /api/v1/assessment/sess_kuAqEfBaPIG28l3b6at0Fg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:54Z | INFO | sympakin.api | corr_id=969c520ba9ecc6c6 method=DELETE path=/api/v1/assessment/sess_kuAqEfBaPIG28l3b6at0Fg status=200
+INFO:     127.0.0.1:53886 - "DELETE /api/v1/assessment/sess_kuAqEfBaPIG28l3b6at0Fg HTTP/1.1" 200 OK
+2026-12-31T04:26:55Z | INFO | sympakin.api | corr_id=dc03211ec8e5cae8 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:26:55Z | INFO | sympakin.api | corr_id=7082aac254c30c8d method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:26:55Z | INFO | sympakin.api | corr_id=92443c306c094a4b method=POST path=/api/v1/language/sess_VS5RUKPUHq5Fo5LiR5Y31Q/preferences status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/language/sess_VS5RUKPUHq5Fo5LiR5Y31Q/preferences HTTP/1.1" 200 OK
+2026-12-31T04:26:56Z | INFO | sympakin.api | corr_id=d63b5f4471836ad7 method=POST path=/api/v1/assessment/sess_VS5RUKPUHq5Fo5LiR5Y31Q/answer status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/assessment/sess_VS5RUKPUHq5Fo5LiR5Y31Q/answer HTTP/1.1" 200 OK
+2026-12-31T04:26:56Z | INFO | sympakin.api | corr_id=8fc48523e5d9b3eb method=GET path=/api/v1/assessment/sess_VS5RUKPUHq5Fo5LiR5Y31Q/next-question status=200
+INFO:     127.0.0.1:53879 - "GET /api/v1/assessment/sess_VS5RUKPUHq5Fo5LiR5Y31Q/next-question HTTP/1.1" 200 OK
+2026-12-31T04:26:56Z | INFO | sympakin.api | corr_id=c20d48911caadfa5 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:26:58Z | INFO | sympakin.api | corr_id=740efa63f8a3318f method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53879 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:26:58Z | INFO | sympakin.api | corr_id=9dd3da47f43a9f1a method=DELETE path=/api/v1/assessment/sess_VS5RUKPUHq5Fo5LiR5Y31Q status=200
+INFO:     127.0.0.1:53886 - "DELETE /api/v1/assessment/sess_VS5RUKPUHq5Fo5LiR5Y31Q HTTP/1.1" 200 OK
+2026-12-31T04:26:58Z | INFO | sympakin.api | corr_id=0fcb832b6721dbf5 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:53886 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:27:00Z | INFO | sympakin.api | corr_id=14bcd98e4903b9eb method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:00Z | INFO | sympakin.api | corr_id=5e1d651957d0b28e method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53889 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:00Z | INFO | sympakin.api | corr_id=d0ed562d5a384a46 method=POST path=/api/v1/language/sess_PzLpVd2-wMX4OPFNDjrLTA/preferences status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/sess_PzLpVd2-wMX4OPFNDjrLTA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:00Z | INFO | sympakin.api | corr_id=51c81514e23769bf method=POST path=/api/v1/assessment/sess_PzLpVd2-wMX4OPFNDjrLTA/answer status=200
+INFO:     127.0.0.1:53889 - "POST /api/v1/assessment/sess_PzLpVd2-wMX4OPFNDjrLTA/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:00Z | INFO | sympakin.api | corr_id=f3b3ddebc804d5c9 method=GET path=/api/v1/assessment/sess_PzLpVd2-wMX4OPFNDjrLTA/next-question status=200
+INFO:     127.0.0.1:53886 - "GET /api/v1/assessment/sess_PzLpVd2-wMX4OPFNDjrLTA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:00Z | INFO | sympakin.api | corr_id=be7120306bb6f967 method=DELETE path=/api/v1/assessment/sess_PzLpVd2-wMX4OPFNDjrLTA status=200
+INFO:     127.0.0.1:53889 - "DELETE /api/v1/assessment/sess_PzLpVd2-wMX4OPFNDjrLTA HTTP/1.1" 200 OK
+2026-12-31T04:27:01Z | INFO | sympakin.api | corr_id=52caa3f01420c042 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:01Z | INFO | sympakin.api | corr_id=d5895abcf1e47497 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53889 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:01Z | INFO | sympakin.api | corr_id=27235a4ed3e3665e method=POST path=/api/v1/language/sess_2DObfHn3yBzJUz1H8-JOIA/preferences status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/sess_2DObfHn3yBzJUz1H8-JOIA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:01Z | INFO | sympakin.api | corr_id=6bebfcc20af803ed method=POST path=/api/v1/assessment/sess_2DObfHn3yBzJUz1H8-JOIA/answer status=200
+INFO:     127.0.0.1:53889 - "POST /api/v1/assessment/sess_2DObfHn3yBzJUz1H8-JOIA/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:01Z | INFO | sympakin.api | corr_id=73d992cff50c3059 method=GET path=/api/v1/assessment/sess_2DObfHn3yBzJUz1H8-JOIA/next-question status=200
+INFO:     127.0.0.1:53886 - "GET /api/v1/assessment/sess_2DObfHn3yBzJUz1H8-JOIA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:01Z | INFO | sympakin.api | corr_id=3077104f14df23dd method=POST path=/api/v1/anatomy/sess_2DObfHn3yBzJUz1H8-JOIA/observe status=422
+INFO:     127.0.0.1:53889 - "POST /api/v1/anatomy/sess_2DObfHn3yBzJUz1H8-JOIA/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:27:01Z | INFO | sympakin.api | corr_id=4cd3c2ba7766ed76 method=DELETE path=/api/v1/assessment/sess_2DObfHn3yBzJUz1H8-JOIA status=200
+INFO:     127.0.0.1:53886 - "DELETE /api/v1/assessment/sess_2DObfHn3yBzJUz1H8-JOIA HTTP/1.1" 200 OK
+2026-12-31T04:27:02Z | INFO | sympakin.api | corr_id=948278b1a4f6c015 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:02Z | INFO | sympakin.api | corr_id=db61a68b734ac539 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53889 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:02Z | INFO | sympakin.api | corr_id=82e79a582e9f703b method=POST path=/api/v1/language/sess_wLI1SP8iY4m9S91xXg8kDw/preferences status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/sess_wLI1SP8iY4m9S91xXg8kDw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:02Z | INFO | sympakin.api | corr_id=f19d825511e63d78 method=POST path=/api/v1/assessment/sess_wLI1SP8iY4m9S91xXg8kDw/answer status=200
+INFO:     127.0.0.1:53889 - "POST /api/v1/assessment/sess_wLI1SP8iY4m9S91xXg8kDw/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:02Z | INFO | sympakin.api | corr_id=da61aa17590a097d method=GET path=/api/v1/assessment/sess_wLI1SP8iY4m9S91xXg8kDw/next-question status=200
+INFO:     127.0.0.1:53886 - "GET /api/v1/assessment/sess_wLI1SP8iY4m9S91xXg8kDw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:04Z | INFO | sympakin.api | corr_id=d6b9c8e32808e9f8 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53889 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:04Z | INFO | sympakin.api | corr_id=574d1849ec382639 method=DELETE path=/api/v1/assessment/sess_wLI1SP8iY4m9S91xXg8kDw status=200
+INFO:     127.0.0.1:53886 - "DELETE /api/v1/assessment/sess_wLI1SP8iY4m9S91xXg8kDw HTTP/1.1" 200 OK
+2026-12-31T04:27:05Z | INFO | sympakin.api | corr_id=6e2d958ccb46d1ae method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:05Z | INFO | sympakin.api | corr_id=3fdc537b961118c4 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:05Z | INFO | sympakin.api | corr_id=06c714d27c047741 method=POST path=/api/v1/language/sess_js_v4wqISlQcvAmVYR8sPw/preferences status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/sess_js_v4wqISlQcvAmVYR8sPw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:05Z | INFO | sympakin.api | corr_id=a5944a6784b5d248 method=POST path=/api/v1/assessment/sess_js_v4wqISlQcvAmVYR8sPw/answer status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/assessment/sess_js_v4wqISlQcvAmVYR8sPw/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:05Z | INFO | sympakin.api | corr_id=b20107201372dcfe method=GET path=/api/v1/assessment/sess_js_v4wqISlQcvAmVYR8sPw/next-question status=200
+INFO:     127.0.0.1:53886 - "GET /api/v1/assessment/sess_js_v4wqISlQcvAmVYR8sPw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:05Z | INFO | sympakin.api | corr_id=00ba0e54845cd69f method=DELETE path=/api/v1/assessment/sess_js_v4wqISlQcvAmVYR8sPw status=200
+INFO:     127.0.0.1:53891 - "DELETE /api/v1/assessment/sess_js_v4wqISlQcvAmVYR8sPw HTTP/1.1" 200 OK
+2026-12-31T04:27:06Z | INFO | sympakin.api | corr_id=24c38aa18c094736 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:06Z | INFO | sympakin.api | corr_id=556560b13b321d61 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:06Z | INFO | sympakin.api | corr_id=525a35e349976762 method=POST path=/api/v1/language/sess_WVZn7T2o9JqEx-qB4g5eiQ/preferences status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/sess_WVZn7T2o9JqEx-qB4g5eiQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:06Z | INFO | sympakin.api | corr_id=78880c967dce732d method=POST path=/api/v1/assessment/sess_WVZn7T2o9JqEx-qB4g5eiQ/answer status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/assessment/sess_WVZn7T2o9JqEx-qB4g5eiQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:06Z | INFO | sympakin.api | corr_id=d3fdfbf81b9ebfd4 method=GET path=/api/v1/assessment/sess_WVZn7T2o9JqEx-qB4g5eiQ/next-question status=200
+INFO:     127.0.0.1:53886 - "GET /api/v1/assessment/sess_WVZn7T2o9JqEx-qB4g5eiQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:06Z | INFO | sympakin.api | corr_id=f468bed358dbab81 method=DELETE path=/api/v1/assessment/sess_WVZn7T2o9JqEx-qB4g5eiQ status=200
+INFO:     127.0.0.1:53891 - "DELETE /api/v1/assessment/sess_WVZn7T2o9JqEx-qB4g5eiQ HTTP/1.1" 200 OK
+2026-12-31T04:27:08Z | INFO | sympakin.api | corr_id=01a267a6113ac55e method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:08Z | INFO | sympakin.api | corr_id=edfe204ac17dbf86 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:08Z | INFO | sympakin.api | corr_id=0c210090fcfbf80e method=POST path=/api/v1/language/sess_Hhs9mjnZ8euReSFBiE-50A/preferences status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/language/sess_Hhs9mjnZ8euReSFBiE-50A/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:08Z | INFO | sympakin.api | corr_id=d4fb9d9b94144509 method=POST path=/api/v1/assessment/sess_Hhs9mjnZ8euReSFBiE-50A/answer status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/assessment/sess_Hhs9mjnZ8euReSFBiE-50A/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:08Z | INFO | sympakin.api | corr_id=7829806eb7635021 method=GET path=/api/v1/assessment/sess_Hhs9mjnZ8euReSFBiE-50A/next-question status=200
+INFO:     127.0.0.1:53886 - "GET /api/v1/assessment/sess_Hhs9mjnZ8euReSFBiE-50A/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:08Z | INFO | sympakin.api | corr_id=0c7207a5efa2ec33 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:27:10Z | INFO | sympakin.api | corr_id=07b773ed17daae7d method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53886 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:10Z | INFO | sympakin.api | corr_id=c31676233925a075 method=DELETE path=/api/v1/assessment/sess_Hhs9mjnZ8euReSFBiE-50A status=200
+INFO:     127.0.0.1:53891 - "DELETE /api/v1/assessment/sess_Hhs9mjnZ8euReSFBiE-50A HTTP/1.1" 200 OK
+2026-12-31T04:27:11Z | INFO | sympakin.api | corr_id=0f9f358e65600245 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:11Z | INFO | sympakin.api | corr_id=6f2f9d950fc55fa0 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53894 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:11Z | INFO | sympakin.api | corr_id=9b724c05aed2df46 method=POST path=/api/v1/language/sess_5LsgrTHx4Y1vGhTaAgO5dw/preferences status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/sess_5LsgrTHx4Y1vGhTaAgO5dw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:11Z | INFO | sympakin.api | corr_id=917afc77e6064a2e method=POST path=/api/v1/assessment/sess_5LsgrTHx4Y1vGhTaAgO5dw/answer status=200
+INFO:     127.0.0.1:53894 - "POST /api/v1/assessment/sess_5LsgrTHx4Y1vGhTaAgO5dw/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:11Z | INFO | sympakin.api | corr_id=201e3d318999608e method=GET path=/api/v1/assessment/sess_5LsgrTHx4Y1vGhTaAgO5dw/next-question status=200
+INFO:     127.0.0.1:53891 - "GET /api/v1/assessment/sess_5LsgrTHx4Y1vGhTaAgO5dw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:11Z | INFO | sympakin.api | corr_id=2a0de994e821e904 method=DELETE path=/api/v1/assessment/sess_5LsgrTHx4Y1vGhTaAgO5dw status=200
+INFO:     127.0.0.1:53894 - "DELETE /api/v1/assessment/sess_5LsgrTHx4Y1vGhTaAgO5dw HTTP/1.1" 200 OK
+2026-12-31T04:27:12Z | INFO | sympakin.api | corr_id=bc07fa386b87e8d8 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:12Z | INFO | sympakin.api | corr_id=2d2c906ab7aa4fba method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53894 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:12Z | INFO | sympakin.api | corr_id=a5d9da31653d90c4 method=POST path=/api/v1/language/sess_rgHGvCpACau2JUzdth2C9Q/preferences status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/sess_rgHGvCpACau2JUzdth2C9Q/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:12Z | INFO | sympakin.api | corr_id=4a8b4ed76d6ee943 method=POST path=/api/v1/assessment/sess_rgHGvCpACau2JUzdth2C9Q/answer status=200
+INFO:     127.0.0.1:53894 - "POST /api/v1/assessment/sess_rgHGvCpACau2JUzdth2C9Q/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:12Z | INFO | sympakin.api | corr_id=511e13542e364e89 method=GET path=/api/v1/assessment/sess_rgHGvCpACau2JUzdth2C9Q/next-question status=200
+INFO:     127.0.0.1:53891 - "GET /api/v1/assessment/sess_rgHGvCpACau2JUzdth2C9Q/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:12Z | INFO | sympakin.api | corr_id=50499f0ac4155e97 method=DELETE path=/api/v1/assessment/sess_rgHGvCpACau2JUzdth2C9Q status=200
+INFO:     127.0.0.1:53894 - "DELETE /api/v1/assessment/sess_rgHGvCpACau2JUzdth2C9Q HTTP/1.1" 200 OK
+2026-12-31T04:27:14Z | INFO | sympakin.api | corr_id=fe0a772f20719e84 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:14Z | INFO | sympakin.api | corr_id=ccae9dd105e08912 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53894 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:14Z | INFO | sympakin.api | corr_id=87f5fbf91b7d9c75 method=POST path=/api/v1/language/sess_g2BGkXR2SzQWW6G_PIgb6g/preferences status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/sess_g2BGkXR2SzQWW6G_PIgb6g/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:14Z | INFO | sympakin.api | corr_id=6a8ef42c0a02ab0b method=POST path=/api/v1/assessment/sess_g2BGkXR2SzQWW6G_PIgb6g/answer status=200
+INFO:     127.0.0.1:53894 - "POST /api/v1/assessment/sess_g2BGkXR2SzQWW6G_PIgb6g/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:14Z | INFO | sympakin.api | corr_id=403e8bd6a81f0ee1 method=GET path=/api/v1/assessment/sess_g2BGkXR2SzQWW6G_PIgb6g/next-question status=200
+INFO:     127.0.0.1:53891 - "GET /api/v1/assessment/sess_g2BGkXR2SzQWW6G_PIgb6g/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:15Z | INFO | sympakin.api | corr_id=c87955e16171537f method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53894 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:15Z | INFO | sympakin.api | corr_id=4896447b91c93b83 method=DELETE path=/api/v1/assessment/sess_g2BGkXR2SzQWW6G_PIgb6g status=200
+INFO:     127.0.0.1:53891 - "DELETE /api/v1/assessment/sess_g2BGkXR2SzQWW6G_PIgb6g HTTP/1.1" 200 OK
+2026-12-31T04:27:16Z | INFO | sympakin.api | corr_id=28f8a7cdcdd834ad method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:16Z | INFO | sympakin.api | corr_id=8c8c0ea6b86bce87 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:16Z | INFO | sympakin.api | corr_id=7133169eafcc0509 method=POST path=/api/v1/language/sess_n-kYvCbTtdsOfWmp8SpTLQ/preferences status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/sess_n-kYvCbTtdsOfWmp8SpTLQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:16Z | INFO | sympakin.api | corr_id=308a8235e3379101 method=POST path=/api/v1/assessment/sess_n-kYvCbTtdsOfWmp8SpTLQ/answer status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/assessment/sess_n-kYvCbTtdsOfWmp8SpTLQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:16Z | INFO | sympakin.api | corr_id=1e9b7083a86500e4 method=GET path=/api/v1/assessment/sess_n-kYvCbTtdsOfWmp8SpTLQ/next-question status=200
+INFO:     127.0.0.1:53891 - "GET /api/v1/assessment/sess_n-kYvCbTtdsOfWmp8SpTLQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:16Z | INFO | sympakin.api | corr_id=1fb30637fce4d7bb method=DELETE path=/api/v1/assessment/sess_n-kYvCbTtdsOfWmp8SpTLQ status=200
+INFO:     127.0.0.1:53897 - "DELETE /api/v1/assessment/sess_n-kYvCbTtdsOfWmp8SpTLQ HTTP/1.1" 200 OK
+2026-12-31T04:27:18Z | INFO | sympakin.api | corr_id=0dd297ac159ef092 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:18Z | INFO | sympakin.api | corr_id=541bd63c69e86882 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:18Z | INFO | sympakin.api | corr_id=9c029d790931b3de method=POST path=/api/v1/language/sess_i7K_WG4G4BdVa7DkWibD0Q/preferences status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/sess_i7K_WG4G4BdVa7DkWibD0Q/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:18Z | INFO | sympakin.api | corr_id=31b03c1f4c9c80aa method=POST path=/api/v1/assessment/sess_i7K_WG4G4BdVa7DkWibD0Q/answer status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/assessment/sess_i7K_WG4G4BdVa7DkWibD0Q/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:18Z | INFO | sympakin.api | corr_id=cd9984ff1b26a22b method=GET path=/api/v1/assessment/sess_i7K_WG4G4BdVa7DkWibD0Q/next-question status=200
+INFO:     127.0.0.1:53891 - "GET /api/v1/assessment/sess_i7K_WG4G4BdVa7DkWibD0Q/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:18Z | INFO | sympakin.api | corr_id=37d7562f079009ef method=DELETE path=/api/v1/assessment/sess_i7K_WG4G4BdVa7DkWibD0Q status=200
+INFO:     127.0.0.1:53897 - "DELETE /api/v1/assessment/sess_i7K_WG4G4BdVa7DkWibD0Q HTTP/1.1" 200 OK
+2026-12-31T04:27:19Z | INFO | sympakin.api | corr_id=ee2fcb8881d83ffb method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:19Z | INFO | sympakin.api | corr_id=6528913499c926ed method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:19Z | INFO | sympakin.api | corr_id=e7c44b4581c1dc7e method=POST path=/api/v1/language/sess_mLYFiqBgHoWwDOdz_O9laQ/preferences status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/language/sess_mLYFiqBgHoWwDOdz_O9laQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:19Z | INFO | sympakin.api | corr_id=09ad0435912705c4 method=POST path=/api/v1/assessment/sess_mLYFiqBgHoWwDOdz_O9laQ/answer status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/assessment/sess_mLYFiqBgHoWwDOdz_O9laQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:19Z | INFO | sympakin.api | corr_id=70255d7bbd19a663 method=GET path=/api/v1/assessment/sess_mLYFiqBgHoWwDOdz_O9laQ/next-question status=200
+INFO:     127.0.0.1:53891 - "GET /api/v1/assessment/sess_mLYFiqBgHoWwDOdz_O9laQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:20Z | INFO | sympakin.api | corr_id=2f5c4f66868bac31 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:27:21Z | INFO | sympakin.api | corr_id=2303d7dc9975a342 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53891 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:21Z | INFO | sympakin.api | corr_id=4b58b7d9858f5d6b method=POST path=/api/v1/anatomy/sess_mLYFiqBgHoWwDOdz_O9laQ/observe status=422
+INFO:     127.0.0.1:53897 - "POST /api/v1/anatomy/sess_mLYFiqBgHoWwDOdz_O9laQ/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:27:21Z | INFO | sympakin.api | corr_id=e1b8cc33dc2c9263 method=DELETE path=/api/v1/assessment/sess_mLYFiqBgHoWwDOdz_O9laQ status=200
+INFO:     127.0.0.1:53900 - "DELETE /api/v1/assessment/sess_mLYFiqBgHoWwDOdz_O9laQ HTTP/1.1" 200 OK
+2026-12-31T04:27:22Z | INFO | sympakin.api | corr_id=b0eb6a17ca711d12 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:53897 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:27:23Z | INFO | sympakin.api | corr_id=10fdb0a4c3c0682e method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:23Z | INFO | sympakin.api | corr_id=65df763a315d0be1 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53900 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:23Z | INFO | sympakin.api | corr_id=40bcdfcfc159c8fa method=POST path=/api/v1/language/sess_oCC6a7O5Vrs1m2aII-Z5Tw/preferences status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/sess_oCC6a7O5Vrs1m2aII-Z5Tw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:23Z | INFO | sympakin.api | corr_id=52b4efb16b27cc12 method=POST path=/api/v1/assessment/sess_oCC6a7O5Vrs1m2aII-Z5Tw/answer status=200
+INFO:     127.0.0.1:53900 - "POST /api/v1/assessment/sess_oCC6a7O5Vrs1m2aII-Z5Tw/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:23Z | INFO | sympakin.api | corr_id=3b309c618b2ef4cc method=GET path=/api/v1/assessment/sess_oCC6a7O5Vrs1m2aII-Z5Tw/next-question status=200
+INFO:     127.0.0.1:53897 - "GET /api/v1/assessment/sess_oCC6a7O5Vrs1m2aII-Z5Tw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:23Z | INFO | sympakin.api | corr_id=e9a65c96d7766eca method=DELETE path=/api/v1/assessment/sess_oCC6a7O5Vrs1m2aII-Z5Tw status=200
+INFO:     127.0.0.1:53900 - "DELETE /api/v1/assessment/sess_oCC6a7O5Vrs1m2aII-Z5Tw HTTP/1.1" 200 OK
+2026-12-31T04:27:24Z | INFO | sympakin.api | corr_id=8e1ec19413768160 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:24Z | INFO | sympakin.api | corr_id=c41da950f39d006f method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53900 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:24Z | INFO | sympakin.api | corr_id=26b775671f937726 method=POST path=/api/v1/language/sess_MRHXJt3jZdR6TfkzbumYnQ/preferences status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/sess_MRHXJt3jZdR6TfkzbumYnQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:24Z | INFO | sympakin.api | corr_id=d48daa68eb46dbd7 method=POST path=/api/v1/assessment/sess_MRHXJt3jZdR6TfkzbumYnQ/answer status=200
+INFO:     127.0.0.1:53900 - "POST /api/v1/assessment/sess_MRHXJt3jZdR6TfkzbumYnQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:24Z | INFO | sympakin.api | corr_id=80aafa5420ee9c14 method=GET path=/api/v1/assessment/sess_MRHXJt3jZdR6TfkzbumYnQ/next-question status=200
+INFO:     127.0.0.1:53897 - "GET /api/v1/assessment/sess_MRHXJt3jZdR6TfkzbumYnQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:24Z | INFO | sympakin.api | corr_id=693ada30f050651c method=DELETE path=/api/v1/assessment/sess_MRHXJt3jZdR6TfkzbumYnQ status=200
+INFO:     127.0.0.1:53900 - "DELETE /api/v1/assessment/sess_MRHXJt3jZdR6TfkzbumYnQ HTTP/1.1" 200 OK
+2026-12-31T04:27:26Z | INFO | sympakin.api | corr_id=ded95ae958fc61cc method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:26Z | INFO | sympakin.api | corr_id=557f9aa57d1f2681 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53900 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:26Z | INFO | sympakin.api | corr_id=cee542a96b45a5a0 method=POST path=/api/v1/language/sess_DjtpfzMf8Avfq8NsjzB1hQ/preferences status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/sess_DjtpfzMf8Avfq8NsjzB1hQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:26Z | INFO | sympakin.api | corr_id=f773f333d8d5a277 method=POST path=/api/v1/assessment/sess_DjtpfzMf8Avfq8NsjzB1hQ/answer status=200
+INFO:     127.0.0.1:53900 - "POST /api/v1/assessment/sess_DjtpfzMf8Avfq8NsjzB1hQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:26Z | INFO | sympakin.api | corr_id=e23a5bd770abef2b method=GET path=/api/v1/assessment/sess_DjtpfzMf8Avfq8NsjzB1hQ/next-question status=200
+INFO:     127.0.0.1:53897 - "GET /api/v1/assessment/sess_DjtpfzMf8Avfq8NsjzB1hQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:27Z | INFO | sympakin.api | corr_id=482625905601f8bb method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53900 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:27Z | INFO | sympakin.api | corr_id=484a668e70a99d12 method=DELETE path=/api/v1/assessment/sess_DjtpfzMf8Avfq8NsjzB1hQ status=200
+INFO:     127.0.0.1:53897 - "DELETE /api/v1/assessment/sess_DjtpfzMf8Avfq8NsjzB1hQ HTTP/1.1" 200 OK
+2026-12-31T04:27:29Z | INFO | sympakin.api | corr_id=a3e7054bf5747cb4 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:29Z | INFO | sympakin.api | corr_id=0ec7d8d0ffadd191 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53902 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:29Z | INFO | sympakin.api | corr_id=76d741a2b87588ab method=POST path=/api/v1/language/sess_H8INvEiy29nHRs_T1c0K3Q/preferences status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/sess_H8INvEiy29nHRs_T1c0K3Q/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:29Z | INFO | sympakin.api | corr_id=d98c9e20b6cd2417 method=POST path=/api/v1/assessment/sess_H8INvEiy29nHRs_T1c0K3Q/answer status=200
+INFO:     127.0.0.1:53902 - "POST /api/v1/assessment/sess_H8INvEiy29nHRs_T1c0K3Q/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:29Z | INFO | sympakin.api | corr_id=9369ea68603cfc44 method=GET path=/api/v1/assessment/sess_H8INvEiy29nHRs_T1c0K3Q/next-question status=200
+INFO:     127.0.0.1:53897 - "GET /api/v1/assessment/sess_H8INvEiy29nHRs_T1c0K3Q/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:29Z | INFO | sympakin.api | corr_id=7ad52cf200ffac20 method=DELETE path=/api/v1/assessment/sess_H8INvEiy29nHRs_T1c0K3Q status=200
+INFO:     127.0.0.1:53902 - "DELETE /api/v1/assessment/sess_H8INvEiy29nHRs_T1c0K3Q HTTP/1.1" 200 OK
+2026-12-31T04:27:30Z | INFO | sympakin.api | corr_id=230042f2d8109fa3 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:30Z | INFO | sympakin.api | corr_id=db8da90e99394291 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53902 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:30Z | INFO | sympakin.api | corr_id=b12339303cf62ff6 method=POST path=/api/v1/language/sess_oRtEf5g4Oz_mEmI0UZwXtw/preferences status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/sess_oRtEf5g4Oz_mEmI0UZwXtw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:30Z | INFO | sympakin.api | corr_id=f9545ea1fabc6ea0 method=POST path=/api/v1/assessment/sess_oRtEf5g4Oz_mEmI0UZwXtw/answer status=200
+INFO:     127.0.0.1:53902 - "POST /api/v1/assessment/sess_oRtEf5g4Oz_mEmI0UZwXtw/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:30Z | INFO | sympakin.api | corr_id=47e0b139c1cd24a7 method=GET path=/api/v1/assessment/sess_oRtEf5g4Oz_mEmI0UZwXtw/next-question status=200
+INFO:     127.0.0.1:53897 - "GET /api/v1/assessment/sess_oRtEf5g4Oz_mEmI0UZwXtw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:30Z | INFO | sympakin.api | corr_id=6b00eeb8576fe376 method=DELETE path=/api/v1/assessment/sess_oRtEf5g4Oz_mEmI0UZwXtw status=200
+INFO:     127.0.0.1:53902 - "DELETE /api/v1/assessment/sess_oRtEf5g4Oz_mEmI0UZwXtw HTTP/1.1" 200 OK
+2026-12-31T04:27:31Z | INFO | sympakin.api | corr_id=9d06ae37356ec7fb method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:31Z | INFO | sympakin.api | corr_id=a05c3ef5a9b101e8 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53902 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:31Z | INFO | sympakin.api | corr_id=7d20551b5e20c9e6 method=POST path=/api/v1/language/sess_pzRivIVaOdoUPjqTNSEC6Q/preferences status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/language/sess_pzRivIVaOdoUPjqTNSEC6Q/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:31Z | INFO | sympakin.api | corr_id=66a415ce6b53e4c2 method=POST path=/api/v1/assessment/sess_pzRivIVaOdoUPjqTNSEC6Q/answer status=200
+INFO:     127.0.0.1:53902 - "POST /api/v1/assessment/sess_pzRivIVaOdoUPjqTNSEC6Q/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:31Z | INFO | sympakin.api | corr_id=aed9eba23629f9c3 method=GET path=/api/v1/assessment/sess_pzRivIVaOdoUPjqTNSEC6Q/next-question status=200
+INFO:     127.0.0.1:53897 - "GET /api/v1/assessment/sess_pzRivIVaOdoUPjqTNSEC6Q/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:32Z | INFO | sympakin.api | corr_id=19f527318325ceed method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53902 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:27:33Z | INFO | sympakin.api | corr_id=64e715b7134cac3d method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53897 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:33Z | INFO | sympakin.api | corr_id=55180f24c0463e0e method=DELETE path=/api/v1/assessment/sess_pzRivIVaOdoUPjqTNSEC6Q status=200
+INFO:     127.0.0.1:53908 - "DELETE /api/v1/assessment/sess_pzRivIVaOdoUPjqTNSEC6Q HTTP/1.1" 200 OK
+2026-12-31T04:27:35Z | INFO | sympakin.api | corr_id=152f1e39a5d3dbaa method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:35Z | INFO | sympakin.api | corr_id=b41e0eef5fa3be6d method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53905 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:35Z | INFO | sympakin.api | corr_id=3de0988220a8b334 method=POST path=/api/v1/language/sess_jSut3bv1eVE3-FB4yvFN5Q/preferences status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/sess_jSut3bv1eVE3-FB4yvFN5Q/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:35Z | INFO | sympakin.api | corr_id=b44afa6d74a370c4 method=POST path=/api/v1/assessment/sess_jSut3bv1eVE3-FB4yvFN5Q/answer status=200
+INFO:     127.0.0.1:53905 - "POST /api/v1/assessment/sess_jSut3bv1eVE3-FB4yvFN5Q/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:35Z | INFO | sympakin.api | corr_id=3940204fb648b992 method=GET path=/api/v1/assessment/sess_jSut3bv1eVE3-FB4yvFN5Q/next-question status=200
+INFO:     127.0.0.1:53908 - "GET /api/v1/assessment/sess_jSut3bv1eVE3-FB4yvFN5Q/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:35Z | INFO | sympakin.api | corr_id=1c827265158cb12e method=DELETE path=/api/v1/assessment/sess_jSut3bv1eVE3-FB4yvFN5Q status=200
+INFO:     127.0.0.1:53905 - "DELETE /api/v1/assessment/sess_jSut3bv1eVE3-FB4yvFN5Q HTTP/1.1" 200 OK
+2026-12-31T04:27:36Z | INFO | sympakin.api | corr_id=09ac5d22caebf562 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:36Z | INFO | sympakin.api | corr_id=5def4500644d5d59 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53905 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:36Z | INFO | sympakin.api | corr_id=39137c2e2092accb method=POST path=/api/v1/language/sess_Pn5R3xm_RQrVHIZCgTaQ9w/preferences status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/sess_Pn5R3xm_RQrVHIZCgTaQ9w/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:36Z | INFO | sympakin.api | corr_id=c8df1510a5469365 method=POST path=/api/v1/assessment/sess_Pn5R3xm_RQrVHIZCgTaQ9w/answer status=200
+INFO:     127.0.0.1:53905 - "POST /api/v1/assessment/sess_Pn5R3xm_RQrVHIZCgTaQ9w/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:36Z | INFO | sympakin.api | corr_id=9839c818ee748c04 method=GET path=/api/v1/assessment/sess_Pn5R3xm_RQrVHIZCgTaQ9w/next-question status=200
+INFO:     127.0.0.1:53908 - "GET /api/v1/assessment/sess_Pn5R3xm_RQrVHIZCgTaQ9w/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:36Z | INFO | sympakin.api | corr_id=650d61dacce18a41 method=DELETE path=/api/v1/assessment/sess_Pn5R3xm_RQrVHIZCgTaQ9w status=200
+INFO:     127.0.0.1:53905 - "DELETE /api/v1/assessment/sess_Pn5R3xm_RQrVHIZCgTaQ9w HTTP/1.1" 200 OK
+2026-12-31T04:27:37Z | INFO | sympakin.api | corr_id=db08f27b140819db method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:37Z | INFO | sympakin.api | corr_id=7066c786af828833 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53905 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:37Z | INFO | sympakin.api | corr_id=ab5db5765de1f8be method=POST path=/api/v1/language/sess_0Yjt3T4Vq90EAojmSTsduA/preferences status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/sess_0Yjt3T4Vq90EAojmSTsduA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:37Z | INFO | sympakin.api | corr_id=d349b81dad17cde7 method=POST path=/api/v1/assessment/sess_0Yjt3T4Vq90EAojmSTsduA/answer status=200
+INFO:     127.0.0.1:53905 - "POST /api/v1/assessment/sess_0Yjt3T4Vq90EAojmSTsduA/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:37Z | INFO | sympakin.api | corr_id=c9e088821ee11d7d method=GET path=/api/v1/assessment/sess_0Yjt3T4Vq90EAojmSTsduA/next-question status=200
+INFO:     127.0.0.1:53908 - "GET /api/v1/assessment/sess_0Yjt3T4Vq90EAojmSTsduA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:39Z | INFO | sympakin.api | corr_id=3bb0dc7493076daa method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53905 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:39Z | INFO | sympakin.api | corr_id=c03cf6ea3a73240b method=DELETE path=/api/v1/assessment/sess_0Yjt3T4Vq90EAojmSTsduA status=200
+INFO:     127.0.0.1:53908 - "DELETE /api/v1/assessment/sess_0Yjt3T4Vq90EAojmSTsduA HTTP/1.1" 200 OK
+2026-12-31T04:27:40Z | INFO | sympakin.api | corr_id=daff4723129808a5 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:40Z | INFO | sympakin.api | corr_id=9dab7f76ec1a63d4 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:40Z | INFO | sympakin.api | corr_id=91e7854f1be942c7 method=POST path=/api/v1/language/sess_WoEGAx7AuXc3-oYZbFbwEQ/preferences status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/sess_WoEGAx7AuXc3-oYZbFbwEQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:40Z | INFO | sympakin.api | corr_id=ad9ce440d2b2f812 method=POST path=/api/v1/assessment/sess_WoEGAx7AuXc3-oYZbFbwEQ/answer status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/assessment/sess_WoEGAx7AuXc3-oYZbFbwEQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:40Z | INFO | sympakin.api | corr_id=c3caad3d858d7094 method=GET path=/api/v1/assessment/sess_WoEGAx7AuXc3-oYZbFbwEQ/next-question status=200
+INFO:     127.0.0.1:53908 - "GET /api/v1/assessment/sess_WoEGAx7AuXc3-oYZbFbwEQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:40Z | INFO | sympakin.api | corr_id=0ce2c92f4c6e48f8 method=POST path=/api/v1/anatomy/sess_WoEGAx7AuXc3-oYZbFbwEQ/observe status=422
+INFO:     127.0.0.1:53914 - "POST /api/v1/anatomy/sess_WoEGAx7AuXc3-oYZbFbwEQ/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:27:40Z | INFO | sympakin.api | corr_id=c6c2d9c7c31fa1e8 method=DELETE path=/api/v1/assessment/sess_WoEGAx7AuXc3-oYZbFbwEQ status=200
+INFO:     127.0.0.1:53908 - "DELETE /api/v1/assessment/sess_WoEGAx7AuXc3-oYZbFbwEQ HTTP/1.1" 200 OK
+2026-12-31T04:27:41Z | INFO | sympakin.api | corr_id=34145a59bded4f89 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:41Z | INFO | sympakin.api | corr_id=87f91c92e9fda03c method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:41Z | INFO | sympakin.api | corr_id=5bbb40f54baecbfe method=POST path=/api/v1/language/sess_eZgpDTGQsgD0-teK1hm7dg/preferences status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/sess_eZgpDTGQsgD0-teK1hm7dg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:41Z | INFO | sympakin.api | corr_id=d6aaf6f52280be91 method=POST path=/api/v1/assessment/sess_eZgpDTGQsgD0-teK1hm7dg/answer status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/assessment/sess_eZgpDTGQsgD0-teK1hm7dg/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:41Z | INFO | sympakin.api | corr_id=ac1f9c7d3109509a method=GET path=/api/v1/assessment/sess_eZgpDTGQsgD0-teK1hm7dg/next-question status=200
+INFO:     127.0.0.1:53908 - "GET /api/v1/assessment/sess_eZgpDTGQsgD0-teK1hm7dg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:41Z | INFO | sympakin.api | corr_id=12e258bfea926fe1 method=DELETE path=/api/v1/assessment/sess_eZgpDTGQsgD0-teK1hm7dg status=200
+INFO:     127.0.0.1:53914 - "DELETE /api/v1/assessment/sess_eZgpDTGQsgD0-teK1hm7dg HTTP/1.1" 200 OK
+2026-12-31T04:27:43Z | INFO | sympakin.api | corr_id=29e41121bacab1c0 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:43Z | INFO | sympakin.api | corr_id=b6d32c5c83f916ff method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:43Z | INFO | sympakin.api | corr_id=f1674de98b0a56aa method=POST path=/api/v1/language/sess_gIxxIW7HFPweSkso_BpsgQ/preferences status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/language/sess_gIxxIW7HFPweSkso_BpsgQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:43Z | INFO | sympakin.api | corr_id=25200ddfc54325f6 method=POST path=/api/v1/assessment/sess_gIxxIW7HFPweSkso_BpsgQ/answer status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/assessment/sess_gIxxIW7HFPweSkso_BpsgQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:43Z | INFO | sympakin.api | corr_id=327b9a1ba8f5761f method=GET path=/api/v1/assessment/sess_gIxxIW7HFPweSkso_BpsgQ/next-question status=200
+INFO:     127.0.0.1:53908 - "GET /api/v1/assessment/sess_gIxxIW7HFPweSkso_BpsgQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:43Z | INFO | sympakin.api | corr_id=84abecb193720316 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:27:45Z | INFO | sympakin.api | corr_id=816c0bff8f39dc0a method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53908 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:45Z | INFO | sympakin.api | corr_id=1abac59e518250a6 method=DELETE path=/api/v1/assessment/sess_gIxxIW7HFPweSkso_BpsgQ status=200
+INFO:     127.0.0.1:53914 - "DELETE /api/v1/assessment/sess_gIxxIW7HFPweSkso_BpsgQ HTTP/1.1" 200 OK
+2026-12-31T04:27:45Z | INFO | sympakin.api | corr_id=87c33a48759028ee method=GET path=/health/ready status=200
+INFO:     127.0.0.1:53914 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:27:47Z | INFO | sympakin.api | corr_id=b8594a5546d84f49 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:47Z | INFO | sympakin.api | corr_id=c868c69d7fa85235 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53917 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:47Z | INFO | sympakin.api | corr_id=335f0c83bca53230 method=POST path=/api/v1/language/sess_qBS0pVbe_Z1ORoNJ4gkh4A/preferences status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/sess_qBS0pVbe_Z1ORoNJ4gkh4A/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:47Z | INFO | sympakin.api | corr_id=2b95a93ef6fc5db3 method=POST path=/api/v1/assessment/sess_qBS0pVbe_Z1ORoNJ4gkh4A/answer status=200
+INFO:     127.0.0.1:53917 - "POST /api/v1/assessment/sess_qBS0pVbe_Z1ORoNJ4gkh4A/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:47Z | INFO | sympakin.api | corr_id=40b108baab03f8f0 method=GET path=/api/v1/assessment/sess_qBS0pVbe_Z1ORoNJ4gkh4A/next-question status=200
+INFO:     127.0.0.1:53914 - "GET /api/v1/assessment/sess_qBS0pVbe_Z1ORoNJ4gkh4A/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:47Z | INFO | sympakin.api | corr_id=2e71f7e303b91fe6 method=DELETE path=/api/v1/assessment/sess_qBS0pVbe_Z1ORoNJ4gkh4A status=200
+INFO:     127.0.0.1:53917 - "DELETE /api/v1/assessment/sess_qBS0pVbe_Z1ORoNJ4gkh4A HTTP/1.1" 200 OK
+2026-12-31T04:27:48Z | INFO | sympakin.api | corr_id=2b4c6e497b973aeb method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:48Z | INFO | sympakin.api | corr_id=76f6683afd51be15 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53917 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:48Z | INFO | sympakin.api | corr_id=12d4c8f25623d219 method=POST path=/api/v1/language/sess_1rkYvKj2GSu2KVO43bQIRg/preferences status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/sess_1rkYvKj2GSu2KVO43bQIRg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:48Z | INFO | sympakin.api | corr_id=b0696023c3d4038a method=POST path=/api/v1/assessment/sess_1rkYvKj2GSu2KVO43bQIRg/answer status=200
+INFO:     127.0.0.1:53917 - "POST /api/v1/assessment/sess_1rkYvKj2GSu2KVO43bQIRg/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:48Z | INFO | sympakin.api | corr_id=9e4326ab1fc10b88 method=GET path=/api/v1/assessment/sess_1rkYvKj2GSu2KVO43bQIRg/next-question status=200
+INFO:     127.0.0.1:53914 - "GET /api/v1/assessment/sess_1rkYvKj2GSu2KVO43bQIRg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:48Z | INFO | sympakin.api | corr_id=deb52cb1f4cf2e8f method=DELETE path=/api/v1/assessment/sess_1rkYvKj2GSu2KVO43bQIRg status=200
+INFO:     127.0.0.1:53917 - "DELETE /api/v1/assessment/sess_1rkYvKj2GSu2KVO43bQIRg HTTP/1.1" 200 OK
+2026-12-31T04:27:49Z | INFO | sympakin.api | corr_id=d222601cd5388ada method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:49Z | INFO | sympakin.api | corr_id=7e8f8f98797d3f23 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53917 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:49Z | INFO | sympakin.api | corr_id=f0bea22551d0562c method=POST path=/api/v1/language/sess_WVc8dV8Onx6xXAz3Qr1BBQ/preferences status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/sess_WVc8dV8Onx6xXAz3Qr1BBQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:49Z | INFO | sympakin.api | corr_id=7c3668736ad62b88 method=POST path=/api/v1/assessment/sess_WVc8dV8Onx6xXAz3Qr1BBQ/answer status=200
+INFO:     127.0.0.1:53917 - "POST /api/v1/assessment/sess_WVc8dV8Onx6xXAz3Qr1BBQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:49Z | INFO | sympakin.api | corr_id=23ab3e16fa968ff4 method=GET path=/api/v1/assessment/sess_WVc8dV8Onx6xXAz3Qr1BBQ/next-question status=200
+INFO:     127.0.0.1:53914 - "GET /api/v1/assessment/sess_WVc8dV8Onx6xXAz3Qr1BBQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:51Z | INFO | sympakin.api | corr_id=95c99de27df49de7 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53917 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:51Z | INFO | sympakin.api | corr_id=16d1184c884dadc4 method=DELETE path=/api/v1/assessment/sess_WVc8dV8Onx6xXAz3Qr1BBQ status=200
+INFO:     127.0.0.1:53914 - "DELETE /api/v1/assessment/sess_WVc8dV8Onx6xXAz3Qr1BBQ HTTP/1.1" 200 OK
+2026-12-31T04:27:52Z | INFO | sympakin.api | corr_id=ecb93963771fb7a3 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:52Z | INFO | sympakin.api | corr_id=f089a15d4cf0701f method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:52Z | INFO | sympakin.api | corr_id=3763e88e33376b42 method=POST path=/api/v1/language/sess_06z8b1HbKfiCxm1gEsHcRg/preferences status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/sess_06z8b1HbKfiCxm1gEsHcRg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:52Z | INFO | sympakin.api | corr_id=aaa4e4b4becbe759 method=POST path=/api/v1/assessment/sess_06z8b1HbKfiCxm1gEsHcRg/answer status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/assessment/sess_06z8b1HbKfiCxm1gEsHcRg/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:52Z | INFO | sympakin.api | corr_id=7ef4900071a8e010 method=GET path=/api/v1/assessment/sess_06z8b1HbKfiCxm1gEsHcRg/next-question status=200
+INFO:     127.0.0.1:53914 - "GET /api/v1/assessment/sess_06z8b1HbKfiCxm1gEsHcRg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:52Z | INFO | sympakin.api | corr_id=acf49e61af11a8a4 method=DELETE path=/api/v1/assessment/sess_06z8b1HbKfiCxm1gEsHcRg status=200
+INFO:     127.0.0.1:53919 - "DELETE /api/v1/assessment/sess_06z8b1HbKfiCxm1gEsHcRg HTTP/1.1" 200 OK
+2026-12-31T04:27:53Z | INFO | sympakin.api | corr_id=103cc7b99ba576e0 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:53Z | INFO | sympakin.api | corr_id=4d878af320d701a0 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:53Z | INFO | sympakin.api | corr_id=045e242dcc3174bb method=POST path=/api/v1/language/sess_wZ8iiu00vi3OklFkEzoY1Q/preferences status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/sess_wZ8iiu00vi3OklFkEzoY1Q/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:53Z | INFO | sympakin.api | corr_id=33ce35cebfd56e8a method=POST path=/api/v1/assessment/sess_wZ8iiu00vi3OklFkEzoY1Q/answer status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/assessment/sess_wZ8iiu00vi3OklFkEzoY1Q/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:53Z | INFO | sympakin.api | corr_id=010ca1ec2d0473b5 method=GET path=/api/v1/assessment/sess_wZ8iiu00vi3OklFkEzoY1Q/next-question status=200
+INFO:     127.0.0.1:53914 - "GET /api/v1/assessment/sess_wZ8iiu00vi3OklFkEzoY1Q/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:53Z | INFO | sympakin.api | corr_id=93564c14f72d8629 method=DELETE path=/api/v1/assessment/sess_wZ8iiu00vi3OklFkEzoY1Q status=200
+INFO:     127.0.0.1:53919 - "DELETE /api/v1/assessment/sess_wZ8iiu00vi3OklFkEzoY1Q HTTP/1.1" 200 OK
+2026-12-31T04:27:55Z | INFO | sympakin.api | corr_id=6a37284250967ece method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:27:55Z | INFO | sympakin.api | corr_id=1bd429c07e3c8faf method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:27:55Z | INFO | sympakin.api | corr_id=8e639724c7a58161 method=POST path=/api/v1/language/sess_DF1v80aDP0kzBHNOKKxpUQ/preferences status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/language/sess_DF1v80aDP0kzBHNOKKxpUQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:27:55Z | INFO | sympakin.api | corr_id=1effc613b6ea4fa1 method=POST path=/api/v1/assessment/sess_DF1v80aDP0kzBHNOKKxpUQ/answer status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/assessment/sess_DF1v80aDP0kzBHNOKKxpUQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:27:55Z | INFO | sympakin.api | corr_id=7ef27b450bd2366f method=GET path=/api/v1/assessment/sess_DF1v80aDP0kzBHNOKKxpUQ/next-question status=200
+INFO:     127.0.0.1:53914 - "GET /api/v1/assessment/sess_DF1v80aDP0kzBHNOKKxpUQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:27:55Z | INFO | sympakin.api | corr_id=6f2c40c11ec7c303 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:27:59Z | INFO | sympakin.api | corr_id=8e795c9010a82976 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53914 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:27:59Z | INFO | sympakin.api | corr_id=18869cc2f91c0e4a method=DELETE path=/api/v1/assessment/sess_DF1v80aDP0kzBHNOKKxpUQ status=200
+INFO:     127.0.0.1:53919 - "DELETE /api/v1/assessment/sess_DF1v80aDP0kzBHNOKKxpUQ HTTP/1.1" 200 OK
+2026-12-31T04:28:00Z | INFO | sympakin.api | corr_id=7effea0e62f59d1d method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:00Z | INFO | sympakin.api | corr_id=a8a5b99796a64be8 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53925 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:00Z | INFO | sympakin.api | corr_id=450972bd2c09fb8a method=POST path=/api/v1/language/sess_KlHMSsGD1VeDsCmUFMdw1w/preferences status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/language/sess_KlHMSsGD1VeDsCmUFMdw1w/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:00Z | INFO | sympakin.api | corr_id=8658ba8b9dc44bf5 method=POST path=/api/v1/assessment/sess_KlHMSsGD1VeDsCmUFMdw1w/answer status=200
+INFO:     127.0.0.1:53925 - "POST /api/v1/assessment/sess_KlHMSsGD1VeDsCmUFMdw1w/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:00Z | INFO | sympakin.api | corr_id=1dce78aa27001d56 method=GET path=/api/v1/assessment/sess_KlHMSsGD1VeDsCmUFMdw1w/next-question status=200
+INFO:     127.0.0.1:53919 - "GET /api/v1/assessment/sess_KlHMSsGD1VeDsCmUFMdw1w/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:00Z | INFO | sympakin.api | corr_id=fc1027e743135d38 method=DELETE path=/api/v1/assessment/sess_KlHMSsGD1VeDsCmUFMdw1w status=200
+INFO:     127.0.0.1:53925 - "DELETE /api/v1/assessment/sess_KlHMSsGD1VeDsCmUFMdw1w HTTP/1.1" 200 OK
+2026-12-31T04:28:02Z | INFO | sympakin.api | corr_id=9a169dd555cb40a5 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:02Z | INFO | sympakin.api | corr_id=8231f190a342f15d method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53925 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:02Z | INFO | sympakin.api | corr_id=6a62ac5c6a47c188 method=POST path=/api/v1/language/sess_Bp2eUQmhNGl1wMmCPQD8Zg/preferences status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/language/sess_Bp2eUQmhNGl1wMmCPQD8Zg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:02Z | INFO | sympakin.api | corr_id=c860fabe6d14efef method=POST path=/api/v1/assessment/sess_Bp2eUQmhNGl1wMmCPQD8Zg/answer status=200
+INFO:     127.0.0.1:53925 - "POST /api/v1/assessment/sess_Bp2eUQmhNGl1wMmCPQD8Zg/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:02Z | INFO | sympakin.api | corr_id=051404311bfad9c3 method=GET path=/api/v1/assessment/sess_Bp2eUQmhNGl1wMmCPQD8Zg/next-question status=200
+INFO:     127.0.0.1:53919 - "GET /api/v1/assessment/sess_Bp2eUQmhNGl1wMmCPQD8Zg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:02Z | INFO | sympakin.api | corr_id=9d4b2c85db82894e method=POST path=/api/v1/anatomy/sess_Bp2eUQmhNGl1wMmCPQD8Zg/observe status=422
+INFO:     127.0.0.1:53925 - "POST /api/v1/anatomy/sess_Bp2eUQmhNGl1wMmCPQD8Zg/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:28:02Z | INFO | sympakin.api | corr_id=c39c6672bb45214c method=DELETE path=/api/v1/assessment/sess_Bp2eUQmhNGl1wMmCPQD8Zg status=200
+INFO:     127.0.0.1:53919 - "DELETE /api/v1/assessment/sess_Bp2eUQmhNGl1wMmCPQD8Zg HTTP/1.1" 200 OK
+2026-12-31T04:28:03Z | INFO | sympakin.api | corr_id=dd92e892a529f537 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:03Z | INFO | sympakin.api | corr_id=ffed76ac2acb9d16 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53925 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:03Z | INFO | sympakin.api | corr_id=8fafc66d62af48ad method=POST path=/api/v1/language/sess_T_wvhqePdYGui-Mx3V2LeA/preferences status=200
+INFO:     127.0.0.1:53919 - "POST /api/v1/language/sess_T_wvhqePdYGui-Mx3V2LeA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:04Z | INFO | sympakin.api | corr_id=043d294b2b72dc8c method=POST path=/api/v1/assessment/sess_T_wvhqePdYGui-Mx3V2LeA/answer status=200
+INFO:     127.0.0.1:53925 - "POST /api/v1/assessment/sess_T_wvhqePdYGui-Mx3V2LeA/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:04Z | INFO | sympakin.api | corr_id=abda7cba314de34f method=GET path=/api/v1/assessment/sess_T_wvhqePdYGui-Mx3V2LeA/next-question status=200
+INFO:     127.0.0.1:53919 - "GET /api/v1/assessment/sess_T_wvhqePdYGui-Mx3V2LeA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:10Z | INFO | sympakin.api | corr_id=fedf15701084fe5f method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53925 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:28:10Z | INFO | sympakin.api | corr_id=f33db3597ebc5269 method=DELETE path=/api/v1/assessment/sess_T_wvhqePdYGui-Mx3V2LeA status=200
+INFO:     127.0.0.1:53928 - "DELETE /api/v1/assessment/sess_T_wvhqePdYGui-Mx3V2LeA HTTP/1.1" 200 OK
+2026-12-31T04:28:11Z | INFO | sympakin.api | corr_id=ba5c4d4c5e97ed38 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53928 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:11Z | INFO | sympakin.api | corr_id=ccfe0ebde4bdf70f method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53929 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:11Z | INFO | sympakin.api | corr_id=cf05952fb72a7a03 method=POST path=/api/v1/language/sess_LGECA_H-8MIalzuswbYchg/preferences status=200
+INFO:     127.0.0.1:53928 - "POST /api/v1/language/sess_LGECA_H-8MIalzuswbYchg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:11Z | INFO | sympakin.api | corr_id=a60a09efe985dd2b method=POST path=/api/v1/assessment/sess_LGECA_H-8MIalzuswbYchg/answer status=200
+INFO:     127.0.0.1:53929 - "POST /api/v1/assessment/sess_LGECA_H-8MIalzuswbYchg/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:12Z | INFO | sympakin.api | corr_id=c721ab458a61420f method=GET path=/api/v1/assessment/sess_LGECA_H-8MIalzuswbYchg/next-question status=200
+INFO:     127.0.0.1:53928 - "GET /api/v1/assessment/sess_LGECA_H-8MIalzuswbYchg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:12Z | INFO | sympakin.api | corr_id=7aa8e7b4d2df1abf method=DELETE path=/api/v1/assessment/sess_LGECA_H-8MIalzuswbYchg status=200
+INFO:     127.0.0.1:53929 - "DELETE /api/v1/assessment/sess_LGECA_H-8MIalzuswbYchg HTTP/1.1" 200 OK
+2026-12-31T04:28:13Z | INFO | sympakin.api | corr_id=31349f3e13636859 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53928 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:13Z | INFO | sympakin.api | corr_id=51c833bc18d496b2 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53929 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:13Z | INFO | sympakin.api | corr_id=47ae36d70a602cc2 method=POST path=/api/v1/language/sess_aZd9UMqEQLYVzzvwVeADpQ/preferences status=200
+INFO:     127.0.0.1:53928 - "POST /api/v1/language/sess_aZd9UMqEQLYVzzvwVeADpQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:13Z | INFO | sympakin.api | corr_id=950fbd572ce82c76 method=POST path=/api/v1/assessment/sess_aZd9UMqEQLYVzzvwVeADpQ/answer status=200
+INFO:     127.0.0.1:53929 - "POST /api/v1/assessment/sess_aZd9UMqEQLYVzzvwVeADpQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:13Z | INFO | sympakin.api | corr_id=dce0936c21b2a727 method=GET path=/api/v1/assessment/sess_aZd9UMqEQLYVzzvwVeADpQ/next-question status=200
+INFO:     127.0.0.1:53928 - "GET /api/v1/assessment/sess_aZd9UMqEQLYVzzvwVeADpQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:13Z | INFO | sympakin.api | corr_id=b8ae21e1ad7014fd method=DELETE path=/api/v1/assessment/sess_aZd9UMqEQLYVzzvwVeADpQ status=200
+INFO:     127.0.0.1:53929 - "DELETE /api/v1/assessment/sess_aZd9UMqEQLYVzzvwVeADpQ HTTP/1.1" 200 OK
+2026-12-31T04:28:14Z | INFO | sympakin.api | corr_id=039eef13c79e3e2e method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53928 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:14Z | INFO | sympakin.api | corr_id=cb8b537faead5d74 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53929 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:14Z | INFO | sympakin.api | corr_id=50aac69e1863bfe1 method=POST path=/api/v1/language/sess_tK9k5Bi96gzMK7i7DZyBxw/preferences status=200
+INFO:     127.0.0.1:53928 - "POST /api/v1/language/sess_tK9k5Bi96gzMK7i7DZyBxw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:15Z | INFO | sympakin.api | corr_id=16b3a8a28ff542e9 method=POST path=/api/v1/assessment/sess_tK9k5Bi96gzMK7i7DZyBxw/answer status=200
+INFO:     127.0.0.1:53929 - "POST /api/v1/assessment/sess_tK9k5Bi96gzMK7i7DZyBxw/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:15Z | INFO | sympakin.api | corr_id=6a7332b03271be87 method=GET path=/api/v1/assessment/sess_tK9k5Bi96gzMK7i7DZyBxw/next-question status=200
+INFO:     127.0.0.1:53928 - "GET /api/v1/assessment/sess_tK9k5Bi96gzMK7i7DZyBxw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:16Z | INFO | sympakin.api | corr_id=7d8c00865fde4550 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53929 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:28:22Z | INFO | sympakin.api | corr_id=28c801a2201b1ad9 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53928 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:28:22Z | INFO | sympakin.api | corr_id=0813297b35f2adc6 method=DELETE path=/api/v1/assessment/sess_tK9k5Bi96gzMK7i7DZyBxw status=200
+INFO:     127.0.0.1:53935 - "DELETE /api/v1/assessment/sess_tK9k5Bi96gzMK7i7DZyBxw HTTP/1.1" 200 OK
+2026-12-31T04:28:25Z | INFO | sympakin.api | corr_id=bea40159869e8b41 method=GET path=/health/ready status=200
+INFO:     127.0.0.1:53935 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:28:26Z | INFO | sympakin.api | corr_id=2b92df566d2c39e4 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53935 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:26Z | INFO | sympakin.api | corr_id=2eb1fe7a375e1c73 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53936 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:26Z | INFO | sympakin.api | corr_id=d377a3fdf2dca9a7 method=POST path=/api/v1/language/sess_ccpilJsUateiH6krufimHw/preferences status=200
+INFO:     127.0.0.1:53935 - "POST /api/v1/language/sess_ccpilJsUateiH6krufimHw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:26Z | INFO | sympakin.api | corr_id=c8c43c0a5b8b8cf7 method=POST path=/api/v1/assessment/sess_ccpilJsUateiH6krufimHw/answer status=200
+INFO:     127.0.0.1:53936 - "POST /api/v1/assessment/sess_ccpilJsUateiH6krufimHw/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:26Z | INFO | sympakin.api | corr_id=c25e2b699e5bc141 method=GET path=/api/v1/assessment/sess_ccpilJsUateiH6krufimHw/next-question status=200
+INFO:     127.0.0.1:53935 - "GET /api/v1/assessment/sess_ccpilJsUateiH6krufimHw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:26Z | INFO | sympakin.api | corr_id=d696ae1371268644 method=DELETE path=/api/v1/assessment/sess_ccpilJsUateiH6krufimHw status=200
+INFO:     127.0.0.1:53936 - "DELETE /api/v1/assessment/sess_ccpilJsUateiH6krufimHw HTTP/1.1" 200 OK
+2026-12-31T04:28:27Z | INFO | sympakin.api | corr_id=ba9730a02cdb395d method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53935 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:27Z | INFO | sympakin.api | corr_id=5102e8c01e0668e2 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53936 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:27Z | INFO | sympakin.api | corr_id=9ef508249c2eafcd method=POST path=/api/v1/language/sess_JW6auRA6QZbN-P_h88568w/preferences status=200
+INFO:     127.0.0.1:53935 - "POST /api/v1/language/sess_JW6auRA6QZbN-P_h88568w/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:27Z | INFO | sympakin.api | corr_id=580004503fc038e7 method=POST path=/api/v1/assessment/sess_JW6auRA6QZbN-P_h88568w/answer status=200
+INFO:     127.0.0.1:53936 - "POST /api/v1/assessment/sess_JW6auRA6QZbN-P_h88568w/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:28Z | INFO | sympakin.api | corr_id=e61868bb7030db09 method=GET path=/api/v1/assessment/sess_JW6auRA6QZbN-P_h88568w/next-question status=200
+INFO:     127.0.0.1:53935 - "GET /api/v1/assessment/sess_JW6auRA6QZbN-P_h88568w/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:28Z | INFO | sympakin.api | corr_id=be503d37ee791715 method=DELETE path=/api/v1/assessment/sess_JW6auRA6QZbN-P_h88568w status=200
+INFO:     127.0.0.1:53936 - "DELETE /api/v1/assessment/sess_JW6auRA6QZbN-P_h88568w HTTP/1.1" 200 OK
+2026-12-31T04:28:29Z | INFO | sympakin.api | corr_id=74741eb946aa95af method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53935 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:29Z | INFO | sympakin.api | corr_id=72df6444b1ee5da6 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53936 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:29Z | INFO | sympakin.api | corr_id=864d167f8ee2547b method=POST path=/api/v1/language/sess_l0bAcmOexJHsXJ45EUmmzQ/preferences status=200
+INFO:     127.0.0.1:53935 - "POST /api/v1/language/sess_l0bAcmOexJHsXJ45EUmmzQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:29Z | INFO | sympakin.api | corr_id=05f73a29d04eee8a method=POST path=/api/v1/assessment/sess_l0bAcmOexJHsXJ45EUmmzQ/answer status=200
+INFO:     127.0.0.1:53936 - "POST /api/v1/assessment/sess_l0bAcmOexJHsXJ45EUmmzQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:29Z | INFO | sympakin.api | corr_id=b9d944c992d7a3f5 method=GET path=/api/v1/assessment/sess_l0bAcmOexJHsXJ45EUmmzQ/next-question status=200
+INFO:     127.0.0.1:53935 - "GET /api/v1/assessment/sess_l0bAcmOexJHsXJ45EUmmzQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:36Z | INFO | sympakin.api | corr_id=bd73548be4aedb91 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53936 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:28:36Z | INFO | sympakin.api | corr_id=e827ef26404e9ddf method=DELETE path=/api/v1/assessment/sess_l0bAcmOexJHsXJ45EUmmzQ status=200
+INFO:     127.0.0.1:53938 - "DELETE /api/v1/assessment/sess_l0bAcmOexJHsXJ45EUmmzQ HTTP/1.1" 200 OK
+2026-12-31T04:28:37Z | INFO | sympakin.api | corr_id=7df39f24875716ca method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53938 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:37Z | INFO | sympakin.api | corr_id=acea9af9a5b8d2e0 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53939 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:37Z | INFO | sympakin.api | corr_id=523c976b190e0eb0 method=POST path=/api/v1/language/sess_DDG25RISf0COHKh2-sjkQw/preferences status=200
+INFO:     127.0.0.1:53938 - "POST /api/v1/language/sess_DDG25RISf0COHKh2-sjkQw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:37Z | INFO | sympakin.api | corr_id=6123d93ab10307ea method=POST path=/api/v1/assessment/sess_DDG25RISf0COHKh2-sjkQw/answer status=200
+INFO:     127.0.0.1:53939 - "POST /api/v1/assessment/sess_DDG25RISf0COHKh2-sjkQw/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:37Z | INFO | sympakin.api | corr_id=2e3b2dddd3a20603 method=GET path=/api/v1/assessment/sess_DDG25RISf0COHKh2-sjkQw/next-question status=200
+INFO:     127.0.0.1:53938 - "GET /api/v1/assessment/sess_DDG25RISf0COHKh2-sjkQw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:37Z | INFO | sympakin.api | corr_id=6de3532305fad1bc method=DELETE path=/api/v1/assessment/sess_DDG25RISf0COHKh2-sjkQw status=200
+INFO:     127.0.0.1:53939 - "DELETE /api/v1/assessment/sess_DDG25RISf0COHKh2-sjkQw HTTP/1.1" 200 OK
+2026-12-31T04:28:39Z | INFO | sympakin.api | corr_id=7e045f829587ac9e method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53938 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:39Z | INFO | sympakin.api | corr_id=3f25d9e9236d7f40 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53939 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:39Z | INFO | sympakin.api | corr_id=41b3961b0f1a7e6f method=POST path=/api/v1/language/sess_jZBSF3eX7fB_zEJTpInRjA/preferences status=200
+INFO:     127.0.0.1:53938 - "POST /api/v1/language/sess_jZBSF3eX7fB_zEJTpInRjA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:39Z | INFO | sympakin.api | corr_id=dd6d7d315642986d method=POST path=/api/v1/assessment/sess_jZBSF3eX7fB_zEJTpInRjA/answer status=200
+INFO:     127.0.0.1:53939 - "POST /api/v1/assessment/sess_jZBSF3eX7fB_zEJTpInRjA/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:39Z | INFO | sympakin.api | corr_id=2ba40312b8c1f0e6 method=GET path=/api/v1/assessment/sess_jZBSF3eX7fB_zEJTpInRjA/next-question status=200
+INFO:     127.0.0.1:53938 - "GET /api/v1/assessment/sess_jZBSF3eX7fB_zEJTpInRjA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:39Z | INFO | sympakin.api | corr_id=8859c26c9f760481 method=DELETE path=/api/v1/assessment/sess_jZBSF3eX7fB_zEJTpInRjA status=200
+INFO:     127.0.0.1:53939 - "DELETE /api/v1/assessment/sess_jZBSF3eX7fB_zEJTpInRjA HTTP/1.1" 200 OK
+2026-12-31T04:28:40Z | INFO | sympakin.api | corr_id=a252f3dd37e9c79a method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53938 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:40Z | INFO | sympakin.api | corr_id=8c53258ad4a0192f method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53939 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:40Z | INFO | sympakin.api | corr_id=5bc1711ce9d5e869 method=POST path=/api/v1/language/sess_AymMjavP6EYrlnhUFk3OYA/preferences status=200
+INFO:     127.0.0.1:53938 - "POST /api/v1/language/sess_AymMjavP6EYrlnhUFk3OYA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:40Z | INFO | sympakin.api | corr_id=f5414a44fc082a41 method=POST path=/api/v1/assessment/sess_AymMjavP6EYrlnhUFk3OYA/answer status=200
+INFO:     127.0.0.1:53939 - "POST /api/v1/assessment/sess_AymMjavP6EYrlnhUFk3OYA/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:40Z | INFO | sympakin.api | corr_id=e0aa2bf3b95a7dcd method=GET path=/api/v1/assessment/sess_AymMjavP6EYrlnhUFk3OYA/next-question status=200
+INFO:     127.0.0.1:53938 - "GET /api/v1/assessment/sess_AymMjavP6EYrlnhUFk3OYA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:42Z | INFO | sympakin.api | corr_id=e61735fd7e2d527d method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53939 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:28:48Z | INFO | sympakin.api | corr_id=1870d7f2f956a073 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53944 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:28:48Z | INFO | sympakin.api | corr_id=6e0a54ba13982c3d method=POST path=/api/v1/anatomy/sess_AymMjavP6EYrlnhUFk3OYA/observe status=422
+INFO:     127.0.0.1:53950 - "POST /api/v1/anatomy/sess_AymMjavP6EYrlnhUFk3OYA/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:28:48Z | INFO | sympakin.api | corr_id=27417e3bc8ce23be method=DELETE path=/api/v1/assessment/sess_AymMjavP6EYrlnhUFk3OYA status=200
+INFO:     127.0.0.1:53951 - "DELETE /api/v1/assessment/sess_AymMjavP6EYrlnhUFk3OYA HTTP/1.1" 200 OK
+2026-12-31T04:28:49Z | INFO | sympakin.api | corr_id=aad2455b8774c9b9 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53950 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:49Z | INFO | sympakin.api | corr_id=e61505fc4e6bcd88 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53951 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:49Z | INFO | sympakin.api | corr_id=c28725c4f3d46613 method=POST path=/api/v1/language/sess_FoN4YOXbek7MwtjOOvrxQg/preferences status=200
+INFO:     127.0.0.1:53950 - "POST /api/v1/language/sess_FoN4YOXbek7MwtjOOvrxQg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:49Z | INFO | sympakin.api | corr_id=d1d1c42930b8f3f9 method=POST path=/api/v1/assessment/sess_FoN4YOXbek7MwtjOOvrxQg/answer status=200
+INFO:     127.0.0.1:53951 - "POST /api/v1/assessment/sess_FoN4YOXbek7MwtjOOvrxQg/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:49Z | INFO | sympakin.api | corr_id=cd5f7507b49d62b1 method=GET path=/api/v1/assessment/sess_FoN4YOXbek7MwtjOOvrxQg/next-question status=200
+INFO:     127.0.0.1:53950 - "GET /api/v1/assessment/sess_FoN4YOXbek7MwtjOOvrxQg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:49Z | INFO | sympakin.api | corr_id=e42a25a96e68ffc0 method=DELETE path=/api/v1/assessment/sess_FoN4YOXbek7MwtjOOvrxQg status=200
+INFO:     127.0.0.1:53951 - "DELETE /api/v1/assessment/sess_FoN4YOXbek7MwtjOOvrxQg HTTP/1.1" 200 OK
+2026-12-31T04:28:51Z | INFO | sympakin.api | corr_id=55021a8576788e5a method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53950 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:51Z | INFO | sympakin.api | corr_id=c01cd6c98cde2031 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53951 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:51Z | INFO | sympakin.api | corr_id=557996f34763067b method=POST path=/api/v1/language/sess_qbbD908s9UwUEJ2nnqBxUA/preferences status=200
+INFO:     127.0.0.1:53950 - "POST /api/v1/language/sess_qbbD908s9UwUEJ2nnqBxUA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:51Z | INFO | sympakin.api | corr_id=8497f4d36826f508 method=POST path=/api/v1/assessment/sess_qbbD908s9UwUEJ2nnqBxUA/answer status=200
+INFO:     127.0.0.1:53951 - "POST /api/v1/assessment/sess_qbbD908s9UwUEJ2nnqBxUA/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:51Z | INFO | sympakin.api | corr_id=5ec1cc3d8beb43d8 method=GET path=/api/v1/assessment/sess_qbbD908s9UwUEJ2nnqBxUA/next-question status=200
+INFO:     127.0.0.1:53950 - "GET /api/v1/assessment/sess_qbbD908s9UwUEJ2nnqBxUA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:51Z | INFO | sympakin.api | corr_id=2246c60827f8c66a method=DELETE path=/api/v1/assessment/sess_qbbD908s9UwUEJ2nnqBxUA status=200
+INFO:     127.0.0.1:53951 - "DELETE /api/v1/assessment/sess_qbbD908s9UwUEJ2nnqBxUA HTTP/1.1" 200 OK
+2026-12-31T04:28:52Z | INFO | sympakin.api | corr_id=480d36af4a8aed2c method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53950 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:28:52Z | INFO | sympakin.api | corr_id=a70094c1b878f183 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53951 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:28:52Z | INFO | sympakin.api | corr_id=04c60ad7f94b7ace method=POST path=/api/v1/language/sess_mwgVFLDcjOfapWDcz_IA3w/preferences status=200
+INFO:     127.0.0.1:53950 - "POST /api/v1/language/sess_mwgVFLDcjOfapWDcz_IA3w/preferences HTTP/1.1" 200 OK
+2026-12-31T04:28:52Z | INFO | sympakin.api | corr_id=b63403849441fcb9 method=POST path=/api/v1/assessment/sess_mwgVFLDcjOfapWDcz_IA3w/answer status=200
+INFO:     127.0.0.1:53951 - "POST /api/v1/assessment/sess_mwgVFLDcjOfapWDcz_IA3w/answer HTTP/1.1" 200 OK
+2026-12-31T04:28:52Z | INFO | sympakin.api | corr_id=d4e614ab830d5cf9 method=GET path=/api/v1/assessment/sess_mwgVFLDcjOfapWDcz_IA3w/next-question status=200
+INFO:     127.0.0.1:53950 - "GET /api/v1/assessment/sess_mwgVFLDcjOfapWDcz_IA3w/next-question HTTP/1.1" 200 OK
+2026-12-31T04:28:59Z | INFO | sympakin.api | corr_id=8ab14db2b806c783 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53951 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:28:59Z | INFO | sympakin.api | corr_id=384108b7da2d9999 method=DELETE path=/api/v1/assessment/sess_mwgVFLDcjOfapWDcz_IA3w status=200
+INFO:     127.0.0.1:53953 - "DELETE /api/v1/assessment/sess_mwgVFLDcjOfapWDcz_IA3w HTTP/1.1" 200 OK
+2026-12-31T04:29:00Z | INFO | sympakin.api | corr_id=453f07ad19dc3ebd method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53953 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:00Z | INFO | sympakin.api | corr_id=86b070d32e88b86f method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53954 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:00Z | INFO | sympakin.api | corr_id=0dfabf8a3c557aad method=POST path=/api/v1/language/sess_ISQsYgm377E3BDHb_jqHNw/preferences status=200
+INFO:     127.0.0.1:53953 - "POST /api/v1/language/sess_ISQsYgm377E3BDHb_jqHNw/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:00Z | INFO | sympakin.api | corr_id=b150e809e11acead method=POST path=/api/v1/assessment/sess_ISQsYgm377E3BDHb_jqHNw/answer status=200
+INFO:     127.0.0.1:53954 - "POST /api/v1/assessment/sess_ISQsYgm377E3BDHb_jqHNw/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:00Z | INFO | sympakin.api | corr_id=c689ec6a522e3fa3 method=GET path=/api/v1/assessment/sess_ISQsYgm377E3BDHb_jqHNw/next-question status=200
+INFO:     127.0.0.1:53953 - "GET /api/v1/assessment/sess_ISQsYgm377E3BDHb_jqHNw/next-question HTTP/1.1" 200 OK
+2026-12-31T04:29:00Z | INFO | sympakin.api | corr_id=085db4784a19bed5 method=DELETE path=/api/v1/assessment/sess_ISQsYgm377E3BDHb_jqHNw status=200
+INFO:     127.0.0.1:53954 - "DELETE /api/v1/assessment/sess_ISQsYgm377E3BDHb_jqHNw HTTP/1.1" 200 OK
+2026-12-31T04:29:02Z | INFO | sympakin.api | corr_id=a6795209605fd701 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53953 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:02Z | INFO | sympakin.api | corr_id=9caee01afe88873e method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53954 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:02Z | INFO | sympakin.api | corr_id=d729257cb027e0ed method=POST path=/api/v1/language/sess_EBTDtnuDzPJCKvv3DOlSuQ/preferences status=200
+INFO:     127.0.0.1:53953 - "POST /api/v1/language/sess_EBTDtnuDzPJCKvv3DOlSuQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:02Z | INFO | sympakin.api | corr_id=e61e168afe791f06 method=POST path=/api/v1/assessment/sess_EBTDtnuDzPJCKvv3DOlSuQ/answer status=200
+INFO:     127.0.0.1:53954 - "POST /api/v1/assessment/sess_EBTDtnuDzPJCKvv3DOlSuQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:02Z | INFO | sympakin.api | corr_id=cc526b9257d938b8 method=GET path=/api/v1/assessment/sess_EBTDtnuDzPJCKvv3DOlSuQ/next-question status=200
+INFO:     127.0.0.1:53953 - "GET /api/v1/assessment/sess_EBTDtnuDzPJCKvv3DOlSuQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:29:02Z | INFO | sympakin.api | corr_id=7867e8f540e4ffcb method=DELETE path=/api/v1/assessment/sess_EBTDtnuDzPJCKvv3DOlSuQ status=200
+INFO:     127.0.0.1:53954 - "DELETE /api/v1/assessment/sess_EBTDtnuDzPJCKvv3DOlSuQ HTTP/1.1" 200 OK
+2026-12-31T04:29:03Z | INFO | sympakin.api | corr_id=010ca58bb9020313 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53953 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:03Z | INFO | sympakin.api | corr_id=f6c47ed0a66a96bd method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53954 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:03Z | INFO | sympakin.api | corr_id=617fad8dea8554f4 method=POST path=/api/v1/language/sess_E6Tlyfbc6f3O4XxdvvzNig/preferences status=200
+INFO:     127.0.0.1:53953 - "POST /api/v1/language/sess_E6Tlyfbc6f3O4XxdvvzNig/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:03Z | INFO | sympakin.api | corr_id=adab44f26f5493c2 method=POST path=/api/v1/assessment/sess_E6Tlyfbc6f3O4XxdvvzNig/answer status=200
+INFO:     127.0.0.1:53954 - "POST /api/v1/assessment/sess_E6Tlyfbc6f3O4XxdvvzNig/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:03Z | INFO | sympakin.api | corr_id=210bb305b8c87f7c method=GET path=/api/v1/assessment/sess_E6Tlyfbc6f3O4XxdvvzNig/next-question status=200
+INFO:     127.0.0.1:53953 - "GET /api/v1/assessment/sess_E6Tlyfbc6f3O4XxdvvzNig/next-question HTTP/1.1" 200 OK
+2026-12-31T04:29:05Z | INFO | sympakin.api | corr_id=a4e22724e3999545 method=POST path=/api/v1/voice/transcribe status=200
+INFO:     127.0.0.1:53954 - "POST /api/v1/voice/transcribe HTTP/1.1" 200 OK
+2026-12-31T04:29:11Z | INFO | sympakin.api | corr_id=289ed1c8d1592d83 method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53953 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:29:11Z | INFO | sympakin.api | corr_id=59a5a54d05b40ecf method=DELETE path=/api/v1/assessment/sess_E6Tlyfbc6f3O4XxdvvzNig status=200
+INFO:     127.0.0.1:53958 - "DELETE /api/v1/assessment/sess_E6Tlyfbc6f3O4XxdvvzNig HTTP/1.1" 200 OK
+2026-12-31T04:29:13Z | INFO | sympakin.api | corr_id=e9ccc23ceef32b0d method=GET path=/health/ready status=200
+INFO:     127.0.0.1:53958 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-31T04:29:14Z | INFO | sympakin.api | corr_id=0a797e1f098c1040 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53958 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:14Z | INFO | sympakin.api | corr_id=6b2047d2ebb75f70 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53959 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:14Z | INFO | sympakin.api | corr_id=2bc7218d3c2d4c5b method=POST path=/api/v1/language/sess_mu11Y51WSAiT73WLb4lnyg/preferences status=200
+INFO:     127.0.0.1:53958 - "POST /api/v1/language/sess_mu11Y51WSAiT73WLb4lnyg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:14Z | INFO | sympakin.api | corr_id=e50398e49f9ff653 method=POST path=/api/v1/assessment/sess_mu11Y51WSAiT73WLb4lnyg/answer status=200
+INFO:     127.0.0.1:53959 - "POST /api/v1/assessment/sess_mu11Y51WSAiT73WLb4lnyg/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:14Z | INFO | sympakin.api | corr_id=521fa4b6b1cef13f method=GET path=/api/v1/assessment/sess_mu11Y51WSAiT73WLb4lnyg/next-question status=200
+INFO:     127.0.0.1:53958 - "GET /api/v1/assessment/sess_mu11Y51WSAiT73WLb4lnyg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:29:14Z | INFO | sympakin.api | corr_id=bb89b4948c628575 method=DELETE path=/api/v1/assessment/sess_mu11Y51WSAiT73WLb4lnyg status=200
+INFO:     127.0.0.1:53959 - "DELETE /api/v1/assessment/sess_mu11Y51WSAiT73WLb4lnyg HTTP/1.1" 200 OK
+2026-12-31T04:29:16Z | INFO | sympakin.api | corr_id=bb0237507813e4ad method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53958 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:16Z | INFO | sympakin.api | corr_id=0338389645d60198 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53959 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:16Z | INFO | sympakin.api | corr_id=c2c2e2a336bb6f63 method=POST path=/api/v1/language/sess_I2s0TTBHpfvzN9p4q84ceA/preferences status=200
+INFO:     127.0.0.1:53958 - "POST /api/v1/language/sess_I2s0TTBHpfvzN9p4q84ceA/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:16Z | INFO | sympakin.api | corr_id=0218ec5385fe8b1f method=POST path=/api/v1/assessment/sess_I2s0TTBHpfvzN9p4q84ceA/answer status=200
+INFO:     127.0.0.1:53959 - "POST /api/v1/assessment/sess_I2s0TTBHpfvzN9p4q84ceA/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:16Z | INFO | sympakin.api | corr_id=37a7d19c2a4e10b9 method=GET path=/api/v1/assessment/sess_I2s0TTBHpfvzN9p4q84ceA/next-question status=200
+INFO:     127.0.0.1:53958 - "GET /api/v1/assessment/sess_I2s0TTBHpfvzN9p4q84ceA/next-question HTTP/1.1" 200 OK
+2026-12-31T04:29:16Z | INFO | sympakin.api | corr_id=5d07e29371dee986 method=DELETE path=/api/v1/assessment/sess_I2s0TTBHpfvzN9p4q84ceA status=200
+INFO:     127.0.0.1:53959 - "DELETE /api/v1/assessment/sess_I2s0TTBHpfvzN9p4q84ceA HTTP/1.1" 200 OK
+2026-12-31T04:29:17Z | INFO | sympakin.api | corr_id=ea885176f201e8d3 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53958 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:17Z | INFO | sympakin.api | corr_id=397e9ac6408246f0 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53959 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:17Z | INFO | sympakin.api | corr_id=afc06f9bc815dc06 method=POST path=/api/v1/language/sess_uV7c2UA_DoJ09ah3pnc1MQ/preferences status=200
+INFO:     127.0.0.1:53958 - "POST /api/v1/language/sess_uV7c2UA_DoJ09ah3pnc1MQ/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:17Z | INFO | sympakin.api | corr_id=f0df3120234dbacb method=POST path=/api/v1/assessment/sess_uV7c2UA_DoJ09ah3pnc1MQ/answer status=200
+INFO:     127.0.0.1:53959 - "POST /api/v1/assessment/sess_uV7c2UA_DoJ09ah3pnc1MQ/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:17Z | INFO | sympakin.api | corr_id=4861909f55167497 method=GET path=/api/v1/assessment/sess_uV7c2UA_DoJ09ah3pnc1MQ/next-question status=200
+INFO:     127.0.0.1:53958 - "GET /api/v1/assessment/sess_uV7c2UA_DoJ09ah3pnc1MQ/next-question HTTP/1.1" 200 OK
+2026-12-31T04:29:24Z | INFO | sympakin.api | corr_id=6a4bdd783ae4200b method=POST path=/api/v1/voice/synthesize status=200
+INFO:     127.0.0.1:53959 - "POST /api/v1/voice/synthesize HTTP/1.1" 200 OK
+2026-12-31T04:29:24Z | INFO | sympakin.api | corr_id=d28716a3f4eb2579 method=DELETE path=/api/v1/assessment/sess_uV7c2UA_DoJ09ah3pnc1MQ status=200
+INFO:     127.0.0.1:53964 - "DELETE /api/v1/assessment/sess_uV7c2UA_DoJ09ah3pnc1MQ HTTP/1.1" 200 OK
+2026-12-31T04:29:26Z | INFO | sympakin.api | corr_id=a77238d3c1f39590 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53964 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:26Z | INFO | sympakin.api | corr_id=0d8b9595977c118c method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53966 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:26Z | INFO | sympakin.api | corr_id=de0f9f1588c1de09 method=POST path=/api/v1/language/sess_5oxX-lxlV-jshLVCTXcHAg/preferences status=200
+INFO:     127.0.0.1:53964 - "POST /api/v1/language/sess_5oxX-lxlV-jshLVCTXcHAg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:26Z | INFO | sympakin.api | corr_id=a6c77b8340607397 method=POST path=/api/v1/assessment/sess_5oxX-lxlV-jshLVCTXcHAg/answer status=200
+INFO:     127.0.0.1:53966 - "POST /api/v1/assessment/sess_5oxX-lxlV-jshLVCTXcHAg/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:26Z | INFO | sympakin.api | corr_id=0294ff19f9838e76 method=GET path=/api/v1/assessment/sess_5oxX-lxlV-jshLVCTXcHAg/next-question status=200
+INFO:     127.0.0.1:53964 - "GET /api/v1/assessment/sess_5oxX-lxlV-jshLVCTXcHAg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:29:26Z | INFO | sympakin.api | corr_id=b5be03bc53036947 method=POST path=/api/v1/anatomy/sess_5oxX-lxlV-jshLVCTXcHAg/observe status=422
+INFO:     127.0.0.1:53966 - "POST /api/v1/anatomy/sess_5oxX-lxlV-jshLVCTXcHAg/observe HTTP/1.1" 422 Unprocessable Content
+2026-12-31T04:29:26Z | INFO | sympakin.api | corr_id=bea1160372351358 method=DELETE path=/api/v1/assessment/sess_5oxX-lxlV-jshLVCTXcHAg status=200
+INFO:     127.0.0.1:53964 - "DELETE /api/v1/assessment/sess_5oxX-lxlV-jshLVCTXcHAg HTTP/1.1" 200 OK
+2026-12-31T04:29:27Z | INFO | sympakin.api | corr_id=990a23f802c923ab method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53964 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:27Z | INFO | sympakin.api | corr_id=47e53b1cb9778ee2 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53966 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:27Z | INFO | sympakin.api | corr_id=08e23c6caf7a429c method=POST path=/api/v1/language/sess_YRIzn-sogRIIv7-bHjVjHg/preferences status=200
+INFO:     127.0.0.1:53964 - "POST /api/v1/language/sess_YRIzn-sogRIIv7-bHjVjHg/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:27Z | INFO | sympakin.api | corr_id=e3f89723833c58a1 method=POST path=/api/v1/assessment/sess_YRIzn-sogRIIv7-bHjVjHg/answer status=200
+INFO:     127.0.0.1:53966 - "POST /api/v1/assessment/sess_YRIzn-sogRIIv7-bHjVjHg/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:27Z | INFO | sympakin.api | corr_id=97ad6e5fa957ce7a method=GET path=/api/v1/assessment/sess_YRIzn-sogRIIv7-bHjVjHg/next-question status=200
+INFO:     127.0.0.1:53964 - "GET /api/v1/assessment/sess_YRIzn-sogRIIv7-bHjVjHg/next-question HTTP/1.1" 200 OK
+2026-12-31T04:29:27Z | INFO | sympakin.api | corr_id=f179d6b8d94a0516 method=DELETE path=/api/v1/assessment/sess_YRIzn-sogRIIv7-bHjVjHg status=200
+INFO:     127.0.0.1:53966 - "DELETE /api/v1/assessment/sess_YRIzn-sogRIIv7-bHjVjHg HTTP/1.1" 200 OK
+2026-12-31T04:29:28Z | INFO | sympakin.api | corr_id=a32a248ed9b49e71 method=POST path=/api/v1/language/analyze status=200
+INFO:     127.0.0.1:53964 - "POST /api/v1/language/analyze HTTP/1.1" 200 OK
+2026-12-31T04:29:28Z | INFO | sympakin.api | corr_id=7d62081b53e25ec3 method=POST path=/api/v1/assessment/start status=200
+INFO:     127.0.0.1:53966 - "POST /api/v1/assessment/start HTTP/1.1" 200 OK
+2026-12-31T04:29:28Z | INFO | sympakin.api | corr_id=1eae37f5be06447f method=POST path=/api/v1/language/sess_MsUdsuLcKSY0HSVCqUF78g/preferences status=200
+INFO:     127.0.0.1:53964 - "POST /api/v1/language/sess_MsUdsuLcKSY0HSVCqUF78g/preferences HTTP/1.1" 200 OK
+2026-12-31T04:29:28Z | INFO | sympakin.api | corr_id=276a711d353c12da method=POST path=/api/v1/assessment/sess_MsUdsuLcKSY0HSVCqUF78g/answer status=200
+INFO:     127.0.0.1:53966 - "POST /api/v1/assessment/sess_MsUdsuLcKSY0HSVCqUF78g/answer HTTP/1.1" 200 OK
+2026-12-31T04:29:28Z | INFO | sympakin.api | corr_id=39187144e1e974f8 method=GET path=/api/v1/assessment/sess_MsUdsuLcKSY0HSVCqUF78g/next-question status=200
+INFO:     127.0.0.1:53964 - "GET /api/v1/assessment/sess_MsUdsuLcKSY0HSVCqUF78g/next-question HTTP/1.1" 200 OK
