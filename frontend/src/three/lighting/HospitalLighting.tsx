@@ -17,12 +17,12 @@ export const HospitalLighting: React.FC<HospitalLightingProps> = ({ quality, isS
       <fog attach="fog" args={["#F1F7FC", 6.0, 12]} />
 
       {/* Balanced hemisphere bounce light (keeps eye sockets & under-chin clean) */}
-      <hemisphereLight args={["#FAFCFF", "#D8E5EE", 0.85 * quality.envIntensity]} />
+      <hemisphereLight args={["#FCFDFF", "#DAE7F0", 0.90 * quality.envIntensity]} />
 
       {/* Soft natural window daylight key from patient-right / upper-front */}
       <directionalLight
         position={[2.1, 3.0, 2.4]}
-        intensity={1.32}
+        intensity={1.36}
         color="#FFF9F2"
         castShadow={quality.shadows}
         shadow-mapSize={[quality.shadowMapSize, quality.shadowMapSize]}
@@ -39,7 +39,7 @@ export const HospitalLighting: React.FC<HospitalLightingProps> = ({ quality, isS
       <directionalLight position={[-2.2, 1.9, 2.0]} intensity={0.58} color="#DCEEF9" />
 
       {/* Subtle warm catchlight toward doctor face for natural cornea reflections */}
-      <pointLight position={[0.0, 1.55, 1.1]} intensity={0.28} distance={3.2} color="#FFFBF7" />
+      <pointLight position={[0.0, 1.48, 0.95]} intensity={0.34} distance={3.2} color="#FFFDFB" />
 
       {/* Subtle back rim separating hair/shoulders cleanly against background wall */}
       <directionalLight position={[0.0, 2.5, -2.3]} intensity={0.42} color="#FFFFFF" />

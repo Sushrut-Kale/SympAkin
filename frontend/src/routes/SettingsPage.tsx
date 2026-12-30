@@ -135,11 +135,12 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) => setPreferences({ selectedVoice: e.target.value })}
                   className="w-full rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-xs text-[#173C55]"
                 >
-                  <option value="en_US-ryan-medium">Ryan (Piper MIT · Real-Time Clinical)</option>
-                  <option value="am_michael">Dr. Michael (Kokoro US Male · High Fidelity)</option>
-                  <option value="bm_george">Dr. George (Kokoro UK Male · High Fidelity)</option>
-                  <option value="af_heart">Dr. Heart (Kokoro US Female · Warm Clinical)</option>
-                  <option value="bf_emma">Dr. Emma (Kokoro UK Female · Clear Clinical)</option>
+                  <option value="am_michael">Dr. Michael (Kokoro US Male · Apache-2.0 · Exact Phoneme Sync)</option>
+                  <option value="bm_george">Dr. George (Kokoro UK Male · Apache-2.0 · Exact Phoneme Sync)</option>
+                  <option value="af_heart">Dr. Heart (Kokoro US Female · Apache-2.0 · Exact Phoneme Sync)</option>
+                  <option value="bf_emma">Dr. Emma (Kokoro UK Female · Apache-2.0 · Exact Phoneme Sync)</option>
+                  <option value="en_US-ryan-medium">Ryan (Piper · Research-Only/Non-Commercial · Acoustic DP Sync)</option>
+                  <option value="en_GB-alan-medium">Alan (Piper · Non-Commercial/Restricted · Acoustic DP Sync)</option>
                 </select>
               </div>
               <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 space-y-1.5">

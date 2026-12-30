@@ -35,7 +35,9 @@ export type DoctorAnimationClipName =
   | "ACKNOWLEDGING"
   | "CONCERNED"
   | "SESSION_COMPLETE"
-  | "FAREWELL";
+  | "FAREWELL"
+  | "BODY_MAP_INDICATE"
+  | "SUMMARY_EXPLAIN";
 
 export type DoctorBackendEvent =
   | { type: "SCENE_BOOT" }
@@ -88,7 +90,7 @@ export interface StateToClipMapping {
   fadeSeconds: number;
   loopOnce: boolean;
   activityLabel: string;
-  gazeTarget: "PATIENT" | "TABLET" | "DESK_SCREEN" | "NEUTRAL";
+  gazeTarget: "PATIENT" | "TABLET" | "DESK_SCREEN" | "BODY_MAP" | "NEUTRAL";
 }
 
 export const DOCTOR_STATE_CLIP_MAP: Record<DoctorAnimationState, StateToClipMapping> = {

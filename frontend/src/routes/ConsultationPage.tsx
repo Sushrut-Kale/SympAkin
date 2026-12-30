@@ -204,7 +204,12 @@ export const ConsultationPage: React.FC = () => {
               doctorState={doctorAnimState}
               confirmedCount={latestTurn?.confirmed_evidence_count ?? 0}
               pendingCount={pendingProposals.length}
+              bodyMapOpen={showInlineBodyMap}
+              summaryViewOpen={false}
+              clarificationActive={Boolean(activeClarification)}
               isSafetyAlert={activeSafety.escalation_required}
+              isPaused={isPaused}
+              isSessionEnded={isTerminal && !activeSafety.escalation_required}
               onSelectTablet={() => notesRef.current?.scrollIntoView({ behavior: "smooth" })}
             />
 

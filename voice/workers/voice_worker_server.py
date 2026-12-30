@@ -165,7 +165,20 @@ class VoiceWorkerRuntime:
                 for name, ready in (("kokoro", self.kokoro_engine is not None), ("piper", self.piper_engine is not None))
                 if ready
             ],
-            "tts_voices": ["am_michael", "am_adam", "bm_george", "af_heart", "bf_emma"] if self.kokoro_engine else ["en_US-ryan-medium"],
+            "tts_voices": ["am_michael", "bm_george", "af_heart", "bf_emma", "am_adam"] if self.kokoro_engine else ["en_US-ryan-medium"],
+            "voice_licenses": {
+                "am_michael": "Apache-2.0 (Kokoro-82M)",
+                "bm_george": "Apache-2.0 (Kokoro-82M)",
+                "af_heart": "Apache-2.0 (Kokoro-82M)",
+                "bf_emma": "Apache-2.0 (Kokoro-82M)",
+                "en_US-ryan-medium": "Research-Only / Non-Commercial (Lessac lineage)",
+                "en_GB-alan-medium": "Non-Commercial / Restricted (Mycroft Mimic3 apope_low)",
+            },
+            "timeline_version": "1.0.0",
+            "alignment_modes": {
+                "kokoro": "MEASURED_EXACT (onnx duration tensor via create_timed)",
+                "piper": "ALIGNED_APPROXIMATE (eSpeak-NG IPA + acoustic RMS DP)",
+            },
             "speech_rate_range": [self.settings.min_speech_rate, self.settings.max_speech_rate],
             "max_audio_bytes": self.settings.max_audio_bytes,
             "max_audio_seconds": self.settings.max_audio_seconds,

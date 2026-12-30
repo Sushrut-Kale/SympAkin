@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { SafetyScreen, VoiceTranscribeResponse } from "@/schemas/api";
+import { SafetyScreen, SpeechAnimationTimeline, VoiceTranscribeResponse } from "@/schemas/api";
+import { CoarticulatedFrame } from "@/features/voice/synchronization/coarticulationEngine";
 
 export interface VisemeFrame {
   audio_id: string | null;
@@ -37,9 +38,16 @@ export interface VoiceState {
   activeUtteranceId: string | null;
   activeSubtitle: string;
   activeSentenceTimings: SentenceTimingSpan[];
+  activeTimeline: SpeechAnimationTimeline | null;
+  activeEnvelope50ms: number[];
+  alignmentStatus: "MEASURED_EXACT" | "ALIGNED_APPROXIMATE" | "ENVELOPE_FALLBACK" | "NONE";
+  alignmentMethod: string;
+  voiceLicense: string;
   audioDurationSec: number;
   playbackPositionSec: number;
+  audioPaused: boolean;
   lastSynthesizedText: string | null;
+  activeCoarticulated: CoarticulatedFrame | null;
 
   // User Voice Preferences (session-local, zero automatic mic prompts)
   autoSpeakResponses: boolean;
@@ -64,8 +72,12 @@ export interface VoiceState {
     subtitle: string;
     durationSec: number;
     timings: SentenceTimingSpan[];
+    timeline?: SpeechAnimationTimeline | null;
+    envelope50ms?: number[];
+    voiceLicense?: string;
   }) => void;
-  setPlaybackPosition: (posSec: number, envWeight?: number) => void;
+  setPlaybackPosition: (posSec: number, envWeight?: number, coarticulated?: CoarticulatedFrame | null) => void;
+  setAudioPaused: (paused: boolean) => void;
   setPreferences: (prefs: Partial<Pick<VoiceState, "autoSpeakResponses" | "muted" | "volume" | "speechRate" | "selectedVoice" | "hasUserGestureConsent">>) => void;
   setVisemeFrame: (frame: Partial<VisemeFrame>) => void;
   interruptSpeech: () => void;
@@ -100,15 +112,22 @@ export const useVoiceStore = create<VoiceState>((set) => ({
   activeUtteranceId: null,
   activeSubtitle: "",
   activeSentenceTimings: [],
+  activeTimeline: null,
+  activeEnvelope50ms: [],
+  alignmentStatus: "NONE",
+  alignmentMethod: "none",
+  voiceLicense: "Apache-2.0 (Kokoro-82M)",
   audioDurationSec: 0,
   playbackPositionSec: 0,
+  audioPaused: false,
   lastSynthesizedText: null,
+  activeCoarticulated: null,
 
   autoSpeakResponses: true,
   muted: false,
   volume: 0.9,
   speechRate: 1.0,
-  selectedVoice: "en_US-ryan-medium",
+  selectedVoice: "am_michael",
   hasUserGestureConsent: false,
 
   activeViseme: { ...DEFAULT_VISEME },
@@ -155,19 +174,38 @@ export const useVoiceStore = create<VoiceState>((set) => ({
   setTtsPlaybackState: (ttsPlaybackState, err = null) =>
     set((s) => ({
       ttsPlaybackState,
+      audioPaused: ttsPlaybackState === "PAUSED",
       voiceError: err,
+      activeCoarticulated:
+        ttsPlaybackState === "IDLE" || ttsPlaybackState === "INTERRUPTED" || ttsPlaybackState === "ERROR"
+          ? null
+          : s.activeCoarticulated,
       activeViseme:
         ttsPlaybackState === "IDLE" || ttsPlaybackState === "PAUSED" || ttsPlaybackState === "INTERRUPTED" || ttsPlaybackState === "ERROR"
           ? { ...s.activeViseme, viseme_weight: 0, viseme_id: null, speech_state: ttsPlaybackState === "INTERRUPTED" ? "INTERRUPTED" : "IDLE" }
           : s.activeViseme,
     })),
 
-  startPlaybackMetadata: ({ utteranceId, subtitle, durationSec, timings }) =>
+  startPlaybackMetadata: ({ utteranceId, subtitle, durationSec, timings, timeline = null, envelope50ms = [], voiceLicense = "" }) => {
+    const resolvedStatus: VoiceState["alignmentStatus"] =
+      timeline && timeline.valid !== false && timeline.visemes?.length
+        ? timeline.alignment_quality_status === "MEASURED_EXACT"
+          ? "MEASURED_EXACT"
+          : "ALIGNED_APPROXIMATE"
+        : envelope50ms.length > 0
+          ? "ENVELOPE_FALLBACK"
+          : "NONE";
     set({
       ttsPlaybackState: "PLAYING",
+      audioPaused: false,
       activeUtteranceId: utteranceId,
       activeSubtitle: subtitle,
       activeSentenceTimings: timings,
+      activeTimeline: timeline,
+      activeEnvelope50ms: envelope50ms,
+      alignmentStatus: resolvedStatus,
+      alignmentMethod: timeline?.alignment_method ?? (envelope50ms.length ? "envelope_50ms" : "none"),
+      voiceLicense: voiceLicense || "unknown",
       audioDurationSec: durationSec,
       playbackPositionSec: 0,
       lastSynthesizedText: subtitle,
@@ -176,27 +214,31 @@ export const useVoiceStore = create<VoiceState>((set) => ({
         audio_id: utteranceId,
         playback_time: 0,
         duration: durationSec,
-        viseme_id: "jawOpen",
+        viseme_id: "viseme_sil",
         viseme_weight: 0,
         speech_state: "PLAYING",
         interruption_event: false,
       },
-    }),
+    });
+  },
 
-  setPlaybackPosition: (posSec, envWeight = 0) =>
+  setPlaybackPosition: (posSec, envWeight = 0, coarticulated = null) =>
     set((s) => ({
       playbackPositionSec: posSec,
+      activeCoarticulated: coarticulated ?? s.activeCoarticulated,
       activeViseme:
         s.ttsPlaybackState === "PLAYING"
           ? {
               ...s.activeViseme,
               playback_time: posSec,
-              viseme_id: "jawOpen",
-              viseme_weight: envWeight,
+              viseme_id: coarticulated?.dominantViseme ?? "jawOpen",
+              viseme_weight: coarticulated?.dominantWeight ?? envWeight,
               speech_state: "PLAYING",
             }
           : s.activeViseme,
     })),
+
+  setAudioPaused: (audioPaused) => set({ audioPaused }),
 
   setPreferences: (prefs) => set((s) => ({ ...s, ...prefs })),
 
@@ -208,6 +250,8 @@ export const useVoiceStore = create<VoiceState>((set) => ({
   interruptSpeech: () =>
     set((s) => ({
       ttsPlaybackState: "INTERRUPTED",
+      audioPaused: false,
+      activeCoarticulated: null,
       activeViseme: {
         ...s.activeViseme,
         viseme_weight: 0,
@@ -234,8 +278,14 @@ export const useVoiceStore = create<VoiceState>((set) => ({
       activeUtteranceId: null,
       activeSubtitle: "",
       activeSentenceTimings: [],
+      activeTimeline: null,
+      activeEnvelope50ms: [],
+      alignmentStatus: "NONE",
+      alignmentMethod: "none",
       audioDurationSec: 0,
       playbackPositionSec: 0,
+      audioPaused: false,
+      activeCoarticulated: null,
       activeViseme: { ...DEFAULT_VISEME },
     }),
 }));

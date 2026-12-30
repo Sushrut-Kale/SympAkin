@@ -71,7 +71,12 @@ interface ConsultationCanvasProps {
   doctorState: DoctorAnimationState;
   confirmedCount: number;
   pendingCount: number;
+  bodyMapOpen?: boolean;
+  summaryViewOpen?: boolean;
+  clarificationActive?: boolean;
   isSafetyAlert?: boolean;
+  isPaused?: boolean;
+  isSessionEnded?: boolean;
   onSelectTablet?: () => void;
 }
 
@@ -79,7 +84,12 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
   doctorState,
   confirmedCount,
   pendingCount,
+  bodyMapOpen = false,
+  summaryViewOpen = false,
+  clarificationActive = false,
   isSafetyAlert = false,
+  isPaused = false,
+  isSessionEnded = false,
   onSelectTablet,
 }) => {
   const qualityMode = usePreferencesStore((s) => s.qualityMode);
@@ -100,6 +110,8 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
   const [doctorMounted, setDoctorMounted] = useState(false);
   const [perf, setPerf] = useState<RuntimePerfSample | null>(null);
   const [showPerfHud, setShowPerfHud] = useState(false);
+  const [glRendererLabel, setGlRendererLabel] = useState<string>("");
+  const isSoftwareGl = /swiftshader|llvmpipe|software/i.test(glRendererLabel);
   const activeTier = !webglOk || contextLost || qualityMode === "2D_FALLBACK" ? "2D_FALLBACK" : resolvedTier;
   const qualityPreset = QUALITY_PRESETS[activeTier];
   const activityLabel = DOCTOR_STATE_CLIP_MAP[doctorState]?.activityLabel ?? "Ready";
@@ -267,9 +279,20 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
                 antialias: true,
                 powerPreference: "high-performance",
                 toneMapping: THREE.ACESFilmicToneMapping,
-                toneMappingExposure: 1.03,
+                toneMappingExposure: 1.05,
               }}
               onCreated={({ gl }) => {
+                try {
+                  const ctx = gl.getContext();
+                  const dbg = ctx.getExtension("WEBGL_debug_renderer_info");
+                  const r = dbg ? String(ctx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(ctx.getParameter(ctx.RENDERER));
+                  setGlRendererLabel(r);
+                  if (typeof window !== "undefined") {
+                    (window as unknown as Record<string, unknown>).__SYMPAKIN_GL_RENDERER__ = r;
+                  }
+                } catch {
+                  setGlRendererLabel("unknown");
+                }
                 const canvas = gl.domElement;
                 canvas.addEventListener("webglcontextlost", (e) => {
                   e.preventDefault();
@@ -291,6 +314,14 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
                 <DoctorCharacter
                   animationState={doctorState}
                   quality={qualityPreset}
+                  confirmedCount={confirmedCount}
+                  pendingCount={pendingCount}
+                  bodyMapOpen={bodyMapOpen}
+                  summaryViewOpen={summaryViewOpen}
+                  clarificationActive={clarificationActive}
+                  isSafetyAlert={isSafetyAlert}
+                  isPaused={isPaused}
+                  isSessionEnded={isSessionEnded}
                   onReady={() => setDoctorMounted(true)}
                 />
               </Suspense>
@@ -314,7 +345,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
           className="pointer-events-auto flex items-center gap-1.5 rounded-lg border border-[#DCE8F0] bg-white/90 px-2.5 py-1 shadow-xs hover:bg-white"
         >
           <Activity className="h-3 w-3 text-[#398DC5]" aria-hidden="true" />
-          <span>Render: <strong className="text-[#183247]">{activeTier}</strong></span>
+          <span>Render: <strong className="text-[#183247]">{activeTier}{isSoftwareGl ? " (Software)" : ""}</strong></span>
           {showPerfHud && perf && perf.fps > 0 && (
             <span data-testid="perf-hud-fps" className="font-mono text-[10px]">
               · {perf.fps} FPS · {perf.triangles.toLocaleString()} tris
