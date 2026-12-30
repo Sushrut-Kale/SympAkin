@@ -31,7 +31,7 @@ class LocalNLPWorkerClient:
         base_url: str | None = None,
         token: str | None = None,
         license_profile: str = "research_only",
-        timeout_s: float = 5.0,
+        timeout_s: float = 8.0,
         auto_spawn: bool = False,
         device: str | None = None,
     ) -> None:

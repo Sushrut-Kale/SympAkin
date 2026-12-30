@@ -1,0 +1,970 @@
+{
+  "asr_models": {
+    "whisper-tiny.en": {
+      "repo_id": "openai/whisper-tiny.en",
+      "revision_sha": "87c7102498dcde7456f24cfd30239ca606ed9063",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en",
+      "files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/.gitignore",
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/CACHEDIR.TAG",
+          "bytes": 195,
+          "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/.gitattributes.metadata",
+          "bytes": 104,
+          "sha256": "565beb5c5073a41684a1fc2408ff406885799bd6f415263b5672fa599c40fce5"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/added_tokens.json.metadata",
+          "bytes": 104,
+          "sha256": "36cf5e664c5518b498a578af304e4864c99bf9d59fec7a7bf99a8039391fce22"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/config.json.metadata",
+          "bytes": 103,
+          "sha256": "b56861e549d36cbe22e5fbb8cebef0d22c94afa796999f0899852baf3141cd69"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/generation_config.json.metadata",
+          "bytes": 102,
+          "sha256": "aeaef398ca35335622709b226af420d0f129367d960921a8f4c7e9164a393a31"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/merges.txt.metadata",
+          "bytes": 103,
+          "sha256": "4d967679777b82deef89a036254f3c3465f614fcc1f75d7049a3fd1c778f8758"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/model.safetensors.metadata",
+          "bytes": 128,
+          "sha256": "a49ec1d167e25663c05b58e2f394bc40ae030a65dac5ce7adc7cff6ed82f0004"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/normalizer.json.metadata",
+          "bytes": 104,
+          "sha256": "82e3f201a342103c8fba52f9ab1b8c616df469e696d774fe829e1983de9639ad"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/preprocessor_config.json.metadata",
+          "bytes": 102,
+          "sha256": "eaaca6fe692ab8d2e2760f55b31f1db14645b810022b4793a3f5bebe631a68e2"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/README.md.metadata",
+          "bytes": 104,
+          "sha256": "b542b24ade38506af3d5be1820369a65ed332564783166586959e607830043fc"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/special_tokens_map.json.metadata",
+          "bytes": 104,
+          "sha256": "ce1d0ed0debea53c828707e9551a7e26c6d12a7390c73022096576680527a03d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/tokenizer.json.metadata",
+          "bytes": 104,
+          "sha256": "ff2bab5b901b510bde13870c1cfeb42ca7d49ebad20f6ebeda98d8aa038de03c"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/tokenizer_config.json.metadata",
+          "bytes": 104,
+          "sha256": "c4426a8857420422ecb1d4a3adb48e78c72e886b38c5755b1e5b87ed73c765d6"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/download/vocab.json.metadata",
+          "bytes": 104,
+          "sha256": "e9f42c7c2a6555d37ca405b1bc27bfff882174d6f4b54a0f0acc1612f8d0d5bb"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.cache/huggingface/trees/87c7102498dcde7456f24cfd30239ca606ed9063.json",
+          "bytes": 2571,
+          "sha256": "5d464f9562fbf2e38d3a24f68a9f1134b71883ebafb7242795d06d5d75a78402"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/.gitattributes",
+          "bytes": 1438,
+          "sha256": "20cb01c2bd9b0ae0863422f9da41b20f10f93e009e657f411a41402f51ccf391"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/added_tokens.json",
+          "bytes": 34604,
+          "sha256": "560be47bea388757f8d4cc185c5d82067426cbb6361e38016dd90ddc01ab203a"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/config.json",
+          "bytes": 1937,
+          "sha256": "b5366317df280f79e6cc366f259f379674f81a8721d458acf2e00680ccb10b1d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/generation_config.json",
+          "bytes": 1621,
+          "sha256": "38744c19d5cede6ff4dab5079c6d6ddc02ca726960bbef208fb602ad5a030eab"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/model.safetensors",
+          "bytes": 151060136,
+          "sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/preprocessor_config.json",
+          "bytes": 184990,
+          "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/README.md",
+          "bytes": 14861,
+          "sha256": "13627ce3d7dce389223eab7b6ed06738f0f1c786e5245e650b029e4e314c8ff1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/special_tokens_map.json",
+          "bytes": 1830,
+          "sha256": "014f8f802366ed818919550be0ad9e35907327cb9e142e8aaa102420f460bda8"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/tokenizer.json",
+          "bytes": 2405679,
+          "sha256": "5eb60cec1e77aeeb6869a2bb5a8e01a84c3fe5d072d75369343021fe6f5310d0"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/tokenizer_config.json",
+          "bytes": 805,
+          "sha256": "14f84bdf4b9ecdbd4738ddc81c17a1baedfc02bb93c6e049c951e15a1b40b70d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/vocab.json",
+          "bytes": 798156,
+          "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+        }
+      ]
+    },
+    "whisper-base.en": {
+      "repo_id": "openai/whisper-base.en",
+      "revision_sha": "911407f4214e0e1d82085af863093ec0b66f9cd6",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/voice_v7_0_a/models/asr/whisper-base.en",
+      "files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/.gitignore",
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/CACHEDIR.TAG",
+          "bytes": 195,
+          "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/.gitattributes.metadata",
+          "bytes": 104,
+          "sha256": "6b21ef7e86ad9de3a398f77d2cd3336ea3c998b73f82751ede1f0b31b40ff17c"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/added_tokens.json.metadata",
+          "bytes": 104,
+          "sha256": "5671e0314121c35d6c3403a19b0baee49b3a31f521f7b7c3c0fc5026b0d8dc7d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/config.json.metadata",
+          "bytes": 104,
+          "sha256": "81fb58d5e0d2c033aa36fb044a6ca483d1cd546cd2ea8f04f19a1c82f5e3d195"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/generation_config.json.metadata",
+          "bytes": 104,
+          "sha256": "58622ad812a2c1228e9ca1df01985f88e730157f9c48ddbf5994c43870ea3144"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/merges.txt.metadata",
+          "bytes": 104,
+          "sha256": "b6c18055fb0c83fd220727672b47ccc8c4a2e2f0c82bbc261c119cff8cd50229"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/model.safetensors.metadata",
+          "bytes": 128,
+          "sha256": "fb79bc1dd5bddee109f4841ba79888f27ae34706af549adb6aaf459608d9cec4"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/normalizer.json.metadata",
+          "bytes": 104,
+          "sha256": "1f3596f213917b9eade487926dcc8d53a7f5ea0d23ee05a381e86772211da00d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/preprocessor_config.json.metadata",
+          "bytes": 102,
+          "sha256": "783818d4e28157d136395ca8bd85f09cfecef139e87b9ac1b26912d8ba0293d3"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/README.md.metadata",
+          "bytes": 104,
+          "sha256": "8b205c9f7c02a9f1d56a040345f3166d2719138fea3cb82103951115a2599480"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/special_tokens_map.json.metadata",
+          "bytes": 101,
+          "sha256": "d46a873778bbb9a48a739bff799ca8f4b9b35dc588fd8edb0f15ba70b900e4d3"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/tokenizer.json.metadata",
+          "bytes": 103,
+          "sha256": "2fa7c3502c14655ccea8f0cf731ec59ef5c4f8686fad483887fe6b7b031f3059"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/tokenizer_config.json.metadata",
+          "bytes": 104,
+          "sha256": "37245381d163ae32a100be5baabdf23ccf575eb81fbe95c0a23cbac3b7169a2f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/download/vocab.json.metadata",
+          "bytes": 104,
+          "sha256": "9e6b1e72f5ed166f73089f7bf360373881f7fb6d8fb8430a7c6163e9e12ca6b8"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.cache/huggingface/trees/911407f4214e0e1d82085af863093ec0b66f9cd6.json",
+          "bytes": 2571,
+          "sha256": "7db82768b418f8f5c0e53823bd5343d8f9197ca74256b15b7f413287f10f2217"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/.gitattributes",
+          "bytes": 1438,
+          "sha256": "20cb01c2bd9b0ae0863422f9da41b20f10f93e009e657f411a41402f51ccf391"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/added_tokens.json",
+          "bytes": 34604,
+          "sha256": "560be47bea388757f8d4cc185c5d82067426cbb6361e38016dd90ddc01ab203a"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/config.json",
+          "bytes": 1937,
+          "sha256": "160c1df40a60d4ef5a6014d536fd845c33aabfd1f318458ac7f87cfe91ebbe76"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/generation_config.json",
+          "bytes": 1531,
+          "sha256": "c5750f05d94777579e00ce26ef65e5d87c108439f90e3ac519df2587b9d5d41f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/model.safetensors",
+          "bytes": 290401888,
+          "sha256": "d4dd5542fd6a1d35639e21384238f3bfe6c557c849d392b5905d33ee29e71db5"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/preprocessor_config.json",
+          "bytes": 184990,
+          "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/README.md",
+          "bytes": 14846,
+          "sha256": "767c687e78cb62c9607ce6ff077ab3368dae8072cee8cab6aeaa1246fc6a021c"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/special_tokens_map.json",
+          "bytes": 1830,
+          "sha256": "014f8f802366ed818919550be0ad9e35907327cb9e142e8aaa102420f460bda8"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/tokenizer.json",
+          "bytes": 2405679,
+          "sha256": "5eb60cec1e77aeeb6869a2bb5a8e01a84c3fe5d072d75369343021fe6f5310d0"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/tokenizer_config.json",
+          "bytes": 805,
+          "sha256": "14f84bdf4b9ecdbd4738ddc81c17a1baedfc02bb93c6e049c951e15a1b40b70d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/vocab.json",
+          "bytes": 798156,
+          "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+        }
+      ]
+    },
+    "whisper-small.en": {
+      "repo_id": "openai/whisper-small.en",
+      "revision_sha": "e8727524f962ee844a7319d92be39ac1bd25655a",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/voice_v7_0_a/models/asr/whisper-small.en",
+      "files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/.gitignore",
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/CACHEDIR.TAG",
+          "bytes": 195,
+          "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/.gitattributes.metadata",
+          "bytes": 103,
+          "sha256": "1789c115fa649428d29d41e66f2c56e3e4b82ca441d10558561c811da22df67d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/added_tokens.json.metadata",
+          "bytes": 104,
+          "sha256": "f71ae1c3a1d90b8ec877419fe3bdb52a1ab068f2920cde9746e5c289ac01893b"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/config.json.metadata",
+          "bytes": 104,
+          "sha256": "d18231a50e0623a4375c5706df80aa2070e53d5a472ade3e871cdf3a99f0338a"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/generation_config.json.metadata",
+          "bytes": 103,
+          "sha256": "f14371aafbfb193e212fbfb85badd8a30a484603ac5a4db46045f3b093a989ed"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/merges.txt.metadata",
+          "bytes": 104,
+          "sha256": "3acfa10ea75cfa5f2f2923bcd74999d9b6f4ac564a6e7a12c0a35a54fcd07ba1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/model.safetensors.metadata",
+          "bytes": 127,
+          "sha256": "c9131e2f813c6bd48f6bafd488ff1cf29ac4aae0b5ab3837d2e086b7953793d8"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/normalizer.json.metadata",
+          "bytes": 104,
+          "sha256": "061d0ab118497eb3264b42ce1c6964b80fc8e1962f359a24d2e7b25ff884c72f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/preprocessor_config.json.metadata",
+          "bytes": 104,
+          "sha256": "13a6f4c835b15a63849bf6aad3350c3e17a45fca4e2ead977da50b4d6b4082ec"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/README.md.metadata",
+          "bytes": 104,
+          "sha256": "49a69b3a7294de448d3e52309d26132da4731c834edda2f731b4e86c425412fc"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/special_tokens_map.json.metadata",
+          "bytes": 104,
+          "sha256": "580d2f78f038eccba3f294c51e80c8dfd674eee261899ffbb47e57306b0413c9"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/tokenizer.json.metadata",
+          "bytes": 104,
+          "sha256": "6e911210e111ffa4098eaf55c95fcb713f3c21826a13e122cb9d9862f5dfa916"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/tokenizer_config.json.metadata",
+          "bytes": 104,
+          "sha256": "d648c433ec8731b5df7d35a2e8afcea0584cdd4514763198e3d7060e4105a0ca"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/download/vocab.json.metadata",
+          "bytes": 104,
+          "sha256": "d19d485d0e7b577448d984f26753875d130a789a0d6a38700b1733a73ced63fa"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.cache/huggingface/trees/e8727524f962ee844a7319d92be39ac1bd25655a.json",
+          "bytes": 2571,
+          "sha256": "973d2de914bf79e5f42b14e030247377d894a4e8f44d36b00eb4445fd1de1ff9"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/.gitattributes",
+          "bytes": 1438,
+          "sha256": "20cb01c2bd9b0ae0863422f9da41b20f10f93e009e657f411a41402f51ccf391"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/added_tokens.json",
+          "bytes": 34604,
+          "sha256": "560be47bea388757f8d4cc185c5d82067426cbb6361e38016dd90ddc01ab203a"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/config.json",
+          "bytes": 1943,
+          "sha256": "3441094addfb2a31ef62ea117e95bd6e437bbad8e93d3697fe420a4a6d3603a5"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/generation_config.json",
+          "bytes": 1931,
+          "sha256": "aad4e18c0fb1d063c5b38b4080cec3c4c8cdfff95e1de4797013470654a5a72a"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/model.safetensors",
+          "bytes": 966992008,
+          "sha256": "6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/preprocessor_config.json",
+          "bytes": 184990,
+          "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/README.md",
+          "bytes": 14834,
+          "sha256": "807abb3b3f445ece42d9a91cf724d34e81a2285c39e4baf27ad9072299023b56"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/special_tokens_map.json",
+          "bytes": 1830,
+          "sha256": "014f8f802366ed818919550be0ad9e35907327cb9e142e8aaa102420f460bda8"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/tokenizer.json",
+          "bytes": 2405679,
+          "sha256": "5eb60cec1e77aeeb6869a2bb5a8e01a84c3fe5d072d75369343021fe6f5310d0"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/tokenizer_config.json",
+          "bytes": 805,
+          "sha256": "14f84bdf4b9ecdbd4738ddc81c17a1baedfc02bb93c6e049c951e15a1b40b70d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/vocab.json",
+          "bytes": 798156,
+          "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+        }
+      ]
+    },
+    "distil-small.en": {
+      "repo_id": "distil-whisper/distil-small.en",
+      "revision_sha": "9e4a67ca4569c30be43a3fe7fba1621e504f0093",
+      "license": "mit",
+      "local_dir": "artifacts/voice_v7_0_a/models/asr/distil-small.en",
+      "files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/.gitignore",
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/CACHEDIR.TAG",
+          "bytes": 195,
+          "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/.eval_results/open_asr_leaderboard.yaml.metadata",
+          "bytes": 103,
+          "sha256": "9d05fa265e7ad75033cec14e02d637f8783d07aa5024ab454237be5689122749"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/.gitattributes.metadata",
+          "bytes": 104,
+          "sha256": "33b5f967c262ea0af2e3cd7074622b4631db1f257191ab16aa0d7594e12d9584"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/added_tokens.json.metadata",
+          "bytes": 103,
+          "sha256": "a2df21d01076a8e3f6c7cec390557291274f5a743e5fb25a342aac726b357d2c"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/config.json.metadata",
+          "bytes": 104,
+          "sha256": "9fa4f9d378d2418dcaee464f449e972604ddf7fe1997536aa09bfbda467e01ae"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/generation_config.json.metadata",
+          "bytes": 103,
+          "sha256": "2df9dc5056efdee981dabaabdfbbe62911b5b5abfd4d0823779ea04e5765d1a4"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/merges.txt.metadata",
+          "bytes": 104,
+          "sha256": "611830e85c271429619228ececa424e289e66b9ba6596e69ac18ef5772b698b1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/model.fp32.safetensors.metadata",
+          "bytes": 128,
+          "sha256": "33d708589bde1343e67f931b4bbea4c552cd718c27f5b1bb81ab13cb211a3fce"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/model.safetensors.metadata",
+          "bytes": 128,
+          "sha256": "511a20e9c7adbd6c1414310342f15dd9cad2751c04fcd4b774ebc70624504434"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/normalizer.json.metadata",
+          "bytes": 104,
+          "sha256": "079af4e9b84cbed4b0bdb58eafbf65ca815618e33a80729455ea7cb4a978eab3"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/onnx/decoder_model.onnx.metadata",
+          "bytes": 128,
+          "sha256": "edc9864ae7e7ebd02ef5e3802050f7b990f7216d016b3f01bb785db71ecaacc0"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/onnx/decoder_model_merged.onnx.metadata",
+          "bytes": 128,
+          "sha256": "31ac4a2b72e493f31b2949aba7f678ce8054b7fafdc98198d47620d7c4a03f55"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/onnx/decoder_model_merged_quantized.onnx.metadata",
+          "bytes": 128,
+          "sha256": "a7f02bf85a2e459695ccbc15f8e60d16f4a413d5fa3ecea3ff90defc3752921d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/onnx/decoder_model_quantized.onnx.metadata",
+          "bytes": 128,
+          "sha256": "657647431154cd0dc97aadea7bbc313e56abdd4f8c24d13fa83fa13a5d382a96"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/onnx/decoder_with_past_model.onnx.metadata",
+          "bytes": 127,
+          "sha256": "293cf6fb40de08eb68c4eabf091db203fce6e2a1ea949c65c87b31018cac699e"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/onnx/decoder_with_past_model_quantized.onnx.metadata",
+          "bytes": 128,
+          "sha256": "f6aa0ad2affbb29031b28475727153aa854054215ffb3acf8b2529d3dc25f9dc"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/onnx/encoder_model.onnx.metadata",
+          "bytes": 127,
+          "sha256": "905b97993c0962e4e66b5853c8f0a7a7bc6c8649f73585f24308792d0f636a29"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/onnx/encoder_model_quantized.onnx.metadata",
+          "bytes": 128,
+          "sha256": "f6b1b6bbf71dc55650eb65596aeb330eb093fa97006579c769af9eda53cb2589"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/preprocessor_config.json.metadata",
+          "bytes": 104,
+          "sha256": "827325db041dec0ae95c0f7c62b6a6138a41b3446dd4e1aeee100a11a86a8639"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/README.md.metadata",
+          "bytes": 104,
+          "sha256": "355ad3a85fe1c63e9a94d50817b4513762be0dc6efe79184b6e8e02321bf5855"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/runs/events.out.tfevents.1701442148.t1v-n-10629e19-w-0.36003.0.v2.metadata",
+          "bytes": 127,
+          "sha256": "3555334a1376d71d0871b65b69ec7274b2f32adb17b0c20bb65f96d6e1a23b55"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/special_tokens_map.json.metadata",
+          "bytes": 104,
+          "sha256": "abcbe8702d8702408753565aad9c80e884024e6cb1e255a817b1628c15262b16"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/tokenizer.json.metadata",
+          "bytes": 104,
+          "sha256": "61009a5391bcb60cd40c7b1dc226a70f49974e5ee9f8d35a059d495143004b9e"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/tokenizer_config.json.metadata",
+          "bytes": 104,
+          "sha256": "40368313fa18e7683758c374573d8da5bd3d3e2ca744c2a192d669a86e98d2e7"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/download/vocab.json.metadata",
+          "bytes": 104,
+          "sha256": "899789cf0c350cef02aa0b6012ddcad9d0df041c1bd2f90c38318389bdc0185c"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.cache/huggingface/trees/9e4a67ca4569c30be43a3fe7fba1621e504f0093.json",
+          "bytes": 6928,
+          "sha256": "4800b00d613cae3c47f08ed503604aa2bc6bafec8ebc1cad9abbffcf5527db1d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.eval_results/open_asr_leaderboard.yaml",
+          "bytes": 2138,
+          "sha256": "665de25c519c1239e91c94c0e5064a41cf04412b70ff6de4ddeccb6b335f1805"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/.gitattributes",
+          "bytes": 1519,
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/added_tokens.json",
+          "bytes": 34604,
+          "sha256": "560be47bea388757f8d4cc185c5d82067426cbb6361e38016dd90ddc01ab203a"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/config.json",
+          "bytes": 2262,
+          "sha256": "077f053cb2c0f7163dd04048546a3588d55c2abce3055d5d119f5b2e2ef7bd73"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/generation_config.json",
+          "bytes": 1918,
+          "sha256": "dbb04007611af5ae0a7557f4392e8d9c37f149e33685f457765f6a522249f3db"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/model.fp32.safetensors",
+          "bytes": 664561848,
+          "sha256": "73ace7d54a06f532ddb8a865488a061eea97093e7931d26c5e2dd90daeeaaf1b"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/model.safetensors",
+          "bytes": 332297344,
+          "sha256": "b1312c5e27c750ea877235ae51b47b9b42d1298d17d387bec4b58a00fe644f50"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model.onnx",
+          "bytes": 312110390,
+          "sha256": "e66463191601bbd1cad460433dfba364b6a329a6370b6f92aabdcea21fdb2729"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_merged.onnx",
+          "bytes": 312283332,
+          "sha256": "b0dbb4be7ad95608c78e95e40aeeaa295318eeecfe2ba2ee62173016f083fa18"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_merged_quantized.onnx",
+          "bytes": 79750697,
+          "sha256": "c9b2f6ad89dfded7c52f2744accb15a413c425ba339ca560fd88d1c6187d6b43"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_quantized.onnx",
+          "bytes": 79483034,
+          "sha256": "c975f0f8d12abc14584d385dd66f0fd47b9aa37dcde2c72e73596b2c9e8563d3"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_with_past_model.onnx",
+          "bytes": 293196105,
+          "sha256": "d29285fd429c1d6c4bde447048190a0dc9f87f8023aa3b128b08b1dea5751181"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_with_past_model_quantized.onnx",
+          "bytes": 74706640,
+          "sha256": "f3ff77a9ab54987d2cef3a951142489c3a1125f2876e940c62bcc97ce0127d5e"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/encoder_model.onnx",
+          "bytes": 352839390,
+          "sha256": "a4965e975c7a3fdd353d00228fba9a1a02ffc4aebc279219b2b27b11b360ce9f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/encoder_model_quantized.onnx",
+          "bytes": 92324820,
+          "sha256": "3b5945b90be2ae313f688f5f8b2ccc28626961a423adcc1dabc0c3c5dcdaac99"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/preprocessor_config.json",
+          "bytes": 339,
+          "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/README.md",
+          "bytes": 26003,
+          "sha256": "4ba2ff9d83dc885bf781d24d4c93d51c7ee3e8ae01f01d0f9b095d170fb0b7cb"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/runs/events.out.tfevents.1701442148.t1v-n-10629e19-w-0.36003.0.v2",
+          "bytes": 726493,
+          "sha256": "3fdf522f1ef1e7a64250c11b3688b9203c968e2430059369d932e8f64e9c76d6"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/special_tokens_map.json",
+          "bytes": 2169,
+          "sha256": "c6cbecbafaaab9c96b863e3db6739b97cfcbba85705a67f0eeac6eb3d10e86a9"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/tokenizer.json",
+          "bytes": 2405466,
+          "sha256": "c9c77688528c0509abbd41873edab16384b8f041531b1d3092ab4d1d83a02a50"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/tokenizer_config.json",
+          "bytes": 282499,
+          "sha256": "a1df3522291588718cf9de70cb1b9f3cd39915a2eb4748353b071023a01d73ac"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/distil-small.en/vocab.json",
+          "bytes": 999186,
+          "sha256": "f6bd25a65e4e63ca31360e9fb11c7e4f9a391a78385d640acd814092dd6eee4f"
+        }
+      ]
+    },
+    "whisper-small": {
+      "repo_id": "openai/whisper-small",
+      "revision_sha": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/voice_v7_0_a/models/asr/whisper-small",
+      "files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/.gitignore",
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/CACHEDIR.TAG",
+          "bytes": 195,
+          "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/.gitattributes.metadata",
+          "bytes": 103,
+          "sha256": "133badeb6753788d151525d28a736ebe6c25337c6a24835b0a8d3566faa982c5"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/added_tokens.json.metadata",
+          "bytes": 104,
+          "sha256": "4e20189d0d4e36129be9da7b293eb9a1af928e7f3d2b794f9dfc85590cf2da0d"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/config.json.metadata",
+          "bytes": 104,
+          "sha256": "252a4d42c004fa967b5b1e9a2f3250f9b59d36d9aa60af15a581a8e5a0fea54c"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/generation_config.json.metadata",
+          "bytes": 104,
+          "sha256": "7b0958eeb48767bc756756f9e06bad3fce5900591f1e8f2678aae6685f6fb05e"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/merges.txt.metadata",
+          "bytes": 104,
+          "sha256": "a5d9f426b6cd3126a68c0ee2958d6578deb0e6542290921c0c54ed1a691b0d5f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/model.safetensors.metadata",
+          "bytes": 128,
+          "sha256": "391b989eefce70e78e88a738781879804282e374dfb27ab3e6c084324c7eac98"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/normalizer.json.metadata",
+          "bytes": 104,
+          "sha256": "5efbc2c1975880979f6ca61aa3b6ce678eba7ecd1b47842618f4c46e9b3c03a2"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/preprocessor_config.json.metadata",
+          "bytes": 104,
+          "sha256": "a543bf7856c9ecf2c6e78ec761fbd79236c383a48e21ddafb031c964745be60c"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/README.md.metadata",
+          "bytes": 103,
+          "sha256": "dc96db57c1d20e146755f5b38bcded5dd0499fd73d24793588a0960c5269b3b3"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/special_tokens_map.json.metadata",
+          "bytes": 104,
+          "sha256": "b71b5b295be4926353eb5824375af395897b8ab578296ed6029dbb33a2ae3d65"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/tokenizer.json.metadata",
+          "bytes": 104,
+          "sha256": "41b228ca712307b0bb69d5e33a4392c3abec001ab4c8244ea9a0d77fa5005448"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/tokenizer_config.json.metadata",
+          "bytes": 104,
+          "sha256": "33200a7d1b5a3a56b1dc463ec4b47dbe1f8c09bfa767b3930221a7278cdcb794"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/download/vocab.json.metadata",
+          "bytes": 103,
+          "sha256": "561b974c1962d4cb73be80bf734cf829e8e1b04a0a733af803930c330d6caa7b"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.cache/huggingface/trees/973afd24965f72e36ca33b3055d56a652f456b4d.json",
+          "bytes": 2574,
+          "sha256": "28580e80600410ef4228caa42f5b6c8ccffea09c988791b6b8af18d10371d72e"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/.gitattributes",
+          "bytes": 1438,
+          "sha256": "20cb01c2bd9b0ae0863422f9da41b20f10f93e009e657f411a41402f51ccf391"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/added_tokens.json",
+          "bytes": 34604,
+          "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/config.json",
+          "bytes": 1967,
+          "sha256": "e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/generation_config.json",
+          "bytes": 3868,
+          "sha256": "71565b8ef50d0bf7a1193ed4bbed195b94e70c18894d81bba2f1233dcec3ab53"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/merges.txt",
+          "bytes": 493869,
+          "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/model.safetensors",
+          "bytes": 966995080,
+          "sha256": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/normalizer.json",
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/preprocessor_config.json",
+          "bytes": 184990,
+          "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/README.md",
+          "bytes": 20153,
+          "sha256": "967fa44eefe5d3436e040b0f171fc54da67aad96923bae10af37dac9be5bb6b0"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/special_tokens_map.json",
+          "bytes": 2194,
+          "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/tokenizer.json",
+          "bytes": 2480466,
+          "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/tokenizer_config.json",
+          "bytes": 282683,
+          "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/asr/whisper-small/vocab.json",
+          "bytes": 835550,
+          "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+        }
+      ]
+    }
+  },
+  "tts_models": {
+    "kokoro_v1_0": {
+      "repo_id": "thewh1teagle/kokoro-onnx (hexgrad/Kokoro-82M weights)",
+      "revision_tag": "model-files-v1.1",
+      "license": "apache-2.0",
+      "local_dir": "artifacts/voice_v7_0_a/models/tts/kokoro_v1_0",
+      "files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/kokoro_v1_0/kokoro-v1.0.onnx",
+          "bytes": 325505369,
+          "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/kokoro_v1_0/voices-v1.0.bin",
+          "bytes": 28214398,
+          "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+        }
+      ]
+    },
+    "piper_voices": {
+      "repo_id": "rhasspy/piper-voices",
+      "revision_sha": "6992629d6fdfcf57cbf19cae34e747a532a390f6",
+      "license": "mit",
+      "local_dir": "artifacts/voice_v7_0_a/models/tts/piper",
+      "files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_GB-alan-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "149984ff0aedb53d9d5a0051f5ce5d0532bca5237d7a8f16ec624d4d98904dd1"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_GB-alan-medium.onnx.json",
+          "bytes": 6251,
+          "sha256": "7031e69a78c5341023de991664157704abc5c2e1e8068cdf0e91c7338fcfe685"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_US-lessac-medium.onnx",
+          "bytes": 63201294,
+          "sha256": "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_US-lessac-medium.onnx.json",
+          "bytes": 4885,
+          "sha256": "efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_US-ryan-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "33b53106e049f68a51f014e4fa10bf5a04e0f7d6668692dc05228cc4554c1d71"
+        },
+        {
+          "file": "artifacts/voice_v7_0_a/models/tts/piper/en_US-ryan-medium.onnx.json",
+          "bytes": 6382,
+          "sha256": "d29061675e660113d51f81650e922134d94cab750271f9ce2bcb05121f925a60"
+        }
+      ]
+    }
+  },
+  "vad_models": {
+    "silero_vad": {
+      "package": "silero-vad==6.3",
+      "license": "mit",
+      "files": [
+        {
+          "file": "artifacts/voice_v7_0_a/models/vad/silero_vad.onnx",
+          "bytes": 2204103,
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+        }
+      ]
+    }
+  },
+  "authentic_eval_datasets": {
+    "librispeech_test_clean": {
+      "dataset_id": "openslr/librispeech_asr",
+      "config": "clean",
+      "split": "test",
+      "license": "cc-by-4.0",
+      "count": 50
+    },
+    "fleurs_en_us_test": {
+      "dataset_id": "google/fleurs",
+      "error": "HTTP Error 422: Unprocessable Content"
+    },
+    "indian_english_indictts": {
+      "dataset_id": "SPRINGLab/IndicTTS-English",
+      "config": "default",
+      "split": "train",
+      "license": "cc-by-4.0",
+      "count": 25
+    }
+  }
+}

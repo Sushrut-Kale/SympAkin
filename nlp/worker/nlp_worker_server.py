@@ -62,6 +62,10 @@ class WorkerRuntime:
                 license_tier=self.policy.profile_name,
                 load_retrieval_index=False,
             )
+            # Warm CUDA/CPU inference kernels before signaling READY (prevents cold-call timeout)
+            if self.policy.allow_biomedbert_ner:
+                with self.infer_lock:
+                    self.engine.extract_entities("mild fever")
             self.state = "HYBRID_READY"
         except Exception as exc:
             self.state = "MODEL_UNAVAILABLE"

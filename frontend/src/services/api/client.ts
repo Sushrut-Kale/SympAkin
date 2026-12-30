@@ -12,6 +12,10 @@ import {
   ProposalActionItem,
   ReasoningStatusResponseSchema,
   ResearchMode,
+  VoiceCapabilitiesResponseSchema,
+  VoiceStatusResponseSchema,
+  VoiceSynthesizeResponseSchema,
+  VoiceTranscribeResponseSchema,
 } from "@/schemas/api";
 
 export class ApiError extends Error {
@@ -385,5 +389,72 @@ export const sympakinApi = {
       sessionToken,
       body: JSON.stringify(body),
       schema: AnatomyObserveResponseSchema,
+    }),
+
+  voiceStatus: () =>
+    requestJson("/api/v1/voice/status", {
+      schema: VoiceStatusResponseSchema,
+    }),
+
+  voiceCapabilities: () =>
+    requestJson("/api/v1/voice/capabilities", {
+      schema: VoiceCapabilitiesResponseSchema,
+    }),
+
+  voiceTranscribeAudio: (
+    sessionId: string,
+    sessionToken: string,
+    body: {
+      audio_base64: string;
+      content_type?: string;
+      language?: string;
+      use_medical_prompt?: boolean;
+      request_id?: string;
+    },
+  ) =>
+    requestJson("/api/v1/voice/transcribe", {
+      method: "POST",
+      sessionToken,
+      body: JSON.stringify({
+        session_id: sessionId,
+        audio_base64: body.audio_base64,
+        content_type: body.content_type ?? "audio/wav",
+        language: body.language ?? "en",
+        use_medical_prompt: body.use_medical_prompt ?? true,
+        ...(body.request_id ? { request_id: body.request_id } : {}),
+      }),
+      schema: VoiceTranscribeResponseSchema,
+    }),
+
+  voiceSynthesize: (
+    sessionId: string,
+    sessionToken: string,
+    body: {
+      text: string;
+      engine?: string;
+      voice_id?: string;
+      speed?: number;
+      request_id?: string;
+    },
+  ) =>
+    requestJson("/api/v1/voice/synthesize", {
+      method: "POST",
+      sessionToken,
+      body: JSON.stringify({
+        session_id: sessionId,
+        text: body.text,
+        ...(body.engine ? { engine: body.engine } : {}),
+        ...(body.voice_id ? { voice_id: body.voice_id } : {}),
+        ...(body.speed !== undefined ? { speed: body.speed } : {}),
+        ...(body.request_id ? { request_id: body.request_id } : {}),
+      }),
+      schema: VoiceSynthesizeResponseSchema,
+    }),
+
+  voiceCancel: (sessionId: string, sessionToken: string, requestId?: string) =>
+    requestJson<{ cancelled_count: number; request_id: string | null }>("/api/v1/voice/cancel", {
+      method: "POST",
+      sessionToken,
+      body: JSON.stringify({ session_id: sessionId, ...(requestId ? { request_id: requestId } : {}) }),
     }),
 };

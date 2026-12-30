@@ -49,6 +49,7 @@ from ml.model_registry.registry import ModelCompatibilityError, load_verified_ba
 from nlp.hybrid.hybrid_pipeline import HybridMedicalNLPPipeline  # noqa: E402
 from nlp.integration.evidence_mapper import CANONICAL_TO_DDXPLUS  # noqa: E402
 from nlp.worker.worker_client import LocalNLPWorkerClient, WorkerUnavailableError  # noqa: E402
+from voice.workers.voice_worker_client import VoiceWorkerClient, VoiceWorkerUnavailableError  # noqa: E402
 
 
 RESEARCH_DISCLAIMER = (
@@ -143,11 +144,27 @@ class AssessmentService:
                 allow_fallback_to_rules=True,
             )
 
+        self._owns_voice_worker = False
+        self.voice_client: VoiceWorkerClient | None = None
+        if settings.voice_worker_url:
+            self.voice_client = VoiceWorkerClient(
+                base_url=settings.voice_worker_url,
+                token=settings.voice_worker_token,
+            )
+        elif settings.voice_auto_spawn_worker:
+            try:
+                self.voice_client = VoiceWorkerClient(auto_spawn=True)
+                self._owns_voice_worker = True
+            except VoiceWorkerUnavailableError:
+                self.voice_client = None
+
     def shutdown(self) -> None:
         if self._reasoning_coordinator is not None:
             self._reasoning_coordinator.shutdown()
         if self._owns_worker and getattr(self.nlp_pipeline, "worker_client", None) is not None:
             self.nlp_pipeline.worker_client.shutdown()
+        if self._owns_voice_worker and self.voice_client is not None:
+            self.voice_client.shutdown()
 
     @property
     def reasoning_coordinator(self):
@@ -2028,3 +2045,138 @@ class AssessmentService:
             "cross_engine_analysis": orch.cross_engine_analysis,
             "organized_candidates": [c.model_dump(mode="json") for c in orch.organized_candidates],
         }
+
+    # --- V7.0-A Offline Speech & Voice Services ---
+
+    def _require_voice_client(self) -> VoiceWorkerClient:
+        if self.voice_client is None:
+            from backend.app.core.exceptions import SympAkinError
+            raise SympAkinError(
+                code="VOICE_UNAVAILABLE",
+                message="Offline voice worker is not active; typed consultation remains available.",
+                http_status=503,
+            )
+        return self.voice_client
+
+    def get_voice_status(self) -> dict[str, Any]:
+        if self.voice_client is None:
+            return {
+                "available": False,
+                "status": "DISABLED_OR_UNAVAILABLE",
+                "offline_only": True,
+                "asr_ready": False,
+                "tts_ready": False,
+                "vad_ready": False,
+                "text_fallback_ready": True,
+            }
+        try:
+            h = self.voice_client.health()
+            return {"available": h.get("status") in ("VOICE_READY", "VOICE_PARTIAL"), "text_fallback_ready": True, **h}
+        except VoiceWorkerUnavailableError:
+            return {
+                "available": False,
+                "status": "WORKER_UNREACHABLE",
+                "offline_only": True,
+                "asr_ready": False,
+                "tts_ready": False,
+                "vad_ready": False,
+                "text_fallback_ready": True,
+            }
+
+    def get_voice_capabilities(self) -> dict[str, Any]:
+        if self.voice_client is None:
+            return {
+                "candidate_id": "SYMPAKIN_OFFLINE_VOICE_V7_0_A_DEV",
+                "offline_only": True,
+                "available": False,
+                "asr_models": [],
+                "tts_engines": [],
+                "tts_voices": [],
+                "speech_rate_range": [0.75, 1.35],
+                "max_audio_bytes": 10 * 1024 * 1024,
+                "max_audio_seconds": 60.0,
+            }
+        try:
+            caps = self.voice_client.capabilities()
+            caps["available"] = True
+            return caps
+        except VoiceWorkerUnavailableError:
+            return {"available": False, "offline_only": True, "asr_models": [], "tts_engines": [], "tts_voices": []}
+
+    def transcribe_session_audio(
+        self,
+        session_id: str,
+        session_token: str,
+        audio_base64: str,
+        content_type: str = "audio/wav",
+        language: str = "en",
+        use_medical_prompt: bool = True,
+        request_id: str | None = None,
+    ) -> dict[str, Any]:
+        # Enforce strict session ownership cleanly before processing audio
+        self.sessions.get_session(session_id, session_token)
+        client = self._require_voice_client()
+        from backend.app.core.exceptions import SympAkinError
+        try:
+            res = client.transcribe(
+                audio_base64=audio_base64,
+                content_type=content_type,
+                language=language,
+                use_medical_prompt=use_medical_prompt,
+                request_id=request_id,
+            )
+        except VoiceWorkerUnavailableError as exc:
+            http_st = getattr(exc, "http_status", 503)
+            err_cd = getattr(exc, "error_code", "VOICE_ASR_ERROR")
+            raise SympAkinError(code=err_cd, message=str(exc), http_status=http_st) from exc
+
+        # Read-only preliminary red-flag screening on transcript text WITHOUT mutating medical evidence (Section 37 & 38)
+        safety_preview = None
+        txt = str(res.get("transcript") or "").strip()
+        if txt:
+            scr = self.safety.screen(free_text_inputs=[txt], observed_answers={})
+            if scr.escalation_required or scr.triggered_rules:
+                safety_preview = {
+                    "status": scr.status,
+                    "escalation_required": scr.escalation_required,
+                    "triggered_rules": scr.triggered_rules,
+                    "warnings": scr.warnings,
+                    "requires_clinician_review": True,
+                    "source": "PRELIMINARY_ASR_TRANSCRIPT_UNCONFIRMED",
+                }
+        res["review_required"] = True
+        res["evidence_mutated"] = False
+        res["safety_preview"] = safety_preview
+        return res
+
+    def synthesize_session_speech(
+        self,
+        session_id: str,
+        session_token: str,
+        text: str,
+        engine: str | None = None,
+        voice_id: str | None = None,
+        speed: float = 1.0,
+        request_id: str | None = None,
+    ) -> dict[str, Any]:
+        self.sessions.get_session(session_id, session_token)
+        client = self._require_voice_client()
+        from backend.app.core.exceptions import SympAkinError
+        try:
+            return client.synthesize(
+                text=text,
+                engine=engine,
+                voice_id=voice_id,
+                speed=speed,
+                request_id=request_id,
+            )
+        except VoiceWorkerUnavailableError as exc:
+            http_st = getattr(exc, "http_status", 503)
+            err_cd = getattr(exc, "error_code", "VOICE_TTS_ERROR")
+            raise SympAkinError(code=err_cd, message=str(exc), http_status=http_st) from exc
+
+    def cancel_session_voice(self, session_id: str, session_token: str, request_id: str | None = None) -> dict[str, Any]:
+        self.sessions.get_session(session_id, session_token)
+        if self.voice_client is None:
+            return {"cancelled_count": 0, "request_id": request_id}
+        return self.voice_client.cancel(request_id)

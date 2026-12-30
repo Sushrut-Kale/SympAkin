@@ -1,0 +1,1465 @@
+[
+  {
+    "id": "MED_001",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I have chest pain when taking a deep breath.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_001.wav"
+  },
+  {
+    "id": "MED_002",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I feel chest pressure behind my sternum rather than sharp pain.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_002.wav"
+  },
+  {
+    "id": "MED_003",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I hear wheezing whenever I exhale.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_003.wav"
+  },
+  {
+    "id": "MED_004",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I have difficulty breathing when climbing stairs.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_004.wav"
+  },
+  {
+    "id": "MED_005",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I have a high fever of 102 degrees Fahrenheit.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_005.wav"
+  },
+  {
+    "id": "MED_006",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I have no fever and my temperature is normal.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_006.wav"
+  },
+  {
+    "id": "MED_007",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I am having a throbbing headache today.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_007.wav"
+  },
+  {
+    "id": "MED_008",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I do not have any headache or dizziness.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_008.wav"
+  },
+  {
+    "id": "MED_009",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The pain is strictly in my left knee.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_009.wav"
+  },
+  {
+    "id": "MED_010",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The pain is strictly in my right knee.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_010.wav"
+  },
+  {
+    "id": "MED_011",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The rash is present on my upper back.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_011.wav"
+  },
+  {
+    "id": "MED_012",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The rash is absent on my chest and arms.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_012.wav"
+  },
+  {
+    "id": "MED_013",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "My shortness of breath is happening right now.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_013.wav"
+  },
+  {
+    "id": "MED_014",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I had asthma symptoms years ago as a child, not currently.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_014.wav"
+  },
+  {
+    "id": "MED_015",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "It is my father who has chest discomfort, not me.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_015.wav"
+  },
+  {
+    "id": "MED_016",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I am experiencing the dizziness myself.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_016.wav"
+  },
+  {
+    "id": "MED_017",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The cough started two days ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_017.wav"
+  },
+  {
+    "id": "MED_018",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The cough has lasted ten days now.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_018.wav"
+  },
+  {
+    "id": "MED_019",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "My throat discomfort is mild today.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_019.wav"
+  },
+  {
+    "id": "MED_020",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "My abdominal discomfort is severe right now.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_020.wav"
+  },
+  {
+    "id": "MED_021",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I took ibuprofen 400 milligrams this morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_021.wav"
+  },
+  {
+    "id": "MED_022",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I took acetaminophen 500 milligrams six hours ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_022.wav"
+  },
+  {
+    "id": "MED_023",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have had a dry cough since yesterday morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_023.wav"
+  },
+  {
+    "id": "MED_024",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I feel nauseated after eating breakfast.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_024.wav"
+  },
+  {
+    "id": "MED_025",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have palpitations and a racing heart rate.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_025.wav"
+  },
+  {
+    "id": "MED_026",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My throat feels sore and scratchy when swallowing.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_026.wav"
+  },
+  {
+    "id": "MED_027",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have a runny nose and mild sinus pressure.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_027.wav"
+  },
+  {
+    "id": "MED_028",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My ankle is visibly swollen since last night.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_028.wav"
+  },
+  {
+    "id": "MED_029",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I noticed itching and small red bumps on my forearm.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_029.wav"
+  },
+  {
+    "id": "MED_030",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I feel tingling and numbness in my left fingers.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_030.wav"
+  },
+  {
+    "id": "MED_031",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My lower back feels stiff when getting out of bed.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_031.wav"
+  },
+  {
+    "id": "MED_032",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have been unusually fatigued for the past five days.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_032.wav"
+  },
+  {
+    "id": "MED_033",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My chest feels tight during light walking.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_033.wav"
+  },
+  {
+    "id": "MED_034",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I threw up twice earlier today and feel dehydrated.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_034.wav"
+  },
+  {
+    "id": "MED_035",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have watery diarrhea since Monday evening.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_035.wav"
+  },
+  {
+    "id": "MED_036",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I feel lightheaded whenever I stand up quickly.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_036.wav"
+  },
+  {
+    "id": "MED_037",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "There is a burning sensation in my upper abdomen.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_037.wav"
+  },
+  {
+    "id": "MED_038",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My right ear feels blocked and painful.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_038.wav"
+  },
+  {
+    "id": "MED_039",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "Both knees ache when walking downstairs.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_039.wav"
+  },
+  {
+    "id": "MED_040",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My vision feels slightly blurry during a migraine.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_040.wav"
+  },
+  {
+    "id": "MED_041",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have been waking up with night sweats all week.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_041.wav"
+  },
+  {
+    "id": "MED_042",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I lost my sense of smell three days ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_042.wav"
+  },
+  {
+    "id": "MED_043",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My left calf aches after sitting for several hours.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_043.wav"
+  },
+  {
+    "id": "MED_044",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My skin feels warm and flushed this afternoon.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_044.wav"
+  },
+  {
+    "id": "MED_045",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have hoarseness in my voice since Sunday.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_045.wav"
+  },
+  {
+    "id": "MED_046",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I feel sharp tenderness below my right rib cage.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_046.wav"
+  },
+  {
+    "id": "MED_047",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My left eye is red and watery today.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_047.wav"
+  },
+  {
+    "id": "MED_048",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have frequent sneezing and itchy eyes outdoors.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_048.wav"
+  },
+  {
+    "id": "MED_049",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I am coughing up thick yellow sputum this morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_049.wav"
+  },
+  {
+    "id": "MED_050",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My neck feels stiff when turning left.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_050.wav"
+  },
+  {
+    "id": "MED_051",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have cramping pain across my lower abdomen.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_051.wav"
+  },
+  {
+    "id": "MED_052",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I noticed swelling around both ankles at night.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_052.wav"
+  },
+  {
+    "id": "MED_053",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "No, I do not have any fever.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_053.wav"
+  },
+  {
+    "id": "MED_054",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I deny any chest pain or shortness of breath.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_054.wav"
+  },
+  {
+    "id": "MED_055",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "There is no nausea, vomiting, or diarrhea.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_055.wav"
+  },
+  {
+    "id": "MED_056",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I have not noticed any skin rash or itching.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_056.wav"
+  },
+  {
+    "id": "MED_057",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "No swelling in my legs or ankles.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_057.wav"
+  },
+  {
+    "id": "MED_058",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I do not smoke and never used tobacco.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_058.wav"
+  },
+  {
+    "id": "MED_059",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "No headache and no neck stiffness at all.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_059.wav"
+  },
+  {
+    "id": "MED_060",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I am not experiencing any dizziness or fainting.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_060.wav"
+  },
+  {
+    "id": "MED_061",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I have no pain in my right arm.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_061.wav"
+  },
+  {
+    "id": "MED_062",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "No chills or body aches today.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_062.wav"
+  },
+  {
+    "id": "MED_063",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I do not have any known allergies to penicillin.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_063.wav"
+  },
+  {
+    "id": "MED_064",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "Neither ear hurts when swallowing.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_064.wav"
+  },
+  {
+    "id": "MED_065",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "There is no blood in my sputum.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_065.wav"
+  },
+  {
+    "id": "MED_066",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I have not traveled abroad recently.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_066.wav"
+  },
+  {
+    "id": "MED_067",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "No burning or pain while urinating.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_067.wav"
+  },
+  {
+    "id": "MED_068",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "No history of heart disease in my family.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_068.wav"
+  },
+  {
+    "id": "MED_069",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "My symptoms do not worsen when lying flat.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_069.wav"
+  },
+  {
+    "id": "MED_070",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "No tingling in my hands or feet.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_070.wav"
+  },
+  {
+    "id": "MED_071",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I have not lost any weight unexpectedly.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_071.wav"
+  },
+  {
+    "id": "MED_072",
+    "category": "negation",
+    "critical_pair_group": null,
+    "reference_text": "I am not taking any prescription blood thinners.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_072.wav"
+  },
+  {
+    "id": "MED_073",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "I am not sure whether I ran a fever yesterday.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_073.wav"
+  },
+  {
+    "id": "MED_074",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "I cannot tell if the pain started two or three days ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_074.wav"
+  },
+  {
+    "id": "MED_075",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "Maybe it feels slightly worse on the left side, not certain.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_075.wav"
+  },
+  {
+    "id": "MED_076",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "I am uncertain if my rash peeled off.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_076.wav"
+  },
+  {
+    "id": "MED_077",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "I do not know what triggered the shortness of breath.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_077.wav"
+  },
+  {
+    "id": "MED_078",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "Sometimes it feels dull and other times almost gone.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_078.wav"
+  },
+  {
+    "id": "MED_079",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "I think my cough might be dryer than yesterday, hard to tell.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_079.wav"
+  },
+  {
+    "id": "MED_080",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "Unsure whether the headache is behind my eyes or forehead.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_080.wav"
+  },
+  {
+    "id": "MED_081",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "I am not certain how high the temperature measured.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_081.wav"
+  },
+  {
+    "id": "MED_082",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "Perhaps it radiates toward my jaw, though I am unsure.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_082.wav"
+  },
+  {
+    "id": "MED_083",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "I do not remember if I took 200 or 400 milligrams.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_083.wav"
+  },
+  {
+    "id": "MED_084",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "It comes and goes unpredictably throughout the afternoon.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_084.wav"
+  },
+  {
+    "id": "MED_085",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "Maybe both shoulders ache, or just the right one.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_085.wav"
+  },
+  {
+    "id": "MED_086",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "I skip measuring my pulse so I do not know the rate.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_086.wav"
+  },
+  {
+    "id": "MED_087",
+    "category": "uncertainty",
+    "critical_pair_group": null,
+    "reference_text": "Unsure whether the food yesterday caused the stomach cramps.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_087.wav"
+  },
+  {
+    "id": "MED_088",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Sharp pain radiating down my left arm.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_088.wav"
+  },
+  {
+    "id": "MED_089",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Dull ache across the right upper quadrant of my abdomen.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_089.wav"
+  },
+  {
+    "id": "MED_090",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Tenderness over my left knee cap.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_090.wav"
+  },
+  {
+    "id": "MED_091",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Swelling on the right side of my neck.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_091.wav"
+  },
+  {
+    "id": "MED_092",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Rash covering my upper chest and throat.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_092.wav"
+  },
+  {
+    "id": "MED_093",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Burning pain in the lower central chest.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_093.wav"
+  },
+  {
+    "id": "MED_094",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Itching along my right forearm and wrist.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_094.wav"
+  },
+  {
+    "id": "MED_095",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Stiffness in the back of my neck and upper back.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_095.wav"
+  },
+  {
+    "id": "MED_096",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Cramping across the left lower abdomen.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_096.wav"
+  },
+  {
+    "id": "MED_097",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Pain behind my right ear and jaw.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_097.wav"
+  },
+  {
+    "id": "MED_098",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Numbness in my left thigh and lower leg.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_098.wav"
+  },
+  {
+    "id": "MED_099",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Aching across both shoulder blades.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_099.wav"
+  },
+  {
+    "id": "MED_100",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Discomfort localized to the left flank.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_100.wav"
+  },
+  {
+    "id": "MED_101",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Redness around my right ankle joint.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_101.wav"
+  },
+  {
+    "id": "MED_102",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Pain along the sole of my left foot.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_102.wav"
+  },
+  {
+    "id": "MED_103",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Soreness centered in the epigastric region.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_103.wav"
+  },
+  {
+    "id": "MED_104",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Swelling beneath my left hip and groin.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_104.wav"
+  },
+  {
+    "id": "MED_105",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Pressure above my forehead and left cheek.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_105.wav"
+  },
+  {
+    "id": "MED_106",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Ache in the middle back near the spine.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_106.wav"
+  },
+  {
+    "id": "MED_107",
+    "category": "anatomy_laterality",
+    "critical_pair_group": null,
+    "reference_text": "Tingling down the right hand and thumb.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_107.wav"
+  },
+  {
+    "id": "MED_108",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "It started abruptly two hours ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_108.wav"
+  },
+  {
+    "id": "MED_109",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "I have felt this cough continuously for 4 days.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_109.wav"
+  },
+  {
+    "id": "MED_110",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "The fever began 18 hours after returning home.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_110.wav"
+  },
+  {
+    "id": "MED_111",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "This knee stiffness has lasted three weeks now.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_111.wav"
+  },
+  {
+    "id": "MED_112",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "Symptoms worsened gradually over the past 10 days.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_112.wav"
+  },
+  {
+    "id": "MED_113",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "Pain episodes last about 15 minutes and then settle.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_113.wav"
+  },
+  {
+    "id": "MED_114",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "I noticed the rash one week ago on Saturday.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_114.wav"
+  },
+  {
+    "id": "MED_115",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "The dizziness lasted roughly 30 seconds this morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_115.wav"
+  },
+  {
+    "id": "MED_116",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "I had a similar sore throat six months ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_116.wav"
+  },
+  {
+    "id": "MED_117",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "The headache stays constant from 8 AM until midnight.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_117.wav"
+  },
+  {
+    "id": "MED_118",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "Shortness of breath started 20 minutes after walking.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_118.wav"
+  },
+  {
+    "id": "MED_119",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "It has been intermittent for nearly two months.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_119.wav"
+  },
+  {
+    "id": "MED_120",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "Since yesterday evening around 9 PM my stomach has hurt.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_120.wav"
+  },
+  {
+    "id": "MED_121",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "The swelling went down after five days of rest.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_121.wav"
+  },
+  {
+    "id": "MED_122",
+    "category": "durations",
+    "critical_pair_group": null,
+    "reference_text": "Every night for seven days I wake up coughing.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_122.wav"
+  },
+  {
+    "id": "MED_123",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "On a pain scale from zero to ten, it is a 7.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_123.wav"
+  },
+  {
+    "id": "MED_124",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "My oral thermometer read 101.4 degrees Fahrenheit.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_124.wav"
+  },
+  {
+    "id": "MED_125",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "My temperature this morning was 38.6 degrees Celsius.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_125.wav"
+  },
+  {
+    "id": "MED_126",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "My home blood pressure monitor showed 138 over 86.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_126.wav"
+  },
+  {
+    "id": "MED_127",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "My resting heart rate is 104 beats per minute.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_127.wav"
+  },
+  {
+    "id": "MED_128",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "I am 42 years old and assigned female at birth.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_128.wav"
+  },
+  {
+    "id": "MED_129",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "I rank my shortness of breath as 6 out of 10.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_129.wav"
+  },
+  {
+    "id": "MED_130",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "I drank only 2 glasses of water since morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_130.wav"
+  },
+  {
+    "id": "MED_131",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "I took 650 milligrams of acetaminophen at noon.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_131.wav"
+  },
+  {
+    "id": "MED_132",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "My pulse oximeter read 97 percent on room air.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_132.wav"
+  },
+  {
+    "id": "MED_133",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "I slept 4 hours last night because of the cough.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_133.wav"
+  },
+  {
+    "id": "MED_134",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "The severity dropped from 8 down to 3 after resting.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_134.wav"
+  },
+  {
+    "id": "MED_135",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "I am 67 years old with mild ankle pain rating 4.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_135.wav"
+  },
+  {
+    "id": "MED_136",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "Blood sugar tested at 118 milligrams per deciliter.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_136.wav"
+  },
+  {
+    "id": "MED_137",
+    "category": "numerical_values",
+    "critical_pair_group": null,
+    "reference_text": "It happened 3 separate times within 24 hours.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_137.wav"
+  },
+  {
+    "id": "MED_138",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "I am 36 years old with fever, productive cough, and mild chest discomfort for three days.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_138.wav"
+  },
+  {
+    "id": "MED_139",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "I woke up with headache, sore throat, muscle aches, and chills, with no nausea.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_139.wav"
+  },
+  {
+    "id": "MED_140",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "Since yesterday I have sharp pain in my right lower abdomen rated 8 out of 10.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_140.wav"
+  },
+  {
+    "id": "MED_141",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "My left shoulder hurts when raising my arm, and my left hand tingles occasionally.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_141.wav"
+  },
+  {
+    "id": "MED_142",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "I feel short of breath walking up one flight of stairs, plus swelling in both ankles.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_142.wav"
+  },
+  {
+    "id": "MED_143",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "My mother has asthma, and I started wheezing with a runny nose two days ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_143.wav"
+  },
+  {
+    "id": "MED_144",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "No fever, no chest pain, only mild dizziness rating 4 out of 10 since morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_144.wav"
+  },
+  {
+    "id": "MED_145",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "I feel burning upper abdominal pain after meals along with mild nausea.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_145.wav"
+  },
+  {
+    "id": "MED_146",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "Sudden right knee swelling and stiffness after running 5 miles on Tuesday.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_146.wav"
+  },
+  {
+    "id": "MED_147",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "Persistent fatigue, headache rated 5, and watery left eye over four days.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_147.wav"
+  },
+  {
+    "id": "MED_148",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "Dry cough for 12 days, mild chest tightness, and no fever at home.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_148.wav"
+  },
+  {
+    "id": "MED_149",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "Crushing upper chest pain radiating to my left shoulder with sweating.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_149.wav"
+  },
+  {
+    "id": "MED_150",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "Mild itching rash on both forearms without fever or difficulty breathing.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_150.wav"
+  },
+  {
+    "id": "MED_151",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "I had a kidney stone five years ago and now have severe left flank pain.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_151.wav"
+  },
+  {
+    "id": "MED_152",
+    "category": "multi_symptom",
+    "critical_pair_group": null,
+    "reference_text": "Throbbing pain in my forehead rated 6 out of 10 plus sensitivity to light.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_152.wav"
+  },
+  {
+    "id": "MED_153",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Wait, let me correct that: I do not have fever anymore.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_153.wav"
+  },
+  {
+    "id": "MED_154",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Actually the knee pain is on the right side, not the left side.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_154.wav"
+  },
+  {
+    "id": "MED_155",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Correction: my headache started five days ago, not two days ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_155.wav"
+  },
+  {
+    "id": "MED_156",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Yes, that symptom is present.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_156.wav"
+  },
+  {
+    "id": "MED_157",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "No, I do not experience that.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_157.wav"
+  },
+  {
+    "id": "MED_158",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Skip that question, I am unsure.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_158.wav"
+  },
+  {
+    "id": "MED_159",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Mild severity, maybe 2 out of 10.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_159.wav"
+  },
+  {
+    "id": "MED_160",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Moderate pain rated 5 out of 10.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_160.wav"
+  },
+  {
+    "id": "MED_161",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Severe pain rated 9 out of 10.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_161.wav"
+  },
+  {
+    "id": "MED_162",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Mostly white colored sputum.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_162.wav"
+  },
+  {
+    "id": "MED_163",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Yes, the pain radiates to my left jaw.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_163.wav"
+  },
+  {
+    "id": "MED_164",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "No, it does not worsen with deep breathing.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_164.wav"
+  },
+  {
+    "id": "MED_165",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Confirm the fever and cough.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_165.wav"
+  },
+  {
+    "id": "MED_166",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Remove the dizziness entry because I only felt tired.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_166.wav"
+  },
+  {
+    "id": "MED_167",
+    "category": "correction_and_short_answers",
+    "critical_pair_group": null,
+    "reference_text": "Clear that pending observation please.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_167.wav"
+  },
+  {
+    "id": "MED_168",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "I am having severe body pain and mild fever since yesterday night.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_168.wav"
+  },
+  {
+    "id": "MED_169",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Having giddiness and weakness after standing in the sun.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_169.wav"
+  },
+  {
+    "id": "MED_170",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Throat irritation and dry cough continuously from past four days.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_170.wav"
+  },
+  {
+    "id": "MED_171",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Feeling uneasiness in the left side of chest since morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_171.wav"
+  },
+  {
+    "id": "MED_172",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Loose motions three times since yesterday with stomach cramps.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_172.wav"
+  },
+  {
+    "id": "MED_173",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Continuous cold and running nose with mild headache.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_173.wav"
+  },
+  {
+    "id": "MED_174",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Having breathlessness while climbing up two floors.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_174.wav"
+  },
+  {
+    "id": "MED_175",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Getting burning sensation while passing urine since Monday.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_175.wav"
+  },
+  {
+    "id": "MED_176",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Pain in both knee joints whenever sitting on the floor.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_176.wav"
+  },
+  {
+    "id": "MED_177",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Experiencing numbness and pins and needles sensation in my right foot.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_177.wav"
+  },
+  {
+    "id": "MED_178",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "High grade fever around 103 degrees with shivering and headache.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_178.wav"
+  },
+  {
+    "id": "MED_179",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Dryness of throat and pain while swallowing water.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_179.wav"
+  },
+  {
+    "id": "MED_180",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Feeling bloated in upper tummy after taking dinner.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_180.wav"
+  },
+  {
+    "id": "MED_181",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Small red rashes on back and shoulders with mild itching.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_181.wav"
+  },
+  {
+    "id": "MED_182",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Severe pain near lower back radiating down the left leg.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_182.wav"
+  },
+  {
+    "id": "MED_183",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "My father has blood pressure and sugar, and I have chest heaviness today.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_183.wav"
+  },
+  {
+    "id": "MED_184",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "No fever as such, only tiredness and mild cough.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_184.wav"
+  },
+  {
+    "id": "MED_185",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "The pain is on the right side of the stomach, lower part.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_185.wav"
+  },
+  {
+    "id": "MED_186",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "It reduces slightly after taking paracetamol 500 milligrams.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_186.wav"
+  },
+  {
+    "id": "MED_187",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Still having mild chest heaviness, around 4 out of 10.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_187.wav"
+  },
+  {
+    "id": "MED_188",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "I want to correct my previous answer, no shortness of breath now.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_188.wav"
+  },
+  {
+    "id": "MED_189",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Doctor, my left ear is paining from last two days.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_189.wav"
+  },
+  {
+    "id": "MED_190",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Feeling breathless when lying down on the bed at night.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_190.wav"
+  },
+  {
+    "id": "MED_191",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Having bitter taste in mouth with upper stomach burning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_191.wav"
+  },
+  {
+    "id": "MED_192",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Sweating profusely along with sudden chest tightness.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_192.wav"
+  },
+  {
+    "id": "MED_193",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Mild swelling over right wrist since falling yesterday.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_193.wav"
+  },
+  {
+    "id": "MED_194",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "No vomiting now, just feeling weak and dehydrated.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_194.wav"
+  },
+  {
+    "id": "MED_195",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Headache is mainly on the left forehead side since morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_195.wav"
+  },
+  {
+    "id": "MED_196",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Yes, the cough gets worse in cold air.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_196.wav"
+  },
+  {
+    "id": "MED_197",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "No, I have never had asthma or heart trouble earlier.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_197.wav"
+  },
+  {
+    "id": "MED_198",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Pain is sharp and constant for the past six hours.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_198.wav"
+  },
+  {
+    "id": "MED_199",
+    "category": "indian_english_colloquial",
+    "critical_pair_group": null,
+    "reference_text": "Wait, change right knee to left knee in my notes.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_199.wav"
+  },
+  {
+    "id": "MED_200",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "My left shoulder aches when I lift my coat.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_200.wav"
+  },
+  {
+    "id": "MED_201",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "I experience wheezing mostly at night.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_201.wav"
+  },
+  {
+    "id": "MED_202",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "Difficulty swallowing solid food since last week.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_202.wav"
+  },
+  {
+    "id": "MED_203",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "I feel a sharp pain under my left shoulder blade.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_203.wav"
+  },
+  {
+    "id": "MED_204",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "My skin turned slightly yellow around my eyes.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_204.wav"
+  },
+  {
+    "id": "MED_205",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "No rash on my palms or soles.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_205.wav"
+  },
+  {
+    "id": "MED_206",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "My resting heart rate jumped to 112 beats per minute.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_206.wav"
+  },
+  {
+    "id": "MED_207",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "I noticed dark tea-colored urine this morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_207.wav"
+  },
+  {
+    "id": "MED_208",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "My right calf feels warm, tight, and painful.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_208.wav"
+  },
+  {
+    "id": "MED_209",
+    "category": "extra_clinical_checks",
+    "critical_pair_group": null,
+    "reference_text": "I have ringing in both ears after a cold.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_209.wav"
+  }
+]

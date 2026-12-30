@@ -1,0 +1,282 @@
+[
+  {
+    "id": "MED_001_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I have chest pain when taking a deep breath.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_001_noisy15db.wav"
+  },
+  {
+    "id": "MED_002_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I feel chest pressure behind my sternum rather than sharp pain.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_002_noisy15db.wav"
+  },
+  {
+    "id": "MED_003_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I hear wheezing whenever I exhale.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_003_noisy15db.wav"
+  },
+  {
+    "id": "MED_004_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I have difficulty breathing when climbing stairs.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_004_noisy15db.wav"
+  },
+  {
+    "id": "MED_005_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I have a high fever of 102 degrees Fahrenheit.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_005_noisy15db.wav"
+  },
+  {
+    "id": "MED_006_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I have no fever and my temperature is normal.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_006_noisy15db.wav"
+  },
+  {
+    "id": "MED_007_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I am having a throbbing headache today.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_007_noisy15db.wav"
+  },
+  {
+    "id": "MED_008_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I do not have any headache or dizziness.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_008_noisy15db.wav"
+  },
+  {
+    "id": "MED_009_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The pain is strictly in my left knee.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_009_noisy15db.wav"
+  },
+  {
+    "id": "MED_010_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The pain is strictly in my right knee.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_010_noisy15db.wav"
+  },
+  {
+    "id": "MED_011_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The rash is present on my upper back.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_011_noisy15db.wav"
+  },
+  {
+    "id": "MED_012_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The rash is absent on my chest and arms.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_012_noisy15db.wav"
+  },
+  {
+    "id": "MED_013_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "My shortness of breath is happening right now.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_013_noisy15db.wav"
+  },
+  {
+    "id": "MED_014_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I had asthma symptoms years ago as a child, not currently.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_014_noisy15db.wav"
+  },
+  {
+    "id": "MED_015_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "It is my father who has chest discomfort, not me.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_015_noisy15db.wav"
+  },
+  {
+    "id": "MED_016_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I am experiencing the dizziness myself.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_016_noisy15db.wav"
+  },
+  {
+    "id": "MED_017_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The cough started two days ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_017_noisy15db.wav"
+  },
+  {
+    "id": "MED_018_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "The cough has lasted ten days now.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_018_noisy15db.wav"
+  },
+  {
+    "id": "MED_019_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "My throat discomfort is mild today.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_019_noisy15db.wav"
+  },
+  {
+    "id": "MED_020_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "My abdominal discomfort is severe right now.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_020_noisy15db.wav"
+  },
+  {
+    "id": "MED_021_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I took ibuprofen 400 milligrams this morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_021_noisy15db.wav"
+  },
+  {
+    "id": "MED_022_NOISY",
+    "category": "critical_confusion",
+    "critical_pair_group": "section_16_contrast",
+    "reference_text": "I took acetaminophen 500 milligrams six hours ago.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_022_noisy15db.wav"
+  },
+  {
+    "id": "MED_023_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have had a dry cough since yesterday morning.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_023_noisy15db.wav"
+  },
+  {
+    "id": "MED_024_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I feel nauseated after eating breakfast.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_024_noisy15db.wav"
+  },
+  {
+    "id": "MED_025_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have palpitations and a racing heart rate.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_025_noisy15db.wav"
+  },
+  {
+    "id": "MED_026_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My throat feels sore and scratchy when swallowing.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_026_noisy15db.wav"
+  },
+  {
+    "id": "MED_027_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have a runny nose and mild sinus pressure.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_027_noisy15db.wav"
+  },
+  {
+    "id": "MED_028_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My ankle is visibly swollen since last night.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_028_noisy15db.wav"
+  },
+  {
+    "id": "MED_029_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I noticed itching and small red bumps on my forearm.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_029_noisy15db.wav"
+  },
+  {
+    "id": "MED_030_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I feel tingling and numbness in my left fingers.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_030_noisy15db.wav"
+  },
+  {
+    "id": "MED_031_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My lower back feels stiff when getting out of bed.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_031_noisy15db.wav"
+  },
+  {
+    "id": "MED_032_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have been unusually fatigued for the past five days.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_032_noisy15db.wav"
+  },
+  {
+    "id": "MED_033_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My chest feels tight during light walking.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_033_noisy15db.wav"
+  },
+  {
+    "id": "MED_034_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I threw up twice earlier today and feel dehydrated.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_034_noisy15db.wav"
+  },
+  {
+    "id": "MED_035_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I have watery diarrhea since Monday evening.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_035_noisy15db.wav"
+  },
+  {
+    "id": "MED_036_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "I feel lightheaded whenever I stand up quickly.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_036_noisy15db.wav"
+  },
+  {
+    "id": "MED_037_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "There is a burning sensation in my upper abdomen.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_037_noisy15db.wav"
+  },
+  {
+    "id": "MED_038_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My right ear feels blocked and painful.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_038_noisy15db.wav"
+  },
+  {
+    "id": "MED_039_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "Both knees ache when walking downstairs.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_039_noisy15db.wav"
+  },
+  {
+    "id": "MED_040_NOISY",
+    "category": "symptom_description",
+    "critical_pair_group": null,
+    "reference_text": "My vision feels slightly blurry during a migraine.",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/synthetic_medical/MED_040_noisy15db.wav"
+  }
+]

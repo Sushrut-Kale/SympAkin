@@ -30,6 +30,10 @@ class Settings:
     nlp_worker_url: str | None = None
     nlp_worker_token: str | None = None
     nlp_auto_spawn_worker: bool = False
+    voice_worker_url: str | None = None
+    voice_worker_token: str | None = None
+    voice_auto_spawn_worker: bool = False
+    max_voice_body_bytes: int = 15 * 1024 * 1024
 
 
 def load_settings(config_path: Path | None = None) -> Settings:
@@ -65,4 +69,8 @@ def load_settings(config_path: Path | None = None) -> Settings:
         nlp_worker_url=os.environ.get("SYMPAKIN_NLP_WORKER_URL") or None,
         nlp_worker_token=os.environ.get("SYMPAKIN_NLP_WORKER_TOKEN") or None,
         nlp_auto_spawn_worker=os.environ.get("SYMPAKIN_NLP_AUTO_SPAWN", "0") == "1",
+        voice_worker_url=os.environ.get("SYMPAKIN_VOICE_WORKER_URL") or None,
+        voice_worker_token=os.environ.get("SYMPAKIN_VOICE_WORKER_TOKEN") or None,
+        voice_auto_spawn_worker=os.environ.get("SYMPAKIN_VOICE_AUTO_SPAWN", "0") == "1",
+        max_voice_body_bytes=int(os.environ.get("SYMPAKIN_MAX_VOICE_BODY_BYTES", 15 * 1024 * 1024)),
     )

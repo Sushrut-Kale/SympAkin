@@ -416,3 +416,95 @@ export type ProposalActionItem =
       value?: string | number | null;
       reason?: string;
     };
+
+export const VoiceStatusResponseSchema = z
+  .object({
+    available: z.boolean(),
+    status: z.string(),
+    offline_only: z.boolean().default(true),
+    asr_ready: z.boolean().default(false),
+    tts_ready: z.boolean().default(false),
+    vad_ready: z.boolean().default(false),
+    text_fallback_ready: z.boolean().default(true),
+    asr_model: z.string().nullable().optional(),
+    asr_device: z.string().nullable().optional(),
+  })
+  .passthrough();
+export type VoiceStatusResponse = z.infer<typeof VoiceStatusResponseSchema>;
+
+export const VoiceCapabilitiesResponseSchema = z
+  .object({
+    candidate_id: z.string().default("SYMPAKIN_OFFLINE_VOICE_V7_0_A_DEV"),
+    offline_only: z.boolean().default(true),
+    available: z.boolean().default(false),
+    asr_models: z.array(z.string()).default([]),
+    tts_engines: z.array(z.string()).default([]),
+    tts_voices: z.array(z.string()).default([]),
+    speech_rate_range: z.array(z.number()).default([0.75, 1.35]),
+    max_audio_bytes: z.number().default(10 * 1024 * 1024),
+    max_audio_seconds: z.number().default(60),
+  })
+  .passthrough();
+export type VoiceCapabilitiesResponse = z.infer<typeof VoiceCapabilitiesResponseSchema>;
+
+export const VoiceTranscribeResponseSchema = z
+  .object({
+    request_id: z.string(),
+    has_speech: z.boolean(),
+    transcript: z.string(),
+    raw_transcript: z.string(),
+    segments: z.array(z.record(z.string(), z.any())).default([]),
+    language: z.string().default("en"),
+    confidence_signal: z.number(),
+    low_confidence: z.boolean(),
+    confidence_note: z.string(),
+    model_id: z.string(),
+    device: z.string(),
+    latency_ms: z.number(),
+    audio_duration_sec: z.number(),
+    real_time_factor: z.number(),
+    vad: z
+      .object({
+        engine: z.string(),
+        has_speech: z.boolean(),
+        speech_ratio: z.number(),
+        speech_duration_sec: z.number(),
+      })
+      .passthrough(),
+    preprocessing_warnings: z.array(z.string()).default([]),
+    review_required: z.boolean().default(true),
+    evidence_mutated: z.boolean().default(false),
+    safety_preview: SafetyScreenSchema.nullable().optional(),
+  })
+  .passthrough();
+export type VoiceTranscribeResponse = z.infer<typeof VoiceTranscribeResponseSchema>;
+
+export const VoiceSynthesizeResponseSchema = z
+  .object({
+    request_id: z.string(),
+    utterance_id: z.string(),
+    audio_base64: z.string(),
+    content_type: z.string(),
+    sample_rate: z.number(),
+    duration_seconds: z.number(),
+    latency_ms: z.number(),
+    time_to_first_audio_ms: z.number(),
+    engine: z.string(),
+    voice_id: z.string(),
+    speech_rate: z.number(),
+    original_text: z.string(),
+    normalized_text: z.string(),
+    sentence_timings: z
+      .array(
+        z.object({
+          index: z.number(),
+          text: z.string(),
+          start_sec: z.number(),
+          end_sec: z.number(),
+        }),
+      )
+      .default([]),
+    envelope_50ms: z.array(z.number()).default([]),
+  })
+  .passthrough();
+export type VoiceSynthesizeResponse = z.infer<typeof VoiceSynthesizeResponseSchema>;

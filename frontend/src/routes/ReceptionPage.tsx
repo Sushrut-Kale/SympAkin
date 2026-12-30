@@ -18,6 +18,7 @@ import { ReceptionPreviewCanvas } from "@/three/scenes/ReceptionPreviewCanvas";
 import { sympakinApi } from "@/services/api/client";
 import { useConsultationController } from "@/hooks/useConsultationController";
 import { useSessionStore } from "@/stores/sessionStore";
+import { useVoiceStore } from "@/stores/voiceStore";
 
 export const ReceptionPage: React.FC = () => {
   const { startConsultation, sessionId, requestPending, lastError } = useConsultationController();
@@ -37,6 +38,7 @@ export const ReceptionPage: React.FC = () => {
 
   const handleStart = async (e: React.FormEvent) => {
     e.preventDefault();
+    useVoiceStore.getState().setPreferences({ hasUserGestureConsent: true });
     const parsedAge = age.trim() ? Number(age) : null;
     await startConsultation({
       age: parsedAge !== null && Number.isFinite(parsedAge) ? parsedAge : null,

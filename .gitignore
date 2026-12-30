@@ -10,6 +10,7 @@ __pycache__/
 *.py[cod]
 .venv/
 .venv_nlp/
+.venv_voice/
 .pytest_cache/
 .coverage
 htmlcov/
@@ -43,6 +44,13 @@ frontend/playwright-report/
 
 # Large CC0 raw ZIP archives in staging (exceed GitHub 100MB limit; runtime GLBs stay tracked)
 artifacts/assets_staging/mpfb_cc0/*.zip
+
+# V7.0-A local speech models, virtual env, and binary audio/video evaluation payloads (exceed GitHub file limits)
+artifacts/voice_v7_0_a/models/
+artifacts/voice_v7_0_a/**/*.wav
+artifacts/voice_v7_0_a/**/*.flac
+artifacts/voice_v7_0_a/**/*.mp4
+artifacts/voice_v7_0_a/**/*.webm
 
 # SQLite WAL/SHM transient files
 *.sqlite3-shm

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Activity, MicOff, Pause, Play, RefreshCw, Send, Square, UserCheck, X } from "lucide-react";
+import { Activity, Pause, Play, RefreshCw, Send, Square, UserCheck, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { SafetyAlertBanner } from "@/components/SafetyAlertBanner";
 import { ConsultationCanvas } from "@/three/scenes/ConsultationCanvas";
@@ -14,6 +14,8 @@ import { ClarificationPanel } from "@/features/evidence/ClarificationPanel";
 import { AdaptiveQuestionCard } from "@/features/consultation/AdaptiveQuestionCard";
 import { ConfirmedObservationsPanel } from "@/features/evidence/ConfirmedObservationsPanel";
 import { ConsultationTimeline } from "@/features/consultation/ConsultationTimeline";
+import { VoiceControlsPanel } from "@/features/voice/VoiceControlsPanel";
+import { VoicePlaybackBar, VoicePlaybackHandle } from "@/features/voice/VoicePlaybackBar";
 import { useConsultationController } from "@/hooks/useConsultationController";
 import { useDoctorAnimationStore } from "@/stores/doctorAnimationStore";
 import { useSessionStore } from "@/stores/sessionStore";
@@ -62,12 +64,15 @@ export const ConsultationPage: React.FC = () => {
 
   const doctorAnimState = useDoctorAnimationStore((s) => s.animationState);
   const dispatchDoctor = useDoctorAnimationStore((s) => s.dispatchEvent);
-  const requestVoiceNote = useVoiceStore((s) => s.requestMicrophoneNote);
+  const autoSpeakResponses = useVoiceStore((s) => s.autoSpeakResponses);
+  const hasUserGestureConsent = useVoiceStore((s) => s.hasUserGestureConsent);
+  const muted = useVoiceStore((s) => s.muted);
 
   const [inputText, setInputText] = useState("");
   const [inputValidationMsg, setInputValidationMsg] = useState<string | null>(null);
-  const [voiceToast, setVoiceToast] = useState<string | null>(null);
   const notesRef = useRef<HTMLDivElement | null>(null);
+  const playbackRef = useRef<VoicePlaybackHandle | null>(null);
+  const lastSpokenKeyRef = useRef<string>("");
 
   useEffect(() => {
     dispatchDoctor({ type: "SCENE_READY" });
@@ -101,8 +106,25 @@ export const ConsultationPage: React.FC = () => {
     latestTurn?.dialogue_state === "SESSION_TERMINATED" ||
     latestTurn?.dialogue_state === "ESCALATION_REQUIRED";
 
+  const latestSpokenText =
+    latestTurn?.speech_friendly_text ||
+    latestTurn?.assistant_message ||
+    (pendingQuestion ? pendingQuestion.question_text : null);
+
+  useEffect(() => {
+    if (!latestTurn || !latestSpokenText) return;
+    const key = `${latestTurn.session_id}:${latestTurn.revision}:${latestSpokenText}`;
+    if (key === lastSpokenKeyRef.current) return;
+    lastSpokenKeyRef.current = key;
+    if (hasUserGestureConsent && autoSpeakResponses && !muted && !isPaused && !activeSafety.escalation_required) {
+      void playbackRef.current?.speakText(latestSpokenText);
+    }
+  }, [latestTurn, latestSpokenText, hasUserGestureConsent, autoSpeakResponses, muted, isPaused, activeSafety.escalation_required]);
+
   const handleSendInput = async (e?: React.FormEvent) => {
     e?.preventDefault();
+    playbackRef.current?.stopPlayback();
+    useVoiceStore.getState().setPreferences({ hasUserGestureConsent: true });
     const cleaned = inputText.trim();
     if (!cleaned) {
       setInputValidationMsg("Please enter a symptom description or response before sending.");
@@ -186,6 +208,15 @@ export const ConsultationPage: React.FC = () => {
               onSelectTablet={() => notesRef.current?.scrollIntoView({ behavior: "smooth" })}
             />
 
+            <VoicePlaybackBar
+              ref={playbackRef}
+              sessionId={sessionId}
+              sessionToken={sessionToken}
+              latestSpokenText={latestSpokenText}
+              isSafetyAlert={activeSafety.escalation_required}
+              isPaused={isPaused}
+            />
+
             {/* Bottom Consultation Input Area (Section 12 & 27) */}
             <form
               onSubmit={handleSendInput}
@@ -262,22 +293,19 @@ export const ConsultationPage: React.FC = () => {
               {inputValidationMsg && (
                 <p className="text-xs font-medium text-[#B42318]">{inputValidationMsg}</p>
               )}
-              {voiceToast && (
-                <p className="text-xs text-[#4D6879] bg-[#F5FAFE] rounded-lg px-2.5 py-1 border border-[#D9E7EF]">{voiceToast}</p>
-              )}
+
+              <VoiceControlsPanel
+                sessionId={sessionId}
+                sessionToken={sessionToken}
+                disabled={requestPending || isPaused}
+                onStopDoctorSpeech={() => playbackRef.current?.stopPlayback()}
+                onSubmitApprovedTranscript={async (approved) => {
+                  await sendMessage(approved);
+                }}
+              />
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      requestVoiceNote();
-                      setVoiceToast("Offline voice recognition and speech synthesis are scheduled for V7.0-A / V7.0-B. Microphone was not prompted.");
-                    }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#4D6879] hover:bg-[#F5FAFE]"
-                  >
-                    <MicOff className="h-3.5 w-3.5" /> Voice (V7.0)
-                  </button>
                   <button
                     type="button"
                     data-testid="toggle-inline-bodymap-btn"

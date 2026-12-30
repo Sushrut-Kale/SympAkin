@@ -10,6 +10,7 @@ export const SystemStatusPage: React.FC = () => {
   const verQ = useQuery({ queryKey: ["sys-ver"], queryFn: () => sympakinApi.systemVersion() });
   const reasonQ = useQuery({ queryKey: ["sys-reason"], queryFn: () => sympakinApi.reasoningStatus() });
   const nlpQ = useQuery({ queryKey: ["sys-nlp"], queryFn: () => sympakinApi.nlpStatus() });
+  const voiceQ = useQuery({ queryKey: ["sys-voice"], queryFn: () => sympakinApi.voiceStatus() });
 
   return (
     <AppShell>
@@ -52,6 +53,7 @@ export const SystemStatusPage: React.FC = () => {
               <div>Registered engines: <strong>{reasonQ.data?.registered_engines_count ?? "—"}</strong></div>
               <div>Offline only: <strong>{String(reasonQ.data?.offline_only ?? true)}</strong></div>
               <div>NLP license profile: <strong>{String(nlpQ.data?.license_profile ?? "—")}</strong></div>
+              <div>Voice worker: <strong>{voiceQ.data?.status ?? "Checking..."}</strong> (ASR: {voiceQ.data?.asr_model ?? "offline"})</div>
             </div>
           </div>
         </section>

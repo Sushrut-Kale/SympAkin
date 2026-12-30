@@ -61,8 +61,9 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         request.state.correlation_id = corr_id
 
         # Check Content-Length header AND true bounded streaming size (reject oversized stream without unbounded RAM buffering)
+        body_limit = settings.max_voice_body_bytes if request.url.path == "/api/v1/voice/transcribe" else settings.max_body_bytes
         cl = request.headers.get("content-length")
-        if cl and cl.isdigit() and int(cl) > settings.max_body_bytes:
+        if cl and cl.isdigit() and int(cl) > body_limit:
             return JSONResponse(
                 status_code=413,
                 content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Request body exceeds max_body_bytes limit."},
@@ -72,7 +73,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             total_bytes = 0
             async for chunk in request.stream():
                 total_bytes += len(chunk)
-                if total_bytes > settings.max_body_bytes:
+                if total_bytes > body_limit:
                     return JSONResponse(
                         status_code=413,
                         content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Request body exceeds max_body_bytes limit."},

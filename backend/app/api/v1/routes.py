@@ -6,6 +6,13 @@ from fastapi import APIRouter, Depends, Header, Request
 
 from backend.app.core.exceptions import SessionOwnershipError
 from backend.app.schemas.anatomy import AnatomyObserveRequest, AnatomyObserveResponse, AnatomyRegionsResponse
+from backend.app.schemas.voice import (
+    VoiceCancelRequest,
+    VoiceSynthesizeRequest,
+    VoiceSynthesizeResponse,
+    VoiceTranscribeJsonRequest,
+    VoiceTranscribeResponse,
+)
 from backend.app.schemas.assessment import (
     ClarifyObservationRequest,
     ConfirmEvidenceBatchRequest,
@@ -513,3 +520,94 @@ def anatomy_observe(
         session_token=token,
         req_data=req.model_dump(),
     )
+
+
+# --- V7.0-A Offline Speech & Voice Interaction Endpoints ---
+
+
+@router.get("/api/v1/voice/status")
+def voice_status(svc: AssessmentService = Depends(get_service)):
+    return svc.get_voice_status()
+
+
+@router.get("/api/v1/voice/capabilities")
+def voice_capabilities(svc: AssessmentService = Depends(get_service)):
+    return svc.get_voice_capabilities()
+
+
+@router.post("/api/v1/voice/transcribe", response_model=VoiceTranscribeResponse)
+async def voice_transcribe(
+    request: Request,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    import base64
+    from backend.app.core.exceptions import ValidationInputError
+
+    ct = (request.headers.get("content-type") or "").lower()
+    if ct.startswith("multipart/form-data"):
+        form = await request.form()
+        session_id = str(form.get("session_id") or "").strip()
+        language = str(form.get("language") or "en").strip()
+        request_id = str(form.get("request_id") or "").strip() or None
+        use_prompt = str(form.get("use_medical_prompt") or "true").lower() != "false"
+        up = form.get("audio_file")
+        if up is None or not hasattr(up, "read"):
+            raise ValidationInputError("audio_file upload part is required.")
+        raw_bytes = await up.read(10 * 1024 * 1024 + 1)
+        if len(raw_bytes) > 10 * 1024 * 1024:
+            from backend.app.core.exceptions import SympAkinError
+            raise SympAkinError(code="AUDIO_TOO_LARGE", message="Audio file exceeds 10 MB limit.", http_status=413)
+        audio_b64 = base64.b64encode(raw_bytes).decode("ascii")
+        up_ct = str(getattr(up, "content_type", None) or form.get("content_type") or "audio/wav")
+    else:
+        try:
+            body_json = await request.json()
+        except Exception as exc:
+            raise ValidationInputError("Invalid voice transcribe JSON request.") from exc
+        parsed = VoiceTranscribeJsonRequest.model_validate(body_json)
+        session_id = parsed.session_id
+        audio_b64 = parsed.audio_base64
+        up_ct = parsed.content_type
+        language = parsed.language
+        use_prompt = parsed.use_medical_prompt
+        request_id = parsed.request_id
+
+    if not session_id:
+        raise ValidationInputError("session_id is required.")
+
+    return svc.transcribe_session_audio(
+        session_id=session_id,
+        session_token=token,
+        audio_base64=audio_b64,
+        content_type=up_ct,
+        language=language,
+        use_medical_prompt=use_prompt,
+        request_id=request_id,
+    )
+
+
+@router.post("/api/v1/voice/synthesize", response_model=VoiceSynthesizeResponse)
+def voice_synthesize(
+    req: VoiceSynthesizeRequest,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.synthesize_session_speech(
+        session_id=req.session_id,
+        session_token=token,
+        text=req.text,
+        engine=req.engine,
+        voice_id=req.voice_id,
+        speed=req.speed,
+        request_id=req.request_id,
+    )
+
+
+@router.post("/api/v1/voice/cancel")
+def voice_cancel(
+    req: VoiceCancelRequest,
+    token: str = Depends(require_session_token),
+    svc: AssessmentService = Depends(get_service),
+):
+    return svc.cancel_session_voice(session_id=req.session_id, session_token=token, request_id=req.request_id)

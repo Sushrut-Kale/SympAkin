@@ -102,7 +102,7 @@ export const DOCTOR_STATE_CLIP_MAP: Record<DoctorAnimationState, StateToClipMapp
   CLARIFYING: { primaryClip: "CLARIFYING", fadeSeconds: 0.3, loopOnce: false, activityLabel: "Requesting symptom clarification", gazeTarget: "PATIENT" },
   AWAITING_CONFIRMATION: { primaryClip: "WAITING_FOR_CONFIRMATION", fadeSeconds: 0.35, loopOnce: false, activityLabel: "Waiting for your evidence confirmation", gazeTarget: "TABLET" },
   EXPLAINING: { primaryClip: "EXPLAINING", fadeSeconds: 0.35, loopOnce: false, activityLabel: "Reviewing research assessment summary", gazeTarget: "PATIENT" },
-  SPEAKING: { primaryClip: "EXPLAINING", fadeSeconds: 0.25, loopOnce: false, activityLabel: "Speaking response (visual placeholder until V7.0)", gazeTarget: "PATIENT" },
+  SPEAKING: { primaryClip: "EXPLAINING", fadeSeconds: 0.25, loopOnce: false, activityLabel: "Speaking response (local offline TTS)", gazeTarget: "PATIENT" },
   SAFETY_ALERT: { primaryClip: "CONCERNED", fadeSeconds: 0.15, loopOnce: false, activityLabel: "Urgent safety guidance active", gazeTarget: "PATIENT" },
   PAUSED: { primaryClip: "IDLE_SEATED", fadeSeconds: 0.4, loopOnce: false, activityLabel: "Consultation paused", gazeTarget: "NEUTRAL" },
   COMPLETED: { primaryClip: "SESSION_COMPLETE", secondaryOneShot: "FAREWELL", fadeSeconds: 0.4, loopOnce: true, activityLabel: "Consultation concluded", gazeTarget: "PATIENT" },

@@ -70,6 +70,10 @@ export class AdaptiveQualityGovernor {
   private readonly cooldownMs = 5000;
   private frameTimes: number[] = [];
 
+  reset(): void {
+    this.frameTimes = [];
+  }
+
   recordFrameDelta(deltaMs: number): void {
     if (!Number.isFinite(deltaMs) || deltaMs <= 0 || deltaMs > 2000) return;
     this.frameTimes.push(deltaMs);

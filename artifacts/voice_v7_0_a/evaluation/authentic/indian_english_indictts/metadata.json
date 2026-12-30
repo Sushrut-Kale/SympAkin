@@ -1,0 +1,252 @@
+[
+  {
+    "id": "SPRINGLab_IndicTTS-English_000",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_000.wav",
+    "reference_text": "the house of the strong wind.",
+    "sha256": "3fc5f2e245ecdff91c4780cd7d618fb9da97197b3aa1a0b64aa59bfa18852cc9",
+    "bytes": 252892
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_001",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_001.wav",
+    "reference_text": "scattered bits of soot hanging loosely all.",
+    "sha256": "ea1d7cac548de37b5775fb81cb144664ac8ca6b31a03ffae4cbb9cf5b1babd6b",
+    "bytes": 400860
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_002",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_002.wav",
+    "reference_text": "that could not be shut properly.",
+    "sha256": "919483b202f6854972d28da3219ae8508b9877176d7f045a42c87e8ef7221dab",
+    "bytes": 216996
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_003",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_003.wav",
+    "reference_text": "a few dry leaves from the nearby.",
+    "sha256": "396d601f45577ffd7755119db8bb9e897c593ed166451bb7c960dcad6064e9c0",
+    "bytes": 324774
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_004",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_004.wav",
+    "reference_text": "tree intruding into the room through the broken ventilator.",
+    "sha256": "6faa833e219ed592abee6905fdd5de8052e4a91534f8073fddb627364a3843a5",
+    "bytes": 481696
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_005",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_005.wav",
+    "reference_text": "panes the powerful bulb gradually losing its brightness.",
+    "sha256": "b4609466432f80ccbc1d94bf661c46dc0e1a6337c36ab20e711215fb05696c6e",
+    "bytes": 474616
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_006",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_006.wav",
+    "reference_text": "to become like a piece of ember and give.",
+    "sha256": "f07201275ea4f1fe278a27a6cf1db43aaec617aaf7d8e593d4928283511277ee",
+    "bytes": 362788
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_007",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_007.wav",
+    "reference_text": "credence to the impending danger inside the room.",
+    "sha256": "66930581e84713be846b65fd0f2daf4231992ba08673cd6c87138d636ab9edcb",
+    "bytes": 386356
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_008",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_008.wav",
+    "reference_text": "all these happenings terrified me.",
+    "sha256": "5fb4748a3d41bef333d111026971747ed00f12abe645bd34efb246fab717cd33",
+    "bytes": 271138
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_009",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_009.wav",
+    "reference_text": "making a clear impact on both my.",
+    "sha256": "dbbd142a6c43b1df520a235f35a0bd1b273410963c39be36d8595c6719877828",
+    "bytes": 341636
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_010",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_010.wav",
+    "reference_text": "mental and physical faculties.",
+    "sha256": "ba6ef3bb85baa6c9e6d3c10fb33173f19c2d5166ef01164f9f497bac1eaf971b",
+    "bytes": 297972
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_011",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_011.wav",
+    "reference_text": "yet i did not look around me.",
+    "sha256": "ae5b32e89ce4273576f1002e2a124ba57a8f8d8ee178d8fd9c48ee0f43f85c84",
+    "bytes": 322842
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_012",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_012.wav",
+    "reference_text": "for help and scream like a terrified child.",
+    "sha256": "597c0f1f0a0aea0df73282644dcbea4ab0bae9ccedd216255278610c16b2ce10",
+    "bytes": 339570
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_013",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_013.wav",
+    "reference_text": "for the last hopes of survival.",
+    "sha256": "fe57b8320ce306d463edf07dd5c3643b2906ef50bf5f4da39c3fa07295c2b21c",
+    "bytes": 265830
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_014",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_014.wav",
+    "reference_text": "because besides me there was no one else.",
+    "sha256": "67dc89e6f797b7584d5950bdf279709ae17daf71c896e4fbe1f2c4f3219ace49",
+    "bytes": 376364
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_015",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_015.wav",
+    "reference_text": "in the lonely guest house at that hour of the night.",
+    "sha256": "95ed6c1d1fd40f47e6877e2aba813b4a415f18f2e7a6db6962b72740a614fa2d",
+    "bytes": 440862
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_016",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_016.wav",
+    "reference_text": "there was no chance that bhabaprasad who stayed.",
+    "sha256": "828a7dffa982d204c17549e274c69ecc63e229bd92a71e97588ce1e9d2e70afa",
+    "bytes": 508844
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_017",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_017.wav",
+    "reference_text": "in the small house at the other end of the compound.",
+    "sha256": "10f9b0065c92c5f5f4ed9f85fb0beb06dd0151b39c1ba3f6db82c0e064f75d9c",
+    "bytes": 458924
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_018",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_018.wav",
+    "reference_text": "could hear me in the rainstorm.",
+    "sha256": "90c35ca77c37a879f76004ac2594adb57570f8611aa1d25a5f2cb4c5d495e785",
+    "bytes": 284204
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_019",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_019.wav",
+    "reference_text": "maybe he was not at home.",
+    "sha256": "e351dbecb6e11f9479b62a7e84a9043d66f5782c3facbd670f5c482f932b697d",
+    "bytes": 276524
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_020",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_020.wav",
+    "reference_text": "could be that he would have some.",
+    "sha256": "d5bf461df3640d0aff89b88e1fec769d3bfb37603caff68a9de495bed906b37f",
+    "bytes": 332204
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_021",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_021.wav",
+    "reference_text": "cheap booze at the paan shop at the crossing.",
+    "sha256": "854b2d54e45b934d61597669b4c250448a38a08344d2a152c7fd7755d1e12f3e",
+    "bytes": 416684
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_022",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_022.wav",
+    "reference_text": "about a furlong or so away and spend the night there.",
+    "sha256": "ff26e2954d087743996d3918f2930c1049cf2498a155a080d8b0a4ae3fb7ceec",
+    "bytes": 549162
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_023",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_023.wav",
+    "reference_text": "i knew during our first meeting itself.",
+    "sha256": "4401409abd4e798d0a8cc89857b595b816664898414c8f730bdb1f96fe271595",
+    "bytes": 392684
+  },
+  {
+    "id": "SPRINGLab_IndicTTS-English_024",
+    "dataset": "SPRINGLab/IndicTTS-English",
+    "config": "default",
+    "split": "train",
+    "audio_path": "artifacts/voice_v7_0_a/evaluation/authentic/indian_english_indictts/sample_024.wav",
+    "reference_text": "from the way he walked.",
+    "sha256": "c3bd8384e13255fe38d9c6ac0c97018ff5c30d6a83c1512d116620e6bdb369b6",
+    "bytes": 210284
+  }
+]

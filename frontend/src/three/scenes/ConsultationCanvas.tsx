@@ -31,10 +31,11 @@ const TelemetryProbe: React.FC<TelemetryProbeProps> = ({ onTelemetry }) => {
   const lastEmitRef = useRef(0);
 
   useEffect(() => {
+    governor.reset();
     if (typeof window !== "undefined") {
       (window as unknown as Record<string, unknown>).__SYMPAKIN_PERF__ = null;
     }
-  }, []);
+  }, [governor, resolvedTier]);
 
   useFrame((_, delta) => {
     governor.recordFrameDelta(delta * 1000);
@@ -180,15 +181,15 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
         }`}
       >
         {/* Top Viewport HUD: Compact Status + Desktop Camera Controls */}
-        <div className="pointer-events-none absolute inset-x-3 top-2.5 z-10 flex items-center justify-between gap-2">
+        <div className="pointer-events-none absolute inset-x-3 top-2.5 z-10 flex items-start justify-between gap-2">
           <div
             data-testid="doctor-activity-badge"
             data-doctor-state={doctorState}
             data-asset-status={activeTier === "2D_FALLBACK" ? "FALLBACK_2D" : doctorMounted ? "READY" : "LOADING"}
-            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#DCE8F0] bg-white/95 px-3 py-1.5 text-xs font-medium text-[#183247] shadow-xs"
+            className="pointer-events-auto inline-flex max-w-[280px] xl:max-w-[330px] items-center gap-1.5 rounded-full border border-[#DCE8F0] bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#183247] shadow-xs whitespace-nowrap"
           >
             <span
-              className={`h-2 w-2 rounded-full ${
+              className={`h-2 w-2 shrink-0 rounded-full ${
                 isSafetyAlert
                   ? "bg-[#B42318]"
                   : doctorState === "PROCESSING" || doctorState === "NOTE_TAKING"
@@ -197,9 +198,9 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
               }`}
               aria-hidden="true"
             />
-            <span className="font-semibold">AI Research Doctor:</span>
-            <span>{activityLabel}</span>
-            <span className="hidden sm:inline text-[#516575]">({doctorState})</span>
+            <span className="shrink-0 font-semibold">AI Doctor:</span>
+            <span className="truncate">{activityLabel}</span>
+            <span className="hidden xl:inline shrink-0 text-[#516575]">({doctorState})</span>
           </div>
 
           <div className="pointer-events-auto hidden md:block">{cameraButtons}</div>

@@ -1,7 +1,8 @@
 import React from "react";
-import { Monitor, Sliders } from "lucide-react";
+import { Monitor, Sliders, Volume2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { GraphicsQualityMode, usePreferencesStore } from "@/stores/preferencesStore";
+import { useVoiceStore } from "@/stores/voiceStore";
 
 const QUALITY_OPTIONS: Array<{ mode: GraphicsQualityMode; label: string; desc: string }> = [
   { mode: "AUTO", label: "Auto (Adaptive)", desc: "Targets smooth desktop frame rate with hysteresis fallback." },
@@ -23,6 +24,7 @@ export const SettingsPage: React.FC = () => {
     setTextScale,
     setHighContrast,
   } = usePreferencesStore();
+  const { selectedVoice, speechRate, autoSpeakResponses, setPreferences } = useVoiceStore();
 
   return (
     <AppShell>
@@ -117,6 +119,54 @@ export const SettingsPage: React.FC = () => {
                 <p className="text-xs text-[#4D6879]">Increases border crispness across cards and interactive controls.</p>
               </div>
             </label>
+          </div>
+
+          <div className="pt-2 border-t border-[#D9E7EF] space-y-2">
+            <h2 className="text-sm font-bold text-[#173C55] flex items-center gap-2">
+              <Volume2 className="h-4 w-4 text-[#2384B8]" />
+              <span>Offline Doctor Voice &amp; Speech Preferences</span>
+            </h2>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3 text-xs">
+              <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 space-y-1.5">
+                <div className="font-semibold text-[#173C55]">Doctor Voice Profile</div>
+                <select
+                  data-testid="settings-voice-select"
+                  value={selectedVoice}
+                  onChange={(e) => setPreferences({ selectedVoice: e.target.value })}
+                  className="w-full rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-xs text-[#173C55]"
+                >
+                  <option value="en_US-ryan-medium">Ryan (Piper MIT · Real-Time Clinical)</option>
+                  <option value="am_michael">Dr. Michael (Kokoro US Male · High Fidelity)</option>
+                  <option value="bm_george">Dr. George (Kokoro UK Male · High Fidelity)</option>
+                  <option value="af_heart">Dr. Heart (Kokoro US Female · Warm Clinical)</option>
+                  <option value="bf_emma">Dr. Emma (Kokoro UK Female · Clear Clinical)</option>
+                </select>
+              </div>
+              <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 space-y-1.5">
+                <div className="font-semibold text-[#173C55]">Speech Rate ({speechRate.toFixed(2)}x)</div>
+                <input
+                  type="range"
+                  min="0.75"
+                  max="1.35"
+                  step="0.05"
+                  value={speechRate}
+                  onChange={(e) => setPreferences({ speechRate: Number(e.target.value) })}
+                  className="w-full accent-[#2384B8]"
+                />
+              </div>
+              <label className="flex items-start gap-2.5 rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoSpeakResponses}
+                  onChange={(e) => setPreferences({ autoSpeakResponses: e.target.checked })}
+                  className="mt-1 h-4 w-4 accent-[#2384B8]"
+                />
+                <div>
+                  <div className="font-semibold text-[#173C55]">Speak Backend Questions</div>
+                  <p className="text-[11px] text-[#4D6879]">Plays synthesized audio for approved backend doctor turns after consent.</p>
+                </div>
+              </label>
+            </div>
           </div>
         </section>
       </div>
