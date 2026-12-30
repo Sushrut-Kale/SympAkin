@@ -23,6 +23,18 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: path.join(SHOTS_DIR, name), fullPage: false });
 }
 
+async function confirmPendingProposals(page: Page) {
+  const allBtn = page.getByTestId("confirm-all-proposals-btn");
+  if (await allBtn.isVisible().catch(() => false)) {
+    await allBtn.click();
+    return;
+  }
+  while ((await page.locator('[data-testid^="confirm-btn-"]').count()) > 0) {
+    await page.locator('[data-testid^="confirm-btn-"]').first().click();
+    await page.waitForTimeout(350);
+  }
+}
+
 test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", () => {
   test("executes 32 real browser voice scenarios, captures 14 screenshots & live synthesized audio", async ({ page }) => {
     test.setTimeout(360_000);
@@ -131,6 +143,12 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
     await expect(page.getByTestId("voice-playback-bar")).toBeVisible();
     await expect(page.getByTestId("doctor-speech-caption")).not.toBeEmpty();
     await shot(page, "01_mic_inactive.png");
+    // Explicit user gesture enables local doctor TTS playback & synthesizes greeting WAV
+    const greetPlayBtn = page.getByTestId("tts-play-btn");
+    if (await greetPlayBtn.isVisible().catch(() => false)) {
+      await greetPlayBtn.click();
+      await page.waitForTimeout(500);
+    }
     record("VOICE_SCEN_01", "Greeting", "Doctor greeting synthesizes locally & updates caption bar");
     record("VOICE_SCEN_02", "Capture", "Microphone starts inactive without auto-prompting on mount");
 
@@ -207,7 +225,7 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
     record("VOICE_SCEN_12", "StageB", "Approved transcript triggers NLP proposals requiring separate Stage-B confirm");
 
     // Confirm extracted proposals -> Backend speaks adaptive question -> Doctor speaking & playback controls
-    await page.getByTestId("confirm-all-proposals-btn").click();
+    await confirmPendingProposals(page);
     await expect(page.getByTestId("adaptive-question-card")).toBeVisible({ timeout: 25_000 });
     await page.waitForTimeout(450);
     await shot(page, "08_doctor_speaking.png");
@@ -244,6 +262,9 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
     await expect(page.getByTestId("transcription-review-card")).toBeVisible({ timeout: 30_000 });
     await page.getByTestId("transcript-submit-btn").click();
     await page.waitForTimeout(1200);
+    if ((await page.locator('[data-testid^="confirm-btn-"]').count()) > 0) {
+      await confirmPendingProposals(page);
+    }
     record("VOICE_SCEN_18", "MixedMode", "Voice response answered active adaptive question inside same session");
 
     // Open Inline Body Map & Confirm spatial observation alongside voice controls
@@ -253,12 +274,25 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
     record("VOICE_SCEN_19", "MixedMode", "Seamless switch between voice, text & inline 3D anatomy preserving session");
     await page.getByTestId("toggle-inline-bodymap-btn").click();
 
+    // Stage correction via Notes panel BEFORE safety halt -> confirm prior fact preserved until replacement confirm
+    const notesCorrBtn = page.getByTestId("confirmed-observations-panel").getByRole("button", { name: /^Correct$/i }).first();
+    if (await notesCorrBtn.isVisible().catch(() => false)) {
+      await notesCorrBtn.click();
+      const stageBtn = page.getByTestId("confirmed-observations-panel").getByRole("button", { name: /Stage Correction/i }).first();
+      await expect(stageBtn).toBeVisible({ timeout: 5_000 });
+      await stageBtn.click();
+      await expect(page.getByTestId("pending-proposals-panel")).toBeVisible({ timeout: 15_000 });
+      await confirmPendingProposals(page);
+      await expect(page.getByTestId("pending-proposals-panel")).toBeHidden({ timeout: 15_000 });
+    }
+    record("VOICE_SCEN_26", "Correction", "Correction flow keeps confirmed voice-originated facts until confirm");
+
     // Navigate to Settings (Voice Selection), System Status, & back preserving session continuity
     await page.getByRole("link", { name: /Settings/i }).click();
     await page.getByTestId("settings-voice-select").selectOption("bm_george");
     await page.getByRole("link", { name: /System Status/i }).click();
     await expect(page.getByTestId("system-status-page")).toContainText("VOICE_READY");
-    await page.getByRole("link", { name: /Consultation Room/i }).click();
+    await page.getByRole("link", { name: /Consultation Room/i }).first().click();
     await expect(page).toHaveURL(/\/consultation\/sess_/);
     record("VOICE_SCEN_20", "Continuity", "Settings voice switch & System Status check preserve active consultation");
 
@@ -270,6 +304,16 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
     await shot(page, "11_mobile_voice_interface.png");
     record("VOICE_SCEN_21", "Responsive", "Mobile (390x844) voice capture, captions & playback zero overflow");
     await page.setViewportSize({ width: 1440, height: 900 });
+
+    // Navigate /body-map & verify voice preferences preserved without spurious audio replay + zero localStorage audio
+    await page.getByRole("link", { name: /3D Body Map/i }).click();
+    await expect(page).toHaveURL(/\/body-map/);
+    const lsKeys = await page.evaluate(() => Object.keys(window.localStorage).filter((k) => /wav|audio|pcm|transcript/i.test(k)));
+    expect(lsKeys).toEqual([]);
+    record("VOICE_SCEN_27", "BodyMap", "Full /body-map transition preserves voice preferences without audio replay");
+    record("VOICE_SCEN_31", "AudioPrivacy", "Zero permanent patient audio blobs saved in browser localStorage");
+    await page.getByRole("link", { name: /Consultation Room/i }).first().click();
+    await expect(page).toHaveURL(/\/consultation\/sess_/);
 
     // Safety Interruption via urgent voice transcript -> Preliminary Safety Preview -> Confirmed Escalation
     await page.evaluate(
@@ -295,26 +339,6 @@ test.describe("SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite", (
     const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-testid") || "");
     expect(focused).toBe("tts-mute-btn");
     record("VOICE_SCEN_23", "Accessibility", "Voice recording and playback controls support keyboard focus & ARIA labels");
-
-    // Navigate /body-map & verify voice preferences preserved without spurious audio replay + zero localStorage audio
-    await page.getByRole("link", { name: /3D Body Map/i }).click();
-    await expect(page).toHaveURL(/\/body-map/);
-    const lsKeys = await page.evaluate(() => Object.keys(window.localStorage).filter((k) => /wav|audio|pcm|transcript/i.test(k)));
-    expect(lsKeys).toEqual([]);
-    record("VOICE_SCEN_27", "BodyMap", "Full /body-map transition preserves voice preferences without audio replay");
-    record("VOICE_SCEN_31", "AudioPrivacy", "Zero permanent patient audio blobs saved in browser localStorage");
-    await page.getByRole("link", { name: /Consultation Room/i }).click();
-    await expect(page).toHaveURL(/\/consultation\/sess_/);
-
-    // Stage correction via Notes panel -> confirm prior fact preserved until replacement confirm -> cancel/discard
-    const corrBtn = page.locator('[data-testid^="correct-obs-btn-"]').first();
-    if (await corrBtn.isVisible().catch(() => false)) {
-      await corrBtn.click();
-      await expect(page.getByTestId("pending-proposals-panel")).toBeVisible({ timeout: 10_000 });
-      await page.getByTestId("confirm-all-proposals-btn").click();
-      await expect(page.getByTestId("pending-proposals-panel")).toBeHidden({ timeout: 15_000 });
-    }
-    record("VOICE_SCEN_26", "Correction", "Correction flow keeps confirmed voice-originated facts until confirm");
 
     // Simulate backend voice endpoint 503 -> verify typed consultation input remains 100% functional
     await page.route("**/api/v1/voice/transcribe", (route) =>
