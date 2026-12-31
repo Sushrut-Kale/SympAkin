@@ -8,7 +8,8 @@ from typing import Any
 
 import pandas as pd
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 
 
 @lru_cache(maxsize=1)

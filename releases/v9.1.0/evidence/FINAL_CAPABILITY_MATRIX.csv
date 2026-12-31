@@ -1,0 +1,12 @@
+capability,implementation_status,engineering_status,clinical_status,notes
+Bayesian_EIG_Reasoning_DDXPlus,Implemented,Engineering_Verified,Clinically_Unvalidated,Frozen V3.1 weights across 49 synthetic pathologies; not real-world priors
+Evidence_Confirmation_First,Implemented,Engineering_Verified,Research_Qualified,Zero unconfirmed evidence commits; HMAC-signed proposals
+Medical_NLP_English,Implemented,Engineering_Verified,Research_Qualified,Hybrid BiomedBERT + BGE + rules; 0/750 clinician review (GATE_57)
+Multilingual_Typed_HI_MR,Implemented,Engineering_Verified,Experimental_Limitations,IndicTrans2 + Aksharantar; lacks human medical translation review
+English_ASR_Whisper_Turbo,Implemented,Engineering_Verified,Research_Qualified,Offline Whisper Large V3 Turbo; editable before submit
+Hindi_Marathi_ASR,Implemented,Restricted_Disabled_Default,Restricted,Disabled by default (403); typed fallback available
+Offline_TTS_EN_HI_MR,Implemented,Engineering_Verified,Experimental_No_Human_QA,Kokoro EN/HI + Marathi Bol Q8; excluded in Edition A if GPL-3.0 absent
+Digital_Doctor_3D,Implemented,Engineering_Verified,Research_Qualified,State-machine driven; 2D fallback supported
+Interactive_3D_Anatomy,Implemented,Engineering_Verified,Research_Qualified,66 regions; BodyParts3D CC-BY-SA-2.1-JP + MakeHuman CC0-1.0
+Knowledge_Graph_147_Datasets,Implemented,Engineering_Verified,Clinically_Unvalidated,Association scores are NOT diagnostic probabilities
+Windows_EXE_Installer,Unavailable,Blocked_WDAC_Toolchain,N/A,Portable ZIP + Start-SympAkin.bat delivered instead

@@ -10,7 +10,8 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[2])).resolve()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

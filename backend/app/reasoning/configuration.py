@@ -10,7 +10,8 @@ from typing import Any
 import numpy as np
 import yaml
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 DEFAULT_V5D_CONFIG = ROOT / "backend" / "configs" / "v5_0_d_config.yaml"
 
 

@@ -1,0 +1,79 @@
+{
+  "release_id": "SYMPAKIN_V9_1_0_FINAL_RESEARCH",
+  "version": "9.1.0",
+  "classification": "FINAL CONTROLLED PORTABLE RESEARCH RELEASE \u2014 INSTALLER BLOCKED",
+  "generated_at_utc": "2026-12-31T17:15:03.261634+00:00",
+  "engineering_gates": {
+    "total": 60,
+    "passed": 59,
+    "failed": 0,
+    "blocked": 1
+  },
+  "clinical_blockers": [
+    "GATE_57",
+    "GATE_58",
+    "GATE_59"
+  ],
+  "python_tests": {
+    "total": 167,
+    "passed": 167,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend_tests": {
+    "vitest_passed": 41,
+    "typecheck_errors": 0,
+    "eslint_src_errors": 0
+  },
+  "workloads": {
+    "hw_3600s": {
+      "schema_version": "1.0.0",
+      "label": "HW_PACKAGED_3600S",
+      "generated_at_utc": "2026-12-31T16:59:18.067Z",
+      "target_url": "http://127.0.0.1:8026",
+      "duration_seconds": 3600.1,
+      "cycles": 1035,
+      "errors": 0,
+      "rate_limit_per_minute": 120,
+      "p50_cycle_ms": 165.55,
+      "p95_cycle_ms": 970.6,
+      "p99_cycle_ms": 1579.62,
+      "vram_start_mb": null,
+      "vram_end_mb": null,
+      "harness_rss_start_mb": 51,
+      "harness_rss_end_mb": 58,
+      "pass": true
+    },
+    "lr_900s": {
+      "schema_version": "1.0.0",
+      "label": "LOW_RESOURCE_900S",
+      "generated_at_utc": "2026-12-31T17:14:35.762Z",
+      "target_url": "http://127.0.0.1:8026",
+      "duration_seconds": 902.4,
+      "cycles": 267,
+      "errors": 0,
+      "rate_limit_per_minute": 120,
+      "p50_cycle_ms": 168.57,
+      "p95_cycle_ms": 212.35,
+      "p99_cycle_ms": 225.81,
+      "vram_start_mb": null,
+      "vram_end_mb": null,
+      "harness_rss_start_mb": 59,
+      "harness_rss_end_mb": 60,
+      "pass": true
+    }
+  },
+  "packages": {
+    "application_zip": {
+      "path": "S:\\SympAkin\\releases\\v9.1.0\\application\\SympAkin-9.1.0-Research-Portable-Windows.zip",
+      "bytes": 85154711,
+      "sha256": "8ef5c13901f271cfc2a05ee2c58773711c83e20faf3503a390b1d8a03cae7e33"
+    },
+    "developer_zip": {
+      "path": "S:\\SympAkin\\releases\\v9.1.0\\developer\\SympAkin-9.1.0-Developer-Source.zip",
+      "bytes": 1638701,
+      "sha256": "1be83811f189fc9cd28935694df2cb996c2d1c0eb96041a2f4a8de672d52db02"
+    }
+  },
+  "v10_started": false
+}

@@ -1,0 +1,5 @@
+timestamp,run_name,epoch,train_loss,val_micro_f1,val_macro_f1,val_relaxed_f1,val_symptom_f1,val_disease_f1,val_ece,epoch_seconds,peak_vram_mb
+2026-12-24T15:10:51Z,distilbert_gold_weighted_s42,1,0.26389,0.3403,0.3018,0.4815,0.4226,0.5248,0.01869,51.44,1583.5
+2026-12-24T15:11:43Z,distilbert_gold_weighted_s42,2,0.13343,0.4192,0.3636,0.5772,0.4589,0.5983,0.00826,51.38,1583.5
+2026-12-24T15:12:35Z,distilbert_gold_weighted_s42,3,0.10339,0.424,0.3732,0.5764,0.4613,0.6133,0.02665,51.41,1583.5
+2026-12-24T15:13:27Z,distilbert_gold_weighted_s42,4,0.09033,0.434,0.3838,0.5878,0.4688,0.6113,0.02912,51.39,1583.5

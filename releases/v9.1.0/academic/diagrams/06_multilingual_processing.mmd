@@ -1,0 +1,7 @@
+flowchart LR
+    In["EN / HI / MR / Romanized Input"] --> Detect{"Script?"}
+    Detect -->|Devanagari| Trans["IndicTrans2 (HI/MR -> EN)"]
+    Detect -->|Romanized| Aksh["Aksharantar Transliteration (Restricted)"]
+    Detect -->|English| Direct["Direct English NLP"]
+    Trans --> Direct
+    Aksh --> Trans

@@ -1,0 +1,4 @@
+SYMPAKIN V9.1.0 — FINAL CONTROLLED RESEARCH RELEASE
+Research and educational decision-support prototype only.
+NOT a licensed physician, NOT a medical device, and NOT clinically validated.
+Clinical blockers GATE_57, GATE_58, and GATE_59 remain OPEN.

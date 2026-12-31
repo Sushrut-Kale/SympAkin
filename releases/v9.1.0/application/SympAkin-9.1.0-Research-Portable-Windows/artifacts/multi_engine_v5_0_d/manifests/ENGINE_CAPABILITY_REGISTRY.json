@@ -1,0 +1,705 @@
+{
+  "association_research_only_cohort_1": {
+    "engine_id": "association_research_only_cohort_1",
+    "version": "5.0.0-b",
+    "model_id": "sympakin_association_research_only_cohort_1_v5_0_b",
+    "supported_disease_count": 200,
+    "supported_evidence_count": 3213,
+    "supported_feature_types": [
+      "CANONICAL_SYMPTOM_ID"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_CANONICAL_SYMPTOM"
+    ],
+    "optional_observations": [],
+    "population_scope": "Expanded medical KG & frequency bands (research_only cohort 1)",
+    "clinical_setting": "EXPANDED_KNOWLEDGE_GRAPH_RESEARCH",
+    "prediction_task": "OPEN_SET_ASSOCIATION_RANKING",
+    "score_type": "ASSOCIATION_RELEVANCE_SCORE",
+    "prior_semantics": "NONE_ASSOCIATION_HEURISTIC_NOT_PROBABILITY",
+    "calibration_status": "NOT_APPLICABLE_NON_PROBABILISTIC",
+    "license": "research_only",
+    "evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+    "artifact_checksums": {
+      "conflict_csr.npz": "1f7fdc0ea247b129d6ea5f78136fd5fb15ddd65c2605b7843cf2bb9c97e01eac",
+      "dedup_edges.parquet": "6e866d9564cf7fcc2c5fabf80ededf3d71a101159fa58ddedd1aa6ed8480332c",
+      "excl_csr.npz": "60a81e7a919b7aae2fb8ce4e67004d79fb6ab586c4f1f220276276b490159167",
+      "freq_hi_csr.npz": "b82e63e66ed2e0a90b008c4bd79e94111be8cf94b40de9dd7b8adfac4c700a86",
+      "freq_lo_csr.npz": "2a88845d971677bf99fd1993fa960c033ff686e252099228a506891f77a08485",
+      "indexed_diseases.parquet": "ea1d3b4cbebd605116e9a1553bad3f15fbb9d79cef0de4e7f4b51d8cc85f01b1",
+      "indexed_symptoms.parquet": "8fb1ac6a9eef9315d2fc4d2173b3ce20b764da549de517eb3a7699c30c43b821",
+      "lin_csr.npz": "8664d990564a142b48a22b50f21110eefb7a36326dbdbd1c39fc115a024d39eb",
+      "permitted_questions.parquet": "6c79f6ab9f731521080e5e0621a8b86435fb1e94d97d816d15a9c416247207e5",
+      "pos_assoc_csr.npz": "63f09ce46884572ab6e5a5ab775122e9f8532a284070c0a8ff5f134d002f6a46",
+      "q_cov_csr.npz": "795a50e97a0211d2ea130bfd72d2e0cca552737602ac191eb1dde8ec1b8a037f",
+      "qual_csr.npz": "ce0350b66c968cf051953d9af3448b5765cf99f2bf02e9624bdb61d15c9c8591",
+      "symptom_weights.npz": "e9c2cf581c5be2490fe1a9dfc3ac32e559fb90d5c1ccdb99f92d6ead8251d9e5"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy",
+      "pandas"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+      "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+      "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+    ]
+  },
+  "association_research_only_cohort_4": {
+    "engine_id": "association_research_only_cohort_4",
+    "version": "5.0.0-b",
+    "model_id": "sympakin_association_research_only_cohort_4_v5_0_b",
+    "supported_disease_count": 13079,
+    "supported_evidence_count": 14808,
+    "supported_feature_types": [
+      "CANONICAL_SYMPTOM_ID"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_CANONICAL_SYMPTOM"
+    ],
+    "optional_observations": [],
+    "population_scope": "Expanded medical KG & frequency bands (research_only cohort 4)",
+    "clinical_setting": "EXPANDED_KNOWLEDGE_GRAPH_RESEARCH",
+    "prediction_task": "OPEN_SET_ASSOCIATION_RANKING",
+    "score_type": "ASSOCIATION_RELEVANCE_SCORE",
+    "prior_semantics": "NONE_ASSOCIATION_HEURISTIC_NOT_PROBABILITY",
+    "calibration_status": "NOT_APPLICABLE_NON_PROBABILISTIC",
+    "license": "research_only",
+    "evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+    "artifact_checksums": {
+      "conflict_csr.npz": "40f97f362e6cef041c003a2a68c2945af07e3052b7e9ca698c3b303695cea789",
+      "dedup_edges.parquet": "b2d86aa5eaf43109a3647c8c1d7d9c5f782afb56eed468d661e96bd68e2de390",
+      "excl_csr.npz": "442e1f527d3af815968dbbc1707f8bf0243db85fac0976248de5fe531af78765",
+      "freq_hi_csr.npz": "0814ad25bac273b2090d898ea0859eb19c4fa095d0392ce9ad35457cad56f96a",
+      "freq_lo_csr.npz": "73075cf9c846c7f26ba5b24e2bd49b3e348d0aae7a7e0ee3cb1ffb6d99824c65",
+      "indexed_diseases.parquet": "38208621b6e4739771630592ca52fc2a517a07c402543b2ed2da12f5790c6400",
+      "indexed_symptoms.parquet": "ca7cb713a095bdcad91b91b22155b02369b8d0f2c2192b73c002cf9a30d1853e",
+      "lin_csr.npz": "9247c625c04eae57506041790005be8eb643c552a571e73fece2bf52d3c07ef4",
+      "permitted_questions.parquet": "7b69d32b84a9166283eb838f5636db46522165de22e7f6bc07ca3de53816482d",
+      "pos_assoc_csr.npz": "8fcc6b412b7b46ec3d8a26009e33be7508f70d7776ed5f783f3cbb48089e6bad",
+      "q_cov_csr.npz": "316006727eb69b0ded07fe6397963bd92c04abcf0910df0180e9dba52c2c3862",
+      "qual_csr.npz": "c731e762e3d3f5b3a17fa21c2fca09754ae6fee15de6b8de49c0593d164a410a",
+      "symptom_weights.npz": "d3aefd273c257d460fdda03dc00426fc2f2896f74c7336d63c2d871ada7bdceb"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy",
+      "pandas"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+      "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+      "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+    ]
+  },
+  "association_unrestricted_cohort_1": {
+    "engine_id": "association_unrestricted_cohort_1",
+    "version": "5.0.0-b",
+    "model_id": "sympakin_association_unrestricted_cohort_1_v5_0_b",
+    "supported_disease_count": 158,
+    "supported_evidence_count": 1954,
+    "supported_feature_types": [
+      "CANONICAL_SYMPTOM_ID"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_CANONICAL_SYMPTOM"
+    ],
+    "optional_observations": [],
+    "population_scope": "Expanded medical KG & frequency bands (unrestricted cohort 1)",
+    "clinical_setting": "EXPANDED_KNOWLEDGE_GRAPH_RESEARCH",
+    "prediction_task": "OPEN_SET_ASSOCIATION_RANKING",
+    "score_type": "ASSOCIATION_RELEVANCE_SCORE",
+    "prior_semantics": "NONE_ASSOCIATION_HEURISTIC_NOT_PROBABILITY",
+    "calibration_status": "NOT_APPLICABLE_NON_PROBABILISTIC",
+    "license": "unrestricted",
+    "evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+    "artifact_checksums": {
+      "conflict_csr.npz": "de4a47033ffec1634b34464518554e25d9be8c52365493840d5e3e21ab977858",
+      "dedup_edges.parquet": "10c9ec50780d62b62016770c72836ea58a407049049249ba6c29b2ebfa862ce5",
+      "excl_csr.npz": "9fdb18432d9e6e38d2a637c75ebbb7f8a7f5e88b2fe15b9854011f2c3a3c83ba",
+      "freq_hi_csr.npz": "ca2bfade2ff89cb68139c7b141a5ffd2b0369879a46ec747d8b8ee0035e70aae",
+      "freq_lo_csr.npz": "439cf98bf3405fc0e5525cd327ee8f24a162c6b2fc424345706a1fec20d64a1e",
+      "indexed_diseases.parquet": "a4888c7d489da03b765ef173fbac3cdc6c19095a4cc5a703efbb3cbe0235e6d9",
+      "indexed_symptoms.parquet": "05b2767d99983fefc9c063eee55c92f7484db28378c2fa8e107e42622d738e48",
+      "lin_csr.npz": "2549d9d1e7971e4741e505095dddc557eb2f66a7be9642493c270748f82802e3",
+      "permitted_questions.parquet": "22f4c035be9a10e84ea28b8a9ce545f06c234cf31a0293bd011d2c3cb43704a5",
+      "pos_assoc_csr.npz": "226ce0c5539654ad9ed18195c8b18e6c55596c94684656e4da66878df732cbc9",
+      "q_cov_csr.npz": "d843512a8c1b18c0309547dbc0a437213352d373f310f6912f91231004c08e15",
+      "qual_csr.npz": "ecfca52b6f3fddf5e32fa073ed20c15a3c89e58dfcc22ba673dc41cba5bbe2e7",
+      "symptom_weights.npz": "6bf4ab5aa200b47b16ab2ff44e8f2237a53b04f217b3a70fba72e13fc75db072"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy",
+      "pandas"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+      "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+      "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+    ]
+  },
+  "association_unrestricted_cohort_4": {
+    "engine_id": "association_unrestricted_cohort_4",
+    "version": "5.0.0-b",
+    "model_id": "sympakin_association_unrestricted_cohort_4_v5_0_b",
+    "supported_disease_count": 4535,
+    "supported_evidence_count": 8966,
+    "supported_feature_types": [
+      "CANONICAL_SYMPTOM_ID"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_CANONICAL_SYMPTOM"
+    ],
+    "optional_observations": [],
+    "population_scope": "Expanded medical KG & frequency bands (unrestricted cohort 4)",
+    "clinical_setting": "EXPANDED_KNOWLEDGE_GRAPH_RESEARCH",
+    "prediction_task": "OPEN_SET_ASSOCIATION_RANKING",
+    "score_type": "ASSOCIATION_RELEVANCE_SCORE",
+    "prior_semantics": "NONE_ASSOCIATION_HEURISTIC_NOT_PROBABILITY",
+    "calibration_status": "NOT_APPLICABLE_NON_PROBABILISTIC",
+    "license": "unrestricted",
+    "evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+    "artifact_checksums": {
+      "conflict_csr.npz": "9cac515b556d2931e8698e5f9e7931c5f02c8559ec53a3808be4ec69ccbe5150",
+      "dedup_edges.parquet": "de77bafffc6652b14fb1a597a0dacd8c59375f3fce680c5846c367ce3453957c",
+      "excl_csr.npz": "4ac6c708e8516e135f6674d8d77a4deecf07ddeb0cac33233af7b24dc9de8403",
+      "freq_hi_csr.npz": "4da5d1afc2f107910ea7a8b86a6f461b702ef9a5f8cef3c058fb8d4f95638591",
+      "freq_lo_csr.npz": "c907d2d362ff5378bf4394f3ea84a790132595f3b13222716fbc95475cd006ba",
+      "indexed_diseases.parquet": "3ddd6d35d56ffd44945fddb9ed680f80da05d599a201dc12202a212d2c9d1e4a",
+      "indexed_symptoms.parquet": "0c8b3aa6ab7a2f80d814f7b125869fff1e0939c198f351c1b8d60f72dc4c1b39",
+      "lin_csr.npz": "e89a41ceaa7e31b970e1d5af5f9f77865b0cf71610bfa88e2a8ae92bc462d2b3",
+      "permitted_questions.parquet": "9d6206a11fc9117972c2c8084aa7bd8478e633040dc68b69f092bc6d1c346fca",
+      "pos_assoc_csr.npz": "507e03cfcdf64907d34906db46964b723d9f9788d26c576205ea4931b2f27c39",
+      "q_cov_csr.npz": "3ba3b73e2b7a86a999cd82d9ab5fb9c20fe56b9f864ab78ea6f1d52afcd404c4",
+      "qual_csr.npz": "a681ffcbc35f50a84eaefaf14490e17bb6e8a3529ad2acd683eef9708021bf3c",
+      "symptom_weights.npz": "a16557d6ae8eb5fa84fa508b2be26085d3d38ab0be38aadcb3b8f0b5acb2fe18"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy",
+      "pandas"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+      "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+      "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+    ]
+  },
+  "ddxplus_bayesian_eig_v3": {
+    "engine_id": "ddxplus_bayesian_eig_v3",
+    "version": "3.0.0",
+    "model_id": "ddxplus_bayesian_eig_v3",
+    "supported_disease_count": 49,
+    "supported_evidence_count": 223,
+    "supported_feature_types": [
+      "BINARY",
+      "CATEGORICAL",
+      "MULTISELECT",
+      "AGE_BUCKET",
+      "SEX"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_DDXPLUS_EVIDENCE"
+    ],
+    "optional_observations": [
+      "age",
+      "sex"
+    ],
+    "population_scope": "Synthetic Canadian DDXPlus 49-pathology simulator cohort",
+    "clinical_setting": "SYNTHETIC_PRIMARY_OR_ED_BENCHMARK",
+    "prediction_task": "TASK_DDXPLUS_49_CLOSED_SET",
+    "score_type": "CLOSED_SET_MODEL_PROBABILITY",
+    "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+    "calibration_status": "temperature_scaling_T=1.0073",
+    "license": "unrestricted",
+    "evaluation_status": "V3_1_VERIFIED_LEGACY_DEFAULT_TEST_EXPOSED",
+    "artifact_checksums": {
+      "model_weights.npz": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy"
+    ],
+    "activation_status": "LEGACY_DEFAULT_ACTIVE",
+    "known_limitations": [
+      "Synthetic Canadian benchmark distribution across 49 pathologies; conditional independence assumption smoothed via temperature scaling; benchmark-calibrated probabilities are NOT clinically calibrated real-world priors."
+    ]
+  },
+  "ddxplus_lightgbm_v5c": {
+    "engine_id": "ddxplus_lightgbm_v5c",
+    "version": "5.0.0-c",
+    "model_id": "ddxplus_lightgbm_v5c",
+    "supported_disease_count": 49,
+    "supported_evidence_count": 223,
+    "supported_feature_types": [
+      "BINARY",
+      "CATEGORICAL_PARENT_GATED",
+      "MULTISELECT_PARENT_GATED",
+      "AGE_BUCKET",
+      "SEX"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_DDXPLUS_EVIDENCE"
+    ],
+    "optional_observations": [
+      "age",
+      "sex"
+    ],
+    "population_scope": "Synthetic Canadian DDXPlus 49-pathology simulator cohort",
+    "clinical_setting": "SYNTHETIC_PRIMARY_OR_ED_BENCHMARK",
+    "prediction_task": "TASK_DDXPLUS_49_CLOSED_SET",
+    "score_type": "CLOSED_SET_MODEL_PROBABILITY",
+    "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+    "calibration_status": "temperature_scaled_T=0.77483",
+    "license": "unrestricted",
+    "evaluation_status": "DEVELOPMENT_VALIDATED_ONLY",
+    "artifact_checksums": {
+      "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_lightgbm_v5c_booster.txt",
+      "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_lightgbm_v5c_meta.json",
+      "weights_sha256": "e2505c6d73bd6fa865a2041c7c2d47033e18ba2de08e6d90e0065b7565a160b7",
+      "meta_sha256": "ef298594d7438ad23dda5f91d10f145a7c4e77d514f62dbc59c0bc7246df2a01"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy",
+      "lightgbm"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Tree-based interaction model on 120k subset; non-sequential closed-set benchmark."
+    ]
+  },
+  "ddxplus_logreg_v5c": {
+    "engine_id": "ddxplus_logreg_v5c",
+    "version": "5.0.0-c",
+    "model_id": "ddxplus_logreg_v5c",
+    "supported_disease_count": 49,
+    "supported_evidence_count": 223,
+    "supported_feature_types": [
+      "BINARY",
+      "CATEGORICAL_PARENT_GATED",
+      "MULTISELECT_PARENT_GATED",
+      "AGE_BUCKET",
+      "SEX"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_DDXPLUS_EVIDENCE"
+    ],
+    "optional_observations": [
+      "age",
+      "sex"
+    ],
+    "population_scope": "Synthetic Canadian DDXPlus 49-pathology simulator cohort",
+    "clinical_setting": "SYNTHETIC_PRIMARY_OR_ED_BENCHMARK",
+    "prediction_task": "TASK_DDXPLUS_49_CLOSED_SET",
+    "score_type": "CLOSED_SET_MODEL_PROBABILITY",
+    "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+    "calibration_status": "temperature_scaled_T=0.79522",
+    "license": "unrestricted",
+    "evaluation_status": "DEVELOPMENT_VALIDATED_ONLY",
+    "artifact_checksums": {
+      "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_logreg_v5c_weights.npz",
+      "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_logreg_v5c_meta.json",
+      "weights_sha256": "b09f62aa02d67fe6895cb9a1c49b89f5d7b2d29dcfa6a01154bd6254395ac944",
+      "meta_sha256": "4c092069e444ca00e4f3a9b8219921b61520fc397abb6ad19ead93b8f423ee3a"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Requires vectorized feature array at inference; research baseline."
+    ]
+  },
+  "ddxplus_mixed_parent_nb_v5c": {
+    "engine_id": "ddxplus_mixed_parent_nb_v5c",
+    "version": "5.0.0-c",
+    "model_id": "ddxplus_mixed_parent_nb_v5c",
+    "supported_disease_count": 49,
+    "supported_evidence_count": 223,
+    "supported_feature_types": [
+      "BINARY",
+      "CATEGORICAL_PARENT_GATED",
+      "MULTISELECT_PARENT_GATED",
+      "AGE_BUCKET",
+      "SEX"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_DDXPLUS_EVIDENCE"
+    ],
+    "optional_observations": [
+      "age",
+      "sex"
+    ],
+    "population_scope": "Synthetic Canadian DDXPlus 49-pathology simulator cohort",
+    "clinical_setting": "SYNTHETIC_PRIMARY_OR_ED_BENCHMARK",
+    "prediction_task": "TASK_DDXPLUS_49_CLOSED_SET",
+    "score_type": "CLOSED_SET_MODEL_PROBABILITY",
+    "prior_semantics": "SYNTHETIC_SIMULATOR_PRIOR",
+    "calibration_status": "temperature_scaled_T=0.87889",
+    "license": "unrestricted",
+    "evaluation_status": "HISTORICAL_V3_DDXPLUS_TEST_NOT_REOPENED_PENDING_V5_0_E",
+    "artifact_checksums": {
+      "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_mixed_parent_nb_v5c_weights.npz",
+      "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\ddxplus_mixed_parent_nb_v5c_meta.json",
+      "weights_sha256": "cb473ad5e75cfbe34c8d9b17d765d538983cfe14b2f5e707dd5f136be9b4cdda",
+      "meta_sha256": "f6a5be8f88bda6e753ceda4b447a521baef034f98ab317e3ac802e0779264d58"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Trained on synthetic simulator data across 49 closed pathologies; not clinically validated."
+    ]
+  },
+  "knowledge_graph_v5": {
+    "engine_id": "knowledge_graph_v5",
+    "version": "5.0.0-d",
+    "model_id": "medical_research_kb_duckdb",
+    "supported_disease_count": 151849,
+    "supported_evidence_count": 26370,
+    "supported_feature_types": [
+      "CANONICAL_SYMPTOM_ID",
+      "CANONICAL_DISEASE_ID",
+      "HPO_TERM"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNCERTAIN",
+      "UNKNOWN",
+      "NOT_ASKED",
+      "NOT_APPLICABLE"
+    ],
+    "required_observations": [],
+    "optional_observations": [
+      "ANY_CONFIRMED_OR_CANDIDATE_CONCEPT"
+    ],
+    "population_scope": "Multi-ontology biomedical knowledge graph (226,782 nodes, 1,121,757 edges)",
+    "clinical_setting": "LITERATURE_AND_ONTOLOGY_KNOWLEDGE_GRAPH",
+    "prediction_task": "KNOWLEDGE_RELATIONSHIP_RETRIEVAL",
+    "score_type": "GRAPH_RELATIONSHIP_SUPPORT",
+    "prior_semantics": "NONE_GRAPH_SUPPORT_COUNT",
+    "calibration_status": "NOT_APPLICABLE_GRAPH_RETRIEVAL",
+    "license": "research_only",
+    "evaluation_status": "VERIFIED_READ_ONLY_PROVENANCE_RETRIEVAL",
+    "artifact_checksums": {
+      "kb_exists": true
+    },
+    "runtime_dependencies": [
+      "duckdb",
+      "pyarrow"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "KG edges include research_only sources; graph edge counts are not disease probabilities or clinical prevalence."
+    ]
+  },
+  "namcs_ambulatory_nb_v5c": {
+    "engine_id": "namcs_ambulatory_nb_v5c",
+    "version": "5.0.0-c",
+    "model_id": "namcs_ambulatory_nb_v5c",
+    "supported_disease_count": 4,
+    "supported_evidence_count": 300,
+    "supported_feature_types": [
+      "NAMCS_RFV",
+      "PAIN_SCORE",
+      "VITALS_BIN",
+      "AGE_BUCKET",
+      "SEX"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNKNOWN"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_NAMCS_RFV_OR_DEMO"
+    ],
+    "optional_observations": [
+      "age",
+      "sex",
+      "vitals"
+    ],
+    "population_scope": "CDC NAMCS 2019 US Ambulatory encounters (3 chronic ICD10s + OTHER_AMB_DIAGNOSIS)",
+    "clinical_setting": "US_AMBULATORY_CARE_SURVEY",
+    "prediction_task": "TASK_NAMCS_AMBULATORY_4",
+    "score_type": "SOURCE_SPECIFIC_CLASS_PROBABILITY",
+    "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+    "calibration_status": "temperature_scaled_T=1.41345",
+    "license": "unrestricted",
+    "evaluation_status": "DOMAIN_COMPARATOR_ONLY",
+    "artifact_checksums": {
+      "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\namcs_ambulatory_nb_v5c_weights.npz",
+      "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\namcs_ambulatory_nb_v5c_meta.json",
+      "weights_sha256": "b85c8f75607df553b4a9bbcf781b2a7c3e9fefb88a9f21e667ae0c5232bbae11",
+      "meta_sha256": "65e38065b1b46c1824ee78119d0491c4c683bc6c733da18cb30036e1c00b965e"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Mostly chronic disease follow-up visits; incompatible with acute primary triage.",
+      "Only NB artifact serialized on disk (NAMCS LogReg was evaluated without artifact export)."
+    ]
+  },
+  "nhamcs_ed_lightgbm_v5c": {
+    "engine_id": "nhamcs_ed_lightgbm_v5c",
+    "version": "5.0.0-c",
+    "model_id": "nhamcs_ed_lightgbm_v5c",
+    "supported_disease_count": 14,
+    "supported_evidence_count": 300,
+    "supported_feature_types": [
+      "NAMCS_RFV",
+      "PAIN_SCORE",
+      "VITALS_BIN",
+      "AGE_BUCKET",
+      "SEX"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNKNOWN"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_NAMCS_RFV_OR_CLINICAL_PAIN_OR_DEMO"
+    ],
+    "optional_observations": [
+      "age",
+      "sex",
+      "vitals"
+    ],
+    "population_scope": "CDC NHAMCS 2021 US Emergency Department encounters (13 frequent ICD10s + OTHER_ED_DIAGNOSIS)",
+    "clinical_setting": "US_EMERGENCY_DEPARTMENT_SURVEY",
+    "prediction_task": "TASK_NHAMCS_ED_FREQUENT_14",
+    "score_type": "SOURCE_SPECIFIC_CLASS_PROBABILITY",
+    "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+    "calibration_status": "temperature_scaled_T=1.03366",
+    "license": "unrestricted",
+    "evaluation_status": "BLOCKED_PENDING_CLINICAL_QUALIFICATION",
+    "artifact_checksums": {
+      "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_lightgbm_v5c_booster.txt",
+      "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_lightgbm_v5c_meta.json",
+      "weights_sha256": "9dacaa08deaecaf0ddef32c5de2bb9e588bdc9d492c0189b3cf4f27a9d702fb8",
+      "meta_sha256": "9eec14021b9034d109419fc6dee3c92d79a7a2e98bc31ee6ab706b90a1e2a90d"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy",
+      "lightgbm"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Trained strictly on pre-diagnosis RFV complaints, pain score, vitals, and demographics."
+    ]
+  },
+  "nhamcs_ed_logreg_v5c": {
+    "engine_id": "nhamcs_ed_logreg_v5c",
+    "version": "5.0.0-c",
+    "model_id": "nhamcs_ed_logreg_v5c",
+    "supported_disease_count": 14,
+    "supported_evidence_count": 300,
+    "supported_feature_types": [
+      "NAMCS_RFV",
+      "PAIN_SCORE",
+      "VITALS_BIN",
+      "AGE_BUCKET",
+      "SEX"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNKNOWN"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_NAMCS_RFV_OR_CLINICAL_PAIN_OR_DEMO"
+    ],
+    "optional_observations": [
+      "age",
+      "sex",
+      "vitals"
+    ],
+    "population_scope": "CDC NHAMCS 2021 US Emergency Department encounters (13 frequent ICD10s + OTHER_ED_DIAGNOSIS)",
+    "clinical_setting": "US_EMERGENCY_DEPARTMENT_SURVEY",
+    "prediction_task": "TASK_NHAMCS_ED_FREQUENT_14",
+    "score_type": "SOURCE_SPECIFIC_CLASS_PROBABILITY",
+    "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+    "calibration_status": "temperature_scaled_T=1.01464",
+    "license": "unrestricted",
+    "evaluation_status": "BLOCKED_PENDING_CLINICAL_QUALIFICATION",
+    "artifact_checksums": {
+      "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_logreg_v5c_weights.npz",
+      "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_logreg_v5c_meta.json",
+      "weights_sha256": "d344694f9590de8787ebc3d4694524420999a689e78eb94f1db3e85272097a02",
+      "meta_sha256": "618692e605a1c7f644576f2758a44c6ed3d1334e1be5b311ee5ddf2e85160f04"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Majority comparator OTHER_ED_DIAGNOSIS creates strong class imbalance; rare ED codes remain low recall."
+    ]
+  },
+  "nhamcs_ed_nb_v5c": {
+    "engine_id": "nhamcs_ed_nb_v5c",
+    "version": "5.0.0-c",
+    "model_id": "nhamcs_ed_nb_v5c",
+    "supported_disease_count": 14,
+    "supported_evidence_count": 300,
+    "supported_feature_types": [
+      "NAMCS_RFV",
+      "PAIN_SCORE",
+      "VITALS_BIN",
+      "AGE_BUCKET",
+      "SEX"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT",
+      "UNKNOWN"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_NAMCS_RFV_OR_CLINICAL_PAIN_OR_DEMO"
+    ],
+    "optional_observations": [
+      "age",
+      "sex",
+      "vitals"
+    ],
+    "population_scope": "CDC NHAMCS 2021 US Emergency Department encounters (13 frequent ICD10s + OTHER_ED_DIAGNOSIS)",
+    "clinical_setting": "US_EMERGENCY_DEPARTMENT_SURVEY",
+    "prediction_task": "TASK_NHAMCS_ED_FREQUENT_14",
+    "score_type": "SOURCE_SPECIFIC_CLASS_PROBABILITY",
+    "prior_semantics": "CLINICAL_ENCOUNTER_FREQUENCY",
+    "calibration_status": "temperature_scaled_T=1.37448",
+    "license": "unrestricted",
+    "evaluation_status": "BLOCKED_PENDING_CLINICAL_QUALIFICATION",
+    "artifact_checksums": {
+      "weights_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_nb_v5c_weights.npz",
+      "meta_path": "S:\\SympAkin\\artifacts\\probabilistic_v5_0_c\\models\\nhamcs_ed_nb_v5c_meta.json",
+      "weights_sha256": "4c561f5769264d405cf4a6a798222eb3d859e8994f723c217219c784d4ad06b6",
+      "meta_sha256": "e2e90ebcfaf311e37e4065d7d2d3ae09f0e6c4ef32fba3ae1de40f5019bd093c"
+    },
+    "runtime_dependencies": [
+      "numpy",
+      "scipy"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Labels originate from unconfirmed ED billing/ICD10 encounter records; coarse NAMCS_RFV features yield modest discrimination."
+    ]
+  },
+  "phenopacket_conditional_phenotype_v5c": {
+    "engine_id": "phenopacket_conditional_phenotype_v5c",
+    "version": "5.0.0-c",
+    "model_id": "phenopacket_conditional_phenotype_v5c",
+    "supported_disease_count": 40,
+    "supported_evidence_count": 26370,
+    "supported_feature_types": [
+      "HPO_TERM"
+    ],
+    "supported_evidence_states": [
+      "PRESENT",
+      "ABSENT"
+    ],
+    "required_observations": [
+      "AT_LEAST_ONE_HPO_PHENOTYPE"
+    ],
+    "optional_observations": [],
+    "population_scope": "Published Mendelian rare genetic case reports (40 OMIMs >=50 cases, positive-only)",
+    "clinical_setting": "CURATED_GENETIC_CASE_SERIES",
+    "prediction_task": "TASK_PHENOPACKET_CONDITIONAL_PHENOTYPE",
+    "score_type": "CONDITIONAL_PHENOTYPE_FREQUENCY",
+    "prior_semantics": "CASE_SERIES_ASCERTAINMENT_NOT_PRIOR",
+    "calibration_status": "NOT_APPLICABLE_CONDITIONAL_FREQUENCY_ONLY",
+    "license": "unrestricted",
+    "evaluation_status": "CONDITIONAL_FEATURE_ESTIMATION_ONLY",
+    "artifact_checksums": {
+      "profile_json_sha256": "57a2826c93e4d67d36e26feed431bad56eb40fedf28797daed896d0f83885d95"
+    },
+    "runtime_dependencies": [
+      "json"
+    ],
+    "activation_status": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+    "known_limitations": [
+      "Positive-only rare genetic case reports without non-disease controls; P(d|x) strictly blocked."
+    ]
+  }
+}

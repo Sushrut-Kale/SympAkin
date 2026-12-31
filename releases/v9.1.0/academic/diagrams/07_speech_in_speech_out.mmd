@@ -1,0 +1,9 @@
+flowchart LR
+    Mic["Microphone Audio"] --> Check{"Language == EN?"}
+    Check -->|Yes| ASR["Whisper Large V3 Turbo (Offline)"]
+    Check -->|HI / MR| Block["403 VOICE_LANGUAGE_RESTRICTED (Typed Fallback)"]
+    ASR --> Edit["User Editable Review Box"]
+    Edit --> Submit["Explicit Submit -> Pending Proposals"]
+    Bot["Doctor Response Text"] --> TTS{"Language?"}
+    TTS -->|EN / HI| Kokoro["Kokoro-82M ONNX"]
+    TTS -->|MR| Bol["Marathi Bol Q8 ONNX (6 threads)"]

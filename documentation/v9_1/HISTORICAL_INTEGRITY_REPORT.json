@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T08:14:31.324374+00:00",
+  "baselines": {
+    "V2_FROZEN": {
+      "exists": false,
+      "path": "artifacts/snapshot_v2_frozen/frozen_snapshot_manifest.json",
+      "bytes": 0
+    },
+    "V3_1_BAYESIAN": {
+      "exists": true,
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_manifest.json",
+      "bytes": 2309
+    },
+    "V4_0_E_EVAL": {
+      "exists": true,
+      "path": "documentation/v4_0_e/FINAL_NLP_STATUS_V4_0_E.json",
+      "bytes": 1585
+    },
+    "V4_0_E_R_REM": {
+      "exists": false,
+      "path": "documentation/v4_0_e_r/FINAL_REMEDIATION_STATUS_V4_0_E_R.json",
+      "bytes": 0
+    },
+    "V5_0_E_EVAL": {
+      "exists": false,
+      "path": "documentation/v5_0_e/FINAL_EVALUATION_STATUS_V5_0_E.json",
+      "bytes": 0
+    },
+    "V5_0_E_R_REM": {
+      "exists": true,
+      "path": "documentation/v5_0_e_r/FINAL_REMEDIATION_STATUS_V5_0_E_R.json",
+      "bytes": 1214
+    },
+    "V6_0_C_FRONT": {
+      "exists": true,
+      "path": "documentation/v6_0_c/FINAL_FRONTEND_STATUS_V6_0_C.json",
+      "bytes": 1840
+    },
+    "V7_0_B_DH": {
+      "exists": true,
+      "path": "documentation/v7_0_b/FINAL_DIGITAL_HUMAN_STATUS_V7_0_B.json",
+      "bytes": 3113
+    },
+    "V7_1_ML": {
+      "exists": true,
+      "path": "documentation/v7_1/FINAL_MULTILINGUAL_STATUS_V7_1.json",
+      "bytes": 23693
+    },
+    "V8_0_SYS": {
+      "exists": true,
+      "path": "documentation/v8_0/FINAL_SYSTEM_STATUS_V8_0.json",
+      "bytes": 15520
+    },
+    "V8_0_WORKLOAD_FAIL": {
+      "exists": true,
+      "path": "artifacts/system_v8_0/benchmarks/sustained_workload_v8_0.json",
+      "bytes": 1811
+    },
+    "V8_1_RC1": {
+      "exists": true,
+      "path": "documentation/v8_1/FINAL_RELEASE_CANDIDATE_STATUS_V8_1.json",
+      "bytes": 24633
+    },
+    "V9_0_REL": {
+      "exists": true,
+      "path": "documentation/v9_0/FINAL_RELEASE_STATUS_V9_0.json",
+      "bytes": 1660
+    },
+    "V9_0_GATES": {
+      "exists": true,
+      "path": "documentation/v9_0/V9_0_ACCEPTANCE_GATES.json",
+      "bytes": 8027
+    }
+  },
+  "frozen_v3_1_weights": {
+    "file": "artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
+    "expected_sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+    "actual_sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+    "match": true
+  },
+  "v8_0_historical_failure_preserved": {
+    "file": "artifacts/system_v8_0/benchmarks/sustained_workload_v8_0.json",
+    "exists": true,
+    "preserved_pass_flag": false
+  },
+  "archive_baseline": {
+    "archive_root": "S:\\SympAkin-Archive",
+    "checksum_entries": 129
+  }
+}

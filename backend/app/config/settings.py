@@ -8,7 +8,9 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(r"S:\SympAkin")
+from backend.app.config.paths import get_runtime_data_dir, get_sympakin_root
+
+ROOT = get_sympakin_root()
 
 
 @dataclass(frozen=True)
@@ -42,8 +44,14 @@ def load_settings(config_path: Path | None = None) -> Settings:
     q_cfg = raw.get("questioning", {})
     b_cfg = raw.get("backend", {})
 
-    db_env = os.environ.get("SYMPAKIN_SESSION_DB_PATH") or str(b_cfg.get("session_db_path", "artifacts/sessions/sympakin_sessions.db"))
-    db_path = Path(db_env) if Path(db_env).is_absolute() else (ROOT / db_env)
+    db_env = os.environ.get("SYMPAKIN_SESSION_DB_PATH")
+    if db_env:
+        db_path = Path(db_env) if Path(db_env).is_absolute() else (ROOT / db_env)
+    elif os.environ.get("SYMPAKIN_DATA_DIR"):
+        db_path = get_runtime_data_dir() / "sessions" / "sympakin_sessions.db"
+    else:
+        rel_db = str(b_cfg.get("session_db_path", "artifacts/sessions/sympakin_sessions.db"))
+        db_path = Path(rel_db) if Path(rel_db).is_absolute() else (ROOT / rel_db)
 
     origins_raw = os.environ.get(
         "SYMPAKIN_ALLOWED_ORIGINS",

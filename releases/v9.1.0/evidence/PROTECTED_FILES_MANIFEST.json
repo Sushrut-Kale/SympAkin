@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-31T08:14:31.332707+00:00",
+  "protected_files": [
+    {
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
+      "bytes": 234952,
+      "sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462"
+    },
+    {
+      "path": "artifacts/models/ddxplus_bayesian_eig_v3/ddxplus_metadata.json",
+      "bytes": 120275,
+      "sha256": "c8a740b7ab4b6c3588d7cdc52225939f7499b9afcb382e5d6ff564d0e3121226"
+    },
+    {
+      "path": "artifacts/cache/ddxplus_prepared/ddxplus_metadata.json",
+      "bytes": 120275,
+      "sha256": "c8a740b7ab4b6c3588d7cdc52225939f7499b9afcb382e5d6ff564d0e3121226"
+    },
+    {
+      "path": "medical_data_repository/01_registry/master_dataset_registry.csv",
+      "bytes": 130562,
+      "sha256": "bd52edbfdfd058c2e4130ce6c7306ad2f0611bbaf68ec92e899eb9e38fee3d71"
+    },
+    {
+      "path": "medical_data_repository/01_registry/license_registry.csv",
+      "bytes": 16563,
+      "sha256": "1ccf36b54ca1f4faaca051eebd2c050c2902bb202000601a172784fafb52a5f9"
+    }
+  ]
+}

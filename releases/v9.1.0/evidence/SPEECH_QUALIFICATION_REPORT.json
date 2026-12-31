@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T15:25:22.029793+00:00",
+  "voice_tests_passed": 14,
+  "voice_tests_failed": 0,
+  "asr": {
+    "en": {
+      "model": "Whisper Large V3 Turbo",
+      "status": "QUALIFIED_RESEARCH_SCOPE",
+      "editable_before_submit": true
+    },
+    "hi": {
+      "status": "RESTRICTED_EXPERIMENTAL_DISABLED_BY_DEFAULT",
+      "api_enforcement_status": 403,
+      "typed_fallback": true
+    },
+    "mr": {
+      "status": "RESTRICTED_EXPERIMENTAL_DISABLED_BY_DEFAULT",
+      "api_enforcement_status": 403,
+      "typed_fallback": true
+    }
+  },
+  "tts": {
+    "en": {
+      "engine": "Kokoro ONNX",
+      "status": "VERIFIED"
+    },
+    "hi": {
+      "engine": "Kokoro ONNX",
+      "status": "VERIFIED"
+    },
+    "mr": {
+      "engine": "Marathi Bol Q8 ONNX",
+      "quantized_q8": true,
+      "threads": 6,
+      "status": "VERIFIED"
+    },
+    "timing_label": "MODEL_DERIVED_DURATION (approximate alignment; no independently measured phoneme accuracy)"
+  },
+  "espeak_ng_audit": {
+    "edition_a_excludes_gpl3": true,
+    "excluded_packages": [
+      "espeak-ng",
+      "espeakng-loader",
+      "phonemizer",
+      "piper-tts"
+    ],
+    "edition_a_behavior": "Voice worker gracefully reports DISABLED_OR_UNAVAILABLE when GPL-3.0 phonemizer/espeak-ng is absent; Edition B / local research env provides full TTS."
+  },
+  "overall_status": "PASS_WITH_RESTRICTED_HI_MR_ASR"
+}

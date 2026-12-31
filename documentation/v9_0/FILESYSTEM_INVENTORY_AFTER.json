@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "tag": "AFTER",
+  "generated_at_utc": "2026-12-31T00:35:04.299383+00:00",
+  "root": "S:\\SympAkin",
+  "total_files": 259624,
+  "total_bytes": 116777319523,
+  "total_gb": 108.757,
+  "cache_stats": {
+    "pycache_dirs": 5712,
+    "pycache_bytes": 958427114,
+    "pytest_cache_bytes": 866
+  },
+  "top_level": {
+    "medical_data_repository": {
+      "files": 74903,
+      "bytes": 69364898727,
+      "gb": 64.601
+    },
+    "artifacts": {
+      "files": 3267,
+      "bytes": 26756504423,
+      "gb": 24.919
+    },
+    ".venv_nlp": {
+      "files": 44710,
+      "bytes": 5262624530,
+      "gb": 4.901
+    },
+    ".venv_voice": {
+      "files": 36226,
+      "bytes": 5180353734,
+      "gb": 4.825
+    },
+    ".git": {
+      "files": 26534,
+      "bytes": 4046310152,
+      "gb": 3.768
+    },
+    "releases": {
+      "files": 795,
+      "bytes": 3356465394,
+      "gb": 3.126
+    },
+    ".venv_mt": {
+      "files": 27659,
+      "bytes": 902932449,
+      "gb": 0.841
+    },
+    ".venv": {
+      "files": 20284,
+      "bytes": 774313436,
+      "gb": 0.721
+    },
+    "nlp": {
+      "files": 419,
+      "bytes": 606930915,
+      "gb": 0.565
+    },
+    "frontend": {
+      "files": 23357,
+      "bytes": 519034648,
+      "gb": 0.483
+    },
+    "documentation": {
+      "files": 1107,
+      "bytes": 3779814,
+      "gb": 0.004
+    },
+    "ml": {
+      "files": 158,
+      "bytes": 1552510,
+      "gb": 0.001
+    },
+    "backend": {
+      "files": 125,
+      "bytes": 956215,
+      "gb": 0.001
+    },
+    "voice": {
+      "files": 45,
+      "bytes": 280935,
+      "gb": 0.0
+    },
+    "scripts": {
+      "files": 18,
+      "bytes": 246402,
+      "gb": 0.0
+    },
+    "experiments": {
+      "files": 3,
+      "bytes": 100983,
+      "gb": 0.0
+    },
+    "benchmarks": {
+      "files": 3,
+      "bytes": 24325,
+      "gb": 0.0
+    },
+    ".": {
+      "files": 6,
+      "bytes": 8082,
+      "gb": 0.0
+    },
+    "configs": {
+      "files": 1,
+      "bytes": 983,
+      "gb": 0.0
+    },
+    ".pytest_cache": {
+      "files": 4,
+      "bytes": 866,
+      "gb": 0.0
+    }
+  }
+}

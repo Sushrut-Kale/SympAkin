@@ -1,0 +1,6 @@
+flowchart TD
+    Post["Current Posterior P(D|E)"] --> Ent["Current Shannon Entropy H(D|E)"]
+    Ent --> Loop["For Each Unasked Evidence q"]
+    Loop --> Exp["Expected Conditional Entropy E[H(D|E, q)]"]
+    Exp --> EIG["EIG(q) = H(D|E) - E[H(D|E, q)]"]
+    EIG --> Select["Select argmax EIG(q)"]

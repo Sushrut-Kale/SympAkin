@@ -1,0 +1,122 @@
+category,component,version,license,distribution_edition,notes_or_path
+python_package,annotated-doc,0.0.7,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,annotated-types,0.8.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,anyio,4.16.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,attrs,26.1.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,beautifulsoup4,4.15.0,MIT License,Edition A/C,Permissive runtime/dev dependency
+python_package,bleach,6.4.0,Apache Software License,Edition A/C,Permissive runtime/dev dependency
+python_package,certifi,2026.11.20,MPL-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,chardet,7.7.0,0BSD,Edition A/C,Permissive runtime/dev dependency
+python_package,charset-normalizer,3.5.3,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,click,8.5.1,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,cloudpickle,3.1.3,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,colorama,0.4.6,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+python_package,coverage,7.18.0,Apache-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,duckdb,2.0.1,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+python_package,et_xmlfile,2.0.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,fastapi,0.168.4,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,fastjsonschema,2.22.3,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,fastobo,0.14.2,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+python_package,filelock,4.6.1,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,flatbuffers,26.12.11,Apache 2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,fsspec,2026.9.0,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,gdown,7.0.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,h11,0.16.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,hf-xet,1.8.2,Apache-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,httpcore,1.0.9,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,httpcore2,2.18.1,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,httpx,0.29.0,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,httpx2,2.18.1,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,huggingface_hub,2.8.0,Apache-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,idna,3.22,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,iniconfig,2.3.1,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,joblib,1.6.0,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,jsonschema,4.26.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,jsonschema-specifications,2025.9.1,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,jupyter_core,5.9.1,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,jupytext,1.19.8,MIT License,Edition A/C,Permissive runtime/dev dependency
+python_package,kaggle,2.2.5,Apache License,Edition A/C,Permissive runtime/dev dependency
+python_package,kagglesdk,0.1.40,Apache License,Edition A/C,Permissive runtime/dev dependency
+python_package,lightgbm,4.7.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,lxml,6.2.1,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,markdown-it-py,4.4.0,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+python_package,mdit-py-plugins,0.8.0,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+python_package,mdurl,0.1.2,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+python_package,narwhals,2.31.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,nbformat,5.11.1,BSD 3-Clause License,Edition A/C,Permissive runtime/dev dependency
+python_package,networkx,3.7,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,numpy,2.5.5,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,Edition A/C,Permissive runtime/dev dependency
+python_package,obonet,1.4.0,BSD-2-Clause-Patent,Edition A/C,Permissive runtime/dev dependency
+python_package,onnxruntime,1.32.0,MIT License,Edition A/C,Permissive runtime/dev dependency
+python_package,openpyxl,3.1.5,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,opentelemetry-api,1.46.2,Apache-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,packaging,26.4,Apache-2.0 OR BSD-2-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,pandas,3.1.2,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,pip,26.3.1,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,platformdirs,4.15.1,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,pluggy,1.7.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,pronto,2.7.4,MIT License,Edition A/C,Permissive runtime/dev dependency
+python_package,protobuf,7.37.0,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,psutil,7.2.2,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,pyarrow,26.0.1,Apache-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,pydantic,2.14.4,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,pydantic_core,2.50.5,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,Pygments,2.21.0,BSD-2-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,pymupdf,2.2,Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License,Edition A/C,Permissive runtime/dev dependency
+python_package,pymupdf4llm,2.2,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+python_package,pymupdf_layout,2.2,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+python_package,pyparsing,3.3.4,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,PySocks,1.7.1,BSD,Edition A/C,Permissive runtime/dev dependency
+python_package,pytest,9.2.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,pytest-cov,7.1.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,python-dateutil,2.9.0.post0,Dual License,Edition A/C,Permissive runtime/dev dependency
+python_package,python-dotenv,1.2.4,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,python-slugify,9.2.1,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,PyYAML,6.0.5,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,RapidFuzz,4.0.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,rdflib,7.6.0,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,referencing,0.37.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,requests,2.34.2,Apache-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,rpds-py,2026.9.1,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,scikit-learn,1.10.0,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,scipy,1.18.1,"Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",Edition A/C,Permissive runtime/dev dependency
+python_package,six,1.17.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,sortedcontainers,2.4.0,Apache 2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,soupsieve,4.1.5,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,starlette,1.11.2,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,tabulate,0.10.0,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,text-unidecode,1.3,Artistic License,Edition A/C,Permissive runtime/dev dependency
+python_package,threadpoolctl,3.8.0,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,tqdm,4.70.2,MPL-2.0 AND MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,traitlets,5.16.1,BSD 3-Clause License,Edition A/C,Permissive runtime/dev dependency
+python_package,truststore,0.10.5,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,typing-inspection,0.4.5,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,typing_extensions,4.16.0,PSF-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,tzdata,2026.6,Apache-2.0,Edition A/C,Permissive runtime/dev dependency
+python_package,urllib3,2.8.1,MIT,Edition A/C,Permissive runtime/dev dependency
+python_package,uvicorn,0.58.0,BSD-3-Clause,Edition A/C,Permissive runtime/dev dependency
+python_package,webencodings,0.6.1,UNKNOWN,Edition A/C,Permissive runtime/dev dependency
+npm_package,@fontsource-variable/inter,^6.0.0,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,@fontsource-variable/noto-sans-devanagari,^6.0.1,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,@fontsource/noto-sans-devanagari,^6.0.1,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,@react-three/drei,^10.7.9,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,@react-three/fiber,^9.8.2,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,@tanstack/react-query,^5.108.9,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,lucide-react,^1.96.0,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,motion,^15.0.3,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,react,^19.3.1,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,react-dom,^19.3.1,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,react-router-dom,^7.18.8,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,three,^0.188.0,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,zod,^4.6.7,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+npm_package,zustand,^5.1.1,MIT/Apache-2.0,Edition A/C,Bundled into frontend/dist
+model,ddxplus_bayesian_eig_v3,3.1.0,CC-BY-4.0 (derived weights),Edition A/C,artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz
+model,openai/whisper-large-v3-turbo,v3-turbo,MIT,Model-Pack,artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/model.safetensors
+model,hexgrad/Kokoro-82M,v1.0,Apache-2.0,Model-Pack,artifacts/voice_v7_0_a/models/tts/kokoro_v1_0/kokoro-v1.0.onnx
+model,bol-tts-marathi-q8,q8,Apache-2.0,Model-Pack,artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/onnx/model_q8.onnx
+model,rotary-indictrans2-indic-en-dist-200M,200M,MIT,Model-Pack,artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/config.json
+model,paraphrase-multilingual-MiniLM-L12-v2,v2,Apache-2.0,Model-Pack,artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/model.safetensors
+3d_asset,MPFB2/MakeHuman Doctor Rig,v7.0b,CC0-1.0,Edition A/C,frontend/public/assets/doctor/doctor_primary.glb
+3d_asset,BodyParts3D Patient Anatomy,v6.0b,CC-BY-SA-2.1-JP (with attribution),Edition A/C,frontend/public/assets/anatomy/patient_anatomy.glb
+font,Inter & Noto Sans Devanagari,woff2,OFL-1.1,Edition A/C,frontend/dist/index.html
+native_ext,espeakng-loader / phonemizer / piper-tts,0.2.4/3.6.0/1.9.2,GPL-3.0,Edition B Optional Only,voice/workers/voice_worker_server.py

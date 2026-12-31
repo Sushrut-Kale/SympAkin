@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(r"S:\SympAkin")
+ROOT = Path(os.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[2])).resolve()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

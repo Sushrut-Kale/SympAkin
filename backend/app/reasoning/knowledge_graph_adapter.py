@@ -19,7 +19,8 @@ from backend.app.reasoning.schemas import (
     ScoreType,
 )
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 
 
 def execute_knowledge_graph_adapter(

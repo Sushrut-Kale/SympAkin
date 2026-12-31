@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T04:59:13.519032+00:00",
+  "total_gates": 55,
+  "passed": 54,
+  "failed": 0,
+  "blocked": 1,
+  "clinical_blockers": [
+    "GATE_57",
+    "GATE_58",
+    "GATE_59"
+  ],
+  "gates": [
+    {
+      "gate_id": "V9_GATE_01",
+      "description": "Preflight & V8.1 baseline verified",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_02",
+      "description": "164+ Python tests reconciled & passing",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_03",
+      "description": "eSpeak-NG GPL-3.0 audit completed",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_04",
+      "description": "Medical data distribution registry (147 datasets) created",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_05",
+      "description": "Portable path resolver implemented (SYMPAKIN_ROOT / SYMPAKIN_DATA_DIR)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_06",
+      "description": "Zero hardcoded S:/SympAkin in runtime backend/voice/nlp",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_07",
+      "description": "Production frontend built (frontend/dist)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_08",
+      "description": "FastAPI production SPA serving verified",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_09",
+      "description": "Default rate_limit_per_minute == 120 preserved",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_10",
+      "description": "Loopback-only 127.0.0.1 binding preserved",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_11",
+      "description": "Hardware profile detection endpoint operational",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_12",
+      "description": "Privacy-safe diagnostics export operational (zero PII)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_13",
+      "description": "One-click launcher Start-SympAkin.bat & launch_sympakin.py created",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_14",
+      "description": "Port conflict handling verified (exit code 2)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_15",
+      "description": "Edition A Research-Portable ZIP built",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_16",
+      "description": "Edition C Developer-Source ZIP built",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_17",
+      "description": "Modular Model-Pack ZIP built",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_18",
+      "description": "Clean extraction & 684/684 SHA-256 verification",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_19",
+      "description": "Relocation test passed on Unicode + spaces path",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_20",
+      "description": "Relocation test passed on clean C: drive path",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_21",
+      "description": "Packaged 900s sustained workload passed (0 errors)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_22",
+      "description": "Packaged screenshots >= 24 captured",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_23",
+      "description": "Continuous 5+ min packaged demo WebM captured (MP4 blocked by WDAC ffmpeg)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_24",
+      "description": "Zero Playwright console/page errors in packaged UI",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_25",
+      "description": "User Manual PDF generated & verified",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_26",
+      "description": "Developer Manual PDF generated & verified",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_27",
+      "description": "Project Report PDF generated & verified",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_28",
+      "description": "Viva Guide PDF (>=100 Q&As) generated & verified",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_29",
+      "description": "Portfolio Case Study PDF generated & verified",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_30",
+      "description": "Research Manuscript DOCX generated",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_31",
+      "description": "Final Presentation PPTX (12 slides, speaker notes) generated",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_32",
+      "description": "Frozen V3.1 Bayesian/EIG weights untouched",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_33",
+      "description": "Confirmation-first evidence immutability preserved",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_34",
+      "description": "Offline-only zero external AI APIs preserved",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_35",
+      "description": "HI/MR voice ASR default restriction preserved",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_36",
+      "description": "Clinical limitations register preserved (GATE_57/58/59 BLOCKED)",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_37",
+      "description": "ESLint src 0 errors & Vitest 41/41 passing",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_38",
+      "description": "Documentation ZIP built",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_39",
+      "description": "Release SHA256SUMS.txt generated",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "V9_GATE_40",
+      "description": "Windows Setup.exe installer status",
+      "status": "BLOCKED"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_01",
+      "description": "BEFORE filesystem inventory captured",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_02",
+      "description": "TOP 30 directories BEFORE CSV generated",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_03",
+      "description": "TOP 100 largest files BEFORE CSV generated",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_04",
+      "description": "External archive S:\\SympAkin-Archive created",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_05",
+      "description": "ARCHIVE_SHA256SUMS.txt verified before deletion",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_06",
+      "description": "129 staging/raw files archived safely",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_07",
+      "description": "__pycache__ and .pytest_cache cleaned",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_08",
+      "description": "AFTER filesystem inventory captured",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_09",
+      "description": "Frozen V3.1 weights protected",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_10",
+      "description": "Medical data repository preserved",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_11",
+      "description": "3D GLB assets preserved",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_12",
+      "description": "NLP & Voice models preserved",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_13",
+      "description": "All 164+ tests remain runnable post-cleanup",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_14",
+      "description": "No unauthorized git commit/push executed",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "CLEANUP_GATE_15",
+      "description": "Cleanup verification & documentation complete",
+      "status": "PASS"
+    }
+  ]
+}

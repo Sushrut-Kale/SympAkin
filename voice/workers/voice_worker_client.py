@@ -88,7 +88,7 @@ class VoiceWorkerClient:
 
             self._proc = subprocess.Popen(
                 cmd,
-                cwd=str(Path(r"S:\SympAkin")),
+                cwd=str(Path(os.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[2])).resolve()),
                 env=env,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,

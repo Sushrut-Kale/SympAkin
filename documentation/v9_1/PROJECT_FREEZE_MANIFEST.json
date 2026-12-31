@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "SYMPAKIN_V9_1_0_FINAL_RESEARCH",
+  "version": "9.1.0",
+  "frozen_at_utc": "2026-12-31T17:15:03.261634+00:00",
+  "classification": "FINAL CONTROLLED PORTABLE RESEARCH RELEASE \u2014 INSTALLER BLOCKED",
+  "frozen_v3_1_weights_sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+  "git_commit_or_push_performed": false,
+  "v10_development_started": false
+}

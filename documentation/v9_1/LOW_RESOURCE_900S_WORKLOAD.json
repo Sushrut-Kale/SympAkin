@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "label": "LOW_RESOURCE_900S",
+  "generated_at_utc": "2026-12-31T17:14:35.762Z",
+  "target_url": "http://127.0.0.1:8026",
+  "duration_seconds": 902.4,
+  "cycles": 267,
+  "errors": 0,
+  "rate_limit_per_minute": 120,
+  "p50_cycle_ms": 168.57,
+  "p95_cycle_ms": 212.35,
+  "p99_cycle_ms": 225.81,
+  "vram_start_mb": null,
+  "vram_end_mb": null,
+  "harness_rss_start_mb": 59,
+  "harness_rss_end_mb": 60,
+  "pass": true
+}

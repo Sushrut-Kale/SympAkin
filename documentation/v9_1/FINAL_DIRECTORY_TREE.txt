@@ -1,0 +1,150 @@
+SympAkin/
+├── .env.example
+├── .git/ [env/vcs]
+├── .gitignore
+├── .venv/ [env/vcs]
+├── .venv_mt/ [env/vcs]
+├── .venv_nlp/ [env/vcs]
+├── .venv_voice/ [env/vcs]
+├── artifacts/
+│   ├── association_v5_0_b/
+│   ├── cache/
+│   ├── conversation_v4_1/
+│   ├── digital_human_v7_0_b/
+│   ├── evaluation_v5_0_e/
+│   ├── evaluation_v5_0_e_r/
+│   ├── frontend_v6_0_a/
+│   ├── frontend_v6_0_b/
+│   ├── frontend_v6_0_c/
+│   ├── manifests/
+│   ├── models/
+│   ├── multi_engine_v5_0_d/
+│   ├── multilingual_v7_1/
+│   ├── nlp_v4_0_c/
+│   ├── nlp_v4_0_e/
+├── backend/
+│   ├── __init__.py
+│   ├── app/
+│   ├── configs/
+│   ├── tests/
+├── benchmarks/
+│   ├── results/
+├── configs/
+│   ├── v3_config.yaml
+├── documentation/
+│   ├── ABLATION_STUDY_REPORT.md
+│   ├── ADAPTIVE_QUESTIONING_REPORT.md
+│   ├── ALGORITHM_RESEARCH_REPORT.md
+│   ├── ALGORITHM_SELECTION_MATRIX.md
+│   ├── API_DOCUMENTATION.md
+│   ├── BACKEND_ARCHITECTURE.md
+│   ├── BACKEND_RELIABILITY_REPORT.md
+│   ├── BENCHMARK_ISOLATION_REPORT.md
+│   ├── BENCHMARK_RESULTS.md
+│   ├── DATA_CARD.md
+│   ├── DATA_LEAKAGE_AUDIT.md
+│   ├── DATA_LEAKAGE_THREAT_MODEL.md
+│   ├── DATA_SPLIT_MANIFEST.json
+│   ├── DATABASE_SCHEMA.md
+│   ├── DATASET_VERSION_MANIFEST.json
+├── experiments/
+│   ├── baseline_comparison/
+│   ├── calibration/
+│   ├── coverage.json
+├── frontend/
+│   ├── dist/
+│   ├── e2e/
+│   ├── eslint.config.mjs
+│   ├── index.html
+│   ├── node_modules/
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── playwright.config.ts
+│   ├── public/
+│   ├── README.md
+│   ├── scripts/
+│   ├── src/
+│   ├── tsconfig.json
+│   ├── tsconfig.tsbuildinfo
+│   ├── vite.config.ts
+├── medical_data_repository/
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── 00_source_research/
+│   ├── 01_registry/
+│   ├── 02_raw/
+│   ├── 03_extracted/
+│   ├── 04_standardized/
+│   ├── 05_integrated/
+│   ├── 06_quality_reports/
+│   ├── 07_documentation/
+│   ├── 08_scripts/
+│   ├── 09_logs/
+│   ├── 10_tests/
+│   ├── 11_exports/
+│   ├── 12_reasoning_v5_0_a/
+├── ml/
+│   ├── __init__.py
+│   ├── association_reasoning/
+│   ├── baselines/
+│   ├── configs/
+│   ├── evaluation/
+│   ├── knowledge_engineering/
+│   ├── model_registry/
+│   ├── preprocessing/
+│   ├── probabilistic_expansion/
+│   ├── scripts/
+│   ├── tests/
+│   ├── training/
+├── nlp/
+│   ├── __init__.py
+│   ├── annotation/
+│   ├── attributes/
+│   ├── cli.py
+│   ├── configs/
+│   ├── context/
+│   ├── conversation/
+│   ├── core/
+│   ├── data/
+│   ├── dialogue/
+│   ├── entity_linking/
+│   ├── entity_recognition/
+│   ├── evaluation/
+│   ├── experiments/
+│   ├── hybrid/
+├── pyproject.toml
+├── releases/
+├── requirements_v3_1.lock.txt
+├── requirements_v4_0_c_train.lock.txt
+├── scripts/
+│   ├── check_sympakin_environment.ps1
+│   ├── freeze_v2_snapshot.py
+│   ├── generate_phase15_docs.py
+│   ├── generate_v3_1_docs.py
+│   ├── launch_sympakin.py
+│   ├── maintenance/
+│   ├── run_performance_load_benchmark.py
+│   ├── run_phase2_leakage_audit.py
+│   ├── run_v3_1_probes.py
+│   ├── run_v3_1_verification_suite.py
+│   ├── start_sympakin_dev.ps1
+│   ├── stop_sympakin_dev.ps1
+│   ├── v9_0/
+│   ├── v9_1/
+├── Start-SympAkin.bat
+├── voice/
+│   ├── __init__.py
+│   ├── alignment/
+│   ├── audio/
+│   ├── configs/
+│   ├── evaluation/
+│   ├── integration/
+│   ├── multilingual/
+│   ├── phonemes/
+│   ├── scripts/
+│   ├── stt/
+│   ├── tests/
+│   ├── tts/
+│   ├── vad/
+│   ├── visemes/
+│   ├── workers/

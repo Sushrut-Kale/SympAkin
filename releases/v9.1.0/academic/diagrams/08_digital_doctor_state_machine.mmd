@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> BOOTING
+    BOOTING --> IDLE: Assets Ready
+    IDLE --> LISTENING: Mic / Input Focus
+    LISTENING --> THINKING: Backend Request Active
+    THINKING --> NOTE_TAKING: Proposals Received
+    NOTE_TAKING --> SPEAKING: TTS Audio Playing
+    SPEAKING --> IDLE: Playback Complete
+    THINKING --> SAFETY_ALERT: Red-Flag Triggered
+    SAFETY_ALERT --> IDLE: Acknowledged

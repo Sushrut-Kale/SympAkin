@@ -4,8 +4,7 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "S:\\SympAkin\\frontend\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "e2e/v8_0_full_system.spec.ts",
-      "--workers=1"
+      "--list"
     ],
     "configFile": "S:\\SympAkin\\frontend\\playwright.config.ts",
     "rootDir": "S:/SympAkin/frontend/e2e",
@@ -18,18 +17,14 @@
     "grep": {},
     "grepInvert": null,
     "maxFailures": 0,
-    "metadata": {
-      "actualWorkers": 1
-    },
+    "metadata": {},
     "preserveOutput": "always",
     "projects": [
       {
         "outputDir": "S:/SympAkin/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "id": "",
         "name": "",
         "testDir": "S:/SympAkin/frontend/e2e",
@@ -47,9 +42,7 @@
         "outputDir": "S:\\SympAkin\\frontend\\test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "name": "",
         "testDir": "S:\\SympAkin\\frontend\\e2e",
         "snapshotDir": "S:\\SympAkin\\frontend\\e2e",
@@ -109,6 +102,248 @@
   },
   "suites": [
     {
+      "title": "body_map.spec.ts",
+      "file": "body_map.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SympAkin V6.0-B Interactive 3D Patient Anatomy & Doctor Integration E2E",
+          "file": "body_map.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "executes complete spatial localization workflow, offline checks, & captures visual evidence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c72e98d23bc62f353203-f855f5752d6139d581b8",
+              "file": "body_map.spec.ts",
+              "line": 16,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "consultation.spec.ts",
+      "file": "consultation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SympAkin V6.0-A Virtual Hospital Full E2E Consultation & Visual Audit",
+          "file": "consultation.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "executes 25-scenario end-to-end verification, offline audit, quality tiers, & captures 18 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4a3d4ba29347e6be15b4-fe91b33256343e53c84d",
+              "file": "consultation.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "handles 409 stale revision recovery, worker degraded mode, and backend unavailable cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4a3d4ba29347e6be15b4-e486e2494d8c290dda8a",
+              "file": "consultation.spec.ts",
+              "line": 178,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "v6_0_c_complete.spec.ts",
+      "file": "v6_0_c_complete.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SympAkin V6.0-C Complete Virtual Hospital & Visual Qualification Suite",
+          "file": "v6_0_c_complete.spec.ts",
+          "line": 30,
+          "column": 6,
+          "specs": [
+            {
+              "title": "executes 42 real browser scenarios, captures 25 screenshots & 65s+ demo video",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "98bd1e0aa3abddf23c38-cf760bbecbf043678b11",
+              "file": "v6_0_c_complete.spec.ts",
+              "line": 31,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "v7_0_a_voice_complete.spec.ts",
+      "file": "v7_0_a_voice_complete.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SympAkin V7.0-A Complete Offline Voice Consultation E2E Suite",
+          "file": "v7_0_a_voice_complete.spec.ts",
+          "line": 38,
+          "column": 6,
+          "specs": [
+            {
+              "title": "executes 32 real browser voice scenarios, captures 14 screenshots & live synthesized audio",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6fe8e8c3f43e86ca13ff-27e2b01db6bbcd92bc4f",
+              "file": "v7_0_a_voice_complete.spec.ts",
+              "line": 39,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "v7_0_b_digital_human.spec.ts",
+      "file": "v7_0_b_digital_human.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SympAkin V7.0-B Digital Human Full Live Qualification (42 Scenarios)",
+          "file": "v7_0_b_digital_human.spec.ts",
+          "line": 65,
+          "column": 15,
+          "specs": [
+            {
+              "title": "Executes 42 live browser digital-human, lip-sync, voice, anatomy, safety, and fallback scenarios",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "S:\\SympAkin\\frontend\\e2e\\v7_0_b_digital_human.spec.ts",
+                        "line": 65,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9c1f28b7f39b0481eb1d-b0a224bc7edc6aac38e9",
+              "file": "v7_0_b_digital_human.spec.ts",
+              "line": 68,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "v7_1_multilingual.spec.ts",
+      "file": "v7_1_multilingual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V7.1 Multilingual Virtual Hospital — 52 Live Scenarios",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "273e5058e82b6a28d9f6-f889ee9efa667ba081de",
+          "file": "v7_1_multilingual.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
       "title": "v8_0_full_system.spec.ts",
       "file": "v8_0_full_system.spec.ts",
       "column": 0,
@@ -120,33 +355,13 @@
           "tags": [],
           "tests": [
             {
-              "timeout": 420000,
+              "timeout": 360000,
               "annotations": [],
               "expectedStatus": "passed",
               "projectId": "",
               "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 54114,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-30T19:51:23.214Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "video",
-                      "contentType": "video/webm",
-                      "path": "S:\\SympAkin\\frontend\\test-results\\v8_0_full_system-SympAkin--77287-er-Scenarios-32-Screenshots\\video.webm"
-                    }
-                  ]
-                }
-              ],
-              "status": "expected"
+              "results": [],
+              "status": "skipped"
             }
           ],
           "id": "5f41d40bf47aa4614a73-37740b542e6c58ad86e6",
@@ -155,14 +370,70 @@
           "column": 1
         }
       ]
+    },
+    {
+      "title": "v8_1_demo_capture.spec.ts",
+      "file": "v8_1_demo_capture.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SympAkin V8.1 Continuous Live Application Demonstration (~320s)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d68f856ad80e0375a144-74a51fc80afc59a64990",
+          "file": "v8_1_demo_capture.spec.ts",
+          "line": 10,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "v8_1_rc_verification.spec.ts",
+      "file": "v8_1_rc_verification.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SympAkin V8.1 RC1 — Live Browser Verification, ASR Identity, Restrictions, Polish & Security",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2f00b42ca49f8bd5e02f-648db162012d34d03a2a",
+          "file": "v8_1_rc_verification.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-30T19:51:22.391Z",
-    "duration": 55354.334,
-    "expected": 1,
-    "skipped": 0,
+    "startTime": "2026-12-31T15:23:24.125Z",
+    "duration": 207.269,
+    "expected": 0,
+    "skipped": 10,
     "unexpected": 0,
     "flaky": 0
   }

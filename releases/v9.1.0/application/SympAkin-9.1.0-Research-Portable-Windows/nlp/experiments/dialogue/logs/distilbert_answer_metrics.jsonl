@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-24T15:35:53Z", "run_name": "distilbert_answer", "epoch": 1, "train_loss": 0.25899, "val_macro_f1": 0.995, "val_weighted_f1": 0.996, "val_accuracy": 0.996}
+{"timestamp": "2026-12-24T15:36:31Z", "run_name": "distilbert_answer", "epoch": 2, "train_loss": 0.02518, "val_macro_f1": 0.995, "val_weighted_f1": 0.996, "val_accuracy": 0.996}

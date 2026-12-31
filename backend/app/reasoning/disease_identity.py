@@ -9,7 +9,8 @@ from typing import Any
 
 import pandas as pd
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 
 SUSCEPTIBILITY_LOCUS_EXCLUSIONS = frozenset({"CANDIS_a5a6aaa1fa839e"})
 OTHER_COMPARATOR_CLASSES = frozenset({"OTHER_ED_DIAGNOSIS", "OTHER_AMB_DIAGNOSIS"})

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T00:11:33.361938+00:00",
+  "zip_tested": "S:\\SympAkin\\releases\\v9.0.0\\SympAkin-V9.0.0-Research-Portable.zip",
+  "relocation_tests": [
+    {
+      "label": "unicode_and_spaces_S_drive",
+      "path": "S:\\SympAkin_Reloc_Test\\SympAkin \u03b1 \u091f\u0947\u0938\u094d\u091f Release",
+      "checksums_verified": 684,
+      "frontend_served_200": true,
+      "root_isolated": true,
+      "data_dir_isolated": true,
+      "rate_limit_per_minute": 120,
+      "consultation_roundtrip_ok": true,
+      "port_conflict_handled_cleanly": true,
+      "error_response_sanitized": true,
+      "status": "PASS"
+    },
+    {
+      "label": "clean_install_C_drive",
+      "path": "C:\\Temp\\SympAkin_V9_Clean_Install",
+      "checksums_verified": 684,
+      "frontend_served_200": true,
+      "root_isolated": true,
+      "data_dir_isolated": true,
+      "rate_limit_per_minute": 120,
+      "consultation_roundtrip_ok": true,
+      "port_conflict_handled_cleanly": true,
+      "error_response_sanitized": true,
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS"
+}

@@ -13,7 +13,8 @@ from rapidfuzz import fuzz, process
 
 from backend.app.core.exceptions import RepositoryUnavailableError
 
-ROOT = Path(r"S:\SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 DATA_REPO = ROOT / "medical_data_repository"
 
 

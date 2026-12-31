@@ -8,7 +8,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 DDXPLUS_META_PATH = ROOT / "artifacts" / "models" / "ddxplus_bayesian_eig_v3" / "ddxplus_metadata.json"
 BP3D_MANIFEST_PATH = ROOT / "artifacts" / "assets_staging" / "bodyparts3d" / "bodyparts3d_manifest.json"
 ANAT_EXPORT_REPORT = ROOT / "frontend" / "public" / "assets" / "anatomy" / "manifests" / "patient_anatomy_export_report.json"

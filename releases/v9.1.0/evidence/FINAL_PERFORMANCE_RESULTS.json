@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T08:32:31.848Z",
+  "cold_startup_ms": 15168,
+  "warm_startup_ms": 33579,
+  "keyboard_focus_active_tag": "A",
+  "console_errors_count": 0,
+  "canonical_screenshots": 13,
+  "demo_webm_bytes": 29466487
+}

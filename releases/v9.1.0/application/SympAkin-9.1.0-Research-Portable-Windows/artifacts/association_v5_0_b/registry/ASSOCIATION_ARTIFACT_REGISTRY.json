@@ -1,0 +1,486 @@
+{
+  "registry_version": "5.0.0-b",
+  "created_utc": "2026-12-25T13:30:48.239807+00:00",
+  "default_production_bayesian_engine": "ddxplus_bayesian_eig:3.1",
+  "association_engines_activated_in_sessions": false,
+  "entries": [
+    {
+      "engine_id": "sympakin_association_research_only_cohort_0_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 0,
+      "license_profile": "research_only",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 48,
+      "indexed_symptoms": 654,
+      "dedup_edges": 1438,
+      "artifact_checksums": {
+        "conflict_csr.npz": "e3db4d2b70ce8e0ad457f131e4006f2aa2b1bec9a1b5b9f389e92c5865db0644",
+        "dedup_edges.parquet": "baa45acab7dc2f7b8b276106265821ec95ed75273cec3ce63458b7175a2320a9",
+        "excl_csr.npz": "e3db4d2b70ce8e0ad457f131e4006f2aa2b1bec9a1b5b9f389e92c5865db0644",
+        "freq_hi_csr.npz": "ac5443412b2eb9e619716e0c4c83f09c730183d9172aa2c829402931c36d5fb5",
+        "freq_lo_csr.npz": "d004bcbacade12219d4e4f45bb0239fa5d8ca1f8bf75d9fda21f120c33464a4a",
+        "indexed_diseases.parquet": "62e13d30bcc6a0bd274995d3943063986814adc11b26014c3894b3de10487a17",
+        "indexed_symptoms.parquet": "2fbff2e9b690b909f06641749fac2daf86f000cec1ef43115378a56dad2c0fc2",
+        "lin_csr.npz": "bd805e477e6a3a6b0d8c838999e0b762087a6637baa7bad1ad9df10734b61ae8",
+        "permitted_questions.parquet": "3c38d1c702cb79e12072ebacdc287c4d1e9f2a6d10663473684901ee10da4d6a",
+        "pos_assoc_csr.npz": "940385c5dc8ffc899fb5028fddd3c95995e1e289ac5414b576e16f02f886bea5",
+        "q_cov_csr.npz": "5c35935803ac2f49f19041d34cc001b84e336e310b0624235eec42b5c085c4f5",
+        "qual_csr.npz": "4c58a08f8cec0388801f9aed5f0884a79fd1d8f7efd76620cf00c441aef3e25f",
+        "symptom_weights.npz": "a1863ddd632a155c6f90837cd311d5d01b754ed8477ed43d0ea9ea17dbbb853c"
+      },
+      "development_metrics": {},
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_research_only_cohort_1_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 1,
+      "license_profile": "research_only",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 200,
+      "indexed_symptoms": 3213,
+      "dedup_edges": 8718,
+      "artifact_checksums": {
+        "conflict_csr.npz": "1f7fdc0ea247b129d6ea5f78136fd5fb15ddd65c2605b7843cf2bb9c97e01eac",
+        "dedup_edges.parquet": "6e866d9564cf7fcc2c5fabf80ededf3d71a101159fa58ddedd1aa6ed8480332c",
+        "excl_csr.npz": "60a81e7a919b7aae2fb8ce4e67004d79fb6ab586c4f1f220276276b490159167",
+        "freq_hi_csr.npz": "b82e63e66ed2e0a90b008c4bd79e94111be8cf94b40de9dd7b8adfac4c700a86",
+        "freq_lo_csr.npz": "2a88845d971677bf99fd1993fa960c033ff686e252099228a506891f77a08485",
+        "indexed_diseases.parquet": "ea1d3b4cbebd605116e9a1553bad3f15fbb9d79cef0de4e7f4b51d8cc85f01b1",
+        "indexed_symptoms.parquet": "8fb1ac6a9eef9315d2fc4d2173b3ce20b764da549de517eb3a7699c30c43b821",
+        "lin_csr.npz": "8664d990564a142b48a22b50f21110eefb7a36326dbdbd1c39fc115a024d39eb",
+        "permitted_questions.parquet": "6c79f6ab9f731521080e5e0621a8b86435fb1e94d97d816d15a9c416247207e5",
+        "pos_assoc_csr.npz": "63f09ce46884572ab6e5a5ab775122e9f8532a284070c0a8ff5f134d002f6a46",
+        "q_cov_csr.npz": "795a50e97a0211d2ea130bfd72d2e0cca552737602ac191eb1dde8ec1b8a037f",
+        "qual_csr.npz": "ce0350b66c968cf051953d9af3448b5765cf99f2bf02e9624bdb61d15c9c8591",
+        "symptom_weights.npz": "e9c2cf581c5be2490fe1a9dfc3ac32e559fb90d5c1ccdb99f92d6ead8251d9e5"
+      },
+      "development_metrics": {},
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_research_only_cohort_2_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 2,
+      "license_profile": "research_only",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 500,
+      "indexed_symptoms": 5373,
+      "dedup_edges": 22868,
+      "artifact_checksums": {
+        "conflict_csr.npz": "aa02789fae648f46e78ab34def8229f9b664c1b2d64f85938d0156b5c2721e54",
+        "dedup_edges.parquet": "e9cfb7a24b2efd06de0e61267840a219d8f0c0631c5964e69f4e496e60980093",
+        "excl_csr.npz": "c42d05aa6efadce227bd5a61670ca9b49feb74a6c78fe88365a0b26d9e47e051",
+        "freq_hi_csr.npz": "4c24eb0f9a04cbfba5e394e262b843d188e265027f94dadbec1996ef030fe07d",
+        "freq_lo_csr.npz": "600adf413bd15f449bb55ed5ad355f925a8a7dc0a8e0db9084a9944811467392",
+        "indexed_diseases.parquet": "cbbe171e04b45c87cd87eefb3b46c7d99ee7583cfb086e3d594b83c306fcde08",
+        "indexed_symptoms.parquet": "08b52ab7524767d48449ab1fdc3bfe89e3a48ae34039466c9a7dcfd0a3f95719",
+        "lin_csr.npz": "4295b6c2e2e8dfdfc16125aaccee5dc693fc719e4daa2b0d57959f3a0ad76a54",
+        "permitted_questions.parquet": "b0ef2696b7ed535b3435d5f4023413f464368efeeacf7e9e7e0c30a5a13fddfe",
+        "pos_assoc_csr.npz": "9a9f998ada30afb6bdfcdffbdd976020df97b2aad6eac4c8cb5924cbf90f63d7",
+        "q_cov_csr.npz": "a0407175e5430c4e0716b1126947db2e62e5564d4f8837b5ce1ee2cb649e2b7d",
+        "qual_csr.npz": "f33288b2f0199556c4f6f512b18769af1564b23ef0aa5ca341649dd990cf4819",
+        "symptom_weights.npz": "3deeb737dbea4dc989c77d06ca757fe4f9264ec8fcfd9067770027a3af438329"
+      },
+      "development_metrics": {},
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_research_only_cohort_3_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 3,
+      "license_profile": "research_only",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 1000,
+      "indexed_symptoms": 7328,
+      "dedup_edges": 46108,
+      "artifact_checksums": {
+        "conflict_csr.npz": "47adf61001328e8d9ad2cb095f868e25745595c9d53785551751b4cd55e4cf75",
+        "dedup_edges.parquet": "5a3114cb1e65089eb35ef58f027adbbacb591a40b0ed29f6382b740e7cc09449",
+        "excl_csr.npz": "6349d17490f822db5eef92a66ad9be82587fcbead666ee03f76fb465551faedb",
+        "freq_hi_csr.npz": "83d7e8a6fcb9df80c68cf328c7fad0bcafa69a5d4a564f7d592c5865dfa12935",
+        "freq_lo_csr.npz": "8710c7f601b05661b6718a85bc7ccdf9f6803b8faa29ca5a5f070b9d2eb4763d",
+        "indexed_diseases.parquet": "f98efdef47052c065e004876e4f5cf593a8f0f82cd1f173a6d1f65c2ac59ebf5",
+        "indexed_symptoms.parquet": "f78b39ae0778c2d20d411e302e738e1999188cade40ceccfecdbc37be5467ab8",
+        "lin_csr.npz": "2c17f0c3fb7af290e4eb373f756f39acc0212e778caddbb902116f666a4b4959",
+        "permitted_questions.parquet": "62e6ce033fe76d01626cd4bcf77c845cdb242c093cfdfb09938bfb9ebfd7c8ef",
+        "pos_assoc_csr.npz": "1a116d5572380979f21a0299210dad19f620345ff3eaa56c843eeeaa23f9da8e",
+        "q_cov_csr.npz": "8c089b2dd676c59ec20e13325a7df38793809973ad3f2988beb40100da093233",
+        "qual_csr.npz": "11b042d145fe3f1ba11157cc98eef7584109e4e93c63992075ad3149c9bb47ab",
+        "symptom_weights.npz": "e61a8ad1697a2b094ef7f3928eff7e40d38d4c93d17b42da46951c3732d36fe4"
+      },
+      "development_metrics": {},
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_research_only_cohort_4_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 4,
+      "license_profile": "research_only",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 13079,
+      "indexed_symptoms": 14808,
+      "dedup_edges": 355977,
+      "artifact_checksums": {
+        "conflict_csr.npz": "40f97f362e6cef041c003a2a68c2945af07e3052b7e9ca698c3b303695cea789",
+        "dedup_edges.parquet": "b2d86aa5eaf43109a3647c8c1d7d9c5f782afb56eed468d661e96bd68e2de390",
+        "excl_csr.npz": "442e1f527d3af815968dbbc1707f8bf0243db85fac0976248de5fe531af78765",
+        "freq_hi_csr.npz": "0814ad25bac273b2090d898ea0859eb19c4fa095d0392ce9ad35457cad56f96a",
+        "freq_lo_csr.npz": "73075cf9c846c7f26ba5b24e2bd49b3e348d0aae7a7e0ee3cb1ffb6d99824c65",
+        "indexed_diseases.parquet": "38208621b6e4739771630592ca52fc2a517a07c402543b2ed2da12f5790c6400",
+        "indexed_symptoms.parquet": "ca7cb713a095bdcad91b91b22155b02369b8d0f2c2192b73c002cf9a30d1853e",
+        "lin_csr.npz": "9247c625c04eae57506041790005be8eb643c552a571e73fece2bf52d3c07ef4",
+        "permitted_questions.parquet": "7b69d32b84a9166283eb838f5636db46522165de22e7f6bc07ca3de53816482d",
+        "pos_assoc_csr.npz": "8fcc6b412b7b46ec3d8a26009e33be7508f70d7776ed5f783f3cbb48089e6bad",
+        "q_cov_csr.npz": "316006727eb69b0ded07fe6397963bd92c04abcf0910df0180e9dba52c2c3862",
+        "qual_csr.npz": "c731e762e3d3f5b3a17fa21c2fca09754ae6fee15de6b8de49c0593d164a410a",
+        "symptom_weights.npz": "d3aefd273c257d460fdda03dc00426fc2f2896f74c7336d63c2d871ada7bdceb"
+      },
+      "development_metrics": {
+        "n": 100,
+        "recall_retrieved": 1.0,
+        "top1": 0.64,
+        "top3": 0.83,
+        "top5": 0.85,
+        "top10": 0.91,
+        "top20": 0.96,
+        "mrr": 0.7412,
+        "mrr_ci95": [
+          0.681,
+          0.8113
+        ],
+        "ndcg_at_10": 0.7788,
+        "abstention_rate": 0.0,
+        "selective_top5_accuracy": 0.85
+      },
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_unrestricted_cohort_0_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 0,
+      "license_profile": "unrestricted",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 48,
+      "indexed_symptoms": 308,
+      "dedup_edges": 962,
+      "artifact_checksums": {
+        "conflict_csr.npz": "f0c0a81844b123d44706a6e4856a7e5f44ec5f71ef4807a3c7d5cfaef7dccae9",
+        "dedup_edges.parquet": "bad623ab28bcbff3603225ccbc32ccc0ac5392c65c577f334d419ec5bed75682",
+        "excl_csr.npz": "f0c0a81844b123d44706a6e4856a7e5f44ec5f71ef4807a3c7d5cfaef7dccae9",
+        "freq_hi_csr.npz": "93fffbab2d0b73da4f5667f4a93ff7531a00810ba2f8a3e26fc70df44c46395b",
+        "freq_lo_csr.npz": "62689e1b9a088437ae08137042ea23c1da23fe74c472dde616cbbfd364989fb5",
+        "indexed_diseases.parquet": "62e13d30bcc6a0bd274995d3943063986814adc11b26014c3894b3de10487a17",
+        "indexed_symptoms.parquet": "a7f177b46b0e836da2f76b0263a324a1873ca32b27748cf555db8c69149d53a6",
+        "lin_csr.npz": "370e8e573d3bbf195bbf3eed541500a840160abc6b61d00f359518452b8e4767",
+        "permitted_questions.parquet": "92eaf36d7c3e90548269898e4d4d10b72e429660acef9e15c64fc08ba06e7868",
+        "pos_assoc_csr.npz": "b99104f3f4077240b7aa786f878122eee5b1cc6bbd233332268926abee6d22fd",
+        "q_cov_csr.npz": "81eb788033f3be9014ef01b4cea5439e24a95f264618cd083f3271e73dabd444",
+        "qual_csr.npz": "2a6d24b6e48f1425b5a5897df13abc6619789f0fa72eb3a7c1f8b88490ad6f63",
+        "symptom_weights.npz": "983b941c9b2ab493da6c0300dc9fc266ba100b22e6d848f16245c5d8e2d67b04"
+      },
+      "development_metrics": {
+        "n": 48,
+        "recall_retrieved": 1.0,
+        "top1": 0.875,
+        "top3": 0.9792,
+        "top5": 1.0,
+        "top10": 1.0,
+        "top20": 1.0,
+        "mrr": 0.9278,
+        "mrr_ci95": [
+          0.8604,
+          0.9775
+        ],
+        "ndcg_at_10": 0.9461,
+        "abstention_rate": 0.0,
+        "selective_top5_accuracy": 1.0
+      },
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_unrestricted_cohort_1_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 1,
+      "license_profile": "unrestricted",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 158,
+      "indexed_symptoms": 1954,
+      "dedup_edges": 4496,
+      "artifact_checksums": {
+        "conflict_csr.npz": "de4a47033ffec1634b34464518554e25d9be8c52365493840d5e3e21ab977858",
+        "dedup_edges.parquet": "10c9ec50780d62b62016770c72836ea58a407049049249ba6c29b2ebfa862ce5",
+        "excl_csr.npz": "9fdb18432d9e6e38d2a637c75ebbb7f8a7f5e88b2fe15b9854011f2c3a3c83ba",
+        "freq_hi_csr.npz": "ca2bfade2ff89cb68139c7b141a5ffd2b0369879a46ec747d8b8ee0035e70aae",
+        "freq_lo_csr.npz": "439cf98bf3405fc0e5525cd327ee8f24a162c6b2fc424345706a1fec20d64a1e",
+        "indexed_diseases.parquet": "a4888c7d489da03b765ef173fbac3cdc6c19095a4cc5a703efbb3cbe0235e6d9",
+        "indexed_symptoms.parquet": "05b2767d99983fefc9c063eee55c92f7484db28378c2fa8e107e42622d738e48",
+        "lin_csr.npz": "2549d9d1e7971e4741e505095dddc557eb2f66a7be9642493c270748f82802e3",
+        "permitted_questions.parquet": "22f4c035be9a10e84ea28b8a9ce545f06c234cf31a0293bd011d2c3cb43704a5",
+        "pos_assoc_csr.npz": "226ce0c5539654ad9ed18195c8b18e6c55596c94684656e4da66878df732cbc9",
+        "q_cov_csr.npz": "d843512a8c1b18c0309547dbc0a437213352d373f310f6912f91231004c08e15",
+        "qual_csr.npz": "ecfca52b6f3fddf5e32fa073ed20c15a3c89e58dfcc22ba673dc41cba5bbe2e7",
+        "symptom_weights.npz": "6bf4ab5aa200b47b16ab2ff44e8f2237a53b04f217b3a70fba72e13fc75db072"
+      },
+      "development_metrics": {
+        "n": 100,
+        "recall_retrieved": 1.0,
+        "top1": 1.0,
+        "top3": 1.0,
+        "top5": 1.0,
+        "top10": 1.0,
+        "top20": 1.0,
+        "mrr": 1.0,
+        "mrr_ci95": [
+          1.0,
+          1.0
+        ],
+        "ndcg_at_10": 1.0,
+        "abstention_rate": 0.0,
+        "selective_top5_accuracy": 1.0
+      },
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_unrestricted_cohort_2_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 2,
+      "license_profile": "unrestricted",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 399,
+      "indexed_symptoms": 3584,
+      "dedup_edges": 12223,
+      "artifact_checksums": {
+        "conflict_csr.npz": "157cd39497ea027bf2bcf9aba4ed54dff76da9325a203cc8b14f675b3ede218f",
+        "dedup_edges.parquet": "8a2c054a0e95f475d8d5fb8595e418ebe7d3ed1479e154acc6070f0c1c407634",
+        "excl_csr.npz": "ed9ba2a1dc99bf05a79f3541603772d68a6cdd4c01f388884d50f9284cd14a1a",
+        "freq_hi_csr.npz": "66517dea85804c9a6e6ad8323d0cc1c11c6fcbc702bcd745476dd92910de7cf3",
+        "freq_lo_csr.npz": "225c105a4c4615fe7bd7816910684eb6eb33d974f92e228821fc3f1ad7de4071",
+        "indexed_diseases.parquet": "5277207eebcc29a68b1bbde3669aab968061975dfda44f8e12171dde4733491a",
+        "indexed_symptoms.parquet": "6eb5069d44285221c752ab48d468d3696765d40291bc18467fa8871ce68204c3",
+        "lin_csr.npz": "8f129c3486b64a18b779b902acc3e945f065c9e01c59c613da08e4ea6325aeb1",
+        "permitted_questions.parquet": "263afca4b332a49da9c368195baa2667d783406f924828af2c99ba0ec1a01354",
+        "pos_assoc_csr.npz": "1f7e4a3ca6e005238dd99b8d28f4a2780d5e9e0aff9d24915f75ae5cf4392894",
+        "q_cov_csr.npz": "ad9d0209682506dba38b44c82472a2d647873b1d94589b50d2f1a617b1fa6e26",
+        "qual_csr.npz": "91d9fa8f7cfb358130a95c8e99b71bc0c5d36b90451267fbb68a218d6b66e0c5",
+        "symptom_weights.npz": "4bea5176c8448d1036da012710a5f69bbd6e5eba8a4eca12c73f92cfacc59fea"
+      },
+      "development_metrics": {},
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_unrestricted_cohort_3_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 3,
+      "license_profile": "unrestricted",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 777,
+      "indexed_symptoms": 4960,
+      "dedup_edges": 24051,
+      "artifact_checksums": {
+        "conflict_csr.npz": "1ac5fc86024eef2775eb0db8f0fc1461d11426fb87a96743912664ca6cf31f5f",
+        "dedup_edges.parquet": "07fe726716de1e16356e24fd7dfd1b2b4ceac38c55b3b585930547877592e678",
+        "excl_csr.npz": "a67d88f4b08566365163cc699a2c8c3d98b3aef87b8c00e3d11d2abd3ed61072",
+        "freq_hi_csr.npz": "97ea24575cf573131ef952a2149f3a7249b01c3f67605246db5f7083c991d3ef",
+        "freq_lo_csr.npz": "591b88099ef2cdcb8c1a8e94c91d813a9266a97f19c698adad5597bf2bc0d842",
+        "indexed_diseases.parquet": "75da0479e2bd9eca1386e07a56aa45d9ccc0902a1dc2865f2b4ab30fe2869b8d",
+        "indexed_symptoms.parquet": "1f7bd2d398c3e8aaf107646410530f9fdc1a205301303467aa7c7d2145171eb7",
+        "lin_csr.npz": "fb0a62ad20109a6713c8091b3b0fd10bebd57fb00fcf92653140f45e2c86b894",
+        "permitted_questions.parquet": "263afca4b332a49da9c368195baa2667d783406f924828af2c99ba0ec1a01354",
+        "pos_assoc_csr.npz": "ebe8881ee0d89489dd9edce96709cf5fc264a0d32edb0799936ddb975d9acf37",
+        "q_cov_csr.npz": "d6c0b96f9767050ab7f00d8e82b92bb25cb67a976890b8e74746c70371095ed0",
+        "qual_csr.npz": "67860f4612f7bd18c596e5e4ee5449617b5421b912b138f2f269802a642f8dae",
+        "symptom_weights.npz": "ef9e3b3a01f3998d5300e5fa325c3a412da8de4e6cd6ccf7e6cf29cea1bbda5d"
+      },
+      "development_metrics": {},
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    },
+    {
+      "engine_id": "sympakin_association_unrestricted_cohort_4_v5_0_b",
+      "engine_version": "5.0.0-b",
+      "reasoning_type": "KNOWLEDGE_GRAPH_AND_FREQUENCY_ASSOCIATION_RANKING",
+      "supported_cohort": 4,
+      "license_profile": "unrestricted",
+      "supported_evidence_types": [
+        "PRESENT",
+        "ABSENT",
+        "UNCERTAIN",
+        "UNKNOWN",
+        "NOT_ASKED",
+        "NOT_APPLICABLE"
+      ],
+      "score_semantics": "ASSOCIATION_RELEVANCE_SCORE_NOT_DISEASE_PROBABILITY",
+      "indexed_diseases": 4535,
+      "indexed_symptoms": 8966,
+      "dedup_edges": 121483,
+      "artifact_checksums": {
+        "conflict_csr.npz": "9cac515b556d2931e8698e5f9e7931c5f02c8559ec53a3808be4ec69ccbe5150",
+        "dedup_edges.parquet": "de77bafffc6652b14fb1a597a0dacd8c59375f3fce680c5846c367ce3453957c",
+        "excl_csr.npz": "4ac6c708e8516e135f6674d8d77a4deecf07ddeb0cac33233af7b24dc9de8403",
+        "freq_hi_csr.npz": "4da5d1afc2f107910ea7a8b86a6f461b702ef9a5f8cef3c058fb8d4f95638591",
+        "freq_lo_csr.npz": "c907d2d362ff5378bf4394f3ea84a790132595f3b13222716fbc95475cd006ba",
+        "indexed_diseases.parquet": "3ddd6d35d56ffd44945fddb9ed680f80da05d599a201dc12202a212d2c9d1e4a",
+        "indexed_symptoms.parquet": "0c8b3aa6ab7a2f80d814f7b125869fff1e0939c198f351c1b8d60f72dc4c1b39",
+        "lin_csr.npz": "e89a41ceaa7e31b970e1d5af5f9f77865b0cf71610bfa88e2a8ae92bc462d2b3",
+        "permitted_questions.parquet": "9d6206a11fc9117972c2c8084aa7bd8478e633040dc68b69f092bc6d1c346fca",
+        "pos_assoc_csr.npz": "507e03cfcdf64907d34906db46964b723d9f9788d26c576205ea4931b2f27c39",
+        "q_cov_csr.npz": "3ba3b73e2b7a86a999cd82d9ab5fb9c20fe56b9f864ab78ea6f1d52afcd404c4",
+        "qual_csr.npz": "a681ffcbc35f50a84eaefaf14490e17bb6e8a3529ad2acd683eef9708021bf3c",
+        "symptom_weights.npz": "a16557d6ae8eb5fa84fa508b2be26085d3d38ab0be38aadcb3b8f0b5acb2fe18"
+      },
+      "development_metrics": {},
+      "independent_evaluation_status": "BLOCKED_PENDING_HUMAN_AND_CLINICAL_QUALIFICATION",
+      "clinical_validation_status": "UNVALIDATED_RESEARCH_PROTOTYPE",
+      "known_limitations": [
+        "Association scores are non-probabilistic IR/frequency/source-quality heuristics.",
+        "Does not replace V3.1 49-pathology Bayesian CPT engine.",
+        "Cohort 1-4 consist predominantly of rare diseases (HPO/Orphadata) lacking training patient cases."
+      ],
+      "activation_status": "RESEARCH_ONLY_DEVELOPMENT_NOT_ACTIVATED"
+    }
+  ]
+}

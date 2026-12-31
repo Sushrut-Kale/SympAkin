@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T08:15:40.513973+00:00",
+  "total_files": 258878,
+  "total_dirs": 24870,
+  "total_bytes": 116474572761,
+  "total_gb": 108.475,
+  "s_drive_free_gb": 195.023,
+  "top_level": {
+    "medical_data_repository": {
+      "files": 74903,
+      "gb": 64.601
+    },
+    "artifacts": {
+      "files": 3125,
+      "gb": 24.774
+    },
+    ".git": {
+      "files": 26750,
+      "gb": 6.758
+    },
+    ".venv_nlp": {
+      "files": 44710,
+      "gb": 4.901
+    },
+    ".venv_voice": {
+      "files": 36226,
+      "gb": 4.825
+    },
+    ".venv_mt": {
+      "files": 27659,
+      "gb": 0.841
+    },
+    ".venv": {
+      "files": 20284,
+      "gb": 0.721
+    },
+    "nlp": {
+      "files": 365,
+      "gb": 0.565
+    },
+    "frontend": {
+      "files": 23357,
+      "gb": 0.483
+    },
+    "documentation": {
+      "files": 1195,
+      "gb": 0.004
+    },
+    "ml": {
+      "files": 155,
+      "gb": 0.001
+    },
+    "backend": {
+      "files": 76,
+      "gb": 0.001
+    },
+    "scripts": {
+      "files": 20,
+      "gb": 0.0
+    },
+    "voice": {
+      "files": 40,
+      "gb": 0.0
+    },
+    "experiments": {
+      "files": 3,
+      "gb": 0.0
+    },
+    "benchmarks": {
+      "files": 3,
+      "gb": 0.0
+    },
+    ".": {
+      "files": 6,
+      "gb": 0.0
+    },
+    "configs": {
+      "files": 1,
+      "gb": 0.0
+    }
+  }
+}

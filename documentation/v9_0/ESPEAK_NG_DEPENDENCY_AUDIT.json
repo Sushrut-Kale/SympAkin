@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-30T23:42:50.308658+00:00",
+  "subject": "eSpeak-NG / Phonemizer / Piper-TTS GPL-3.0 Dependency & Distribution Audit",
+  "runtime_packages": [
+    {
+      "package": "espeakng-loader",
+      "version": "0.2.4",
+      "effective_license": "GPL-3.0 (bundles espeak-ng.dll and espeak-ng-data)",
+      "used_by": [
+        "kokoro-onnx",
+        "voice/multilingual/tts/marathi_kokoro.py"
+      ],
+      "process_boundary": "Isolated loopback voice worker process (voice/workers/voice_worker_server.py)",
+      "edition_a_included": false,
+      "edition_b_included": true,
+      "notes": "Excluded from permissive-core Edition A; included in Edition B / optional GPL-3.0 voice extension with GPL-3.0 license text and written source offer."
+    },
+    {
+      "package": "phonemizer",
+      "version": "3.6.0",
+      "effective_license": "GPL-3.0",
+      "used_by": [
+        "voice/multilingual/tts/marathi_kokoro.py"
+      ],
+      "process_boundary": "Isolated loopback voice worker process",
+      "edition_a_included": false,
+      "edition_b_included": true,
+      "notes": "Invoked only inside voice worker subprocess over HTTP loopback."
+    },
+    {
+      "package": "piper-tts",
+      "version": "1.9.2",
+      "effective_license": "GPL-3.0-or-later",
+      "used_by": [
+        "voice/tts/tts_engine.py (PiperTtsEngine fallback)"
+      ],
+      "process_boundary": "Isolated loopback voice worker process",
+      "edition_a_included": false,
+      "edition_b_included": true,
+      "notes": "Excluded from Edition A; Piper voices (CC-BY-NC / CC-BY-SA) also excluded from standard distribution."
+    },
+    {
+      "package": "kokoro-onnx",
+      "version": "0.7.0",
+      "effective_license": "MIT / Apache-2.0 wrapper + Kokoro-82M Apache-2.0 ONNX weights",
+      "used_by": [
+        "voice/tts/tts_engine.py (KokoroTtsEngine)"
+      ],
+      "process_boundary": "Isolated loopback voice worker process",
+      "edition_a_included": true,
+      "edition_b_included": true,
+      "notes": "Kokoro-82M weights are Apache-2.0; runtime G2P delegates to espeakng-loader when installed."
+    }
+  ],
+  "compliant_distribution_strategy": {
+    "decision": "SEPARATED_SUBPROCESS_AND_EDITION_B_ISOLATION",
+    "edition_a_behavior": "Core medical reasoning, NLP, 3D doctor/anatomy, and local Whisper ASR operate with permissive/Apache-2.0/MIT components. TTS voice synthesis requires optional Edition B GPL-3.0 voice phonemization pack or user-installed eSpeak-NG.",
+    "edition_b_requirements": [
+      "Include full GPL-3.0 license text (licenses/GPL-3.0.txt).",
+      "Include written source-code offer for espeak-ng, espeakng-loader, phonemizer, and piper-tts (licenses/GPL_SOURCE_OFFER.txt).",
+      "Keep voice worker strictly isolated as a separate OS process communicating over authenticated loopback HTTP."
+    ]
+  },
+  "status": "AUDITED_AND_COMPLIANT"
+}

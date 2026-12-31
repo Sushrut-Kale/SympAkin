@@ -1,0 +1,14 @@
+path_pattern,classification,rationale
+backend/app/**,KEEP_RUNTIME,Core FastAPI backend & reasoning engines
+ml/**,KEEP_RUNTIME,"ML models, training & evaluation suites"
+nlp/**,KEEP_RUNTIME,Offline medical NLP & dialogue
+voice/**,KEEP_RUNTIME,Offline ASR/TTS voice worker
+frontend/**,KEEP_RUNTIME,React/Three.js UI & 3D assets
+medical_data_repository/**,KEEP_RESEARCH_DATA,Protected V2 repository & registries
+artifacts/models/ddxplus_bayesian_eig_v3/**,KEEP_RUNTIME,Frozen V3.1 Bayesian/EIG weights
+artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/**,KEEP_RUNTIME,Qualified EN ASR model
+artifacts/voice_v7_0_a/models/**,KEEP_RUNTIME,Kokoro TTS & Silero VAD models
+artifacts/multilingual_v7_1/models/**,KEEP_RUNTIME,"Bol Marathi Q8, IndicTrans2 & MiniLM"
+releases/v9.0.0/**,DELETE_SUPERSEDED_V9_0_RELEASE_STAGING,Superseded by V9.1.0; manifests archived
+artifacts/*/recordings|screenshots,ARCHIVE_HISTORICAL,Moved to S:/SympAkin-Archive with SHA-256
+__pycache__|*.pyc|.pytest_cache,DELETE_REGENERABLE,Regenerable Python caches

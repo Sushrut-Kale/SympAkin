@@ -4,7 +4,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(r"S:\SympAkin")
+ROOT = Path(os.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[2])).resolve()
 VOICE_ARTIFACTS_DIR = ROOT / "artifacts" / "voice_v7_0_a"
 VOICE_MODELS_DIR = VOICE_ARTIFACTS_DIR / "models"
 V8_0_ASR_TURBO_DIR = ROOT / "artifacts" / "system_v8_0" / "models" / "asr" / "whisper-large-v3-turbo"
@@ -68,4 +68,5 @@ def load_voice_settings() -> VoiceSettings:
         onnx_inter_threads=max(1, min(4, int(os.environ.get("SYMPAKIN_ONNX_INTER_THREADS", "1")))),
         marathi_idle_evict_seconds=float(os.environ.get("SYMPAKIN_MARATHI_IDLE_EVICT_S", "300.0")),
         experimental_indic_asr_enabled=exp_indic,
+        worker_python=Path(os.environ["SYMPAKIN_VOICE_PYTHON"]).resolve() if os.environ.get("SYMPAKIN_VOICE_PYTHON") else VoiceSettings.worker_python,
     )

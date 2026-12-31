@@ -85,7 +85,7 @@ def health_ready(svc: AssessmentService = Depends(get_service)) -> dict[str, obj
 @router.get("/api/v1/system/version")
 def system_version(svc: AssessmentService = Depends(get_service)) -> dict[str, str]:
     return {
-        "backend_version": "3.0.0",
+        "backend_version": "9.1.0",
         "dataset_snapshot_version": svc.manifest["training_dataset_version"],
         "model_version": f"{svc.manifest['model_id']}:{svc.manifest['model_version']}",
         "calibration_version": svc.manifest["calibration_version"],
@@ -629,8 +629,10 @@ def voice_cancel(
 def language_capabilities(svc: AssessmentService = Depends(get_service)):
     from pathlib import Path
     import json
+    from backend.app.config.paths import get_sympakin_root
 
-    idx = Path(r"S:\SympAkin\artifacts\multilingual_v7_1\indexes")
+    root = get_sympakin_root()
+    idx = root / "artifacts" / "multilingual_v7_1" / "indexes"
     term_meta = {}
     if (idx / "multilingual_terminology_registry.json").is_file():
         d = json.loads((idx / "multilingual_terminology_registry.json").read_text(encoding="utf-8"))
@@ -640,13 +642,13 @@ def language_capabilities(svc: AssessmentService = Depends(get_service)):
             "anatomy_region_total": d.get("anatomy_region_total"),
             "anatomy_region_localized": d.get("anatomy_region_localized"),
         }
-    cat_p = Path(r"S:\SympAkin\artifacts\system_v8_0\indexes\categorical_value_localization_registry.json")
+    cat_p = root / "artifacts" / "system_v8_0" / "indexes" / "categorical_value_localization_registry.json"
     if cat_p.is_file():
         cm = json.loads(cat_p.read_text(encoding="utf-8"))
         term_meta["categorical_value_token_total"] = cm.get("total_ev_token_entries")
         term_meta["categorical_value_token_localized"] = cm.get("localized_hi_mr")
     asr_qual = {}
-    asr_ev_p = Path(r"S:\SympAkin\artifacts\system_v8_0\evaluation\asr_independent_evaluation.json")
+    asr_ev_p = root / "artifacts" / "system_v8_0" / "evaluation" / "asr_independent_evaluation.json"
     if asr_ev_p.is_file():
         am = json.loads(asr_ev_p.read_text(encoding="utf-8"))
         asr_qual = am.get("qualification_by_language", {})
@@ -676,8 +678,9 @@ def language_categorical_values(evidence_id: str | None = None):
     """Return V8.0 localized DDXPlus categorical value tokens preserving canonical IDs and provenance."""
     from pathlib import Path
     import json
+    from backend.app.config.paths import get_sympakin_root
 
-    cat_p = Path(r"S:\SympAkin\artifacts\system_v8_0\indexes\categorical_value_localization_registry.json")
+    cat_p = get_sympakin_root() / "artifacts" / "system_v8_0" / "indexes" / "categorical_value_localization_registry.json"
     if not cat_p.is_file():
         return {"total_ev_token_entries": 0, "localized_hi_mr": 0, "entries": []}
     data = json.loads(cat_p.read_text(encoding="utf-8"))
@@ -690,8 +693,9 @@ def language_categorical_values(evidence_id: str | None = None):
 def language_terminology():
     from pathlib import Path
     import json
+    from backend.app.config.paths import get_sympakin_root
 
-    idx = Path(r"S:\SympAkin\artifacts\multilingual_v7_1\indexes")
+    idx = get_sympakin_root() / "artifacts" / "multilingual_v7_1" / "indexes"
     term_p = idx / "multilingual_terminology_registry.json"
     anat_p = idx / "anatomy_localization_registry.json"
     return {
@@ -748,4 +752,95 @@ def language_update_preferences(
         "evidence_mutated": False,
         "posterior_mutated": False,
         "clinical_revision_unchanged": True,
+    }
+
+
+# --- V9.0 System Hardware Profile, Privacy-Safe Diagnostics & Release Metadata ---
+
+
+@router.get("/api/v1/system/hardware-profile")
+def system_hardware_profile():
+    """Detect local compute profile without network calls or telemetry."""
+    import os
+    import platform
+    import shutil
+    import subprocess
+
+    cpu_count = os.cpu_count() or 1
+    gpu_name = None
+    has_nvidia = False
+    nvidia_smi = shutil.which("nvidia-smi")
+    if nvidia_smi:
+        try:
+            out = subprocess.check_output(
+                [nvidia_smi, "--query-gpu=name", "--format=csv,noheader"],
+                stderr=subprocess.DEVNULL,
+                timeout=3,
+                text=True,
+            ).strip()
+            if out:
+                gpu_name = out.splitlines()[0].strip()
+                has_nvidia = True
+        except Exception:
+            pass
+
+    override = os.environ.get("SYMPAKIN_HARDWARE_PROFILE")
+    if override in ("GPU_BALANCED", "CPU_ONLY", "LOW_RESOURCE", "2D_FALLBACK"):
+        recommended = override
+    elif has_nvidia:
+        recommended = "GPU_BALANCED"
+    elif cpu_count >= 8:
+        recommended = "CPU_ONLY"
+    else:
+        recommended = "LOW_RESOURCE"
+
+    return {
+        "schema_version": "1.0.0",
+        "release_version": "9.1.0",
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "cpu_count": cpu_count,
+        "has_nvidia_gpu": has_nvidia,
+        "gpu_name": gpu_name,
+        "recommended_profile": recommended,
+        "available_profiles": ["GPU_BALANCED", "CPU_ONLY", "LOW_RESOURCE", "2D_FALLBACK"],
+        "offline_only": True,
+    }
+
+
+@router.get("/api/v1/system/about")
+def system_about(svc: AssessmentService = Depends(get_service)):
+    """Return V9.0.0 release identity, license boundary, and clinical research status."""
+    return {
+        "product_name": "SympAkin",
+        "release_id": "SYMPAKIN_V9_1_0_FINAL_RESEARCH",
+        "version": "9.1.0",
+        "classification": "CONTROLLED_RESEARCH_RELEASE_WITH_CLINICAL_LIMITATIONS",
+        "dataset_snapshot_version": svc.settings.dataset_snapshot_version,
+        "offline_only": True,
+        "external_ai_apis": False,
+        "clinical_disclaimer": "Research and educational decision-support prototype only. Not a licensed physician or clinically validated diagnostic device.",
+        "clinical_blockers": ["GATE_57 (0/750 clinician NLP reviews)", "GATE_58 (4 emergency rules pending clinician sign-off)", "GATE_59 (0 prospective clinical evaluations)"],
+        "license_summary": "Permissive core (Apache-2.0 / MIT / CC-BY-4.0 / OFL-1.1); optional GPL-3.0 voice phonemization extension isolated in voice worker subprocess.",
+    }
+
+
+@router.get("/api/v1/system/diagnostics")
+def system_diagnostics(svc: AssessmentService = Depends(get_service)):
+    """Export privacy-safe system diagnostics (zero patient text, zero transcripts, zero session tokens)."""
+    from datetime import datetime, timezone
+    from backend.app.config.paths import get_runtime_data_dir, get_sympakin_root
+
+    return {
+        "schema_version": "1.0.0",
+        "exported_at_utc": datetime.now(timezone.utc).isoformat(),
+        "release_id": "SYMPAKIN_V9_1_0_FINAL_RESEARCH",
+        "version": "9.1.0",
+        "privacy_guarantee": "NO_PATIENT_TEXT_NO_TRANSCRIPTS_NO_TOKENS_NO_PII",
+        "sympakin_root": str(get_sympakin_root()),
+        "runtime_data_dir": str(get_runtime_data_dir()),
+        "rate_limit_per_minute": svc.settings.rate_limit_per_minute,
+        "offline_only": True,
+        "voice_status": svc.get_voice_status(),
+        "hardware_profile": system_hardware_profile(),
     }

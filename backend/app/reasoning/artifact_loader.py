@@ -12,7 +12,8 @@ from ml.association_reasoning.reasoning_engine import AssociationReasoningEngine
 from ml.probabilistic_expansion.configuration import load_v5_0_c_config
 from ml.probabilistic_expansion.inference_engine import ProbabilisticResearchEngine
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 
 
 class BoundedRuntimeArtifactManager:

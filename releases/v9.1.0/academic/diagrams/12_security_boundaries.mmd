@@ -1,0 +1,7 @@
+flowchart TB
+    subgraph Loopback["127.0.0.1 Loopback Boundary"]
+        Browser["Browser SPA"] -->|X-Session-Token + Rate Limit 120/min| FastAPI["FastAPI Server"]
+        FastAPI --> HMAC["HMAC Proposal Verification"]
+        FastAPI --> SQLite["Local SQLite (SYMPAKIN_DATA_DIR)"]
+    end
+    Internet["External Network / Cloud APIs"] -.-x|Blocked / Zero Egress| Loopback

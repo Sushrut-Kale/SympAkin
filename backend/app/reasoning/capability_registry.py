@@ -9,7 +9,8 @@ from typing import Any
 from backend.app.reasoning.configuration import sha256_file
 from backend.app.reasoning.schemas import EngineCapabilitySpec, EvidenceState, ScoreType
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 
 
 def discover_engine_capabilities() -> dict[str, EngineCapabilitySpec]:

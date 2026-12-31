@@ -1,0 +1,23 @@
+schema_version: "5.0.0-e"
+evaluation_candidate_id: "SYMPAKIN_MULTI_ENGINE_V5_0_E_EVALUATION_CANDIDATE"
+v4_1_recovery_git_commit: "754e04f6543e21c4fd64ea456c55955395b3979d"
+v4_1_snapshot_dir: "artifacts/conversation_v4_1/v4_1_baseline_snapshot"
+artifacts_dir: "S:/SympAkin/artifacts/evaluation_v5_0_e"
+docs_dir: "S:/SympAkin/documentation/v5_0_e"
+medical_repo_dir: "S:/SympAkin/medical_data_repository"
+
+statistical_protocol:
+  bootstrap_iterations: 300
+  random_seed: 42
+  confidence_level: 0.95
+  legacy_parity_max_prob_tol: 1.0e-6
+  legacy_parity_entropy_tol: 1.0e-4
+  legacy_parity_scenarios_target: 100
+  adaptive_questioning_sample_n: 500
+  bayesian_validate_sample_n: 5000
+  conversation_scenarios_target: 320
+  sustained_workload_duration_seconds: 300
+  sustained_workload_max_rss_mb: 5500.0
+  demonstrations_target: 55
+
+budgets_to_evaluate: [1, 3, 5, 10, 15, 20, 30]

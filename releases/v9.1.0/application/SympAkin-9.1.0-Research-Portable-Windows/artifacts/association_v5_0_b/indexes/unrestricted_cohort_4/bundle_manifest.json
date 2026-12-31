@@ -1,0 +1,72 @@
+{
+  "schema_version": "5.0.0-b",
+  "bundle_id": "unrestricted_cohort_4",
+  "cohort": 4,
+  "license_profile": "unrestricted",
+  "created_utc": "2026-12-25T13:17:31.558853+00:00",
+  "requested_candidate_count": 13079,
+  "indexed_disease_count": 4535,
+  "excluded_no_permitted_edges_count": 8544,
+  "indexed_symptom_count": 8966,
+  "raw_permitted_edges": 233785,
+  "dedup_edges_count": 121483,
+  "pos_nnz": 120745,
+  "excl_nnz": 737,
+  "conflict_nnz": 71,
+  "permitted_questions_count": 75,
+  "build_seconds": 10.913,
+  "files": {
+    "conflict_csr.npz": {
+      "size_bytes": 1182,
+      "sha256": "9cac515b556d2931e8698e5f9e7931c5f02c8559ec53a3808be4ec69ccbe5150"
+    },
+    "dedup_edges.parquet": {
+      "size_bytes": 4154105,
+      "sha256": "de77bafffc6652b14fb1a597a0dacd8c59375f3fce680c5846c367ce3453957c"
+    },
+    "excl_csr.npz": {
+      "size_bytes": 3287,
+      "sha256": "4ac6c708e8516e135f6674d8d77a4deecf07ddeb0cac33233af7b24dc9de8403"
+    },
+    "freq_hi_csr.npz": {
+      "size_bytes": 269889,
+      "sha256": "4da5d1afc2f107910ea7a8b86a6f461b702ef9a5f8cef3c058fb8d4f95638591"
+    },
+    "freq_lo_csr.npz": {
+      "size_bytes": 271318,
+      "sha256": "c907d2d362ff5378bf4394f3ea84a790132595f3b13222716fbc95475cd006ba"
+    },
+    "indexed_diseases.parquet": {
+      "size_bytes": 215612,
+      "sha256": "3ddd6d35d56ffd44945fddb9ed680f80da05d599a201dc12202a212d2c9d1e4a"
+    },
+    "indexed_symptoms.parquet": {
+      "size_bytes": 475383,
+      "sha256": "0c8b3aa6ab7a2f80d814f7b125869fff1e0939c198f351c1b8d60f72dc4c1b39"
+    },
+    "lin_csr.npz": {
+      "size_bytes": 225694,
+      "sha256": "e89a41ceaa7e31b970e1d5af5f9f77865b0cf71610bfa88e2a8ae92bc462d2b3"
+    },
+    "permitted_questions.parquet": {
+      "size_bytes": 19041,
+      "sha256": "9d6206a11fc9117972c2c8084aa7bd8478e633040dc68b69f092bc6d1c346fca"
+    },
+    "pos_assoc_csr.npz": {
+      "size_bytes": 271370,
+      "sha256": "507e03cfcdf64907d34906db46964b723d9f9788d26c576205ea4931b2f27c39"
+    },
+    "q_cov_csr.npz": {
+      "size_bytes": 8453,
+      "sha256": "3ba3b73e2b7a86a999cd82d9ab5fb9c20fe56b9f864ab78ea6f1d52afcd404c4"
+    },
+    "qual_csr.npz": {
+      "size_bytes": 226880,
+      "sha256": "a681ffcbc35f50a84eaefaf14490e17bb6e8a3529ad2acd683eef9708021bf3c"
+    },
+    "symptom_weights.npz": {
+      "size_bytes": 43314,
+      "sha256": "a16557d6ae8eb5fa84fa508b2be26085d3d38ab0be38aadcb3b8f0b5acb2fe18"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "release_id": "SYMPAKIN_V9_0_0_RESEARCH",
+  "classification": "CONTROLLED_RESEARCH_RELEASE_WITH_DOCUMENTED_LIMITATIONS",
+  "generated_at_utc": "2026-12-31T04:59:13.519032+00:00",
+  "gates_summary": {
+    "total": 55,
+    "passed": 54,
+    "failed": 0,
+    "blocked": 1
+  },
+  "clinical_blockers": [
+    "GATE_57",
+    "GATE_58",
+    "GATE_59"
+  ],
+  "installer_blocker": "V9_GATE_40 BLOCKED (Inno/NSIS/WiX absent + WDAC)",
+  "relocation_verified": true,
+  "packaged_workload_900s": {
+    "schema_version": "1.0.0",
+    "generated_at_utc": "2026-12-31T04:58:51.194Z",
+    "target_url": "http://127.0.0.1:8016",
+    "portable_root": "S:/SympAkin/releases/v9.0.0/portable/SympAkin-V9.0.0-Research-Portable",
+    "duration_seconds": 15879.1,
+    "cycles": 131,
+    "errors": 0,
+    "rate_limit_per_minute": 120,
+    "p50_cycle_ms": 209.94,
+    "p95_cycle_ms": 292.68,
+    "screenshots_count": 26,
+    "console_errors_count": 0,
+    "error_statuses_sample": [],
+    "demo_webm": "S:/SympAkin/releases/v9.0.0/SympAkin-Final-Demo.webm",
+    "demo_webm_bytes": 42919855,
+    "demo_mp4_status": "BLOCKED_BY_WDAC (ffmpeg.exe blocked by Windows Application Control policy; raw continuous WebM preserved)",
+    "pass": true
+  },
+  "screenshots_count": 26,
+  "demo_webm_ready": true,
+  "demo_mp4_ready": false,
+  "demo_mp4_blocker": "ffmpeg.exe blocked by Windows Defender Application Control (WDAC)",
+  "cleanup_summary": {
+    "before_files": 260822,
+    "before_gb": 106.902,
+    "after_files": 259624,
+    "after_gb": 108.757,
+    "archive_verified": true
+  },
+  "deliverables_dir": "S:\\SympAkin\\releases\\v9.0.0"
+}

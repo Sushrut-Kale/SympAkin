@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-12-31T08:27:03.649074+00:00",
+  "audits": [
+    {
+      "pid": 27472,
+      "loopback_sockets": 0,
+      "external_connections": [],
+      "zero_external_egress": true
+    },
+    {
+      "pid": 24116,
+      "loopback_sockets": 0,
+      "external_connections": [],
+      "zero_external_egress": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+timestamp,run,epoch,loss,ass_mf1,exp_mf1,tmp_mf1
+2026-12-24T15:34:35Z,multitask_context,1,1.0076,0.6673,0.629,0.5941
+2026-12-24T15:34:47Z,multitask_context,2,0.2135,0.7119,0.9492,0.6652
+2026-12-24T15:35:00Z,multitask_context,3,0.0973,0.7287,0.9608,0.6652
+2026-12-24T15:35:12Z,multitask_context,4,0.0575,0.7287,0.9608,0.6652

@@ -1,0 +1,198 @@
+{
+  "note": "All context and answer validation metrics reflect agreement with LOCAL_WEAK_SUPERVISION_1.0.0 labels on leakage-remediated splits.",
+  "context": {
+    "v4_0_b_rules": {
+      "assertion_accuracy": 0.9174,
+      "assertion_macro_f1": 0.9327,
+      "experiencer_accuracy": 0.9917,
+      "experiencer_macro_f1": 0.9851,
+      "temporality_accuracy": 0.9835,
+      "temporality_macro_f1": 0.96
+    },
+    "independent_models": {
+      "assertion": {
+        "tfidf_linear": {
+          "model_type": "TFIDF_LOGISTIC_REGRESSION",
+          "accuracy": 0.7273,
+          "macro_f1": 0.5438,
+          "weighted_f1": 0.7268,
+          "calibration_metrics": {
+            "ece_15bins": 0.07714,
+            "brier_score": 0.35945,
+            "nll": 0.64505
+          },
+          "train_seconds": 1.046,
+          "artifact_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/context/tfidf_assertion"
+        },
+        "distilbert": {
+          "run_name": "distilbert_assertion",
+          "model_type": "TRANSFORMER_DISTILBERT",
+          "labels": [
+            "PRESENT",
+            "ABSENT",
+            "UNCERTAIN",
+            "UNKNOWN"
+          ],
+          "best_epoch": 3,
+          "accuracy": 0.9587,
+          "macro_f1": 0.7242,
+          "weighted_f1": 0.9547,
+          "calibration_metrics": {
+            "ece_15bins": 0.01775,
+            "brier_score": 0.07628,
+            "nll": 0.1765
+          },
+          "temperature": 1.2237,
+          "train_seconds": 37.79,
+          "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/context/distilbert_assertion"
+        }
+      },
+      "experiencer": {
+        "tfidf_linear": {
+          "model_type": "TFIDF_LOGISTIC_REGRESSION",
+          "accuracy": 0.9256,
+          "macro_f1": 0.569,
+          "weighted_f1": 0.9268,
+          "calibration_metrics": {
+            "ece_15bins": 0.09685,
+            "brier_score": 0.1062,
+            "nll": 0.21244
+          },
+          "train_seconds": 0.674,
+          "artifact_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/context/tfidf_experiencer"
+        },
+        "distilbert": {
+          "run_name": "distilbert_experiencer",
+          "model_type": "TRANSFORMER_DISTILBERT",
+          "labels": [
+            "PATIENT",
+            "FAMILY_MEMBER",
+            "OTHER_PERSON"
+          ],
+          "best_epoch": 2,
+          "accuracy": 0.9504,
+          "macro_f1": 0.7444,
+          "weighted_f1": 0.9613,
+          "calibration_metrics": {
+            "ece_15bins": 0.04201,
+            "brier_score": 0.07708,
+            "nll": 0.12142
+          },
+          "temperature": 1.0071,
+          "train_seconds": 37.25,
+          "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/context/distilbert_experiencer"
+        }
+      },
+      "temporality": {
+        "tfidf_linear": {
+          "model_type": "TFIDF_LOGISTIC_REGRESSION",
+          "accuracy": 0.9669,
+          "macro_f1": 0.608,
+          "weighted_f1": 0.9635,
+          "calibration_metrics": {
+            "ece_15bins": 0.07894,
+            "brier_score": 0.07059,
+            "nll": 0.17302
+          },
+          "train_seconds": 0.53,
+          "artifact_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/context/tfidf_temporality"
+        },
+        "distilbert": {
+          "run_name": "distilbert_temporality",
+          "model_type": "TRANSFORMER_DISTILBERT",
+          "labels": [
+            "CURRENT",
+            "HISTORICAL",
+            "HYPOTHETICAL"
+          ],
+          "best_epoch": 3,
+          "accuracy": 0.9917,
+          "macro_f1": 0.6652,
+          "weighted_f1": 0.9876,
+          "calibration_metrics": {
+            "ece_15bins": 2e-05,
+            "brier_score": 0.01648,
+            "nll": 0.05442
+          },
+          "temperature": 1.043,
+          "train_seconds": 37.54,
+          "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/context/distilbert_temporality"
+        }
+      }
+    },
+    "multitask_distilbert": {
+      "model_type": "MULTITASK_DISTILBERT",
+      "train_seconds": 49.06,
+      "best_validation": {
+        "assertion_macro_f1": 0.7287,
+        "assertion_accuracy": 0.9669,
+        "experiencer_macro_f1": 0.9608,
+        "experiencer_accuracy": 0.9752,
+        "temporality_macro_f1": 0.6652,
+        "temporality_accuracy": 0.9917,
+        "mean_macro_f1": 0.7849
+      },
+      "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/context/multitask_distilbert"
+    }
+  },
+  "dialogue_answer": {
+    "train_count": 14432,
+    "cal_count": 116,
+    "val_count": 249,
+    "v4_0_b_rules": {
+      "model_type": "V4_0_B_ANSWER_PARSER_RULES",
+      "accuracy": 0.2972,
+      "macro_f1": 0.2813,
+      "weighted_f1": 0.3924
+    },
+    "tfidf_linear": {
+      "model_type": "TFIDF_LOGISTIC_REGRESSION",
+      "accuracy": 0.9277,
+      "macro_f1": 0.8503,
+      "weighted_f1": 0.9302,
+      "calibration_metrics": {
+        "ece_15bins": 0.08985,
+        "brier_score": 0.1336,
+        "nll": 0.27705
+      },
+      "train_seconds": 2.295,
+      "artifact_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/dialogue/tfidf_answer"
+    },
+    "distilbert": {
+      "run_name": "distilbert_answer",
+      "model_type": "TRANSFORMER_DISTILBERT",
+      "labels": [
+        "POSITIVE_OR_INFORMATIVE",
+        "NEGATIVE_ANSWER",
+        "UNCERTAIN"
+      ],
+      "best_epoch": 1,
+      "accuracy": 0.996,
+      "macro_f1": 0.995,
+      "weighted_f1": 0.996,
+      "calibration_metrics": {
+        "ece_15bins": 0.00402,
+        "brier_score": 0.00803,
+        "nll": 0.06845
+      },
+      "temperature": 0.3,
+      "train_seconds": 76.64,
+      "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/dialogue/distilbert_answer"
+    }
+  },
+  "attribute_feasibility": {
+    "total_train_docs": 812,
+    "total_val_docs": 33,
+    "weak_attribute_label_counts": {
+      "DURATION": 71,
+      "LATERALITY": 655,
+      "SEVERITY": 157,
+      "FREQUENCY": 121,
+      "TRIGGER": 18,
+      "ONSET": 39,
+      "RELIEVING_FACTOR": 5
+    },
+    "recommendation": "RETAIN_V4_0_B_DETERMINISTIC_ATTRIBUTE_RULES",
+    "rationale": "Zero human-annotated attribute records exist locally (only 890 weak documents across multiple sparse attribute classes). Deterministic severity/duration/onset/frequency/measurement regex+unit extractors prevent hallucinated numeric values and remain preferred until human-reviewed attribute data is curated."
+  }
+}

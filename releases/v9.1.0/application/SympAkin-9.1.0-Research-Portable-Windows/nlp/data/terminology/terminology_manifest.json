@@ -1,0 +1,32 @@
+{
+  "terminology_version": "4.0.0-a",
+  "counts": {
+    "symptom_lexicon": 57526,
+    "disease_lexicon": 182734,
+    "anatomy_lexicon": 15047,
+    "consumer_health_terms": 167653,
+    "cadec_extracted_spans": 9111,
+    "chv_terms": 158515,
+    "medical_abbreviations": 1098,
+    "ambiguous_terms": 18529
+  },
+  "sources": [
+    "hpo",
+    "hpo_phenotype_hpoa",
+    "symptom_ontology",
+    "mondo",
+    "disease_ontology",
+    "uberon",
+    "orphadata_phenotypes",
+    "primekg",
+    "hetionet",
+    "ctcae_v5",
+    "icd10",
+    "mesh",
+    "ctd",
+    "chv",
+    "cadec",
+    "ddxplus",
+    "medmentions"
+  ]
+}

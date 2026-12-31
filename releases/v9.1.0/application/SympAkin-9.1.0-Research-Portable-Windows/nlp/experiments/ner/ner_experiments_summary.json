@@ -1,0 +1,470 @@
+{
+  "selected_run_name": "biomedbert_gold_plus_weak_s42",
+  "selected_model_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/selected_models/ner_medical",
+  "gold_vs_weak_delta_micro_f1": 0.0016,
+  "runs": [
+    {
+      "run_name": "distilbert_gold_s42",
+      "pretrained_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/distilbert-base-uncased",
+      "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/ner/distilbert_gold_s42",
+      "device": "cuda",
+      "train_docs": 3388,
+      "train_chunks": 6643,
+      "val_docs": 890,
+      "val_chunks": 1786,
+      "cal_chunks": 319,
+      "epochs": 4,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "lr": 3e-05,
+      "max_length": 256,
+      "stride": 64,
+      "seed": 42,
+      "use_class_weights": false,
+      "best_epoch": 4,
+      "total_training_seconds": 212.92,
+      "peak_vram_mb": 1575.58,
+      "epoch_history": [
+        {
+          "run_name": "distilbert_gold_s42",
+          "epoch": 1,
+          "train_loss": 0.56123,
+          "val_micro_f1": 0.4663,
+          "val_macro_f1": 0.329,
+          "val_relaxed_f1": 0.6315,
+          "val_symptom_f1": 0.3261,
+          "val_disease_f1": 0.6283,
+          "val_ece": 0.00375,
+          "epoch_seconds": 51.76,
+          "peak_vram_mb": 1575.52
+        },
+        {
+          "run_name": "distilbert_gold_s42",
+          "epoch": 2,
+          "train_loss": 0.23389,
+          "val_micro_f1": 0.496,
+          "val_macro_f1": 0.3736,
+          "val_relaxed_f1": 0.6644,
+          "val_symptom_f1": 0.4297,
+          "val_disease_f1": 0.6588,
+          "val_ece": 0.01892,
+          "epoch_seconds": 50.61,
+          "peak_vram_mb": 1575.58
+        },
+        {
+          "run_name": "distilbert_gold_s42",
+          "epoch": 3,
+          "train_loss": 0.18584,
+          "val_micro_f1": 0.5122,
+          "val_macro_f1": 0.3943,
+          "val_relaxed_f1": 0.676,
+          "val_symptom_f1": 0.468,
+          "val_disease_f1": 0.6782,
+          "val_ece": 0.02715,
+          "epoch_seconds": 50.7,
+          "peak_vram_mb": 1575.58
+        },
+        {
+          "run_name": "distilbert_gold_s42",
+          "epoch": 4,
+          "train_loss": 0.1636,
+          "val_micro_f1": 0.5174,
+          "val_macro_f1": 0.4009,
+          "val_relaxed_f1": 0.6781,
+          "val_symptom_f1": 0.462,
+          "val_disease_f1": 0.6802,
+          "val_ece": 0.02737,
+          "epoch_seconds": 51.57,
+          "peak_vram_mb": 1575.58
+        }
+      ],
+      "best_validation_span_metrics": {
+        "exact_tp": 7901,
+        "exact_fp": 6920,
+        "exact_fn": 7817,
+        "precision": 0.5331,
+        "recall": 0.5027,
+        "micro_f1": 0.5174,
+        "relaxed_f1": 0.6781,
+        "macro_f1": 0.4009,
+        "boundary_overlap_errors": 2453,
+        "entity_type_confusions": 522,
+        "per_label_f1": {
+          "SYMPTOM": 0.462,
+          "CLINICAL_SIGN": 0.2297,
+          "DISEASE": 0.6802,
+          "MEDICATION": 0.4291,
+          "ANATOMY": 0.5232,
+          "CLINICAL_MEASUREMENT": 0.0,
+          "MEDICAL_PROCEDURE": 0.4818
+        }
+      },
+      "calibration": {
+        "task": "medical_ner",
+        "method": "temperature_scaling",
+        "fitted_on_split": "calibration",
+        "temperature": 1.1263,
+        "calibration_tokens": 65684,
+        "before_calibration": {
+          "ece_15bins": 0.01782,
+          "brier_score": 0.11182,
+          "nll": 0.23921
+        },
+        "after_calibration": {
+          "ece_15bins": 0.00663,
+          "brier_score": 0.11069,
+          "nll": 0.23552
+        },
+        "validation_calibration_after_scaling": {
+          "ece_15bins": 0.01477,
+          "brier_score": 0.12589,
+          "nll": 0.27044
+        }
+      }
+    },
+    {
+      "run_name": "distilbert_gold_weighted_s42",
+      "pretrained_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/distilbert-base-uncased",
+      "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/ner/distilbert_gold_weighted_s42",
+      "device": "cuda",
+      "train_docs": 3388,
+      "train_chunks": 6643,
+      "val_docs": 890,
+      "val_chunks": 1786,
+      "cal_chunks": 319,
+      "epochs": 4,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "lr": 3e-05,
+      "max_length": 256,
+      "stride": 64,
+      "seed": 42,
+      "use_class_weights": true,
+      "best_epoch": 4,
+      "total_training_seconds": 213.81,
+      "peak_vram_mb": 1583.5,
+      "epoch_history": [
+        {
+          "run_name": "distilbert_gold_weighted_s42",
+          "epoch": 1,
+          "train_loss": 0.26389,
+          "val_micro_f1": 0.3403,
+          "val_macro_f1": 0.3018,
+          "val_relaxed_f1": 0.4815,
+          "val_symptom_f1": 0.4226,
+          "val_disease_f1": 0.5248,
+          "val_ece": 0.01869,
+          "epoch_seconds": 51.44,
+          "peak_vram_mb": 1583.5
+        },
+        {
+          "run_name": "distilbert_gold_weighted_s42",
+          "epoch": 2,
+          "train_loss": 0.13343,
+          "val_micro_f1": 0.4192,
+          "val_macro_f1": 0.3636,
+          "val_relaxed_f1": 0.5772,
+          "val_symptom_f1": 0.4589,
+          "val_disease_f1": 0.5983,
+          "val_ece": 0.00826,
+          "epoch_seconds": 51.38,
+          "peak_vram_mb": 1583.5
+        },
+        {
+          "run_name": "distilbert_gold_weighted_s42",
+          "epoch": 3,
+          "train_loss": 0.10339,
+          "val_micro_f1": 0.424,
+          "val_macro_f1": 0.3732,
+          "val_relaxed_f1": 0.5764,
+          "val_symptom_f1": 0.4613,
+          "val_disease_f1": 0.6133,
+          "val_ece": 0.02665,
+          "epoch_seconds": 51.41,
+          "peak_vram_mb": 1583.5
+        },
+        {
+          "run_name": "distilbert_gold_weighted_s42",
+          "epoch": 4,
+          "train_loss": 0.09033,
+          "val_micro_f1": 0.434,
+          "val_macro_f1": 0.3838,
+          "val_relaxed_f1": 0.5878,
+          "val_symptom_f1": 0.4688,
+          "val_disease_f1": 0.6113,
+          "val_ece": 0.02912,
+          "epoch_seconds": 51.39,
+          "peak_vram_mb": 1583.5
+        }
+      ],
+      "best_validation_span_metrics": {
+        "exact_tp": 9613,
+        "exact_fp": 18964,
+        "exact_fn": 6105,
+        "precision": 0.3364,
+        "recall": 0.6116,
+        "micro_f1": 0.434,
+        "relaxed_f1": 0.5878,
+        "macro_f1": 0.3838,
+        "boundary_overlap_errors": 3406,
+        "entity_type_confusions": 863,
+        "per_label_f1": {
+          "SYMPTOM": 0.4688,
+          "CLINICAL_SIGN": 0.2217,
+          "DISEASE": 0.6113,
+          "MEDICATION": 0.4097,
+          "ANATOMY": 0.4742,
+          "CLINICAL_MEASUREMENT": 0.0889,
+          "MEDICAL_PROCEDURE": 0.412
+        }
+      },
+      "calibration": {
+        "task": "medical_ner",
+        "method": "temperature_scaling",
+        "fitted_on_split": "calibration",
+        "temperature": 1.0882,
+        "calibration_tokens": 65684,
+        "before_calibration": {
+          "ece_15bins": 0.03246,
+          "brier_score": 0.19245,
+          "nll": 0.38124
+        },
+        "after_calibration": {
+          "ece_15bins": 0.01924,
+          "brier_score": 0.1904,
+          "nll": 0.37852
+        },
+        "validation_calibration_after_scaling": {
+          "ece_15bins": 0.01477,
+          "brier_score": 0.1938,
+          "nll": 0.3911
+        }
+      }
+    },
+    {
+      "run_name": "biomedbert_gold_s42",
+      "pretrained_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/biomedbert-base-uncased",
+      "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/ner/biomedbert_gold_s42",
+      "device": "cuda",
+      "train_docs": 3388,
+      "train_chunks": 5894,
+      "val_docs": 890,
+      "val_chunks": 1575,
+      "cal_chunks": 280,
+      "epochs": 4,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "lr": 3e-05,
+      "max_length": 256,
+      "stride": 64,
+      "seed": 42,
+      "use_class_weights": false,
+      "best_epoch": 4,
+      "total_training_seconds": 352.03,
+      "peak_vram_mb": 2741.69,
+      "epoch_history": [
+        {
+          "run_name": "biomedbert_gold_s42",
+          "epoch": 1,
+          "train_loss": 0.51209,
+          "val_micro_f1": 0.5532,
+          "val_macro_f1": 0.3885,
+          "val_relaxed_f1": 0.68,
+          "val_symptom_f1": 0.3917,
+          "val_disease_f1": 0.7295,
+          "val_ece": 0.01445,
+          "epoch_seconds": 85.11,
+          "peak_vram_mb": 2741.69
+        },
+        {
+          "run_name": "biomedbert_gold_s42",
+          "epoch": 2,
+          "train_loss": 0.17309,
+          "val_micro_f1": 0.599,
+          "val_macro_f1": 0.4649,
+          "val_relaxed_f1": 0.7139,
+          "val_symptom_f1": 0.5353,
+          "val_disease_f1": 0.7569,
+          "val_ece": 0.01832,
+          "epoch_seconds": 85.2,
+          "peak_vram_mb": 2741.69
+        },
+        {
+          "run_name": "biomedbert_gold_s42",
+          "epoch": 3,
+          "train_loss": 0.13249,
+          "val_micro_f1": 0.6072,
+          "val_macro_f1": 0.4981,
+          "val_relaxed_f1": 0.7207,
+          "val_symptom_f1": 0.5743,
+          "val_disease_f1": 0.7674,
+          "val_ece": 0.01917,
+          "epoch_seconds": 85.39,
+          "peak_vram_mb": 2741.69
+        },
+        {
+          "run_name": "biomedbert_gold_s42",
+          "epoch": 4,
+          "train_loss": 0.11425,
+          "val_micro_f1": 0.612,
+          "val_macro_f1": 0.5005,
+          "val_relaxed_f1": 0.7227,
+          "val_symptom_f1": 0.5682,
+          "val_disease_f1": 0.77,
+          "val_ece": 0.02166,
+          "epoch_seconds": 85.25,
+          "peak_vram_mb": 2741.69
+        }
+      ],
+      "best_validation_span_metrics": {
+        "exact_tp": 9468,
+        "exact_fp": 5757,
+        "exact_fn": 6250,
+        "precision": 0.6219,
+        "recall": 0.6024,
+        "micro_f1": 0.612,
+        "relaxed_f1": 0.7227,
+        "macro_f1": 0.5005,
+        "boundary_overlap_errors": 1714,
+        "entity_type_confusions": 550,
+        "per_label_f1": {
+          "SYMPTOM": 0.5682,
+          "CLINICAL_SIGN": 0.2994,
+          "DISEASE": 0.77,
+          "MEDICATION": 0.5839,
+          "ANATOMY": 0.6438,
+          "CLINICAL_MEASUREMENT": 0.0513,
+          "MEDICAL_PROCEDURE": 0.5868
+        }
+      },
+      "calibration": {
+        "task": "medical_ner",
+        "method": "temperature_scaling",
+        "fitted_on_split": "calibration",
+        "temperature": 1.15,
+        "calibration_tokens": 55241,
+        "before_calibration": {
+          "ece_15bins": 0.01555,
+          "brier_score": 0.08283,
+          "nll": 0.17756
+        },
+        "after_calibration": {
+          "ece_15bins": 0.00624,
+          "brier_score": 0.0816,
+          "nll": 0.17356
+        },
+        "validation_calibration_after_scaling": {
+          "ece_15bins": 0.01027,
+          "brier_score": 0.09525,
+          "nll": 0.20409
+        }
+      }
+    },
+    {
+      "run_name": "biomedbert_gold_plus_weak_s42",
+      "pretrained_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/pretrained/biomedbert-base-uncased",
+      "output_dir": "S:/SympAkin/artifacts/nlp_v4_0_c/checkpoints/ner/biomedbert_gold_plus_weak_s42",
+      "device": "cuda",
+      "train_docs": 8376,
+      "train_chunks": 10896,
+      "val_docs": 890,
+      "val_chunks": 1575,
+      "cal_chunks": 280,
+      "epochs": 3,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "lr": 3e-05,
+      "max_length": 256,
+      "stride": 64,
+      "seed": 42,
+      "use_class_weights": false,
+      "best_epoch": 3,
+      "total_training_seconds": 457.15,
+      "peak_vram_mb": 2755.3,
+      "epoch_history": [
+        {
+          "run_name": "biomedbert_gold_plus_weak_s42",
+          "epoch": 1,
+          "train_loss": 0.40634,
+          "val_micro_f1": 0.5829,
+          "val_macro_f1": 0.4494,
+          "val_relaxed_f1": 0.7016,
+          "val_symptom_f1": 0.5492,
+          "val_disease_f1": 0.7473,
+          "val_ece": 0.01261,
+          "epoch_seconds": 148.75,
+          "peak_vram_mb": 2753.03
+        },
+        {
+          "run_name": "biomedbert_gold_plus_weak_s42",
+          "epoch": 2,
+          "train_loss": 0.15559,
+          "val_micro_f1": 0.6095,
+          "val_macro_f1": 0.4869,
+          "val_relaxed_f1": 0.7265,
+          "val_symptom_f1": 0.5639,
+          "val_disease_f1": 0.766,
+          "val_ece": 0.01602,
+          "epoch_seconds": 149.23,
+          "peak_vram_mb": 2753.03
+        },
+        {
+          "run_name": "biomedbert_gold_plus_weak_s42",
+          "epoch": 3,
+          "train_loss": 0.11977,
+          "val_micro_f1": 0.6136,
+          "val_macro_f1": 0.5093,
+          "val_relaxed_f1": 0.7278,
+          "val_symptom_f1": 0.5754,
+          "val_disease_f1": 0.7684,
+          "val_ece": 0.02009,
+          "epoch_seconds": 148.9,
+          "peak_vram_mb": 2755.3
+        }
+      ],
+      "best_validation_span_metrics": {
+        "exact_tp": 9490,
+        "exact_fp": 5725,
+        "exact_fn": 6228,
+        "precision": 0.6237,
+        "recall": 0.6038,
+        "micro_f1": 0.6136,
+        "relaxed_f1": 0.7278,
+        "macro_f1": 0.5093,
+        "boundary_overlap_errors": 1766,
+        "entity_type_confusions": 556,
+        "per_label_f1": {
+          "SYMPTOM": 0.5754,
+          "CLINICAL_SIGN": 0.3131,
+          "DISEASE": 0.7684,
+          "MEDICATION": 0.5908,
+          "ANATOMY": 0.6327,
+          "CLINICAL_MEASUREMENT": 0.1058,
+          "MEDICAL_PROCEDURE": 0.5792
+        }
+      },
+      "calibration": {
+        "task": "medical_ner",
+        "method": "temperature_scaling",
+        "fitted_on_split": "calibration",
+        "temperature": 1.13,
+        "calibration_tokens": 55241,
+        "before_calibration": {
+          "ece_15bins": 0.01266,
+          "brier_score": 0.08002,
+          "nll": 0.17245
+        },
+        "after_calibration": {
+          "ece_15bins": 0.00525,
+          "brier_score": 0.0793,
+          "nll": 0.16954
+        },
+        "validation_calibration_after_scaling": {
+          "ece_15bins": 0.01033,
+          "brier_score": 0.09425,
+          "nll": 0.20012
+        }
+      }
+    }
+  ]
+}

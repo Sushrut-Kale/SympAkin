@@ -41,8 +41,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             logger.info("SympAkin V3 backend shutting down gracefully.")
 
     app = FastAPI(
-        title="SympAkin V3 Adaptive Medical Assessment Research Backend",
-        version="3.0.0",
+        title="SympAkin V9.1 Adaptive Medical Assessment Research Backend",
+        version="9.1.0",
         description="Research-only adaptive symptom assessment and differential inference API.",
         lifespan=lifespan,
     )
@@ -131,6 +131,35 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         )
 
     app.include_router(v1_router)
+
+    import os
+    from pathlib import Path
+    from fastapi.responses import FileResponse
+    from fastapi.staticfiles import StaticFiles
+    from backend.app.config.paths import get_sympakin_root
+
+    dist_env = os.environ.get("SYMPAKIN_FRONTEND_DIST")
+    dist_dir = Path(dist_env).resolve() if dist_env else (get_sympakin_root() / "frontend" / "dist")
+    if dist_dir.is_dir() and (dist_dir / "index.html").is_file():
+        assets_dir = dist_dir / "assets"
+        if assets_dir.is_dir():
+            app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        async def serve_frontend_spa(full_path: str):
+            norm = (full_path or "").lstrip("/")
+            if norm == "api" or norm.startswith("api/") or norm.startswith("health"):
+                return JSONResponse(status_code=404, content={"error_code": "NOT_FOUND", "message": "Endpoint not found."})
+            if norm:
+                candidate = (dist_dir / norm).resolve()
+                try:
+                    candidate.relative_to(dist_dir.resolve())
+                    if candidate.is_file():
+                        return FileResponse(str(candidate))
+                except ValueError:
+                    return JSONResponse(status_code=403, content={"error_code": "FORBIDDEN", "message": "Invalid path."})
+            return FileResponse(str(dist_dir / "index.html"))
+
     return app
 
 

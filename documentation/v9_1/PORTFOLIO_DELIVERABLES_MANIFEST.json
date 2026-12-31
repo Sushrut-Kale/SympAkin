@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T17:15:03.261634+00:00",
+  "files_count": 18,
+  "files": [
+    {
+      "path": "ONE_PAGE_SUMMARY.md",
+      "bytes": 1692,
+      "sha256": "49a179ff01f394fba0bf2a6f2755230a0c2ca7cfe965a4265f1ce1f88869f711"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2069,
+      "sha256": "c816151385cd6eb6f9423cff83d7df0f39ad8c1cd7f9c53c05d474c455037ae5"
+    },
+    {
+      "path": "RESUME_AND_LINKEDIN.md",
+      "bytes": 2895,
+      "sha256": "cfb5fdc95a14208ec96403df32862570157cd0c92545f7cffb597d63eb63f97f"
+    },
+    {
+      "path": "SympAkin-Final-Demo.webm",
+      "bytes": 29466487,
+      "sha256": "c78b5e6a0387477cc98a7f6458e27c7b54f2a32681287f2483a0ae516100fc27"
+    },
+    {
+      "path": "TECHNICAL_CASE_STUDY.md",
+      "bytes": 2543,
+      "sha256": "e2974b4324b780b89c515df687f698a297d1288ea050db468225c1884c79b60d"
+    },
+    {
+      "path": "screenshots/01_reception.png",
+      "bytes": 154245,
+      "sha256": "9a6cc27e8ce26a538ebad0d09dc90748da0f63c9d5ff3d6203ec9e2ef028f58d"
+    },
+    {
+      "path": "screenshots/02_consultation.png",
+      "bytes": 237834,
+      "sha256": "e13d0416351ce74e5df7622d157060eaba29eef2d3136f94f731eeca4d6cf798"
+    },
+    {
+      "path": "screenshots/03_digital_doctor.png",
+      "bytes": 236292,
+      "sha256": "531e85baecdad90935bb25c8f3ffa8d3927c02e179727ce76360c5d44a4c94fe"
+    },
+    {
+      "path": "screenshots/04_evidence_confirmation.png",
+      "bytes": 277810,
+      "sha256": "1b74358f7348410361284d909ababb389ae2ece6dea9428dd19198b066e27002"
+    },
+    {
+      "path": "screenshots/05_adaptive_question.png",
+      "bytes": 216403,
+      "sha256": "011e1d506a2cebb020a38405d4857956a9e44d55a25bedde12a77a4efbd77d6b"
+    },
+    {
+      "path": "screenshots/06_anatomy_surface.png",
+      "bytes": 175142,
+      "sha256": "12f74937895a9e5e5a56293a0e151a250538ae27757ff9a5ee51cd1fd44d0590"
+    },
+    {
+      "path": "screenshots/07_anatomy_skeleton.png",
+      "bytes": 203900,
+      "sha256": "9cab582f511b4641b9a0aaed0c477cba3f696b8947518c6d9441399558817130"
+    },
+    {
+      "path": "screenshots/08_voice_interaction.png",
+      "bytes": 243248,
+      "sha256": "f1f96aaf5730ce2434979406d26ddfc0af2dbf337259f54a3cd5f7637ae43444"
+    },
+    {
+      "path": "screenshots/09_hindi_interface.png",
+      "bytes": 235737,
+      "sha256": "caf89a4a6216ad030cddb381b261de12152d739f4f1b867171205a9f11b48c77"
+    },
+    {
+      "path": "screenshots/10_marathi_interface.png",
+      "bytes": 245280,
+      "sha256": "c20fc0c07941e6938e12e9b8e8dd423273eb830ad38960d71c158f72754be002"
+    },
+    {
+      "path": "screenshots/11_consultation_summary.png",
+      "bytes": 155547,
+      "sha256": "75a8bf7bd0368be4fc7293a647f3304c510f7d5acda79eccb07ff4b114f8c682"
+    },
+    {
+      "path": "screenshots/12_mobile_interface.png",
+      "bytes": 100577,
+      "sha256": "558f2b8055e164c5efb345582d8a28e60605011c54125218ff2de98d65bf6346"
+    },
+    {
+      "path": "screenshots/13_system_status.png",
+      "bytes": 105240,
+      "sha256": "176586f91b29d4908ed716087f6d781b7e4983c25db7b6d581e4f2e100a6d78c"
+    }
+  ]
+}

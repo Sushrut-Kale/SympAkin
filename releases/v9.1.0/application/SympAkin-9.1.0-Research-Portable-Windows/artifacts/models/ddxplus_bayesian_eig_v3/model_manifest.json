@@ -1,0 +1,70 @@
+{
+  "model_id": "ddxplus_bayesian_eig",
+  "model_version": "3.0.0",
+  "algorithm_name": "LogSpaceBernoulliNaiveBayes_TemperatureScaled_EIG",
+  "training_dataset_version": "V2_FROZEN_2026_12_24",
+  "training_split_hash": "train_fit_923032_4bbdbc03eff73e10",
+  "feature_schema_version": "ddxplus_tokens_363_base_223",
+  "preprocessing_version": "1.0.0",
+  "calibration_version": "temperature_scaling_T=1.0073",
+  "training_configuration": {
+    "laplace_alpha": 1.0,
+    "train_fit_rows": 923032,
+    "calibration_rows": 102570,
+    "age_edges": [
+      0.0,
+      5.0,
+      18.0,
+      40.0,
+      65.0,
+      200.0
+    ]
+  },
+  "random_seed": 42,
+  "dependency_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0"
+  },
+  "evaluation_metrics": {
+    "calibration_comparison_on_validate": [
+      {
+        "method": "Uncalibrated_Bayes_T1.0",
+        "validate_top1": 0.99581,
+        "validate_top3": 1.0,
+        "validate_nll": 0.01067,
+        "validate_brier": 0.00637,
+        "validate_ece_15bins": 0.0004
+      },
+      {
+        "method": "Temperature_Scaled_T1.007",
+        "validate_top1": 0.99581,
+        "validate_top3": 1.0,
+        "validate_nll": 0.01066,
+        "validate_brier": 0.00636,
+        "validate_ece_15bins": 0.00038
+      },
+      {
+        "method": "Vector_Scaling_PlattDiag",
+        "validate_top1": 0.99577,
+        "validate_top3": 1.0,
+        "validate_nll": 0.01063,
+        "validate_brier": 0.00636,
+        "validate_ece_15bins": 0.00037
+      },
+      {
+        "method": "Isotonic_PAVA_Normalized",
+        "validate_top1": 0.99558,
+        "validate_top3": 0.99994,
+        "validate_nll": 0.01231,
+        "validate_brier": 0.00661,
+        "validate_ece_15bins": 0.00059
+      }
+    ]
+  },
+  "applicable_licenses": "CC BY 4.0 (DDXPlus)",
+  "known_limitations": "Synthetic Canadian benchmark distribution across 49 pathologies; conditional independence assumption smoothed via temperature scaling; benchmark-calibrated probabilities are NOT clinically calibrated real-world priors.",
+  "artifact_file": "model_weights.npz",
+  "artifact_checksum": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+  "creation_timestamp": "2026-12-24T13:28:39Z"
+}

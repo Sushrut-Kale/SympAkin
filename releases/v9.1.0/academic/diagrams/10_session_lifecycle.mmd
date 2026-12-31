@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> Created: POST /conversation/start
+    Created --> Active: Evidence Confirmed & EIG Turns
+    Active --> Escalation: Red-Flag Rule Matched
+    Active --> Completed: Summary Generated
+    Escalation --> Completed: Summary Generated
+    Completed --> Deleted: DELETE /conversation/{id}

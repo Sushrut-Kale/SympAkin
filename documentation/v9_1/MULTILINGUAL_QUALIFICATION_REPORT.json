@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T15:25:22.029793+00:00",
+  "supported_typed_languages": [
+    "en",
+    "hi",
+    "mr"
+  ],
+  "scripts_supported": [
+    "Latin",
+    "Devanagari",
+    "Romanized_Transliterated_Restricted"
+  ],
+  "nlp_tests_passed": 52,
+  "nlp_tests_failed": 0,
+  "verified_features": [
+    "devanagari_input",
+    "romanized_input_with_disclosed_limitations",
+    "code_mixed_input",
+    "negation_and_uncertainty",
+    "historical_and_family_symptoms",
+    "numerical_values_durations_laterality",
+    "emergency_expressions",
+    "language_switching"
+  ],
+  "documented_limitations": [
+    "Romanized transliteration relies on Aksharantar/lexicon heuristics with lower precision on informal spellings.",
+    "Unreviewed machine translation (IndicTrans2) lacks human clinical translation sign-off."
+  ],
+  "overall_status": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+}

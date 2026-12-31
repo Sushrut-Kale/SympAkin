@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "label": "HW_PACKAGED_3600S",
+  "generated_at_utc": "2026-12-31T16:59:18.067Z",
+  "target_url": "http://127.0.0.1:8026",
+  "duration_seconds": 3600.1,
+  "cycles": 1035,
+  "errors": 0,
+  "rate_limit_per_minute": 120,
+  "p50_cycle_ms": 165.55,
+  "p95_cycle_ms": 970.6,
+  "p99_cycle_ms": 1579.62,
+  "vram_start_mb": null,
+  "vram_end_mb": null,
+  "harness_rss_start_mb": 51,
+  "harness_rss_end_mb": 58,
+  "pass": true
+}

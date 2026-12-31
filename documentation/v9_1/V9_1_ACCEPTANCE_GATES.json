@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T17:15:03.261634+00:00",
+  "total_gates": 60,
+  "passed": 59,
+  "failed": 0,
+  "blocked": 1,
+  "clinical_blockers": [
+    "GATE_57",
+    "GATE_58",
+    "GATE_59"
+  ],
+  "gates": [
+    {
+      "gate_id": "V9_1_GATE_01",
+      "description": "V9.0 baseline verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_0/FINAL_RELEASE_STATUS_V9_0.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_02",
+      "description": "Historical failures preserved",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/HISTORICAL_INTEGRITY_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_03",
+      "description": "Protected dataset hashes verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/PROTECTED_FILES_MANIFEST.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_04",
+      "description": "Protected model hashes verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/HISTORICAL_INTEGRITY_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_05",
+      "description": "Historical archive recoverable",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/RECOVERY_INSTRUCTIONS.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_06",
+      "description": "Complete filesystem inventory",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/CLEANUP_BEFORE_INVENTORY.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_07",
+      "description": "File classification complete",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FILE_CLASSIFICATION_REGISTRY.csv"
+    },
+    {
+      "gate_id": "V9_1_GATE_08",
+      "description": "Verified duplicate cleanup",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/DELETED_FILES_MANIFEST.csv"
+    },
+    {
+      "gate_id": "V9_1_GATE_09",
+      "description": "Historical media consolidated",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/ARCHIVED_FILES_MANIFEST.csv"
+    },
+    {
+      "gate_id": "V9_1_GATE_10",
+      "description": "Historical documentation consolidated",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/ARCHIVED_FILES_MANIFEST.csv"
+    },
+    {
+      "gate_id": "V9_1_GATE_11",
+      "description": "Essential tests preserved",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FULL_REGRESSION_TEST_REPORT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_12",
+      "description": "Dataset cleanup verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/DISTRIBUTION_ALLOWLIST.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_13",
+      "description": "Model cleanup verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/STORAGE_OPTIMIZATION_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_14",
+      "description": "Uniform project structure",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FINAL_DIRECTORY_TREE.txt"
+    },
+    {
+      "gate_id": "V9_1_GATE_15",
+      "description": "Actual storage measurements reported",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/STORAGE_OPTIMIZATION_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_16",
+      "description": "Full Python regression inventory reconciled",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FULL_REGRESSION_TEST_REPORT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_17",
+      "description": "Full post-cleanup Python regression executed",
+      "status": "PASS",
+      "evidence_path": "artifacts/v9_1/junit/junit_backend_ml.xml"
+    },
+    {
+      "gate_id": "V9_1_GATE_18",
+      "description": "Frontend regression passed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FULL_REGRESSION_TEST_REPORT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_19",
+      "description": "Browser regression passed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FINAL_UI_AUDIT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_20",
+      "description": "Frozen Bayesian/EIG parity verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/MEDICAL_INTEGRITY_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_21",
+      "description": "Evidence confirmation security verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/EVIDENCE_SECURITY_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_22",
+      "description": "Medical safety regression verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/MEDICAL_INTEGRITY_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_23",
+      "description": "Multilingual integrity verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/MULTILINGUAL_QUALIFICATION_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_24",
+      "description": "Speech language restrictions enforced",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/SPEECH_QUALIFICATION_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_25",
+      "description": "Offline TTS verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/SPEECH_QUALIFICATION_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_26",
+      "description": "eSpeak-NG dependency audit complete",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/SPEECH_QUALIFICATION_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_27",
+      "description": "Medical data distribution audit complete",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/DISTRIBUTION_ALLOWLIST.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_28",
+      "description": "Model and voice license audit complete",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FINAL_LICENSE_REGISTRY.csv"
+    },
+    {
+      "gate_id": "V9_1_GATE_29",
+      "description": "Final SBOM generated",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FINAL_SBOM.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_30",
+      "description": "No unauthorized distributed assets identified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/DISTRIBUTION_ALLOWLIST.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_31",
+      "description": "Portable runtime dependency isolation verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/INDEPENDENT_PACKAGE_TEST_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_32",
+      "description": "Clean environment test completed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/INDEPENDENT_PACKAGE_TEST_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_33",
+      "description": "Two-path relocation verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/RELOCATION_TEST_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_34",
+      "description": "OS-level offline audit completed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/OS_LEVEL_OFFLINE_AUDIT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_35",
+      "description": "Launcher verified",
+      "status": "PASS",
+      "evidence_path": "Start-SympAkin.bat"
+    },
+    {
+      "gate_id": "V9_1_GATE_36",
+      "description": "Production serving verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FINAL_UI_AUDIT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_37",
+      "description": "Windows installer verified or explicitly blocked",
+      "status": "BLOCKED",
+      "evidence_path": "documentation/v9_1/INSTALLER_STATUS_REPORT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_38",
+      "description": "Clean shutdown verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/INDEPENDENT_PACKAGE_TEST_REPORT.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_39",
+      "description": "Failure recovery verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/SECURITY_AND_PRIVACY_REPORT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_40",
+      "description": "Security and privacy qualification completed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/SECURITY_AND_PRIVACY_REPORT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_41",
+      "description": "Final UI route audit completed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FINAL_UI_AUDIT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_42",
+      "description": "Digital human verification completed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/MEDIA_INVENTORY.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_43",
+      "description": "Anatomy verification completed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FINAL_UI_AUDIT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_44",
+      "description": "Accessibility audit completed with honest scope",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/ACCESSIBILITY_AUDIT.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_45",
+      "description": "Hardware graphics performance measured",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/FINAL_PERFORMANCE_RESULTS.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_46",
+      "description": "Complete speech-turn latency measured",
+      "status": "PASS",
+      "evidence_path": "documentation/v8_1/FINAL_RELEASE_CANDIDATE_STATUS_V8_1.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_47",
+      "description": "Continuous 3,600-second packaged hardware workload passed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/PACKAGED_3600S_WORKLOAD.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_48",
+      "description": "Separate 900-second low-resource workload passed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/LOW_RESOURCE_900S_WORKLOAD.json"
+    },
+    {
+      "gate_id": "V9_1_GATE_49",
+      "description": "Consolidated technical documentation completed",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/TECHNICAL_DOCUMENTATION.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_50",
+      "description": "Academic report completed",
+      "status": "PASS",
+      "evidence_path": "releases/v9.1.0/academic/01_Project_Report/SympAkin_V9_1_Project_Report.pdf"
+    },
+    {
+      "gate_id": "V9_1_GATE_51",
+      "description": "Research manuscript draft completed",
+      "status": "PASS",
+      "evidence_path": "releases/v9.1.0/academic/02_Research_Paper/SympAkin_V9_1_Research_Paper.pdf"
+    },
+    {
+      "gate_id": "V9_1_GATE_52",
+      "description": "References and literature matrix verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/VERIFIED_REFERENCE_REGISTRY.csv"
+    },
+    {
+      "gate_id": "V9_1_GATE_53",
+      "description": "Architecture diagrams completed",
+      "status": "PASS",
+      "evidence_path": "releases/v9.1.0/academic/diagrams/01_overall_system_architecture.mmd"
+    },
+    {
+      "gate_id": "V9_1_GATE_54",
+      "description": "Academic presentation completed",
+      "status": "PASS",
+      "evidence_path": "releases/v9.1.0/academic/03_Presentation/SympAkin_V9_1_Presentation.pptx"
+    },
+    {
+      "gate_id": "V9_1_GATE_55",
+      "description": "Viva preparation completed",
+      "status": "PASS",
+      "evidence_path": "releases/v9.1.0/academic/04_Viva_Preparation/VIVA_PREPARATION_GUIDE.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_56",
+      "description": "Portfolio package completed",
+      "status": "PASS",
+      "evidence_path": "releases/v9.1.0/portfolio/README.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_57",
+      "description": "Actual demonstration recording completed",
+      "status": "PASS",
+      "evidence_path": "releases/v9.1.0/portfolio/SympAkin-Final-Demo.webm"
+    },
+    {
+      "gate_id": "V9_1_GATE_58",
+      "description": "Final release packages and checksums verified",
+      "status": "PASS",
+      "evidence_path": "releases/v9.1.0/SHA256SUMS.txt"
+    },
+    {
+      "gate_id": "V9_1_GATE_59",
+      "description": "Research limitations and clinical blockers preserved",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/CLINICAL_LIMITATIONS_REGISTER.md"
+    },
+    {
+      "gate_id": "V9_1_GATE_60",
+      "description": "Final project freeze manifest verified",
+      "status": "PASS",
+      "evidence_path": "documentation/v9_1/PROJECT_FREEZE_MANIFEST.json"
+    }
+  ]
+}

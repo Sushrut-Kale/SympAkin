@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-24T15:30:44Z", "run_name": "bge_small_en_v1_5_ft", "epoch": 1, "train_loss": 0.05292, "val_pr_auc": 0.9928, "val_roc_auc": 0.9897, "val_f1_at_zs_th": 0.9461, "val_hard_neg_cos": 0.363, "epoch_seconds": 68.88, "peak_vram_mb": 1964.68}
+{"timestamp": "2026-12-24T15:31:49Z", "run_name": "bge_small_en_v1_5_ft", "epoch": 2, "train_loss": 0.02537, "val_pr_auc": 0.9935, "val_roc_auc": 0.9907, "val_f1_at_zs_th": 0.9489, "val_hard_neg_cos": 0.3571, "epoch_seconds": 65.04, "peak_vram_mb": 1964.68}

@@ -15,7 +15,8 @@ import pyarrow.parquet as pq
 from nlp.core.configuration import NLPConfig
 from nlp.core.exceptions import TerminologyIndexUnavailableError
 
-ROOT = Path(r"S:\SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[2])).resolve()
 WORD_RE = re.compile(r"[a-z0-9]+(?:[-'][a-z0-9]+)*")
 
 # Stopwords & generic non-clinical CHV noise identified in WEAK_SUPERVISION_ROOT_CAUSE_REPORT

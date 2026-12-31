@@ -1,0 +1,39 @@
+{
+  "pdfs": [
+    {
+      "file": "S:\\SympAkin\\releases\\v9.0.0\\SympAkin-User-Manual.pdf",
+      "pages": 1,
+      "bytes": 73565
+    },
+    {
+      "file": "S:\\SympAkin\\releases\\v9.0.0\\SympAkin-Developer-Manual.pdf",
+      "pages": 1,
+      "bytes": 74438
+    },
+    {
+      "file": "S:\\SympAkin\\releases\\v9.0.0\\SympAkin-Project-Report.pdf",
+      "pages": 1,
+      "bytes": 66889
+    },
+    {
+      "file": "S:\\SympAkin\\releases\\v9.0.0\\SympAkin-Viva-Guide.pdf",
+      "pages": 9,
+      "bytes": 117110
+    },
+    {
+      "file": "S:\\SympAkin\\releases\\v9.0.0\\SympAkin-Portfolio-Case-Study.pdf",
+      "pages": 1,
+      "bytes": 37690
+    }
+  ],
+  "docx": {
+    "file": "S:\\SympAkin\\releases\\v9.0.0\\SympAkin-Research-Manuscript.docx",
+    "sections": 7,
+    "bytes": 2133
+  },
+  "pptx": {
+    "file": "S:\\SympAkin\\releases\\v9.0.0\\SympAkin-Final-Presentation.pptx",
+    "slides": 12,
+    "bytes": 18599
+  }
+}

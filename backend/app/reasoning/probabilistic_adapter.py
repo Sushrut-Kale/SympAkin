@@ -29,7 +29,8 @@ from ml.probabilistic_expansion.bayesian_model import stable_log_posterior
 from ml.probabilistic_expansion.discriminative_model import NativeLightGBMModel, SparseLinearLogitModel
 from ml.probabilistic_expansion.uncertainty import compute_single_uncertainty
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 
 
 def _vectorize_ddxplus_full(

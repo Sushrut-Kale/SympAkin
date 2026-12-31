@@ -1,0 +1,24 @@
+{
+  "protocol_version": "V5.0-D-1.0",
+  "locked_test_isolation_rule": "Zero hyperparameter tuning or model selection against DDXPlus official test or V4.0-E held-out test partitions.",
+  "legacy_default_mode": "LEGACY_BAYESIAN",
+  "activation_policy": "RESEARCH_INTEGRATION_AVAILABLE_NOT_CLINICALLY_ACTIVATED",
+  "incompatible_score_types": [
+    "CLOSED_SET_MODEL_PROBABILITY",
+    "SOURCE_SPECIFIC_CLASS_PROBABILITY",
+    "CONDITIONAL_PHENOTYPE_FREQUENCY",
+    "ASSOCIATION_RELEVANCE_SCORE",
+    "GRAPH_RELATIONSHIP_SUPPORT",
+    "QUESTION_INFORMATION_GAIN_BITS",
+    "HEURISTIC_QUESTION_UTILITY",
+    "UNSUPPORTED",
+    "ABSTAINED"
+  ],
+  "prohibited_operations": [
+    "score_fusion_across_incompatible_score_types",
+    "auto_committing_unconfirmed_nlp_proposals",
+    "mapping_missing_to_absent",
+    "clinical_diagnosis_or_treatment_recommendation",
+    "external_api_calls"
+  ]
+}

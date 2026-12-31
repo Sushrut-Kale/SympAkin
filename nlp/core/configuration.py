@@ -9,7 +9,8 @@ import yaml
 
 from nlp.core.exceptions import ConfigurationError
 
-ROOT = Path(r"S:\SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[2])).resolve()
 
 
 @dataclass(frozen=True)

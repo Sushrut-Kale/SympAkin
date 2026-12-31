@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "tag": "BEFORE",
+  "generated_at_utc": "2026-12-30T23:43:36.327768+00:00",
+  "root": "S:\\SympAkin",
+  "total_files": 260822,
+  "total_bytes": 114784733121,
+  "total_gb": 106.902,
+  "cache_stats": {
+    "pycache_dirs": 5907,
+    "pycache_bytes": 973521400,
+    "pytest_cache_bytes": 17747
+  },
+  "top_level": {
+    "medical_data_repository": {
+      "files": 76727,
+      "bytes": 69376733220,
+      "gb": 64.612
+    },
+    "artifacts": {
+      "files": 3388,
+      "bytes": 28092864197,
+      "gb": 26.164
+    },
+    ".venv_nlp": {
+      "files": 44710,
+      "bytes": 5262624530,
+      "gb": 4.901
+    },
+    ".venv_voice": {
+      "files": 36226,
+      "bytes": 5180353734,
+      "gb": 4.825
+    },
+    ".git": {
+      "files": 26288,
+      "bytes": 3998218765,
+      "gb": 3.724
+    },
+    ".venv_mt": {
+      "files": 27659,
+      "bytes": 902932449,
+      "gb": 0.841
+    },
+    ".venv": {
+      "files": 20283,
+      "bytes": 774261372,
+      "gb": 0.721
+    },
+    "nlp": {
+      "files": 520,
+      "bytes": 608342525,
+      "gb": 0.567
+    },
+    "frontend": {
+      "files": 23357,
+      "bytes": 579071982,
+      "gb": 0.539
+    },
+    "documentation": {
+      "files": 1099,
+      "bytes": 3750293,
+      "gb": 0.003
+    },
+    "ml": {
+      "files": 269,
+      "bytes": 2854378,
+      "gb": 0.003
+    },
+    "backend": {
+      "files": 162,
+      "bytes": 1556367,
+      "gb": 0.001
+    },
+    "voice": {
+      "files": 103,
+      "bytes": 800135,
+      "gb": 0.001
+    },
+    "scripts": {
+      "files": 12,
+      "bytes": 164795,
+      "gb": 0.0
+    },
+    "experiments": {
+      "files": 3,
+      "bytes": 100983,
+      "gb": 0.0
+    },
+    ".": {
+      "files": 6,
+      "bytes": 60908,
+      "gb": 0.0
+    },
+    "benchmarks": {
+      "files": 3,
+      "bytes": 24325,
+      "gb": 0.0
+    },
+    ".pytest_cache": {
+      "files": 6,
+      "bytes": 17180,
+      "gb": 0.0
+    },
+    "configs": {
+      "files": 1,
+      "bytes": 983,
+      "gb": 0.0
+    }
+  }
+}

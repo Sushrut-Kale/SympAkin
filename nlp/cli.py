@@ -7,7 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(r"S:\SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[1])).resolve()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

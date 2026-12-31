@@ -14,7 +14,8 @@ from typing import Any
 
 import numpy as np
 
-ROOT = Path(r"S:\SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[3])).resolve()
 sys.path.insert(0, str(ROOT))
 
 from backend.app.config.settings import Settings  # noqa: E402

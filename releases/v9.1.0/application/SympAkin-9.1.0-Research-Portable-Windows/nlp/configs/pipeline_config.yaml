@@ -1,0 +1,25 @@
+version: "4.0.0-a"
+dataset_snapshot_id: "SYMPAKIN_NLP_DATA_V4_0_A"
+v2_frozen_snapshot_version: "V2_FROZEN_2026_12_24"
+random_seed: 42
+primary_language: "en"
+supported_languages_preserved: ["en", "zh", "bn", "hi", "mr", "mixed", "unknown"]
+
+splits:
+  train: 0.75
+  calibration: 0.05
+  validation: 0.10
+  evaluation: 0.10
+  preserve_official_splits: true
+  locked_excluded_sources: ["ddxplus_test", "ddxplus_validate"]
+
+licensing:
+  permitted_training_tiers: ["unrestricted", "research_only"]
+  quarantined_excluded_from_training: true
+  restricted_excluded: true
+
+processing:
+  streaming_batch_size: 10000
+  max_weak_dialogue_turns_sample: null  # processes all permitted English turns deterministically
+  anonymization_enabled: true
+  offline_only: true

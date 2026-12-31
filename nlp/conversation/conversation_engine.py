@@ -65,7 +65,8 @@ from nlp.conversation.schemas import (
 )
 from nlp.conversation.state_machine import DialogueStateMachine
 
-ROOT = Path("S:/SympAkin")
+import os as _os_root
+ROOT = Path(_os_root.environ.get("SYMPAKIN_ROOT", Path(__file__).resolve().parents[2])).resolve()
 
 
 def _load_conv_config() -> dict[str, Any]:

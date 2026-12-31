@@ -196,6 +196,9 @@ export const sympakinApi = {
     requestJson<{ backend_version: string; dataset_snapshot_version: string; model_version: string; calibration_version: string }>(
       "/api/v1/system/version",
     ),
+  systemHardwareProfile: () => requestJson<Record<string, unknown>>("/api/v1/system/hardware-profile"),
+  systemAbout: () => requestJson<Record<string, unknown>>("/api/v1/system/about"),
+  systemDiagnostics: () => requestJson<Record<string, unknown>>("/api/v1/system/diagnostics"),
   nlpStatus: () => requestJson<Record<string, unknown>>("/api/v1/nlp/status"),
   reasoningStatus: () => requestJson("/api/v1/reasoning/status", { schema: ReasoningStatusResponseSchema }),
   reasoningCapabilities: () => requestJson<Record<string, unknown>>("/api/v1/reasoning/capabilities"),

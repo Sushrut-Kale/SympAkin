@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T08:27:03.649074+00:00",
+  "isolation_level": "Process-level isolated extraction with redirected SYMPAKIN_ROOT, SYMPAKIN_DATA_DIR, HF_HOME, and TRANSFORMERS_CACHE (same-machine Python runtime prerequisite).",
+  "relocation_tests": [
+    {
+      "label": "unicode_spaces_S",
+      "checksums_verified": 689,
+      "version_9_1_0_verified": true,
+      "hf_cache_isolated": true,
+      "os_netstat_audit": {
+        "pid": 27472,
+        "loopback_sockets": 0,
+        "external_connections": [],
+        "zero_external_egress": true
+      },
+      "consultation_ok": true,
+      "port_conflict_exit_2": true,
+      "status": "PASS"
+    },
+    {
+      "label": "clean_C_drive",
+      "checksums_verified": 689,
+      "version_9_1_0_verified": true,
+      "hf_cache_isolated": true,
+      "os_netstat_audit": {
+        "pid": 24116,
+        "loopback_sockets": 0,
+        "external_connections": [],
+        "zero_external_egress": true
+      },
+      "consultation_ok": true,
+      "port_conflict_exit_2": true,
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS"
+}

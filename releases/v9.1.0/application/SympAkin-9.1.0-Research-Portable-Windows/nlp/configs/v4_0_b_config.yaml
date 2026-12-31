@@ -1,0 +1,14 @@
+version: "4.0.0-b"
+max_input_chars: 8192
+max_tokens: 1500
+spelling_min_word_len: 5
+spelling_score_threshold: 82.0
+spelling_ambiguity_margin: 3.0
+clarification_confidence_threshold: 0.70
+allowed_license_tiers: ["unrestricted", "research_only"]
+include_research_only_consumer_terms: true
+max_disease_lexicon_index: 35000
+max_symptom_lexicon_index: 58000
+index_dir: "nlp/data/terminology/indexes"
+ddxplus_metadata_path: "artifacts/cache/ddxplus_prepared/ddxplus_metadata.json"
+offline_only: true

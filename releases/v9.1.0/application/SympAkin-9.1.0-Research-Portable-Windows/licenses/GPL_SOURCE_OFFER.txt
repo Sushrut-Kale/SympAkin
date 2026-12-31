@@ -1,0 +1,2 @@
+Edition A excludes GPL-3.0 binaries (espeak-ng, espeakng-loader, phonemizer, piper-tts).
+Optional Edition B voice phonemization components carry GPL-3.0; upstream source is available under GPL-3.0.

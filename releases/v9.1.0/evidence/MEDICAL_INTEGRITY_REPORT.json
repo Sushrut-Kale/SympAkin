@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T15:25:22.029793+00:00",
+  "frozen_model_id": "ddxplus_bayesian_eig",
+  "frozen_model_version": "3.0.0",
+  "algorithm": "LogSpaceBernoulliNaiveBayes_TemperatureScaled_EIG",
+  "weights_sha256_expected": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+  "weights_sha256_actual": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+  "hash_verified": true,
+  "weights_modified_in_v9_1": false,
+  "backend_ml_tests_passed": 81,
+  "backend_ml_tests_failed": 0,
+  "verified_properties": [
+    "posterior_parity",
+    "shannon_entropy_parity",
+    "eig_question_selection_parity",
+    "explicit_negative_evidence",
+    "unknown_evidence_handling",
+    "abstention_and_safety_escalation",
+    "optional_research_engine_isolation"
+  ],
+  "overall_status": "PASS"
+}

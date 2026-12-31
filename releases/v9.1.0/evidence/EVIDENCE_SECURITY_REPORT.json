@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T15:25:22.029793+00:00",
+  "confirmation_first_enforced": true,
+  "unauthorized_mutations": 0,
+  "verified_controls": [
+    "unconfirmed_evidence_isolation",
+    "unauthorized_mutation_rejection",
+    "confirmation_immutability",
+    "two_stage_corrections",
+    "cross_session_isolation",
+    "invalid_session_token_401_404",
+    "stale_revision_409_conflict",
+    "idempotency_conflict_handling",
+    "proposal_hmac_tamper_rejection",
+    "rejected_evidence_isolation",
+    "expired_proposal_rejection",
+    "oversized_request_body_rejection"
+  ],
+  "live_api_check_invalid_session_status": 404,
+  "overall_status": "PASS"
+}
