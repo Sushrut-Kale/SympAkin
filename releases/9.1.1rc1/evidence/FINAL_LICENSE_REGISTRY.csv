@@ -1,0 +1,919 @@
+scope,component,version,declared_license,source
+core,annotated-doc,0.0.7,MIT,installed distribution metadata
+core,annotated-types,0.8.0,MIT,installed distribution metadata
+core,anyio,4.16.0,MIT,installed distribution metadata
+core,attrs,26.1.0,MIT,installed distribution metadata
+core,beautifulsoup4,4.15.0,MIT License,installed distribution metadata
+core,bleach,6.4.0,Apache Software License,installed distribution metadata
+core,certifi,2026.11.20,Mozilla Public License 2.0 (MPL 2.0),installed distribution metadata
+core,chardet,7.7.0,0BSD,installed distribution metadata
+core,charset-normalizer,3.5.3,MIT,installed distribution metadata
+core,click,8.5.1,BSD-3-Clause,installed distribution metadata
+core,cloudpickle,3.1.3,BSD-3-Clause,installed distribution metadata
+core,colorama,0.4.6,BSD License,installed distribution metadata
+core,coverage,7.18.0,Apache-2.0,installed distribution metadata
+core,duckdb,2.0.1,MIT License,installed distribution metadata
+core,et_xmlfile,2.0.0,MIT License,installed distribution metadata
+core,fastapi,0.168.4,MIT,installed distribution metadata
+core,fastjsonschema,2.22.3,BSD License,installed distribution metadata
+core,fastobo,0.14.2,MIT License,installed distribution metadata
+core,filelock,4.6.1,MIT,installed distribution metadata
+core,flatbuffers,26.12.11,Apache 2.0,installed distribution metadata
+core,fsspec,2026.9.0,BSD-3-Clause,installed distribution metadata
+core,gdown,7.0.0,MIT License,installed distribution metadata
+core,h11,0.16.0,MIT License,installed distribution metadata
+core,hf-xet,1.8.2,Apache-2.0,installed distribution metadata
+core,httpcore,1.0.9,BSD-3-Clause,installed distribution metadata
+core,httpcore2,2.18.1,BSD-3-Clause,installed distribution metadata
+core,httpx,0.29.0,BSD-3-Clause,installed distribution metadata
+core,httpx2,2.18.1,BSD-3-Clause,installed distribution metadata
+core,huggingface_hub,2.8.0,Apache Software License,installed distribution metadata
+core,idna,3.22,BSD-3-Clause,installed distribution metadata
+core,iniconfig,2.3.1,MIT,installed distribution metadata
+core,joblib,1.6.0,BSD-3-Clause,installed distribution metadata
+core,jsonschema,4.26.0,MIT,installed distribution metadata
+core,jsonschema-specifications,2025.9.1,MIT,installed distribution metadata
+core,jupyter_core,5.9.1,BSD-3-Clause,installed distribution metadata
+core,jupytext,1.19.8,MIT License,installed distribution metadata
+core,kaggle,2.2.5,Apache Software License,installed distribution metadata
+core,kagglesdk,0.1.40,Apache Software License,installed distribution metadata
+core,lightgbm,4.7.0,MIT,installed distribution metadata
+core,lxml,6.2.1,BSD-3-Clause,installed distribution metadata
+core,markdown-it-py,4.4.0,MIT License,installed distribution metadata
+core,mdit-py-plugins,0.8.0,MIT License,installed distribution metadata
+core,mdurl,0.1.2,MIT License,installed distribution metadata
+core,narwhals,2.31.0,MIT,installed distribution metadata
+core,nbformat,5.11.1,BSD License,installed distribution metadata
+core,networkx,3.7,BSD-3-Clause,installed distribution metadata
+core,numpy,2.5.5,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,installed distribution metadata
+core,obonet,1.4.0,BSD-2-Clause-Patent,installed distribution metadata
+core,onnxruntime,1.32.0,MIT License,installed distribution metadata
+core,openpyxl,3.1.5,MIT License,installed distribution metadata
+core,opentelemetry-api,1.46.2,Apache-2.0,installed distribution metadata
+core,packaging,26.4,Apache-2.0 OR BSD-2-Clause,installed distribution metadata
+core,pandas,3.1.2,BSD-3-Clause,installed distribution metadata
+core,pip,26.0.1,MIT,installed distribution metadata
+core,platformdirs,4.15.1,MIT,installed distribution metadata
+core,pluggy,1.7.0,MIT License,installed distribution metadata
+core,pronto,2.7.4,MIT License,installed distribution metadata
+core,protobuf,7.37.0,BSD-3-Clause,installed distribution metadata
+core,psutil,7.2.2,BSD-3-Clause,installed distribution metadata
+core,pyarrow,26.0.1,Apache-2.0,installed distribution metadata
+core,pydantic,2.14.4,MIT,installed distribution metadata
+core,pydantic_core,2.50.5,MIT,installed distribution metadata
+core,Pygments,2.21.0,BSD-2-Clause,installed distribution metadata
+core,pymupdf,2.2,Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License,installed distribution metadata
+core,pymupdf4llm,2.2,NOASSERTION,installed distribution metadata
+core,pymupdf_layout,2.2,NOASSERTION,installed distribution metadata
+core,pyparsing,3.3.4,MIT,installed distribution metadata
+core,PySocks,1.7.1,BSD,installed distribution metadata
+core,pytest,9.2.0,MIT,installed distribution metadata
+core,pytest-cov,7.1.0,MIT,installed distribution metadata
+core,python-dateutil,2.9.0.post0,BSD License,installed distribution metadata
+core,python-dotenv,1.2.4,BSD-3-Clause,installed distribution metadata
+core,python-slugify,9.2.1,MIT,installed distribution metadata
+core,PyYAML,6.0.5,MIT License,installed distribution metadata
+core,RapidFuzz,4.0.0,MIT,installed distribution metadata
+core,rdflib,7.6.0,BSD License,installed distribution metadata
+core,referencing,0.37.0,MIT,installed distribution metadata
+core,requests,2.34.2,Apache Software License,installed distribution metadata
+core,rpds-py,2026.9.1,MIT,installed distribution metadata
+core,scikit-learn,1.10.0,BSD-3-Clause,installed distribution metadata
+core,scipy,1.18.1,BSD License,installed distribution metadata
+core,six,1.17.0,MIT License,installed distribution metadata
+core,sortedcontainers,2.4.0,Apache Software License,installed distribution metadata
+core,soupsieve,4.1.5,MIT,installed distribution metadata
+core,starlette,1.11.2,BSD-3-Clause,installed distribution metadata
+core,tabulate,0.10.0,MIT,installed distribution metadata
+core,text-unidecode,1.3,Artistic License,installed distribution metadata
+core,threadpoolctl,3.8.0,BSD-3-Clause,installed distribution metadata
+core,tqdm,4.70.2,MPL-2.0 AND MIT,installed distribution metadata
+core,traitlets,5.16.1,BSD License,installed distribution metadata
+core,truststore,0.10.5,MIT,installed distribution metadata
+core,typing_extensions,4.16.0,PSF-2.0,installed distribution metadata
+core,typing-inspection,0.4.5,MIT,installed distribution metadata
+core,tzdata,2026.6,Apache-2.0,installed distribution metadata
+core,urllib3,2.8.1,MIT,installed distribution metadata
+core,uvicorn,0.58.0,BSD-3-Clause,installed distribution metadata
+core,webencodings,0.6.1,BSD License,installed distribution metadata
+development,annotated-doc,0.0.7,MIT,installed distribution metadata
+development,annotated-types,0.8.0,MIT,installed distribution metadata
+development,anyio,4.16.0,MIT,installed distribution metadata
+development,attrs,26.1.0,MIT,installed distribution metadata
+development,beautifulsoup4,4.15.0,MIT License,installed distribution metadata
+development,bleach,6.4.0,Apache Software License,installed distribution metadata
+development,certifi,2026.11.20,Mozilla Public License 2.0 (MPL 2.0),installed distribution metadata
+development,chardet,7.7.0,0BSD,installed distribution metadata
+development,charset-normalizer,3.5.3,MIT,installed distribution metadata
+development,click,8.5.1,BSD-3-Clause,installed distribution metadata
+development,cloudpickle,3.1.3,BSD-3-Clause,installed distribution metadata
+development,colorama,0.4.6,BSD License,installed distribution metadata
+development,coverage,7.18.0,Apache-2.0,installed distribution metadata
+development,duckdb,2.0.1,MIT License,installed distribution metadata
+development,et_xmlfile,2.0.0,MIT License,installed distribution metadata
+development,fastapi,0.168.4,MIT,installed distribution metadata
+development,fastjsonschema,2.22.3,BSD License,installed distribution metadata
+development,fastobo,0.14.2,MIT License,installed distribution metadata
+development,filelock,4.6.1,MIT,installed distribution metadata
+development,flatbuffers,26.12.11,Apache 2.0,installed distribution metadata
+development,fsspec,2026.9.0,BSD-3-Clause,installed distribution metadata
+development,gdown,7.0.0,MIT License,installed distribution metadata
+development,h11,0.16.0,MIT License,installed distribution metadata
+development,hf-xet,1.8.2,Apache-2.0,installed distribution metadata
+development,httpcore,1.0.9,BSD-3-Clause,installed distribution metadata
+development,httpcore2,2.18.1,BSD-3-Clause,installed distribution metadata
+development,httpx,0.29.0,BSD-3-Clause,installed distribution metadata
+development,httpx2,2.18.1,BSD-3-Clause,installed distribution metadata
+development,huggingface_hub,2.8.0,Apache Software License,installed distribution metadata
+development,idna,3.22,BSD-3-Clause,installed distribution metadata
+development,iniconfig,2.3.1,MIT,installed distribution metadata
+development,joblib,1.6.0,BSD-3-Clause,installed distribution metadata
+development,jsonschema,4.26.0,MIT,installed distribution metadata
+development,jsonschema-specifications,2025.9.1,MIT,installed distribution metadata
+development,jupyter_core,5.9.1,BSD-3-Clause,installed distribution metadata
+development,jupytext,1.19.8,MIT License,installed distribution metadata
+development,kaggle,2.2.5,Apache Software License,installed distribution metadata
+development,kagglesdk,0.1.40,Apache Software License,installed distribution metadata
+development,lightgbm,4.7.0,MIT,installed distribution metadata
+development,lxml,6.2.1,BSD-3-Clause,installed distribution metadata
+development,markdown-it-py,4.4.0,MIT License,installed distribution metadata
+development,mdit-py-plugins,0.8.0,MIT License,installed distribution metadata
+development,mdurl,0.1.2,MIT License,installed distribution metadata
+development,narwhals,2.31.0,MIT,installed distribution metadata
+development,nbformat,5.11.1,BSD License,installed distribution metadata
+development,networkx,3.7,BSD-3-Clause,installed distribution metadata
+development,numpy,2.5.5,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,installed distribution metadata
+development,obonet,1.4.0,BSD-2-Clause-Patent,installed distribution metadata
+development,onnxruntime,1.32.0,MIT License,installed distribution metadata
+development,openpyxl,3.1.5,MIT License,installed distribution metadata
+development,opentelemetry-api,1.46.2,Apache-2.0,installed distribution metadata
+development,packaging,26.4,Apache-2.0 OR BSD-2-Clause,installed distribution metadata
+development,pandas,3.1.2,BSD-3-Clause,installed distribution metadata
+development,pip,26.3.1,MIT,installed distribution metadata
+development,platformdirs,4.15.1,MIT,installed distribution metadata
+development,pluggy,1.7.0,MIT License,installed distribution metadata
+development,pronto,2.7.4,MIT License,installed distribution metadata
+development,protobuf,7.37.0,BSD-3-Clause,installed distribution metadata
+development,psutil,7.2.2,BSD-3-Clause,installed distribution metadata
+development,pyarrow,26.0.1,Apache-2.0,installed distribution metadata
+development,pydantic,2.14.4,MIT,installed distribution metadata
+development,pydantic_core,2.50.5,MIT,installed distribution metadata
+development,Pygments,2.21.0,BSD-2-Clause,installed distribution metadata
+development,pymupdf,2.2,Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License,installed distribution metadata
+development,pymupdf4llm,2.2,NOASSERTION,installed distribution metadata
+development,pymupdf_layout,2.2,NOASSERTION,installed distribution metadata
+development,pyparsing,3.3.4,MIT,installed distribution metadata
+development,PySocks,1.7.1,BSD,installed distribution metadata
+development,pytest,9.2.0,MIT,installed distribution metadata
+development,pytest-cov,7.1.0,MIT,installed distribution metadata
+development,python-dateutil,2.9.0.post0,BSD License,installed distribution metadata
+development,python-dotenv,1.2.4,BSD-3-Clause,installed distribution metadata
+development,python-slugify,9.2.1,MIT,installed distribution metadata
+development,PyYAML,6.0.5,MIT License,installed distribution metadata
+development,RapidFuzz,4.0.0,MIT,installed distribution metadata
+development,rdflib,7.6.0,BSD License,installed distribution metadata
+development,referencing,0.37.0,MIT,installed distribution metadata
+development,requests,2.34.2,Apache Software License,installed distribution metadata
+development,rpds-py,2026.9.1,MIT,installed distribution metadata
+development,scikit-learn,1.10.0,BSD-3-Clause,installed distribution metadata
+development,scipy,1.18.1,BSD License,installed distribution metadata
+development,six,1.17.0,MIT License,installed distribution metadata
+development,sortedcontainers,2.4.0,Apache Software License,installed distribution metadata
+development,soupsieve,4.1.5,MIT,installed distribution metadata
+development,starlette,1.11.2,BSD-3-Clause,installed distribution metadata
+development,tabulate,0.10.0,MIT,installed distribution metadata
+development,text-unidecode,1.3,Artistic License,installed distribution metadata
+development,threadpoolctl,3.8.0,BSD-3-Clause,installed distribution metadata
+development,tqdm,4.70.2,MPL-2.0 AND MIT,installed distribution metadata
+development,traitlets,5.16.1,BSD License,installed distribution metadata
+development,truststore,0.10.5,MIT,installed distribution metadata
+development,typing_extensions,4.16.0,PSF-2.0,installed distribution metadata
+development,typing-inspection,0.4.5,MIT,installed distribution metadata
+development,tzdata,2026.6,Apache-2.0,installed distribution metadata
+development,urllib3,2.8.1,MIT,installed distribution metadata
+development,uvicorn,0.58.0,BSD-3-Clause,installed distribution metadata
+development,webencodings,0.6.1,BSD License,installed distribution metadata
+neural,accelerate,1.16.0,Apache Software License,installed distribution metadata
+neural,alabaster,1.0.0,BSD License,installed distribution metadata
+neural,annotated-doc,0.0.7,MIT,installed distribution metadata
+neural,annotated-types,0.8.0,MIT,installed distribution metadata
+neural,anyio,4.16.0,MIT,installed distribution metadata
+neural,babel,2.19.0,BSD-3-Clause,installed distribution metadata
+neural,certifi,2026.11.20,Mozilla Public License 2.0 (MPL 2.0),installed distribution metadata
+neural,charset-normalizer,3.5.3,MIT,installed distribution metadata
+neural,click,8.5.1,BSD-3-Clause,installed distribution metadata
+neural,cloudpickle,3.1.3,BSD-3-Clause,installed distribution metadata
+neural,colorama,0.4.6,BSD License,installed distribution metadata
+neural,docutils,0.22.4,BSD License,installed distribution metadata
+neural,einops,0.8.2,MIT License,installed distribution metadata
+neural,filelock,4.6.1,MIT,installed distribution metadata
+neural,fsspec,2026.9.0,BSD-3-Clause,installed distribution metadata
+neural,h11,0.16.0,MIT License,installed distribution metadata
+neural,hf-xet,1.8.2,Apache-2.0,installed distribution metadata
+neural,httpcore2,2.18.2,BSD-3-Clause,installed distribution metadata
+neural,httpx2,2.18.2,BSD-3-Clause,installed distribution metadata
+neural,huggingface_hub,2.8.0,Apache Software License,installed distribution metadata
+neural,idna,3.22,BSD-3-Clause,installed distribution metadata
+neural,imagesize,2.0.2,MIT,installed distribution metadata
+neural,indic-nlp-library,0.92,MIT License,installed distribution metadata
+neural,iniconfig,2.3.1,MIT,installed distribution metadata
+neural,Jinja2,3.1.6,BSD License,installed distribution metadata
+neural,joblib,1.6.0,BSD-3-Clause,installed distribution metadata
+neural,kernels,0.19.3,Apache-2.0,installed distribution metadata
+neural,markdown-it-py,4.4.0,MIT License,installed distribution metadata
+neural,MarkupSafe,3.0.3,BSD-3-Clause,installed distribution metadata
+neural,mdurl,0.1.2,MIT License,installed distribution metadata
+neural,Morfessor,2.0.6,BSD License,installed distribution metadata
+neural,mpmath,1.3.0,BSD License,installed distribution metadata
+neural,narwhals,2.31.0,MIT,installed distribution metadata
+neural,networkx,3.6.1,BSD-3-Clause,installed distribution metadata
+neural,numpy,2.4.6,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,installed distribution metadata
+neural,packaging,26.4,Apache-2.0 OR BSD-2-Clause,installed distribution metadata
+neural,pandas,3.1.2,BSD-3-Clause,installed distribution metadata
+neural,pip,26.3.1,MIT,installed distribution metadata
+neural,pluggy,1.7.0,MIT License,installed distribution metadata
+neural,psutil,7.2.2,BSD-3-Clause,installed distribution metadata
+neural,pyarrow,27.0.0,Apache-2.0,installed distribution metadata
+neural,pydantic,2.14.4,MIT,installed distribution metadata
+neural,pydantic_core,2.50.5,MIT,installed distribution metadata
+neural,Pygments,2.21.1,BSD-2-Clause,installed distribution metadata
+neural,pytest,9.2.0,MIT,installed distribution metadata
+neural,python-dateutil,4.0.0,BSD-3-Clause,installed distribution metadata
+neural,PyYAML,6.0.5,MIT License,installed distribution metadata
+neural,RapidFuzz,4.0.1,MIT,installed distribution metadata
+neural,regex,2026.12.23,Apache-2.0 AND CNRI-Python,installed distribution metadata
+neural,requests,2.34.2,Apache Software License,installed distribution metadata
+neural,rich,15.0.0,MIT License,installed distribution metadata
+neural,roman-numerals,4.1.0,0BSD OR CC0-1.0,installed distribution metadata
+neural,sacremoses,0.2.0,MIT License,installed distribution metadata
+neural,safetensors,0.8.0,Apache Software License,installed distribution metadata
+neural,scikit-learn,1.9.1,BSD-3-Clause,installed distribution metadata
+neural,scipy,1.17.1,BSD License,installed distribution metadata
+neural,sentencepiece,0.2.3,Apache-2.0,installed distribution metadata
+neural,sentence-transformers,6.3.0,Apache-2.0,installed distribution metadata
+neural,setuptools,65.5.0,MIT License,installed distribution metadata
+neural,shellingham,1.5.4,ISC License (ISCL),installed distribution metadata
+neural,snowballstemmer,3.2.1,BSD-3-Clause,installed distribution metadata
+neural,Sphinx,9.0.4,BSD-2-Clause,installed distribution metadata
+neural,sphinxcontrib-applehelp,2.0.0,BSD License,installed distribution metadata
+neural,sphinxcontrib-devhelp,2.0.0,BSD License,installed distribution metadata
+neural,sphinxcontrib-htmlhelp,2.1.0,BSD License,installed distribution metadata
+neural,sphinxcontrib-jquery,4.1,BSD License,installed distribution metadata
+neural,sphinxcontrib-jsmath,2.0.0,BSD License,installed distribution metadata
+neural,sphinxcontrib-qthelp,2.0.0,BSD License,installed distribution metadata
+neural,sphinxcontrib-serializinghtml,2.0.0,BSD License,installed distribution metadata
+neural,sphinx-argparse,0.6.1,MIT,installed distribution metadata
+neural,sphinx_rtd_theme,3.1.1,MIT License,installed distribution metadata
+neural,sympy,1.14.0,BSD License,installed distribution metadata
+neural,threadpoolctl,3.8.0,BSD-3-Clause,installed distribution metadata
+neural,tokenizers,0.23.3,Apache Software License,installed distribution metadata
+neural,tomlkit,0.15.3,MIT,installed distribution metadata
+neural,torch,2.11.0+cu128,BSD-3-Clause,installed distribution metadata
+neural,tqdm,4.70.2,MPL-2.0 AND MIT,installed distribution metadata
+neural,transformers,5.27.1,Apache 2.0 License,installed distribution metadata
+neural,truststore,0.10.5,MIT,installed distribution metadata
+neural,typer,0.29.5,MIT,installed distribution metadata
+neural,typing_extensions,4.16.0,PSF-2.0,installed distribution metadata
+neural,typing-inspection,0.4.5,MIT,installed distribution metadata
+neural,tzdata,2026.6,Apache-2.0,installed distribution metadata
+neural,urllib3,2.8.1,MIT,installed distribution metadata
+translation,certifi,2026.11.20,Mozilla Public License 2.0 (MPL 2.0),installed distribution metadata
+translation,charset-normalizer,3.5.3,MIT,installed distribution metadata
+translation,click,8.5.1,BSD-3-Clause,installed distribution metadata
+translation,cloudpickle,3.1.3,BSD-3-Clause,installed distribution metadata
+translation,colorama,0.4.6,BSD License,installed distribution metadata
+translation,einops,0.8.2,MIT License,installed distribution metadata
+translation,filelock,4.7.0,MIT,installed distribution metadata
+translation,fsspec,2026.9.0,BSD-3-Clause,installed distribution metadata
+translation,huggingface_hub,0.36.2,Apache Software License,installed distribution metadata
+translation,idna,3.22,BSD-3-Clause,installed distribution metadata
+translation,Jinja2,3.1.6,BSD License,installed distribution metadata
+translation,joblib,1.6.0,BSD-3-Clause,installed distribution metadata
+translation,MarkupSafe,3.0.4,BSD-3-Clause,installed distribution metadata
+translation,mpmath,1.3.0,BSD License,installed distribution metadata
+translation,networkx,3.7,BSD-3-Clause,installed distribution metadata
+translation,numpy,2.6.0,BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0,installed distribution metadata
+translation,packaging,26.4,Apache-2.0 OR BSD-2-Clause,installed distribution metadata
+translation,pip,26.0.1,MIT,installed distribution metadata
+translation,PyYAML,6.0.5,MIT License,installed distribution metadata
+translation,regex,2026.12.32,Apache-2.0 AND CNRI-Python,installed distribution metadata
+translation,requests,2.34.2,Apache Software License,installed distribution metadata
+translation,sacremoses,0.2.0,MIT License,installed distribution metadata
+translation,safetensors,0.8.0,Apache Software License,installed distribution metadata
+translation,sentencepiece,0.2.3,Apache-2.0,installed distribution metadata
+translation,setuptools,84.2.1,MIT,installed distribution metadata
+translation,sympy,1.14.0,BSD License,installed distribution metadata
+translation,tokenizers,0.21.4,Apache Software License,installed distribution metadata
+translation,torch,2.16.0,Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib,installed distribution metadata
+translation,tqdm,4.70.2,MPL-2.0 AND MIT,installed distribution metadata
+translation,transformers,4.47.1,Apache Software License,installed distribution metadata
+translation,typing_extensions,4.16.0,PSF-2.0,installed distribution metadata
+translation,urllib3,2.8.1,MIT,installed distribution metadata
+voice,accelerate,1.16.0,Apache Software License,installed distribution metadata
+voice,annotated-doc,0.0.7,MIT,installed distribution metadata
+voice,annotated-types,0.8.0,MIT,installed distribution metadata
+voice,anyio,4.16.0,MIT,installed distribution metadata
+voice,attrs,26.1.0,MIT,installed distribution metadata
+voice,av,18.1.1,BSD-3-Clause,installed distribution metadata
+voice,certifi,2026.11.20,Mozilla Public License 2.0 (MPL 2.0),installed distribution metadata
+voice,cffi,2.1.1,MIT-0,installed distribution metadata
+voice,click,8.5.1,BSD-3-Clause,installed distribution metadata
+voice,cloudpickle,3.1.3,BSD-3-Clause,installed distribution metadata
+voice,colorama,0.4.6,BSD License,installed distribution metadata
+voice,dlinfo,2.0.0,MIT,installed distribution metadata
+voice,espeakng-loader,0.2.4,NOASSERTION,installed distribution metadata
+voice,filelock,4.7.0,MIT,installed distribution metadata
+voice,flatbuffers,26.12.11,Apache 2.0,installed distribution metadata
+voice,fsspec,2026.9.0,BSD-3-Clause,installed distribution metadata
+voice,h11,0.16.0,MIT License,installed distribution metadata
+voice,hf-xet,1.8.2,Apache-2.0,installed distribution metadata
+voice,httpcore,1.0.9,BSD-3-Clause,installed distribution metadata
+voice,httpcore2,2.18.2,BSD-3-Clause,installed distribution metadata
+voice,httpx,0.29.0,BSD-3-Clause,installed distribution metadata
+voice,httpx2,2.18.2,BSD-3-Clause,installed distribution metadata
+voice,huggingface_hub,2.8.0,Apache Software License,installed distribution metadata
+voice,idna,3.22,BSD-3-Clause,installed distribution metadata
+voice,iniconfig,2.3.1,MIT,installed distribution metadata
+voice,Jinja2,3.1.6,BSD License,installed distribution metadata
+voice,jiwer,4.0.0,Apache-2.0,installed distribution metadata
+voice,joblib,1.6.0,BSD-3-Clause,installed distribution metadata
+voice,kernels,0.19.3,Apache-2.0,installed distribution metadata
+voice,kokoro-onnx,0.7.0,NOASSERTION,installed distribution metadata
+voice,markdown-it-py,4.4.0,MIT License,installed distribution metadata
+voice,MarkupSafe,3.0.3,BSD-3-Clause,installed distribution metadata
+voice,mdurl,0.1.2,MIT License,installed distribution metadata
+voice,mpmath,1.3.0,BSD License,installed distribution metadata
+voice,networkx,3.6.1,BSD-3-Clause,installed distribution metadata
+voice,numpy,2.4.6,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,installed distribution metadata
+voice,onnxruntime,1.32.0,MIT License,installed distribution metadata
+voice,packaging,26.4,Apache-2.0 OR BSD-2-Clause,installed distribution metadata
+voice,pathvalidate,3.3.1,MIT License,installed distribution metadata
+voice,phonemizer,3.6.0,GNU General Public License v3 or later (GPLv3+),installed distribution metadata
+voice,pip,26.3.1,MIT,installed distribution metadata
+voice,piper-tts,1.9.2,GPL-3.0-or-later,installed distribution metadata
+voice,pluggy,1.7.0,MIT License,installed distribution metadata
+voice,protobuf,7.37.1,BSD-3-Clause,installed distribution metadata
+voice,psutil,7.2.2,BSD-3-Clause,installed distribution metadata
+voice,pycparser,3.12,BSD-3-Clause,installed distribution metadata
+voice,pydantic,2.14.4,MIT,installed distribution metadata
+voice,pydantic_core,2.50.5,MIT,installed distribution metadata
+voice,Pygments,2.21.1,BSD-2-Clause,installed distribution metadata
+voice,pytest,9.2.0,MIT,installed distribution metadata
+voice,PyYAML,6.0.5,MIT License,installed distribution metadata
+voice,RapidFuzz,4.0.1,MIT,installed distribution metadata
+voice,regex,2026.12.28,Apache-2.0 AND CNRI-Python,installed distribution metadata
+voice,rich,15.0.0,MIT License,installed distribution metadata
+voice,safetensors,0.8.0,Apache Software License,installed distribution metadata
+voice,scipy,1.17.1,BSD License,installed distribution metadata
+voice,setuptools,65.5.0,MIT License,installed distribution metadata
+voice,shellingham,1.5.4,ISC License (ISCL),installed distribution metadata
+voice,silero-vad,6.3,MIT License,installed distribution metadata
+voice,soundfile,0.14.0,BSD License,installed distribution metadata
+voice,sympy,1.14.0,BSD License,installed distribution metadata
+voice,tokenizers,0.23.3,Apache Software License,installed distribution metadata
+voice,tomlkit,0.15.3,MIT,installed distribution metadata
+voice,torch,2.11.0+cu128,BSD-3-Clause,installed distribution metadata
+voice,tqdm,4.70.2,MPL-2.0 AND MIT,installed distribution metadata
+voice,transformers,5.27.1,Apache 2.0 License,installed distribution metadata
+voice,truststore,0.10.5,MIT,installed distribution metadata
+voice,typer,0.30.1,MIT,installed distribution metadata
+voice,typing_extensions,4.16.0,PSF-2.0,installed distribution metadata
+voice,typing-inspection,0.4.5,MIT,installed distribution metadata
+voice,webrtcvad-wheels,2.0.14.post1,MIT License,installed distribution metadata
+npm,node_modules/@adobe/css-tools,4.5.0,MIT,package-lock.json
+npm,node_modules/@asamuzakjp/css-color,3.2.0,MIT,package-lock.json
+npm,node_modules/@asamuzakjp/css-color/node_modules/lru-cache,10.4.3,ISC,package-lock.json
+npm,node_modules/@babel/code-frame,7.29.20,MIT,package-lock.json
+npm,node_modules/@babel/compat-data,7.29.17,MIT,package-lock.json
+npm,node_modules/@babel/core,7.29.21,MIT,package-lock.json
+npm,node_modules/@babel/generator,7.29.21,MIT,package-lock.json
+npm,node_modules/@babel/helper-compilation-targets,7.29.17,MIT,package-lock.json
+npm,node_modules/@babel/helper-globals,7.29.17,MIT,package-lock.json
+npm,node_modules/@babel/helper-module-imports,7.29.17,MIT,package-lock.json
+npm,node_modules/@babel/helper-module-transforms,7.29.20,MIT,package-lock.json
+npm,node_modules/@babel/helper-plugin-utils,7.29.17,MIT,package-lock.json
+npm,node_modules/@babel/helper-string-parser,7.29.20,MIT,package-lock.json
+npm,node_modules/@babel/helper-validator-identifier,7.29.20,MIT,package-lock.json
+npm,node_modules/@babel/helper-validator-option,7.29.17,MIT,package-lock.json
+npm,node_modules/@babel/helpers,7.29.20,MIT,package-lock.json
+npm,node_modules/@babel/parser,7.29.21,MIT,package-lock.json
+npm,node_modules/@babel/plugin-transform-react-jsx-self,7.29.7,MIT,package-lock.json
+npm,node_modules/@babel/plugin-transform-react-jsx-source,7.29.7,MIT,package-lock.json
+npm,node_modules/@babel/runtime,7.29.20,MIT,package-lock.json
+npm,node_modules/@babel/template,7.29.17,MIT,package-lock.json
+npm,node_modules/@babel/traverse,7.29.20,MIT,package-lock.json
+npm,node_modules/@babel/types,7.29.20,MIT,package-lock.json
+npm,node_modules/@csstools/color-helpers,5.1.0,MIT-0,package-lock.json
+npm,node_modules/@csstools/css-calc,2.1.4,MIT,package-lock.json
+npm,node_modules/@csstools/css-color-parser,3.1.0,MIT,package-lock.json
+npm,node_modules/@csstools/css-parser-algorithms,3.0.5,MIT,package-lock.json
+npm,node_modules/@csstools/css-tokenizer,3.0.4,MIT,package-lock.json
+npm,node_modules/@dimforge/rapier3d-compat,0.21.0,Apache-2.0,package-lock.json
+npm,node_modules/@eslint-community/eslint-utils,4.10.1,MIT,package-lock.json
+npm,node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys,3.4.3,Apache-2.0,package-lock.json
+npm,node_modules/@eslint-community/regexpp,4.12.4,MIT,package-lock.json
+npm,node_modules/@eslint/config-array,0.21.2,Apache-2.0,package-lock.json
+npm,node_modules/@eslint/config-helpers,0.4.2,Apache-2.0,package-lock.json
+npm,node_modules/@eslint/core,0.17.0,Apache-2.0,package-lock.json
+npm,node_modules/@eslint/eslintrc,3.3.7,MIT,package-lock.json
+npm,node_modules/@eslint/js,9.39.5,MIT,package-lock.json
+npm,node_modules/@eslint/object-schema,2.1.7,Apache-2.0,package-lock.json
+npm,node_modules/@eslint/plugin-kit,0.4.1,Apache-2.0,package-lock.json
+npm,node_modules/@fontsource-variable/inter,6.0.0,OFL-1.1,package-lock.json
+npm,node_modules/@fontsource-variable/noto-sans-devanagari,6.0.1,OFL-1.1,package-lock.json
+npm,node_modules/@fontsource/noto-sans-devanagari,6.0.1,OFL-1.1,package-lock.json
+npm,node_modules/@humanfs/core,0.19.2,Apache-2.0,package-lock.json
+npm,node_modules/@humanfs/node,0.16.8,Apache-2.0,package-lock.json
+npm,node_modules/@humanfs/types,0.15.0,Apache-2.0,package-lock.json
+npm,node_modules/@humanwhocodes/module-importer,1.0.1,Apache-2.0,package-lock.json
+npm,node_modules/@humanwhocodes/retry,0.4.3,Apache-2.0,package-lock.json
+npm,node_modules/@isaacs/nonrecursive-glob-match,1.1.13,BlueOak-1.0.0,package-lock.json
+npm,node_modules/@jridgewell/gen-mapping,0.3.13,MIT,package-lock.json
+npm,node_modules/@jridgewell/remapping,2.3.5,MIT,package-lock.json
+npm,node_modules/@jridgewell/resolve-uri,3.1.3,MIT,package-lock.json
+npm,node_modules/@jridgewell/sourcemap-codec,1.6.0,MIT,package-lock.json
+npm,node_modules/@jridgewell/trace-mapping,0.3.31,MIT,package-lock.json
+npm,node_modules/@mediapipe/tasks-vision,0.10.17,Apache-2.0,package-lock.json
+npm,node_modules/@monogrid/gainmap-js,3.7.5,MIT,package-lock.json
+npm,node_modules/@oxc-project/types,0.164.0,MIT,package-lock.json
+npm,node_modules/@playwright/test,1.66.1,Apache-2.0,package-lock.json
+npm,node_modules/@react-three/drei,10.7.9,MIT,package-lock.json
+npm,node_modules/@react-three/fiber,9.8.2,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-android-arm-eabi,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-android-arm64,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-darwin-arm64,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-darwin-x64,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-freebsd-x64,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-linux-arm-gnueabihf,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-linux-arm64-gnu,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-linux-arm64-musl,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-linux-ppc64-gnu,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-linux-s390x-gnu,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-linux-x64-gnu,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-linux-x64-musl,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-openharmony-arm64,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-wasm32-wasi,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-win32-arm64-msvc,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/binding-win32-x64-msvc,1.6.0,MIT,package-lock.json
+npm,node_modules/@rolldown/pluginutils,1.0.0-rc.3,MIT,package-lock.json
+npm,node_modules/@tailwindcss/node,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-android-arm64,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-darwin-arm64,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-darwin-x64,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-freebsd-x64,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-linux-arm-gnueabihf,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-linux-arm64-gnu,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-linux-arm64-musl,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-linux-x64-gnu,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-linux-x64-musl,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-wasm32-wasi,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core,1.11.3,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime,1.11.3,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads,1.2.3,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime,1.2.2,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util,0.10.3,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib,2.8.1,0BSD,package-lock.json
+npm,node_modules/@tailwindcss/oxide-win32-arm64-msvc,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/oxide-win32-x64-msvc,4.3.5,MIT,package-lock.json
+npm,node_modules/@tailwindcss/vite,4.3.5,MIT,package-lock.json
+npm,node_modules/@tanstack/query-core,5.108.9,MIT,package-lock.json
+npm,node_modules/@tanstack/react-query,5.108.9,MIT,package-lock.json
+npm,node_modules/@testing-library/dom,10.4.2,MIT,package-lock.json
+npm,node_modules/@testing-library/jest-dom,6.9.1,MIT,package-lock.json
+npm,node_modules/@testing-library/jest-dom/node_modules/dom-accessibility-api,0.6.3,MIT,package-lock.json
+npm,node_modules/@testing-library/react,16.3.3,MIT,package-lock.json
+npm,node_modules/@testing-library/user-event,14.6.15,MIT,package-lock.json
+npm,node_modules/@tweenjs/tween.js,23.1.3,MIT,package-lock.json
+npm,node_modules/@types/aria-query,5.0.4,MIT,package-lock.json
+npm,node_modules/@types/babel__core,7.20.5,MIT,package-lock.json
+npm,node_modules/@types/babel__generator,7.27.1,MIT,package-lock.json
+npm,node_modules/@types/babel__template,7.4.4,MIT,package-lock.json
+npm,node_modules/@types/babel__traverse,7.28.0,MIT,package-lock.json
+npm,node_modules/@types/chai,5.2.3,MIT,package-lock.json
+npm,node_modules/@types/deep-eql,4.0.2,MIT,package-lock.json
+npm,node_modules/@types/draco3d,1.4.10,MIT,package-lock.json
+npm,node_modules/@types/estree,1.0.11,MIT,package-lock.json
+npm,node_modules/@types/json-schema,7.0.15,MIT,package-lock.json
+npm,node_modules/@types/node,24.19.5,MIT,package-lock.json
+npm,node_modules/@types/offscreencanvas,2019.7.3,MIT,package-lock.json
+npm,node_modules/@types/react,19.3.4,MIT,package-lock.json
+npm,node_modules/@types/react-dom,19.3.0,MIT,package-lock.json
+npm,node_modules/@types/react-reconciler,0.28.9,MIT,package-lock.json
+npm,node_modules/@types/stats.js,0.17.4,MIT,package-lock.json
+npm,node_modules/@types/three,0.188.0,MIT,package-lock.json
+npm,node_modules/@types/webxr,0.5.24,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/eslint-plugin,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore,7.0.18,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/parser,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/project-service,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/scope-manager,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/tsconfig-utils,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/type-utils,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/types,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/typescript-estree,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match,4.0.4,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion,5.1.6,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch,11.0.23,BlueOak-1.0.0,package-lock.json
+npm,node_modules/@typescript-eslint/typescript-estree/node_modules/semver,7.8.6,ISC,package-lock.json
+npm,node_modules/@typescript-eslint/utils,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/visitor-keys,8.77.0,MIT,package-lock.json
+npm,node_modules/@typescript-eslint/visitor-keys/node_modules/eslint-visitor-keys,5.0.1,Apache-2.0,package-lock.json
+npm,node_modules/@use-gesture/core,10.3.1,MIT,package-lock.json
+npm,node_modules/@use-gesture/react,10.3.1,MIT,package-lock.json
+npm,node_modules/@vitejs/plugin-react,5.2.0,MIT,package-lock.json
+npm,node_modules/@vitest/mocker,5.1.2,MIT,package-lock.json
+npm,node_modules/@vitest/spy,5.1.2,MIT,package-lock.json
+npm,node_modules/acorn,8.19.2,MIT,package-lock.json
+npm,node_modules/acorn-jsx,5.3.2,MIT,package-lock.json
+npm,node_modules/agent-base,7.1.4,MIT,package-lock.json
+npm,node_modules/ajv,6.15.1,MIT,package-lock.json
+npm,node_modules/ansi-regex,5.0.1,MIT,package-lock.json
+npm,node_modules/ansi-styles,4.3.0,MIT,package-lock.json
+npm,node_modules/argparse,2.0.1,Python-2.0,package-lock.json
+npm,node_modules/aria-query,5.3.0,Apache-2.0,package-lock.json
+npm,node_modules/assertion-error,2.0.1,MIT,package-lock.json
+npm,node_modules/balanced-match,1.0.2,MIT,package-lock.json
+npm,node_modules/base64-js,1.5.1,MIT,package-lock.json
+npm,node_modules/baseline-browser-mapping,2.11.46,Apache-2.0,package-lock.json
+npm,node_modules/bidi-js,1.1.0,MIT,package-lock.json
+npm,node_modules/brace-expansion,1.1.22,MIT,package-lock.json
+npm,node_modules/browserslist,4.30.0,MIT,package-lock.json
+npm,node_modules/buffer,6.0.3,MIT,package-lock.json
+npm,node_modules/callsites,3.1.0,MIT,package-lock.json
+npm,node_modules/camera-controls,3.1.2,MIT,package-lock.json
+npm,node_modules/caniuse-lite,1.0.30001835,CC-BY-4.0,package-lock.json
+npm,node_modules/chai,6.3.0,MIT,package-lock.json
+npm,node_modules/chalk,4.1.2,MIT,package-lock.json
+npm,node_modules/color-convert,2.0.1,MIT,package-lock.json
+npm,node_modules/color-name,1.1.4,MIT,package-lock.json
+npm,node_modules/concat-map,0.0.1,MIT,package-lock.json
+npm,node_modules/convert-source-map,2.0.0,MIT,package-lock.json
+npm,node_modules/cookie,1.1.1,MIT,package-lock.json
+npm,node_modules/cross-env,7.0.3,MIT,package-lock.json
+npm,node_modules/cross-spawn,7.1.2,MIT,package-lock.json
+npm,node_modules/css.escape,1.5.1,MIT,package-lock.json
+npm,node_modules/cssstyle,4.6.0,MIT,package-lock.json
+npm,node_modules/csstype,3.2.4,MIT,package-lock.json
+npm,node_modules/data-urls,5.0.0,MIT,package-lock.json
+npm,node_modules/debug,4.4.3,MIT,package-lock.json
+npm,node_modules/decimal.js,10.6.0,MIT,package-lock.json
+npm,node_modules/deep-is,0.1.4,MIT,package-lock.json
+npm,node_modules/dequal,2.0.3,MIT,package-lock.json
+npm,node_modules/detect-gpu,5.0.70,MIT,package-lock.json
+npm,node_modules/detect-libc,2.1.2,Apache-2.0,package-lock.json
+npm,node_modules/dom-accessibility-api,0.5.16,MIT,package-lock.json
+npm,node_modules/draco3d,1.5.9,Apache-2.0,package-lock.json
+npm,node_modules/electron-to-chromium,1.5.515,ISC,package-lock.json
+npm,node_modules/enhanced-resolve,5.27.3,MIT,package-lock.json
+npm,node_modules/entities,6.0.1,BSD-2-Clause,package-lock.json
+npm,node_modules/es-module-lexer,2.3.2,MIT,package-lock.json
+npm,node_modules/escalade,3.2.0,MIT,package-lock.json
+npm,node_modules/escape-string-regexp,4.0.0,MIT,package-lock.json
+npm,node_modules/eslint,9.39.5,MIT,package-lock.json
+npm,node_modules/eslint-plugin-react-hooks,5.2.0,MIT,package-lock.json
+npm,node_modules/eslint-scope,8.4.0,BSD-2-Clause,package-lock.json
+npm,node_modules/eslint-visitor-keys,4.2.1,Apache-2.0,package-lock.json
+npm,node_modules/espree,10.4.0,BSD-2-Clause,package-lock.json
+npm,node_modules/esquery,1.7.0,BSD-3-Clause,package-lock.json
+npm,node_modules/esrecurse,4.3.0,BSD-2-Clause,package-lock.json
+npm,node_modules/estraverse,5.3.0,BSD-2-Clause,package-lock.json
+npm,node_modules/estree-walker,3.0.3,MIT,package-lock.json
+npm,node_modules/esutils,2.0.3,BSD-2-Clause,package-lock.json
+npm,node_modules/expect-type,1.4.0,Apache-2.0,package-lock.json
+npm,node_modules/fast-deep-equal,3.1.3,MIT,package-lock.json
+npm,node_modules/fast-json-stable-stringify,2.1.0,MIT,package-lock.json
+npm,node_modules/fast-levenshtein,2.0.6,MIT,package-lock.json
+npm,node_modules/fdir,6.5.0,MIT,package-lock.json
+npm,node_modules/fflate,0.8.4,MIT,package-lock.json
+npm,node_modules/file-entry-cache,8.0.0,MIT,package-lock.json
+npm,node_modules/find-up,5.0.0,MIT,package-lock.json
+npm,node_modules/flat-cache,4.0.1,MIT,package-lock.json
+npm,node_modules/flatted,3.6.1,ISC,package-lock.json
+npm,node_modules/framer-motion,15.0.3,MIT,package-lock.json
+npm,node_modules/fsevents,2.3.3,MIT,package-lock.json
+npm,node_modules/gensync,1.0.0-beta.2,MIT,package-lock.json
+npm,node_modules/glob-parent,6.0.2,ISC,package-lock.json
+npm,node_modules/globals,14.0.0,MIT,package-lock.json
+npm,node_modules/glsl-noise,0.0.0,MIT,package-lock.json
+npm,node_modules/graceful-fs,4.2.12,BlueOak-1.0.0,package-lock.json
+npm,node_modules/has-flag,4.0.0,MIT,package-lock.json
+npm,node_modules/hls.js,1.7.5,Apache-2.0,package-lock.json
+npm,node_modules/html-encoding-sniffer,4.0.0,MIT,package-lock.json
+npm,node_modules/http-proxy-agent,7.0.2,MIT,package-lock.json
+npm,node_modules/https-proxy-agent,7.0.6,MIT,package-lock.json
+npm,node_modules/iconv-lite,0.6.3,MIT,package-lock.json
+npm,node_modules/ieee754,1.2.1,BSD-3-Clause,package-lock.json
+npm,node_modules/ignore,5.3.2,MIT,package-lock.json
+npm,node_modules/immediate,3.0.6,MIT,package-lock.json
+npm,node_modules/import-fresh,3.3.1,MIT,package-lock.json
+npm,node_modules/imurmurhash,0.1.4,MIT,package-lock.json
+npm,node_modules/indent-string,4.0.0,MIT,package-lock.json
+npm,node_modules/is-extglob,2.1.1,MIT,package-lock.json
+npm,node_modules/is-glob,4.0.3,MIT,package-lock.json
+npm,node_modules/is-potential-custom-element-name,1.0.1,MIT,package-lock.json
+npm,node_modules/is-promise,2.2.2,MIT,package-lock.json
+npm,node_modules/isexe,2.0.0,ISC,package-lock.json
+npm,node_modules/its-fine,2.1.1,MIT,package-lock.json
+npm,node_modules/jiti,2.7.0,MIT,package-lock.json
+npm,node_modules/js-tokens,4.0.0,MIT,package-lock.json
+npm,node_modules/js-yaml,4.3.3,MIT,package-lock.json
+npm,node_modules/jsdom,26.1.0,MIT,package-lock.json
+npm,node_modules/jsesc,3.1.0,MIT,package-lock.json
+npm,node_modules/json-buffer,3.0.1,MIT,package-lock.json
+npm,node_modules/json-schema-traverse,0.4.1,MIT,package-lock.json
+npm,node_modules/json-stable-stringify-without-jsonify,1.0.1,MIT,package-lock.json
+npm,node_modules/json5,2.2.3,MIT,package-lock.json
+npm,node_modules/keyv,4.5.4,MIT,package-lock.json
+npm,node_modules/levn,0.4.1,MIT,package-lock.json
+npm,node_modules/lie,3.3.0,MIT,package-lock.json
+npm,node_modules/lightningcss,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-android-arm64,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-darwin-arm64,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-darwin-x64,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-freebsd-x64,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-linux-arm-gnueabihf,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-linux-arm64-gnu,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-linux-arm64-musl,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-linux-x64-gnu,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-linux-x64-musl,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-win32-arm64-msvc,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/lightningcss-win32-x64-msvc,1.33.0,MPL-2.0,package-lock.json
+npm,node_modules/locate-path,6.0.0,MIT,package-lock.json
+npm,node_modules/lodash.merge,4.6.2,MIT,package-lock.json
+npm,node_modules/lru-cache,5.1.1,ISC,package-lock.json
+npm,node_modules/lucide-react,1.96.0,ISC,package-lock.json
+npm,node_modules/lz-string,1.5.0,MIT,package-lock.json
+npm,node_modules/maath,0.10.8,MIT,package-lock.json
+npm,node_modules/magic-string,1.5.3,MIT,package-lock.json
+npm,node_modules/meshline,3.3.1,MIT,package-lock.json
+npm,node_modules/meshoptimizer,1.1.1,MIT,package-lock.json
+npm,node_modules/min-indent,1.0.1,MIT,package-lock.json
+npm,node_modules/minimatch,3.1.5,ISC,package-lock.json
+npm,node_modules/motion,15.0.3,MIT,package-lock.json
+npm,node_modules/motion-dom,15.0.3,MIT,package-lock.json
+npm,node_modules/motion-utils,15.0.0,MIT,package-lock.json
+npm,node_modules/ms,2.1.3,MIT,package-lock.json
+npm,node_modules/nanoid,3.3.20,MIT,package-lock.json
+npm,node_modules/napi-windows-process-start-time,0.1.0,MIT,package-lock.json
+npm,node_modules/natural-compare,1.4.0,MIT,package-lock.json
+npm,node_modules/node-releases,2.0.71,MIT,package-lock.json
+npm,node_modules/nwsapi,2.2.28,MIT,package-lock.json
+npm,node_modules/obug,3.0.0,MIT,package-lock.json
+npm,node_modules/optionator,0.9.4,MIT,package-lock.json
+npm,node_modules/p-limit,3.1.0,MIT,package-lock.json
+npm,node_modules/p-locate,5.0.0,MIT,package-lock.json
+npm,node_modules/parent-module,1.0.1,MIT,package-lock.json
+npm,node_modules/parse5,7.3.0,MIT,package-lock.json
+npm,node_modules/path-exists,4.0.0,MIT,package-lock.json
+npm,node_modules/path-key,3.1.1,MIT,package-lock.json
+npm,node_modules/picocolors,1.1.1,ISC,package-lock.json
+npm,node_modules/picomatch,4.0.7,MIT,package-lock.json
+npm,node_modules/playwright,1.66.1,Apache-2.0,package-lock.json
+npm,node_modules/playwright-core,1.66.1,Apache-2.0,package-lock.json
+npm,node_modules/postcss,8.5.35,MIT,package-lock.json
+npm,node_modules/potpack,1.0.2,ISC,package-lock.json
+npm,node_modules/prelude-ls,1.2.1,MIT,package-lock.json
+npm,node_modules/pretty-format,27.5.1,MIT,package-lock.json
+npm,node_modules/pretty-format/node_modules/ansi-styles,5.2.0,MIT,package-lock.json
+npm,node_modules/promise-worker-transferable,1.0.4,Apache-2.0,package-lock.json
+npm,node_modules/punycode,2.3.1,MIT,package-lock.json
+npm,node_modules/react,19.3.1,MIT,package-lock.json
+npm,node_modules/react-dom,19.3.1,MIT,package-lock.json
+npm,node_modules/react-is,17.0.2,MIT,package-lock.json
+npm,node_modules/react-refresh,0.18.0,MIT,package-lock.json
+npm,node_modules/react-router,7.18.8,MIT,package-lock.json
+npm,node_modules/react-router-dom,7.18.8,MIT,package-lock.json
+npm,node_modules/react-use-measure,2.1.7,MIT,package-lock.json
+npm,node_modules/redent,3.0.0,MIT,package-lock.json
+npm,node_modules/require-from-string,2.0.2,MIT,package-lock.json
+npm,node_modules/resolve-from,4.0.0,MIT,package-lock.json
+npm,node_modules/rolldown,1.6.0,MIT,package-lock.json
+npm,node_modules/rolldown/node_modules/@rolldown/pluginutils,1.1.2,MIT,package-lock.json
+npm,node_modules/rrweb-cssom,0.8.0,MIT,package-lock.json
+npm,node_modules/safer-buffer,2.1.2,MIT,package-lock.json
+npm,node_modules/saxes,6.0.0,ISC,package-lock.json
+npm,node_modules/scheduler,0.28.0,MIT,package-lock.json
+npm,node_modules/semver,6.3.2,ISC,package-lock.json
+npm,node_modules/set-cookie-parser,2.7.3,MIT,package-lock.json
+npm,node_modules/shebang-command,2.0.0,MIT,package-lock.json
+npm,node_modules/shebang-regex,3.0.0,MIT,package-lock.json
+npm,node_modules/source-map-js,1.3.0,BSD-3-Clause,package-lock.json
+npm,node_modules/stats-gl,2.4.2,MIT,package-lock.json
+npm,node_modules/stats-gl/node_modules/three,0.170.0,MIT,package-lock.json
+npm,node_modules/stats.js,0.17.0,MIT,package-lock.json
+npm,node_modules/std-env,4.3.0,MIT,package-lock.json
+npm,node_modules/strip-indent,3.0.0,MIT,package-lock.json
+npm,node_modules/strip-json-comments,3.1.1,MIT,package-lock.json
+npm,node_modules/supports-color,7.2.0,MIT,package-lock.json
+npm,node_modules/suspend-react,0.1.3,MIT,package-lock.json
+npm,node_modules/symbol-tree,3.2.4,MIT,package-lock.json
+npm,node_modules/tailwindcss,4.3.5,MIT,package-lock.json
+npm,node_modules/tapable,2.3.6,MIT,package-lock.json
+npm,node_modules/three,0.188.0,MIT,package-lock.json
+npm,node_modules/three-mesh-bvh,0.8.3,MIT,package-lock.json
+npm,node_modules/three-stdlib,2.36.1,MIT,package-lock.json
+npm,node_modules/three-stdlib/node_modules/fflate,0.6.11,MIT,package-lock.json
+npm,node_modules/tinybench,6.2.6,MIT,package-lock.json
+npm,node_modules/tinyexec,1.6.0,MIT,package-lock.json
+npm,node_modules/tinyglobby,0.2.17,MIT,package-lock.json
+npm,node_modules/tldts,6.1.86,MIT,package-lock.json
+npm,node_modules/tldts-core,6.1.86,MIT,package-lock.json
+npm,node_modules/tough-cookie,5.1.2,BSD-3-Clause,package-lock.json
+npm,node_modules/tr46,5.1.1,MIT,package-lock.json
+npm,node_modules/troika-three-text,0.52.5,MIT,package-lock.json
+npm,node_modules/troika-three-utils,0.52.5,MIT,package-lock.json
+npm,node_modules/troika-worker-utils,0.52.0,MIT,package-lock.json
+npm,node_modules/ts-api-utils,2.5.0,MIT,package-lock.json
+npm,node_modules/tunnel-rat,0.1.2,MIT,package-lock.json
+npm,node_modules/tunnel-rat/node_modules/zustand,4.5.7,MIT,package-lock.json
+npm,node_modules/type-check,0.4.0,MIT,package-lock.json
+npm,node_modules/typescript,5.9.3,Apache-2.0,package-lock.json
+npm,node_modules/typescript-eslint,8.77.0,MIT,package-lock.json
+npm,node_modules/undici-types,7.24.6,MIT,package-lock.json
+npm,node_modules/update-browserslist-db,1.4.1,MIT,package-lock.json
+npm,node_modules/uri-js,4.4.1,BSD-2-Clause,package-lock.json
+npm,node_modules/use-sync-external-store,1.7.0,MIT,package-lock.json
+npm,node_modules/utility-types,3.11.0,MIT,package-lock.json
+npm,node_modules/vite,8.4.6,MIT,package-lock.json
+npm,node_modules/vitest,5.1.2,MIT,package-lock.json
+npm,node_modules/w3c-xmlserializer,5.0.0,MIT,package-lock.json
+npm,node_modules/webgl-constants,1.1.1,NOASSERTION,package-lock.json
+npm,node_modules/webgl-sdf-generator,1.1.1,MIT,package-lock.json
+npm,node_modules/webidl-conversions,7.0.0,BSD-2-Clause,package-lock.json
+npm,node_modules/whatwg-encoding,3.1.1,MIT,package-lock.json
+npm,node_modules/whatwg-mimetype,4.0.0,MIT,package-lock.json
+npm,node_modules/whatwg-url,14.2.0,MIT,package-lock.json
+npm,node_modules/which,2.0.2,ISC,package-lock.json
+npm,node_modules/why-is-node-running,3.2.1,MIT,package-lock.json
+npm,node_modules/word-wrap,1.2.5,MIT,package-lock.json
+npm,node_modules/ws,8.23.4,MIT,package-lock.json
+npm,node_modules/xml-name-validator,5.0.0,Apache-2.0,package-lock.json
+npm,node_modules/xmlchars,2.2.0,MIT,package-lock.json
+npm,node_modules/yallist,3.1.1,ISC,package-lock.json
+npm,node_modules/yocto-queue,0.1.0,MIT,package-lock.json
+npm,node_modules/zod,4.6.7,MIT,package-lock.json
+npm,node_modules/zustand,5.1.1,MIT,package-lock.json
+asset,mh_eyebrows01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/eyebrows01/eyebrows01_cc0.zip
+asset,mh_eyelashes01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/eyelashes01/eyelashes01_cc0.zip
+asset,mh_hair01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/hair01/hair01_cc0.zip
+asset,mh_makehuman_system_assets,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+asset,mh_pants01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/pants01/pants01_cc0.zip
+asset,mh_shirts01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/shirts01/shirts01_cc0.zip
+asset,mh_shoes01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/shoes01/shoes01_cc0.zip
+asset,mh_skins01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/skins01/skins01_cc0.zip
+asset,mh_suits01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/suits01/suits01_cc0.zip
+asset,mh_suits02,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/suits02/suits02_cc0.zip
+asset,mh_system_eye_materials01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/system_eye_materials01/system_eye_materials01_cc0.zip
+asset,mh_system_hair_materials01,,CC0-1.0,https://files1.makehumancommunity.org/asset_packs/system_hair_materials01/system_hair_materials01_cc0.zip
+asset,doctor_primary,,CC0-1.0,Generated locally from CC0-1.0 MakeHuman/MPFB2 core assets and local SVG geometry
+asset,doctor_lod1,,CC0-1.0,Generated locally from CC0-1.0 MakeHuman/MPFB2 core assets and local SVG geometry
+asset,doctor_lod2,,CC0-1.0,Generated locally from CC0-1.0 MakeHuman/MPFB2 core assets and local SVG geometry
+asset,doctor_fallback_portrait,,CC0-1.0,Generated locally from CC0-1.0 MakeHuman/MPFB2 core assets and local SVG geometry
+dataset,ddxplus,,NOASSERTION,"local registry, original use terms require review"
+dataset,ddx_es,,NOASSERTION,"local registry, original use terms require review"
+dataset,symcat,,NOASSERTION,"local registry, original use terms require review"
+dataset,symcat_sd_90,,NOASSERTION,"local registry, original use terms require review"
+dataset,symcat_synthetic,,NOASSERTION,"local registry, original use terms require review"
+dataset,nlice,,NOASSERTION,"local registry, original use terms require review"
+dataset,muzhi,,NOASSERTION,"local registry, original use terms require review"
+dataset,mz_4,,NOASSERTION,"local registry, original use terms require review"
+dataset,mz_10,,NOASSERTION,"local registry, original use terms require review"
+dataset,dxy,,NOASSERTION,"local registry, original use terms require review"
+dataset,imcs_21,,NOASSERTION,"local registry, original use terms require review"
+dataset,mddial,,NOASSERTION,"local registry, original use terms require review"
+dataset,indicmeddialog,,NOASSERTION,"local registry, original use terms require review"
+dataset,medaiddialog,,NOASSERTION,"local registry, original use terms require review"
+dataset,mediq,,NOASSERTION,"local registry, original use terms require review"
+dataset,agentclinic,,NOASSERTION,"local registry, original use terms require review"
+dataset,patientsim,,NOASSERTION,"local registry, original use terms require review"
+dataset,postzeun_patient_doctor,,NOASSERTION,"local registry, original use terms require review"
+dataset,merlin_ddx,,NOASSERTION,"local registry, original use terms require review"
+dataset,mtdiag,,NOASSERTION,"local registry, original use terms require review"
+dataset,open_xddx,,NOASSERTION,"local registry, original use terms require review"
+dataset,medcasereasoning,,NOASSERTION,"local registry, original use terms require review"
+dataset,medreason,,NOASSERTION,"local registry, original use terms require review"
+dataset,medpi_dataset,,NOASSERTION,"local registry, original use terms require review"
+dataset,diseasematcher,,NOASSERTION,"local registry, original use terms require review"
+dataset,remedi,,NOASSERTION,"local registry, original use terms require review"
+dataset,cmb_clin,,NOASSERTION,"local registry, original use terms require review"
+dataset,medqa_cs,,NOASSERTION,"local registry, original use terms require review"
+dataset,semigran_45,,NOASSERTION,"local registry, original use terms require review"
+dataset,columbia_dskb,,NOASSERTION,"local registry, original use terms require review"
+dataset,hsdn,,NOASSERTION,"local registry, original use terms require review"
+dataset,bodhi_s,,NOASSERTION,"local registry, original use terms require review"
+dataset,bodhi_m,,NOASSERTION,"local registry, original use terms require review"
+dataset,dhivyeshrk_disease_symptom,,NOASSERTION,"local registry, original use terms require review"
+dataset,kaushil268_disease_prediction,,NOASSERTION,"local registry, original use terms require review"
+dataset,abhishekgodara_symptoms_to_diseases,,NOASSERTION,"local registry, original use terms require review"
+dataset,sibamsamanta07_disease_symptom,,NOASSERTION,"local registry, original use terms require review"
+dataset,symptom2disease,,NOASSERTION,"local registry, original use terms require review"
+dataset,sympscan,,NOASSERTION,"local registry, original use terms require review"
+dataset,itachi9604_disease_symptom,,NOASSERTION,"local registry, original use terms require review"
+dataset,gretelai_symptom_to_diagnosis,,NOASSERTION,"local registry, original use terms require review"
+dataset,sajjadhadi_disease_diagnosis,,NOASSERTION,"local registry, original use terms require review"
+dataset,bangla_disease_symptom,,NOASSERTION,"local registry, original use terms require review"
+dataset,disnet,,NOASSERTION,"local registry, original use terms require review"
+dataset,open_access_medical_kb,,NOASSERTION,"local registry, original use terms require review"
+dataset,meddialog_en,,NOASSERTION,"local registry, original use terms require review"
+dataset,meddialog_cn,,NOASSERTION,"local registry, original use terms require review"
+dataset,meddg,,NOASSERTION,"local registry, original use terms require review"
+dataset,mts_dialog,,NOASSERTION,"local registry, original use terms require review"
+dataset,mts_dialog_clinical_note,,NOASSERTION,"local registry, original use terms require review"
+dataset,aci_bench,,NOASSERTION,"local registry, original use terms require review"
+dataset,primock57,,NOASSERTION,"local registry, original use terms require review"
+dataset,fareez_osce,,NOASSERTION,"local registry, original use terms require review"
+dataset,meditod,,NOASSERTION,"local registry, original use terms require review"
+dataset,sully_open_clinical,,NOASSERTION,"local registry, original use terms require review"
+dataset,chatdoctor,,NOASSERTION,"local registry, original use terms require review"
+dataset,healthcaremagic_100k,,NOASSERTION,"local registry, original use terms require review"
+dataset,icliniq_10k,,NOASSERTION,"local registry, original use terms require review"
+dataset,genmedgpt,,NOASSERTION,"local registry, original use terms require review"
+dataset,notechat,,NOASSERTION,"local registry, original use terms require review"
+dataset,agbonnet_augmented_clinical_notes,,NOASSERTION,"local registry, original use terms require review"
+dataset,eka_care_clinical_notes,,NOASSERTION,"local registry, original use terms require review"
+dataset,omi_health_soap,,NOASSERTION,"local registry, original use terms require review"
+dataset,mtsamples,,NOASSERTION,"local registry, original use terms require review"
+dataset,medquad,,NOASSERTION,"local registry, original use terms require review"
+dataset,liveqa_medical,,NOASSERTION,"local registry, original use terms require review"
+dataset,healthsearchqa,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv_ed,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv_ed_demo,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv_note,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iii,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iii_notes,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv_ext_cds,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv_ext_rtd,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv_ext_direct,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv_ext_abdominal,,NOASSERTION,"local registry, original use terms require review"
+dataset,mimic_iv_ed_ext_triagesim,,NOASSERTION,"local registry, original use terms require review"
+dataset,sdbench,,NOASSERTION,"local registry, original use terms require review"
+dataset,mietic,,NOASSERTION,"local registry, original use terms require review"
+dataset,triagesim,,NOASSERTION,"local registry, original use terms require review"
+dataset,llm_emergency_triage_bench,,NOASSERTION,"local registry, original use terms require review"
+dataset,eicu_crd,,NOASSERTION,"local registry, original use terms require review"
+dataset,hirid,,NOASSERTION,"local registry, original use terms require review"
+dataset,amsterdamumcdb,,NOASSERTION,"local registry, original use terms require review"
+dataset,pmc_patients,,NOASSERTION,"local registry, original use terms require review"
+dataset,phenopacket_store,,NOASSERTION,"local registry, original use terms require review"
+dataset,scin,,NOASSERTION,"local registry, original use terms require review"
+dataset,synthea,,NOASSERTION,"local registry, original use terms require review"
+dataset,n2c2,,NOASSERTION,"local registry, original use terms require review"
+dataset,i2b2,,NOASSERTION,"local registry, original use terms require review"
+dataset,share_clef_ehealth,,NOASSERTION,"local registry, original use terms require review"
+dataset,ncbi_disease,,NOASSERTION,"local registry, original use terms require review"
+dataset,medmentions,,NOASSERTION,"local registry, original use terms require review"
+dataset,cadec,,NOASSERTION,"local registry, original use terms require review"
+dataset,uci_dermatology,,NOASSERTION,"local registry, original use terms require review"
+dataset,uci_heart_disease,,NOASSERTION,"local registry, original use terms require review"
+dataset,uci_z_alizadeh_sani,,NOASSERTION,"local registry, original use terms require review"
+dataset,hpo,,NOASSERTION,"local registry, original use terms require review"
+dataset,hpo_phenotype_hpoa,,NOASSERTION,"local registry, original use terms require review"
+dataset,hpo_text_mined_common,,NOASSERTION,"local registry, original use terms require review"
+dataset,orphadata_phenotypes,,NOASSERTION,"local registry, original use terms require review"
+dataset,ordo,,NOASSERTION,"local registry, original use terms require review"
+dataset,hoom,,NOASSERTION,"local registry, original use terms require review"
+dataset,omim,,NOASSERTION,"local registry, original use terms require review"
+dataset,mondo,,NOASSERTION,"local registry, original use terms require review"
+dataset,disease_ontology,,NOASSERTION,"local registry, original use terms require review"
+dataset,primekg,,NOASSERTION,"local registry, original use terms require review"
+dataset,primekg_plus,,NOASSERTION,"local registry, original use terms require review"
+dataset,hetionet,,NOASSERTION,"local registry, original use terms require review"
+dataset,spoke,,NOASSERTION,"local registry, original use terms require review"
+dataset,monarch_initiative,,NOASSERTION,"local registry, original use terms require review"
+dataset,disgenet,,NOASSERTION,"local registry, original use terms require review"
+dataset,umls,,NOASSERTION,"local registry, original use terms require review"
+dataset,chv,,NOASSERTION,"local registry, original use terms require review"
+dataset,snomed_ct,,NOASSERTION,"local registry, original use terms require review"
+dataset,icd10,,NOASSERTION,"local registry, original use terms require review"
+dataset,icd10_cm,,NOASSERTION,"local registry, original use terms require review"
+dataset,icd11,,NOASSERTION,"local registry, original use terms require review"
+dataset,symptom_ontology,,NOASSERTION,"local registry, original use terms require review"
+dataset,uberon,,NOASSERTION,"local registry, original use terms require review"
+dataset,mesh,,NOASSERTION,"local registry, original use terms require review"
+dataset,medgen,,NOASSERTION,"local registry, original use terms require review"
+dataset,medlineplus_topics,,NOASSERTION,"local registry, original use terms require review"
+dataset,medlineplus_genetics,,NOASSERTION,"local registry, original use terms require review"
+dataset,ctd,,NOASSERTION,"local registry, original use terms require review"
+dataset,medqa,,NOASSERTION,"local registry, original use terms require review"
+dataset,medmcqa,,NOASSERTION,"local registry, original use terms require review"
+dataset,medxpertqa,,NOASSERTION,"local registry, original use terms require review"
+dataset,pubmedqa,,NOASSERTION,"local registry, original use terms require review"
+dataset,ctcae_v5,,NOASSERTION,"local registry, original use terms require review"
+dataset,pro_ctcae,,NOASSERTION,"local registry, original use terms require review"
+dataset,sider,,NOASSERTION,"local registry, original use terms require review"
+dataset,openfda_drug_labels,,NOASSERTION,"local registry, original use terms require review"
+dataset,faers,,NOASSERTION,"local registry, original use terms require review"
+dataset,drugbank,,NOASSERTION,"local registry, original use terms require review"
+dataset,who_gho,,NOASSERTION,"local registry, original use terms require review"
+dataset,gbd_2023,,NOASSERTION,"local registry, original use terms require review"
+dataset,cdc_wonder,,NOASSERTION,"local registry, original use terms require review"
+dataset,nhanes,,NOASSERTION,"local registry, original use terms require review"
+dataset,namcs,,NOASSERTION,"local registry, original use terms require review"
+dataset,nhamcs,,NOASSERTION,"local registry, original use terms require review"
+dataset,nfhs_india,,NOASSERTION,"local registry, original use terms require review"
+dataset,dhs,,NOASSERTION,"local registry, original use terms require review"
+dataset,idsp_india,,NOASSERTION,"local registry, original use terms require review"
+dataset,synapse_csympdata,,NOASSERTION,"local registry, original use terms require review"
+dataset,semigran_triage,,NOASSERTION,"local registry, original use terms require review"

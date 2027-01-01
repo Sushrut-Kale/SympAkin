@@ -1,0 +1,5536 @@
+{
+  "format": "SympAkin component inventory 1",
+  "candidate": "9.1.1rc1",
+  "components": [
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "attrs",
+      "version": "26.1.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "bleach",
+      "version": "6.4.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "chardet",
+      "version": "7.7.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "coverage",
+      "version": "7.18.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "duckdb",
+      "version": "2.0.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.168.4",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fastjsonschema",
+      "version": "2.22.3",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fastobo",
+      "version": "0.14.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "4.6.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "gdown",
+      "version": "7.0.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.29.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.18.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "huggingface_hub",
+      "version": "2.8.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "joblib",
+      "version": "1.6.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jupyter_core",
+      "version": "5.9.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jupytext",
+      "version": "1.19.8",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "kaggle",
+      "version": "2.2.5",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "kagglesdk",
+      "version": "0.1.40",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "lightgbm",
+      "version": "4.7.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "lxml",
+      "version": "6.2.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mdit-py-plugins",
+      "version": "0.8.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "narwhals",
+      "version": "2.31.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "nbformat",
+      "version": "5.11.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "networkx",
+      "version": "3.7",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.5",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "obonet",
+      "version": "1.4.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "3.1.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.0.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.15.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pronto",
+      "version": "2.7.4",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "protobuf",
+      "version": "7.37.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pyarrow",
+      "version": "26.0.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pymupdf",
+      "version": "2.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pymupdf4llm",
+      "version": "2.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pymupdf_layout",
+      "version": "2.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "PySocks",
+      "version": "1.7.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "9.2.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "python-slugify",
+      "version": "9.2.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "RapidFuzz",
+      "version": "4.0.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "rdflib",
+      "version": "7.6.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "referencing",
+      "version": "0.37.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "scikit-learn",
+      "version": "1.10.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "scipy",
+      "version": "1.18.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "six",
+      "version": "1.17.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "soupsieve",
+      "version": "4.1.5",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "starlette",
+      "version": "1.11.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tabulate",
+      "version": "0.10.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "text-unidecode",
+      "version": "1.3",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.70.2",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "traitlets",
+      "version": "5.16.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.6",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "webencodings",
+      "version": "0.6.1",
+      "scope": "core",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "attrs",
+      "version": "26.1.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "bleach",
+      "version": "6.4.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "chardet",
+      "version": "7.7.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "coverage",
+      "version": "7.18.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "duckdb",
+      "version": "2.0.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.168.4",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fastjsonschema",
+      "version": "2.22.3",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fastobo",
+      "version": "0.14.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "4.6.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "gdown",
+      "version": "7.0.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.29.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.18.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "huggingface_hub",
+      "version": "2.8.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "joblib",
+      "version": "1.6.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jupyter_core",
+      "version": "5.9.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jupytext",
+      "version": "1.19.8",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "kaggle",
+      "version": "2.2.5",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "kagglesdk",
+      "version": "0.1.40",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "lightgbm",
+      "version": "4.7.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "lxml",
+      "version": "6.2.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mdit-py-plugins",
+      "version": "0.8.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "narwhals",
+      "version": "2.31.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "nbformat",
+      "version": "5.11.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "networkx",
+      "version": "3.7",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.5",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "obonet",
+      "version": "1.4.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "3.1.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.3.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.15.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pronto",
+      "version": "2.7.4",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "protobuf",
+      "version": "7.37.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pyarrow",
+      "version": "26.0.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pymupdf",
+      "version": "2.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pymupdf4llm",
+      "version": "2.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pymupdf_layout",
+      "version": "2.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "PySocks",
+      "version": "1.7.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "9.2.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "python-slugify",
+      "version": "9.2.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "RapidFuzz",
+      "version": "4.0.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "rdflib",
+      "version": "7.6.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "referencing",
+      "version": "0.37.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "scikit-learn",
+      "version": "1.10.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "scipy",
+      "version": "1.18.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "six",
+      "version": "1.17.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "soupsieve",
+      "version": "4.1.5",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "starlette",
+      "version": "1.11.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tabulate",
+      "version": "0.10.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "text-unidecode",
+      "version": "1.3",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.70.2",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "traitlets",
+      "version": "5.16.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.6",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "webencodings",
+      "version": "0.6.1",
+      "scope": "development",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "accelerate",
+      "version": "1.16.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "alabaster",
+      "version": "1.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "babel",
+      "version": "2.19.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "docutils",
+      "version": "0.22.4",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "einops",
+      "version": "0.8.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "4.6.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.18.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.18.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "huggingface_hub",
+      "version": "2.8.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "imagesize",
+      "version": "2.0.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "indic-nlp-library",
+      "version": "0.92",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "joblib",
+      "version": "1.6.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "kernels",
+      "version": "0.19.3",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Morfessor",
+      "version": "2.0.6",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "narwhals",
+      "version": "2.31.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "networkx",
+      "version": "3.6.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.4.6",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "3.1.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.3.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pyarrow",
+      "version": "27.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Pygments",
+      "version": "2.21.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "9.2.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "RapidFuzz",
+      "version": "4.0.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "regex",
+      "version": "2026.12.23",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "rich",
+      "version": "15.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "roman-numerals",
+      "version": "4.1.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sacremoses",
+      "version": "0.2.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "safetensors",
+      "version": "0.8.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "scikit-learn",
+      "version": "1.9.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "scipy",
+      "version": "1.17.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sentencepiece",
+      "version": "0.2.3",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sentence-transformers",
+      "version": "6.3.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "65.5.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "snowballstemmer",
+      "version": "3.2.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Sphinx",
+      "version": "9.0.4",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinxcontrib-applehelp",
+      "version": "2.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinxcontrib-devhelp",
+      "version": "2.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinxcontrib-htmlhelp",
+      "version": "2.1.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinxcontrib-jquery",
+      "version": "4.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinxcontrib-jsmath",
+      "version": "2.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinxcontrib-qthelp",
+      "version": "2.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinxcontrib-serializinghtml",
+      "version": "2.0.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinx-argparse",
+      "version": "0.6.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sphinx_rtd_theme",
+      "version": "3.1.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sympy",
+      "version": "1.14.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "torch",
+      "version": "2.11.0+cu128",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.70.2",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "transformers",
+      "version": "5.27.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typer",
+      "version": "0.29.5",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.6",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.1",
+      "scope": "neural",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "einops",
+      "version": "0.8.2",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "4.7.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "huggingface_hub",
+      "version": "0.36.2",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "joblib",
+      "version": "1.6.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "networkx",
+      "version": "3.7",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.6.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.0.1",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "regex",
+      "version": "2026.12.32",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sacremoses",
+      "version": "0.2.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "safetensors",
+      "version": "0.8.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sentencepiece",
+      "version": "0.2.3",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sympy",
+      "version": "1.14.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tokenizers",
+      "version": "0.21.4",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "torch",
+      "version": "2.16.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.70.2",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "transformers",
+      "version": "4.47.1",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.1",
+      "scope": "translation",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "accelerate",
+      "version": "1.16.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "attrs",
+      "version": "26.1.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "av",
+      "version": "18.1.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "dlinfo",
+      "version": "2.0.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "espeakng-loader",
+      "version": "0.2.4",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "4.7.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.18.2",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.29.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.18.2",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "huggingface_hub",
+      "version": "2.8.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "jiwer",
+      "version": "4.0.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "joblib",
+      "version": "1.6.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "kernels",
+      "version": "0.19.3",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "kokoro-onnx",
+      "version": "0.7.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "networkx",
+      "version": "3.6.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.4.6",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pathvalidate",
+      "version": "3.3.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "phonemizer",
+      "version": "3.6.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.3.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "piper-tts",
+      "version": "1.9.2",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "protobuf",
+      "version": "7.37.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "Pygments",
+      "version": "2.21.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "9.2.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "RapidFuzz",
+      "version": "4.0.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "regex",
+      "version": "2026.12.28",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "rich",
+      "version": "15.0.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "safetensors",
+      "version": "0.8.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "scipy",
+      "version": "1.17.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "65.5.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "silero-vad",
+      "version": "6.3",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "soundfile",
+      "version": "0.14.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "sympy",
+      "version": "1.14.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "torch",
+      "version": "2.11.0+cu128",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.70.2",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "transformers",
+      "version": "5.27.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typer",
+      "version": "0.30.1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "webrtcvad-wheels",
+      "version": "2.0.14.post1",
+      "scope": "voice",
+      "ecosystem": "PyPI"
+    },
+    {
+      "type": "library",
+      "name": "@adobe/css-tools",
+      "version": "4.5.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@asamuzakjp/css-color",
+      "version": "3.2.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/code-frame",
+      "version": "7.29.20",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/compat-data",
+      "version": "7.29.17",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/core",
+      "version": "7.29.21",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/generator",
+      "version": "7.29.21",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helper-compilation-targets",
+      "version": "7.29.17",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helper-globals",
+      "version": "7.29.17",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helper-module-imports",
+      "version": "7.29.17",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helper-module-transforms",
+      "version": "7.29.20",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helper-plugin-utils",
+      "version": "7.29.17",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.20",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.20",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helper-validator-option",
+      "version": "7.29.17",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/helpers",
+      "version": "7.29.20",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/parser",
+      "version": "7.29.21",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/plugin-transform-react-jsx-self",
+      "version": "7.29.7",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/plugin-transform-react-jsx-source",
+      "version": "7.29.7",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/runtime",
+      "version": "7.29.20",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/template",
+      "version": "7.29.17",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/traverse",
+      "version": "7.29.20",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@babel/types",
+      "version": "7.29.20",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@csstools/color-helpers",
+      "version": "5.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@csstools/css-calc",
+      "version": "2.1.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@csstools/css-color-parser",
+      "version": "3.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@csstools/css-parser-algorithms",
+      "version": "3.0.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@csstools/css-tokenizer",
+      "version": "3.0.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@dimforge/rapier3d-compat",
+      "version": "0.21.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint-community/eslint-utils",
+      "version": "4.10.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "eslint-visitor-keys",
+      "version": "3.4.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint-community/regexpp",
+      "version": "4.12.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint/config-array",
+      "version": "0.21.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint/config-helpers",
+      "version": "0.4.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint/core",
+      "version": "0.17.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint/eslintrc",
+      "version": "3.3.7",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint/js",
+      "version": "9.39.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint/object-schema",
+      "version": "2.1.7",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@eslint/plugin-kit",
+      "version": "0.4.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@fontsource-variable/inter",
+      "version": "6.0.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@fontsource-variable/noto-sans-devanagari",
+      "version": "6.0.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@fontsource/noto-sans-devanagari",
+      "version": "6.0.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@humanfs/core",
+      "version": "0.19.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@humanfs/node",
+      "version": "0.16.8",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@humanfs/types",
+      "version": "0.15.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@humanwhocodes/module-importer",
+      "version": "1.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@humanwhocodes/retry",
+      "version": "0.4.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@isaacs/nonrecursive-glob-match",
+      "version": "1.1.13",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@mediapipe/tasks-vision",
+      "version": "0.10.17",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@monogrid/gainmap-js",
+      "version": "3.7.5",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@oxc-project/types",
+      "version": "0.164.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@playwright/test",
+      "version": "1.66.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@react-three/drei",
+      "version": "10.7.9",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@react-three/fiber",
+      "version": "9.8.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-android-arm-eabi",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-android-arm64",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-freebsd-x64",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-openharmony-arm64",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-wasm32-wasi",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/pluginutils",
+      "version": "1.0.0-rc.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/node",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-android-arm64",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-darwin-arm64",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-darwin-x64",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-freebsd-x64",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-linux-arm-gnueabihf",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-linux-arm64-gnu",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-linux-arm64-musl",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-linux-x64-gnu",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-linux-x64-musl",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@emnapi/core",
+      "version": "1.11.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@emnapi/wasi-threads",
+      "version": "1.2.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@napi-rs/wasm-runtime",
+      "version": "1.2.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tybys/wasm-util",
+      "version": "0.10.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tslib",
+      "version": "2.8.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-win32-arm64-msvc",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/oxide-win32-x64-msvc",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tailwindcss/vite",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tanstack/query-core",
+      "version": "5.108.9",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tanstack/react-query",
+      "version": "5.108.9",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@testing-library/dom",
+      "version": "10.4.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@testing-library/jest-dom",
+      "version": "6.9.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "dom-accessibility-api",
+      "version": "0.6.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@testing-library/react",
+      "version": "16.3.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@testing-library/user-event",
+      "version": "14.6.15",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@tweenjs/tween.js",
+      "version": "23.1.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/aria-query",
+      "version": "5.0.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/babel__core",
+      "version": "7.20.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/babel__generator",
+      "version": "7.27.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/babel__template",
+      "version": "7.4.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/babel__traverse",
+      "version": "7.28.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/chai",
+      "version": "5.2.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/deep-eql",
+      "version": "4.0.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/draco3d",
+      "version": "1.4.10",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/estree",
+      "version": "1.0.11",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/json-schema",
+      "version": "7.0.15",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/node",
+      "version": "24.19.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/offscreencanvas",
+      "version": "2019.7.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/react",
+      "version": "19.3.4",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/react-reconciler",
+      "version": "0.28.9",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/stats.js",
+      "version": "0.17.4",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/three",
+      "version": "0.188.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@types/webxr",
+      "version": "0.5.24",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/eslint-plugin",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ignore",
+      "version": "7.0.18",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/parser",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/project-service",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/scope-manager",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/tsconfig-utils",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/type-utils",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/types",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/typescript-estree",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "brace-expansion",
+      "version": "5.1.6",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "minimatch",
+      "version": "11.0.23",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "semver",
+      "version": "7.8.6",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/utils",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@typescript-eslint/visitor-keys",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "eslint-visitor-keys",
+      "version": "5.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@use-gesture/core",
+      "version": "10.3.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@use-gesture/react",
+      "version": "10.3.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@vitejs/plugin-react",
+      "version": "5.2.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@vitest/mocker",
+      "version": "5.1.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@vitest/spy",
+      "version": "5.1.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "acorn",
+      "version": "8.19.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "acorn-jsx",
+      "version": "5.3.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "agent-base",
+      "version": "7.1.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ajv",
+      "version": "6.15.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "argparse",
+      "version": "2.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "aria-query",
+      "version": "5.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "assertion-error",
+      "version": "2.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "baseline-browser-mapping",
+      "version": "2.11.46",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "bidi-js",
+      "version": "1.1.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "brace-expansion",
+      "version": "1.1.22",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "browserslist",
+      "version": "4.30.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "buffer",
+      "version": "6.0.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "callsites",
+      "version": "3.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "camera-controls",
+      "version": "3.1.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "caniuse-lite",
+      "version": "1.0.30001835",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "chai",
+      "version": "6.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "chalk",
+      "version": "4.1.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "color-convert",
+      "version": "2.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "color-name",
+      "version": "1.1.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "concat-map",
+      "version": "0.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "convert-source-map",
+      "version": "2.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "cookie",
+      "version": "1.1.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "cross-env",
+      "version": "7.0.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "css.escape",
+      "version": "1.5.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "cssstyle",
+      "version": "4.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "csstype",
+      "version": "3.2.4",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "data-urls",
+      "version": "5.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "debug",
+      "version": "4.4.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "deep-is",
+      "version": "0.1.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "dequal",
+      "version": "2.0.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "detect-gpu",
+      "version": "5.0.70",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "dom-accessibility-api",
+      "version": "0.5.16",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "draco3d",
+      "version": "1.5.9",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "electron-to-chromium",
+      "version": "1.5.515",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "enhanced-resolve",
+      "version": "5.27.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "entities",
+      "version": "6.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "es-module-lexer",
+      "version": "2.3.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "escalade",
+      "version": "3.2.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "escape-string-regexp",
+      "version": "4.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "eslint",
+      "version": "9.39.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "eslint-plugin-react-hooks",
+      "version": "5.2.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "eslint-scope",
+      "version": "8.4.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "eslint-visitor-keys",
+      "version": "4.2.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "espree",
+      "version": "10.4.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "esquery",
+      "version": "1.7.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "esrecurse",
+      "version": "4.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "estraverse",
+      "version": "5.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "estree-walker",
+      "version": "3.0.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "esutils",
+      "version": "2.0.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "expect-type",
+      "version": "1.4.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "fast-json-stable-stringify",
+      "version": "2.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "fast-levenshtein",
+      "version": "2.0.6",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "fdir",
+      "version": "6.5.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "fflate",
+      "version": "0.8.4",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "file-entry-cache",
+      "version": "8.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "find-up",
+      "version": "5.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "flat-cache",
+      "version": "4.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "flatted",
+      "version": "3.6.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "framer-motion",
+      "version": "15.0.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "fsevents",
+      "version": "2.3.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "gensync",
+      "version": "1.0.0-beta.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "glob-parent",
+      "version": "6.0.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "globals",
+      "version": "14.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "glsl-noise",
+      "version": "0.0.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "has-flag",
+      "version": "4.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "hls.js",
+      "version": "1.7.5",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "html-encoding-sniffer",
+      "version": "4.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ieee754",
+      "version": "1.2.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ignore",
+      "version": "5.3.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "immediate",
+      "version": "3.0.6",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "import-fresh",
+      "version": "3.3.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "imurmurhash",
+      "version": "0.1.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "indent-string",
+      "version": "4.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "is-extglob",
+      "version": "2.1.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "is-glob",
+      "version": "4.0.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "is-potential-custom-element-name",
+      "version": "1.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "is-promise",
+      "version": "2.2.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "isexe",
+      "version": "2.0.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "its-fine",
+      "version": "2.1.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "jiti",
+      "version": "2.7.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "js-yaml",
+      "version": "4.3.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "jsdom",
+      "version": "26.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "jsesc",
+      "version": "3.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "json-buffer",
+      "version": "3.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "json-schema-traverse",
+      "version": "0.4.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "json-stable-stringify-without-jsonify",
+      "version": "1.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "json5",
+      "version": "2.2.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "keyv",
+      "version": "4.5.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "levn",
+      "version": "0.4.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lie",
+      "version": "3.3.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "locate-path",
+      "version": "6.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lodash.merge",
+      "version": "4.6.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lru-cache",
+      "version": "5.1.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lucide-react",
+      "version": "1.96.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "lz-string",
+      "version": "1.5.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "maath",
+      "version": "0.10.8",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "magic-string",
+      "version": "1.5.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "meshline",
+      "version": "3.3.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "meshoptimizer",
+      "version": "1.1.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "min-indent",
+      "version": "1.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "minimatch",
+      "version": "3.1.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "motion",
+      "version": "15.0.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "motion-dom",
+      "version": "15.0.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "motion-utils",
+      "version": "15.0.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ms",
+      "version": "2.1.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "nanoid",
+      "version": "3.3.20",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "natural-compare",
+      "version": "1.4.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "node-releases",
+      "version": "2.0.71",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "nwsapi",
+      "version": "2.2.28",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "obug",
+      "version": "3.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "optionator",
+      "version": "0.9.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "p-limit",
+      "version": "3.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "p-locate",
+      "version": "5.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "parent-module",
+      "version": "1.0.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "parse5",
+      "version": "7.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "path-exists",
+      "version": "4.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "path-key",
+      "version": "3.1.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "playwright",
+      "version": "1.66.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "playwright-core",
+      "version": "1.66.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "postcss",
+      "version": "8.5.35",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "potpack",
+      "version": "1.0.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "prelude-ls",
+      "version": "1.2.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "pretty-format",
+      "version": "27.5.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ansi-styles",
+      "version": "5.2.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "promise-worker-transferable",
+      "version": "1.0.4",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "punycode",
+      "version": "2.3.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "version": "19.3.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "react-is",
+      "version": "17.0.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "react-refresh",
+      "version": "0.18.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "react-router",
+      "version": "7.18.8",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "react-router-dom",
+      "version": "7.18.8",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "react-use-measure",
+      "version": "2.1.7",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "redent",
+      "version": "3.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "resolve-from",
+      "version": "4.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "rolldown",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "rrweb-cssom",
+      "version": "0.8.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "saxes",
+      "version": "6.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "semver",
+      "version": "6.3.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "set-cookie-parser",
+      "version": "2.7.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "stats-gl",
+      "version": "2.4.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "three",
+      "version": "0.170.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "stats.js",
+      "version": "0.17.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "std-env",
+      "version": "4.3.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "strip-indent",
+      "version": "3.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "strip-json-comments",
+      "version": "3.1.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "supports-color",
+      "version": "7.2.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "suspend-react",
+      "version": "0.1.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "symbol-tree",
+      "version": "3.2.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tailwindcss",
+      "version": "4.3.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tapable",
+      "version": "2.3.6",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "three",
+      "version": "0.188.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "three-mesh-bvh",
+      "version": "0.8.3",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "three-stdlib",
+      "version": "2.36.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "fflate",
+      "version": "0.6.11",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tinybench",
+      "version": "6.2.6",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tinyexec",
+      "version": "1.6.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tldts",
+      "version": "6.1.86",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tldts-core",
+      "version": "6.1.86",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tough-cookie",
+      "version": "5.1.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tr46",
+      "version": "5.1.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "troika-three-text",
+      "version": "0.52.5",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "troika-three-utils",
+      "version": "0.52.5",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "troika-worker-utils",
+      "version": "0.52.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ts-api-utils",
+      "version": "2.5.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "tunnel-rat",
+      "version": "0.1.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "zustand",
+      "version": "4.5.7",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "type-check",
+      "version": "0.4.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "typescript",
+      "version": "5.9.3",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "typescript-eslint",
+      "version": "8.77.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "undici-types",
+      "version": "7.24.6",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "update-browserslist-db",
+      "version": "1.4.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "uri-js",
+      "version": "4.4.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "use-sync-external-store",
+      "version": "1.7.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "utility-types",
+      "version": "3.11.0",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "vite",
+      "version": "8.4.6",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "vitest",
+      "version": "5.1.2",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "w3c-xmlserializer",
+      "version": "5.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "webgl-constants",
+      "version": "1.1.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "webgl-sdf-generator",
+      "version": "1.1.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "webidl-conversions",
+      "version": "7.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "whatwg-encoding",
+      "version": "3.1.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "whatwg-mimetype",
+      "version": "4.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "whatwg-url",
+      "version": "14.2.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "which",
+      "version": "2.0.2",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "why-is-node-running",
+      "version": "3.2.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "word-wrap",
+      "version": "1.2.5",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "ws",
+      "version": "8.23.4",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "xml-name-validator",
+      "version": "5.0.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "yallist",
+      "version": "3.1.1",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "yocto-queue",
+      "version": "0.1.0",
+      "scope": "frontend development",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "zod",
+      "version": "4.6.7",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    },
+    {
+      "type": "library",
+      "name": "zustand",
+      "version": "5.1.1",
+      "scope": "frontend dependency",
+      "ecosystem": "npm"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "mh_eyebrows01",
+      "asset_name": "MakeHuman CC0 Asset Pack (eyebrows01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/eyebrows01/eyebrows01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "eyebrows01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/eyebrows01_cc0.zip",
+      "sha256": "5425891dce613bef85c7117f7843cd49d57d1fb28127e76d77d2a2eaccb4fe78",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_eyelashes01",
+      "asset_name": "MakeHuman CC0 Asset Pack (eyelashes01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/eyelashes01/eyelashes01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "eyelashes01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/eyelashes01_cc0.zip",
+      "sha256": "b7b5eb97cfb930d93e8c067885801443bcab2dcbbe6c2c2cfff7ad87992077e8",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_hair01",
+      "asset_name": "MakeHuman CC0 Asset Pack (hair01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/hair01/hair01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "hair01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/hair01_cc0.zip",
+      "sha256": "49445d69848a313ec41a9970f6a0fe4bcf925c9f1c6ef40a76f119c2e07940c9",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_makehuman_system_assets",
+      "asset_name": "MakeHuman CC0 Asset Pack (makehuman_system_assets_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "makehuman_system_assets_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/makehuman_system_assets_cc0.zip",
+      "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_pants01",
+      "asset_name": "MakeHuman CC0 Asset Pack (pants01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/pants01/pants01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "pants01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/pants01_cc0.zip",
+      "sha256": "e4e0ec60db34f279be291a83cfd7b342a7c5cf09bb7676682a5f39f4f6ac4ad9",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_shirts01",
+      "asset_name": "MakeHuman CC0 Asset Pack (shirts01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/shirts01/shirts01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "shirts01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/shirts01_cc0.zip",
+      "sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_shoes01",
+      "asset_name": "MakeHuman CC0 Asset Pack (shoes01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/shoes01/shoes01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "shoes01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/shoes01_cc0.zip",
+      "sha256": "ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_skins01",
+      "asset_name": "MakeHuman CC0 Asset Pack (skins01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/skins01/skins01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "skins01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/skins01_cc0.zip",
+      "sha256": "7495ab99287053bd19ff1636114e64b608994d9f7437fea6cc75ea387f96dba9",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_suits01",
+      "asset_name": "MakeHuman CC0 Asset Pack (suits01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/suits01/suits01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "suits01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/suits01_cc0.zip",
+      "sha256": "2b1d8676f3863b188e9eea98c1d8f234543d54c440e791d92b819f8ee1861f19",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_suits02",
+      "asset_name": "MakeHuman CC0 Asset Pack (suits02_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/suits02/suits02_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "suits02_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/suits02_cc0.zip",
+      "sha256": "437f4d7ab92b698c1fb1047e7d62b22c11f195b2473e936118661dc8e6b7eb7a",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_system_eye_materials01",
+      "asset_name": "MakeHuman CC0 Asset Pack (system_eye_materials01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/system_eye_materials01/system_eye_materials01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "system_eye_materials01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/system_eye_materials01_cc0.zip",
+      "sha256": "acad4636c08ff96ac8a27775cfa071052c8cba9b21e0029b649bdd6ec7aeb332",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "mh_system_hair_materials01",
+      "asset_name": "MakeHuman CC0 Asset Pack (system_hair_materials01_cc0.zip)",
+      "source_url": "https://files1.makehumancommunity.org/asset_packs/system_hair_materials01/system_hair_materials01_cc0.zip",
+      "author": "MakeHuman Community Contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "system_hair_materials01_cc0.zip",
+      "local_filename": "artifacts/assets_staging/mpfb_cc0/system_hair_materials01_cc0.zip",
+      "sha256": "bfdbbf3407a7877e2ad5bee211310709b51cc6203e73c90bbb2adf71375848fe",
+      "modifications": "Assembled, clothed in clinical white coat / sky-blue shirt, equipped with stethoscope + facial shape keys + 15 seated animations via Blender 5.3.1 + MPFB2.",
+      "redistribution_permissions": "Public domain CC0 1.0 Universal — unrestricted local bundling and redistribution permitted.",
+      "attribution_requirements": "No attribution legally required under CC0-1.0; MakeHuman Community credited voluntarily."
+    },
+    {
+      "asset_id": "doctor_primary",
+      "asset_name": "SympAkin Prepared Asset (doctor_primary.glb)",
+      "source_url": "Generated locally from CC0-1.0 MakeHuman/MPFB2 core assets and local SVG geometry",
+      "author": "SympAkin V6.0-A Pipeline + MakeHuman CC0 Core",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "doctor_primary.glb",
+      "local_filename": "frontend/public/assets/characters/doctor/models/doctor_primary.glb",
+      "sha256": "fd655c9bb2aa0110b02eb33876bba1101c565f709dfef72c021cd68f27596bee",
+      "modifications": "Blender 5.3.1 headless build & optimization.",
+      "redistribution_permissions": "Public domain CC0-1.0; unrestricted local serving.",
+      "attribution_requirements": "Optional credit to MakeHuman Community."
+    },
+    {
+      "asset_id": "doctor_lod1",
+      "asset_name": "SympAkin Prepared Asset (doctor_lod1.glb)",
+      "source_url": "Generated locally from CC0-1.0 MakeHuman/MPFB2 core assets and local SVG geometry",
+      "author": "SympAkin V6.0-A Pipeline + MakeHuman CC0 Core",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "doctor_lod1.glb",
+      "local_filename": "frontend/public/assets/characters/doctor/models/doctor_lod1.glb",
+      "sha256": "52595d9da7f723f5afb33f3d8d11539e715ce350806025e4aad039ef82bcf95d",
+      "modifications": "Blender 5.3.1 headless build & optimization.",
+      "redistribution_permissions": "Public domain CC0-1.0; unrestricted local serving.",
+      "attribution_requirements": "Optional credit to MakeHuman Community."
+    },
+    {
+      "asset_id": "doctor_lod2",
+      "asset_name": "SympAkin Prepared Asset (doctor_lod2.glb)",
+      "source_url": "Generated locally from CC0-1.0 MakeHuman/MPFB2 core assets and local SVG geometry",
+      "author": "SympAkin V6.0-A Pipeline + MakeHuman CC0 Core",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "doctor_lod2.glb",
+      "local_filename": "frontend/public/assets/characters/doctor/models/doctor_lod2.glb",
+      "sha256": "87da3d00bc1d553cab76cf9a0499edbd9e5d2ee03acc54352f090297bb957fec",
+      "modifications": "Blender 5.3.1 headless build & optimization.",
+      "redistribution_permissions": "Public domain CC0-1.0; unrestricted local serving.",
+      "attribution_requirements": "Optional credit to MakeHuman Community."
+    },
+    {
+      "asset_id": "doctor_fallback_portrait",
+      "asset_name": "SympAkin Prepared Asset (doctor_fallback_portrait.svg)",
+      "source_url": "Generated locally from CC0-1.0 MakeHuman/MPFB2 core assets and local SVG geometry",
+      "author": "SympAkin V6.0-A Pipeline + MakeHuman CC0 Core",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download_date": "2026-12-25",
+      "original_filename": "doctor_fallback_portrait.svg",
+      "local_filename": "frontend/public/assets/fallback/doctor_fallback_portrait.svg",
+      "sha256": "3af40e4f83d09e85ac10ec564c30031f5644583449c2147083fdd453727bb641",
+      "modifications": "Blender 5.3.1 headless build & optimization.",
+      "redistribution_permissions": "Public domain CC0-1.0; unrestricted local serving.",
+      "attribution_requirements": "Optional credit to MakeHuman Community."
+    }
+  ],
+  "model_inventory": "FINAL_MODEL_REGISTRY.json",
+  "application_payload": "application ZIP internal SHA256SUMS.txt",
+  "scope": "Installed environment snapshots include development tooling. License strings are declarations, not legal review."
+}

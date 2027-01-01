@@ -1,0 +1,3 @@
+# Voice Pipeline
+
+The core can display voice controls, but needs a separately installed local worker and model files to recognize or synthesize speech. In the research checkout the worker configuration selects a local Whisper directory, and the frontend consults voice status before auto-playing speech. A transcription must be reviewed before submission and its observations still require confirmation. Hindi and Marathi ASR are restricted by default. English TTS tests exercise local Kokoro and Piper. Audio-clock alignment is an engineering approximation. [Test evidence](../../releases/9.1.1rc1/evidence/FINAL_TEST_REPORT.md)

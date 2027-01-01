@@ -1,0 +1,3 @@
+# Medical Reasoning
+
+The frozen model assigns benchmark scores to 49 synthetic pathologies. A confirmed binary finding contributes a log likelihood. The implementation normalizes the posterior and uses temperature scaling. The question policy estimates the decrease in Shannon entropy after potential answers. Uncertain responses and unsupported terms cannot supply a positive observation. Safety screening can run before confirmation. The UI keeps research associations and benchmark scores separate. See the [mathematical foundations](../MATHEMATICAL_FOUNDATIONS.md) and [protected checksums](../../releases/9.1.1rc1/evidence/baseline.json).

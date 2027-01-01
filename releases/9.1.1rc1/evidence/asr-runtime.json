@@ -1,0 +1,25 @@
+{
+  "model_directory": "whisper-large-v3-turbo",
+  "fixture": "MED_001.wav",
+  "result": {
+    "text": "I have chest pain when taking a deep breath.",
+    "raw_text": "I have chest pain when taking a deep breath.",
+    "segments": [
+      {
+        "start_sec": 0.0,
+        "end_sec": 2.496,
+        "text": "I have chest pain when taking a deep breath."
+      }
+    ],
+    "language": "en",
+    "confidence_signal": 0.86,
+    "low_confidence": false,
+    "confidence_note": "Raw ASR acoustic confidence only \u2014 not medical certainty; patient review required.",
+    "model_id": "openai/whisper-large-v3-turbo",
+    "device": "cuda",
+    "latency_ms": 1440.95,
+    "audio_duration_sec": 2.496,
+    "real_time_factor": 0.5773,
+    "has_speech": true
+  }
+}
