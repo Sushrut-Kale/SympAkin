@@ -1,0 +1,7 @@
+flowchart LR
+    Confirmed["Confirmed Evidence (Present / Absent / Unknown)"] --> LogPrior["Log-Space Class Priors (49 Pathologies)"]
+    LogPrior --> LogLik["Bernoulli Log-Likelihoods (363 Tokens)"]
+    LogLik --> Temp["Temperature Scaling (T = 1.0073)"]
+    Temp --> Post["Normalized Posterior Distribution"]
+    Post --> Safety["Red-Flag Safety Rules (RF_*)"]
+    Post --> Abstain["Abstention & Uncertainty Check"]

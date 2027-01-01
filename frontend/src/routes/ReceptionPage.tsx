@@ -169,6 +169,12 @@ export const ReceptionPage: React.FC = () => {
             <div className="lg:col-span-5 space-y-3">
               <ReceptionPreviewCanvas />
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#516575]">
+                <Link to="/downloads" className="font-semibold text-[#176188] hover:underline">
+                  Download Local Engine
+                </Link>
+                <Link to="/connect" className="font-semibold text-[#176188] hover:underline">
+                  Mode &amp; Pairing
+                </Link>
                 <Link to="/settings" className="hover:text-[#226087] hover:underline">
                   Accessibility &amp; Graphics
                 </Link>

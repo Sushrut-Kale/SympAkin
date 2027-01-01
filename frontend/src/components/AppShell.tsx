@@ -3,10 +3,12 @@ import { NavLink, useNavigate } from "react-router-dom";
 import {
   Activity,
   ClipboardCheck,
+  Download,
   FileText,
   Home,
   Lock,
   Menu,
+  Plug,
   Server,
   Settings,
   Stethoscope,
@@ -15,6 +17,7 @@ import {
 } from "lucide-react";
 import { useSessionStore } from "@/stores/sessionStore";
 import { ResearchBadge } from "@/components/ResearchBadge";
+import { ConnectionStatusPill } from "@/components/ConnectionStatusPill";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -84,6 +87,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           </div>
 
           <div className="flex items-center gap-2 text-xs">
+            <ConnectionStatusPill />
             {sessionId && (
               <span className="rounded-full border border-[#DCE8F0] bg-[#F7FBFF] px-2.5 py-1 font-mono text-[#183247]">
                 Rev {latestTurn?.revision ?? 1} · Confirmed {latestTurn?.confirmed_evidence_count ?? 0}
@@ -140,6 +144,14 @@ export const AppShell: React.FC<AppShellProps> = ({
               </span>
             )}
             <hr className="my-2 border-[#DCE8F0]" />
+            <NavLink to="/downloads" className={linkClass} onClick={() => setMobileMenuOpen(false)}>
+              <Download className="h-4 w-4 text-[#226087]" />
+              <span>Downloads</span>
+            </NavLink>
+            <NavLink to="/connect" className={linkClass} onClick={() => setMobileMenuOpen(false)}>
+              <Plug className="h-4 w-4 text-[#226087]" />
+              <span>Connect Engine</span>
+            </NavLink>
             <NavLink to="/settings" className={linkClass} onClick={() => setMobileMenuOpen(false)}>
               <Settings className="h-4 w-4 text-[#516575]" />
               <span>Settings</span>

@@ -8,6 +8,8 @@ import { BodyMapPage } from "@/routes/BodyMapPage";
 import { SettingsPage } from "@/routes/SettingsPage";
 import { PrivacyPage } from "@/routes/PrivacyPage";
 import { SystemStatusPage } from "@/routes/SystemStatusPage";
+import { DownloadCentrePage } from "@/routes/DownloadCentrePage";
+import { ConnectLocalPage } from "@/routes/ConnectLocalPage";
 import { usePreferencesStore } from "@/stores/preferencesStore";
 
 const queryClient = new QueryClient({
@@ -45,6 +47,8 @@ export const App: React.FC = () => {
           <Route path="/consultation/:sessionId" element={<ConsultationPage />} />
           <Route path="/assessment/:sessionId" element={<AssessmentSummaryPage />} />
           <Route path="/body-map" element={<BodyMapPage />} />
+          <Route path="/downloads" element={<DownloadCentrePage />} />
+          <Route path="/connect" element={<ConnectLocalPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/system" element={<SystemStatusPage />} />

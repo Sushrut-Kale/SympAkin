@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T17:15:03.261634+00:00",
+  "files_count": 26,
+  "files": [
+    {
+      "path": "01_Project_Report/SympAkin_V9_1_Project_Report.pdf",
+      "bytes": 691098,
+      "sha256": "3d2ad4a2c8cbf61933a2c0fe9cba5650a34e982206f87329a19397251bf1467f"
+    },
+    {
+      "path": "01_Project_Report/SympAkin_V9_1_Project_Report.tex",
+      "bytes": 13727,
+      "sha256": "b1451c6eff04560f1ff47da80b37ddd3aad09edcd9c0eb079779ce19c5a97807"
+    },
+    {
+      "path": "02_Research_Paper/SympAkin_V9_1_Research_Paper.pdf",
+      "bytes": 76551,
+      "sha256": "e3b3a71d706191b9933f9ae463c738a70a6850259df213800fd3768ec07045a9"
+    },
+    {
+      "path": "02_Research_Paper/SympAkin_V9_1_Research_Paper.tex",
+      "bytes": 10491,
+      "sha256": "3111eb29c2effb785d11299f197dcf6d4fe628943aedeac6caba4aec9c14bfbe"
+    },
+    {
+      "path": "03_Presentation/PRESENTATION_SCRIPT.md",
+      "bytes": 1159,
+      "sha256": "443e9cf44ab9091a2bbc2f2ac2b9e52f3812f2d62bc4d47cbb8fa2c0b7c5b733"
+    },
+    {
+      "path": "03_Presentation/SympAkin_V9_1_Presentation.pptx",
+      "bytes": 1587019,
+      "sha256": "f27b8ea0d5db77622eac1b20c75ccddbc526f1f654f27ea658bb67f36b16e917"
+    },
+    {
+      "path": "04_Viva_Preparation/VIVA_PREPARATION_GUIDE.md",
+      "bytes": 20437,
+      "sha256": "9dc97aab16ae96ed49f8d980ad1b34f2b6d1ff693a787027c5b90582ba19c4b4"
+    },
+    {
+      "path": "05_Demonstration_Script/DEMONSTRATION_SCRIPT.md",
+      "bytes": 2446,
+      "sha256": "4340e031add705ba6397eddba5ab082fe9e91721ecedfa26766f2d425362a5b4"
+    },
+    {
+      "path": "06_Literature_and_Math/LITERATURE_REVIEW_MATRIX.md",
+      "bytes": 2109,
+      "sha256": "0ceb54a2eb7ec713edb09173e67604faa71b98b79900ca5a93de9a61650f0f91"
+    },
+    {
+      "path": "06_Literature_and_Math/MATHEMATICAL_FOUNDATIONS.md",
+      "bytes": 2054,
+      "sha256": "d6b820b193ec38084dfff76e839d52ae9a8b770ef8a6afff06a11e2b5453064e"
+    },
+    {
+      "path": "06_Literature_and_Math/PROJECT_ABSTRACT_AND_SYNOPSIS.md",
+      "bytes": 2155,
+      "sha256": "ed51093b735e87e7f56f2d4e7ccc8c6a3cc68d6bb986408fada2a5cd64d94f93"
+    },
+    {
+      "path": "06_Literature_and_Math/RESEARCH_GAP_AND_USP.md",
+      "bytes": 1429,
+      "sha256": "be1c0221a170ca3da8f355846ff949665ed56b8bf2ade954ea7c134655ada275"
+    },
+    {
+      "path": "diagrams/01_overall_system_architecture.mmd",
+      "bytes": 543,
+      "sha256": "4c5f60b15379f20185d70edd34057266334a1f2cbe8a03e6058d0d11e4b72991"
+    },
+    {
+      "path": "diagrams/02_medical_reasoning_pipeline.mmd",
+      "bytes": 425,
+      "sha256": "7776afdfd44b62c08dc5ecfb2261d1901cda613c4c5d682e16795523c9bdbef5"
+    },
+    {
+      "path": "diagrams/03_adaptive_question_selection.mmd",
+      "bytes": 301,
+      "sha256": "0e1b1cb69398e53b9ce5f6c30f48c038a5ae09ddaf014c740890e8bab103d236"
+    },
+    {
+      "path": "diagrams/04_evidence_confirmation_flow.mmd",
+      "bytes": 525,
+      "sha256": "18b0134a8b5c02f76168b8591a3c77035e5735437ddefba1487ab863de6d03b6"
+    },
+    {
+      "path": "diagrams/05_nlp_pipeline.mmd",
+      "bytes": 325,
+      "sha256": "4365870a55cce68b5c4fd19b752afcafe9819e95a8ec8d50e254aa769ea38e37"
+    },
+    {
+      "path": "diagrams/06_multilingual_processing.mmd",
+      "bytes": 313,
+      "sha256": "9a4f9199ab4d936b32cd7b4ecb98c80125ba7b679c014f115641f90adbf2b2c7"
+    },
+    {
+      "path": "diagrams/07_speech_in_speech_out.mmd",
+      "bytes": 477,
+      "sha256": "a06ace365931c9bb653ca309afa5298a15b603986fe554b98e1bbeac82ba8526"
+    },
+    {
+      "path": "diagrams/08_digital_doctor_state_machine.mmd",
+      "bytes": 402,
+      "sha256": "9dca10673c915428213b687b64c947c2ca2ac090ec5967b0fb0cedf7e3f355ed"
+    },
+    {
+      "path": "diagrams/09_anatomy_evidence_integration.mmd",
+      "bytes": 280,
+      "sha256": "101cb8dfe7a0cee6c05d5c7fd718a603f53d7d10ed952aa5f7ef2f030f4c4c8f"
+    },
+    {
+      "path": "diagrams/10_session_lifecycle.mmd",
+      "bytes": 318,
+      "sha256": "ec4dc98821b7c72ba3b4f520c26a545f2a680b5789afd11eb59f11ec361c3245"
+    },
+    {
+      "path": "diagrams/11_database_relationships.mmd",
+      "bytes": 389,
+      "sha256": "81eb77d74568535025e6c55438062d2459c207740fdb1f77dcbdef2a276abaa8"
+    },
+    {
+      "path": "diagrams/12_security_boundaries.mmd",
+      "bytes": 381,
+      "sha256": "c431fcc4805199de4b47b5b078da929ccef1831579061aee4f5295012c0c6d27"
+    },
+    {
+      "path": "diagrams/13_offline_process_architecture.mmd",
+      "bytes": 316,
+      "sha256": "dd8ba95f3b2089864557e21b7cbf4cba29195f9c711396eec82b9c398102fe93"
+    },
+    {
+      "path": "diagrams/14_portable_deployment_architecture.mmd",
+      "bytes": 291,
+      "sha256": "051bf4622bab502bb1fefc68311a15f64ec497eac67b283c34838da4e39968d3"
+    }
+  ]
+}

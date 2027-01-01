@@ -1,0 +1,30 @@
+{
+  "output_dir": "releases\\9.2.0\\exports",
+  "exports": [
+    {
+      "export": "vercel-frontend",
+      "files": 109,
+      "bytes": 42827337,
+      "scan_clean": true
+    },
+    {
+      "export": "render-cloud-lite",
+      "files": 14,
+      "bytes": 46804,
+      "scan_clean": true
+    },
+    {
+      "export": "local-companion",
+      "files": 10,
+      "bytes": 53183,
+      "scan_clean": true
+    },
+    {
+      "export": "public-docs",
+      "files": 49,
+      "bytes": 80576,
+      "scan_clean": true
+    }
+  ],
+  "all_scans_clean": true
+}

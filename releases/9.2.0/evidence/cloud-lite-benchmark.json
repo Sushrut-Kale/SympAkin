@@ -1,0 +1,33 @@
+{
+  "environment": "isolated Windows Python 3.13 venv (NOT Linux/Render container)",
+  "linux_container_verified": false,
+  "installed_packages": [
+    "annotated-doc",
+    "annotated-types",
+    "anyio",
+    "click",
+    "fastapi",
+    "h11",
+    "idna",
+    "numpy",
+    "opentelemetry-api",
+    "pip",
+    "pydantic",
+    "pydantic_core",
+    "starlette",
+    "typing-inspection",
+    "typing_extensions",
+    "uvicorn"
+  ],
+  "package_count": 16,
+  "cold_startup_ms": 1069.22,
+  "idle_rss_mb": 5.69,
+  "peak_rss_mb": 5.69,
+  "warm_rss_mb": 5.69,
+  "render_512mb_headroom_mb_windows_proxy": 506.31,
+  "start_nlp_p50_ms": 13.46,
+  "start_nlp_p95_ms": 15.41,
+  "confirm_eig_p50_ms": 14.6,
+  "confirm_eig_p95_ms": 21.39,
+  "heavy_deps_absent": true
+}

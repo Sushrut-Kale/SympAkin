@@ -434,18 +434,26 @@ class VoiceWorkerRuntime:
             text = str(data.get("text") or "").strip()
             voice_id = data.get("voice_id")
             raw_engine = data.get("engine")
+            req_lang = str(data.get("language") or "").strip().lower()
             speed = float(data.get("speed") or self.settings.default_speech_rate)
-            # V7.1 multilingual voice routing (Hindi Kokoro Apache-2.0 & Marathi Bol TTS Apache-2.0)
-            if isinstance(voice_id, str) and voice_id.startswith(("mm_", "mf_")):
+            # Explicit language-first routing so Marathi/Hindi never silently fall back to English Kokoro
+            use_marathi = req_lang.startswith("mr") or (isinstance(voice_id, str) and voice_id.startswith(("mm_", "mf_")))
+            use_hindi = (not use_marathi) and (req_lang.startswith("hi") or (isinstance(voice_id, str) and voice_id.startswith(("hm_", "hf_"))))
+            declared_lang = "mr" if use_marathi else ("hi" if use_hindi else "en")
+            if use_marathi:
                 mr_eng = self._ensure_marathi_tts()
                 if mr_eng is None:
                     raise RuntimeError("Marathi Bol TTS model not found locally.")
+                mr_voice = voice_id if isinstance(voice_id, str) and voice_id.startswith(("mm_", "mf_")) else "mm_vivek"
                 with self._tts_lock:
-                    res = mr_eng.synthesize(text=text, voice_id=voice_id, speed=speed, cancel_event=cancel_ev, session_id=data.get("session_id"))
-            elif isinstance(voice_id, str) and voice_id.startswith(("hm_", "hf_")) and self.kokoro_engine is not None:
+                    res = mr_eng.synthesize(text=text, voice_id=mr_voice, speed=speed, cancel_event=cancel_ev, session_id=data.get("session_id"))
+            elif use_hindi:
+                if self.kokoro_engine is None:
+                    raise RuntimeError("Hindi Kokoro TTS model not available locally.")
+                hi_voice = voice_id if isinstance(voice_id, str) and voice_id.startswith(("hm_", "hf_")) else "hm_omega"
                 from voice.multilingual.tts.hindi_piper_or_kokoro import synthesize_hindi_with_kokoro
                 with self._tts_lock:
-                    res = synthesize_hindi_with_kokoro(self.kokoro_engine, text=text, voice_id=voice_id, speed=speed, cancel_event=cancel_ev, session_id=data.get("session_id"))
+                    res = synthesize_hindi_with_kokoro(self.kokoro_engine, text=text, voice_id=hi_voice, speed=speed, cancel_event=cancel_ev, session_id=data.get("session_id"))
             else:
                 if raw_engine:
                     engine_pref = str(raw_engine).lower()
@@ -487,6 +495,7 @@ class VoiceWorkerRuntime:
                 "time_to_first_audio_ms": res.time_to_first_audio_ms,
                 "first_playable_audio_ms": res.first_playable_audio_ms,
                 "engine": res.engine,
+                "language": declared_lang,
                 "voice_id": res.voice_id,
                 "voice_license": res.voice_license,
                 "speech_rate": res.speech_rate,

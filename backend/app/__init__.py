@@ -1,4 +1,4 @@
-"""SympAkin V3 Modular FastAPI Backend Application."""
+"""SympAkin V9.2 Hybrid Cloud-Edge Research Backend Application."""
 
-VERSION = "9.1.1rc1"
-RELEASE_ID = "SYMPAKIN_9_1_1_RC1"
+VERSION = "9.2.0"
+RELEASE_ID = "SYMPAKIN_9_2_0_HYBRID"

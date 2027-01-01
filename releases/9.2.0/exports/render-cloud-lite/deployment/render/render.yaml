@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sympakin-cloud-lite
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install --no-cache-dir -r deployment/render/requirements-cloud-lite.txt
+    startCommand: uvicorn backend.cloud_lite.app:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.3"
+      - key: SYMPAKIN_CLOUD_ALLOWED_ORIGINS
+        sync: false
+      - key: SYMPAKIN_CLOUD_MAX_SESSIONS
+        value: "100"
+      - key: SYMPAKIN_CLOUD_SESSION_TTL_S
+        value: "900"
+      - key: SYMPAKIN_CLOUD_RATE_LIMIT_PER_MIN
+        value: "60"
+      - key: SYMPAKIN_CLOUD_SIGNING_KEY
+        generateValue: true

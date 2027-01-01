@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { useConnectionStore } from "@/services/connection/connectionManager";
 import {
   AnatomyObserveResponseSchema,
   AnatomyRegionsResponseSchema,
@@ -141,8 +142,13 @@ async function requestJson<T>(
   if (sessionToken) {
     reqHeaders.set("X-Session-Token", sessionToken);
   }
+  const conn = useConnectionStore.getState();
+  for (const [k, v] of Object.entries(conn.getAuthHeaders())) {
+    reqHeaders.set(k, v);
+  }
+  const targetUrl = path.startsWith("http") ? path : `${conn.activeApiBaseUrl}${path}`;
 
-  const res = await fetch(path, { ...init, headers: reqHeaders });
+  const res = await fetch(targetUrl, { ...init, headers: reqHeaders });
   const text = await res.text();
   let parsed: unknown = null;
   if (text) {

@@ -56,7 +56,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         allow_origins=list(settings.allowed_origins),
         allow_credentials=False,
         allow_methods=["GET", "POST", "DELETE"],
-        allow_headers=["Content-Type", "X-Session-Token", "X-Admin-Key", "X-Correlation-ID"],
+        allow_headers=["Content-Type", "X-Session-Token", "X-Companion-Token", "X-Admin-Key", "X-Correlation-ID"],
     )
 
     @app.middleware("http")
@@ -146,6 +146,41 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         )
 
     app.include_router(v1_router)
+
+    from backend.app.system.capabilities import OperatingMode, build_capability_registry
+    from backend.app.config.paths import get_sympakin_root as _get_root
+    from companion.pairing import PairingManager, build_companion_router
+
+    def _local_capabilities():
+        svc = getattr(app.state, "assessment_service", None)
+        vs = None
+        if svc is not None and hasattr(svc, "get_voice_status"):
+            try:
+                vs = svc.get_voice_status()
+            except Exception:
+                vs = None
+        assoc_avail = False
+        if svc is not None and hasattr(svc, "kg_retriever"):
+            try:
+                assoc_avail = bool(getattr(svc.kg_retriever, "available", False))
+            except Exception:
+                assoc_avail = False
+        mode = OperatingMode.LOCAL_FULL if (vs and (vs.get("asr_ready") or vs.get("tts_ready"))) else OperatingMode.LOCAL_CORE
+        return build_capability_registry(
+            mode=mode,
+            root=_get_root(),
+            voice_status=vs,
+            nlp_worker_ready=bool(settings.nlp_worker_url),
+            association_available=assoc_avail,
+            offline_capable=True,
+        )
+
+    app.state.pairing_manager = PairingManager(engine_version=VERSION)
+    app.include_router(build_companion_router(app.state.pairing_manager, _local_capabilities))
+
+    @app.get("/api/v1/system/capabilities", tags=["system"])
+    def system_capabilities():
+        return _local_capabilities()
 
     import os
     from pathlib import Path

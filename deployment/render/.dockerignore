@@ -1,0 +1,17 @@
+.git
+.venv*
+node_modules
+medical_data_repository
+artifacts
+releases
+documentation
+experiments
+benchmarks
+frontend
+nlp
+voice
+ml
+*.db
+*.sqlite*
+*.env
+.env*

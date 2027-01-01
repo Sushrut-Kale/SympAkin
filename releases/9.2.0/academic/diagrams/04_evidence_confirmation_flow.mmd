@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant U as User
+    participant UI as Frontend
+    participant API as FastAPI Backend
+    participant DB as SQLite WAL
+    U->>UI: Enter symptom text / 3D region / ASR text
+    UI->>API: POST /conversation/{id}/message
+    API->>DB: Store HMAC-signed Pending Proposal (Unconfirmed)
+    API-->>UI: Return Pending Proposals
+    U->>UI: Click CONFIRM / CORRECT / REJECT
+    UI->>API: POST proposal_actions + expected_revision
+    API->>DB: Verify HMAC & revision, commit Confirmed Evidence
