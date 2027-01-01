@@ -1,0 +1,17 @@
+{
+  "v9.1.0": {
+    "checksums": 943,
+    "bad": 0,
+    "intact": true
+  },
+  "9.1.1rc1": {
+    "checksums": 108,
+    "bad": 0,
+    "intact": true
+  },
+  "9.2.0": {
+    "checksums": 54,
+    "bad": 0,
+    "intact": true
+  }
+}

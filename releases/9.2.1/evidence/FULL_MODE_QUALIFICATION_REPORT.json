@@ -1,0 +1,23 @@
+{
+  "voice_suite": {
+    "tests": 14,
+    "passed": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 95.72,
+    "missing": false
+  },
+  "neural_nlp_suite": {
+    "tests": 7,
+    "passed": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 68.92,
+    "missing": false
+  },
+  "marathi_bol_q8_explicit_routing_fixed": true,
+  "hindi_marathi_asr_restricted": true,
+  "full_mode_3600s_combined_soak": false
+}

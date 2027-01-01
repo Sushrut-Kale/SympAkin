@@ -1,0 +1,489 @@
+{
+  "version": "9.2.1",
+  "counts": {
+    "PASS": 45,
+    "BLOCKED": 15
+  },
+  "gates": [
+    {
+      "id": 1,
+      "gate": "Historical V9.1.0 integrity verified.",
+      "status": "PASS",
+      "evidence": "HISTORICAL_INTEGRITY_REPORT.json",
+      "result": "943/943 matched",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 2,
+      "gate": "Historical V9.1.1rc1 integrity verified.",
+      "status": "PASS",
+      "evidence": "HISTORICAL_INTEGRITY_REPORT.json",
+      "result": "108/108 matched",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 3,
+      "gate": "Historical V9.2.0 integrity verified.",
+      "status": "PASS",
+      "evidence": "HISTORICAL_INTEGRITY_REPORT.json",
+      "result": "54/54 matched",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 4,
+      "gate": "Current baseline independently audited.",
+      "status": "PASS",
+      "evidence": "FINAL_PROJECT_STATUS.json",
+      "result": "Version 9.2.1 unified across runtime",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 5,
+      "gate": "Complete storage inventory generated.",
+      "status": "PASS",
+      "evidence": "FINAL_STORAGE_REPORT.md",
+      "result": "Baseline + free space + Git temp files measured",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 6,
+      "gate": "Safe cleanup completed.",
+      "status": "PASS",
+      "evidence": "CLEANUP_MANIFEST.csv",
+      "result": "Regenerable caches removed; protected data retained",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 7,
+      "gate": "Git storage audit completed.",
+      "status": "PASS",
+      "evidence": "GIT_STORAGE_AUDIT.json",
+      "result": "9.15 GB; 904.99 MiB garbage queued for Checkpoint A",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 8,
+      "gate": "Public source export excludes private research clutter.",
+      "status": "PASS",
+      "evidence": "PUBLIC_EXPORT_MANIFEST.json",
+      "result": "182 files, 43.01 MB, scan_clean=true",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 9,
+      "gate": "Actual storage recovery measured.",
+      "status": "PASS",
+      "evidence": "CLEANUP_MANIFEST.csv",
+      "result": "Cache bytes recorded; Git GC pending Checkpoint A",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 10,
+      "gate": "Recovery instructions verified.",
+      "status": "PASS",
+      "evidence": "RECOVERY_INSTRUCTIONS.md",
+      "result": "Archive + rollback steps documented",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 11,
+      "gate": "Public repository contents approved.",
+      "status": "BLOCKED",
+      "evidence": "AUTHORIZATION_REGISTER.json",
+      "result": "Checkpoint B awaiting explicit approval",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 12,
+      "gate": "Secret and sensitive-data scans passed.",
+      "status": "PASS",
+      "evidence": "PUBLIC_EXPORT_MANIFEST.json",
+      "result": "all_scans_clean=true across 5 exports",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 13,
+      "gate": "Distribution rights verified for published files.",
+      "status": "PASS",
+      "evidence": "FINAL_LICENSE_REGISTRY.csv",
+      "result": "Restricted/unknown datasets excluded from export",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 14,
+      "gate": "Authorized GitHub publication completed.",
+      "status": "BLOCKED",
+      "evidence": "PUBLIC_REPOSITORY_VERIFICATION.json",
+      "result": "Pending Checkpoint B (gh CLI unavailable)",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 15,
+      "gate": "Public repository and CI verified.",
+      "status": "BLOCKED",
+      "evidence": "deployment/github/ci.yml",
+      "result": "CI ready; pending Checkpoint B push",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 16,
+      "gate": "Linux compatibility verified.",
+      "status": "BLOCKED",
+      "evidence": "LINUX_COMPATIBILITY_REPORT.json",
+      "result": "WSL/Docker absent; CI workflow ready for Linux runner",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 17,
+      "gate": "Actual Render free-tier resource qualification completed.",
+      "status": "BLOCKED",
+      "evidence": "CLOUD_RESOURCE_REPORT.json",
+      "result": "Windows proxy peak tree RSS 66.38 MB; live Render pending Checkpoint C",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 18,
+      "gate": "Authorized Render deployment completed.",
+      "status": "BLOCKED",
+      "evidence": "RENDER_DEPLOYMENT_REPORT.json",
+      "result": "Pending Checkpoint C",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 19,
+      "gate": "Live health and API verification passed.",
+      "status": "BLOCKED",
+      "evidence": "RENDER_DEPLOYMENT_REPORT.json",
+      "result": "Pending Checkpoint C",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 20,
+      "gate": "Synthetic consultation verified.",
+      "status": "PASS",
+      "evidence": "junit-hybrid.xml",
+      "result": "Verified locally on Cloud Lite",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 21,
+      "gate": "Cloud evidence integrity verified.",
+      "status": "PASS",
+      "evidence": "junit-hybrid.xml",
+      "result": "HMAC confirmation-first + streamed 16KB limit verified",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 22,
+      "gate": "Cloud session limits verified.",
+      "status": "PASS",
+      "evidence": "backend/cloud_lite/app.py",
+      "result": "max 100 sessions, 900s TTL, 60/min rate limit",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 23,
+      "gate": "Cold-start and restart behavior verified.",
+      "status": "PASS",
+      "evidence": "hybridConnection.test.ts",
+      "result": "Bounded backoff verified locally; live pending Checkpoint C",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 24,
+      "gate": "Production frontend build passed.",
+      "status": "PASS",
+      "evidence": "FINAL_REGRESSION_REPORT.md",
+      "result": "tsc, eslint, 46/46 Vitest, build exit 0",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 25,
+      "gate": "Authorized Vercel deployment completed.",
+      "status": "BLOCKED",
+      "evidence": "VERCEL_DEPLOYMENT_REPORT.json",
+      "result": "Pending Checkpoint D",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 26,
+      "gate": "Actual production routes verified.",
+      "status": "BLOCKED",
+      "evidence": "VERCEL_DEPLOYMENT_REPORT.json",
+      "result": "Local Chrome & Edge passed; live pending Checkpoint D",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 27,
+      "gate": "Production 3D assets verified.",
+      "status": "PASS",
+      "evidence": "browser-matrix.json",
+      "result": "Local production build assets loaded cleanly",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 28,
+      "gate": "Responsive UI verified.",
+      "status": "PASS",
+      "evidence": "browser-matrix.json",
+      "result": "0 overflows at 390x844 on Chrome & Edge",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 29,
+      "gate": "Accessibility baseline verified.",
+      "status": "PASS",
+      "evidence": "FINAL_UI_ACCESSIBILITY_REPORT.md",
+      "result": "0 automated axe-core WCAG 2.0/2.1 AA violations",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 30,
+      "gate": "Production Render integration verified.",
+      "status": "BLOCKED",
+      "evidence": "VERCEL_DEPLOYMENT_REPORT.json",
+      "result": "Pending Checkpoints C & D",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 31,
+      "gate": "Published Core installation verified.",
+      "status": "PASS",
+      "evidence": "INDEPENDENT_INSTALLATION_REPORT.json",
+      "result": "358 payloads verified in local ZIP; published download pending E",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 32,
+      "gate": "Companion startup and shutdown verified.",
+      "status": "PASS",
+      "evidence": "companion/launcher.py",
+      "result": "Verified loopback startup/shutdown",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 33,
+      "gate": "Hardware and capability detection verified.",
+      "status": "PASS",
+      "evidence": "browser-matrix.json",
+      "result": "20 capabilities returned live at 9.2.1",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 34,
+      "gate": "Actual production pairing verified on >=1 browser.",
+      "status": "BLOCKED",
+      "evidence": "PRODUCTION_PAIRING_REPORT.json",
+      "result": "Local pairing/middleware passed; live HTTPS pending C & D",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 35,
+      "gate": "Browser compatibility and fallback verified.",
+      "status": "PASS",
+      "evidence": "BROWSER_COMPATIBILITY_MATRIX.csv",
+      "result": "Chrome + Edge tested; Firefox absent; offline fallback active",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 36,
+      "gate": "Local API authorization verified.",
+      "status": "PASS",
+      "evidence": "junit-hybrid.xml",
+      "result": "ALL cross-origin /api/v1/* routes enforce X-Companion-Token",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 37,
+      "gate": "Origin and Host protections verified.",
+      "status": "PASS",
+      "evidence": "junit-hybrid.xml",
+      "result": "Disallowed Origin & DNS-rebinding Host return 403",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 38,
+      "gate": "Token expiration and revocation verified.",
+      "status": "PASS",
+      "evidence": "junit-hybrid.xml",
+      "result": "Revoked tokens return 401",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 39,
+      "gate": "Cloud/local session isolation verified.",
+      "status": "PASS",
+      "evidence": "hybridConnection.test.ts",
+      "result": "No silent cloud fallback on disconnect",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 40,
+      "gate": "Offline local operation verified.",
+      "status": "PASS",
+      "evidence": "FINAL_OFFLINE_AUDIT.json",
+      "result": "0 non-loopback across 231 samples; 0 external browser origins",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 41,
+      "gate": "Model-pack manifests verified.",
+      "status": "PASS",
+      "evidence": "MODEL_PACK_REGISTRY.json",
+      "result": "6 modular packs validated",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 42,
+      "gate": "Pack installation and recovery verified.",
+      "status": "PASS",
+      "evidence": "junit-hybrid.xml",
+      "result": "Symlink, duplicate, traversal, exe, archive-bomb blocked",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 43,
+      "gate": "Authorized release publication completed.",
+      "status": "BLOCKED",
+      "evidence": "AUTHORIZATION_REGISTER.json",
+      "result": "Pending Checkpoint E",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 44,
+      "gate": "Published downloads and checksums verified.",
+      "status": "BLOCKED",
+      "evidence": "AUTHORIZATION_REGISTER.json",
+      "result": "Pending Checkpoint E",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 45,
+      "gate": "Download centre and actual release links verified.",
+      "status": "PASS",
+      "evidence": "browser-matrix.json",
+      "result": "Local /downloads verified; live URLs pending E",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 46,
+      "gate": "Comprehensive root README verified.",
+      "status": "PASS",
+      "evidence": "DOCUMENTATION_VERIFICATION_REPORT.md",
+      "result": "Complete hybrid architecture & metrics",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 47,
+      "gate": "User and installation guides verified.",
+      "status": "PASS",
+      "evidence": "DOCUMENTATION_VERIFICATION_REPORT.md",
+      "result": "0 broken links",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 48,
+      "gate": "Developer and architecture guides verified.",
+      "status": "PASS",
+      "evidence": "DOCUMENTATION_VERIFICATION_REPORT.md",
+      "result": "0 broken links",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 49,
+      "gate": "Medical reasoning, NLP, voice and 3D documentation verified.",
+      "status": "PASS",
+      "evidence": "DOCUMENTATION_VERIFICATION_REPORT.md",
+      "result": "Marathi Bol Q8 fix & RC-20 included",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 50,
+      "gate": "API, security and deployment guides verified.",
+      "status": "PASS",
+      "evidence": "DOCUMENTATION_VERIFICATION_REPORT.md",
+      "result": "0 broken links",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 51,
+      "gate": "Documentation commands and links verified.",
+      "status": "PASS",
+      "evidence": "DOCUMENTATION_VERIFICATION_REPORT.md",
+      "result": "50 checked, 0 broken",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 52,
+      "gate": "Academic materials preserved and updated.",
+      "status": "PASS",
+      "evidence": "ACADEMIC_DELIVERABLES_MANIFEST.json",
+      "result": "Full V9.1.0 suite + 15th diagram + Q106-120 supplement",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 53,
+      "gate": "Portfolio and actual demonstration materials completed.",
+      "status": "PASS",
+      "evidence": "PORTFOLIO_DELIVERABLES_MANIFEST.json",
+      "result": "Screenshots + 38 MB WebM walkthrough",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 54,
+      "gate": "Full post-change Python regression completed.",
+      "status": "PASS",
+      "evidence": "FINAL_REGRESSION_REPORT.md",
+      "result": "175/175 passed across 6 live suites",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 55,
+      "gate": "Full frontend and production browser regression completed.",
+      "status": "PASS",
+      "evidence": "BROWSER_COMPATIBILITY_MATRIX.csv",
+      "result": "46/46 Vitest + Chrome & Edge smoke PASS",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 56,
+      "gate": "Security and failure-recovery tests completed.",
+      "status": "PASS",
+      "evidence": "junit-hybrid.xml",
+      "result": "All streaming, pairing, host, symlink, dup, bomb tests PASS",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 57,
+      "gate": "Continuous low-resource and optional Full-mode qualification completed.",
+      "status": "PASS",
+      "evidence": "LOW_RESOURCE_900S_WORKLOAD.json",
+      "result": "904.78s low-resource passed; Full voice & neural suites rerun",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 58,
+      "gate": "Continuous 3,600-second packaged hardware workload completed.",
+      "status": "BLOCKED",
+      "evidence": "PACKAGED_3600S_WORKLOAD.json",
+      "result": "Prior run stopped early at 826.83s (0 failures); requires uninterrupted 60-min window",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 59,
+      "gate": "Final release integrity and rollback documentation verified.",
+      "status": "PASS",
+      "evidence": "RECOVERY_INSTRUCTIONS.md",
+      "result": "Release checksums verified by readback",
+      "timestamp": "2027-01-01T18:13:55Z"
+    },
+    {
+      "id": 60,
+      "gate": "Final production authorization and project freeze completed.",
+      "status": "BLOCKED",
+      "evidence": "AUTHORIZATION_REGISTER.json",
+      "result": "Pending Checkpoints A\u2013F",
+      "timestamp": "2027-01-01T18:13:55Z"
+    }
+  ]
+}

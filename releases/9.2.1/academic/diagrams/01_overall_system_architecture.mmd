@@ -1,0 +1,8 @@
+flowchart TB
+    User["User / Researcher (Browser on 127.0.0.1)"] --> SPA["React 19 + Three.js SPA (frontend/dist)"]
+    SPA -->|REST + X-Session-Token| API["FastAPI Backend (backend/app)"]
+    API --> SQLite[("SQLite WAL Session Store")]
+    API --> Reason["Frozen V3.1 Bayesian + EIG Engine (ml/)"]
+    API --> KG["Multi-Engine Knowledge Graph (226,782 nodes)"]
+    API --> NLP["Offline NLP Worker (.venv_nlp: BiomedBERT + BGE + IndicTrans2)"]
+    API --> Voice["Offline Voice Worker (.venv_voice: Whisper Turbo + Kokoro + Bol Q8)"]

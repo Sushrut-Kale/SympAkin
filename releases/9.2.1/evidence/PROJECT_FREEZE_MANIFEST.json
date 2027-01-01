@@ -1,0 +1,10 @@
+{
+  "version": "9.2.1",
+  "frozen": false,
+  "classification": "SYMPAKIN V9.2.1 \u2014 DEPLOYMENT READY, PUBLICATION AUTHORIZATION PENDING",
+  "gate_counts": {
+    "PASS": 45,
+    "BLOCKED": 15
+  },
+  "generated_utc": "2027-01-01T18:13:55Z"
+}

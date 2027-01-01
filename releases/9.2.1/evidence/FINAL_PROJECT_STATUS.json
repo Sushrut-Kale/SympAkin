@@ -1,0 +1,78 @@
+{
+  "version": "9.2.1",
+  "release_id": "SYMPAKIN_V9_2_1_FINAL_HYBRID_RESEARCH",
+  "classification": "SYMPAKIN V9.2.1 \u2014 DEPLOYMENT READY, PUBLICATION AUTHORIZATION PENDING",
+  "option": "Option C",
+  "gate_counts": {
+    "PASS": 45,
+    "BLOCKED": 15
+  },
+  "python_suites": {
+    "hybrid": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 7.05,
+      "missing": false
+    },
+    "backend-ml": {
+      "tests": 84,
+      "passed": 84,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 114.14,
+      "missing": false
+    },
+    "repository": {
+      "tests": 20,
+      "passed": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 22.84,
+      "missing": false
+    },
+    "nlp": {
+      "tests": 45,
+      "passed": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 110.29,
+      "missing": false
+    },
+    "neural": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 68.92,
+      "missing": false
+    },
+    "voice": {
+      "tests": 14,
+      "passed": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 95.72,
+      "missing": false
+    }
+  },
+  "python_total": 175,
+  "python_passed": 175,
+  "core_zip": "SympAkin-9.2.1-Windows-Core.zip",
+  "core_bytes": 24362429,
+  "core_sha256": "96ecd75ab17cb479d850b7e496b9d0ed29f7b126fb90efdb25efbb606f4e53f4",
+  "core_payloads": 358,
+  "dev_zip": "SympAkin-9.2.1-Developer-Source.zip",
+  "dev_bytes": 25607755,
+  "dev_sha256": "bbe2f144bf6413c56272958bd3cbc065fd854822a05c93f4aba712f819d82bf8",
+  "dev_entries": 1899,
+  "published": false,
+  "generated_utc": "2027-01-01T18:13:55Z"
+}

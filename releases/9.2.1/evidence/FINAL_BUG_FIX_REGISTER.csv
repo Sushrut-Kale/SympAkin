@@ -1,0 +1,25 @@
+id,severity,component,observed,repair,verification
+RC-1,High,Legacy assessment start,Text could commit the top match as present.,Delegated legacy initialization to the confirmation-first service.,backend-ml.xml
+RC-2,High,Proposal integrity,A missing authenticity tag bypassed validation.,Required a valid tag on confirmation.,backend-ml.xml
+RC-3,Medium,Proposal key initialization,Simultaneous first starts could save competing secrets.,Published a completed temporary key atomically.,backend/app/services/assessment_service.py
+RC-4,Medium,Session lifecycle,A failed opening turn could leave a partially initialized session.,Rolled back newly created sessions when the opening turn fails.,backend-ml.xml
+RC-5,High,Clinical correction,An initial correction cue raised HTTP 409 before the user could provide context.,Scoped correction routing to an existing editable target.,baseline-cases.json and core-cases.json
+RC-6,High,Negation,The short phrase no cough lost its evidence mapping in the core.,Separated the assertion cue from the term match.,core-cases.json
+RC-7,Medium,Symptom mapping,Nausea and an actual vomiting event shared an ambiguous term mapping.,Separated the terms supported by the frozen vocabulary.,core-cases.json
+RC-8,Medium,Laterality,Negated laterality could overwrite an affirmed side.,Excluded the negated laterality phrase from side selection.,nlp.xml
+RC-9,Medium,Anatomy response,An unrelated pending complaint made an unsupported region appear to need confirmation.,Reported whether this spatial submission created a new proposal.,backend-ml.xml
+RC-10,High,Privacy and deletion,Deletion failure could discard the client token.,Kept the token on failure and cleared consultation state after successful deletion.,journey.json
+RC-11,Medium,Privacy and logging,Request logs or diagnostics could expose session-specific paths.,"Used route templates, UTC timestamps and sanitized diagnostics.",backend/app/main.py
+RC-12,Medium,Lifecycle,Expired sessions could survive process startup.,Purged expired rows on initialization.,backend-ml.xml
+RC-13,Medium,Startup,The launcher could wait on an unhealthy or exited child.,Bounded readiness waiting and child termination.,scripts/launch_sympakin.py
+RC-14,Medium,Asset loading,Static assets consumed API request allowance and WebAssembly could fail under CSP.,Separated static GET traffic from API limiting and permitted local WASM compilation.,journey.json
+RC-15,Medium,Speech availability,Automatic narration called an absent worker and returned 503.,Checked reported TTS readiness before playback.,journey.json
+RC-16,Medium,Summary,"The core attempted graph enrichment without its research tables, returning 503.",Served the frozen model differential without optional graph context in the core.,journey.json
+RC-17,Medium,3D resource ownership,Mutable materials and temporary rendering resources could be shared or retained.,Cloned instance materials and added disposal on teardown.,frontend/src/three
+RC-18,Medium,Anatomy presentation,Unknown structures could select an unrelated chest region and posterior labels could be reversed.,Removed the default chest selection and corrected posterior labeling.,journey.json
+RC-19,Medium,Demographics,Default values could imply age or sex the user had not supplied.,Removed arbitrary reception defaults.,portfolio/screenshots/01-reception.png
+RC-20,High,Benchmark reporting,The root documentation assigned 134529 cases to a 97.30% adaptive result.,Reported 97.35% at 20 questions on 2000 cases from the frozen result.,benchmarks/results/locked_test_results.json
+RC-21,Medium,Data processing disclosure,Earlier privacy language omitted the persistence of free-text session history.,"Documented SQLite text, token lifetime and export behavior.",documentation/current/SECURITY_AND_PRIVACY.md
+RC-22,Medium,Language and voice,A voice suite exercised the smaller Whisper model and could not identify the configured production model.,Ran a synthetic clip through the configured large-v3-turbo and recorded its actual output.,asr-runtime.json
+RC-23,Low,Frontend lint,The full lint command included old harness errors.,Updated lint setup and removed obsolete declarations.,eslint.log
+RC-28,Medium,Accessibility (WCAG 2.0/2.1 AA),"Initial axe-core scan reported color-contrast violations, unlabeled range sliders, and unnamed voice select across 6 routes.",Updated foreground/background contrast tokens (commit 47126a7 and SymptomLocalizationPanel.tsx #176188) and added aria-labels on sliders and voice select.,accessibility-and-frames.json (0 violations across 6 routes)

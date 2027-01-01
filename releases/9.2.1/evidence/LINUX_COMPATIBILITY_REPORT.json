@@ -1,0 +1,4 @@
+{
+  "verified_on_linux": false,
+  "reason": "WSL/Docker absent locally; GitHub Actions workflow deployment/github/ci.yml ready to run on ubuntu-latest Python 3.13 upon Checkpoint B"
+}

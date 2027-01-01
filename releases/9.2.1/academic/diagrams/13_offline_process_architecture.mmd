@@ -1,0 +1,5 @@
+flowchart TB
+    Launcher["Start-SympAkin.bat / launch_sympakin.py"] --> PortCheck["Port Conflict Check (exit 2)"]
+    PortCheck --> Env["Set HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1"]
+    Env --> Uvicorn["Uvicorn 127.0.0.1:8000"]
+    Uvicorn --> Workers["Isolated Subprocess Workers (.venv_nlp, .venv_voice)"]

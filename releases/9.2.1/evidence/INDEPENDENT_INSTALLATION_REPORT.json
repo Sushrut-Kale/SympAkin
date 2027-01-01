@@ -1,0 +1,7 @@
+{
+  "core_zip": "SympAkin-9.2.1-Windows-Core.zip",
+  "core_sha256": "96ecd75ab17cb479d850b7e496b9d0ed29f7b126fb90efdb25efbb606f4e53f4",
+  "payloads_verified": 358,
+  "same_machine_relocation_verified_in_9_1_1rc1": true,
+  "separate_physical_device_tested": false
+}

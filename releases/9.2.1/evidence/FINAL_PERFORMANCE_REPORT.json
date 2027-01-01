@@ -1,0 +1,140 @@
+{
+  "cloud_lite_windows_proxy": {
+    "environment": "isolated Windows Python 3.13 venv (full process-tree RSS via psutil; NOT Linux/Render container)",
+    "linux_container_verified": false,
+    "installed_packages": [
+      "annotated-doc",
+      "annotated-types",
+      "anyio",
+      "click",
+      "fastapi",
+      "h11",
+      "idna",
+      "numpy",
+      "opentelemetry-api",
+      "pip",
+      "pydantic",
+      "pydantic_core",
+      "starlette",
+      "typing-inspection",
+      "typing_extensions",
+      "uvicorn"
+    ],
+    "package_count": 16,
+    "process_tree_count": 2,
+    "cold_startup_ms": 564.86,
+    "idle_tree_rss_mb": 63.7,
+    "warm_tree_rss_mb": 65.98,
+    "peak_tree_rss_mb": 66.38,
+    "render_512mb_headroom_mb_windows_proxy": 445.62,
+    "start_nlp_p50_ms": 13.84,
+    "start_nlp_p95_ms": 16.68,
+    "confirm_eig_p50_ms": 13.75,
+    "confirm_eig_p95_ms": 20.94,
+    "heavy_deps_absent": true
+  },
+  "local_core_9_1_1rc1": {
+    "timestamp": "2027-01-01T17:29:55Z",
+    "cold_startup_ms": 2076.31,
+    "api_latency": {
+      "health_ready": {
+        "n": 25,
+        "min_ms": 2.205,
+        "p50_ms": 15.135,
+        "p95_ms": 22.126,
+        "p99_ms": 25.711,
+        "max_ms": 25.711
+      },
+      "anatomy_regions": {
+        "n": 20,
+        "min_ms": 2.389,
+        "p50_ms": 15.317,
+        "p95_ms": 17.065,
+        "p99_ms": 20.728,
+        "max_ms": 20.728
+      },
+      "conversation_start_nlp": {
+        "n": 25,
+        "min_ms": 12.604,
+        "p50_ms": 37.836,
+        "p95_ms": 39.617,
+        "p99_ms": 39.718,
+        "max_ms": 39.718
+      },
+      "conversation_confirm_inference_eig": {
+        "n": 25,
+        "min_ms": 7.487,
+        "p50_ms": 25.528,
+        "p95_ms": 35.417,
+        "p99_ms": 35.771,
+        "max_ms": 35.771
+      },
+      "conversation_summary": {
+        "n": 25,
+        "min_ms": 2.628,
+        "p50_ms": 23.428,
+        "p95_ms": 25.898,
+        "p99_ms": 26.109,
+        "max_ms": 26.109
+      },
+      "conversation_delete": {
+        "n": 25,
+        "min_ms": 6.266,
+        "p50_ms": 19.847,
+        "p95_ms": 26.359,
+        "p99_ms": 29.883,
+        "max_ms": 29.883
+      }
+    },
+    "warm_backend_rss_mb": 349.04,
+    "service_model_load_ms": 3429.62,
+    "ml_microbench": {
+      "bayesian_posterior_and_entropy": {
+        "n": 50,
+        "min_ms": 0.032,
+        "p50_ms": 0.037,
+        "p95_ms": 0.114,
+        "p99_ms": 0.286,
+        "max_ms": 0.286
+      },
+      "eig_select_next": {
+        "n": 50,
+        "min_ms": 0.208,
+        "p50_ms": 0.227,
+        "p95_ms": 0.493,
+        "p99_ms": 0.641,
+        "max_ms": 0.641
+      }
+    },
+    "system": {
+      "cpu_count_logical": 28,
+      "cpu_count_physical": 20,
+      "ram_total_gb": 15.71,
+      "ram_available_gb": 3.46,
+      "gpu_query": "NVIDIA GeForce RTX 5050 Laptop GPU, 610.74, 8151 MiB, 0 MiB, 0 %"
+    },
+    "voice_reference_note": {
+      "en_asr_model": "openai/whisper-large-v3-turbo",
+      "tts_en_engine": "kokoro_v1_0_onnx",
+      "tts_en_duration_s": 2.347,
+      "tts_hi_duration_s": 2.091,
+      "tts_mr_duration_s": 2.155
+    },
+    "browser_frames": {
+      "consultation": {
+        "seconds": 6.516499999999999,
+        "frames": 379,
+        "mean_fps": 58.16005524437966,
+        "p95_frame_ms": 16.799999999999727
+      },
+      "body-map": {
+        "seconds": 6.516464,
+        "frames": 387,
+        "mean_fps": 59.38803621104943,
+        "p95_frame_ms": 16.799999999999272
+      }
+    },
+    "core_zip_mb": 23.21,
+    "doctor_glb_mb": 8.52
+  }
+}

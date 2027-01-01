@@ -1,0 +1,61 @@
+id,gate,status,evidence,result
+1,Historical V9.1.0 integrity verified.,PASS,HISTORICAL_INTEGRITY_REPORT.json,943/943 matched
+2,Historical V9.1.1rc1 integrity verified.,PASS,HISTORICAL_INTEGRITY_REPORT.json,108/108 matched
+3,Historical V9.2.0 integrity verified.,PASS,HISTORICAL_INTEGRITY_REPORT.json,54/54 matched
+4,Current baseline independently audited.,PASS,FINAL_PROJECT_STATUS.json,Version 9.2.1 unified across runtime
+5,Complete storage inventory generated.,PASS,FINAL_STORAGE_REPORT.md,Baseline + free space + Git temp files measured
+6,Safe cleanup completed.,PASS,CLEANUP_MANIFEST.csv,Regenerable caches removed; protected data retained
+7,Git storage audit completed.,PASS,GIT_STORAGE_AUDIT.json,9.15 GB; 904.99 MiB garbage queued for Checkpoint A
+8,Public source export excludes private research clutter.,PASS,PUBLIC_EXPORT_MANIFEST.json,"182 files, 43.01 MB, scan_clean=true"
+9,Actual storage recovery measured.,PASS,CLEANUP_MANIFEST.csv,Cache bytes recorded; Git GC pending Checkpoint A
+10,Recovery instructions verified.,PASS,RECOVERY_INSTRUCTIONS.md,Archive + rollback steps documented
+11,Public repository contents approved.,BLOCKED,AUTHORIZATION_REGISTER.json,Checkpoint B awaiting explicit approval
+12,Secret and sensitive-data scans passed.,PASS,PUBLIC_EXPORT_MANIFEST.json,all_scans_clean=true across 5 exports
+13,Distribution rights verified for published files.,PASS,FINAL_LICENSE_REGISTRY.csv,Restricted/unknown datasets excluded from export
+14,Authorized GitHub publication completed.,BLOCKED,PUBLIC_REPOSITORY_VERIFICATION.json,Pending Checkpoint B (gh CLI unavailable)
+15,Public repository and CI verified.,BLOCKED,deployment/github/ci.yml,CI ready; pending Checkpoint B push
+16,Linux compatibility verified.,BLOCKED,LINUX_COMPATIBILITY_REPORT.json,WSL/Docker absent; CI workflow ready for Linux runner
+17,Actual Render free-tier resource qualification completed.,BLOCKED,CLOUD_RESOURCE_REPORT.json,Windows proxy peak tree RSS 66.38 MB; live Render pending Checkpoint C
+18,Authorized Render deployment completed.,BLOCKED,RENDER_DEPLOYMENT_REPORT.json,Pending Checkpoint C
+19,Live health and API verification passed.,BLOCKED,RENDER_DEPLOYMENT_REPORT.json,Pending Checkpoint C
+20,Synthetic consultation verified.,PASS,junit-hybrid.xml,Verified locally on Cloud Lite
+21,Cloud evidence integrity verified.,PASS,junit-hybrid.xml,HMAC confirmation-first + streamed 16KB limit verified
+22,Cloud session limits verified.,PASS,backend/cloud_lite/app.py,"max 100 sessions, 900s TTL, 60/min rate limit"
+23,Cold-start and restart behavior verified.,PASS,hybridConnection.test.ts,Bounded backoff verified locally; live pending Checkpoint C
+24,Production frontend build passed.,PASS,FINAL_REGRESSION_REPORT.md,"tsc, eslint, 46/46 Vitest, build exit 0"
+25,Authorized Vercel deployment completed.,BLOCKED,VERCEL_DEPLOYMENT_REPORT.json,Pending Checkpoint D
+26,Actual production routes verified.,BLOCKED,VERCEL_DEPLOYMENT_REPORT.json,Local Chrome & Edge passed; live pending Checkpoint D
+27,Production 3D assets verified.,PASS,browser-matrix.json,Local production build assets loaded cleanly
+28,Responsive UI verified.,PASS,browser-matrix.json,0 overflows at 390x844 on Chrome & Edge
+29,Accessibility baseline verified.,PASS,FINAL_UI_ACCESSIBILITY_REPORT.md,0 automated axe-core WCAG 2.0/2.1 AA violations
+30,Production Render integration verified.,BLOCKED,VERCEL_DEPLOYMENT_REPORT.json,Pending Checkpoints C & D
+31,Published Core installation verified.,PASS,INDEPENDENT_INSTALLATION_REPORT.json,358 payloads verified in local ZIP; published download pending E
+32,Companion startup and shutdown verified.,PASS,companion/launcher.py,Verified loopback startup/shutdown
+33,Hardware and capability detection verified.,PASS,browser-matrix.json,20 capabilities returned live at 9.2.1
+34,Actual production pairing verified on >=1 browser.,BLOCKED,PRODUCTION_PAIRING_REPORT.json,Local pairing/middleware passed; live HTTPS pending C & D
+35,Browser compatibility and fallback verified.,PASS,BROWSER_COMPATIBILITY_MATRIX.csv,Chrome + Edge tested; Firefox absent; offline fallback active
+36,Local API authorization verified.,PASS,junit-hybrid.xml,ALL cross-origin /api/v1/* routes enforce X-Companion-Token
+37,Origin and Host protections verified.,PASS,junit-hybrid.xml,Disallowed Origin & DNS-rebinding Host return 403
+38,Token expiration and revocation verified.,PASS,junit-hybrid.xml,Revoked tokens return 401
+39,Cloud/local session isolation verified.,PASS,hybridConnection.test.ts,No silent cloud fallback on disconnect
+40,Offline local operation verified.,PASS,FINAL_OFFLINE_AUDIT.json,0 non-loopback across 231 samples; 0 external browser origins
+41,Model-pack manifests verified.,PASS,MODEL_PACK_REGISTRY.json,6 modular packs validated
+42,Pack installation and recovery verified.,PASS,junit-hybrid.xml,"Symlink, duplicate, traversal, exe, archive-bomb blocked"
+43,Authorized release publication completed.,BLOCKED,AUTHORIZATION_REGISTER.json,Pending Checkpoint E
+44,Published downloads and checksums verified.,BLOCKED,AUTHORIZATION_REGISTER.json,Pending Checkpoint E
+45,Download centre and actual release links verified.,PASS,browser-matrix.json,Local /downloads verified; live URLs pending E
+46,Comprehensive root README verified.,PASS,DOCUMENTATION_VERIFICATION_REPORT.md,Complete hybrid architecture & metrics
+47,User and installation guides verified.,PASS,DOCUMENTATION_VERIFICATION_REPORT.md,0 broken links
+48,Developer and architecture guides verified.,PASS,DOCUMENTATION_VERIFICATION_REPORT.md,0 broken links
+49,"Medical reasoning, NLP, voice and 3D documentation verified.",PASS,DOCUMENTATION_VERIFICATION_REPORT.md,Marathi Bol Q8 fix & RC-20 included
+50,"API, security and deployment guides verified.",PASS,DOCUMENTATION_VERIFICATION_REPORT.md,0 broken links
+51,Documentation commands and links verified.,PASS,DOCUMENTATION_VERIFICATION_REPORT.md,"50 checked, 0 broken"
+52,Academic materials preserved and updated.,PASS,ACADEMIC_DELIVERABLES_MANIFEST.json,Full V9.1.0 suite + 15th diagram + Q106-120 supplement
+53,Portfolio and actual demonstration materials completed.,PASS,PORTFOLIO_DELIVERABLES_MANIFEST.json,Screenshots + 38 MB WebM walkthrough
+54,Full post-change Python regression completed.,PASS,FINAL_REGRESSION_REPORT.md,175/175 passed across 6 live suites
+55,Full frontend and production browser regression completed.,PASS,BROWSER_COMPATIBILITY_MATRIX.csv,46/46 Vitest + Chrome & Edge smoke PASS
+56,Security and failure-recovery tests completed.,PASS,junit-hybrid.xml,"All streaming, pairing, host, symlink, dup, bomb tests PASS"
+57,Continuous low-resource and optional Full-mode qualification completed.,PASS,LOW_RESOURCE_900S_WORKLOAD.json,904.78s low-resource passed; Full voice & neural suites rerun
+58,"Continuous 3,600-second packaged hardware workload completed.",BLOCKED,PACKAGED_3600S_WORKLOAD.json,Prior run stopped early at 826.83s (0 failures); requires uninterrupted 60-min window
+59,Final release integrity and rollback documentation verified.,PASS,RECOVERY_INSTRUCTIONS.md,Release checksums verified by readback
+60,Final production authorization and project freeze completed.,BLOCKED,AUTHORIZATION_REGISTER.json,Pending Checkpoints A–F

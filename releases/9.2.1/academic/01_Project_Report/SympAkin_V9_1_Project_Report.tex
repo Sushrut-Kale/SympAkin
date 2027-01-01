@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+
+\definecolor{sky}{RGB}{14,116,144}
+\hypersetup{colorlinks=true,linkcolor=sky,citecolor=sky,urlcolor=sky}
+
+\begin{document}
+
+% --- Cover / Title Page ---
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Large \textbf{[INSTITUTION / UNIVERSITY NAME PLACEHOLDER]}}\\[0.4cm]
+{\large [Department Name Placeholder]}\\[2cm]
+
+{\Huge \textbf{SympAkin V9.1.0}}\\[0.5cm]
+{\Large An Offline, Multilingual, Adaptive Medical Symptom Assessment Research Platform Integrating Bayesian Information Gain, Local Medical NLP, Interactive 3D Anatomy, and a Digital Human Interface}\\[1.5cm]
+
+\textbf{Final Engineering Project Report}\\
+Release Identifier: \texttt{SYMPAKIN\_V9\_1\_0\_FINAL\_RESEARCH}\\[1.5cm]
+
+\begin{tabular}{ll}
+\textbf{Author:} & Sushrut Kale \\
+\textbf{PRN:} & 202501110147 \\
+\textbf{Division:} & B \\
+\textbf{Degree / Program:} & [Degree Title Placeholder] \\
+\textbf{Project Guide:} & [Guide Name Placeholder] \\
+\textbf{Academic Year:} & [Academic Year Placeholder] \\
+\end{tabular}
+
+\vfill
+{\small \textit{Research Disclaimer: SympAkin is a controlled local research application. It is NOT a clinically validated diagnostic system, medical device, or licensed clinician. Clinical gates GATE\_57, GATE\_58, and GATE\_59 remain OPEN.}}
+\end{titlepage}
+
+% --- Certificate & Declaration Templates ---
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+This is to certify that the project work entitled \textbf{``SympAkin: An Offline Adaptive Medical Symptom Assessment Research Platform''} has been carried out by \textbf{Sushrut Kale} (PRN: \texttt{202501110147}, Division: B) under the guidance of \textbf{[Guide Name Placeholder]} at \textbf{[Institution Name Placeholder]} during \textbf{[Academic Year Placeholder]}.\\[2cm]
+\noindent\textbf{Project Guide:} \underline{\hspace{5cm}} \hfill \textbf{Head of Department:} \underline{\hspace{5cm}}\\[0.4cm]
+\noindent\textit{(Unsigned template — to be completed by authorized institutional signatories.)}
+
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+I hereby declare that the engineering work, software implementation, and evaluation results presented in this report for \textbf{SympAkin V9.1.0} are original integration work carried out by me, and all third-party datasets, pretrained models, 3D assets, and open-source libraries are explicitly attributed in the License Registry and Software Bill of Materials. No synthetic or benchmark metric is misrepresented as clinical validation.\\[2cm]
+\noindent\textbf{Signature:} \underline{\hspace{5cm}} \hfill \textbf{Date:} \underline{\hspace{4cm}}\\
+\noindent\textbf{Name:} Sushrut Kale (PRN: 202501110147, Division B)
+
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+I express my gratitude to \textbf{[Guide Name Placeholder]} and the faculty of \textbf{[Department Name Placeholder]} for their guidance. I also acknowledge the open-source communities and researchers behind DDXPlus, BiomedBERT, BGE, Whisper, Kokoro, IndicTrans2, Aksharantar, BodyParts3D (DBCLS), MakeHuman, FastAPI, React, and Three.js.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+SympAkin is an offline, multilingual, Akinator-inspired adaptive medical symptom assessment research platform designed for privacy-preserving human-computer interaction. Operating strictly on local loopback (\texttt{127.0.0.1}) with zero external AI, speech, or translation APIs, SympAkin combines a frozen, temperature-scaled Bernoulli Naive Bayes engine ($T=1.0073$) over 49 DDXPlus pathologies with Shannon Expected Information Gain (EIG) adaptive questioning. On 134,529 locked synthetic test cases, the V3.1 model achieves 99.602\% full-information Top-1 and 97.30\% adaptive Top-1 accuracy. All symptom extractions from local biomedical NLP (BiomedBERT NER, BGE retrieval, assertion rules), offline Whisper Large V3 Turbo English ASR (5.04\% WER), IndicTrans2/Aksharantar multilingual processing (English, Hindi, Marathi), and a 66-region interactive 3D anatomy viewer are staged as HMAC-signed \emph{Pending Proposals} requiring explicit user confirmation. Post-cleanup verification passes 167/167 Python tests, 41/41 frontend unit tests, and two-path portable relocation audits with zero external network egress. Three external clinical gates (\texttt{GATE\_57}--\texttt{GATE\_59}) remain open.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Abbreviations}
+\addcontentsline{toc}{chapter}{Abbreviations}
+\begin{tabular}{ll}
+\textbf{ASR} & Automatic Speech Recognition \\
+\textbf{ECE} & Expected Calibration Error \\
+\textbf{EIG} & Expected Information Gain \\
+\textbf{HMAC} & Hash-based Message Authentication Code \\
+\textbf{KG} & Knowledge Graph \\
+\textbf{NER} & Named Entity Recognition \\
+\textbf{SBOM} & Software Bill of Materials \\
+\textbf{SPA} & Single Page Application \\
+\textbf{TTS} & Text-to-Speech \\
+\textbf{WAL} & Write-Ahead Logging (SQLite) \\
+\textbf{WDAC} & Windows Defender Application Control \\
+\end{tabular}
+
+\chapter{Introduction}
+\section{Background and Motivation}
+Medical symptom assessment tools help users structure complaints before clinical encounters. However, cloud-hosted conversational tools transmit sensitive health narratives off-device, require persistent connectivity, and often commit unverified LLM extractions directly into diagnostic state. SympAkin explores an alternative offline-first engineering architecture.
+
+\section{Problem Statement and Objectives}
+Design and qualify a portable, 100\% offline, multilingual symptom assessment research platform that: (1) executes adaptive EIG questioning over calibrated Bayesian posteriors, (2) enforces confirmation-first evidence governance, (3) supports English, Hindi, and Marathi typed interaction alongside qualified English ASR and offline TTS, (4) integrates a 3D digital doctor and 66-region 3D anatomy viewer with 2D fallback, and (5) maintains strict license, SBOM, and clinical-limitation transparency.
+
+\section{Intended Research Use}
+SympAkin V9.1.0 is classified as a controlled local research application. It is not a medical device, licensed clinician, or substitute for professional medical care.
+
+\chapter{Literature Review}
+\begin{table}[h]
+\centering
+\caption{Summary of Key Literature and Foundational Resources}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Ref} & \textbf{Authors (Year)} & \textbf{Contribution} & \textbf{Role in SympAkin} \\
+\midrule
+REF\_01 & Fansi Tchango et al. (2022) & DDXPlus Dataset & V3.1 Bayesian/EIG benchmark \\
+REF\_02 & Shannon (1948) & Information Theory & Entropy & EIG formulation \\
+REF\_03 & Guo et al. (2017) & Temperature Scaling & Calibration ($T=1.0073$) \\
+REF\_04 & Gu et al. (2021) & BiomedBERT & Biomedical NER backbone \\
+REF\_05 & Xiao et al. (2023) & BGE Embeddings & Dense concept retrieval \\
+REF\_06 & Radford et al. (2023) & Whisper & Offline English ASR \\
+REF\_07 & Gala et al. (2023) & IndicTrans2 & Offline EN$\leftrightarrow$HI/MR MT \\
+REF\_08 & Madhani et al. (2022) & Aksharantar & Romanized HI/MR transliteration \\
+REF\_09 & Mitsuhashi et al. (2009) & BodyParts3D & 3D anatomical meshes \\
+REF\_10 & Chapman et al. (2001) & NegEx & Assertion/negation rules \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Research Gap and Contributions}
+Most existing tools either depend on cloud APIs, lack explicit confirmation gates for NLP extractions, or omit multilingual and accessible 3D/2D interfaces. SympAkin's primary contribution is the verified end-to-end engineering integration of offline Bayesian EIG reasoning, cryptographic proposal confirmation, isolated worker execution, and complete SBOM/license governance. Third-party pretrained weights are explicitly distinguished from original application code.
+
+\chapter{Requirements and Feasibility}
+\section{Functional and Non-Functional Requirements}
+Loopback-only serving (\texttt{127.0.0.1}), rate limit of 120 req/min, zero external network egress, portable path resolution (\texttt{SYMPAKIN\_ROOT}, \texttt{SYMPAKIN\_DATA\_DIR}), and graceful fallback on low-resource hardware (\texttt{2D\_FALLBACK}).
+\section{Hardware and Software Environment}
+Verified on Windows 11, 16 GB RAM, 28 logical CPU cores, NVIDIA GeForce RTX 5050 Laptop GPU (8 GB VRAM), Python 3.13/3.11 isolated environments (\texttt{.venv}, \texttt{.venv\_nlp}, \texttt{.venv\_voice}), and Node.js v24.18.1 under WDAC policies.
+
+\chapter{Dataset Engineering}
+147 historical dataset registry entries were audited: 111 excluded from distribution, 35 research-distributable with attribution, and 1 DDXPlus-derived frozen-model-only entry. Strict hash isolation (\texttt{V2\_FROZEN\_2026\_12\_24}) separates 923,032 train-fit rows, 102,570 calibration rows, and 134,529 locked test rows to prevent data leakage. A 226,782-node, 1,121,757-edge Knowledge Graph is maintained separately from Bayesian inference.
+
+\chapter{Proposed Methodology}
+\section{Bayesian Inference and EIG}
+Log-space Bernoulli Naive Bayes with Laplace smoothing ($\alpha=1.0$) and temperature scaling ($T=1.0073$) computes calibrated posteriors across 49 pathologies. At each step, the system selects $q^* = \arg\max_q \text{EIG}(q \mid E)$, where $\text{EIG}(q \mid E) = H(D \mid E) - \mathbb{E}_v[H(D \mid E, q=v)]$.
+\section{Confirmation-First Architecture}
+NLP, ASR, and 3D anatomy outputs only create HMAC-signed \texttt{Pending Proposals}. Users must explicitly \texttt{CONFIRM}, \texttt{CORRECT}, or \texttt{REJECT} before Bayesian state updates.
+
+\chapter{System Design}
+The FastAPI backend serves the compiled React 19 + Three.js SPA (\texttt{frontend/dist}), manages SQLite WAL sessions, and communicates with isolated NLP and Voice workers. Portable paths resolve relative to \texttt{SYMPAKIN\_ROOT}, while mutable sessions and HMAC keys reside in \texttt{SYMPAKIN\_DATA\_DIR}.
+
+\chapter{Implementation}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{../../portfolio/screenshots/01_reception.png}
+\caption{SympAkin V9.1.0 Reception Interface with Clinical Disclaimer}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{../../portfolio/screenshots/04_evidence_confirmation.png}
+\caption{Confirmation-First Pending Proposals and Consultation Workspace}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{../../portfolio/screenshots/06_anatomy_surface.png}
+\caption{Interactive 3D Patient Anatomy Body Map (66 Regions, Patient L/R)}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{../../portfolio/screenshots/13_system_status.png}
+\caption{System Status Showing v9.1.0, Frozen Model Identity, and Offline Loopback Mode}
+\end{figure}
+
+\chapter{Testing and Evaluation}
+\begin{table}[h]
+\centering
+\caption{V9.1.0 Post-Cleanup Regression & Verification Summary}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Suite / Check} & \textbf{Scope} & \textbf{Result} \\
+\midrule
+Python Backend & ML & 81 tests (\texttt{.venv}) & 81/81 PASS \\
+Python Med Repo & 20 tests (\texttt{.venv}) & 20/20 PASS \\
+Python NLP Standard & 45 tests (\texttt{.venv\_nlp}) & 45/45 PASS \\
+Python NLP CUDA & 7 tests (\texttt{.venv\_nlp}) & 7/7 PASS \\
+Python Voice & 14 tests (\texttt{.venv\_voice}) & 14/14 PASS \\
+Frontend Vitest & 9 files, 41 unit tests & 41/41 PASS \\
+TypeScript & ESLint & \texttt{tsc --noEmit} & \texttt{eslint src} & 0 errors \\
+Relocation (2 paths) & Unicode+spaces S: & clean C: & 689/689 SHA-256 PASS \\
+OS Offline Audit & \texttt{netstat} on live PIDs & 0 external connections \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Results and Discussion}
+Frozen V3.1 Bayesian/EIG weights (SHA-256 \texttt{bed9633e...}) retained full parity (99.602\% full-info Top-1, 97.30\% adaptive Top-1, ECE 0.00038). BiomedBERT NER achieved 0.5981 micro-F1 on 745 documents, reinforcing why confirmation-first staging is mandatory. Storage cleanup archived 139 unique files to \texttt{S:/SympAkin-Archive/} and deleted 1,054 verified duplicates/caches, recovering 3.128 GB on drive \texttt{S:}. Key limitations include open clinical gates \texttt{GATE\_57}--\texttt{GATE\_59}, disabled Hindi/Marathi ASR, and blocked Windows \texttt{.exe} installer generation under WDAC.
+
+\chapter{Conclusion and Future Work}
+SympAkin V9.1.0 is frozen as a controlled portable research release. Future clinical translation requires licensed clinician review of NLP extractions (\texttt{GATE\_57}) and emergency red-flag rules (\texttt{GATE\_58}), prospective clinical evaluation (\texttt{GATE\_59}), native-speaker Indic clinical QA, and formal regulatory assessment.
+
+\appendix
+\chapter{Verified References}
+\begin{enumerate}
+\item Fansi Tchango A. et al., ``DDXPlus: A New Dataset For Automatic Medical Diagnosis,'' \textit{NeurIPS}, 2022.
+\item Shannon C. E., ``A Mathematical Theory of Communication,'' \textit{Bell Syst. Tech. J.}, 1948.
+\item Guo C. et al., ``On Calibration of Modern Neural Networks,'' \textit{ICML}, 2017.
+\item Gu Y. et al., ``Domain-Specific Language Model Pretraining for Biomedical NLP,'' \textit{ACM TIST}, 2021.
+\item Xiao S. et al., ``C-Pack: BGE Embeddings,'' \textit{arXiv:2309.07597}, 2023.
+\item Radford A. et al., ``Whisper,'' \textit{ICML}, 2023.
+\item Gala J. et al., ``IndicTrans2,'' \textit{TMLR}, 2023.
+\item Madhani Y. et al., ``Aksharantar,'' \textit{EMNLP Findings}, 2022.
+\item Mitsuhashi N. et al., ``BodyParts3D,'' \textit{Nucleic Acids Res.}, 2009.
+\item Chapman W. W. et al., ``NegEx,'' \textit{J. Biomed. Inform.}, 2001.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "deployed": false,
+  "reason": "Checkpoint D authorization pending (vercel CLI not installed locally)",
+  "config": "frontend/vercel.json",
+  "verified_limits": {
+    "plan": "Hobby (non-commercial only)",
+    "bandwidth_gb_mo": 100,
+    "cdn_requests_mo": 1000000
+  }
+}

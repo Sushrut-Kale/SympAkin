@@ -1,0 +1,498 @@
+{
+  "version": "9.2.1",
+  "release_id": "SYMPAKIN_V9_2_1_FINAL_HYBRID_RESEARCH",
+  "file_count": 98,
+  "total_bytes": 56482670,
+  "files": [
+    {
+      "path": "academic/01_Project_Report/SympAkin_V9_1_Project_Report.pdf",
+      "bytes": 691098,
+      "sha256": "3d2ad4a2c8cbf61933a2c0fe9cba5650a34e982206f87329a19397251bf1467f"
+    },
+    {
+      "path": "academic/01_Project_Report/SympAkin_V9_1_Project_Report.tex",
+      "bytes": 13727,
+      "sha256": "b1451c6eff04560f1ff47da80b37ddd3aad09edcd9c0eb079779ce19c5a97807"
+    },
+    {
+      "path": "academic/02_Research_Paper/SympAkin_V9_1_Research_Paper.pdf",
+      "bytes": 76551,
+      "sha256": "e3b3a71d706191b9933f9ae463c738a70a6850259df213800fd3768ec07045a9"
+    },
+    {
+      "path": "academic/02_Research_Paper/SympAkin_V9_1_Research_Paper.tex",
+      "bytes": 10491,
+      "sha256": "3111eb29c2effb785d11299f197dcf6d4fe628943aedeac6caba4aec9c14bfbe"
+    },
+    {
+      "path": "academic/03_Presentation/PRESENTATION_SCRIPT.md",
+      "bytes": 1159,
+      "sha256": "443e9cf44ab9091a2bbc2f2ac2b9e52f3812f2d62bc4d47cbb8fa2c0b7c5b733"
+    },
+    {
+      "path": "academic/03_Presentation/SympAkin_V9_1_Presentation.pptx",
+      "bytes": 1587019,
+      "sha256": "f27b8ea0d5db77622eac1b20c75ccddbc526f1f654f27ea658bb67f36b16e917"
+    },
+    {
+      "path": "academic/04_Viva_Preparation/VIVA_PREPARATION_GUIDE.md",
+      "bytes": 20437,
+      "sha256": "9dc97aab16ae96ed49f8d980ad1b34f2b6d1ff693a787027c5b90582ba19c4b4"
+    },
+    {
+      "path": "academic/05_Demonstration_Script/DEMONSTRATION_SCRIPT.md",
+      "bytes": 2446,
+      "sha256": "4340e031add705ba6397eddba5ab082fe9e91721ecedfa26766f2d425362a5b4"
+    },
+    {
+      "path": "academic/06_Literature_and_Math/LITERATURE_REVIEW_MATRIX.md",
+      "bytes": 2109,
+      "sha256": "0ceb54a2eb7ec713edb09173e67604faa71b98b79900ca5a93de9a61650f0f91"
+    },
+    {
+      "path": "academic/06_Literature_and_Math/MATHEMATICAL_FOUNDATIONS.md",
+      "bytes": 2054,
+      "sha256": "d6b820b193ec38084dfff76e839d52ae9a8b770ef8a6afff06a11e2b5453064e"
+    },
+    {
+      "path": "academic/06_Literature_and_Math/PROJECT_ABSTRACT_AND_SYNOPSIS.md",
+      "bytes": 2155,
+      "sha256": "ed51093b735e87e7f56f2d4e7ccc8c6a3cc68d6bb986408fada2a5cd64d94f93"
+    },
+    {
+      "path": "academic/06_Literature_and_Math/RESEARCH_GAP_AND_USP.md",
+      "bytes": 1429,
+      "sha256": "be1c0221a170ca3da8f355846ff949665ed56b8bf2ade954ea7c134655ada275"
+    },
+    {
+      "path": "academic/ACADEMIC_DELIVERABLES_MANIFEST.json",
+      "bytes": 4905,
+      "sha256": "cb9555381128c36e88cd80c878e6d339d72bc5644485e80b2f3f760694f7f9db"
+    },
+    {
+      "path": "academic/diagrams/01_overall_system_architecture.mmd",
+      "bytes": 543,
+      "sha256": "4c5f60b15379f20185d70edd34057266334a1f2cbe8a03e6058d0d11e4b72991"
+    },
+    {
+      "path": "academic/diagrams/02_medical_reasoning_pipeline.mmd",
+      "bytes": 425,
+      "sha256": "7776afdfd44b62c08dc5ecfb2261d1901cda613c4c5d682e16795523c9bdbef5"
+    },
+    {
+      "path": "academic/diagrams/03_adaptive_question_selection.mmd",
+      "bytes": 301,
+      "sha256": "0e1b1cb69398e53b9ce5f6c30f48c038a5ae09ddaf014c740890e8bab103d236"
+    },
+    {
+      "path": "academic/diagrams/04_evidence_confirmation_flow.mmd",
+      "bytes": 525,
+      "sha256": "18b0134a8b5c02f76168b8591a3c77035e5735437ddefba1487ab863de6d03b6"
+    },
+    {
+      "path": "academic/diagrams/05_nlp_pipeline.mmd",
+      "bytes": 325,
+      "sha256": "4365870a55cce68b5c4fd19b752afcafe9819e95a8ec8d50e254aa769ea38e37"
+    },
+    {
+      "path": "academic/diagrams/06_multilingual_processing.mmd",
+      "bytes": 313,
+      "sha256": "9a4f9199ab4d936b32cd7b4ecb98c80125ba7b679c014f115641f90adbf2b2c7"
+    },
+    {
+      "path": "academic/diagrams/07_speech_in_speech_out.mmd",
+      "bytes": 477,
+      "sha256": "a06ace365931c9bb653ca309afa5298a15b603986fe554b98e1bbeac82ba8526"
+    },
+    {
+      "path": "academic/diagrams/08_digital_doctor_state_machine.mmd",
+      "bytes": 402,
+      "sha256": "9dca10673c915428213b687b64c947c2ca2ac090ec5967b0fb0cedf7e3f355ed"
+    },
+    {
+      "path": "academic/diagrams/09_anatomy_evidence_integration.mmd",
+      "bytes": 280,
+      "sha256": "101cb8dfe7a0cee6c05d5c7fd718a603f53d7d10ed952aa5f7ef2f030f4c4c8f"
+    },
+    {
+      "path": "academic/diagrams/10_session_lifecycle.mmd",
+      "bytes": 318,
+      "sha256": "ec4dc98821b7c72ba3b4f520c26a545f2a680b5789afd11eb59f11ec361c3245"
+    },
+    {
+      "path": "academic/diagrams/11_database_relationships.mmd",
+      "bytes": 389,
+      "sha256": "81eb77d74568535025e6c55438062d2459c207740fdb1f77dcbdef2a276abaa8"
+    },
+    {
+      "path": "academic/diagrams/12_security_boundaries.mmd",
+      "bytes": 381,
+      "sha256": "c431fcc4805199de4b47b5b078da929ccef1831579061aee4f5295012c0c6d27"
+    },
+    {
+      "path": "academic/diagrams/13_offline_process_architecture.mmd",
+      "bytes": 316,
+      "sha256": "dd8ba95f3b2089864557e21b7cbf4cba29195f9c711396eec82b9c398102fe93"
+    },
+    {
+      "path": "academic/diagrams/14_portable_deployment_architecture.mmd",
+      "bytes": 291,
+      "sha256": "051bf4622bab502bb1fefc68311a15f64ec497eac67b283c34838da4e39968d3"
+    },
+    {
+      "path": "academic/diagrams/15_hybrid_cloud_edge_deployment.mmd",
+      "bytes": 865,
+      "sha256": "2363eed1a24ce824daf37e012c73a6181ab47d253791b0422a27b757ba232b13"
+    },
+    {
+      "path": "academic/HYBRID_ARCHITECTURE_ADDENDUM.md",
+      "bytes": 1863,
+      "sha256": "1631be2d1826d4cf961220ca21c316030f216ec89001d4f07e95aa94ffdd8ad1"
+    },
+    {
+      "path": "academic/VIVA_HYBRID_SUPPLEMENT_Q106_120.md",
+      "bytes": 4022,
+      "sha256": "ccfa1de4315565cd0e10d9e25ba155e8db796bc0e1e0fbefd3dda3f11a1fd92d"
+    },
+    {
+      "path": "application/SympAkin-9.2.1-Windows-Core.zip",
+      "bytes": 24362429,
+      "sha256": "96ecd75ab17cb479d850b7e496b9d0ed29f7b126fb90efdb25efbb606f4e53f4"
+    },
+    {
+      "path": "developer/SympAkin-9.2.1-Developer-Source.zip",
+      "bytes": 25607755,
+      "sha256": "bbe2f144bf6413c56272958bd3cbc065fd854822a05c93f4aba712f819d82bf8"
+    },
+    {
+      "path": "evidence/ACADEMIC_DELIVERABLES_MANIFEST.json",
+      "bytes": 155,
+      "sha256": "1c04a7427dd1e94eb69f77faba2735d1b340e3955eeb3b42c38403993163a1a3"
+    },
+    {
+      "path": "evidence/AUTHORIZATION_REGISTER.json",
+      "bytes": 1209,
+      "sha256": "326fa4656c56586a4e43a4b7b169df89370365d0cdbca15f568d89ebcf69bc31"
+    },
+    {
+      "path": "evidence/browser-matrix.json",
+      "bytes": 1248,
+      "sha256": "d165a07e8922e72d670736e77305dff38e9d24c2959b84c321bfd09565f86bf8"
+    },
+    {
+      "path": "evidence/BROWSER_COMPATIBILITY_MATRIX.csv",
+      "bytes": 310,
+      "sha256": "f8562a8a8f7af8c657b9f4ca909941c161269bbd97c65228cacb515aec629b4a"
+    },
+    {
+      "path": "evidence/CLEANUP_MANIFEST.csv",
+      "bytes": 6816,
+      "sha256": "5e602589592e8c38e6ae476b10ad5b290af1dcc655298959cd9f14e587e697e1"
+    },
+    {
+      "path": "evidence/CLINICAL_LIMITATIONS_REGISTER.md",
+      "bytes": 627,
+      "sha256": "f6b1868ef9cd1507b9053b51a02cc81c900d25cb1dfd850721334914d7213a0c"
+    },
+    {
+      "path": "evidence/CLOUD_RESOURCE_REPORT.json",
+      "bytes": 861,
+      "sha256": "7f05bf7d880e9f7d122de6d68c46a39ecafbe0061d9f76f7013d163259453903"
+    },
+    {
+      "path": "evidence/DOCUMENTATION_VERIFICATION_REPORT.md",
+      "bytes": 132,
+      "sha256": "28a4aa739da51275451e147aafa04f7a52b02e0ac720ebcc6b18ae9cfb11688b"
+    },
+    {
+      "path": "evidence/FINAL_ACCEPTANCE_GATES.json",
+      "bytes": 16351,
+      "sha256": "57c23ceca8ca0f3d28b0061e5e05c433c0f5a474bb9e503531e7710b8da2cffa"
+    },
+    {
+      "path": "evidence/FINAL_BUG_FIX_REGISTER.csv",
+      "bytes": 4595,
+      "sha256": "c2b572385ed42a1ee1f292e295beeb6630aa23e66a3db2daf80dd9a7296aca71"
+    },
+    {
+      "path": "evidence/FINAL_CAPABILITY_MATRIX.csv",
+      "bytes": 7236,
+      "sha256": "087e69c4e21d52c7a0eb26f0d3f8673a3977b0627ac8eefa4f88c86215d43bf7"
+    },
+    {
+      "path": "evidence/FINAL_DIRECTORY_TREE.txt",
+      "bytes": 442,
+      "sha256": "4b6114792f5f1637cc90606fb3a084c1ced106b20bfa74288a07d48d35a4f53e"
+    },
+    {
+      "path": "evidence/FINAL_DISCREPANCY_REGISTER.csv",
+      "bytes": 12327,
+      "sha256": "0cbe4d630c94114d9751fd324db1e6513e78899816c0ce90abfd10783a5f6550"
+    },
+    {
+      "path": "evidence/FINAL_EXECUTION_REPORT.md",
+      "bytes": 633,
+      "sha256": "218d85a9de7aa69e325ee35ca39269c7b57a8a13050911649a42b915c26b3394"
+    },
+    {
+      "path": "evidence/FINAL_LICENSE_REGISTRY.csv",
+      "bytes": 67481,
+      "sha256": "90b9a45ee6f024d636413713ce629259a72c92a6d283d6a8539ba6b930efacb5"
+    },
+    {
+      "path": "evidence/FINAL_OFFLINE_AUDIT.json",
+      "bytes": 1925,
+      "sha256": "0173f14d56a5c1d385e2ce6be22ea4fa50b9f2fd47d4b6d187c6edc591568c24"
+    },
+    {
+      "path": "evidence/FINAL_PERFORMANCE_REPORT.json",
+      "bytes": 3679,
+      "sha256": "b10eeab258faf203a7d8b3cb321df8c6343ede6d84b360b43a110d202448392c"
+    },
+    {
+      "path": "evidence/FINAL_PROJECT_STATUS.json",
+      "bytes": 1858,
+      "sha256": "ae8bfe2a11c300e6fe034ad315cc97594863bd84b03df7b02ddba1400d8c953f"
+    },
+    {
+      "path": "evidence/FINAL_REGRESSION_REPORT.md",
+      "bytes": 672,
+      "sha256": "668acfa0614755c9de3741bc55c9317c21806a2117ada223a20cc90db45c1243"
+    },
+    {
+      "path": "evidence/FINAL_SBOM.json",
+      "bytes": 137733,
+      "sha256": "3668cb68e09874a2d0d38d3a4cd1ce70f992a2ae0022a5bac4512536bcc6b9b8"
+    },
+    {
+      "path": "evidence/FINAL_SECURITY_REPORT.md",
+      "bytes": 1304,
+      "sha256": "a31b91cf5444160c197b5f3b392b043fbf0bb01f3d8e3b0e7c7ef581eb7d2da6"
+    },
+    {
+      "path": "evidence/FINAL_STORAGE_REPORT.md",
+      "bytes": 510,
+      "sha256": "8b45e245ef416925682c4f7f9c1b265e9345e18454cde6d0eb281afb2fecf88d"
+    },
+    {
+      "path": "evidence/FINAL_UI_ACCESSIBILITY_REPORT.md",
+      "bytes": 897,
+      "sha256": "42259741c66e337dfedb120885c37f9ce20efa0a886b61ddb685a32a51017c0b"
+    },
+    {
+      "path": "evidence/FULL_MODE_QUALIFICATION_REPORT.json",
+      "bytes": 470,
+      "sha256": "54497f68ca631d1a372dcb6ea5f8e2560854098c5508b4f9dc2a2ae93b1287a5"
+    },
+    {
+      "path": "evidence/GIT_STORAGE_AUDIT.json",
+      "bytes": 215,
+      "sha256": "496ef9293e67899db12a9423d1570163fa804511f16b20a3da39e2cdd9ebc6e0"
+    },
+    {
+      "path": "evidence/HISTORICAL_INTEGRITY_REPORT.json",
+      "bytes": 240,
+      "sha256": "741416b2812f02cdebc740e6c99fb91e7e573f5a97e7276297f3f4b1be0bab2d"
+    },
+    {
+      "path": "evidence/INDEPENDENT_INSTALLATION_REPORT.json",
+      "bytes": 270,
+      "sha256": "912495c41d004797ee6f7264c89d7d927d6c424201babfe99ce1c434349a7581"
+    },
+    {
+      "path": "evidence/junit-backend-ml.xml",
+      "bytes": 11807,
+      "sha256": "6925d624cb5521be92f26294309bcac6158feb8a1d39b609f68bdd7682a1c0f8"
+    },
+    {
+      "path": "evidence/junit-hybrid.xml",
+      "bytes": 984,
+      "sha256": "f5aed75573071dc6e830adee313ec1619c341f0a5f81b3f54e99db9334ce5994"
+    },
+    {
+      "path": "evidence/junit-neural.xml",
+      "bytes": 1109,
+      "sha256": "f42e6703cd69d36be4c54577518d1b75ee8bed1dee3108948d950b54f8d73408"
+    },
+    {
+      "path": "evidence/junit-nlp.xml",
+      "bytes": 6285,
+      "sha256": "2bde0faf55fc30facd089a5be8e89628256b905c38e7bd1b0d83c5ba471380cf"
+    },
+    {
+      "path": "evidence/junit-repository.xml",
+      "bytes": 2933,
+      "sha256": "31b518890e2b9bada32ed2212f8a9ab6ed44573a7d9ea669a3f07ede9e308587"
+    },
+    {
+      "path": "evidence/junit-voice.xml",
+      "bytes": 2063,
+      "sha256": "7841f917e10d8c5fe9faa9acafae82903ee482a4c372195d073c4b41bf56f3c5"
+    },
+    {
+      "path": "evidence/LINUX_COMPATIBILITY_REPORT.json",
+      "bytes": 186,
+      "sha256": "fd4178a99b2e6c5b8fb51cb1f10a0689965a18c3f1acd912441760fa29ab3aa8"
+    },
+    {
+      "path": "evidence/LOW_RESOURCE_900S_WORKLOAD.json",
+      "bytes": 1451,
+      "sha256": "1707de76043d25015d32a26885cf0cbc049b15845fe7aedb1cd533114156bd47"
+    },
+    {
+      "path": "evidence/MODEL_PACK_REGISTRY.json",
+      "bytes": 5591,
+      "sha256": "dbdbb0afb562c1c060f8d42a251cae0ff9b6ec04289e0dc1969c4ba6a185ca21"
+    },
+    {
+      "path": "evidence/PACKAGED_3600S_WORKLOAD.json",
+      "bytes": 725,
+      "sha256": "9349a588b0eea2a33b3f0e7630d9d374e7453c36d620fc37abadecdbefc76f07"
+    },
+    {
+      "path": "evidence/PORTFOLIO_DELIVERABLES_MANIFEST.json",
+      "bytes": 98,
+      "sha256": "b0a6b33a68ecd5483422406a451e205e49c2c74df2431e20591e30e24378e8e4"
+    },
+    {
+      "path": "evidence/PRODUCTION_PAIRING_REPORT.json",
+      "bytes": 219,
+      "sha256": "4f685d2defd22dfb91438d0b1964c9b61e25be25174af571c877588d97c24efa"
+    },
+    {
+      "path": "evidence/PROJECT_FREEZE_MANIFEST.json",
+      "bytes": 251,
+      "sha256": "8ceebef1c5c43cfc528d7b59972ccefceae9f2d722c6a0593f7d13e94e16dfca"
+    },
+    {
+      "path": "evidence/PUBLIC_EXPORT_MANIFEST.json",
+      "bytes": 706,
+      "sha256": "21fea1aa31447920a993140739ca7d1c366a7d360e7f74e1a3b0722bc7b70369"
+    },
+    {
+      "path": "evidence/PUBLIC_REPOSITORY_VERIFICATION.json",
+      "bytes": 205,
+      "sha256": "34cced391ad68876095191c6c789f802099b9ca5bcf81b703827ce2852e5c15b"
+    },
+    {
+      "path": "evidence/RECOVERY_INSTRUCTIONS.md",
+      "bytes": 651,
+      "sha256": "440b323707608bacdce02a88f80bcdb2f0bb97a0ce3925d11291aa5f4803e4c0"
+    },
+    {
+      "path": "evidence/RENDER_DEPLOYMENT_REPORT.json",
+      "bytes": 310,
+      "sha256": "b151ab31498b1a693a5cf8a373f18a90883deaa4eb35a1d60c5ce27c443b36f2"
+    },
+    {
+      "path": "evidence/VERCEL_DEPLOYMENT_REPORT.json",
+      "bytes": 283,
+      "sha256": "578ea600259041e1f1ce8f5a3f4bb748c10ff83242b4970fe6786e7ea58a5063"
+    },
+    {
+      "path": "licenses/LICENSE-SympAkin-MIT.txt",
+      "bytes": 1506,
+      "sha256": "222fa3a7836aa973c0e61f3defebbd49e6f455221336329912b70b0dafcdbe27"
+    },
+    {
+      "path": "portfolio/screenshots/01-home-hybrid.png",
+      "bytes": 108106,
+      "sha256": "e352c9ce807830868dd96af8da1099f2b4d59eedf08dbf970bcfa3c9741291fd"
+    },
+    {
+      "path": "portfolio/screenshots/01-reception.png",
+      "bytes": 97868,
+      "sha256": "7c52c4f69d4509976585f15bbcde0a63371d7287a28dcf957d44f0f89bc18b87"
+    },
+    {
+      "path": "portfolio/screenshots/02-download-centre.png",
+      "bytes": 246098,
+      "sha256": "79e573aefdefc2399da607e9394fe4e71cafcc50ba1483209a2ef76a106660d0"
+    },
+    {
+      "path": "portfolio/screenshots/02-mobile-reception.png",
+      "bytes": 57233,
+      "sha256": "2d37ac9f23e75e8ece58eb052d43de35c3d685560084cda733c7d3aa6ea470d0"
+    },
+    {
+      "path": "portfolio/screenshots/03-confirmation.png",
+      "bytes": 277238,
+      "sha256": "67efd821d5dcc1e4da68843b2c872317f129b6657d4b5bc9c1fc6b21835eb12c"
+    },
+    {
+      "path": "portfolio/screenshots/03-connect-local.png",
+      "bytes": 183716,
+      "sha256": "24d5473d0850e80704a3e36273ccf701440f2b477d4e1fafd02c02c2bb3d643c"
+    },
+    {
+      "path": "portfolio/screenshots/04-doctor.png",
+      "bytes": 268914,
+      "sha256": "32963bb7ebf10fcf0dacadc8fe56e5fb4f52a28725143cf6b855789b0ba90330"
+    },
+    {
+      "path": "portfolio/screenshots/04-mobile-downloads.png",
+      "bytes": 95229,
+      "sha256": "4df70b7a12df232abc1a419e577c6064455bf4f7392a1f4b161c91ef161879a8"
+    },
+    {
+      "path": "portfolio/screenshots/05-question.png",
+      "bytes": 272497,
+      "sha256": "e795391d3dddec9759c47f100b28e841c697b2d506f4e72c179cfc07bf07c0e6"
+    },
+    {
+      "path": "portfolio/screenshots/06-language.png",
+      "bytes": 276883,
+      "sha256": "d110c40ba8e00c58dafc4dec232da42a31a8810b562b83aeecc43df267ba82aa"
+    },
+    {
+      "path": "portfolio/screenshots/07-voice-controls.png",
+      "bytes": 276107,
+      "sha256": "150c3a441ad7e96eecaeed0fc1fb8c642563bc05b8334fadbbda80b34a3b087a"
+    },
+    {
+      "path": "portfolio/screenshots/08-anatomy.png",
+      "bytes": 167412,
+      "sha256": "ca6e9d1dba59b5d18fcecc9003dfbf3ff4b7e77676485d7d4c6750be528fc03d"
+    },
+    {
+      "path": "portfolio/screenshots/09-skeletal.png",
+      "bytes": 192250,
+      "sha256": "c5e977f2d30c90bb2694d0c972b635554d0d71bf81c98904b02cc6a77b0c8979"
+    },
+    {
+      "path": "portfolio/screenshots/10-muscular.png",
+      "bytes": 198238,
+      "sha256": "bf8aa90a4265bd02a9966a71e3f821a2633089cb8e7d7bd789b6c63061934a72"
+    },
+    {
+      "path": "portfolio/screenshots/11-posterior.png",
+      "bytes": 189629,
+      "sha256": "1a3421a321c3f88be76d5db37bd1d0146ca6ca002d7978f902f2cd781e4e05b2"
+    },
+    {
+      "path": "portfolio/screenshots/12-summary.png",
+      "bytes": 98908,
+      "sha256": "c0ebbc46c3d13f4dc9ba48e34319e03434b2f6bd9739a0e22719d31383bde3b8"
+    },
+    {
+      "path": "portfolio/screenshots/13-settings.png",
+      "bytes": 135935,
+      "sha256": "058c051162ebb888b277e6d03d1741e17dc8653f13ea29b72d5ff324ccacde09"
+    },
+    {
+      "path": "portfolio/screenshots/14-status.png",
+      "bytes": 91513,
+      "sha256": "03b6717fef5df9c3231cb599a3b218ba4fe97542055429b0ba3dfbdb245dc129"
+    },
+    {
+      "path": "portfolio/screenshots/15-safety.png",
+      "bytes": 294340,
+      "sha256": "4e0768b4659c47cef5080e10199e78b0d596f3f8b7d5b2c5eca4bf5af97de2a4"
+    },
+    {
+      "path": "portfolio/screenshots/16-synthetic-speech-review.png",
+      "bytes": 249197,
+      "sha256": "73eda3de2959c44b478aed0a653741d2749a28f327e49481d6d3853efdcf43b6"
+    }
+  ]
+}

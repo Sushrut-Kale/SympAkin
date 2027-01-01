@@ -1,0 +1,104 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\definecolor{sky}{RGB}{14,116,144}
+\hypersetup{colorlinks=true,linkcolor=sky,citecolor=sky,urlcolor=sky}
+
+\title{\textbf{SympAkin: An Offline Adaptive Medical Symptom Assessment Framework Integrating Bayesian Information Gain, Multilingual NLP and a Digital Human Interface}}
+\author{Sushrut Kale\\PRN: 202501110147, Division B\\\textit{[Department / Institution Placeholder]}\\ \texttt{Research Release V9.1.0 (SYMPAKIN\_V9\_1\_0\_FINAL\_RESEARCH)}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conversational medical symptom assessment systems frequently rely on cloud-hosted large language models and external speech APIs, creating privacy exposure, network dependency, and unverified clinical commitments. We present \textbf{SympAkin} (v9.1.0), an offline, multilingual, Akinator-inspired adaptive symptom assessment research framework operating entirely on local loopback (\texttt{127.0.0.1}). SympAkin integrates a frozen, temperature-scaled Bernoulli Naive Bayes reasoning engine ($T=1.0073$) over 49 DDXPlus pathologies with Shannon Expected Information Gain (EIG) adaptive questioning, achieving 99.602\% full-information Top-1 and 97.30\% adaptive Top-1 accuracy on 134,529 locked synthetic test cases. To prevent silent propagation of NLP or speech errors, all extractions from BiomedBERT NER, BGE semantic retrieval, Whisper Large V3 Turbo English ASR (5.04\% locked WER), IndicTrans2/Aksharantar multilingual processing (English, Hindi, Marathi), and a 66-region 3D anatomy viewer are staged as HMAC-signed \emph{Pending Proposals} requiring explicit user confirmation. Post-cleanup verification passes 167/167 Python tests, 41/41 frontend unit tests, and two-path portable relocation audits with zero external network egress. Three external clinical gates (\texttt{GATE\_57}--\texttt{GATE\_59}) remain open; SympAkin is strictly positioned as a controlled research prototype rather than a clinically validated medical device.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Adaptive Symptom Assessment, Bayesian Inference, Expected Information Gain, Offline Medical NLP, Confirmation-First Architecture, Multilingual Healthcare AI, Digital Human.
+
+\section{Introduction}
+Structured symptom collection is a foundational step in clinical triage and medical research. While commercial symptom checkers and modern cloud-based conversational agents demonstrate fluent dialogue, they typically transmit sensitive patient narratives to remote servers, depend on continuous internet connectivity, and risk committing hallucinated or negated symptoms directly into diagnostic state. Furthermore, underserved linguistic communities—such as Hindi and Marathi speakers—rarely benefit from offline, privacy-preserving tools that combine structured probabilistic questioning with accessible visual interfaces.
+
+SympAkin addresses these engineering challenges by unifying probabilistic reasoning, local biomedical NLP, multilingual text processing, offline speech synthesis, interactive 3D anatomy, and a rigged digital human doctor inside a single portable loopback application. Importantly, SympAkin is designed with strict scientific and clinical honesty: synthetic benchmark accuracy is not conflated with real-world clinical validity, and open clinician-review blockers are preserved transparently.
+
+\section{Related Work}
+\textbf{Diagnostic Benchmarks and Bayesian Reasoning.} Fansi Tchango et al.~\cite{ddxplus} introduced DDXPlus, a 1.3M-patient synthetic differential diagnosis dataset covering 49 pathologies and structured evidences. Information-theoretic adaptive questioning builds on Shannon entropy~\cite{shannon}, while post-hoc temperature scaling~\cite{guo} improves probability calibration.
+
+\textbf{Biomedical NLP and Negation.} Domain-pretrained transformers such as BiomedBERT~\cite{biomedbert} and dense retrieval embeddings such as BGE~\cite{bge} enable local concept extraction and normalization, complemented by rule-based assertion and negation filtering inspired by NegEx~\cite{negex}.
+
+\textbf{Offline Speech, Multilingual Translation, and 3D Anatomy.} Whisper~\cite{whisper} provides offline English ASR, while IndicTrans2~\cite{indictrans2} and Aksharantar~\cite{aksharantar} support Indic translation and transliteration. Standardized anatomical concepts are modeled using BodyParts3D~\cite{bodyparts3d} under CC-BY-SA-2.1-JP.
+
+\section{Research Gap and Contributions}
+Existing systems rarely combine (1) 100\% offline loopback execution, (2) information-theoretic EIG questioning, (3) cryptographic confirmation-first evidence staging, (4) multilingual EN/HI/MR support, and (5) an accessible 3D/2D digital human interface with full software bill of materials (SBOM) and license isolation. Our contribution is the verified end-to-end systems integration, security architecture, and reproducible evaluation methodology—distinct from the underlying third-party pretrained weights.
+
+\section{Methodology and System Architecture}
+\subsection{Frozen Bayesian + EIG Engine}
+For $K=49$ pathologies $D_k$ and $M=363$ evidence tokens, log-space posteriors are computed with Laplace smoothing ($\alpha=1.0$) and temperature scaling ($T=1.0073$):
+\begin{equation}
+P_T(D_k \mid E) = \frac{\exp(\ell_k / T)}{\sum_{c=1}^{K}\exp(\ell_c / T)}
+\end{equation}
+At each turn, the engine selects the unasked evidence $q^*$ maximizing Expected Information Gain:
+\begin{equation}
+\text{EIG}(q \mid E) = H(D \mid E) - \sum_{v \in \{0,1\}} P(q=v \mid E)\, H(D \mid E, q=v)
+\end{equation}
+Unknown or unconfirmed evidences are omitted rather than treated as absent. A separate 226,782-node, 1,121,757-edge Knowledge Graph provides association rankings strictly isolated from Bayesian posteriors.
+
+\subsection{Confirmation-First Evidence Security}
+All NLP, ASR, and 3D body-map extractions generate HMAC-signed \texttt{Pending Proposals} stored in local SQLite (WAL mode). State transitions require \texttt{X-Session-Token}, \texttt{expected\_revision} (returning HTTP 409 on stale writes), and explicit user \texttt{CONFIRM}, \texttt{CORRECT}, or \texttt{REJECT} actions.
+
+\subsection{Offline Multilingual, Speech, and 3D Stack}
+The FastAPI backend (\texttt{127.0.0.1}) serves a React 19 + Three.js SPA and coordinates isolated Python workers (\texttt{.venv\_nlp}, \texttt{.venv\_voice}). English ASR uses Whisper Large V3 Turbo (editable before submission); Hindi and Marathi ASR are restricted by default (HTTP 403) with typed fallback. TTS uses Kokoro-82M (EN/HI) and quantized Marathi Bol Q8 (6 ONNX intra-op threads). Edition A excludes GPL-3.0 eSpeak-NG/phonemizer binaries.
+
+\section{Experimental Protocol and Results}
+\begin{table}[t]
+\centering
+\caption{Measured Subsystem Evaluation Results (V9.1.0)}
+\label{tab:results}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Subsystem} & \textbf{Metric / Scope} & \textbf{Measured Result} \\
+\midrule
+Bayesian V3.1 & Full-info Top-1 (134,529) & 99.602\% \\
+Bayesian V3.1 & Adaptive EIG Top-1 & 97.30\% \\
+Calibration & 15-bin ECE ($T=1.0073$) & 0.00038 \\
+BiomedBERT NER & Micro-F1 (745 docs) & 0.5981 \\
+BGE Retrieval & Semantic F1 / Recall@50 & 0.8595 / 0.9166 \\
+English ASR & Locked WER (Whisper Turbo) & 5.04\% \\
+Python Suite & Post-cleanup JUnit (5 suites) & 167/167 PASS \\
+Frontend Suite & Vitest / TypeScript / ESLint & 41/41 PASS, 0 err \\
+Offline Audit & OS \texttt{netstat} (2 paths) & 0 external conns \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:results} summarizes the verified metrics. Notably, BiomedBERT NER achieved 0.5981 micro-F1 on 745 evaluation documents, directly motivating our confirmation-first architecture so imperfect extractions never auto-commit. On hardware (RTX 5050 Laptop GPU, 8 GB VRAM, 16 GB RAM), cold startup measured 15,168 ms and packaged API cycles achieved p50 209.94 ms in V9.0/V9.1 testing.
+
+\section{Error Analysis, Limitations, and Ethics}
+\textbf{Clinical Blockers.} Three external gates remain open: \texttt{GATE\_57} (0/750 clinician NLP reviews), \texttt{GATE\_58} (4 red-flag rules awaiting clinician sign-off), and \texttt{GATE\_59} (no prospective clinical evaluation).
+\textbf{Dataset & Language Limits.} DDXPlus reflects synthetic Canadian priors rather than real-world epidemiology; Romanized transliteration and IndicTrans2 outputs lack human clinical translation review; Marathi/Hindi ASR remain disabled by default.
+\textbf{Data & Code Availability.} Original source code is MIT-licensed; third-party assets retain their respective licenses (e.g., BodyParts3D CC-BY-SA-2.1-JP, DDXPlus CC BY 4.0) as documented in \texttt{FINAL\_SBOM.json}.
+
+\section{Conclusion}
+SympAkin V9.1.0 demonstrates that privacy-preserving, offline, multilingual adaptive symptom assessment with confirmation-first evidence governance is engineering-feasible on consumer hardware, while establishing a transparent boundary between verified software engineering and unvalidated clinical deployment.
+
+\begin{thebibliography}{10}
+\bibitem{ddxplus} A. Fansi Tchango et al., ``DDXPlus: A New Dataset For Automatic Medical Diagnosis,'' \textit{NeurIPS Datasets and Benchmarks}, 2022.
+\bibitem{shannon} C. E. Shannon, ``A Mathematical Theory of Communication,'' \textit{Bell Syst. Tech. J.}, 1948.
+\bibitem{guo} C. Guo et al., ``On Calibration of Modern Neural Networks,'' \textit{ICML}, 2017.
+\bibitem{biomedbert} Y. Gu et al., ``Domain-Specific Language Model Pretraining for Biomedical NLP,'' \textit{ACM TIST}, 2021.
+\bibitem{bge} S. Xiao et al., ``C-Pack: Packaged Resources To Advance General Chinese Embedding,'' \textit{arXiv:2309.07597}, 2023.
+\bibitem{whisper} A. Radford et al., ``Robust Speech Recognition via Large-Scale Weak Supervision,'' \textit{ICML}, 2023.
+\bibitem{indictrans2} J. Gala et al., ``IndicTrans2: Towards High-Quality MT for 22 Scheduled Indian Languages,'' \textit{TMLR}, 2023.
+\bibitem{aksharantar} Y. Madhani et al., ``Aksharantar: Open Indic-language Transliteration,'' \textit{EMNLP Findings}, 2022.
+\bibitem{bodyparts3d} N. Mitsuhashi et al., ``BodyParts3D: 3D structure database for anatomical concepts,'' \textit{Nucleic Acids Res.}, 2009.
+\bibitem{negex} W. W. Chapman et al., ``A Simple Algorithm for Identifying Negated Findings and Diseases (NegEx),'' \textit{J. Biomed. Inform.}, 2001.
+\end{thebibliography}
+
+\end{document}

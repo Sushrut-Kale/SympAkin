@@ -1,0 +1,12 @@
+{
+  "deployed": false,
+  "reason": "Checkpoint C authorization pending (render CLI not installed locally)",
+  "blueprint": "deployment/render/render.yaml",
+  "verified_limits": {
+    "ram_mb": 512,
+    "cpu": 0.1,
+    "spin_down_min": 15,
+    "bandwidth_gb_mo": 5,
+    "instance_hours_mo": 750
+  }
+}

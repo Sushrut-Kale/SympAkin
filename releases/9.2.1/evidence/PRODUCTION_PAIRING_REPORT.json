@@ -1,0 +1,6 @@
+{
+  "local_unit_and_middleware_verified": true,
+  "live_https_production_pairing_verified": false,
+  "reason": "Pending live Vercel/Render URLs (Checkpoints C & D)",
+  "protected_all_cross_origin_v1_routes": true
+}

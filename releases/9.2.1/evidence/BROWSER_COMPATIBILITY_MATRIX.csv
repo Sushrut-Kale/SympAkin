@@ -1,0 +1,4 @@
+browser,channel,version,status,routes,overflows,errors
+Google Chrome (Local Channel),chrome,159.0.8154.113,PASS,/;/downloads;/connect;/settings;/privacy,0,0
+Microsoft Edge (Local Channel),msedge,159.0.4402.78,PASS,/;/downloads;/connect;/settings;/privacy,0,0
+Mozilla Firefox,firefox,N/A,NOT_INSTALLED,,0,0

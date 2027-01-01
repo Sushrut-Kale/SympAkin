@@ -1,0 +1,40 @@
+{
+  "Checkpoint_A_destructive_cleanup": {
+    "status": "PENDING_AUTH",
+    "items": [
+      ".git/objects/pack/tmp_pack_QGZGe4 (899.25 MiB)",
+      ".git/objects/0c/tmp_obj_fcHQDO (3.38 MiB)",
+      ".git/objects/e8/tmp_obj_yBa5GC (2.37 MiB)",
+      "backup/local-9.1.1rc1-with-model-pack",
+      "backup/v9.1.0-unpushed-history"
+    ]
+  },
+  "Checkpoint_B_public_github_repo": {
+    "status": "PENDING_AUTH",
+    "export": "releases/9.2.1/exports/public-github-repo",
+    "files": 182,
+    "bytes": 43011352,
+    "scan_clean": true
+  },
+  "Checkpoint_C_render_deploy": {
+    "status": "PENDING_AUTH",
+    "blueprint": "deployment/render/render.yaml",
+    "plan": "Free (512 MB RAM, 0.1 CPU)"
+  },
+  "Checkpoint_D_vercel_deploy": {
+    "status": "PENDING_AUTH",
+    "config": "frontend/vercel.json",
+    "plan": "Hobby (non-commercial)"
+  },
+  "Checkpoint_E_release_publication": {
+    "status": "PENDING_AUTH",
+    "assets": [
+      "SympAkin-9.2.1-Windows-Core.zip",
+      "SympAkin-9.2.1-Developer-Source.zip",
+      "Whisper-large-v3-turbo-local-ASR.zip (1.51 GiB, MIT)"
+    ]
+  },
+  "Checkpoint_F_production_activation_freeze": {
+    "status": "PENDING_AUTH"
+  }
+}

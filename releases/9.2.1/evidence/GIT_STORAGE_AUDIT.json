@@ -1,0 +1,5 @@
+{
+  "git_dir_bytes": 9152697190,
+  "git_dir_gb": 9.15,
+  "count_objects": "count: 27319\nsize: 7.20 GiB\nin-pack: 4193\npacks: 1\nsize-pack: 442.96 MiB\nprune-packable: 0\ngarbage: 3\nsize-garbage: 904.99 MiB"
+}
