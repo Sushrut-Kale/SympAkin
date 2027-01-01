@@ -1,0 +1,142 @@
+{
+  "version": "9.2.0",
+  "packs": [
+    {
+      "pack_id": "sympakin-core",
+      "title": "Windows Core Application + Local Companion",
+      "version": "9.2.0",
+      "required": true,
+      "compatible_app_versions": [
+        "9.2"
+      ],
+      "features": [
+        "core_reasoning",
+        "adaptive_questioning",
+        "basic_nlp",
+        "doctor_animation",
+        "anatomy_surface",
+        "anatomy_skeletal",
+        "anatomy_muscular",
+        "anatomy_organs",
+        "offline_operation"
+      ],
+      "download_bytes": 24500000,
+      "installed_bytes": 95000000,
+      "sha256": "computed_at_release_build",
+      "license": "MIT (source); CC0-1.0 / CC-BY-SA-2.1-JP (3D assets)",
+      "redistribution_status": "eligible_with_attribution",
+      "install_path": ".",
+      "prerequisites": "Python 3.13 + pinned requirements_v3_1.lock.txt (or offline wheels)",
+      "hardware_min": "4 GB RAM, dual-core CPU, WebGL or 2D fallback",
+      "hosting": "GitHub Releases (<2 GiB asset limit)"
+    },
+    {
+      "pack_id": "sympakin-asr-en",
+      "title": "English Offline Speech Recognition (Whisper Large V3 Turbo)",
+      "version": "9.2.0",
+      "required": false,
+      "compatible_app_versions": [
+        "9.2"
+      ],
+      "features": [
+        "english_asr"
+      ],
+      "download_bytes": 1622448956,
+      "installed_bytes": 1630000000,
+      "sha256": "86c1a8469800bcfc1ef1c7b6ccb83dad5d179ff11380c07a87218c354215e05a",
+      "license": "MIT (openai/whisper-large-v3-turbo)",
+      "redistribution_status": "eligible_github_release_asset",
+      "install_path": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo",
+      "prerequisites": "Isolated .venv_voice (PyTorch CUDA optional, CPU fallback supported)",
+      "hardware_min": "8 GB RAM (16 GB + 6+ GB VRAM recommended for CUDA)",
+      "hosting": "GitHub Releases (1.51 GiB fits under 2 GiB per-asset limit; excluded from Git repo)"
+    },
+    {
+      "pack_id": "sympakin-tts-pack",
+      "title": "Offline Doctor Voice Pack (Kokoro EN/HI + Bol Marathi Q8)",
+      "version": "9.2.0",
+      "required": false,
+      "compatible_app_versions": [
+        "9.2"
+      ],
+      "features": [
+        "english_tts",
+        "hindi_tts",
+        "marathi_tts"
+      ],
+      "download_bytes": 460000000,
+      "installed_bytes": 510000000,
+      "sha256": "upstream_acquisition_required_for_gpl_deps",
+      "license": "Apache-2.0 (Kokoro v1.0 / Bol Marathi ONNX); note phonemizer GPLv3+, piper-tts GPL-3.0-or-later",
+      "redistribution_status": "review_required_due_to_optional_gpl_runtime_deps",
+      "install_path": "artifacts/voice_v7_0_a/models/tts",
+      "prerequisites": "Isolated .venv_voice; optional GPLv3 deps installed by user from upstream",
+      "hardware_min": "8 GB RAM, CPU/ONNX Runtime",
+      "hosting": "Upstream acquisition script (recommended until GPL bundle review completes)"
+    },
+    {
+      "pack_id": "sympakin-nlp-advanced",
+      "title": "Advanced Medical NLP Pack (BiomedBERT Hybrid Worker)",
+      "version": "9.2.0",
+      "required": false,
+      "compatible_app_versions": [
+        "9.2"
+      ],
+      "features": [
+        "advanced_nlp"
+      ],
+      "download_bytes": 450000000,
+      "installed_bytes": 520000000,
+      "sha256": "local_research_checkout",
+      "license": "Apache-2.0 / MIT (verify per fine-tuned checkpoint)",
+      "redistribution_status": "review_required_before_public_upload",
+      "install_path": "artifacts/nlp_v4_0_c/selected_models",
+      "prerequisites": "Isolated .venv_nlp",
+      "hardware_min": "8 GB RAM (GPU accelerates inference)",
+      "hosting": "Local research checkout / future approved Hugging Face repo"
+    },
+    {
+      "pack_id": "sympakin-multilingual",
+      "title": "Multilingual Translation Pack (IndicTrans2 Distilled 200M)",
+      "version": "9.2.0",
+      "required": false,
+      "compatible_app_versions": [
+        "9.2"
+      ],
+      "features": [
+        "multilingual_text"
+      ],
+      "download_bytes": 1694730372,
+      "installed_bytes": 1800000000,
+      "sha256": "local_research_checkout",
+      "license": "MIT (AI4Bharat IndicTrans2; verify individual weights)",
+      "redistribution_status": "eligible_via_upstream_hf_script",
+      "install_path": "artifacts/multilingual_v7_1/models/translation",
+      "prerequisites": "Isolated .venv_mt; HI/MR ASR remains restricted regardless",
+      "hardware_min": "8 GB RAM, 4+ GB VRAM recommended",
+      "hosting": "Upstream Hugging Face acquisition (avoids duplicate mirror hosting)"
+    },
+    {
+      "pack_id": "sympakin-research-extensions",
+      "title": "Research Knowledge Graph & Association Extensions",
+      "version": "9.2.0",
+      "required": false,
+      "compatible_app_versions": [
+        "9.2"
+      ],
+      "features": [
+        "association_reasoning",
+        "research_extensions"
+      ],
+      "download_bytes": 0,
+      "installed_bytes": 0,
+      "sha256": "not_publicly_redistributed",
+      "license": "Mixed research licenses (incl. SIDER CC-BY-NC-SA-4.0; HealthSearchQA/MedDialog unknown)",
+      "redistribution_status": "not_eligible_for_public_distribution",
+      "install_path": "medical_data_repository",
+      "prerequisites": "Full local research repository only",
+      "hardware_min": "16 GB RAM, 70+ GB disk for full raw+extracted archive",
+      "hosting": "Not redistributed publicly; acquire directly from original providers"
+    }
+  ]
+}

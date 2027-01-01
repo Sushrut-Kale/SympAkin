@@ -1,0 +1,109 @@
+{
+  "version": "9.2.0",
+  "generated_utc": "2027-01-01T17:56:50Z",
+  "classification": "SYMPAKIN \u2014 HYBRID DEPLOYMENT READY WITH DOCUMENTED LIMITATIONS",
+  "option": "Option C",
+  "gate_counts": {
+    "PASS": 56,
+    "BLOCKED": 4
+  },
+  "published_or_deployed": false,
+  "clinical_validation": false,
+  "cloud_lite_benchmark": {
+    "environment": "isolated Windows Python 3.13 venv (full process-tree RSS via psutil; NOT Linux/Render container)",
+    "linux_container_verified": false,
+    "installed_packages": [
+      "annotated-doc",
+      "annotated-types",
+      "anyio",
+      "click",
+      "fastapi",
+      "h11",
+      "idna",
+      "numpy",
+      "opentelemetry-api",
+      "pip",
+      "pydantic",
+      "pydantic_core",
+      "starlette",
+      "typing-inspection",
+      "typing_extensions",
+      "uvicorn"
+    ],
+    "package_count": 16,
+    "process_tree_count": 2,
+    "cold_startup_ms": 564.86,
+    "idle_tree_rss_mb": 63.7,
+    "warm_tree_rss_mb": 65.98,
+    "peak_tree_rss_mb": 66.38,
+    "render_512mb_headroom_mb_windows_proxy": 445.62,
+    "start_nlp_p50_ms": 13.84,
+    "start_nlp_p95_ms": 16.68,
+    "confirm_eig_p50_ms": 13.75,
+    "confirm_eig_p95_ms": 20.94,
+    "heavy_deps_absent": true
+  },
+  "packages": {
+    "core_zip": "SympAkin-9.2.0-Windows-Core.zip",
+    "core_bytes": 24360046,
+    "core_sha256": "494bded16ffef53e2cb426262dc8acfb395dd7294f7558212d3ea00ea10ca1bd",
+    "core_payloads_verified": 356,
+    "dev_zip": "SympAkin-9.2.0-Developer.zip",
+    "dev_bytes": 25603602,
+    "dev_sha256": "e275ce85279a2de2af11b347401756b4a5e4bcac7a83fd345aa65d79ef76a006",
+    "dev_entries": 1896
+  },
+  "exports": [
+    {
+      "export": "vercel-frontend",
+      "files": 109,
+      "bytes": 42827337,
+      "scan_clean": true
+    },
+    {
+      "export": "render-cloud-lite",
+      "files": 14,
+      "bytes": 46804,
+      "scan_clean": true
+    },
+    {
+      "export": "local-companion",
+      "files": 10,
+      "bytes": 53183,
+      "scan_clean": true
+    },
+    {
+      "export": "public-docs",
+      "files": 49,
+      "bytes": 80576,
+      "scan_clean": true
+    }
+  ],
+  "browser_smoke": {
+    "errors": [],
+    "httpErrors": [],
+    "external": [],
+    "routes": [
+      "/",
+      "/downloads",
+      "/connect"
+    ],
+    "capabilities": {
+      "operating_mode": "LOCAL_CORE",
+      "execution_profile": "LOCAL_GPU_HIGH",
+      "count": 20,
+      "available": 11
+    },
+    "overflows": []
+  },
+  "documentation_verification": {
+    "generated_utc": "2027-01-01T17:56:50Z",
+    "markdown_files_checked": 46,
+    "internal_links_checked": 50,
+    "broken_links": 0,
+    "broken_details": [],
+    "readme_updated": true,
+    "academic_suite_preserved": true
+  },
+  "git_storage_gb": 9.15
+}

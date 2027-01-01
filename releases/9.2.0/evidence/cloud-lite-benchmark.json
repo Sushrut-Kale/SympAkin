@@ -1,5 +1,5 @@
 {
-  "environment": "isolated Windows Python 3.13 venv (NOT Linux/Render container)",
+  "environment": "isolated Windows Python 3.13 venv (full process-tree RSS via psutil; NOT Linux/Render container)",
   "linux_container_verified": false,
   "installed_packages": [
     "annotated-doc",
@@ -20,14 +20,15 @@
     "uvicorn"
   ],
   "package_count": 16,
-  "cold_startup_ms": 1069.22,
-  "idle_rss_mb": 5.69,
-  "peak_rss_mb": 5.69,
-  "warm_rss_mb": 5.69,
-  "render_512mb_headroom_mb_windows_proxy": 506.31,
-  "start_nlp_p50_ms": 13.46,
-  "start_nlp_p95_ms": 15.41,
-  "confirm_eig_p50_ms": 14.6,
-  "confirm_eig_p95_ms": 21.39,
+  "process_tree_count": 2,
+  "cold_startup_ms": 564.86,
+  "idle_tree_rss_mb": 63.7,
+  "warm_tree_rss_mb": 65.98,
+  "peak_tree_rss_mb": 66.38,
+  "render_512mb_headroom_mb_windows_proxy": 445.62,
+  "start_nlp_p50_ms": 13.84,
+  "start_nlp_p95_ms": 16.68,
+  "confirm_eig_p50_ms": 13.75,
+  "confirm_eig_p95_ms": 20.94,
   "heavy_deps_absent": true
 }

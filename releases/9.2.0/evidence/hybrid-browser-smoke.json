@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "httpErrors": [],
+  "external": [],
+  "routes": [
+    "/",
+    "/downloads",
+    "/connect"
+  ],
+  "capabilities": {
+    "operating_mode": "LOCAL_CORE",
+    "execution_profile": "LOCAL_GPU_HIGH",
+    "count": 20,
+    "available": 11
+  },
+  "overflows": []
+}

@@ -1,0 +1,25 @@
+{
+  "version": "9.2.0",
+  "frozen": false,
+  "classification": "SYMPAKIN \u2014 HYBRID DEPLOYMENT READY WITH DOCUMENTED LIMITATIONS",
+  "gate_counts": {
+    "PASS": 56,
+    "BLOCKED": 4
+  },
+  "v9_1_0_preserved": true,
+  "v9_1_1rc1_preserved": true,
+  "pending_engineering_items": [
+    "Linux/Render container build & live memory verification (gates 16, 17 \u2014 WSL/Docker absent locally)",
+    "Uninterrupted 3,600s packaged hardware soak (gate 58 \u2014 prior run stopped early at 826.83s, 0 failures)"
+  ],
+  "external_clinical_and_platform_limitations": [
+    "Independent clinician review of patient-language NLP and emergency red-flag rules",
+    "Prospective clinical evaluation and authentic medical speech evaluation",
+    "Native-speaker medical translation review",
+    "Manual assistive-technology screen-reader evaluation",
+    "Hindi and Marathi ASR restrictions (>20% WER threshold)",
+    "Signed Windows EXE installer unavailable (missing tooling / WDAC)",
+    "Browser-specific HTTPS->loopback local-network prompts/blocks",
+    "Render free-tier spin-down & 512 MB cap; Vercel Hobby non-commercial clause"
+  ]
+}

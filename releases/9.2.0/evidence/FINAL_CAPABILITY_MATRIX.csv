@@ -1,0 +1,61 @@
+id,gate,status,evidence,notes
+1,Original V9.1.0 release preserved.,PASS,SHA256SUMS.txt readback,"943/943 matched, 0 bad."
+2,Latest audit candidate preserved.,PASS,releases/9.1.1rc1/SHA256SUMS.txt,"108/108 matched, 0 bad."
+3,Hybrid architecture implemented.,PASS,backend/cloud_lite + companion + frontend,"Cloud Lite, Local Core/Full, Offline Local."
+4,Common frontend API abstraction implemented.,PASS,frontend/src/services/api/client.ts,Routes via connectionManager base URL + X-Companion-Token.
+5,Capability registry implemented.,PASS,backend/app/system/capabilities.py,20 standardized capabilities across 8 statuses.
+6,Cloud and local session separation verified.,PASS,hybridConnection.test.ts,Separate cloud_ vs sess_ prefixes; zero cross-fallback.
+7,Production frontend build succeeds.,PASS,npm run build,"Built in 847 ms, 0 TS errors, ESLint exit 0."
+8,SPA routing configured.,PASS,frontend/vercel.json,Rewrites configured for Vite SPA routes.
+9,Landing page complete.,PASS,hybrid-browser-smoke.json,Reception updated with Download Local Engine & Mode/Pairing.
+10,Cloud Lite interface functional.,PASS,test_v9_2_hybrid_and_pairing.py,Backend verified; live hosted URL pending authorization.
+11,Download centre functional.,PASS,hybrid-browser-smoke.json (/downloads),"All 6 modular packs, Python 3.13 notice, licenses, SHA-256."
+12,Connection status functional.,PASS,ConnectionStatusPill.tsx + /connect,"16 states, live capability table rendered."
+13,Responsive layout verified.,PASS,hybrid-browser-smoke.json + layout-and-controls.json,0 overflows at 390x844 and 8 historical viewports.
+14,Production asset loading verified.,PASS,hybrid-browser-smoke.json,"0 HTTP errors, 0 JS errors, 0 external origins locally."
+15,Cloud Lite dependency closure established.,PASS,deployment/render/requirements-cloud-lite.txt,5 pinned packages; heavy_deps_absent=true.
+16,Linux compatibility verified.,BLOCKED,Dockerfile + requirements-cloud-lite.txt,WSL/Docker not installed on this Windows host; live Linux build pending Render deploy.
+17,Free-tier resource compatibility measured.,BLOCKED,cloud-lite-benchmark.json,Windows proxy peak tree RSS=66.38 MB vs 512 MB cap; Linux container RSS not yet measured.
+18,Synthetic reasoning flow verified.,PASS,test_v9_2_hybrid_and_pairing.py,8-pattern synthetic demo Bayes + EIG verified.
+19,Confirmation-first behavior preserved.,PASS,test_v9_2_hybrid_and_pairing.py,Zero auto-commits; missing HMAC tag rejected (422).
+20,Session expiration and restart behavior verified.,PASS,backend/cloud_lite/app.py,"900s TTL, max 100 sessions, clean purge on access/startup."
+21,Render configuration complete.,PASS,deployment/render/render.yaml + Dockerfile,"Blueprint, Dockerfile, .dockerignore, .env.example ready."
+22,Cold-start handling verified.,PASS,hybridConnection.test.ts,Bounded exponential backoff wake-up verified.
+23,Core installation workflow verified.,PASS,packages.json,356/356 payloads verified in SympAkin-9.2.0-Windows-Core.zip (Python 3.13 required).
+24,Companion startup and shutdown verified.,PASS,companion/launcher.py + launch_sympakin.py,"Loopback startup, bounded readiness wait, clean shutdown."
+25,Hardware detection verified.,PASS,companion-check.json,"Detected CPU, RAM, disk, GPU/CUDA without serial IDs."
+26,Model-pack detection verified.,PASS,companion-check.json,Reports installed/missing status for all 6 packs.
+27,Capability reporting verified.,PASS,hybrid-browser-smoke.json,GET /api/v1/system/capabilities returns 20 entries live.
+28,Port conflict recovery verified.,PASS,packaged-recovery.json,Exit 2 on busy port + --auto-port recovery verified.
+29,Local frontend fallback verified.,PASS,hybrid-browser-smoke.json,Same-origin bundled UI served from 127.0.0.1.
+30,Offline local operation verified.,PASS,FINAL_OFFLINE_AUDIT.json + hybrid-browser-smoke.json,"231 process samples, 0 non-loopback, 0 external origins."
+31,Explicit pairing implemented.,PASS,companion/pairing.py,"8-char console code, 120s TTL, explicit approval required."
+32,Origin and host validation verified.,PASS,test_v9_2_hybrid_and_pairing.py,Disallowed Origin and DNS-rebinding Host rejected (403).
+33,Token expiration and revocation verified.,PASS,test_v9_2_hybrid_and_pairing.py,1h TTL; /disconnect revokes immediately (401 afterward).
+34,Replay protection verified.,PASS,test_v9_2_hybrid_and_pairing.py,Single-use challenge returns 409 on replay.
+35,Unauthorized local access rejected.,PASS,test_v9_2_hybrid_and_pairing.py,Cross-origin capabilities without token returns 401.
+36,No silent cloud fallback verified.,PASS,hybridConnection.test.ts,Disconnect pauses local mode without switching to Cloud Lite.
+37,Sensitive logging restrictions verified.,PASS,backend/app/main.py + backend/cloud_lite/app.py,Route templates only; zero access logs; no patient text logged.
+38,Browser compatibility limitations documented.,PASS,documentation/guides/DEPLOYMENT_GUIDE.md,HTTPS->loopback prompt/blocking limits documented; offline fallback mandatory.
+39,Modular package structure verified.,PASS,MODEL_PACK_REGISTRY.json,6 modular packs defined with honest sizes & prerequisites.
+40,Pack integrity validation verified.,PASS,test_v9_2_hybrid_and_pairing.py,"SHA-256, version compat, traversal & executable blocking verified."
+41,Distribution rights audited.,PASS,FINAL_LICENSE_REGISTRY.csv,918 entries; AGPL/GPL/unknown items flagged and excluded from public cloud.
+42,Download and installation recovery verified.,PASS,test_v9_2_hybrid_and_pairing.py,Atomic staging cleanup on error; active-pack removal blocked.
+43,Release manifest and checksums verified.,PASS,releases/9.2.0/SHA256SUMS.txt,Readback verified across all 9.2.0 release files.
+44,Complete storage inventory generated.,PASS,FINAL_STORAGE_REPORT.json + git-storage-audit.json,Workspace 116.91 GB; .git 9.15 GB (904.99 MB garbage flagged).
+45,Unnecessary files safely removed.,PASS,CLEANUP_MANIFEST.csv,297 verified regenerable caches removed; protected data retained.
+46,Historical evidence preserved.,PASS,releases/v9.1.0 + releases/9.1.1rc1,Both frozen releases verified untouched.
+47,Deployment exports exclude research clutter.,PASS,exports/EXPORT_REPORT.json,All 4 allowlisted exports scan_clean=true (Cloud Lite=46.8 KB).
+48,Actual storage recovery measured.,PASS,FINAL_STORAGE_REPORT.json,"2,844,567 bytes caches removed; 905 MB git garbage flagged (not pruned without auth)."
+49,Canonical project structure documented.,PASS,README.md + documentation/README.md,"One canonical docs tree (guides, architecture, reference, research)."
+50,Comprehensive root README completed.,PASS,README.md,"All Section-65 subsections, Mermaid hybrid diagram, verified metrics."
+51,User and installation guides verified.,PASS,DOCUMENTATION_VERIFICATION_REPORT.md,"50 links checked, 0 broken."
+52,Developer and architecture guides verified.,PASS,documentation/guides + documentation/architecture,Updated for 9.2.0 Hybrid Cloud-Edge architecture.
+53,"Medical reasoning, NLP, voice and 3D guides verified.",PASS,documentation/architecture/,Marathi Bol Q8 TTS fix & RC-20 denominators reflected.
+54,Deployment and troubleshooting guides verified.,PASS,documentation/guides/,"Exact Render, Vercel, GitHub Releases verified limits."
+55,Academic and portfolio materials preserved and updated.,PASS,releases/9.2.0/academic/,Full richer V9.1.0 suite preserved + HYBRID_ARCHITECTURE_ADDENDUM.md + 4 new 9.2 UI shots.
+56,Full regression tests completed.,PASS,FINAL_TEST_REPORT.md + hybrid-tests.xml,170/170 historical Python + 4/4 new 9.2 Python + 46/46 Vitest + ESLint exit 0.
+57,Deployment-specific browser and security tests completed.,PASS,hybrid-browser-smoke.json + hybrid-tests.xml,"0 errors, 0 HTTP errors, 0 external origins, 0 overflows."
+58,Sustained workload requirements completed.,BLOCKED,9.1.1rc1 sealed-hardware-workload.json,"Low-resource 904.78s passed; 3,600s hardware soak stopped early at 826.83s (0 failures)."
+59,Final release packages independently verified.,PASS,packages.json,Core ZIP (356 payloads) & Dev ZIP (1896 entries) verified.
+60,"Final status, limitations and freeze manifest completed.",BLOCKED,PROJECT_FREEZE_MANIFEST.json,"Held open pending Linux container check (gates 16/17) and full 3,600s soak (gate 58)."

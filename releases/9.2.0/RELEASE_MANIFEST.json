@@ -1,0 +1,274 @@
+{
+  "version": "9.2.0",
+  "classification": "SYMPAKIN \u2014 HYBRID DEPLOYMENT READY WITH DOCUMENTED LIMITATIONS",
+  "generated_utc": "2027-01-01T17:56:50Z",
+  "file_count": 53,
+  "total_bytes": 53340997,
+  "files": [
+    {
+      "path": "academic/01_Project_Report/SympAkin_V9_1_Project_Report.pdf",
+      "bytes": 691098,
+      "sha256": "3d2ad4a2c8cbf61933a2c0fe9cba5650a34e982206f87329a19397251bf1467f"
+    },
+    {
+      "path": "academic/01_Project_Report/SympAkin_V9_1_Project_Report.tex",
+      "bytes": 13727,
+      "sha256": "b1451c6eff04560f1ff47da80b37ddd3aad09edcd9c0eb079779ce19c5a97807"
+    },
+    {
+      "path": "academic/02_Research_Paper/SympAkin_V9_1_Research_Paper.pdf",
+      "bytes": 76551,
+      "sha256": "e3b3a71d706191b9933f9ae463c738a70a6850259df213800fd3768ec07045a9"
+    },
+    {
+      "path": "academic/02_Research_Paper/SympAkin_V9_1_Research_Paper.tex",
+      "bytes": 10491,
+      "sha256": "3111eb29c2effb785d11299f197dcf6d4fe628943aedeac6caba4aec9c14bfbe"
+    },
+    {
+      "path": "academic/03_Presentation/PRESENTATION_SCRIPT.md",
+      "bytes": 1159,
+      "sha256": "443e9cf44ab9091a2bbc2f2ac2b9e52f3812f2d62bc4d47cbb8fa2c0b7c5b733"
+    },
+    {
+      "path": "academic/03_Presentation/SympAkin_V9_1_Presentation.pptx",
+      "bytes": 1587019,
+      "sha256": "f27b8ea0d5db77622eac1b20c75ccddbc526f1f654f27ea658bb67f36b16e917"
+    },
+    {
+      "path": "academic/04_Viva_Preparation/VIVA_PREPARATION_GUIDE.md",
+      "bytes": 20437,
+      "sha256": "9dc97aab16ae96ed49f8d980ad1b34f2b6d1ff693a787027c5b90582ba19c4b4"
+    },
+    {
+      "path": "academic/05_Demonstration_Script/DEMONSTRATION_SCRIPT.md",
+      "bytes": 2446,
+      "sha256": "4340e031add705ba6397eddba5ab082fe9e91721ecedfa26766f2d425362a5b4"
+    },
+    {
+      "path": "academic/06_Literature_and_Math/LITERATURE_REVIEW_MATRIX.md",
+      "bytes": 2109,
+      "sha256": "0ceb54a2eb7ec713edb09173e67604faa71b98b79900ca5a93de9a61650f0f91"
+    },
+    {
+      "path": "academic/06_Literature_and_Math/MATHEMATICAL_FOUNDATIONS.md",
+      "bytes": 2054,
+      "sha256": "d6b820b193ec38084dfff76e839d52ae9a8b770ef8a6afff06a11e2b5453064e"
+    },
+    {
+      "path": "academic/06_Literature_and_Math/PROJECT_ABSTRACT_AND_SYNOPSIS.md",
+      "bytes": 2155,
+      "sha256": "ed51093b735e87e7f56f2d4e7ccc8c6a3cc68d6bb986408fada2a5cd64d94f93"
+    },
+    {
+      "path": "academic/06_Literature_and_Math/RESEARCH_GAP_AND_USP.md",
+      "bytes": 1429,
+      "sha256": "be1c0221a170ca3da8f355846ff949665ed56b8bf2ade954ea7c134655ada275"
+    },
+    {
+      "path": "academic/ACADEMIC_DELIVERABLES_MANIFEST.json",
+      "bytes": 4905,
+      "sha256": "cb9555381128c36e88cd80c878e6d339d72bc5644485e80b2f3f760694f7f9db"
+    },
+    {
+      "path": "academic/diagrams/01_overall_system_architecture.mmd",
+      "bytes": 543,
+      "sha256": "4c5f60b15379f20185d70edd34057266334a1f2cbe8a03e6058d0d11e4b72991"
+    },
+    {
+      "path": "academic/diagrams/02_medical_reasoning_pipeline.mmd",
+      "bytes": 425,
+      "sha256": "7776afdfd44b62c08dc5ecfb2261d1901cda613c4c5d682e16795523c9bdbef5"
+    },
+    {
+      "path": "academic/diagrams/03_adaptive_question_selection.mmd",
+      "bytes": 301,
+      "sha256": "0e1b1cb69398e53b9ce5f6c30f48c038a5ae09ddaf014c740890e8bab103d236"
+    },
+    {
+      "path": "academic/diagrams/04_evidence_confirmation_flow.mmd",
+      "bytes": 525,
+      "sha256": "18b0134a8b5c02f76168b8591a3c77035e5735437ddefba1487ab863de6d03b6"
+    },
+    {
+      "path": "academic/diagrams/05_nlp_pipeline.mmd",
+      "bytes": 325,
+      "sha256": "4365870a55cce68b5c4fd19b752afcafe9819e95a8ec8d50e254aa769ea38e37"
+    },
+    {
+      "path": "academic/diagrams/06_multilingual_processing.mmd",
+      "bytes": 313,
+      "sha256": "9a4f9199ab4d936b32cd7b4ecb98c80125ba7b679c014f115641f90adbf2b2c7"
+    },
+    {
+      "path": "academic/diagrams/07_speech_in_speech_out.mmd",
+      "bytes": 477,
+      "sha256": "a06ace365931c9bb653ca309afa5298a15b603986fe554b98e1bbeac82ba8526"
+    },
+    {
+      "path": "academic/diagrams/08_digital_doctor_state_machine.mmd",
+      "bytes": 402,
+      "sha256": "9dca10673c915428213b687b64c947c2ca2ac090ec5967b0fb0cedf7e3f355ed"
+    },
+    {
+      "path": "academic/diagrams/09_anatomy_evidence_integration.mmd",
+      "bytes": 280,
+      "sha256": "101cb8dfe7a0cee6c05d5c7fd718a603f53d7d10ed952aa5f7ef2f030f4c4c8f"
+    },
+    {
+      "path": "academic/diagrams/10_session_lifecycle.mmd",
+      "bytes": 318,
+      "sha256": "ec4dc98821b7c72ba3b4f520c26a545f2a680b5789afd11eb59f11ec361c3245"
+    },
+    {
+      "path": "academic/diagrams/11_database_relationships.mmd",
+      "bytes": 389,
+      "sha256": "81eb77d74568535025e6c55438062d2459c207740fdb1f77dcbdef2a276abaa8"
+    },
+    {
+      "path": "academic/diagrams/12_security_boundaries.mmd",
+      "bytes": 381,
+      "sha256": "c431fcc4805199de4b47b5b078da929ccef1831579061aee4f5295012c0c6d27"
+    },
+    {
+      "path": "academic/diagrams/13_offline_process_architecture.mmd",
+      "bytes": 316,
+      "sha256": "dd8ba95f3b2089864557e21b7cbf4cba29195f9c711396eec82b9c398102fe93"
+    },
+    {
+      "path": "academic/diagrams/14_portable_deployment_architecture.mmd",
+      "bytes": 291,
+      "sha256": "051bf4622bab502bb1fefc68311a15f64ec497eac67b283c34838da4e39968d3"
+    },
+    {
+      "path": "academic/HYBRID_ARCHITECTURE_ADDENDUM.md",
+      "bytes": 1863,
+      "sha256": "1631be2d1826d4cf961220ca21c316030f216ec89001d4f07e95aa94ffdd8ad1"
+    },
+    {
+      "path": "application/SympAkin-9.2.0-Windows-Core.zip",
+      "bytes": 24360046,
+      "sha256": "494bded16ffef53e2cb426262dc8acfb395dd7294f7558212d3ea00ea10ca1bd"
+    },
+    {
+      "path": "developer/SympAkin-9.2.0-Developer.zip",
+      "bytes": 25603602,
+      "sha256": "e275ce85279a2de2af11b347401756b4a5e4bcac7a83fd345aa65d79ef76a006"
+    },
+    {
+      "path": "evidence/CLEANUP_MANIFEST.csv",
+      "bytes": 72224,
+      "sha256": "00305ba769337361ca68270c9654f968155a46927cf27ff829ced44b82dbfa06"
+    },
+    {
+      "path": "evidence/cloud-lite-benchmark.json",
+      "bytes": 861,
+      "sha256": "7f05bf7d880e9f7d122de6d68c46a39ecafbe0061d9f76f7013d163259453903"
+    },
+    {
+      "path": "evidence/companion-check.json",
+      "bytes": 8232,
+      "sha256": "81bb6fb6d9edfc31952e15c1775b52a47a799e4d6cc78df6ad672ac4d568db8e"
+    },
+    {
+      "path": "evidence/DOCUMENTATION_VERIFICATION_REPORT.md",
+      "bytes": 415,
+      "sha256": "f32fc0617a3128cc5ca8f87c13b12204287cbca4a84f2a1831cd76395219170f"
+    },
+    {
+      "path": "evidence/FINAL_CAPABILITY_MATRIX.csv",
+      "bytes": 8269,
+      "sha256": "1e608fd0741f5f4ed3c17a81a11f6fd6ff5d3859eba6bc469afe315345046fb0"
+    },
+    {
+      "path": "evidence/FINAL_DEPLOYMENT_REPORT.md",
+      "bytes": 3386,
+      "sha256": "4cb6c307ddfcef42104800b0af9beb410ba1447d29ee52e4db710b7478228c50"
+    },
+    {
+      "path": "evidence/FINAL_DEPLOYMENT_STATUS.json",
+      "bytes": 2840,
+      "sha256": "5f4531469b5c9c3f4e302c224812c89b815e266bf8526e8f56b4fd3506224dfc"
+    },
+    {
+      "path": "evidence/FINAL_LICENSE_REGISTRY.csv",
+      "bytes": 67481,
+      "sha256": "90b9a45ee6f024d636413713ce629259a72c92a6d283d6a8539ba6b930efacb5"
+    },
+    {
+      "path": "evidence/FINAL_PERFORMANCE_REPORT.md",
+      "bytes": 1958,
+      "sha256": "12a185427d3617ce3435626a0d8dc72ab796cfb5efc22cd67aa0b0964c2746f5"
+    },
+    {
+      "path": "evidence/FINAL_SBOM.json",
+      "bytes": 137733,
+      "sha256": "3668cb68e09874a2d0d38d3a4cd1ce70f992a2ae0022a5bac4512536bcc6b9b8"
+    },
+    {
+      "path": "evidence/FINAL_SECURITY_REPORT.md",
+      "bytes": 1304,
+      "sha256": "a31b91cf5444160c197b5f3b392b043fbf0bb01f3d8e3b0e7c7ef581eb7d2da6"
+    },
+    {
+      "path": "evidence/FINAL_STORAGE_REPORT.json",
+      "bytes": 7261,
+      "sha256": "46a5c69086620fb190344b7955d051ac75942c2314fdfd3b226620012ffdd21b"
+    },
+    {
+      "path": "evidence/FINAL_TEST_REPORT.md",
+      "bytes": 1067,
+      "sha256": "94a47a06e32cd0ea13c608278430511b9a6010e21ad52b61ac817cd34e043106"
+    },
+    {
+      "path": "evidence/git-storage-audit.json",
+      "bytes": 215,
+      "sha256": "496ef9293e67899db12a9423d1570163fa804511f16b20a3da39e2cdd9ebc6e0"
+    },
+    {
+      "path": "evidence/hybrid-browser-smoke.json",
+      "bytes": 277,
+      "sha256": "c174a1a94d64496b31d493b68d81a154ac1ff5608a78e33360638ebc12b3b29f"
+    },
+    {
+      "path": "evidence/hybrid-tests.xml",
+      "bytes": 820,
+      "sha256": "305e7e77322bbc83106d921f8b1e09a5c5889e2916262b530e02a0e90d1a4f71"
+    },
+    {
+      "path": "evidence/MODEL_PACK_REGISTRY.json",
+      "bytes": 5591,
+      "sha256": "dbdbb0afb562c1c060f8d42a251cae0ff9b6ec04289e0dc1969c4ba6a185ca21"
+    },
+    {
+      "path": "evidence/packages.json",
+      "bytes": 381,
+      "sha256": "45d168ff5373b7533ed666b042383656954785347880b83eb1624fadf633cdac"
+    },
+    {
+      "path": "evidence/PROJECT_FREEZE_MANIFEST.json",
+      "bytes": 1156,
+      "sha256": "13fb27bdf302d0a15cce822c26e0cd6071b2cbd1afbf54d84cef063251491b2d"
+    },
+    {
+      "path": "portfolio/screenshots/01-home-hybrid.png",
+      "bytes": 108106,
+      "sha256": "e352c9ce807830868dd96af8da1099f2b4d59eedf08dbf970bcfa3c9741291fd"
+    },
+    {
+      "path": "portfolio/screenshots/02-download-centre.png",
+      "bytes": 246098,
+      "sha256": "79e573aefdefc2399da607e9394fe4e71cafcc50ba1483209a2ef76a106660d0"
+    },
+    {
+      "path": "portfolio/screenshots/03-connect-local.png",
+      "bytes": 183716,
+      "sha256": "24d5473d0850e80704a3e36273ccf701440f2b477d4e1fafd02c02c2bb3d643c"
+    },
+    {
+      "path": "portfolio/screenshots/04-mobile-downloads.png",
+      "bytes": 95229,
+      "sha256": "4df70b7a12df232abc1a419e577c6064455bf4f7392a1f4b161c91ef161879a8"
+    }
+  ]
+}

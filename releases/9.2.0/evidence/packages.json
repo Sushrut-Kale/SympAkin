@@ -1,0 +1,10 @@
+{
+  "core_zip": "SympAkin-9.2.0-Windows-Core.zip",
+  "core_bytes": 24360046,
+  "core_sha256": "494bded16ffef53e2cb426262dc8acfb395dd7294f7558212d3ea00ea10ca1bd",
+  "core_payloads_verified": 356,
+  "dev_zip": "SympAkin-9.2.0-Developer.zip",
+  "dev_bytes": 25603602,
+  "dev_sha256": "e275ce85279a2de2af11b347401756b4a5e4bcac7a83fd345aa65d79ef76a006",
+  "dev_entries": 1896
+}

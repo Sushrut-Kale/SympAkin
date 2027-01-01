@@ -1,0 +1,295 @@
+{
+  "logical_bytes": 116913794099,
+  "files": 260382,
+  "directories": 25198,
+  "reparse_points_skipped": [],
+  "by_root": {
+    ".env.example": [
+      1,
+      622
+    ],
+    ".git": [
+      26950,
+      7381436422
+    ],
+    ".gitignore": [
+      1,
+      2506
+    ],
+    ".pytest_cache": [
+      4,
+      17368
+    ],
+    ".venv": [
+      20284,
+      774313436
+    ],
+    ".venv_mt": [
+      27659,
+      902932449
+    ],
+    ".venv_nlp": [
+      44710,
+      5262624530
+    ],
+    ".venv_voice": [
+      36226,
+      5180353734
+    ],
+    "artifacts": [
+      3132,
+      26638519212
+    ],
+    "backend": [
+      149,
+      1361826
+    ],
+    "benchmarks": [
+      3,
+      24325
+    ],
+    "CHANGELOG.md": [
+      1,
+      1293
+    ],
+    "CITATION.cff": [
+      1,
+      464
+    ],
+    "configs": [
+      1,
+      983
+    ],
+    "documentation": [
+      1230,
+      4491159
+    ],
+    "experiments": [
+      3,
+      100983
+    ],
+    "frontend": [
+      23360,
+      519056361
+    ],
+    "LICENSE": [
+      1,
+      1506
+    ],
+    "medical_data_repository": [
+      74908,
+      69365082776
+    ],
+    "ml": [
+      227,
+      2200252
+    ],
+    "nlp": [
+      470,
+      607515789
+    ],
+    "pyproject.toml": [
+      1,
+      673
+    ],
+    "README.md": [
+      1,
+      3347
+    ],
+    "releases": [
+      946,
+      272830822
+    ],
+    "requirements_v3_1.lock.txt": [
+      1,
+      1787
+    ],
+    "requirements_v4_0_c_train.lock.txt": [
+      1,
+      2072
+    ],
+    "scripts": [
+      23,
+      289512
+    ],
+    "Start-SympAkin.bat": [
+      1,
+      422
+    ],
+    "voice": [
+      87,
+      627468
+    ]
+  },
+  "largest": [
+    [
+      6297251946,
+      "medical_data_repository/03_extracted/monarch_initiative/direct/monarch-kg/monarch-kg_edges.tsv"
+    ],
+    [
+      3074724380,
+      ".git/objects/c5/015608f63438e94975df94396b9ff7d3580c03"
+    ],
+    [
+      3055544304,
+      "artifacts/system_v8_0/models/asr/whisper-medium-marathi/model.safetensors"
+    ],
+    [
+      2956536370,
+      "medical_data_repository/05_integrated/unverified_quarantine/clinical_dialogues.jsonl"
+    ],
+    [
+      1665206303,
+      "medical_data_repository/03_extracted/meddialog_cn/gdrive/chinese-train.json"
+    ],
+    [
+      1665206303,
+      "medical_data_repository/02_raw/clinical_dialogues/meddialog_cn/gdrive/chinese-train.json"
+    ],
+    [
+      1617825448,
+      "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/model.safetensors"
+    ],
+    [
+      1617824864,
+      "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/model.safetensors"
+    ],
+    [
+      1526172553,
+      "medical_data_repository/05_integrated/research_collections/05_clinical_dialogue_research/unverified_quarantine_real_online_consultation_dialogues.jsonl"
+    ],
+    [
+      1510987205,
+      "medical_data_repository/05_integrated/research_ready_core/record_provenance.parquet"
+    ],
+    [
+      1453690416,
+      "medical_data_repository/04_standardized/dialogues/rem_dialogues.jsonl"
+    ],
+    [
+      1295295352,
+      "medical_data_repository/05_integrated/unrestricted/record_provenance.parquet"
+    ],
+    [
+      1049114509,
+      "medical_data_repository/04_standardized/dialogues/v2_dialogues.jsonl"
+    ],
+    [
+      1034153474,
+      "medical_data_repository/02_raw/clinical_dialogues/fareez_osce/figshare/Data.zip"
+    ],
+    [
+      983646669,
+      "medical_data_repository/05_integrated/research_collections/05_clinical_dialogue_research/unverified_quarantine_llm_generated_dialogues.jsonl"
+    ],
+    [
+      981751236,
+      "medical_data_repository/03_extracted/primekg/dataverse/kg.csv"
+    ],
+    [
+      981751236,
+      "medical_data_repository/02_raw/knowledge_graphs/primekg/dataverse/kg.csv"
+    ],
+    [
+      967102601,
+      "artifacts/system_v8_0/models/asr/whisper-small-marathi/pytorch_model.bin"
+    ],
+    [
+      966995080,
+      "artifacts/voice_v7_0_a/models/asr/whisper-small/model.safetensors"
+    ],
+    [
+      966992008,
+      "artifacts/voice_v7_0_a/models/asr/whisper-small.en/model.safetensors"
+    ],
+    [
+      950291505,
+      "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/pytorch_model.bin"
+    ],
+    [
+      942931968,
+      ".git/objects/pack/tmp_pack_QGZGe4"
+    ],
+    [
+      930271463,
+      "medical_data_repository/03_extracted/ctd/direct/CTD_chemicals_diseases.tsv"
+    ],
+    [
+      893347412,
+      "medical_data_repository/03_extracted/primekg/dataverse/kg_raw.csv"
+    ],
+    [
+      893347412,
+      "medical_data_repository/02_raw/knowledge_graphs/primekg/dataverse/kg_raw.csv"
+    ],
+    [
+      893328974,
+      "medical_data_repository/03_extracted/primekg/dataverse/kg_giant.csv"
+    ],
+    [
+      893328974,
+      "medical_data_repository/02_raw/knowledge_graphs/primekg/dataverse/kg_giant.csv"
+    ],
+    [
+      888336264,
+      "medical_data_repository/03_extracted/primekg/dataverse/kg_grouped.csv"
+    ],
+    [
+      888336264,
+      "medical_data_repository/02_raw/knowledge_graphs/primekg/dataverse/kg_grouped.csv"
+    ],
+    [
+      863252291,
+      "medical_data_repository/02_raw/knowledge_graphs/hetionet/github_repo/hetnet/permuted/matrix/hetionet-v1.0-permutations.zip"
+    ],
+    [
+      863252291,
+      "medical_data_repository/02_raw/knowledge_graphs/hetionet/github_repo/.git/lfs/objects/22/f8/22f823ec8a1a7bc32f45971beb19b15eacc59af87d79e6d0b2cf7ddc2bccb3ba"
+    ],
+    [
+      847373378,
+      "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/pytorch_model.bin"
+    ],
+    [
+      847356994,
+      "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/pytorch_model.bin"
+    ],
+    [
+      837264372,
+      "medical_data_repository/03_extracted/pmc_patients/hf_dataset/PMC-Patients-V2.json"
+    ],
+    [
+      837264372,
+      "medical_data_repository/02_raw/clinical_records/pmc_patients/hf_dataset/PMC-Patients-V2.json"
+    ],
+    [
+      811561984,
+      ".venv_voice/Lib/site-packages/torch/lib/torch_cuda.dll"
+    ],
+    [
+      811561984,
+      ".venv_nlp/Lib/site-packages/torch/lib/torch_cuda.dll"
+    ],
+    [
+      802806468,
+      "medical_data_repository/04_standardized/dialogues/clinical_dialogues.jsonl"
+    ],
+    [
+      739049419,
+      "medical_data_repository/03_extracted/notechat/hf_dataset/gpt-3.5-160k.csv"
+    ],
+    [
+      739049419,
+      "medical_data_repository/02_raw/clinical_dialogues/notechat/hf_dataset/gpt-3.5-160k.csv"
+    ]
+  ],
+  "duplicate_content_bytes": 26652108944,
+  "duplicate_groups": 59256,
+  "after_files": 260474,
+  "after_logical_bytes": 118734796197,
+  "net_logical_byte_change": 1821002098,
+  "removed_files": 297,
+  "removed_logical_bytes": 2844567,
+  "scan_errors": [],
+  "measurement": "Workspace logical bytes at post-package scan. Includes Git, environments and new deliverables. Excludes private recovery archive on same drive, reparse targets and later manifest writes. Allocated disk blocks not measured."
+}
