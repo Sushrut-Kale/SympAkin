@@ -1,0 +1,60 @@
+[
+  {
+    "browser": "Google Chrome (Local Channel)",
+    "channel": "chrome",
+    "version": "159.0.8154.113",
+    "status": "PASS",
+    "routes": [
+      "/",
+      "/downloads",
+      "/connect",
+      "/settings",
+      "/privacy"
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "external": [],
+    "overflows": [],
+    "capabilities": {
+      "count": 20,
+      "mode": "LOCAL_CORE",
+      "profile": "LOCAL_CORE_LOW",
+      "engine_version": "9.2.1"
+    }
+  },
+  {
+    "browser": "Microsoft Edge (Local Channel)",
+    "channel": "msedge",
+    "version": "159.0.4402.78",
+    "status": "PASS",
+    "routes": [
+      "/",
+      "/downloads",
+      "/connect",
+      "/settings",
+      "/privacy"
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "external": [],
+    "overflows": [],
+    "capabilities": {
+      "count": 20,
+      "mode": "LOCAL_CORE",
+      "profile": "LOCAL_CORE_LOW",
+      "engine_version": "9.2.1"
+    }
+  },
+  {
+    "browser": "Mozilla Firefox",
+    "channel": "firefox",
+    "version": null,
+    "status": "NOT_INSTALLED",
+    "routes": [],
+    "errors": [],
+    "httpErrors": [],
+    "external": [],
+    "overflows": [],
+    "note": "Firefox not installed on host OS; offline same-origin fallback recommended."
+  }
+]

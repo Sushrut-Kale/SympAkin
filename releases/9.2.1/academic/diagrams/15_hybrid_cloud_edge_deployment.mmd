@@ -1,0 +1,9 @@
+flowchart LR
+  User["User Browser (Chrome / Edge / Mobile)"] -->|"HTTPS"| Vercel["Vercel Hobby Frontend<br/>Static React 19 + 3D Doctor + Anatomy"]
+  Vercel -->|"Public Synthetic Demo (HTTPS)"| Render["Render Free Cloud Lite<br/>5-pkg FastAPI + Demo Bayes (512 MB)"]
+  Vercel -.->|"Opt-in Paired Loopback<br/>127.0.0.1 + 8-char code + Host/Origin + X-Companion-Token"| Comp["Local Companion<br/>Pairing + Pack Manager"]
+  GH["GitHub Releases CDN<br/>(&lt; 2 GiB/asset, unlimited bandwidth)"] -->|"SHA-256 Verified Downloads"| Comp
+  Comp --> LocalAPI["Local FastAPI (9.2.1)<br/>Frozen DDXPlus Bayes + EIG + SQLite"]
+  LocalAPI --> Workers["Isolated Local Workers<br/>NLP (.venv_nlp) / ASR+TTS (.venv_voice)"]
+  LocalAPI --> Packs["Verified Modular Model Packs"]
+  Offline["Bundled Offline UI<br/>http://127.0.0.1:8000/"] -->|"Same-Origin (Zero Internet)"| LocalAPI

@@ -53,8 +53,9 @@ def test_v9_0_system_endpoints_and_privacy_safe_diagnostics(tmp_path, monkeypatc
         r_about = client.get("/api/v1/system/about")
         assert r_about.status_code == 200
         ab = r_about.json()
-        assert ab["release_id"] == "SYMPAKIN_9_1_1_RC1"
-        assert ab["version"] == "9.1.1rc1"
+        from backend.app import RELEASE_ID, VERSION
+        assert ab["release_id"] == RELEASE_ID
+        assert ab["version"] == VERSION
         assert ab["external_ai_apis"] is False
 
         r_diag = client.get("/api/v1/system/diagnostics")
