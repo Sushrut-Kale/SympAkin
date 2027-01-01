@@ -1,4 +1,3 @@
-/* global console, process, fetch, setTimeout, performance, Buffer, window */
 /**
  * SympAkin V7.0-B Complete Live Benchmark, E2E Orchestrator, 12-Scene Demo Recorder & 605s Sustained Workload.
  *

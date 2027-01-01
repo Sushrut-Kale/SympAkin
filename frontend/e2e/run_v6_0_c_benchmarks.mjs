@@ -1,4 +1,3 @@
-/* global process, document, window, console */
 /**
  * SympAkin V6.0-C Dual Renderer & 300-Second Sustained Mixed Workload Benchmark
  * - Fixes Discrepancy #2 (strictly waits for GLB triangles > 1000 so SwiftShader HIGH never samples pre-load furniture)

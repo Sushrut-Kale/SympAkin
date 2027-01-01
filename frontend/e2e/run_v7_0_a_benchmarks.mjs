@@ -1,4 +1,3 @@
-/* global process, window, document, console, URL, performance, fetch */
 import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";

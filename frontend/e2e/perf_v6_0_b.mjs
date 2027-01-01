@@ -1,4 +1,3 @@
-/* global process, document, window, console */
 /**
  * V6.0-B Dual Renderer Benchmark (NVIDIA RTX 5050 Hardware Vulkan ANGLE vs SwiftShader Software WebGL).
  * Measures Doctor-Only, Anatomy-Only, and Combined Doctor+Anatomy across HIGH / BALANCED / LOW via SPA navigation

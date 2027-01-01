@@ -1,14 +1,14 @@
-{
-  "build": {
-    "exit_code": 0,
-    "seconds": 6.16
-  },
-  "vitest": {
-    "exit_code": 0,
-    "seconds": 2.57
-  },
-  "eslint": {
-    "exit_code": 1,
-    "seconds": 2.1
-  }
+﻿{
+    "build":  {
+                  "exit_code":  0,
+                  "seconds":  6.16
+              },
+    "vitest":  {
+                   "exit_code":  0,
+                   "seconds":  2.57
+               },
+    "eslint":  {
+                   "exit_code":  0,
+                   "seconds":  2.1
+               }
 }

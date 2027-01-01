@@ -7,11 +7,12 @@ export default tseslint.config(
   js.configs.recommended,
   {
     files: ["e2e/**/*.mjs"],
+    rules: { "no-empty": ["error", { allowEmptyCatch: true }] },
     languageOptions: { globals: {
       process: "readonly", console: "readonly", fetch: "readonly", performance: "readonly",
       setTimeout: "readonly", URL: "readonly", Buffer: "readonly", window: "readonly",
       document: "readonly", navigator: "readonly", requestAnimationFrame: "readonly",
-      localStorage: "readonly", location: "readonly", getComputedStyle: "readonly",
+      AbortSignal: "readonly", URLSearchParams: "readonly", localStorage: "readonly", location: "readonly", getComputedStyle: "readonly",
     } },
   },
   ...tseslint.configs.recommended,

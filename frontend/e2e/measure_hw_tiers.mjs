@@ -1,4 +1,3 @@
-/* global console, process, setTimeout, window */
 /** Capture clean uncontested RTX 5050 Vulkan hardware WebGL metrics for ALL 3 tiers (HIGH / BALANCED / LOW). */
 import { chromium } from "@playwright/test";
 import { spawn } from "node:child_process";

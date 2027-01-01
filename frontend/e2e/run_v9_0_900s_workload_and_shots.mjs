@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import { spawn } from "node:child_process";
-import { chromium } from "playwright";
 
 const ROOT = "S:/SympAkin";
 const PORTABLE_ROOT = `${ROOT}/releases/v9.0.0/portable/SympAkin-V9.0.0-Research-Portable`;

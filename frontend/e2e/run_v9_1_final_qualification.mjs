@@ -70,7 +70,7 @@ function startServer(extraEnv = {}) {
   );
 }
 
-async function runSustainedWorkload(durationSec, label, extraShots = false) {
+async function runSustainedWorkload(durationSec, label) {
   const wlStart = Date.now();
   const wlTargetMs = durationSec * 1000;
   let cycles = 0;

@@ -1,0 +1,1 @@
+{"mode":"hardware","requestedSeconds":3600,"cycles":13,"failures":[],"browserErrors":[],"externalOrigins":[],"latenciesMs":[625,101,111,140,140,149,225,154,134,151,136,139,453],"maxCycleGapSeconds":7.130449200000001,"renderer":"ANGLE (NVIDIA, NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)","elapsedSeconds":80.7641333}

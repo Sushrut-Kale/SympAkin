@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 
