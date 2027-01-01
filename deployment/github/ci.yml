@@ -1,0 +1,45 @@
+name: SympAkin Hybrid CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend (Typecheck, Lint, Test, Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  cloud-lite-linux:
+    name: Cloud Lite (Linux Python 3.13 Smoke & Tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r deployment/render/requirements-cloud-lite.txt pytest httpx
+      - name: Import and startup smoke check
+        run: |
+          python -c "from backend.cloud_lite.app import create_cloud_lite_app; import sys; create_cloud_lite_app(); assert 'torch' not in sys.modules and 'pymupdf' not in sys.modules"
+      - name: Run Cloud Lite + Pairing + Model Pack tests
+        run: pytest backend/tests/test_v9_2_hybrid_and_pairing.py -v

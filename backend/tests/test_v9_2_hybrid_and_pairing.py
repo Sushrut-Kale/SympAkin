@@ -225,7 +225,7 @@ def _make_pack(tmp_path: Path, files: dict[str, bytes], *, pack_id: str = "demo-
 def test_model_pack_validation_security_and_lifecycle(tmp_path: Path):
     root = tmp_path / "install"
     zp, manifest = _make_pack(tmp_path, {"weights.json": b'{"ok":true}'})
-    res = install_model_pack(zp, manifest, root, app_version="9.2.0")
+    res = install_model_pack(zp, manifest, root, app_version="9.2.1")
     assert res["installed"] is True
     assert (root / "packs/demo-pack/weights.json").is_file()
 
@@ -242,7 +242,7 @@ def test_model_pack_validation_security_and_lifecycle(tmp_path: Path):
 
     # Incompatible version rejected
     with pytest.raises(ModelPackError, match="incompatible"):
-        validate_manifest({**manifest, "compatible_app_versions": ["8.0"]}, app_version="9.2.0")
+        validate_manifest({**manifest, "compatible_app_versions": ["8.0"]}, app_version="9.2.1")
 
     # Path traversal rejected
     trav_zp = tmp_path / "trav.zip"
@@ -264,3 +264,56 @@ def test_model_pack_validation_security_and_lifecycle(tmp_path: Path):
     assert len(build_default_model_pack_registry()) == 6
     hw = detect_hardware_summary()
     assert select_execution_profile(hw, is_cloud=False).value in {"LOCAL_CORE_LOW", "LOCAL_CPU", "LOCAL_GPU_BALANCED", "LOCAL_GPU_HIGH", "CUSTOM"}
+
+    # V9.2.1: Symlink inside archive blocked
+    sym_zp = tmp_path / "sym.zip"
+    with zipfile.ZipFile(sym_zp, "w") as zf:
+        zi = zipfile.ZipInfo("link.txt")
+        zi.external_attr = 0o120777 << 16
+        zf.writestr(zi, b"/etc/passwd")
+    sym_m = {**manifest, "sha256": hashlib.sha256(sym_zp.read_bytes()).hexdigest(), "files": []}
+    with pytest.raises(ModelPackError, match="Symlink"):
+        install_model_pack(sym_zp, sym_m, root)
+
+    # V9.2.1: Duplicate archive member blocked
+    dup_zp = tmp_path / "dup.zip"
+    with zipfile.ZipFile(dup_zp, "w") as zf:
+        zf.writestr("a.txt", b"1")
+        zf.writestr("a.txt", b"2")
+    dup_m = {**manifest, "sha256": hashlib.sha256(dup_zp.read_bytes()).hexdigest(), "files": []}
+    with pytest.raises(ModelPackError, match="Duplicate"):
+        install_model_pack(dup_zp, dup_m, root)
+
+    # V9.2.1: Archive bomb (declared vs actual size cap) blocked
+    bomb_zp = tmp_path / "bomb.zip"
+    with zipfile.ZipFile(bomb_zp, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("big.bin", b"0" * (2 * 1024 * 1024))
+    bomb_m = {**manifest, "installed_bytes": 100, "sha256": hashlib.sha256(bomb_zp.read_bytes()).hexdigest(), "files": []}
+    with pytest.raises(ModelPackError, match="size cap"):
+        install_model_pack(bomb_zp, bomb_m, root)
+
+
+def test_v9_2_1_cloud_lite_streamed_body_limit_and_local_cross_origin_middleware(monkeypatch):
+    # Cloud Lite rejects >16 KB body even without Content-Length header
+    cloud_client = TestClient(create_cloud_lite_app())
+    oversized = json.dumps({"initial_message": "x" * 20000}).encode("utf-8")
+    r_over = cloud_client.post("/api/v1/conversation/start", content=oversized, headers={"Content-Type": "application/json"})
+    assert r_over.status_code == 413
+
+    # Local FastAPI enforces X-Companion-Token across ALL non-exempt cross-origin /api/v1/* endpoints
+    from backend.app.main import create_app
+    monkeypatch.setenv("SYMPAKIN_ALLOWED_PAIRING_ORIGINS", "https://sympakin.vercel.app")
+    local_app = create_app()
+    with TestClient(local_app) as lc:
+        # Cross-origin without pairing token -> 401
+        r_unauth = lc.post("/api/v1/conversation/start", headers={"Origin": "https://sympakin.vercel.app"}, json={"initial_message": "fever"})
+        assert r_unauth.status_code == 401
+        # DNS rebinding Host -> 403
+        r_host = lc.post("/api/v1/conversation/start", headers={"Origin": "https://sympakin.vercel.app", "Host": "evil.example"}, json={"initial_message": "fever"})
+        assert r_host.status_code == 403
+        # Same-origin loopback (no Origin) still works seamlessly for OFFLINE_LOCAL
+        r_local = lc.post("/api/v1/conversation/start", json={"initial_message": "I have fever."})
+        assert r_local.status_code == 200
+        sid, tok = r_local.json()["session_id"], r_local.json()["session_token"]
+        lc.delete(f"/api/v1/conversation/{sid}", headers={"X-Session-Token": tok})
+

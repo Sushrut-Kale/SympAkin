@@ -65,7 +65,7 @@ class PairedSession:
 
 
 class PairingManager:
-    def __init__(self, engine_version: str = "9.2.0", auto_approve_code: str | None = None) -> None:
+    def __init__(self, engine_version: str = "9.2.1", auto_approve_code: str | None = None) -> None:
         self.engine_version = engine_version
         self._challenges: dict[str, PairingChallenge] = {}
         self._tokens: dict[str, PairedSession] = {}
@@ -190,13 +190,13 @@ class PairingManager:
 
 
 class PairingStartBody(BaseModel):
-    client_version: str = Field(default="9.2.0", max_length=32)
+    client_version: str = Field(default="9.2.1", max_length=32)
 
 
 class PairingCompleteBody(BaseModel):
     challenge_id: str = Field(..., max_length=64)
     pairing_code: str = Field(..., min_length=4, max_length=32)
-    client_version: str = Field(default="9.2.0", max_length=32)
+    client_version: str = Field(default="9.2.1", max_length=32)
 
 
 def build_companion_router(pairing_manager: PairingManager, capability_provider: Any) -> APIRouter:

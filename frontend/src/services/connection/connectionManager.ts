@@ -26,7 +26,7 @@ export type ConnectionState =
   | "OFFLINE_ACTIVE"
   | "ERROR";
 
-export const APP_CLIENT_VERSION = "9.2.0";
+export const APP_CLIENT_VERSION = "9.2.1";
 
 const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
 const envCloudUrl = (metaEnv.VITE_CLOUD_API_BASE_URL || "").replace(/\/+$/, "");

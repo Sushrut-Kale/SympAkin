@@ -1,0 +1,116 @@
+{
+  "app": {
+    "title": "SympAkin Virtual Hospital",
+    "researchBadge": "Research Prototype Only — Not a Clinical Diagnosis",
+    "subtitle": "Offline Multilingual Adaptive Medical Research Assistant",
+    "offlineStatus": "100% Local & Offline",
+    "aiDisclaimer": "I am an AI research assistant, not a licensed doctor. Never use this prototype for emergency or clinical decisions."
+  },
+  "nav": {
+    "reception": "Reception",
+    "consultation": "Consultation",
+    "bodyMap": "Body Map",
+    "settings": "Settings",
+    "privacy": "Privacy",
+    "status": "System Status"
+  },
+  "reception": {
+    "welcome": "Welcome to SympAkin Virtual Consultation",
+    "startButton": "Start Private Consultation",
+    "ageLabel": "Age (optional)",
+    "sexLabel": "Biological Sex (optional)",
+    "languageLabel": "Consultation Language"
+  },
+  "language": {
+    "modeLabel": "Language Mode",
+    "auto": "Auto Detect",
+    "en": "English",
+    "hi": "हिन्दी (Hindi)",
+    "mr": "मराठी (Marathi)",
+    "interfaceLang": "Interface Language",
+    "inputLang": "Patient Input Language",
+    "responseLang": "Doctor Response Language",
+    "voiceLang": "Doctor Voice",
+    "autoDetectToggle": "Automatic Language Detection",
+    "translitToggle": "Romanized Transliteration Assist",
+    "bilingualToggle": "Show Bilingual Medical Terms",
+    "switchNote": "Changing language keeps your session and confirmed observations unchanged.",
+    "detectedPrefix": "Detected",
+    "codeSwitched": "Mixed language",
+    "romanized": "Romanized",
+    "disagreement": "Native and translated interpretations disagree — please clarify."
+  },
+  "consultation": {
+    "inputPlaceholder": "Describe your symptoms in English, Hindi, Marathi, or Hinglish…",
+    "send": "Send",
+    "thinking": "Processing locally…",
+    "listening": "Listening attentively…",
+    "speaking": "Speaking…",
+    "takingNotes": "Reviewing notes on tablet…",
+    "bodyMap": "Body Map",
+    "pause": "Pause",
+    "resume": "Resume",
+    "finish": "Finish & Summary",
+    "deleteSession": "Delete Session",
+    "cameraPresets": {
+      "patientEye": "Eye Level",
+      "doctorFocus": "Doctor Close",
+      "roomWide": "Room Wide",
+      "tabletFocus": "Tablet View",
+      "reset": "Reset Camera"
+    }
+  },
+  "evidence": {
+    "pendingTitle": "Proposed Observations (Unconfirmed)",
+    "confirmedTitle": "Confirmed Observations",
+    "confirmAll": "Confirm All",
+    "confirm": "Confirm",
+    "reject": "Reject",
+    "correct": "Correct",
+    "unknown": "Unknown (not absent)",
+    "uncertain": "Uncertain",
+    "present": "Present",
+    "absent": "Absent",
+    "historical": "Historical",
+    "familyHistory": "Family History",
+    "unsupported": "Outside 49-Condition Scope"
+  },
+  "voice": {
+    "record": "Record Voice",
+    "stopRecording": "Stop Recording",
+    "transcribing": "Transcribing locally…",
+    "reviewTitle": "Review Transcript Before Sending",
+    "submitTranscript": "Send Approved Transcript",
+    "discard": "Discard",
+    "quantityWarning": "Please verify numbers, durations, and missing units before submitting.",
+    "play": "Speak",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop Speech",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "speed": "Speed",
+    "modelDerivedBadge": "Model-Derived Timing",
+    "acousticDpBadge": "Acoustic DP Aligned",
+    "envelopeBadge": "Envelope Fallback"
+  },
+  "safety": {
+    "bannerTitle": "Urgent Safety Notice",
+    "bannerBody": "Your input may include emergency warning signs. Seek immediate emergency medical care or call local emergency services right away.",
+    "pendingReview": "Safety rules remain under research status awaiting qualified clinician review."
+  },
+  "summary": {
+    "title": "Structured Research Assessment Summary",
+    "probabilityNote": "Legacy 49-pathology scores are calibrated research model outputs, not clinical diagnoses.",
+    "associationNote": "Association relevance scores are NOT disease probabilities.",
+    "disclaimer": "Research prototype only — consult a licensed physician."
+  },
+  "settings": {
+    "title": "Accessibility, Graphics & Language Settings",
+    "graphicsTier": "Graphics Quality",
+    "reducedMotion": "Reduced Motion",
+    "textScale": "Text Size",
+    "voiceLicense": "Voice License",
+    "fallback2d": "2D Accessible Mode"
+  }
+}

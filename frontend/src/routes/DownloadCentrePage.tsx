@@ -20,14 +20,14 @@ const PACKS: PackItem[] = [
   {
     id: "sympakin-core",
     title: "Windows Core Application + Local Companion",
-    size: "23.21 MB (9.1.1rc1 verified ZIP; 9.2.0 candidate built locally)",
+    size: "23.23 MB (9.2.0 verified ZIP; 9.2.1 final candidate built locally)",
     required: true,
     features: "Bayesian reasoning (49 synthetic pathologies), adaptive EIG questioning, curated NLP, 3D doctor, interactive anatomy, offline SQLite sessions, loopback pairing.",
     hardware: "4 GB RAM minimum, dual-core CPU, WebGL or 2D fallback",
     license: "MIT (source); CC0-1.0 / CC-BY-SA-2.1-JP (3D assets)",
     status: "Eligible for GitHub Releases (< 2 GiB asset limit)",
     prerequisites: "Requires Python 3.13 + pinned lockfile install (not a self-contained EXE installer).",
-    sha256: "7917a64e7749005ffda05a299e9b872ac9e53222141508d63d805aea54c867ce (9.1.1rc1 baseline)",
+    sha256: "See releases/9.2.1/SHA256SUMS.txt",
   },
   {
     id: "sympakin-asr-en",

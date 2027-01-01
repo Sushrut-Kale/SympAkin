@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use SympAkin in academic research, please cite it using this metadata."
+title: "SympAkin: An Offline Adaptive Medical Symptom Assessment Research Framework"
+version: "9.1.0"
+date-released: "2026-12-31"
+authors:
+  - family-names: "Kale"
+    given-names: "Sushrut"
+license: "MIT"
+keywords:
+  - "medical-informatics"
+  - "bayesian-inference"
+  - "expected-information-gain"
+  - "offline-nlp"
+  - "multilingual"
+  - "digital-human"

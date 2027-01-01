@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-sans-devanagari";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+
+:root {
+  --bg-primary: #F7FBFF;
+  --surface-white: #FFFFFF;
+  --surface-soft-blue: #E1EFF8;
+  --sky-blue: #65B6DF;
+  --action-blue: #216690;
+  --action-blue-hover: #2874A8;
+  --navy: #183247;
+  --text-primary: #183247;
+  --text-secondary: #516575;
+  --border-subtle: #DCE8F0;
+  --teal-accent: #1D7874;
+  --confirmed: #1E6B52;
+  --uncertain: #8A5E14;
+  --emergency: #B42318;
+  --text-scale: 1;
+}
+
+html {
+  font-family: 'Inter Variable', 'Inter', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: calc(16px * var(--text-scale));
+  line-height: 1.55;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.font-devanagari {
+  font-family: 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', 'Inter Variable', sans-serif;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+*:focus-visible {
+  outline: 2px solid #398DC5;
+  outline-offset: 2px;
+}
+
+.hospital-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE8F0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(24, 50, 71, 0.05);
+}
+
+.high-contrast .hospital-card {
+  border-color: #6B899F;
+  border-width: 1.5px;
+}
+
+.reception-title {
+  font-family: Georgia, Cambria, serif;
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  line-height: 1.08;
+  color: #184340;
+}
+.research-notice {
+  display: flex;
+  gap: .75rem;
+  border-inline-start: 3px solid #347e75;
+  background: #edf6f3;
+  padding: .85rem 1rem;
+  color: #274c49;
+  font-size: .875rem;
+}
+@media print {
+  header, aside, .no-print {
+    display: none !important;
+  }
+  body, html {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .hospital-card {
+    box-shadow: none !important;
+    border-color: #9BB0C1 !important;
+  }
+}

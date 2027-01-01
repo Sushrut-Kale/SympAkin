@@ -10,6 +10,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 DISALLOWED_EXTENSIONS = {".exe", ".bat", ".cmd", ".ps1", ".vbs", ".js", ".dll", ".sh", ".msi", ".scr"}
+MAX_ARCHIVE_FILES = 2000
+MAX_DEFAULT_EXTRACT_BYTES = 4 * 1024 * 1024 * 1024  # 4 GiB hard ceiling
 REQUIRED_MANIFEST_KEYS = {
     "pack_id",
     "version",
@@ -37,7 +39,7 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def validate_manifest(manifest: dict[str, Any], *, app_version: str = "9.2.0") -> None:
+def validate_manifest(manifest: dict[str, Any], *, app_version: str = "9.2.1") -> None:
     missing = REQUIRED_MANIFEST_KEYS - set(manifest.keys())
     if missing:
         raise ModelPackError(f"Manifest missing required fields: {sorted(missing)}")
@@ -62,8 +64,9 @@ def install_model_pack(
     manifest: dict[str, Any],
     install_root: Path,
     *,
-    app_version: str = "9.2.0",
+    app_version: str = "9.2.1",
     min_free_bytes: int | None = None,
+    max_extract_bytes: int | None = None,
 ) -> dict[str, Any]:
     """Validate checksum, disk space, and archive safety before atomically extracting a model pack."""
     validate_manifest(manifest, app_version=app_version)
@@ -92,23 +95,44 @@ def install_model_pack(
     try:
         with zipfile.ZipFile(archive_path, "r") as zf:
             members = zf.infolist()
+            if len(members) > MAX_ARCHIVE_FILES:
+                raise ModelPackError(f"Archive exceeds max member limit ({MAX_ARCHIVE_FILES}).")
+            size_limit = max_extract_bytes if max_extract_bytes is not None else min(MAX_DEFAULT_EXTRACT_BYTES, max(int(manifest["installed_bytes"]) * 2, 1024 * 1024))
             expected_by_path = {e["path"]: e["sha256"].lower() for e in manifest["files"]}
             seen: set[str] = set()
+            seen_members: set[str] = set()
+            extracted_total = 0
             for info in members:
+                # Reject symlinks embedded in ZIP archives
+                unix_mode = (info.external_attr >> 16) & 0o170000
+                if unix_mode == 0o120000:
+                    raise ModelPackError(f"Symlink blocked in archive: {info.filename}")
                 if info.is_dir():
                     continue
                 rel = PurePosixPath(info.filename.replace("\\", "/"))
                 if rel.is_absolute() or ".." in rel.parts:
                     raise ModelPackError(f"Path traversal blocked in archive: {info.filename}")
+                norm = rel.as_posix()
+                if norm in seen_members:
+                    raise ModelPackError(f"Duplicate archive member blocked: {norm}")
+                seen_members.add(norm)
                 if rel.suffix.lower() in DISALLOWED_EXTENSIONS:
                     raise ModelPackError(f"Executable file blocked in archive: {info.filename}")
+                if extracted_total + info.file_size > size_limit:
+                    raise ModelPackError("Archive extraction exceeds declared size cap (possible archive bomb).")
                 dest = (staging / Path(*rel.parts)).resolve()
                 if not str(dest).startswith(str(staging.resolve())):
                     raise ModelPackError(f"Extraction escape blocked: {info.filename}")
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 with zf.open(info, "r") as src, dest.open("wb") as out:
-                    shutil.copyfileobj(src, out)
-                norm = rel.as_posix()
+                    while True:
+                        chunk = src.read(65536)
+                        if not chunk:
+                            break
+                        extracted_total += len(chunk)
+                        if extracted_total > size_limit:
+                            raise ModelPackError("Streamed extraction exceeded size cap (possible archive bomb).")
+                        out.write(chunk)
                 if norm in expected_by_path:
                     if _sha256_file(dest) != expected_by_path[norm]:
                         raise ModelPackError(f"File checksum mismatch inside pack: {norm}")

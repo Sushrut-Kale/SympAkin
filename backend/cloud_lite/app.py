@@ -171,6 +171,16 @@ def create_cloud_lite_app() -> FastAPI:
         cl = request.headers.get("content-length")
         if cl and cl.isdigit() and int(cl) > MAX_BODY_BYTES:
             return JSONResponse(status_code=413, content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Request exceeds Cloud Lite 16 KB limit."})
+        # True streamed body size enforcement (prevents chunked transfer bypass)
+        if request.method in ("POST", "PUT", "PATCH"):
+            chunks: list[bytes] = []
+            total = 0
+            async for chunk in request.stream():
+                total += len(chunk)
+                if total > MAX_BODY_BYTES:
+                    return JSONResponse(status_code=413, content={"correlation_id": corr_id, "error_code": "PAYLOAD_TOO_LARGE", "message": "Streamed request exceeds Cloud Lite 16 KB limit."})
+                chunks.append(chunk)
+            request._body = b"".join(chunks)
         client_ip = request.client.host if request.client else "unknown"
         if request.url.path != "/health/live":
             try:
@@ -181,6 +191,7 @@ def create_cloud_lite_app() -> FastAPI:
         resp.headers["X-Correlation-ID"] = corr_id
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["Referrer-Policy"] = "no-referrer"
         resp.headers["Cache-Control"] = "no-store"
         return resp
 

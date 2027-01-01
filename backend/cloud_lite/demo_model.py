@@ -13,7 +13,7 @@ from typing import Any
 
 import numpy as np
 
-DEMO_VERSION = "9.2.0-cloud-lite-demo"
+DEMO_VERSION = "9.2.1-cloud-lite-demo"
 
 DEMO_CONDITIONS: list[dict[str, str]] = [
     {"id": "DEMO_URI", "name": "Synthetic Upper Respiratory Pattern"},

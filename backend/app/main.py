@@ -86,6 +86,34 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
                 chunks.append(chunk)
             request._body = b"".join(chunks)
 
+        # Cross-origin non-loopback /api/v1/* enforcement (Section 51: never rely on CORS alone!)
+        if request.method != "OPTIONS" and request.url.path.startswith("/api/v1/"):
+            origin = request.headers.get("origin")
+            if origin:
+                from urllib.parse import urlparse as _urlparse
+                o_host = (_urlparse(origin).hostname or "").lower()
+                if o_host not in ("127.0.0.1", "localhost", "::1"):
+                    from companion.pairing import validate_loopback_host as _val_host
+                    if not _val_host(request.headers.get("host")):
+                        return JSONResponse(status_code=403, content={"correlation_id": corr_id, "error_code": "HOST_REJECTED", "message": "Non-loopback Host header rejected."})
+                    exempt = {
+                        "/api/v1/companion/health",
+                        "/api/v1/companion/version",
+                        "/api/v1/companion/status",
+                        "/api/v1/companion/pairing/start",
+                        "/api/v1/companion/pairing/complete",
+                    }
+                    if request.url.path not in exempt:
+                        pm = getattr(app.state, "pairing_manager", None)
+                        if pm is None:
+                            return JSONResponse(status_code=401, content={"correlation_id": corr_id, "error_code": "COMPANION_UNAUTHORIZED", "message": "Pairing manager unavailable."})
+                        try:
+                            pm.validate_token(request.headers.get("x-companion-token"), origin)
+                        except Exception as exc:
+                            code = getattr(exc, "status_code", 401)
+                            det = getattr(exc, "detail", {"error_code": "COMPANION_UNAUTHORIZED", "message": "Cross-origin access requires paired companion token."})
+                            return JSONResponse(status_code=code, content={"correlation_id": corr_id, **(det if isinstance(det, dict) else {"message": str(det)})})
+
         client_ip = request.client.host if request.client else "unknown"
         try:
             if not (request.method == "GET" and request.url.path.startswith("/assets/")):

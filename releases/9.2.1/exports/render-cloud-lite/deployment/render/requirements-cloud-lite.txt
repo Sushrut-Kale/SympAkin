@@ -1,0 +1,6 @@
+# Ultra-lightweight Cloud Lite runtime closure (Linux/Windows compatible — ZERO PyTorch/CUDA/DuckDB/ONNX/PyMuPDF)
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+numpy==2.5.5
+starlette==1.11.2

@@ -109,12 +109,32 @@ def main() -> None:
         if any(seg in p.relative_to(ROOT / "documentation").parts for seg in ("guides", "architecture", "reference", "research")) or p.parent == ROOT / "documentation":
             doc_files.append(p)
 
+    # 5. Clean unified public GitHub monorepo export (allowlisted, zero datasets/weights/venvs/.git!)
+    pub_files = [
+        ROOT / "README.md",
+        ROOT / "LICENSE",
+        ROOT / "CHANGELOG.md",
+        ROOT / "CITATION.cff",
+        ROOT / "SECURITY.md",
+        ROOT / "CONTRIBUTING.md",
+        ROOT / ".gitignore",
+    ] + vercel_files + render_files + companion_files + [
+        ROOT / "backend/tests/test_v9_2_hybrid_and_pairing.py",
+    ] + doc_files
+
     results = [
         export_tree("vercel-frontend", vercel_files, args.output),
         export_tree("render-cloud-lite", render_files, args.output),
         export_tree("local-companion", companion_files, args.output),
         export_tree("public-docs", doc_files, args.output),
+        export_tree("public-github-repo", pub_files, args.output),
     ]
+    # Add GitHub Actions CI workflow into public-github-repo/.github/workflows/ci.yml
+    ci_src = ROOT / "deployment/github/ci.yml"
+    if ci_src.is_file():
+        ci_dst = args.output / "public-github-repo/.github/workflows/ci.yml"
+        ci_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ci_src, ci_dst)
     report = {"output_dir": str(args.output), "exports": results, "all_scans_clean": all(r["scan_clean"] for r in results)}
     (args.output / "EXPORT_REPORT.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
