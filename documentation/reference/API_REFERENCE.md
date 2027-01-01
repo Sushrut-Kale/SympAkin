@@ -1,6 +1,6 @@
-# API Reference (SympAkin 9.2.0)
+# API Reference (SympAkin 9.2.1)
 
-Full Local Core OpenAPI specification is captured at [`../../releases/9.1.1rc1/evidence/openapi.json`](../../releases/9.1.1rc1/evidence/openapi.json). Below are the new **9.2.0 Hybrid Cloud–Edge** endpoints added on top of the 53 existing routes.
+The Local Core OpenAPI specification (`releases/9.1.1rc1/evidence/openapi.json` in the full research workspace) documents the 53 core routes. Below are the **9.2.1 Hybrid Cloud–Edge** endpoints added on top.
 
 ## System Capabilities (Cloud Lite & Local)
 - `GET /api/v1/system/capabilities` — Returns the 20-capability registry, `operating_mode`, `execution_profile`, and privacy-safe hardware summary (omitted on Cloud Lite).

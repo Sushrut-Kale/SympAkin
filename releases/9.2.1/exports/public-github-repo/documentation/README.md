@@ -1,6 +1,6 @@
-# SympAkin Canonical Documentation (9.2.0)
+# SympAkin Canonical Documentation (9.2.1)
 
-Welcome to the canonical documentation for **SympAkin 9.2.0 (Hybrid Cloud–Edge Deployment-Ready Candidate)**. Historical phase reports remain preserved under [`../releases/v9.1.0/`](../releases/v9.1.0/) and [`../releases/9.1.1rc1/`](../releases/9.1.1rc1/).
+Welcome to the canonical documentation for **SympAkin 9.2.1 (`SYMPAKIN_V9_2_1_FINAL_HYBRID_RESEARCH`)**. Historical phase reports are archived separately from the public source export.
 
 ## Guides
 - [User Guide](guides/USER_GUIDE.md) — Using Cloud Lite, consultations, anatomy, downloads, and offline mode.

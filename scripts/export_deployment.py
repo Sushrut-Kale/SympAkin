@@ -103,12 +103,15 @@ def main() -> None:
         ROOT / "LICENSE",
     ]
 
-    # 4. Public Documentation export (canonical documentation/README.md + guides/ + architecture/ + reference/ + research/ only!)
+    # 4. Public Documentation export (canonical documentation/README.md + guides/ + architecture/ + reference/ + research/ + curated screenshots only!)
     doc_files = [ROOT / "README.md", ROOT / "LICENSE", ROOT / "CHANGELOG.md", ROOT / "CITATION.cff", ROOT / "documentation/README.md"]
     for sub in ("guides", "architecture", "reference", "research"):
         sd = ROOT / "documentation" / sub
         if sd.is_dir():
             doc_files.extend(p for p in sd.rglob("*.md") if p.is_file())
+    ss_dir = ROOT / "documentation/assets/screenshots"
+    if ss_dir.is_dir():
+        doc_files.extend(p for p in ss_dir.glob("*.png") if p.is_file())
 
     # 5. Clean unified public GitHub monorepo export (allowlisted, zero datasets/weights/venvs/.git!)
     pub_files = [

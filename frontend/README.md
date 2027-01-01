@@ -1,23 +1,20 @@
-# SympAkin V6.0-A Virtual Hospital Frontend
+# SympAkin Virtual Hospital Frontend (`9.2.1`)
 
-Offline-capable React + TypeScript + Three.js / React Three Fiber frontend for the SympAkin Adaptive Medical Research Assessment Backend.
+Hybrid cloud–edge React 19 + TypeScript + Three.js / React Three Fiber frontend for SympAkin (`CLOUD_LITE`, `LOCAL_CORE`, `LOCAL_FULL`, and `OFFLINE_LOCAL`).
 
 ## Architecture Overview
-- **Zero External Inference / Cloud Dependencies:** Connects exclusively to the local SympAkin FastAPI loopback server (`/api/*`, `/health/*`) via Vite proxy or same-origin hosting.
-- **Content-Security-Policy:** Restricts scripts, styles, fonts, images, and network requests strictly to `'self'`, `data:`, and `blob:`. Fonts are bundled locally via `@fontsource-variable/inter`.
-- **Confirmation-First Evidence Architecture (`DEF_01` Hardened):** `CONFIRM` payloads strip all editable fields (`proposal_id` + `action` only); corrections require explicit two-step `CORRECT` staging followed by explicit `CONFIRM`.
-- **3D Doctor & Consultation Room:** Genuine rigged CC0 adult doctor character (`doctor_primary.glb` + LOD1/LOD2), facial morph targets, 15 skeletal animations driven deterministically by backend events via `DoctorStateMachine.ts`, bounded camera presets, adaptive quality tiers (`AUTO`, `HIGH`, `BALANCED`, `LOW`, `2D_FALLBACK`), and accessible 2D fallback (`doctor_fallback_portrait.svg`).
+- **Zero External AI Inference:** Connects either to the lightweight synthetic Cloud Lite API (opt-in online demo) or to the loopback SympAkin FastAPI backend (`127.0.0.1`) with explicit pairing and no silent cloud fallback.
+- **Content-Security-Policy:** Restricts scripts, styles, fonts, images, and network requests strictly via `vercel.json` / local headers. Fonts are bundled locally via `@fontsource-variable/inter` and Noto Sans Devanagari.
+- **Confirmation-First Evidence Architecture:** `CONFIRM` payloads carry server-issued proposal IDs and HMAC tags only; corrections require explicit two-step staging followed by confirmation.
+- **3D Doctor & Consultation Room:** Rigged adult doctor character (`doctor_primary.glb` + LOD1/LOD2), facial morph targets, skeletal animations driven deterministically by backend events, bounded camera presets, adaptive quality tiers (`AUTO`, `HIGH`, `BALANCED`, `LOW`, `2D_FALLBACK`), and accessible 2D fallback (`doctor_fallback_portrait.svg`).
 
 ## Local Development Commands
 ```powershell
-# Recommended one-command local launch (backend + CUDA NLP worker + frontend)
-S:\SympAkin\scripts\start_sympakin_dev.ps1
-
-# Verify environment & required local assets
-S:\SympAkin\scripts\check_sympakin_environment.ps1
+# Run from the repository root (one-command local core launch)
+.\Start-SympAkin.bat
 
 # Run strict TypeScript check, ESLint, Vitest unit tests, & production build
-cd S:\SympAkin\frontend
+cd frontend
 npm run typecheck
 npm run lint
 npm test

@@ -4,7 +4,7 @@
     {
       "export": "vercel-frontend",
       "files": 106,
-      "bytes": 42719704,
+      "bytes": 42719566,
       "scan_clean": true
     },
     {
@@ -21,14 +21,14 @@
     },
     {
       "export": "public-docs",
-      "files": 19,
-      "bytes": 40737,
+      "files": 23,
+      "bytes": 901864,
       "scan_clean": true
     },
     {
       "export": "public-github-repo",
-      "files": 149,
-      "bytes": 42863928,
+      "files": 153,
+      "bytes": 43724917,
       "scan_clean": true
     }
   ],

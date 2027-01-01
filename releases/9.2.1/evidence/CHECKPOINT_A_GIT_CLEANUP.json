@@ -1,0 +1,98 @@
+{
+    "checkpoint":  "A",
+    "c_temp_removed":  [
+                           {
+                               "name":  "candidate-ui",
+                               "bytes":  484486917
+                           },
+                           {
+                               "name":  "candidate-preview",
+                               "bytes":  149681590
+                           },
+                           {
+                               "name":  "V9.1 α",
+                               "bytes":  149625147
+                           },
+                           {
+                               "name":  "browser regression",
+                               "bytes":  50844392
+                           },
+                           {
+                               "name":  "Relocated λ core",
+                               "bytes":  47689089
+                           },
+                           {
+                               "name":  "tmpjw5kf7ki",
+                               "bytes":  47667720
+                           },
+                           {
+                               "name":  "Final verified core α",
+                               "bytes":  47638292
+                           },
+                           {
+                               "name":  "Final local core α",
+                               "bytes":  47638143
+                           },
+                           {
+                               "name":  "verified portfolio",
+                               "bytes":  40949593
+                           },
+                           {
+                               "name":  "static-showcase-check",
+                               "bytes":  38619514
+                           },
+                           {
+                               "name":  "static showcase",
+                               "bytes":  38619514
+                           },
+                           {
+                               "name":  "package",
+                               "bytes":  24350896
+                           },
+                           {
+                               "name":  "app-before-supervisor.zip",
+                               "bytes":  24334787
+                           }
+                       ],
+    "s_physical_delta_bytes":  949362688,
+    "backup_branches_preserved":  [
+                                      "backup/local-9.1.1rc1-with-model-pack",
+                                      "backup/v9.1.0-unpushed-history"
+                                  ],
+    "git_fsck_before":  "",
+    "c_physical_delta_bytes":  1328115712,
+    "s_free_before_bytes":  88069349376,
+    "git_logical_removed_bytes":  948951629,
+    "git_removed":  [
+                        {
+                            "path":  ".git\\objects\\pack\\tmp_pack_QGZGe4",
+                            "bytes":  942931968,
+                            "sha256":  "f4b612030b6ac3d785023ba9d8544a8118f58fd2c052a0d5c82c6d0967772212",
+                            "last_write":  "2026-12-30T13:22:29.0313785Z"
+                        },
+                        {
+                            "path":  ".git\\objects\\0c\\tmp_obj_fcHQDO",
+                            "bytes":  3538944,
+                            "sha256":  "304af75c3eb61f52a8e26401978f3b534702a009a179463ead9b579a4bc3ea39",
+                            "last_write":  "2026-12-27T11:45:21.0131515Z"
+                        },
+                        {
+                            "path":  ".git\\objects\\e8\\tmp_obj_yBa5GC",
+                            "bytes":  2480717,
+                            "sha256":  "3b24d0a0815473c265cc955c3ce3150e8596679cba2ffa91415b4e2484e39dc4",
+                            "last_write":  "2026-12-31T15:32:41.6532915Z"
+                        }
+                    ],
+    "c_free_before_bytes":  156769263616,
+    "s_free_after_bytes":  89018712064,
+    "c_temp_logical_removed_bytes":  1192145594,
+    "git_fsck_after":  "missing tree bc05ccc0d847b5a8d344efb7f6c2cabd6975e8f4\r\nmissing tree 141306d0a3a81a59215adc444ac437a9007a1013\r\nmissing blob aa13bbfe3237dd82ac90f1912dd22d7822d0bf80\r\nmissing tree ab15c23e4dd324a278cd11728dc4467ea3763ec0\r\nmissing blob 543066e92794adc8a738d555eca9df5a3e20619e\r\nmissing blob 325a15c09a40e243e080403f8a6a8e61fc9e0994\r\nmissing tree 477938a08a6f22ccb8e5154fa8438f603096b3a3\r\nmissing tree bc85f45322e212212db01c48f14f1e6dbe1aeb58\r\nmissing tree fa8718b97cfe2d76fd75d89cfa6a93339ce1197a\r\nmissing tree a49f6e4d31438c87b32ba7d56b292918eb150466\r\nmissing tree 34a17b7693af3b9f50813f71cc21da0609ae2b08\r\nmissing tree fdc96a83b78f6b62ab8e8afa7f7f2d6036552ef8\r\nmissing tree dedb4d0f2e81256fdd134c92cf705a2ebbcb28c1",
+    "git_fsck_recheck":  {
+                             "exit_code":  0,
+                             "non_dangling_errors":  0,
+                             "dangling_count":  24771,
+                             "all_13_previously_flagged_objects_present":  true,
+                             "note":  "Transient mid-commit race while external tool created commit db6676e; re-running git fsck --full --no-progress exited 0 with zero missing/corrupt objects, and git cat-file -t confirmed all 13 SHA-1s exist as valid tree/blob objects."
+                         },
+    "c_free_after_bytes":  158097379328
+}

@@ -2,26 +2,26 @@
 
 **A hybrid cloud–edge medical symptom-assessment research platform combining confirmation-first Bayesian inference, adaptive expected information gain (EIG) questioning, local medical NLP, offline speech intelligence, interactive 3D anatomy, and a rigged virtual doctor.**
 
-**Version `9.2.1` (`SYMPAKIN_V9_2_1_FINAL_HYBRID_RESEARCH`)** · Original frozen release [`releases/v9.1.0/`](releases/v9.1.0/) · Audit baseline [`releases/9.1.1rc1/`](releases/9.1.1rc1/) · Developer: **Sushrut Kale**
+**Version `9.2.1` (`SYMPAKIN_V9_2_1_FINAL_HYBRID_RESEARCH`)** · Developer: **Sushrut Kale**
 
 > **Research & Educational Disclaimer:** SympAkin is **not** a clinically validated diagnostic device and is **not** a replacement for a qualified physician. Public Cloud Lite runs synthetic research demonstrations only. For a medical emergency, contact local emergency services immediately.
 
-![SympAkin Reception](releases/9.1.1rc1/portfolio/screenshots/01-reception.png)
+![SympAkin Reception](documentation/assets/screenshots/01-reception.png)
 
 ## Live Deployment Links (Not Yet Publicly Deployed)
 
-Deployment configurations are ready under [`deployment/`](deployment/), pending explicit authorization to publish:
+Deployment configurations are ready under [`deployment/`](deployment/), pending live deployment authorization:
 
 - **Website (Vercel Hobby — non-commercial):** `[pending Vercel URL]`
 - **Online Demo API (Render Free — 512 MB RAM):** `[pending Render URL]`
 - **Download Centre & Releases (GitHub Releases):** `[pending GitHub Release URL]`
-- **Recorded Walkthrough (Local WebM):** [`releases/9.1.1rc1/portfolio/consultation.webm`](releases/9.1.1rc1/portfolio/consultation.webm)
+- **Recorded Walkthrough:** Available in the project portfolio release package (`consultation.webm`).
 
 ## Key Screenshots
 
 | Reception | Confirmation-First Queue | Interactive 3D Anatomy | Safety Escalation |
 | --- | --- | --- | --- |
-| ![Reception](releases/9.1.1rc1/portfolio/screenshots/01-reception.png) | ![Confirmation](releases/9.1.1rc1/portfolio/screenshots/03-confirmation.png) | ![Anatomy](releases/9.1.1rc1/portfolio/screenshots/09-skeletal.png) | ![Safety](releases/9.1.1rc1/portfolio/screenshots/15-safety.png) |
+| ![Reception](documentation/assets/screenshots/01-reception.png) | ![Confirmation](documentation/assets/screenshots/03-confirmation.png) | ![Anatomy](documentation/assets/screenshots/09-skeletal.png) | ![Safety](documentation/assets/screenshots/15-safety.png) |
 
 ## Why SympAkin?
 
@@ -125,29 +125,29 @@ $$I(q) = H(D \mid E) - \sum_v P(v \mid E, q)\, H(D \mid E, q, v)$$
 
 *Not clinical diagnostic accuracy. Adaptive Top-1 dips slightly between 15 and 20 questions.*
 
-### Engineering Verification (9.1.1rc1 Baseline & 9.2.0 Hybrid Additions)
+### Engineering Verification (9.1.1rc1 Baseline & 9.2.1 Hybrid Release)
 
 - **9.1.1rc1 Python / Frontend / Browser**: **170/170** Python tests, **41/41** Vitest tests, ESLint exit `0`, **21-step** packaged browser journey (`0` JS/HTTP/external errors), **0** automated `axe-core` WCAG 2.0/2.1 AA violations across 6 routes, **0** overflows across 8 viewports (`360–2560 px`).
 - **9.1.1rc1 Local Core Performance** (RTX 5050 Laptop, 15.71 GB RAM, Intel UHD headless D3D11): cold startup `2.08 s`, warm RSS `349.04 MB`, `start+NLP` p50 `37.8 ms`, `confirm+EIG` p50 `25.5 ms`, Bayesian posterior+entropy p50 `0.037 ms`, EIG p50 `0.227 ms`, consultation `58.16 FPS`, body map `59.39 FPS`.
-- **Sustained Workloads**: Low-resource 2D passed **`904.78 s`** (`136` cycles, `0` failures). Hardware soak (`9.1.1rc1`) was stopped early at user request at **`826.83 s / 3,600 s`** (`126` cycles, `0` failures; Gate 43 remains honestly open until a full 3,600 s run executes).
-- **9.2.1 Hybrid Tests, Multi-Browser & Post-Change Regression**: **`175/175`** Python tests passed (`hybrid`: 5, `backend-ml`: 84, `repository`: 20, `nlp`: 45, `neural`: 7, `voice`: 14), **`46/46`** Vitest tests, Chrome `159` + Edge `159` passed (`0` errors). See [`releases/9.2.1/evidence/FINAL_EXECUTION_REPORT.md`](releases/9.2.1/evidence/FINAL_EXECUTION_REPORT.md).
+- **Sustained Workloads**: Low-resource 2D passed **`904.78 s`** (`136` cycles, `0` failures). Hardware soak (`9.1.1rc1`) was stopped early at user request at **`826.83 s / 3,600 s`** (`126` cycles, `0` failures; full uninterrupted 3,600 s run remains pending before final freeze).
+- **9.2.1 Hybrid Tests, Multi-Browser & Post-Change Regression**: **`175/175`** Python tests passed (`hybrid`: 5, `backend-ml`: 84, `repository`: 20, `nlp`: 45, `neural`: 7, `voice`: 14), **`46/46`** Vitest tests, Chrome `159` + Edge `159` passed (`0` errors). See [Evaluation & Limitations](documentation/research/EVALUATION_AND_LIMITATIONS.md).
 
 ## Project Structure
 
 ```text
 SympAkin/
-├── README.md, LICENSE, CHANGELOG.md, CITATION.cff, pyproject.toml, Start-SympAkin.bat
+├── README.md, LICENSE, CHANGELOG.md, CITATION.cff, SECURITY.md, CONTRIBUTING.md
 ├── backend/
-│   ├── app/              # Local FastAPI core, Bayesian/EIG, safety, SQLite, system/capabilities.py
+│   ├── app/system/       # Capability registry (20 runtime capabilities)
 │   └── cloud_lite/       # Minimal Render synthetic demo backend (zero heavy deps)
 ├── companion/            # Pairing security, model-pack manager, first-run launcher CLI
 ├── frontend/             # React 19 + Three.js + Routes (/downloads, /connect, /consultation, /body-map)
-├── ml/ nlp/ voice/       # Research ML, deterministic + neural NLP, offline ASR/TTS workers
-├── deployment/           # vercel/, render/, local/, release/ blueprints & guides
-├── scripts/              # build_candidate.py, export_deployment.py, launch_sympakin.py
-├── documentation/        # Canonical guides/, architecture/, reference/, research/
-└── releases/             # Frozen v9.1.0/, audit 9.1.1rc1/, hybrid candidate 9.2.0/
+├── deployment/           # vercel/, render/, local/, github/ CI configs & guides
+├── scripts/              # Local launcher (launch_sympakin.py)
+└── documentation/        # Canonical guides/, architecture/, reference/, research/, assets/
 ```
+
+*Note: Full local research modules (`ml/`, `nlp/`, `voice/`, frozen model weights, and private research datasets) are intentionally excluded from this public source repository and distributed separately where licensing permits.*
 
 ## Documentation Index
 
@@ -168,6 +168,6 @@ Start at [`documentation/README.md`](documentation/README.md) for:
 
 ## License & Citation
 
-SympAkin source code is licensed under the [MIT License](LICENSE). Third-party datasets, pretrained models, voices, and 3D assets retain their own terms — see [`releases/9.1.1rc1/evidence/FINAL_LICENSE_REGISTRY.csv`](releases/9.1.1rc1/evidence/FINAL_LICENSE_REGISTRY.csv) and [`CITATION.cff`](CITATION.cff).
+SympAkin source code is licensed under the [MIT License](LICENSE). Third-party datasets, pretrained models, voices, and 3D assets retain their own terms — see [Licensing & Registries](documentation/reference/LICENSING_AND_REGISTRIES.md) and [`CITATION.cff`](CITATION.cff).
 
 **Developer:** Sushrut Kale

@@ -1,11 +1,11 @@
-# Licensing & Registries (9.2.0)
+# Licensing & Registries (9.2.1)
 
 - **SympAkin source code**: [MIT License](../../LICENSE).
-- **Canonical registries** (918 entries audited in 9.1.1rc1):
-  - [`releases/9.1.1rc1/evidence/FINAL_LICENSE_REGISTRY.csv`](../../releases/9.1.1rc1/evidence/FINAL_LICENSE_REGISTRY.csv)
-  - [`releases/9.1.1rc1/evidence/FINAL_DATASET_REGISTRY.json`](../../releases/9.1.1rc1/evidence/FINAL_DATASET_REGISTRY.json) (147 entries)
-  - [`releases/9.1.1rc1/evidence/FINAL_MODEL_REGISTRY.json`](../../releases/9.1.1rc1/evidence/FINAL_MODEL_REGISTRY.json)
-  - [`releases/9.1.1rc1/evidence/FINAL_SBOM.json`](../../releases/9.1.1rc1/evidence/FINAL_SBOM.json)
+- **Canonical registries** (918 entries audited in 9.1.1rc1, archived in the full research workspace and release bundles):
+  - `releases/9.1.1rc1/evidence/FINAL_LICENSE_REGISTRY.csv`
+  - `releases/9.1.1rc1/evidence/FINAL_DATASET_REGISTRY.json` (147 entries)
+  - `releases/9.1.1rc1/evidence/FINAL_MODEL_REGISTRY.json`
+  - `releases/9.1.1rc1/evidence/FINAL_SBOM.json`
 
 ## Key Verified Local License Findings
 - **Resolved from local files**: SIDER (`CC-BY-NC-SA-4.0`), MedQuAD (`CC-BY-4.0`), MTS-Dialog (`CC-BY-4.0`), NCBI Disease (U.S. Government Public Domain), `kokoro-onnx` (`MIT`), `webgl-constants` (`MIT`).
