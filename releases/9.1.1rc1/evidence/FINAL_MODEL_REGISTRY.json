@@ -1,0 +1,398 @@
+[
+  {
+    "path": "artifacts/evaluation_v5_0_e/candidate_snapshot/artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
+    "bytes": 234952,
+    "sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/models/ddxplus_bayesian_eig_v3/model_weights.npz",
+    "bytes": 234952,
+    "sha256": "bed9633e70e3895b4f1917de858e113ac62dffb73d391f25713f8d3e8d771462",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/embeddings/paraphrase-multilingual-MiniLM-L12-v2/model.safetensors",
+    "bytes": 470641600,
+    "sha256": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-hi/pytorch_model.bin",
+    "bytes": 305826357,
+    "sha256": "b07f16822d80aabd93e5ae05ac7e0dbda18989ecb3942e926214ef13ddb593dd",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/translation/opus-mt-en-mr/pytorch_model.bin",
+    "bytes": 305260005,
+    "sha256": "7619e4ae0008aa04ff16af49ee61c0a8065c0b4a3c2017ae340795f929b85fdd",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/translation/opus-mt-hi-en/pytorch_model.bin",
+    "bytes": 304137561,
+    "sha256": "1f0cb6c0ebbf49e3a58a0d9f7b4f098caf7d055ff6fe40aee8582ba423f88210",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/translation/opus-mt-mr-en/pytorch_model.bin",
+    "bytes": 305260005,
+    "sha256": "c13141b235748a9e0ee5153d2ef0456cc1763b56cb18c3a5e9c4daa99f2538dc",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-en-indic-dist-200M/pytorch_model.bin",
+    "bytes": 847356994,
+    "sha256": "62fc971af4d806d3c3034587bcaee3c3bdfa7ec1400fe5b0f36787b14397886a",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/translation/rotary-indictrans2-indic-en-dist-200M/pytorch_model.bin",
+    "bytes": 847373378,
+    "sha256": "7dd9c49534c12a50da26222457d6b874d5473467be4a8afba5a0ea354b733341",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/onnx/model.onnx",
+    "bytes": 325500108,
+    "sha256": "9281f8616059bda80c18135a499071ed9fa9e67ea2f3cd5cf8027178c2f88a84",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/onnx/model_q8.onnx",
+    "bytes": 283189621,
+    "sha256": "5377c3fba0aeb5fe8363f9caa38f9ffa20959da50e40a49f501206b58becc1c3",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/voices/mf_asha.pt",
+    "bytes": 523420,
+    "sha256": "563090a5f61a8670f88c031cbf525bf627d56c3848431c38c3f95a29304a1937",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/voices/mf_mukta.pt",
+    "bytes": 523425,
+    "sha256": "07ce35cab66957efe28e6382e7ccc0b1bff160d7944900793af5868500bf1eb0",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/voices/mm_dnyanesh.pt",
+    "bytes": 523440,
+    "sha256": "02b98f5f2cdf5b34a75e6e801c19baf627b6e03dbe54242362f62660e00409db",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/tts/bol_tts_marathi_onnx/voices/mm_vivek.pt",
+    "bytes": 523425,
+    "sha256": "b207976db2de9e3ae71ca85eb374f0712960d9945204b9c196b6107ffd8e75e1",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/tts/piper_indic/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx",
+    "bytes": 63221984,
+    "sha256": "e82106e40596a508ee0fabea75cdcd0386cb2a7df87a26e81aef9b08d79eb592",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/multilingual_v7_1/models/tts/piper_indic/mr/mr_IN/google/medium/mr_IN-google-medium.onnx",
+    "bytes": 76768179,
+    "sha256": "c6a6e32a2e0791e0651a2df6758c46d06f1edf7c7041a0c2671657836343ccf0",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/context/distilbert_assertion/model.safetensors",
+    "bytes": 267838720,
+    "sha256": "e56811a35ba4aaec46bcf466107c9219bf225dd08d17f46bac3f92f8f8b2b1e8",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/context/distilbert_experiencer/model.safetensors",
+    "bytes": 267835644,
+    "sha256": "8f25fe53246536032de1c376f007bb26ff155b346b65daacd1a111cd8ba3b233",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/context/distilbert_temporality/model.safetensors",
+    "bytes": 267835644,
+    "sha256": "ccbf1814c5e36a40f0e490f62ef057f4d14a27e6e2d593f94fa2f614ce7e929d",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/context/multitask_distilbert/model.safetensors",
+    "bytes": 265462608,
+    "sha256": "ee5a55c98c9e3962fa6d54b7bd9c65ca6b63a9efdc5d8455e58b7c5c270b00d6",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/context/multitask_distilbert/multitask_heads.safetensors",
+    "bytes": 31216,
+    "sha256": "1b78401a39e1f8edd63639901e7ce0f535aed1e13e7f52d8d55d0cea95367a19",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/context/tfidf_assertion/weights.npz",
+    "bytes": 250878,
+    "sha256": "5f4df4c74772eb0272d7a6fff119b2943f74a5912ab49ed7fb5d43763d5d10f8",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/context/tfidf_experiencer/weights.npz",
+    "bytes": 191495,
+    "sha256": "3a6043b36f56e9a80f827064dff6ca4e7fa4b4853dafb790c5891b5e06098c05",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/context/tfidf_temporality/weights.npz",
+    "bytes": 192129,
+    "sha256": "b0ddb23db1291e9ef5cbaab7691cb9386cd55f15a12d4e4d8d38713f1672fe18",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/dialogue/distilbert_answer/model.safetensors",
+    "bytes": 267835644,
+    "sha256": "92270681c9ee8182ead209ba2b2e008bbf581be604e041afbafca87bcd5eab44",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/dialogue/tfidf_answer/weights.npz",
+    "bytes": 242112,
+    "sha256": "2a2a90879416d717342afdf28ee5edeccbb00b955dae64512a05391a2f254f58",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/ner/biomedbert_gold_plus_weak_s42/model.safetensors",
+    "bytes": 435636076,
+    "sha256": "cfabf3ee6358c9740625bdea60c1a89b5789fa85c191ebba5a362c0e88708241",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/ner/biomedbert_gold_s42/model.safetensors",
+    "bytes": 435636076,
+    "sha256": "74aa1092e7b7d663a91602dff5cc9208d010e7994534705b07b948d460e755cf",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/ner/distilbert_gold_s42/model.safetensors",
+    "bytes": 265510004,
+    "sha256": "652d14f547a597f2239325bc53088fe5541424842eb0b5727cbfec201d57e278",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/ner/distilbert_gold_weighted_s42/model.safetensors",
+    "bytes": 265510004,
+    "sha256": "ae5f32d243aee5bf22cc4d987720180f00072b831789306f032536da4f5c6cbe",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/semantic/all_minilm_l6_v2_ft/model.safetensors",
+    "bytes": 90864192,
+    "sha256": "98172ca7f9a3110be365bd72cdedc4208d4d9c0ffd84f606c5afea032951e01b",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/nlp_v4_0_c/checkpoints/semantic/bge_small_en_v1_5_ft/model.safetensors",
+    "bytes": 133462128,
+    "sha256": "9f7b449b0d84f12bd4e596370ace84a74f97af28cc23b14b81c432c873711751",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/probabilistic_v5_0_c/models/ddxplus_logreg_v5c_weights.npz",
+    "bytes": 143200,
+    "sha256": "b09f62aa02d67fe6895cb9a1c49b89f5d7b2d29dcfa6a01154bd6254395ac944",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/probabilistic_v5_0_c/models/ddxplus_mixed_parent_nb_v5c_weights.npz",
+    "bytes": 235218,
+    "sha256": "cb473ad5e75cfbe34c8d9b17d765d538983cfe14b2f5e707dd5f136be9b4cdda",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/probabilistic_v5_0_c/models/namcs_ambulatory_nb_v5c_weights.npz",
+    "bytes": 10470,
+    "sha256": "b85c8f75607df553b4a9bbcf781b2a7c3e9fefb88a9f21e667ae0c5232bbae11",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/probabilistic_v5_0_c/models/nhamcs_ed_logreg_v5c_weights.npz",
+    "bytes": 34224,
+    "sha256": "d344694f9590de8787ebc3d4694524420999a689e78eb94f1db3e85272097a02",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/probabilistic_v5_0_c/models/nhamcs_ed_nb_v5c_weights.npz",
+    "bytes": 34630,
+    "sha256": "4c561f5769264d405cf4a6a798222eb3d859e8994f723c217219c784d4ad06b6",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-apex/model.safetensors",
+    "bytes": 1617825448,
+    "sha256": "5560830fe8fa09b8cdf1b5926d0cc39a2586eadaad685d809e156432c4ebca80",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/system_v8_0/models/asr/whisper-hindi2hinglish-swift/model.safetensors",
+    "bytes": 290403936,
+    "sha256": "235b2a5dfee28f64da3659954f8f644decc82dada8a07971b9a2246ded9594cb",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/system_v8_0/models/asr/whisper-large-v3-turbo/model.safetensors",
+    "bytes": 1617824864,
+    "sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/system_v8_0/models/asr/whisper-medium-marathi/model.safetensors",
+    "bytes": 3055544304,
+    "sha256": "87855ffcce906ca8d3438e86c37699c40f52edfd86007c903199795da8d4ef2c",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/system_v8_0/models/asr/whisper-small-marathi/pytorch_model.bin",
+    "bytes": 967102601,
+    "sha256": "71eef89c39dbbffde05acc0b9263f27e31b32e319ccc4c0d5f51b5f895daba73",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/system_v8_0/models/embeddings/marathi-sentence-bert-nli/pytorch_model.bin",
+    "bytes": 950291505,
+    "sha256": "9a7f4ec8d2268a448037f255a09f66830bae83a4330fc00c941e5aa84bfcc191",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/system_v8_0/models/embeddings/multilingual-e5-small/model.safetensors",
+    "bytes": 470641600,
+    "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/system_v8_0/models/transliteration/indicxlit/indicxlit-en-indic-v1.0/transformer/indicxlit.pt",
+    "bytes": 138135425,
+    "sha256": "2f03fe0dfb2edc40f3c11f9293c4feda4fa8ed5366fec2981391606f224a09f7",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/model.fp32.safetensors",
+    "bytes": 664561848,
+    "sha256": "73ace7d54a06f532ddb8a865488a061eea97093e7931d26c5e2dd90daeeaaf1b",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/model.safetensors",
+    "bytes": 332297344,
+    "sha256": "b1312c5e27c750ea877235ae51b47b9b42d1298d17d387bec4b58a00fe644f50",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model.onnx",
+    "bytes": 312110390,
+    "sha256": "e66463191601bbd1cad460433dfba364b6a329a6370b6f92aabdcea21fdb2729",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_merged.onnx",
+    "bytes": 312283332,
+    "sha256": "b0dbb4be7ad95608c78e95e40aeeaa295318eeecfe2ba2ee62173016f083fa18",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_merged_quantized.onnx",
+    "bytes": 79750697,
+    "sha256": "c9b2f6ad89dfded7c52f2744accb15a413c425ba339ca560fd88d1c6187d6b43",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_model_quantized.onnx",
+    "bytes": 79483034,
+    "sha256": "c975f0f8d12abc14584d385dd66f0fd47b9aa37dcde2c72e73596b2c9e8563d3",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_with_past_model.onnx",
+    "bytes": 293196105,
+    "sha256": "d29285fd429c1d6c4bde447048190a0dc9f87f8023aa3b128b08b1dea5751181",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/decoder_with_past_model_quantized.onnx",
+    "bytes": 74706640,
+    "sha256": "f3ff77a9ab54987d2cef3a951142489c3a1125f2876e940c62bcc97ce0127d5e",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/encoder_model.onnx",
+    "bytes": 352839390,
+    "sha256": "a4965e975c7a3fdd353d00228fba9a1a02ffc4aebc279219b2b27b11b360ce9f",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/distil-small.en/onnx/encoder_model_quantized.onnx",
+    "bytes": 92324820,
+    "sha256": "3b5945b90be2ae313f688f5f8b2ccc28626961a423adcc1dabc0c3c5dcdaac99",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/whisper-base.en/model.safetensors",
+    "bytes": 290401888,
+    "sha256": "d4dd5542fd6a1d35639e21384238f3bfe6c557c849d392b5905d33ee29e71db5",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/whisper-small/model.safetensors",
+    "bytes": 966995080,
+    "sha256": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/whisper-small.en/model.safetensors",
+    "bytes": 966992008,
+    "sha256": "6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/asr/whisper-tiny.en/model.safetensors",
+    "bytes": 151060136,
+    "sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/tts/kokoro_v1_0/kokoro-v1.0.onnx",
+    "bytes": 325505369,
+    "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/tts/kokoro_v1_0/voices-v1.0.bin",
+    "bytes": 28214398,
+    "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/tts/piper/en_GB-alan-medium.onnx",
+    "bytes": 63221984,
+    "sha256": "149984ff0aedb53d9d5a0051f5ce5d0532bca5237d7a8f16ec624d4d98904dd1",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/tts/piper/en_US-lessac-medium.onnx",
+    "bytes": 63201294,
+    "sha256": "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/tts/piper/en_US-ryan-medium.onnx",
+    "bytes": 63221984,
+    "sha256": "33b53106e049f68a51f014e4fa10bf5a04e0f7d6668692dc05228cc4554c1d71",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  },
+  {
+    "path": "artifacts/voice_v7_0_a/models/vad/silero_vad.onnx",
+    "bytes": 2204103,
+    "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+    "distribution": "Local research copy; review upstream license and lineage before redistribution"
+  }
+]

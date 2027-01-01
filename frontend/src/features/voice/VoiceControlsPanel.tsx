@@ -116,6 +116,8 @@ export const VoiceControlsPanel: React.FC<VoiceControlsPanelProps> = ({
       setRecordingState("RECORDING");
       dispatchDoctor({ type: "INPUT_TYPING" });
     } catch (err) {
+      recorder.cancel();
+      if (err instanceof DOMException && err.name === "AbortError") return;
       const msg = err instanceof Error ? err.message : "Microphone unavailable";
       const isDenied = /denied|permission|NotAllowed/i.test(msg);
       const isUnavail = /NotFound|unavailable|device/i.test(msg);
@@ -185,7 +187,7 @@ export const VoiceControlsPanel: React.FC<VoiceControlsPanelProps> = ({
                 {(waveformBins.length ? waveformBins : [15, 25, 18, 35, 22, 40, 28, 20]).map((v, idx) => (
                   <span
                     key={idx}
-                    className="w-1 rounded-full bg-[#398DC5] transition-all duration-75"
+                    className="w-1 rounded-full bg-[#216690] transition-all duration-75"
                     style={{ height: `${Math.max(20, Math.min(100, v))}%` }}
                   />
                 ))}
@@ -196,7 +198,7 @@ export const VoiceControlsPanel: React.FC<VoiceControlsPanelProps> = ({
                 type="button"
                 data-testid="voice-stop-btn"
                 onClick={handleStopAndTranscribe}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#398DC5] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#2874A8]"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#216690] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#2874A8]"
               >
                 <Square className="h-3 w-3" /> Stop &amp; Transcribe
               </button>

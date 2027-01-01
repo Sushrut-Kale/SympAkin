@@ -1,6 +1,6 @@
 [project]
 name = "sympakin-backend"
-version = "9.1.0"
+version = "9.1.1rc1"
 description = "SympAkin Adaptive Medical Assessment Research Engine & Backend Prototype"
 requires-python = ">=3.11"
 dependencies = [

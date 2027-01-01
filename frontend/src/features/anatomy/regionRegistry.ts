@@ -70,7 +70,7 @@ export function meshNameToRegionId(meshName: string): string | null {
 }
 
 /** Map a BodyParts3D FMA layer structure name onto the nearest clinically coherent surface region for API submission. */
-export function inferRegionFromFmaStructure(structureName: string): string {
+export function inferRegionFromFmaStructure(structureName: string): string | null {
   const s = structureName.toLowerCase();
   if (s.includes("cranium") || s.includes("frontal") || s.includes("parietal") || s.includes("occipital") || s.includes("temporal")) return "head_scalp";
   if (s.includes("mandible") || s.includes("maxilla")) return "jaw";
@@ -101,8 +101,9 @@ export function inferRegionFromFmaStructure(structureName: string): string {
   if (s.includes("right_patella")) return "knee_right";
   if (s.includes("left_tibia") || s.includes("left_fibula") || s.includes("left_gastrocnemius")) return "lower_leg_left";
   if (s.includes("right_tibia") || s.includes("right_fibula") || s.includes("right_gastrocnemius")) return "lower_leg_right";
-  if (s.includes("pectoralis_major")) return s.includes("left") ? "chest_left" : "chest_right";
-  return "chest_upper";
+  if (s.includes("left_pectoralis_major")) return "chest_left";
+  if (s.includes("right_pectoralis_major")) return "chest_right";
+  return null;
 }
 
 export function formatReadableStructure(meshName: string): string {
@@ -114,9 +115,10 @@ export function formatReadableStructure(meshName: string): string {
 
 /** Deterministic anatomical viewer-perspective reminder (`screen left` === `patient right` in Anterior view). */
 export function getViewerLateralityCaption(preset: CameraPresetKey): string {
-  if (preset === "BACK") return "Posterior View: Left on screen = Patient Right; Right on screen = Patient Left";
+  if (preset === "BACK") return "Posterior View: Left on screen = Patient Left · Right on screen = Patient Right";
   if (preset === "LEFT") return "Left Lateral View: Facing Patient's Anatomical Left";
   if (preset === "RIGHT") return "Right Lateral View: Facing Patient's Anatomical Right";
+  if (preset === "FOCUS") return "Region focus · Use the patient’s left and right.";
   return "Anterior View: Viewer's Left = Patient Right · Viewer's Right = Patient Left";
 }
 

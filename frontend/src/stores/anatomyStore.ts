@@ -30,7 +30,7 @@ export interface AnatomyClientState {
   setLayerOpacity: (layer: AnatomyLayerId, val: number) => void;
   setCameraPreset: (preset: CameraPresetKey) => void;
   setHoveredRegion: (rid: string | null) => void;
-  selectRegion: (rid: string, multi?: boolean, structureId?: string | null) => void;
+  selectRegion: (rid: string | null, multi?: boolean, structureId?: string | null) => void;
   clearSelectedRegions: () => void;
   setSymptomForm: (patch: Partial<Pick<AnatomyClientState, "symptomType" | "presenceStatus" | "severity" | "duration" | "onset" | "radiationRegionId">>) => void;
   setFallback2DMode: (enabled: boolean) => void;
@@ -103,6 +103,9 @@ export const useAnatomyStore = create<AnatomyClientState>((set) => ({
 
   selectRegion: (rid, multi = false, structureId = null) =>
     set((s) => {
+      if (!rid || (s.catalog && !s.regionsById[rid])) {
+        return { activeRegionId: null, selectedRegionIds: [], selectedStructureId: structureId };
+      }
       let nextIds: string[];
       if (multi) {
         nextIds = s.selectedRegionIds.includes(rid) ? s.selectedRegionIds : [...s.selectedRegionIds, rid];

@@ -21,7 +21,7 @@ export const HospitalLighting: React.FC<HospitalLightingProps> = ({ quality, isS
 
       {/* Soft natural window daylight key from patient-right / upper-front */}
       <directionalLight
-        position={[2.1, 3.0, 2.4]}
+        position={[-2.1, 3.0, 2.4]}
         intensity={1.36}
         color="#FFF9F2"
         castShadow={quality.shadows}
@@ -36,7 +36,7 @@ export const HospitalLighting: React.FC<HospitalLightingProps> = ({ quality, isS
       />
 
       {/* Soft sky-blue clinical fill from opposite wall */}
-      <directionalLight position={[-2.2, 1.9, 2.0]} intensity={0.58} color="#DCEEF9" />
+      <directionalLight position={[2.2, 1.9, 2.0]} intensity={0.58} color="#DCEEF9" />
 
       {/* Subtle warm catchlight toward doctor face for natural cornea reflections */}
       <pointLight position={[0.0, 1.48, 0.95]} intensity={0.34} distance={3.2} color="#FFFDFB" />

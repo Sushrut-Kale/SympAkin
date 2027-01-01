@@ -12,7 +12,7 @@ import { formatEvidenceLabel, formatValueMeaning } from "@/features/consultation
 
 export const AssessmentSummaryPage: React.FC = () => {
   const { sessionId: paramId } = useParams();
-  const { sessionId, sessionToken, latestTurn, ledger, deleteAndExit } = useConsultationController();
+  const { sessionId, sessionToken, latestTurn, ledger, deleteAndExit, lastError } = useConsultationController();
   const spatialObservations = useAnatomyStore((s) => s.spatialObservations);
   const researchMode = useSessionStore((s) => s.researchMode);
   const activeId = paramId || sessionId;
@@ -85,6 +85,7 @@ export const AssessmentSummaryPage: React.FC = () => {
         {safety && <SafetyAlertBanner safety={safety} />}
 
         <section className="hospital-card p-5 space-y-4" data-testid="research-summary-card">
+          {lastError && <p role="alert" className="text-sm text-[#912018]">{lastError.title}. {lastError.detail}</p>}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wide text-[#398DC5]">

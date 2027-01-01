@@ -161,7 +161,7 @@ export const ConfirmedObservationsPanel: React.FC<ConfirmedObservationsPanelProp
                             await onStageCorrection(eid, nextState);
                             setEditingEid(null);
                           }}
-                          className="rounded bg-[#398DC5] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#2874A8]"
+                          className="rounded bg-[#216690] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#2874A8]"
                         >
                           Stage Correction
                         </button>

@@ -92,6 +92,10 @@ export class LocalMicrophoneRecorder {
         channelCount: 1,
       },
     });
+    if (this.stopped) {
+      stream.getTracks().forEach((track) => track.stop());
+      throw new DOMException("Recording cancelled.", "AbortError");
+    }
     this.stream = stream;
 
     const track = stream.getAudioTracks()[0];

@@ -5,13 +5,8 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
-  ClipboardCheck,
-  Lock,
-  MessageSquare,
   Server,
   ShieldAlert,
-  Stethoscope,
-  UserCheck,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ReceptionPreviewCanvas } from "@/three/scenes/ReceptionPreviewCanvas";
@@ -25,8 +20,8 @@ export const ReceptionPage: React.FC = () => {
   const clearSession = useSessionStore((s) => s.clearSession);
   const navigate = useNavigate();
 
-  const [age, setAge] = useState<string>("36");
-  const [sex, setSex] = useState<"M" | "F" | "OTHER" | "UNKNOWN">("F");
+  const [age, setAge] = useState<string>("");
+  const [sex, setSex] = useState<"M" | "F" | "OTHER" | "UNKNOWN">("UNKNOWN");
   const [initialMessage, setInitialMessage] = useState<string>("");
 
   const healthQuery = useQuery({
@@ -54,68 +49,14 @@ export const ReceptionPage: React.FC = () => {
         <section className="hospital-card overflow-hidden p-5 md:p-7">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE8F0] bg-[#E1EFF8] px-3 py-1 text-xs font-semibold text-[#183247]">
-                <Stethoscope className="h-3.5 w-3.5 text-[#398DC5]" />
-                <span>Private Virtual Hospital Reception</span>
-              </div>
-
-              <h1 className="text-2xl font-bold tracking-tight text-[#183247] md:text-[1.75rem]">
-                Welcome to SympAkin Adaptive Medical Research Consultation
-              </h1>
-
-              <p className="text-sm leading-relaxed text-[#516575]">
-                Enter a calm, private consultation suite. SympAkin pairs a rigged 3D digital research assistant,
-                interactive patient anatomy mapping, and an offline Bayesian &amp; medical NLP reasoning backend
-                operating 100% locally on this computer.
+              <h1 className="reception-title">Consultation reception</h1>
+              <p className="max-w-xl text-base leading-relaxed text-[#516575]">
+                Describe a synthetic case in your own words. Review each observation with the virtual assistant before it enters your assessment.
               </p>
-
-              {/* Guided 4-Step Experience Overview */}
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 text-[11px]">
-                <div className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-2.5">
-                  <MessageSquare className="h-3.5 w-3.5 text-[#398DC5] mb-1" />
-                  <div className="font-semibold text-[#183247]">1. Describe</div>
-                  <div className="text-[#516575]">Share symptoms naturally</div>
-                </div>
-                <div className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-2.5">
-                  <ClipboardCheck className="h-3.5 w-3.5 text-[#1E6B52] mb-1" />
-                  <div className="font-semibold text-[#183247]">2. Confirm</div>
-                  <div className="text-[#516575]">Approve every observation</div>
-                </div>
-                <div className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-2.5">
-                  <UserCheck className="h-3.5 w-3.5 text-[#1D7874] mb-1" />
-                  <div className="font-semibold text-[#183247]">3. Localize</div>
-                  <div className="text-[#516575]">Inspect 3D body regions</div>
-                </div>
-                <div className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-2.5">
-                  <Stethoscope className="h-3.5 w-3.5 text-[#398DC5] mb-1" />
-                  <div className="font-semibold text-[#183247]">4. Review</div>
-                  <div className="text-[#516575]">Structured research summary</div>
-                </div>
+              <div className="research-notice">
+                <ShieldAlert aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
+                <p><strong>For research and education.</strong> For a possible medical emergency, contact your local emergency service.</p>
               </div>
-
-              {/* Mandatory AI Research & Emergency Disclosure */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-3 text-xs text-[#183247]">
-                  <div className="flex items-center gap-1.5 font-semibold">
-                    <Lock className="h-3.5 w-3.5 text-[#398DC5]" />
-                    <span>100% Local &amp; Private Execution</span>
-                  </div>
-                  <p className="mt-1 text-[#516575]">
-                    No cloud LLM APIs, no patient uploads, no registration, and no remote tracking.
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[#FECDCA] bg-[#FEF3F2] p-3 text-xs text-[#7A271A]">
-                  <div className="flex items-center gap-1.5 font-semibold text-[#912018]">
-                    <ShieldAlert className="h-3.5 w-3.5 text-[#B42318]" />
-                    <span>Research Prototype Only</span>
-                  </div>
-                  <p className="mt-1">
-                    Not a licensed clinician or diagnostic device. Seek urgent medical care for emergencies.
-                  </p>
-                </div>
-              </div>
-
-              {/* Direct Consultation Start Form (zero registration required) */}
               <form onSubmit={handleStart} className="space-y-3 rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-4">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
@@ -168,7 +109,7 @@ export const ReceptionPage: React.FC = () => {
 
                 <div>
                   <label htmlFor="rec-complaint" className="block text-xs font-semibold text-[#183247]">
-                    Optional Starting Complaint (or enter directly into the consultation room)
+                    Starting complaint (optional)
                   </label>
                   <input
                     id="rec-complaint"
@@ -187,14 +128,18 @@ export const ReceptionPage: React.FC = () => {
                   </div>
                 )}
 
+                <p id="research-acknowledgment" className="text-xs text-[#516575]">
+                  By starting, you agree to use synthetic information for this research session.
+                </p>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="submit"
+                    aria-describedby="research-acknowledgment"
                     disabled={requestPending}
                     data-testid="start-consultation-btn"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#398DC5] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#2874A8] disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#216690] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#2874A8] disabled:opacity-50"
                   >
-                    <span>{requestPending ? "Entering Consultation Room..." : "Start Consultation"}</span>
+                    <span>{requestPending ? "Starting consultation…" : "Agree and start consultation"}</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
 

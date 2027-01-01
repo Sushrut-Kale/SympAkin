@@ -1,0 +1,19 @@
+
+> sympakin-frontend@9.1.1-rc.1 test
+> vitest run
+
+
+ RUN  v5.1.2 S:/SympAkin/frontend
+
+(node:12456) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:16508) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  9 passed (9)
+      Tests  41 passed (41)
+   Start at  17:27:24
+   Duration  2.02s (environment 57%, import 18%, setup 11%, transform 8%, tests 5%, worker 1%)
+

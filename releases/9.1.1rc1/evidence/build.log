@@ -1,0 +1,38 @@
+
+> sympakin-frontend@9.1.1-rc.1 build
+> tsc -b && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2996 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                             1.16 kB │ gzip:   0.58 kB
+dist/assets/noto-sans-devanagari-latin-ext-400-normal-CbEV27Wh.woff2        5.84 kB
+dist/assets/noto-sans-devanagari-latin-ext-600-normal-B8_WnRZq.woff2        5.95 kB
+dist/assets/noto-sans-devanagari-latin-ext-700-normal-CCzVFiz2.woff2        5.98 kB
+dist/assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2                     9.33 kB
+dist/assets/noto-sans-devanagari-latin-400-normal-BSqyf-Zt.woff2            9.73 kB
+dist/assets/noto-sans-devanagari-latin-700-normal-D839oIbu.woff2            9.83 kB
+dist/assets/noto-sans-devanagari-latin-600-normal-CwJmKjOT.woff2            9.84 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2                     10.53 kB
+dist/assets/noto-sans-devanagari-latin-ext-wght-normal-Ccy1JVom.woff2      13.86 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2                      18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2                         18.30 kB
+dist/assets/noto-sans-devanagari-latin-wght-normal-Bp75gsB-.woff2          24.68 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2                  25.00 kB
+dist/assets/inter-latin-wght-normal-CPo4TwZS.woff2                         46.62 kB
+dist/assets/noto-sans-devanagari-devanagari-400-normal-C3q9GkHA.woff2      46.81 kB
+dist/assets/noto-sans-devanagari-devanagari-600-normal-BwJuRDY1.woff2      50.36 kB
+dist/assets/noto-sans-devanagari-devanagari-700-normal-D19n4Y7O.woff2      50.39 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2                     81.76 kB
+dist/assets/inter-extra-wght-normal-CwWlnjR_.woff2                        106.08 kB
+dist/assets/noto-sans-devanagari-devanagari-wght-normal-DLJbwLm2.woff2    116.88 kB
+dist/assets/index-skLTKd8e.css                                             52.41 kB │ gzip:  16.68 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js                                    0.77 kB │ gzip:   0.44 kB
+dist/assets/query-state-CqkEtFjK.js                                       134.15 kB │ gzip:  38.73 kB
+dist/assets/react-vendor-DlI-TWIN.js                                      250.75 kB │ gzip:  79.61 kB
+dist/assets/index-B6DDHVqe.js                                             279.47 kB │ gzip:  79.04 kB
+dist/assets/three-vendor-DJ-cEHTG.js                                    1,013.25 kB │ gzip: 268.84 kB
+
+✓ built in 981ms

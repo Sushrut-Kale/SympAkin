@@ -103,7 +103,7 @@ def test_cross_language_canonical_evidence_parity_and_posterior_equivalence(tmp_
         assert next_qs[lang_k] == ref_q
     assert max_delta < 1e-12
 
-    out = ROOT / "artifacts" / "multilingual_v7_1" / "evaluation" / "cross_language_parity_results.json"
+    out = tmp_path / "cross_language_parity_results.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
         "canonical_signature_expected": expected_sig,

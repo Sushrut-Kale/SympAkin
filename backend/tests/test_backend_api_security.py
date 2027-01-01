@@ -320,3 +320,24 @@ def test_next_question_endpoint_validation_errors_and_purge(isolated_client) -> 
 
     svc: AssessmentService = client.app.state.assessment_service
     assert svc.sessions.purge_expired_sessions() >= 0
+
+
+def test_legacy_complaint_remains_pending(isolated_client):
+    client, _ = isolated_client
+    result = client.post("/api/v1/assessment/start", json={"chief_complaint": "I have fever but no cough."})
+    assert result.status_code == 200
+    body = result.json()
+    assert body["confirmation_required"]
+    proposals = {p["evidence_id"]: p["proposed_assertion"] for p in body["pending_proposals"]}
+    assert proposals["E_91"] == "PRESENT"
+    assert proposals["E_201"] == "ABSENT"
+    session = client.app.state.assessment_service.sessions.get_session(body["session_id"], body["session_token"])
+    assert session["payload"]["observed_answers"] == {}
+
+
+@pytest.mark.parametrize("text", ["My left knee hurts, not the right.", "Actually, I meant two days, not two weeks."])
+def test_opening_correction_has_no_prior_evidence(isolated_client, text):
+    client, _ = isolated_client
+    result = client.post("/api/v1/conversation/start", json={"initial_message": text})
+    assert result.status_code == 200
+    assert result.json()["confirmed_evidence_count"] == 0

@@ -122,13 +122,18 @@ export class AdaptiveQualityGovernor {
   }
 }
 
+let webglAvailable: boolean | undefined;
+
 export function detectWebGLSupport(): boolean {
   if (typeof document === "undefined") return false;
   if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent)) return false;
   try {
+    if (webglAvailable !== undefined) return webglAvailable;
     const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-    return Boolean(gl);
+    const gl = canvas.getContext("webgl2");
+    webglAvailable = Boolean(gl);
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return webglAvailable;
   } catch {
     return false;
   }

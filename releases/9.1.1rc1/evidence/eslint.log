@@ -1,0 +1,88 @@
+
+> sympakin-frontend@9.1.1-rc.1 lint
+> eslint src e2e
+
+
+S:\SympAkin\frontend\e2e\measure_hw_tiers.mjs
+  1:11  error  'console' is already defined as a built-in global variable     no-redeclare
+  1:20  error  'process' is already defined as a built-in global variable     no-redeclare
+  1:29  error  'setTimeout' is already defined as a built-in global variable  no-redeclare
+  1:41  error  'window' is already defined as a built-in global variable      no-redeclare
+
+S:\SympAkin\frontend\e2e\perf_v6_0_b.mjs
+  1:11  error  'process' is already defined as a built-in global variable   no-redeclare
+  1:20  error  'document' is already defined as a built-in global variable  no-redeclare
+  1:30  error  'window' is already defined as a built-in global variable    no-redeclare
+  1:38  error  'console' is already defined as a built-in global variable   no-redeclare
+
+S:\SympAkin\frontend\e2e\run_v6_0_c_benchmarks.mjs
+  1:11  error  'process' is already defined as a built-in global variable   no-redeclare
+  1:20  error  'document' is already defined as a built-in global variable  no-redeclare
+  1:30  error  'window' is already defined as a built-in global variable    no-redeclare
+  1:38  error  'console' is already defined as a built-in global variable   no-redeclare
+
+S:\SympAkin\frontend\e2e\run_v7_0_a_benchmarks.mjs
+  1:11  error  'process' is already defined as a built-in global variable      no-redeclare
+  1:20  error  'window' is already defined as a built-in global variable       no-redeclare
+  1:28  error  'document' is already defined as a built-in global variable     no-redeclare
+  1:38  error  'console' is already defined as a built-in global variable      no-redeclare
+  1:47  error  'URL' is already defined as a built-in global variable          no-redeclare
+  1:52  error  'performance' is already defined as a built-in global variable  no-redeclare
+  1:65  error  'fetch' is already defined as a built-in global variable        no-redeclare
+
+S:\SympAkin\frontend\e2e\run_v7_0_b_benchmarks.mjs
+  1:11  error  'console' is already defined as a built-in global variable      no-redeclare
+  1:20  error  'process' is already defined as a built-in global variable      no-redeclare
+  1:29  error  'fetch' is already defined as a built-in global variable        no-redeclare
+  1:36  error  'setTimeout' is already defined as a built-in global variable   no-redeclare
+  1:48  error  'performance' is already defined as a built-in global variable  no-redeclare
+  1:61  error  'Buffer' is already defined as a built-in global variable       no-redeclare
+  1:69  error  'window' is already defined as a built-in global variable       no-redeclare
+
+S:\SympAkin\frontend\e2e\run_v7_1_suite.mjs
+  233:30  error  Empty block statement  no-empty
+  234:30  error  Empty block statement  no-empty
+  235:45  error  Empty block statement  no-empty
+
+S:\SympAkin\frontend\e2e\run_v8_0_suite.mjs
+  260:30  error  Empty block statement  no-empty
+  261:30  error  Empty block statement  no-empty
+  262:45  error  Empty block statement  no-empty
+
+S:\SympAkin\frontend\e2e\run_v8_1_suite.mjs
+  160:28  error  Empty block statement  no-empty
+  161:38  error  Empty block statement  no-empty
+  432:30  error  Empty block statement  no-empty
+  433:30  error  Empty block statement  no-empty
+  434:40  error  Empty block statement  no-empty
+
+S:\SympAkin\frontend\e2e\run_v8_1_workloads_only.mjs
+  295:30  error  Empty block statement  no-empty
+  296:30  error  Empty block statement  no-empty
+  297:40  error  Empty block statement  no-empty
+
+S:\SympAkin\frontend\e2e\run_v9_0_900s_workload_and_shots.mjs
+   3:10  error  'chromium' is defined but never used  @typescript-eslint/no-unused-vars
+  25:13  error  Empty block statement                 no-empty
+  37:42  error  Empty block statement                 no-empty
+
+S:\SympAkin\frontend\e2e\run_v9_0_packaged_verification.mjs
+   2:8   error  'path' is defined but never used  @typescript-eslint/no-unused-vars
+  29:13  error  Empty block statement             no-empty
+  41:42  error  Empty block statement             no-empty
+
+S:\SympAkin\frontend\e2e\run_v9_1_900s_lr.mjs
+  23:13  error  Empty block statement  no-empty
+  35:42  error  Empty block statement  no-empty
+
+S:\SympAkin\frontend\e2e\run_v9_1_final_qualification.mjs
+  29:13  error  Empty block statement                            no-empty
+  41:42  error  Empty block statement                            no-empty
+  73:57  error  'extraShots' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+S:\SympAkin\frontend\e2e\run_v9_1_workloads.mjs
+  23:13  error  Empty block statement  no-empty
+  35:42  error  Empty block statement  no-empty
+
+✖ 53 problems (53 errors, 0 warnings)
+

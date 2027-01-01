@@ -15,16 +15,23 @@ export const SystemStatusPage: React.FC = () => {
   const aboutQ = useQuery({ queryKey: ["sys-about"], queryFn: () => sympakinApi.systemAbout() });
   const [diagExported, setDiagExported] = useState(false);
 
+  const [exportError, setExportError] = useState(false);
   const handleExportDiagnostics = async () => {
-    const diag = await sympakinApi.systemDiagnostics();
-    const blob = new Blob([JSON.stringify(diag, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "sympakin_v9_diagnostics.json";
-    a.click();
-    URL.revokeObjectURL(url);
-    setDiagExported(true);
+    setExportError(false);
+    try {
+      const diag = await sympakinApi.systemDiagnostics();
+      const blob = new Blob([JSON.stringify(diag, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sympakin_v9_diagnostics.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      setDiagExported(true);
+    } catch {
+      setDiagExported(false);
+      setExportError(true);
+    }
   };
 
   return (
@@ -51,8 +58,9 @@ export const SystemStatusPage: React.FC = () => {
                 <Download className="h-3.5 w-3.5" />
                 <span>{diagExported ? "Diagnostics Exported" : "Export Diagnostics (JSON)"}</span>
               </button>
+              {exportError && <span role="alert">Diagnostics unavailable. Check backend status and try again.</span>}
               <span className="rounded-full border border-[#D9E7EF] bg-[#F5FAFE] px-3 py-1 text-xs font-semibold text-[#173C55]">
-                Offline Loopback Mode · v{String(aboutQ.data?.version ?? "9.1.0")}
+                Offline Loopback Mode · {aboutQ.data?.version ? "v" + aboutQ.data.version : "Checking version…"}
               </span>
             </div>
           </div>

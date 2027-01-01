@@ -117,7 +117,7 @@ export const AdaptiveQuestionCard: React.FC<AdaptiveQuestionCardProps> = ({
                   onClick={() => setNumericVal(Number(opt.rawCode))}
                   className={`rounded-lg border px-2 py-1 text-xs font-semibold ${
                     active
-                      ? "border-[#398DC5] bg-[#398DC5] text-white"
+                      ? "border-[#398DC5] bg-[#216690] text-white"
                       : "border-[#DCE8F0] bg-white text-[#183247] hover:bg-[#F7FBFF]"
                   }`}
                 >
@@ -130,7 +130,7 @@ export const AdaptiveQuestionCard: React.FC<AdaptiveQuestionCardProps> = ({
             type="button"
             disabled={busy}
             onClick={() => onAnswerText(String(numericVal))}
-            className="rounded-xl bg-[#398DC5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
+            className="rounded-xl bg-[#216690] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
           >
             Submit Rating ({numericVal})
           </button>
@@ -171,7 +171,7 @@ export const AdaptiveQuestionCard: React.FC<AdaptiveQuestionCardProps> = ({
                 setMultiChoices([]);
                 await onAnswerText(textVal);
               }}
-              className="rounded-xl bg-[#398DC5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
+              className="rounded-xl bg-[#216690] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
             >
               Submit Selected ({multiChoices.length})
             </button>
@@ -209,7 +209,7 @@ export const AdaptiveQuestionCard: React.FC<AdaptiveQuestionCardProps> = ({
                 setSelectedChoice("");
                 await onAnswerText(chosen);
               }}
-              className="rounded-xl bg-[#398DC5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
+              className="rounded-xl bg-[#216690] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
             >
               Submit Selected Option
             </button>
@@ -222,7 +222,7 @@ export const AdaptiveQuestionCard: React.FC<AdaptiveQuestionCardProps> = ({
             disabled={busy}
             data-testid="q-answer-yes"
             onClick={() => onAnswerText("yes")}
-            className="rounded-xl bg-[#398DC5] px-3 py-2 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
+            className="rounded-xl bg-[#216690] px-3 py-2 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
           >
             Yes
           </button>

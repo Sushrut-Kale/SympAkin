@@ -184,7 +184,8 @@ const ReceptionCameraRig: React.FC<{ reducedMotion: boolean }> = ({ reducedMotio
 export const ReceptionPreviewCanvas: React.FC = () => {
   const qualityMode = usePreferencesStore((s) => s.qualityMode);
   const reducedMotion = usePreferencesStore((s) => s.reducedMotion);
-  const canRender = detectWebGLSupport() && qualityMode !== "2D_FALLBACK";
+  const canRender = qualityMode !== "2D_FALLBACK" && detectWebGLSupport();
+  const lowDetail = qualityMode === "LOW";
 
   if (!canRender) {
     return (
@@ -206,7 +207,7 @@ export const ReceptionPreviewCanvas: React.FC = () => {
       data-testid="reception-3d-preview"
       className="h-[290px] w-full overflow-hidden rounded-xl border border-[#DCE8F0] bg-[#EEF6FC] lg:h-[360px]"
     >
-      <Canvas shadows camera={{ position: [0.85, 1.48, 2.75], fov: 40 }} dpr={[1, 1.5]}>
+      <Canvas gl={{ antialias: !lowDetail }} shadows={!lowDetail} frameloop={reducedMotion ? "demand" : "always"} camera={{ position: [0.85, 1.48, 2.75], fov: 40 }} dpr={lowDetail ? 1 : [1, 1.5]}>
         <color attach="background" args={["#EEF6FC"]} />
         <ReceptionCameraRig reducedMotion={reducedMotion} />
         <hemisphereLight args={["#FFFFFF", "#DCE8F0", 0.92]} />

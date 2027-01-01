@@ -158,7 +158,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
           disabled={activeTier === "2D_FALLBACK"}
           className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-medium transition ${
             preset === cid
-              ? "bg-[#398DC5] text-white"
+              ? "bg-[#216690] text-white"
               : "text-[#183247] hover:bg-[#E1EFF8] disabled:opacity-45"
           }`}
         >
@@ -211,7 +211,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
               isSafetyAlert
                 ? "bg-[#B42318]"
                 : doctorState === "PROCESSING" || doctorState === "NOTE_TAKING"
-                  ? "bg-[#398DC5]"
+                  ? "bg-[#216690]"
                   : "bg-[#1E6B52]"
             }`}
             aria-hidden="true"
@@ -240,7 +240,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
                 isSafetyAlert
                   ? "bg-[#B42318]"
                   : doctorState === "PROCESSING" || doctorState === "NOTE_TAKING"
-                    ? "bg-[#398DC5]"
+                    ? "bg-[#216690]"
                     : "bg-[#1E6B52]"
               }`}
               aria-hidden="true"
@@ -277,11 +277,11 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
           <p className="mt-1 max-w-md text-xs text-[#516575]">
             2D accessible consultation mode is active. All adaptive questioning, evidence confirmation, and safety alerts operate normally.
           </p>
-          {detectWebGLSupport() && qualityMode === "2D_FALLBACK" && (
+          {webglOk && qualityMode === "2D_FALLBACK" && (
             <button
               type="button"
               onClick={() => setQualityMode("AUTO")}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#398DC5] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#216690] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8]"
             >
               <Camera className="h-3.5 w-3.5" />
               <span>Restore 3D Consultation Room</span>
@@ -309,7 +309,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
               dpr={qualityPreset.dpr}
               camera={{ position: CAMERA_PRESETS.PATIENT_EYE.position, fov: CAMERA_PRESETS.PATIENT_EYE.fov }}
               gl={{
-                antialias: true,
+                antialias: qualityPreset.tier !== "LOW",
                 powerPreference: "high-performance",
                 toneMapping: THREE.ACESFilmicToneMapping,
                 toneMappingExposure: 1.05,
@@ -372,7 +372,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
           className="pointer-events-auto absolute inset-x-3 top-12 md:top-3 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5D08A] bg-[#FFF8EB]/95 px-3 py-1.5 text-[11px] text-[#8F5B00] shadow-xs"
         >
           <span>
-            <strong>Software 3D Rendering Active:</strong> Reduced graphics detail applied to protect voice &amp; reasoning responsiveness.
+            <strong>Software rendering</strong> · Low detail
           </span>
           <button
             type="button"
@@ -389,7 +389,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
       <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[#516575]">
         <div className="pointer-events-auto max-w-full rounded-lg border border-[#DCE8F0] bg-white/90 px-2.5 py-1 shadow-xs">
           <span className="sm:hidden block truncate max-w-[205px]">AI Research Assistant · Not a clinician</span>
-          <span className="hidden sm:inline">AI Research Assistant · Visual note-taking reflects confirmed &amp; proposed evidence, not human clinician review.</span>
+          <span className="hidden sm:inline">Virtual research assistant</span>
         </div>
         <button
           type="button"

@@ -112,6 +112,8 @@ def attach_clinical_attributes(
             tgt.attributes["frequency"] = m.group(0).lower()
 
     for m in LATERALITY_RE.finditer(norm_text):
+        if re.search(r"\bnot\s+(?:the\s+)?$", norm_text[:m.start()], re.IGNORECASE):
+            continue
         tgt = _find_target(m.start(), ("SYMPTOM", "CLINICAL_SIGN", "ANATOMY"))
         if tgt is not None:
             tgt.attributes["laterality"] = "left" if "left" in m.group(0).lower() else ("right" if "right" in m.group(0).lower() else "bilateral")

@@ -106,11 +106,20 @@ class AssessmentService:
         if not secret_src:
             key_file = settings.session_db_path.parent / ".sympakin_proposal_hmac.key"
             key_file.parent.mkdir(parents=True, exist_ok=True)
-            if key_file.exists():
-                secret_src = key_file.read_text(encoding="utf-8").strip()
+            if not key_file.exists():
+                # Install a fully written key atomically when two workers start together.
+                from tempfile import NamedTemporaryFile
+                with NamedTemporaryFile(dir=key_file.parent, delete=False) as temp:
+                    temp.write(secrets.token_hex(32).encode("ascii"))
+                try:
+                    os.link(temp.name, key_file)
+                except FileExistsError:
+                    pass
+                finally:
+                    Path(temp.name).unlink()
+            secret_src = key_file.read_text(encoding="utf-8").strip()
             if not secret_src:
-                secret_src = secrets.token_hex(32)
-                key_file.write_text(secret_src, encoding="utf-8")
+                raise ValueError("The local proposal key is empty. Restore the matching session backup.")
         self._proposal_hmac_secret: bytes = hashlib.sha256(f"sympakin-proposal-v5er:{secret_src}".encode("utf-8")).digest()
         self._assoc_readiness: dict[str, Any] = {"state": "COLD", "warmed_bundles": [], "last_error": None}
         self.sessions = SessionRepository(
@@ -267,111 +276,14 @@ class AssessmentService:
         license_profile: str = "unrestricted",
         explicit_setting: str | None = None,
     ) -> dict[str, Any]:
-        from backend.app.reasoning.license_guard import validate_session_license
-        from backend.app.reasoning.schemas import ResearchMode
-        try:
-            rm = ResearchMode(str(getattr(research_mode, "value", research_mode)))
-            lic = validate_session_license(license_profile)
-        except Exception as exc:
-            raise ValidationInputError(str(exc)) from exc
-        try:
-            self.safety.verify_available()
-        except SafetySubsystemError as exc:
-            raise SafetySubsystemUnavailableError(str(exc)) from exc
-
+        # Preserve the legacy preview and safety coverage check while staging text
+        # through the same confirmation workflow as the conversational client.
         matches = self.terminology.resolve_ddxplus_evidence(chief_complaint, top_k=3)
-        top_conf = float(matches[0]["confidence"]) if matches else 0.0
-        observed_answers: dict[str, dict[str, Any]] = {}
-        if matches and top_conf >= 0.5:
-            init_eid = matches[0]["evidence_id"]
-            observed_answers[init_eid] = {"presence_status": "PRESENT", "value": None}
-
-        lp = self._initial_log_posterior(age, sex, observed_answers)
-        probs = apply_temperature_scaling_log_probs(lp, self.temperature)
-        entropy_bits = shannon_entropy_bits(probs)
-
-        try:
-            safety_res = self.safety.screen(
-                free_text_inputs=[chief_complaint],
-                observed_answers=observed_answers,
-                posterior_probs=probs,
-                mapped_initial_confidence=top_conf,
-            )
-        except SafetySubsystemError as exc:
-            raise SafetySubsystemUnavailableError(str(exc)) from exc
-
-        max_q = max_questions or self.settings.default_max_questions
-        stopping_reason = None
-        abstained = False
-        next_q = None
-        q_history: list[dict[str, Any]] = []
-
-        cur_state = AssessmentState.CREATED
-        self._assert_transition(cur_state, AssessmentState.SAFETY_SCREENING)
-        cur_state = AssessmentState.SAFETY_SCREENING
-
-        if safety_res.escalation_required:
-            target_state = AssessmentState.ESCALATION_REQUIRED
-            stopping_reason = "EMERGENCY_ESCALATION_TRIGGERED"
-        elif safety_res.status == "UNSUPPORTED_PRESENTATION":
-            target_state = AssessmentState.UNSUPPORTED_PRESENTATION
-            stopping_reason = "UNSUPPORTED_PRESENTATION"
-            abstained = True
-        else:
-            eligible = filter_eligible_evidences(self.base_evidences, self.evidence_questions, observed_answers, age, sex)
-            qscore = select_next_question_eig(probs, eligible, self.base_ev_to_idx, self.p_base_given_d, self.evidence_questions)
-            next_q = self._format_question(qscore)
-            if next_q is None:
-                target_state = AssessmentState.INSUFFICIENT_EVIDENCE
-                stopping_reason = "ELIGIBLE_QUESTIONS_EXHAUSTED"
-                abstained = True
-            else:
-                target_state = AssessmentState.QUESTION_PENDING
-                q_history.append({"step": 1, "evidence_id": next_q["evidence_id"], "eig_bits": next_q["expected_information_gain_bits"], "reason": next_q["reason"]})
-
-        self._assert_transition(cur_state, target_state)
-
-        payload = {
-            "age": age,
-            "sex": sex,
-            "chief_complaint": chief_complaint,
-            "free_texts": [chief_complaint],
-            "include_kg_context": include_kg_context,
-            "max_questions": max_q,
-            "mapped_initial_evidence": matches,
-            "observed_answers": observed_answers,
-            "log_posterior": lp.tolist(),
-            "questions_asked": 0,
-            "pending_question": next_q,
-            "question_history": q_history,
-            "stopping_reason": stopping_reason,
-            "abstained": abstained,
-            "safety_screen": asdict(safety_res),
-            "research_mode": rm.value,
-            "license_profile": lic,
-            "explicit_setting": explicit_setting,
-        }
-
-        sid, token, meta = self.sessions.create_session(
-            model_version=f"{self.manifest['model_id']}:{self.manifest['model_version']}",
-            dataset_version=self.manifest["training_dataset_version"],
-            state=target_state.value,
-            payload=payload,
+        return self.start_assessment_nl(
+            age, sex, chief_complaint, max_questions, include_kg_context,
+            research_mode=research_mode, license_profile=license_profile,
+            explicit_setting=explicit_setting, initial_matches=matches,
         )
-
-        return {
-            "session_id": sid,
-            "session_token": token,
-            "state": target_state,
-            "revision": meta["revision"],
-            "model_version": f"{self.manifest['model_id']}:{self.manifest['model_version']}",
-            "dataset_version": self.manifest["training_dataset_version"],
-            "mapped_initial_evidence": matches,
-            "safety_screen": asdict(safety_res),
-            "next_question": next_q,
-            "shannon_entropy_bits": round(entropy_bits, 4),
-            "research_disclaimer": RESEARCH_DISCLAIMER,
-        }
 
     def submit_answer(
         self,
@@ -731,7 +643,7 @@ class AssessmentService:
         exp_digest, exp_hmac = self._compute_proposal_integrity(prop)
         if not prop.get("proposal_digest") or not hmac.compare_digest(str(prop["proposal_digest"]), exp_digest):
             raise ValidationInputError(f"Proposal '{prop.get('proposal_id')}' failed canonical digest verification.")
-        if prop.get("proposal_hmac") and not hmac.compare_digest(str(prop["proposal_hmac"]), exp_hmac):
+        if not hmac.compare_digest(str(prop.get("proposal_hmac") or ""), exp_hmac):
             raise ValidationInputError(f"Proposal '{prop.get('proposal_id')}' failed server HMAC authenticity verification.")
 
     def _build_proposals_from_nlp(
@@ -882,6 +794,8 @@ class AssessmentService:
         research_mode: str = "LEGACY_BAYESIAN",
         license_profile: str = "unrestricted",
         explicit_setting: str | None = None,
+        *,
+        initial_matches: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         if confirmation_mode != "confirm_first":
             raise ValidationInputError("POLICY_C_CONFIRMATION_FIRST is mandatory; alternative confirmation_mode bypasses are prohibited.")
@@ -902,7 +816,7 @@ class AssessmentService:
         nlp_out = self.nlp_pipeline.analyze(chief_complaint_text)
         proposed_safety_map: dict[str, dict[str, Any]] = {}
         observed_answers: dict[str, dict[str, Any]] = {}
-        mapped_initial: list[dict[str, Any]] = []
+        mapped_initial = initial_matches or []
 
         for upd in nlp_out.get("accepted_evidence", []):
             eid = upd["evidence_id"]
@@ -924,7 +838,10 @@ class AssessmentService:
                 free_text_inputs=[chief_complaint_text],
                 observed_answers=proposed_safety_map,
                 posterior_probs=probs,
-                mapped_initial_confidence=1.0,
+                mapped_initial_confidence=(
+                    float(initial_matches[0]["confidence"]) if initial_matches
+                    else (0.0 if initial_matches == [] and not proposals else 1.0)
+                ),
             )
         except SafetySubsystemError as exc:
             raise SafetySubsystemUnavailableError(str(exc)) from exc

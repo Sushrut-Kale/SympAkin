@@ -37,7 +37,6 @@ COMMON_DDXPLUS_ALIASES: dict[str, str] = {
     "fatigue": "E_88",
     "tiredness": "E_88",
     "nausea": "E_148",
-    "vomiting": "E_148",
     "diarrhea": "E_51",
     "rash": "E_129",
     "skin rash": "E_129",

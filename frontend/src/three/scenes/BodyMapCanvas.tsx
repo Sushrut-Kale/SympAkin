@@ -181,7 +181,7 @@ export const BodyMapCanvas: React.FC<BodyMapCanvasProps> = ({ compact = false, o
       >
         <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg border border-[#DCE8F0] bg-white/95 px-2.5 py-1 shadow-xs text-[#183247]">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#398DC5]" aria-hidden="true" /> Selected
+            <span className="h-2 w-2 rounded-full bg-[#216690]" aria-hidden="true" /> Selected
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[#D97706]" aria-hidden="true" /> Pending

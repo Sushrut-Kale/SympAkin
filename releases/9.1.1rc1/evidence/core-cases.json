@@ -1,0 +1,101 @@
+[
+  {
+    "synthetic_input": "I have fever but no cough.",
+    "elapsed_ms": 248,
+    "confirmed": 0,
+    "proposals": [
+      [
+        "E_91",
+        "PRESENT",
+        {
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT"
+        }
+      ],
+      [
+        "E_201",
+        "ABSENT",
+        {
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT"
+        }
+      ]
+    ],
+    "reply": null,
+    "state": "AWAITING_EVIDENCE_CONFIRMATION"
+  },
+  {
+    "synthetic_input": "My father has diabetes, not me.",
+    "elapsed_ms": 79,
+    "confirmed": 0,
+    "proposals": [],
+    "reply": null,
+    "state": "AWAITING_CLARIFICATION"
+  },
+  {
+    "synthetic_input": "I had chest pain last year.",
+    "elapsed_ms": 92,
+    "confirmed": 0,
+    "proposals": [],
+    "reply": null,
+    "state": "AWAITING_CLARIFICATION"
+  },
+  {
+    "synthetic_input": "I don't know whether I have a fever.",
+    "elapsed_ms": 78,
+    "confirmed": 0,
+    "proposals": [
+      [
+        "E_91",
+        "UNCERTAIN",
+        {
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT"
+        }
+      ]
+    ],
+    "reply": null,
+    "state": "AWAITING_EVIDENCE_CONFIRMATION"
+  },
+  {
+    "synthetic_input": "My left knee hurts, not the right.",
+    "elapsed_ms": 86,
+    "confirmed": 0,
+    "proposals": [],
+    "reply": null,
+    "state": "AWAITING_CLARIFICATION"
+  },
+  {
+    "synthetic_input": "I have headache and nausea but no vomiting.",
+    "elapsed_ms": 82,
+    "confirmed": 0,
+    "proposals": [
+      [
+        "E_53",
+        "PRESENT",
+        {
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT"
+        }
+      ],
+      [
+        "E_148",
+        "PRESENT",
+        {
+          "temporality": "CURRENT",
+          "experiencer": "PATIENT"
+        }
+      ]
+    ],
+    "reply": null,
+    "state": "AWAITING_EVIDENCE_CONFIRMATION"
+  },
+  {
+    "synthetic_input": "Actually, I meant two days, not two weeks.",
+    "elapsed_ms": 81,
+    "confirmed": 0,
+    "proposals": [],
+    "reply": null,
+    "state": "AWAITING_INITIAL_COMPLAINT"
+  }
+]

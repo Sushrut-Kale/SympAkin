@@ -154,8 +154,10 @@ class LocalTerminologyIndex:
             term_dir / "medical_abbreviations.parquet",
             term_dir / "ambiguous_terms.parquet",
         ]
+        default_mode = "curated" if (ROOT / "configs" / "portable-core.json").is_file() else "full"
+        curated_only = _os_root.environ.get("SYMPAKIN_TERMINOLOGY_MODE", default_mode) == "curated"
         for p in required:
-            if not p.is_file():
+            if not curated_only and not p.is_file():
                 raise TerminologyIndexUnavailableError(f"Missing required terminology Parquet: {p.name}")
 
         inst = cls(cfg)
@@ -172,6 +174,10 @@ class LocalTerminologyIndex:
 
         def _add(phrase: str, rec: ConceptRecord) -> None:
             key = " ".join(phrase.strip().lower().split())
+            # Keep the assertion cue outside the matched symptom span. Otherwise
+            # a dictionary entry like "no cough" masks both "no" and "cough".
+            if key.startswith(("no ", "denies ", "absence of ", "without ")):
+                return
             if len(key) < 3 or key in NOISE_BLOCKLIST or key in STOPWORDS:
                 return
             if rec.license_tier == "unrestricted":
@@ -243,11 +249,21 @@ class LocalTerminologyIndex:
             if et == "MEDICATION":
                 inst.known_medications.add(al.lower())
 
+        if curated_only:
+            inst.matcher_unrestricted.finalize()
+            inst.matcher_research_only.finalize()
+            inst.build_stats = {
+                "terminology_mode": "curated",
+                "build_time_ms": round((time.perf_counter() - t0) * 1000, 2),
+                "unrestricted_phrases": inst.matcher_unrestricted.phrase_count,
+                "research_only_phrases": 0,
+                "unique_concepts_unrestricted": len(unique_concepts_unres),
+            }
+            return inst
+
         # 2. Load Symptom Lexicon (57,526)
         sym_tbl = pq.read_table(term_dir / "symptom_lexicon.parquet", columns=["symptom_id", "canonical_name", "synonyms", "source_dataset_id", "license_tier"])
-        for i, r in enumerate(sym_tbl.to_pylist()):
-            if i >= cfg.max_symptom_lexicon_index:
-                break
+        for r in sym_tbl.slice(0, cfg.max_symptom_lexicon_index).to_pylist():
             cid = str(r["symptom_id"])
             pref = str(r["canonical_name"] or "").strip()
             src = str(r["source_dataset_id"] or "symptom_lexicon")
@@ -263,9 +279,7 @@ class LocalTerminologyIndex:
 
         # 3. Load Bounded Disease Lexicon (35,000 curated disease entries keeping DISEASE distinct from SYMPTOM)
         dis_tbl = pq.read_table(term_dir / "disease_lexicon.parquet", columns=["disease_id", "canonical_name", "source_dataset_id", "license_tier"])
-        for i, r in enumerate(dis_tbl.to_pylist()):
-            if i >= cfg.max_disease_lexicon_index:
-                break
+        for r in dis_tbl.slice(0, cfg.max_disease_lexicon_index).to_pylist():
             cid = str(r["disease_id"])
             pref = str(r["canonical_name"] or "").strip()
             src = str(r["source_dataset_id"] or "disease_lexicon")

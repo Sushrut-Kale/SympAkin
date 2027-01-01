@@ -14,7 +14,7 @@ PLAIN_LANGUAGE_TEMPLATES: dict[str, str] = {
     "E_54": "How would you describe what the pain feels like (for example sharp, burning, heavy, or cramping)?",
     "E_56": "On a scale from 0 to 10, how severe is your pain right now?",
     "E_66": "Are you experiencing shortness of breath or difficulty breathing?",
-    "E_148": "Have you felt nauseous or vomited?",
+    "E_148": "Have you felt nauseous or felt like vomiting?",
     "E_78": "Have you had diarrhea?",
     "E_181": "Do you have a sore throat?",
     "E_79": "Are you feeling dizzy or lightheaded?",

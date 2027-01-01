@@ -116,6 +116,8 @@ class DifferentialCandidate(BaseModel):
 
 
 class StartAssessmentResponse(BaseModel):
+    confirmation_required: bool = False
+    pending_proposals: list[dict[str, Any]] = Field(default_factory=list)
     session_id: str
     session_token: str
     state: AssessmentState

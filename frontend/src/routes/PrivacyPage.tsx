@@ -4,12 +4,13 @@ import { AppShell } from "@/components/AppShell";
 import { useConsultationController } from "@/hooks/useConsultationController";
 
 export const PrivacyPage: React.FC = () => {
-  const { sessionId, deleteAndExit } = useConsultationController();
+  const { sessionId, deleteAndExit, lastError } = useConsultationController();
 
   return (
     <AppShell>
       <div className="space-y-4">
         <section className="hospital-card p-6 space-y-4" data-testid="privacy-page">
+          {lastError && <p role="alert" className="text-sm text-[#912018]">{lastError.title}. {lastError.detail}</p>}
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-[#E1EFF8] p-2.5 text-[#398DC5]">
               <Lock className="h-5 w-5" />
@@ -40,9 +41,9 @@ export const PrivacyPage: React.FC = () => {
                 <span>Browser &amp; SQLite Session Handling</span>
               </div>
               <p className="text-[#183247] leading-relaxed">
-                Raw symptom text and session tokens are held strictly in browser memory (never persisted to{" "}
-                <code>localStorage</code>). Active sessions live inside the local SQLite database until explicitly deleted
-                or expired by TTL.
+                The browser keeps the session token in memory. The local SQLite database stores consultation
+                text and confirmed observations. Delete the session here before closing the page if you want
+                to remove its records. Expiry prevents further access. Startup removes expired sessions.
               </p>
             </div>
           </div>

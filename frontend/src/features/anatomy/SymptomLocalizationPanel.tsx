@@ -79,6 +79,7 @@ export const SymptomLocalizationPanel: React.FC<SymptomLocalizationPanelProps> =
 
       {!activeRegionId ? (
         <div className="rounded-xl border border-dashed border-[#BFE0F3] bg-[#F9FCFF] p-4 text-xs text-[#4D6879]">
+          {selectedStructureId && <p role="status" className="mb-2 font-semibold">{formatReadableStructure(selectedStructureId)} has no mapped surface region. Choose the location yourself.</p>}
           Click any region on the 3D Patient Model or select a region from the 2D / keyboard directory to begin
           localizing pain, swelling, rash, numbness, stiffness, or discomfort. Hold <kbd className="rounded border px-1">Shift</kbd>{" "}
           while clicking to select multiple regions.

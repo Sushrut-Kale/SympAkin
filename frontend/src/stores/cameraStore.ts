@@ -14,9 +14,9 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPresetConfig> = {
   PATIENT_EYE: {
     id: "PATIENT_EYE",
     label: "Patient Eye View",
-    position: [0.0, 1.32, 1.76],
-    target: [0.0, 1.12, -0.45],
-    fov: 38,
+    position: [0.0, 1.30, 1.40],
+    target: [0.0, 1.18, -0.50],
+    fov: 34,
   },
   DOCTOR_FOCUS: {
     id: "DOCTOR_FOCUS",

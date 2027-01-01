@@ -52,7 +52,7 @@ export const LanguageSwitcherBar: React.FC = () => {
               }}
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
                 interfaceLanguage === opt.code
-                  ? "bg-[#398DC5] text-white"
+                  ? "bg-[#216690] text-white"
                   : "text-[#183247] hover:bg-[#E1EFF8]"
               } ${opt.code !== "en" ? "font-devanagari" : ""}`}
             >

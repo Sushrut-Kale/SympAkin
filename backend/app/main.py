@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from backend.app import VERSION
+
 import secrets
+import re
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -29,6 +32,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         import os
         app.state.settings = settings
         app.state.assessment_service = AssessmentService(settings)
+        app.state.assessment_service.sessions.purge_expired_sessions()
         app.state.conversation_engine = ConversationEngine(app.state.assessment_service)
         if os.environ.get("SYMPAKIN_PREWARM_ASSOCIATION", "0") == "1":
             app.state.assessment_service.prewarm_association_async()
@@ -42,7 +46,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
 
     app = FastAPI(
         title="SympAkin V9.1 Adaptive Medical Assessment Research Backend",
-        version="9.1.0",
+        version=VERSION,
         description="Research-only adaptive symptom assessment and differential inference API.",
         lifespan=lifespan,
     )
@@ -57,7 +61,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def security_and_correlation_middleware(request: Request, call_next):
-        corr_id = request.headers.get("X-Correlation-ID") or secrets.token_hex(8)
+        supplied = request.headers.get("X-Correlation-ID", "")
+        corr_id = supplied if re.fullmatch(r"[A-Za-z0-9_-]{1,64}", supplied) else secrets.token_hex(8)
         request.state.correlation_id = corr_id
 
         # Check Content-Length header AND true bounded streaming size (reject oversized stream without unbounded RAM buffering)
@@ -83,7 +88,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
 
         client_ip = request.client.host if request.client else "unknown"
         try:
-            rate_limiter.check(client_ip)
+            if not (request.method == "GET" and request.url.path.startswith("/assets/")):
+                rate_limiter.check(client_ip)
         except SympAkinError as exc:
             return JSONResponse(
                 status_code=exc.http_status,
@@ -94,7 +100,16 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         response.headers["X-Correlation-ID"] = corr_id
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
-        logger.info("corr_id=%s method=%s path=%s status=%s", corr_id, request.method, request.url.path, response.status_code)
+        route = request.scope.get("route")
+        logger.info("corr_id=%s method=%s route=%s status=%s", corr_id, request.method, getattr(route, "path", "static"), response.status_code)
+        if request.url.path.startswith(("/api/", "/health/")):
+            response.headers["Cache-Control"] = "no-store"
+        if response.headers.get("content-type", "").startswith("text/html") and request.url.path not in ("/docs", "/redoc", "/docs/oauth2-redirect"):
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; "
+                "img-src 'self' data: blob:; media-src 'self' blob: data:; "
+                "worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'"
+            )
         return response
 
     @app.exception_handler(SympAkinError)

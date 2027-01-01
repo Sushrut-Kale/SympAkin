@@ -1,8 +1,9 @@
 import { useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
-import { getApiErrorGuidance, sympakinApi } from "@/services/api/client";
+import { ApiError, getApiErrorGuidance, sympakinApi } from "@/services/api/client";
 import { ProposalActionItem, ResearchMode } from "@/schemas/api";
+import { useVoiceStore } from "@/stores/voiceStore";
 import { useAnatomyStore } from "@/stores/anatomyStore";
 import { useSessionStore } from "@/stores/sessionStore";
 import { useDoctorAnimationStore } from "@/stores/doctorAnimationStore";
@@ -391,14 +392,21 @@ export function useConsultationController() {
     if (sessionId && sessionToken) {
       try {
         await sympakinApi.deleteConversation(sessionId, sessionToken);
-      } catch {
-        // Proceed clearing client memory even if backend already expired
+      } catch (err) {
+        if (!(err instanceof ApiError && err.httpStatus === 404)) {
+          const guidance = getApiErrorGuidance(err);
+          setLastError({ title: "Session deletion failed", detail: guidance.detail, code: guidance.code, status: guidance.status });
+          return;
+        }
       }
+      queryClient.removeQueries({ predicate: (query) => query.queryKey.includes(sessionId) });
     }
+    useAnatomyStore.getState().resetAnatomySessionState();
+    useVoiceStore.getState().resetAllVoiceState();
     clearSession();
     dispatchDoctor({ type: "IDLE_TIMEOUT" });
     navigate("/");
-  }, [sessionId, sessionToken, clearSession, dispatchDoctor, navigate]);
+  }, [sessionId, sessionToken, clearSession, dispatchDoctor, navigate, queryClient, setLastError]);
 
   return {
     sessionId,

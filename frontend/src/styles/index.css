@@ -10,7 +10,7 @@
   --surface-white: #FFFFFF;
   --surface-soft-blue: #E1EFF8;
   --sky-blue: #65B6DF;
-  --action-blue: #398DC5;
+  --action-blue: #216690;
   --action-blue-hover: #2874A8;
   --navy: #183247;
   --text-primary: #183247;
@@ -71,6 +71,21 @@ html {
   border-width: 1.5px;
 }
 
+.reception-title {
+  font-family: Georgia, Cambria, serif;
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  line-height: 1.08;
+  color: #184340;
+}
+.research-notice {
+  display: flex;
+  gap: .75rem;
+  border-inline-start: 3px solid #347e75;
+  background: #edf6f3;
+  padding: .85rem 1rem;
+  color: #274c49;
+  font-size: .875rem;
+}
 @media print {
   header, aside, .no-print {
     display: none !important;

@@ -38,7 +38,13 @@ describe("SympAkin V6.0-B Anatomy Frontend Verification", () => {
     expect(ANATOMY_CAMERA_PRESETS.LEFT.position[0]).toBeGreaterThan(0);
     expect(ANATOMY_CAMERA_PRESETS.RIGHT.position[0]).toBeLessThan(0);
     expect(getViewerLateralityCaption("FRONT")).toContain("Viewer's Left = Patient Right");
-    expect(getViewerLateralityCaption("BACK")).toContain("Posterior View");
+    expect(getViewerLateralityCaption("BACK")).toContain("Left on screen = Patient Left");
+    expect(inferRegionFromFmaStructure("organ_FMA7131_esophagus")).toBeNull();
+    const store = useAnatomyStore.getState();
+    store.selectRegion("chest_left");
+    store.selectRegion(null, false, "organ_FMA7131_esophagus");
+    expect(useAnatomyStore.getState().selectedRegionIds).toEqual([]);
+    expect(useAnatomyStore.getState().activeRegionId).toBeNull();
     expect(PATIENT_SURFACE_GLB_BY_LOD[0]).toContain("patient_surface.glb");
     expect(PATIENT_SURFACE_GLB_BY_LOD[2]).toContain("patient_surface_lod2.glb");
   });

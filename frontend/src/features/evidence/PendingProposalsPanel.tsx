@@ -185,7 +185,7 @@ export const PendingProposalsPanel: React.FC<PendingProposalsPanelProps> = ({
                           ]);
                           setCorrectingId(null);
                         }}
-                        className="rounded-lg bg-[#398DC5] px-3 py-1 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
+                        className="rounded-lg bg-[#216690] px-3 py-1 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
                       >
                         Stage Replacement Proposal
                       </button>
@@ -219,7 +219,7 @@ export const PendingProposalsPanel: React.FC<PendingProposalsPanelProps> = ({
                 disabled={busy}
                 data-testid="confirm-all-proposals-btn"
                 onClick={onConfirmAll}
-                className="rounded-xl bg-[#398DC5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
+                className="rounded-xl bg-[#216690] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2874A8] disabled:opacity-50"
               >
                 Confirm All ({proposals.length})
               </button>

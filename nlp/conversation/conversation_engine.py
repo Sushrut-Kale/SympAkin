@@ -198,7 +198,12 @@ class ConversationEngine:
         )
 
         if initial_message and initial_message.strip():
-            resp = self.process_message(sid, tok, initial_message.strip())
+            try:
+                resp = self.process_message(sid, tok, initial_message.strip())
+            except Exception:
+                # The caller has no token until start succeeds.
+                self.svc.sessions.delete_session(sid, tok)
+                raise
             resp["session_token"] = tok
             return resp
 
@@ -663,10 +668,8 @@ class ConversationEngine:
                             p["status"] = "REJECTED"
                             audit_log.append({"proposal_id": p["proposal_id"], "evidence_id": p["evidence_id"], "action": "REJECT_BY_CORRECTION", "timestamp": now_iso})
                         elif cu["action"] == "CORRECT":
-                            # Stage updated corrected proposal (user still sees & confirms the corrected item!)
-                            p["proposed_assertion"] = cu["presence_status"]
-                            if cu.get("value") is not None:
-                                p["proposed_value"] = cu["value"]
+                            # The extraction step issues a new immutable proposal for
+                            # this evidence. Keep the original intact until then.
                             conv.setdefault("patient_corrections", []).append({"evidence_id": p["evidence_id"], "corrected_to": cu["presence_status"], "turn_id": turn_id, "confirmed": False})
             if corr_info.get("updated_attributes") and corr_info.get("attribute_target"):
                 custom_note = f"Noted updated details ({corr_info['updated_attributes']}) for '{corr_info['attribute_target']}'; please confirm below."
@@ -716,7 +719,7 @@ class ConversationEngine:
 
         # Extract medical NLP answers & additional symptoms -> stage strictly as AWAITING_CONFIRMATION proposals!
         newly_staged_props: list[dict[str, Any]] = []
-        if ("INTERPRET_CONTEXTUAL_ANSWER" in plan.steps or "EXTRACT_AND_PROPOSE_OBSERVATIONS" in plan.steps or corr_info["correction_kind"] in ("CONFIRMED_EVIDENCE_CORRECTION", "TEMPORAL_EVOLUTION_UPDATE", "NEW_CORRECTION_PROPOSAL")) and not pure_cmd and not evidence_confirmed_this_turn:
+        if ("INTERPRET_CONTEXTUAL_ANSWER" in plan.steps or "EXTRACT_AND_PROPOSE_OBSERVATIONS" in plan.steps or corr_info["correction_kind"] in ("PENDING_PROPOSAL_CORRECTION", "CONFIRMED_EVIDENCE_CORRECTION", "TEMPORAL_EVOLUTION_UPDATE", "NEW_CORRECTION_PROPOSAL")) and not pure_cmd and not evidence_confirmed_this_turn:
             if cur_dstate not in (DialogueState.EXTRACTING_OBSERVATIONS, DialogueState.PROCESSING_CORRECTION, DialogueState.UPDATING_CONFIRMED_EVIDENCE):
                 DialogueStateMachine.apply_transition(conv, DialogueState.EXTRACTING_OBSERVATIONS, "extract_observations", turn_id)
                 cur_dstate = DialogueState.EXTRACTING_OBSERVATIONS

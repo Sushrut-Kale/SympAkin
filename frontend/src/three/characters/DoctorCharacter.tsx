@@ -165,6 +165,11 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
         obj.castShadow = quality.shadows;
         obj.receiveShadow = quality.shadows;
         // V8.1 visual polish: eliminate alpha-sorting hairline card-edge spots on forehead hair/brow meshes
+        // SkeletonUtils shares source materials. Own each material we modify
+        // and dispose, leaving cached GLTF resources available to other views.
+        obj.material = Array.isArray(obj.material)
+          ? obj.material.map((material) => material.clone())
+          : obj.material.clone();
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         for (const m of mats) {
           if (m && (m.transparent || /hair|brow|lash/i.test(`${obj.name} ${m.name || ""}`))) {
@@ -340,8 +345,8 @@ export const DoctorCharacter: React.FC<DoctorCharacterProps> = ({
     const stepLimit = 1 / quality.animationHz;
     frameAccumRef.current += rawDelta;
     if (frameAccumRef.current < stepLimit) return;
-    const dt = Math.min(frameAccumRef.current, 0.1);
-    frameAccumRef.current = 0;
+    const dt = Math.min(frameAccumRef.current - (frameAccumRef.current % stepLimit), 0.1);
+    frameAccumRef.current %= stepLimit;
 
     // 1. Seeded natural blink + 20% double-blink (suppressed only when reducedMotion enabled)
     const blinkWeight = advanceNaturalBlink(blinkStateRef.current, dt, !reducedMotion && behaviorPlan.allowBlink);

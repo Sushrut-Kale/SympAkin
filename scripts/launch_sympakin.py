@@ -1,8 +1,9 @@
-"""One-click relocatable launcher & supervisor for SympAkin V9.0.0 Research Runtime."""
+"""One-click relocatable launcher & supervisor for SympAkin Research Runtime."""
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import socket
 import subprocess
@@ -27,12 +28,14 @@ def find_free_port(host: str, start: int = 8000, limit: int = 20) -> int:
     raise RuntimeError(f"No free loopback port found in {start}..{start + limit - 1}")
 
 
-def wait_for_health(url: str, timeout_s: float = 45.0) -> bool:
+def wait_for_health(url: str, timeout_s: float = 45.0, process: subprocess.Popen | None = None) -> bool:
     deadline = time.monotonic() + timeout_s
     while time.monotonic() < deadline:
+        if process is not None and process.poll() is not None:
+            return False
         try:
             with urllib.request.urlopen(url, timeout=2.0) as resp:
-                if resp.status == 200:
+                if resp.status == 200 and json.load(resp).get("status") == "ready":
                     return True
         except Exception:
             time.sleep(0.5)
@@ -40,7 +43,9 @@ def wait_for_health(url: str, timeout_s: float = 45.0) -> bool:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Launch SympAkin V9.0.0 Offline Research Runtime")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    ap = argparse.ArgumentParser(description="Launch SympAkin Offline Research Runtime")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--auto-port", action="store_true")
@@ -80,20 +85,29 @@ def main() -> int:
         "-m",
         "uvicorn",
         "backend.app.main:app",
+        "--no-access-log",
         "--host",
         host,
         "--port",
         str(port),
     ]
-    print(f"[SympAkin] Starting V9.0.0 offline server at http://{host}:{port}/ (root={root})")
+    print(f"[SympAkin] Starting offline server at http://{host}:{port}/ (root={root})")
     proc = subprocess.Popen(cmd, cwd=str(root), env=os.environ.copy())
     try:
-        if wait_for_health(f"http://{host}:{port}/health/ready", timeout_s=60.0):
+        if wait_for_health(f"http://{host}:{port}/health/ready", timeout_s=60.0, process=proc):
             print(f"[SympAkin] Ready at http://{host}:{port}/")
             if not args.no_browser:
                 webbrowser.open(f"http://{host}:{port}/")
         else:
-            print("[SympAkin] WARNING: Backend health check did not return 200 within 60s.")
+            print("[SympAkin] Startup failed. Check Python dependencies, model files and the session data directory.")
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+            return proc.returncode or 1
         return proc.wait()
     except KeyboardInterrupt:
         print("\n[SympAkin] Shutting down...")

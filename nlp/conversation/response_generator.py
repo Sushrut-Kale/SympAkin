@@ -82,7 +82,7 @@ def generate_grounded_response(
         parts.append(msg)
     elif response_type == ResponseType.EVIDENCE_CONFIRMATION and pending_proposals:
         lines = format_proposal_summary_lines(pending_proposals, evidence_questions)
-        parts.append("I understood that:\n" + "\n".join(lines) + "\nIs this correct?")
+        parts.append("\n".join(lines) + "\nPlease confirm or correct " + ("this observation." if len(lines) == 1 else "these observations."))
     elif response_type == ResponseType.CLARIFICATION and clarification_req:
         parts.append(str(clarification_req.get("prompt") or "Could you clarify what you meant?"))
     elif response_type == ResponseType.CONTRADICTION_RESOLUTION and clarification_req:

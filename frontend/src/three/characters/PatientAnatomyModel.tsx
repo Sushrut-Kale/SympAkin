@@ -16,7 +16,7 @@ interface LayerSceneProps {
   glbUrl: string;
   opacity: number;
   selectedStructureId: string | null;
-  onSelectInternalStructure: (meshName: string, inferredRegionId: string) => void;
+  onSelectInternalStructure: (meshName: string, inferredRegionId: string | null) => void;
 }
 
 const InternalAnatomyLayer: React.FC<LayerSceneProps> = ({
@@ -30,6 +30,7 @@ const InternalAnatomyLayer: React.FC<LayerSceneProps> = ({
   const cloned = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
 
   useEffect(() => {
+    const restore: Array<() => void> = [];
     cloned.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
         const isSel = obj.name === selectedStructureId;
@@ -42,17 +43,12 @@ const InternalAnatomyLayer: React.FC<LayerSceneProps> = ({
           mat.emissive = new THREE.Color("#2384B8");
           mat.emissiveIntensity = 0.45;
         }
+        const original = obj.material;
         obj.material = mat;
+        restore.push(() => { obj.material = original; mat.dispose(); });
       }
     });
-    return () => {
-      cloned.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
-          if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
-          else obj.material?.dispose();
-        }
-      });
-    };
+    return () => { restore.forEach((release) => release()); };
   }, [cloned, opacity, selectedStructureId]);
 
   useEffect(() => {

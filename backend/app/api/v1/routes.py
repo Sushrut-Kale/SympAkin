@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from backend.app import RELEASE_ID, VERSION
+
 from fastapi import APIRouter, Depends, Header, Request
 
 from backend.app.core.exceptions import SessionOwnershipError
@@ -85,7 +87,7 @@ def health_ready(svc: AssessmentService = Depends(get_service)) -> dict[str, obj
 @router.get("/api/v1/system/version")
 def system_version(svc: AssessmentService = Depends(get_service)) -> dict[str, str]:
     return {
-        "backend_version": "9.1.0",
+        "backend_version": VERSION,
         "dataset_snapshot_version": svc.manifest["training_dataset_version"],
         "model_version": f"{svc.manifest['model_id']}:{svc.manifest['model_version']}",
         "calibration_version": svc.manifest["calibration_version"],
@@ -796,7 +798,7 @@ def system_hardware_profile():
 
     return {
         "schema_version": "1.0.0",
-        "release_version": "9.1.0",
+        "release_version": VERSION,
         "platform": platform.platform(),
         "machine": platform.machine(),
         "cpu_count": cpu_count,
@@ -813,8 +815,8 @@ def system_about(svc: AssessmentService = Depends(get_service)):
     """Return V9.0.0 release identity, license boundary, and clinical research status."""
     return {
         "product_name": "SympAkin",
-        "release_id": "SYMPAKIN_V9_1_0_FINAL_RESEARCH",
-        "version": "9.1.0",
+        "release_id": RELEASE_ID,
+        "version": VERSION,
         "classification": "CONTROLLED_RESEARCH_RELEASE_WITH_CLINICAL_LIMITATIONS",
         "dataset_snapshot_version": svc.settings.dataset_snapshot_version,
         "offline_only": True,
@@ -829,18 +831,20 @@ def system_about(svc: AssessmentService = Depends(get_service)):
 def system_diagnostics(svc: AssessmentService = Depends(get_service)):
     """Export privacy-safe system diagnostics (zero patient text, zero transcripts, zero session tokens)."""
     from datetime import datetime, timezone
-    from backend.app.config.paths import get_runtime_data_dir, get_sympakin_root
 
     return {
         "schema_version": "1.0.0",
         "exported_at_utc": datetime.now(timezone.utc).isoformat(),
-        "release_id": "SYMPAKIN_V9_1_0_FINAL_RESEARCH",
-        "version": "9.1.0",
+        "release_id": RELEASE_ID,
+        "version": VERSION,
         "privacy_guarantee": "NO_PATIENT_TEXT_NO_TRANSCRIPTS_NO_TOKENS_NO_PII",
-        "sympakin_root": str(get_sympakin_root()),
-        "runtime_data_dir": str(get_runtime_data_dir()),
+        "storage_scope": "LOCAL_USER",
+        "voice_worker_configured": bool(svc.settings.voice_worker_url or svc.settings.voice_auto_spawn_worker),
         "rate_limit_per_minute": svc.settings.rate_limit_per_minute,
         "offline_only": True,
-        "voice_status": svc.get_voice_status(),
+        "voice_status": {
+            key: value for key, value in svc.get_voice_status().items()
+            if key in ("status", "worker_available", "asr_available", "tts_available") and isinstance(value, (bool, str))
+        },
         "hardware_profile": system_hardware_profile(),
     }

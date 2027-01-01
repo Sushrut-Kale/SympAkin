@@ -19,7 +19,6 @@ CANONICAL_TO_DDXPLUS: dict[str, tuple[str, str | None]] = {
     "DDXPLUS:SHOULDER_PAIN": ("E_53", None),
     "CURATED:REGIONAL_PAIN": ("E_53", None),
     "HP:0002018": ("E_148", None),   # Nausea
-    "HP:0002013": ("E_148", None),   # Vomiting
     "HP:0002014": ("E_51", None),    # Diarrhea (E_51: diarrhea / stool frequency)
     "HP:0033050": ("E_97", None),    # Sore throat (E_97: sore throat)
     "HP:0012378": ("E_88", None),    # Fatigue
@@ -44,7 +43,6 @@ SURFACE_TO_DDXPLUS: dict[str, tuple[str, str | None]] = {
     "trouble breathing": ("E_66", None),
     "breathe normally": ("E_66", None),
     "nausea": ("E_148", None),
-    "vomiting": ("E_148", None),
     "diarrhea": ("E_51", None),
     "sore throat": ("E_97", None),
     "throat hurts": ("E_97", None),
@@ -80,7 +78,7 @@ def map_observation_to_backend(obs: ExtractedObservation, index: LocalTerminolog
         return obs
 
     # Family history, other person, hypothetical, or direct disease diagnosis mentions do NOT map to active symptom inference!
-    if obs.experiencer != "PATIENT" or obs.temporality == "HYPOTHETICAL" or obs.entity_type in ("DISEASE", "MEDICATION", "MEDICAL_PROCEDURE"):
+    if obs.experiencer != "PATIENT" or obs.temporality in ("HYPOTHETICAL", "FUTURE") or obs.entity_type in ("DISEASE", "MEDICATION", "MEDICAL_PROCEDURE"):
         obs.mapping_status = "NOT_APPLICABLE"
         return obs
 

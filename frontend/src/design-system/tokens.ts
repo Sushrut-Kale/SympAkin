@@ -8,7 +8,7 @@ export const DESIGN_TOKENS = {
     primaryBackground: "#F7FBFF",
     hospitalWhite: "#FFFFFF",
     primarySkyBlue: "#65B6DF",
-    primaryActionBlue: "#398DC5",
+    primaryActionBlue: "#216690",
     primaryActionHover: "#2874A8",
     softBlueSurface: "#E1EFF8",
     deepMedicalNavy: "#183247",

@@ -36,7 +36,7 @@ export const ConsultationRoom: React.FC<ConsultationRoomProps> = ({
   onSelectDoctor,
 }) => {
   const setPreset = useCameraStore((s) => s.setPreset);
-  const isWriting = doctorState === "NOTE_TAKING" || doctorState === "PROCESSING" || doctorState === "AWAITING_CONFIRMATION";
+  const isWriting = doctorState === "NOTE_TAKING";
 
   const plaqueTex = useMemo(
     () =>
@@ -109,21 +109,17 @@ export const ConsultationRoom: React.FC<ConsultationRoomProps> = ({
     [doctorState, confirmedCount, pendingCount],
   );
 
-  useEffect(() => {
-    return () => {
-      plaqueTex.dispose();
-      tabletTex.dispose();
-      monitorTex.dispose();
-    };
-  }, [plaqueTex, tabletTex, monitorTex]);
+  useEffect(() => () => plaqueTex.dispose(), [plaqueTex]);
+  useEffect(() => () => tabletTex.dispose(), [tabletTex]);
+  useEffect(() => () => monitorTex.dispose(), [monitorTex]);
 
   const materials = useMemo(() => {
     const wall = new THREE.MeshStandardMaterial({ color: "#F7FBFF", roughness: 0.88, metalness: 0.02 });
-    const accentWall = new THREE.MeshStandardMaterial({ color: "#E1EFF8", roughness: 0.80, metalness: 0.04 });
+    const accentWall = new THREE.MeshStandardMaterial({ color: "#CADFD9", roughness: 0.86, metalness: 0.04 });
     const woodTrim = new THREE.MeshStandardMaterial({ color: "#D4C2AD", roughness: 0.56, metalness: 0.04 });
     const floor = new THREE.MeshStandardMaterial({ color: "#E1EBF2", roughness: 0.52, metalness: 0.04 });
     const deskTop = new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.34, metalness: 0.06 });
-    const deskWood = new THREE.MeshStandardMaterial({ color: "#DCE6EE", roughness: 0.50, metalness: 0.08 });
+    const deskWood = new THREE.MeshStandardMaterial({ color: "#CDB99F", roughness: 0.70, metalness: 0.08 });
     const metal = new THREE.MeshStandardMaterial({ color: "#98AEBF", roughness: 0.26, metalness: 0.72 });
     const darkSlate = new THREE.MeshStandardMaterial({ color: "#183247", roughness: 0.34, metalness: 0.22 });
     const chairFabric = new THREE.MeshStandardMaterial({ color: "#1E3B52", roughness: 0.78, metalness: 0.05 });

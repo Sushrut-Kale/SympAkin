@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { sympakinApi } from "@/services/api/client";
 import { Link, useParams } from "react-router-dom";
 import { Activity, Pause, Play, RefreshCw, Send, Square, UserCheck, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
@@ -65,6 +67,8 @@ export const ConsultationPage: React.FC = () => {
 
   const doctorAnimState = useDoctorAnimationStore((s) => s.animationState);
   const dispatchDoctor = useDoctorAnimationStore((s) => s.dispatchEvent);
+  const voiceStatus = useQuery({ queryKey: ["sys-voice"], queryFn: () => sympakinApi.voiceStatus(), staleTime: 30_000 });
+  const ttsReady = voiceStatus.data?.tts_ready === true;
   const autoSpeakResponses = useVoiceStore((s) => s.autoSpeakResponses);
   const hasUserGestureConsent = useVoiceStore((s) => s.hasUserGestureConsent);
   const muted = useVoiceStore((s) => s.muted);
@@ -116,11 +120,11 @@ export const ConsultationPage: React.FC = () => {
     if (!latestTurn || !latestSpokenText) return;
     const key = `${latestTurn.session_id}:${latestTurn.revision}:${latestSpokenText}`;
     if (key === lastSpokenKeyRef.current) return;
-    lastSpokenKeyRef.current = key;
-    if (hasUserGestureConsent && autoSpeakResponses && !muted && !isPaused && !activeSafety.escalation_required) {
+    if (ttsReady && hasUserGestureConsent && autoSpeakResponses && !muted && !isPaused && !activeSafety.escalation_required) {
+      lastSpokenKeyRef.current = key;
       void playbackRef.current?.speakText(latestSpokenText);
     }
-  }, [latestTurn, latestSpokenText, hasUserGestureConsent, autoSpeakResponses, muted, isPaused, activeSafety.escalation_required]);
+  }, [latestTurn, latestSpokenText, ttsReady, hasUserGestureConsent, autoSpeakResponses, muted, isPaused, activeSafety.escalation_required]);
 
   const handleSendInput = async (e?: React.FormEvent) => {
     e?.preventDefault();

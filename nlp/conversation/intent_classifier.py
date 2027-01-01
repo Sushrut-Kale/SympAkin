@@ -130,7 +130,9 @@ def classify_patient_intents(
             _add(PatientIntent.CORRECT_OBSERVATION, 0.99, "explicit_proposal_actions")
 
     # 4. Corrections
-    if CORRECTION_RE.search(low) or ans_parse.get("is_correction"):
+    if dialogue_state != DialogueState.AWAITING_INITIAL_COMPLAINT and (
+        CORRECTION_RE.search(low) or ans_parse.get("is_correction")
+    ):
         _add(PatientIntent.CORRECT_OBSERVATION, 0.91, "correction_cue")
 
     # 5. State-aware confirmation / rejection ONLY when awaiting confirmation (or explicit confirm/reject-all with pending proposals)!
