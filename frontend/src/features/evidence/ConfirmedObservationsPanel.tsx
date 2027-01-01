@@ -115,7 +115,7 @@ export const ConfirmedObservationsPanel: React.FC<ConfirmedObservationsPanelProp
                             <span
                               className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
                                 item.provenance === "body_map"
-                                  ? "bg-[#E1EFF8] text-[#398DC5]"
+                                  ? "bg-[#E1EFF8] text-[#226087]"
                                   : "bg-slate-50 text-slate-600 border border-slate-200"
                               }`}
                             >
@@ -132,7 +132,7 @@ export const ConfirmedObservationsPanel: React.FC<ConfirmedObservationsPanelProp
                             setEditingEid(editingEid === eid ? null : eid);
                             setNextState(isPresent ? "ABSENT" : "PRESENT");
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-[#398DC5] hover:bg-[#E1EFF8] shrink-0"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-[#226087] hover:bg-[#E1EFF8] shrink-0"
                         >
                           <Edit2 className="h-3 w-3" />
                           <span>Correct</span>

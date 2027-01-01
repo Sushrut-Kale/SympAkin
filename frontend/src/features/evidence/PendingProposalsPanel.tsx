@@ -78,7 +78,7 @@ export const PendingProposalsPanel: React.FC<PendingProposalsPanelProps> = ({
                   {p.is_correction_proposal && (
                     <div className="flex items-center gap-1.5 rounded-lg border border-[#65B6DF]/60 bg-[#E1EFF8] px-2.5 py-1.5 text-[11px] font-medium text-[#183247]">
                       <span>Prior confirmed observation remains active</span>
-                      <ArrowRight className="h-3 w-3 text-[#398DC5] shrink-0" />
+                      <ArrowRight className="h-3 w-3 text-[#226087] shrink-0" />
                       <span>
                         Replacement: <strong>{p.proposed_assertion}</strong> (confirm to swap atomically)
                       </span>

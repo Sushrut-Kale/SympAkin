@@ -1,0 +1,240 @@
+{
+  "glb_audit": {
+    "magic_ok": true,
+    "file_bytes": 8930848,
+    "animation_count": 17,
+    "skin_count": 1,
+    "joint_count": 163,
+    "mesh_count": 13,
+    "material_count": 18,
+    "total_nan_quat_values": 0,
+    "clips": [
+      {
+        "name": "ACKNOWLEDGING",
+        "duration_s": 1.067,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "ASKING_QUESTION",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "ATTENTIVE_NOD",
+        "duration_s": 1,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 0
+      },
+      {
+        "name": "BODY_MAP_INDICATE",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "CLARIFYING",
+        "duration_s": 1.5,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "CONCERNED",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 2
+      },
+      {
+        "name": "EXPLAINING",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "FAREWELL",
+        "duration_s": 1.5,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "GREETING",
+        "duration_s": 1.5,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 0
+      },
+      {
+        "name": "IDLE_SEATED",
+        "duration_s": 2,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 0
+      },
+      {
+        "name": "LISTENING",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 0
+      },
+      {
+        "name": "NOTE_TAKING",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "PROCESSING",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "SESSION_COMPLETE",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "SUMMARY_EXPLAIN",
+        "duration_s": 1.8,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "TABLET_READING",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      },
+      {
+        "name": "WAITING_FOR_CONFIRMATION",
+        "duration_s": 1.6,
+        "quat_tracks": 163,
+        "nan_count": 0,
+        "raw_hemisphere_flips_normalized_at_runtime": 1
+      }
+    ]
+  },
+  "state_transitions": [
+    {
+      "label": "initial_after_start",
+      "state": "AWAITING_CONFIRMATION",
+      "clip": "WAITING_FOR_CONFIRMATION",
+      "gaze": "TABLET",
+      "invalid_morphs": 0,
+      "blink_count": 0,
+      "heap_mb": 81.28,
+      "canvases": 1
+    },
+    {
+      "label": "typing_listening",
+      "state": "LISTENING",
+      "clip": "LISTENING",
+      "gaze": "PATIENT",
+      "invalid_morphs": 0,
+      "blink_count": 0,
+      "heap_mb": 83.18,
+      "canvases": 1
+    },
+    {
+      "label": "paused",
+      "state": "PAUSED",
+      "clip": "IDLE_SEATED",
+      "gaze": "NEUTRAL",
+      "invalid_morphs": 0,
+      "blink_count": 0,
+      "heap_mb": 86.6,
+      "canvases": 1
+    },
+    {
+      "label": "resumed_idle",
+      "state": "AWAITING_CONFIRMATION",
+      "clip": "WAITING_FOR_CONFIRMATION",
+      "gaze": "TABLET",
+      "invalid_morphs": 0,
+      "blink_count": 0,
+      "heap_mb": 80.27,
+      "canvases": 1
+    },
+    {
+      "label": "after_confirm",
+      "state": "AWAITING_CONFIRMATION",
+      "clip": "WAITING_FOR_CONFIRMATION",
+      "gaze": "TABLET",
+      "invalid_morphs": 0,
+      "blink_count": 0,
+      "heap_mb": 80.7,
+      "canvases": 1
+    },
+    {
+      "label": "safety_alert",
+      "state": "SAFETY_ALERT",
+      "clip": "CONCERNED",
+      "gaze": "PATIENT",
+      "invalid_morphs": 0,
+      "blink_count": 0,
+      "heap_mb": 159.27,
+      "canvases": 1
+    }
+  ],
+  "lifecycle_leaks": [
+    {
+      "cycle": 1,
+      "heap_mb": 110.12,
+      "canvases": 1,
+      "invalid_morphs": 0
+    },
+    {
+      "cycle": 2,
+      "heap_mb": 133.84,
+      "canvases": 1,
+      "invalid_morphs": 0
+    },
+    {
+      "cycle": 3,
+      "heap_mb": 104.99,
+      "canvases": 1,
+      "invalid_morphs": 0
+    },
+    {
+      "cycle": 4,
+      "heap_mb": 128.07,
+      "canvases": 1,
+      "invalid_morphs": 0
+    },
+    {
+      "cycle": 5,
+      "heap_mb": 153.02,
+      "canvases": 1,
+      "invalid_morphs": 0
+    },
+    {
+      "cycle": 6,
+      "heap_mb": 167.48,
+      "canvases": 1,
+      "invalid_morphs": 0
+    }
+  ],
+  "webgl_fallback_verified": true,
+  "audio_denied_verified": true,
+  "external_origins": [],
+  "errors": [],
+  "mic_control_visible": false,
+  "audio_denied_note": "Mic control disabled cleanly when ASR worker is absent in core edition.",
+  "heap_delta_mb": 57.36
+}

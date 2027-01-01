@@ -1,0 +1,182 @@
+{
+  "widths": [
+    {
+      "route": "consultation",
+      "width": 360,
+      "content": 360
+    },
+    {
+      "route": "consultation",
+      "width": 390,
+      "content": 390
+    },
+    {
+      "route": "consultation",
+      "width": 768,
+      "content": 768
+    },
+    {
+      "route": "consultation",
+      "width": 1024,
+      "content": 1024
+    },
+    {
+      "route": "consultation",
+      "width": 1366,
+      "content": 1366
+    },
+    {
+      "route": "consultation",
+      "width": 1440,
+      "content": 1440
+    },
+    {
+      "route": "consultation",
+      "width": 1920,
+      "content": 1920
+    },
+    {
+      "route": "consultation",
+      "width": 2560,
+      "content": 2560
+    },
+    {
+      "route": "body-map",
+      "width": 360,
+      "content": 360
+    },
+    {
+      "route": "body-map",
+      "width": 390,
+      "content": 390
+    },
+    {
+      "route": "body-map",
+      "width": 768,
+      "content": 768
+    },
+    {
+      "route": "body-map",
+      "width": 1024,
+      "content": 1024
+    },
+    {
+      "route": "body-map",
+      "width": 1366,
+      "content": 1366
+    },
+    {
+      "route": "body-map",
+      "width": 1440,
+      "content": 1440
+    },
+    {
+      "route": "body-map",
+      "width": 1920,
+      "content": 1920
+    },
+    {
+      "route": "body-map",
+      "width": 2560,
+      "content": 2560
+    },
+    {
+      "route": "summary",
+      "width": 360,
+      "content": 360
+    },
+    {
+      "route": "summary",
+      "width": 390,
+      "content": 390
+    },
+    {
+      "route": "summary",
+      "width": 768,
+      "content": 768
+    },
+    {
+      "route": "summary",
+      "width": 1024,
+      "content": 1024
+    },
+    {
+      "route": "summary",
+      "width": 1366,
+      "content": 1366
+    },
+    {
+      "route": "summary",
+      "width": 1440,
+      "content": 1440
+    },
+    {
+      "route": "summary",
+      "width": 1920,
+      "content": 1920
+    },
+    {
+      "route": "summary",
+      "width": 2560,
+      "content": 2560
+    }
+  ],
+  "quality": [
+    "AUTO",
+    "HIGH",
+    "BALANCED",
+    "LOW",
+    "2D_FALLBACK"
+  ],
+  "keyboard": [
+    {
+      "tag": "A",
+      "name": "Skip to consultation workspace"
+    },
+    {
+      "tag": "A",
+      "name": "SympAkinVirtual Consultation Research Suite"
+    },
+    {
+      "tag": "A",
+      "name": "Reception"
+    },
+    {
+      "tag": "A",
+      "name": "Consultation Room"
+    },
+    {
+      "tag": "A",
+      "name": "3D Body Map"
+    },
+    {
+      "tag": "A",
+      "name": "Settings"
+    },
+    {
+      "tag": "A",
+      "name": "Local Privacy"
+    },
+    {
+      "tag": "A",
+      "name": "System Status"
+    },
+    {
+      "tag": "INPUT",
+      "name": "rec-age"
+    },
+    {
+      "tag": "SELECT",
+      "name": "Female (F)Male (M)OtherPrefer not to specify"
+    },
+    {
+      "tag": "INPUT",
+      "name": "rec-complaint"
+    },
+    {
+      "tag": "BUTTON",
+      "name": "Agree and start consultation"
+    }
+  ],
+  "errors": []
+}

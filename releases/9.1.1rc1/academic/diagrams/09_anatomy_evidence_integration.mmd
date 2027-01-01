@@ -1,0 +1,5 @@
+flowchart LR
+    Click["3D Mesh Click / 2D Region List"] --> Reg["66-Region Registry (Patient L/R)"]
+    Reg --> Layer["Layer: Surface / Skeletal / Muscular / Organs"]
+    Layer --> Prop["Generate Spatial Symptom Proposal"]
+    Prop --> Confirm["User Confirmation Required"]

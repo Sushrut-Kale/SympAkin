@@ -37,7 +37,7 @@ export const AssessmentSummaryPage: React.FC = () => {
           <p className="text-sm text-[#516575]">
             No active session token is present in memory (sessions are not persisted across full browser reloads for privacy).
           </p>
-          <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#398DC5] hover:underline">
+          <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#226087] hover:underline">
             <ArrowLeft className="h-4 w-4" /> Return to Reception
           </Link>
         </div>
@@ -88,7 +88,7 @@ export const AssessmentSummaryPage: React.FC = () => {
           {lastError && <p role="alert" className="text-sm text-[#912018]">{lastError.title}. {lastError.detail}</p>}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wide text-[#398DC5]">
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#226087]">
                 Research Prototype Assessment Summary · Mode {researchMode} · {new Date().toLocaleDateString()}
               </span>
               <h1 className="mt-1 text-2xl font-bold text-[#183247]">Structured Consultation Summary</h1>
@@ -135,7 +135,7 @@ export const AssessmentSummaryPage: React.FC = () => {
           </div>
 
           <div className="rounded-xl border border-[#DCE8F0] bg-[#E1EFF8]/70 p-3 text-xs text-[#183247] flex items-start gap-2">
-            <Info className="mt-0.5 h-4 w-4 text-[#398DC5] shrink-0" />
+            <Info className="mt-0.5 h-4 w-4 text-[#226087] shrink-0" />
             <div>
               <strong>Research-Only Disclosure:</strong> Scores below reflect isolated synthetic benchmark priors (
               {researchMode} on DDXPlus) and are <strong>NOT</strong> clinical diagnostic probabilities or personal
@@ -254,7 +254,7 @@ export const AssessmentSummaryPage: React.FC = () => {
                       <span className="ml-2 text-[#516575]">({c.disease_id})</span>
                     </div>
                     <div className="text-right">
-                      <span className="font-mono font-semibold text-[#398DC5]">
+                      <span className="font-mono font-semibold text-[#226087]">
                         Score: {c.calibrated_benchmark_score.toFixed(4)}
                       </span>
                       <span className="ml-2 text-[10px] text-[#516575]">[{c.score_semantics}]</span>

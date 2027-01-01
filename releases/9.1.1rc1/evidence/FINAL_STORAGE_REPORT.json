@@ -284,5 +284,12 @@
     ]
   ],
   "duplicate_content_bytes": 26652108944,
-  "duplicate_groups": 59256
+  "duplicate_groups": 59256,
+  "after_files": 260474,
+  "after_logical_bytes": 118734796197,
+  "net_logical_byte_change": 1821002098,
+  "removed_files": 297,
+  "removed_logical_bytes": 2844567,
+  "scan_errors": [],
+  "measurement": "Workspace logical bytes at post-package scan. Includes Git, environments and new deliverables. Excludes private recovery archive on same drive, reparse targets and later manifest writes. Allocated disk blocks not measured."
 }

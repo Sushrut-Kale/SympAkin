@@ -1,0 +1,10 @@
+{
+  "backend-ml": {
+    "exit_code": 0,
+    "seconds": 324.51
+  },
+  "nlp": {
+    "exit_code": 0,
+    "seconds": 165.67
+  }
+}

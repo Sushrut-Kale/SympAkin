@@ -1,6 +1,6 @@
 {
-  "startedUTC": "2027-01-01T11:58:58.267Z",
-  "base": "http://127.0.0.1:18476",
+  "startedUTC": "2027-01-01T17:31:29.570Z",
+  "base": "http://127.0.0.1:18480",
   "steps": [
     "Reception ready",
     "Synthetic complaint",
@@ -76,16 +76,7 @@
       "content": 2560
     }
   ],
-  "httpErrors": [
-    [
-      "/api/v1/assessment/{session}/differential",
-      503
-    ],
-    [
-      "/api/v1/assessment/{session}/differential",
-      503
-    ]
-  ],
+  "httpErrors": [],
   "rig": {
     "behavior_priority": 6,
     "resolved_state": "AWAITING_CONFIRMATION",
@@ -95,7 +86,7 @@
     "allow_lip_sync": false,
     "allow_subtle_nod": false,
     "blink_weight": 0,
-    "blink_count": 4,
+    "blink_count": 0,
     "body_morph_count": 60,
     "teeth_morph_count": 9,
     "clip_count": 17,
@@ -111,5 +102,5 @@
     "gaze_yaw_rad": -0.09,
     "gaze_pitch_rad": 0.11
   },
-  "finishedUTC": "2027-01-01T12:02:19.085Z"
+  "finishedUTC": "2027-01-01T17:31:50.923Z"
 }

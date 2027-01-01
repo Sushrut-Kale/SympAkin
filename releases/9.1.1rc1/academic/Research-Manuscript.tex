@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,hyperref}
+\author{Sushrut Kale (PRN: 202501110147, Division: B) \\ \small Department and institution: [to be supplied]}
+\date{January 2027}
+\title{Confirming evidence before adaptive questioning \\ \large A software evaluation of SympAkin 9.1.1rc1 (manuscript draft)}
+\begin{document}\maketitle
+\begin{abstract}
+We evaluate a local adaptive medical symptom-assessment prototype in which NLP extraction, speech transcription and spatial anatomy selection produce signed proposals that require explicit user confirmation before updating a frozen Bayesian inference model. Seven synthetic context-sensitive openings, a 21-step packaged browser journey, 170 Python tests, 41 frontend unit tests, automated accessibility scans and extended fault-recovery tests demonstrate how confirmation boundaries, dependency scoping and accessibility repairs govern reliability. Historical synthetic benchmark performance is reported separately from software verification. This manuscript is an unpublished draft and makes no clinical accuracy claims.
+\end{abstract}
+\section{Research question and prior work}
+Can typed text, speech transcripts, spatial anatomy observations and patient corrections share a deterministic, revision-aware review boundary without modifying frozen model weights? DDXPlus [1], temperature scaling [2] and Whisper [3] provide established data and methods. The engineering contribution connects these components to HMAC-signed proposal staging, explicit confirmation transactions, safety-screen independence and offline local operation.
+\section{Protocol}
+A React/TypeScript/Three.js interface communicates with a FastAPI backend on loopback. Staged assertions and confirmed observations occupy separate SQLite structures. A frozen Bayesian model over 49 synthetic pathologies ranks candidates and selects follow-up questions by expected information gain. Evaluation verified original V9.1.0 checksums and protected weights, executed seven adversarial synthetic openings, relocated the 23.21 MB core ZIP into an isolated Unicode path with a fresh Python 3.13 environment, ran automated WCAG 2.0/2.1 AA checks, measured API and ML micro-latencies, inspected all 17 GLB animation clips, verified audio-driven viseme playback and monitored process-level egress.
+\section{Findings}
+For ``I have fever but no cough,'' the core staged present fever and absent cough separately with zero automatic commits. Family history and remote chest pain produced zero current-patient findings. Two baseline HTTP 409 failures on opening correction cues became valid conversational turns, while isolated duration and knee inputs remained properly unresolved. Missing optional graph tables initially broke the core summary with HTTP 503; scoping graph enrichment restore-verified zero HTTP errors across 21 consultation steps. All 170 Python tests and 41 frontend tests passed. Cold startup measured 2.08 s; Bayesian posterior+entropy p50 measured 0.037 ms and EIG selection p50 measured 0.227 ms. Automated axe-core scans reported zero WCAG 2.0/2.1 AA violations across all six routes. __HARDWARE_WORKLOAD_SENTENCE__
+\begin{center}\begin{tabular}{lrr}\toprule
+Historical locked evaluation & Synthetic cases & Top-1 accuracy \\\midrule
+Full information & 134,529 & 99.602\% \\
+5 questions & 2,000 & 79.50\% \\
+10 questions & 2,000 & 94.75\% \\
+15 questions & 2,000 & 97.95\% \\
+20 questions & 2,000 & 97.35\% \\\bottomrule
+\end{tabular}\end{center}
+The table reproduces historical synthetic benchmark outputs. No retraining, split modification or diagnostic accuracy improvement is claimed.
+\section{Threats to validity}
+Evaluation occurred on one Windows laptop using synthetic inputs and scripted browser interactions. Chromium selected integrated Intel UHD graphics during headless rendering. Model-derived viseme timing does not constitute independently validated acoustic phoneme alignment. One synthetic English speech clip cannot estimate clinical word-error rate; Hindi and Marathi ASR remain restricted by default. Independent clinician review, authentic medical speech evaluation, native-speaker translation review, manual screen-reader evaluation and prospective clinical trials remain required.
+\section{Reproducibility}
+All evidence logs, JUnit XMLs, OpenAPI specifications, SHA-256 digests and runnable workload scripts are archived under \texttt{releases/9.1.1rc1/evidence/}. This manuscript is an unpublished draft.
+\section*{References}
+\begin{enumerate}
+\item A. Fansi Tchango et al. \emph{DDXPlus: A New Dataset for Automatic Medical Diagnosis} (2022). \url{https://arxiv.org/abs/2205.09148}
+\item C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. \emph{On Calibration of Modern Neural Networks}. ICML, PMLR 70, 1321--1330 (2017). \url{https://proceedings.mlr.press/v70/guo17a.html}
+\item A. Radford et al. \emph{Robust Speech Recognition via Large-Scale Weak Supervision} (2022). \url{https://arxiv.org/abs/2212.04356}
+\end{enumerate}
+\end{document}

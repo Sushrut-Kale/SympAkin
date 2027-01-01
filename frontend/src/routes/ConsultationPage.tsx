@@ -332,7 +332,7 @@ export const ConsultationPage: React.FC = () => {
                   <Link
                     to="/body-map"
                     data-testid="open-full-bodymap-link"
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#2384B8] hover:bg-[#F5FAFE]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#D9E7EF] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#176188] hover:bg-[#F5FAFE]"
                   >
                     <UserCheck className="h-3.5 w-3.5" /> Full 3D Anatomy
                   </Link>
@@ -351,7 +351,7 @@ export const ConsultationPage: React.FC = () => {
                     type="submit"
                     disabled={requestPending || isPaused}
                     data-testid="send-symptom-btn"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#2384B8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1B6E9B] disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#176188] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1B6E9B] disabled:opacity-50"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>{requestPending ? "Processing..." : "Send"}</span>

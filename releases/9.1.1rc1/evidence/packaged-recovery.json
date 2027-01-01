@@ -1,0 +1,49 @@
+{
+  "occupied_port": {
+    "exit": 2,
+    "seconds": 0.21,
+    "child_message": "[SympAkin] ERROR: Loopback port 127.0.0.1:18487 is already in use. Close the existing process or pass --auto-port."
+  },
+  "missing_model": {
+    "exit": 3,
+    "seconds": 3.25,
+    "child_message": "[SympAkin] Startup failed. Check Python dependencies, model files and the session data directory."
+  },
+  "invalid_writable_directory": {
+    "exit": 1,
+    "seconds": 3.27,
+    "child_message": "[SympAkin] Startup failed. Check Python dependencies, model files and the session data directory."
+  },
+  "restore_and_auto_port": {
+    "ready": true,
+    "alternate_port": 18490,
+    "seconds": 5.13
+  },
+  "corrupted_model_manifest": {
+    "exit": 3,
+    "last_line": "[SympAkin] Startup failed. Check Python dependencies, model files and the session data directory."
+  },
+  "corrupted_portable_marker": {
+    "behavior": "started_ignoring_malformed_marker",
+    "ready": true,
+    "seconds": 2.68
+  },
+  "worker_unavailable_degradation": {
+    "ready": true,
+    "startup_s": 2.66,
+    "conversation_started": true,
+    "confirmed_evidence_count": 0,
+    "voice_worker_ready": null,
+    "voice_tts_ready": false
+  },
+  "restart_session_recovery": {
+    "ready_after_restart": true,
+    "restart_s": 2.67,
+    "recovered_session_matches": true,
+    "pending_proposals_preserved": true,
+    "deleted_after_test_unaccessible": true,
+    "pending_evidence_ids": [
+      "E_91"
+    ]
+  }
+}

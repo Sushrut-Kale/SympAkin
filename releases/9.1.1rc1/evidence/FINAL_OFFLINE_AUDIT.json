@@ -1,0 +1,55 @@
+{
+  "scope": "Browser route interception plus periodic TCP socket inspection across core backend, full backend, and voice worker process trees.",
+  "journey_external_origins": [],
+  "voice_browser_external_origins": [],
+  "full_backend_and_voice_process_monitor": {
+    "samples": 231,
+    "span_seconds": 239.77,
+    "roles_observed": [
+      "full_backend",
+      "voice"
+    ],
+    "nonloopback_connections": 0,
+    "access_denied_count": 0
+  },
+  "workloads": {
+    "hardware": {
+      "elapsed_seconds": 826.83,
+      "requested_seconds": 3600,
+      "cycles": 126,
+      "cycle_latency_median_ms": 91,
+      "cycle_latency_p95_ms": 209,
+      "cycle_latency_p99_ms": 302,
+      "longest_gap_seconds": 7.09,
+      "failures": 0,
+      "browser_errors": 0,
+      "completed_pass": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "samples": 97,
+      "backend_tree_rss_min_bytes": 64307200,
+      "backend_tree_rss_max_bytes": 367882240,
+      "sampled_external_backend_connections": 0,
+      "browser_external_origins": []
+    },
+    "low": {
+      "elapsed_seconds": 904.78,
+      "requested_seconds": 900,
+      "cycles": 136,
+      "cycle_latency_median_ms": 142,
+      "cycle_latency_p95_ms": 239,
+      "cycle_latency_p99_ms": 293,
+      "longest_gap_seconds": 6.81,
+      "failures": 0,
+      "browser_errors": 0,
+      "completed_pass": true,
+      "renderer": null,
+      "samples": 112,
+      "backend_tree_rss_min_bytes": 60092416,
+      "backend_tree_rss_max_bytes": 366706688,
+      "sampled_external_backend_connections": 0,
+      "browser_external_origins": []
+    }
+  },
+  "limitations": "Periodic socket polling cannot observe sub-second transient sockets or OS-level kernel telemetry outside the monitored Python trees.",
+  "verdict": "verified_within_documented_monitoring_scope"
+}

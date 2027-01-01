@@ -104,7 +104,7 @@ export const ConsultationTimeline: React.FC<ConsultationTimelineProps> = ({ entr
                         ) : isSys ? (
                           <CheckCircle className="h-3 w-3 text-[#1E6B52]" />
                         ) : (
-                          <Stethoscope className="h-3 w-3 text-[#398DC5]" />
+                          <Stethoscope className="h-3 w-3 text-[#226087]" />
                         )}
                         {isSafety
                           ? "Urgent Safety Notice"

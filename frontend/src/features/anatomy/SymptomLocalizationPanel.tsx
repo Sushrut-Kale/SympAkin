@@ -98,7 +98,7 @@ export const SymptomLocalizationPanel: React.FC<SymptomLocalizationPanelProps> =
                   activeSpec?.backend_mapping_status === "SUPPORTED"
                     ? "bg-[#ECF7F3] text-[#276E57]"
                     : activeSpec?.backend_mapping_status === "PARTIAL_BROADER"
-                      ? "bg-[#E8F4FC] text-[#2384B8]"
+                      ? "bg-[#E8F4FC] text-[#176188]"
                       : "bg-slate-200 text-slate-700"
                 }`}
               >
@@ -121,7 +121,7 @@ export const SymptomLocalizationPanel: React.FC<SymptomLocalizationPanelProps> =
             </div>
 
             {selectedStructureId && (
-              <div className="flex items-center gap-1.5 text-[11px] text-[#2384B8]">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#176188]">
                 <Layers className="h-3.5 w-3.5" />
                 <span>Underlying Structure: {formatReadableStructure(selectedStructureId)}</span>
               </div>
@@ -136,7 +136,7 @@ export const SymptomLocalizationPanel: React.FC<SymptomLocalizationPanelProps> =
                     onClick={() => selectRegion(rid, true, null)}
                     className={`rounded-md px-2 py-0.5 text-[10px] font-semibold border ${
                       rid === activeRegionId
-                        ? "border-[#2384B8] bg-[#2384B8] text-white"
+                        ? "border-[#2384B8] bg-[#176188] text-white"
                         : "border-[#D9E7EF] bg-white text-[#173C55]"
                     }`}
                   >
@@ -275,7 +275,7 @@ export const SymptomLocalizationPanel: React.FC<SymptomLocalizationPanelProps> =
             disabled={busy || !sessionActive}
             data-testid="submit-anatomy-observation-btn"
             onClick={() => void onSubmitObservation()}
-            className="w-full rounded-xl bg-[#2384B8] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1B6E9B] disabled:opacity-50"
+            className="w-full rounded-xl bg-[#176188] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1B6E9B] disabled:opacity-50"
           >
             {!sessionActive
               ? "Start or Resume Consultation to Stage Observation"

@@ -286,7 +286,7 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
           {muted ? (
             <VolumeX className="h-4 w-4 shrink-0 text-[#516575]" aria-hidden="true" />
           ) : (
-            <Volume2 className={`h-4 w-4 shrink-0 ${ttsPlaybackState === "PLAYING" ? "text-[#398DC5]" : "text-[#183247]"}`} aria-hidden="true" />
+            <Volume2 className={`h-4 w-4 shrink-0 ${ttsPlaybackState === "PLAYING" ? "text-[#226087]" : "text-[#183247]"}`} aria-hidden="true" />
           )}
           <div className="min-w-0 flex-1 flex items-center gap-2">
             <p
@@ -336,7 +336,7 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
               >
                 {audioPaused || ttsPlaybackState === "PAUSED" ? (
                   <>
-                    <Play className="h-3 w-3 text-[#398DC5]" /> Resume
+                    <Play className="h-3 w-3 text-[#226087]" /> Resume
                   </>
                 ) : (
                   <>
@@ -373,7 +373,7 @@ export const VoicePlaybackBar = React.forwardRef<VoicePlaybackHandle, VoicePlayb
               }}
               className="inline-flex items-center gap-1 rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#183247] hover:bg-[#E1EFF8] disabled:opacity-45"
             >
-              <Play className="h-3 w-3 text-[#398DC5]" /> Speak Response
+              <Play className="h-3 w-3 text-[#226087]" /> Speak Response
             </button>
           )}
 

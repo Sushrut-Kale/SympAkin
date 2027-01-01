@@ -1,0 +1,49 @@
+{
+  "accessibility": {
+    "reception": {
+      "rules_passed": 21,
+      "incomplete": 0,
+      "violations": []
+    },
+    "consultation": {
+      "rules_passed": 28,
+      "incomplete": 2,
+      "violations": []
+    },
+    "body-map": {
+      "rules_passed": 22,
+      "incomplete": 1,
+      "violations": []
+    },
+    "summary": {
+      "rules_passed": 20,
+      "incomplete": 0,
+      "violations": []
+    },
+    "settings": {
+      "rules_passed": 21,
+      "incomplete": 0,
+      "violations": []
+    },
+    "privacy": {
+      "rules_passed": 19,
+      "incomplete": 0,
+      "violations": []
+    }
+  },
+  "frames": {
+    "consultation": {
+      "seconds": 6.516499999999999,
+      "frames": 379,
+      "mean_fps": 58.16005524437966,
+      "p95_frame_ms": 16.799999999999727
+    },
+    "body-map": {
+      "seconds": 6.516464,
+      "frames": 387,
+      "mean_fps": 59.38803621104943,
+      "p95_frame_ms": 16.799999999999272
+    }
+  },
+  "errors": []
+}

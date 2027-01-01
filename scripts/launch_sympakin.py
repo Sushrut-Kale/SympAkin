@@ -28,6 +28,31 @@ def find_free_port(host: str, start: int = 8000, limit: int = 20) -> int:
     raise RuntimeError(f"No free loopback port found in {start}..{start + limit - 1}")
 
 
+def stop_owned_backend(proc: subprocess.Popen) -> None:
+    """Stop this launcher's backend and any local workers it started."""
+    if proc.poll() is not None:
+        return
+    import psutil
+
+    try:
+        parent = psutil.Process(proc.pid)
+        processes = [parent, *parent.children(recursive=True)]
+    except psutil.NoSuchProcess:
+        return
+    for process in reversed(processes):
+        try:
+            process.terminate()
+        except psutil.NoSuchProcess:
+            pass
+    _, alive = psutil.wait_procs(processes, timeout=5)
+    for process in alive:
+        try:
+            process.kill()
+        except psutil.NoSuchProcess:
+            pass
+    proc.wait(timeout=10)
+
+
 def wait_for_health(url: str, timeout_s: float = 45.0, process: subprocess.Popen | None = None) -> bool:
     deadline = time.monotonic() + timeout_s
     while time.monotonic() < deadline:
@@ -94,28 +119,21 @@ def main() -> int:
     print(f"[SympAkin] Starting offline server at http://{host}:{port}/ (root={root})")
     proc = subprocess.Popen(cmd, cwd=str(root), env=os.environ.copy())
     try:
-        if wait_for_health(f"http://{host}:{port}/health/ready", timeout_s=60.0, process=proc):
+        # A research speech worker has its own 180-second cold start allowance.
+        worker_enabled = any(os.environ.get(key) == "1" for key in
+                             ("SYMPAKIN_VOICE_AUTO_SPAWN", "SYMPAKIN_NLP_AUTO_SPAWN"))
+        if wait_for_health(f"http://{host}:{port}/health/ready", timeout_s=300.0 if worker_enabled else 60.0, process=proc):
             print(f"[SympAkin] Ready at http://{host}:{port}/")
             if not args.no_browser:
                 webbrowser.open(f"http://{host}:{port}/")
         else:
             print("[SympAkin] Startup failed. Check Python dependencies, model files and the session data directory.")
-            if proc.poll() is None:
-                proc.terminate()
-                try:
-                    proc.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    proc.kill()
-                    proc.wait()
+            stop_owned_backend(proc)
             return proc.returncode or 1
         return proc.wait()
     except KeyboardInterrupt:
         print("\n[SympAkin] Shutting down...")
-        proc.terminate()
-        try:
-            proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            proc.kill()
+        stop_owned_backend(proc)
         return 0
 
 

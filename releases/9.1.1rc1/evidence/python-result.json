@@ -1,22 +1,42 @@
 {
   "backend-ml": {
-    "exit_code": 1,
-    "seconds": 191.66
+    "tests": 84,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 309.879,
+    "passed": 84
   },
   "nlp": {
-    "exit_code": 2,
-    "seconds": 6.88
+    "tests": 45,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 154.977,
+    "passed": 45
   },
   "neural": {
-    "exit_code": 0,
-    "seconds": 99.72
+    "tests": 7,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 97.864,
+    "passed": 7
   },
   "voice": {
-    "exit_code": 0,
-    "seconds": 96.43
+    "tests": 14,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 94.888,
+    "passed": 14
   },
   "repository": {
-    "exit_code": 0,
-    "seconds": 30.63
+    "tests": 20,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 29.883,
+    "passed": 20
   }
 }

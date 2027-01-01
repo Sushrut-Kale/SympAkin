@@ -1,0 +1,16 @@
+erDiagram
+    SESSIONS ||--o{ PROPOSALS : has
+    SESSIONS ||--o{ CONFIRMED_EVIDENCE : records
+    SESSIONS ||--o{ TURNS : logs
+    SESSIONS {
+        string session_id PK
+        string token_hash
+        int revision
+        string state
+    }
+    PROPOSALS {
+        string proposal_id PK
+        string session_id FK
+        string hmac_sig
+        string status
+    }

@@ -118,7 +118,7 @@ export const AnatomyFallback2D: React.FC<AnatomyFallback2DProps> = ({ compact = 
               type="button"
               onClick={() => setViewSide("ANTERIOR")}
               className={`rounded-md px-2.5 py-1 text-[11px] font-semibold ${
-                viewSide === "ANTERIOR" ? "bg-[#2384B8] text-white" : "text-[#4D6879]"
+                viewSide === "ANTERIOR" ? "bg-[#176188] text-white" : "text-[#4D6879]"
               }`}
             >
               Front (Anterior)
@@ -127,7 +127,7 @@ export const AnatomyFallback2D: React.FC<AnatomyFallback2DProps> = ({ compact = 
               type="button"
               onClick={() => setViewSide("POSTERIOR")}
               className={`rounded-md px-2.5 py-1 text-[11px] font-semibold ${
-                viewSide === "POSTERIOR" ? "bg-[#2384B8] text-white" : "text-[#4D6879]"
+                viewSide === "POSTERIOR" ? "bg-[#176188] text-white" : "text-[#4D6879]"
               }`}
             >
               Back (Posterior)

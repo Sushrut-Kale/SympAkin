@@ -194,7 +194,7 @@ export const BodyMapPage: React.FC = () => {
                     onClick={() => setCameraPreset(preset)}
                     className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold border ${
                       cameraPreset === preset
-                        ? "border-[#2384B8] bg-[#2384B8] text-white"
+                        ? "border-[#2384B8] bg-[#176188] text-white"
                         : "border-[#D9E7EF] bg-white text-[#173C55] hover:bg-[#F5FAFE]"
                     }`}
                   >
@@ -288,6 +288,7 @@ export const BodyMapPage: React.FC = () => {
                           max={100}
                           step={5}
                           disabled={!enabled}
+                          aria-label={`${layer.id} layer opacity`}
                           data-testid={`layer-opacity-${layer.id}`}
                           value={opVal}
                           onChange={(e) => setLayerOpacity(layer.id, Number(e.target.value) / 100)}

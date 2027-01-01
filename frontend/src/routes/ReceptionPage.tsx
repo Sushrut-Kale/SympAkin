@@ -169,13 +169,13 @@ export const ReceptionPage: React.FC = () => {
             <div className="lg:col-span-5 space-y-3">
               <ReceptionPreviewCanvas />
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#516575]">
-                <Link to="/settings" className="hover:text-[#398DC5] hover:underline">
+                <Link to="/settings" className="hover:text-[#226087] hover:underline">
                   Accessibility &amp; Graphics
                 </Link>
-                <Link to="/privacy" className="hover:text-[#398DC5] hover:underline">
+                <Link to="/privacy" className="hover:text-[#226087] hover:underline">
                   Local Data &amp; Privacy
                 </Link>
-                <Link to="/system" className="inline-flex items-center gap-1 hover:text-[#398DC5] hover:underline">
+                <Link to="/system" className="inline-flex items-center gap-1 hover:text-[#226087] hover:underline">
                   <Server className="h-3 w-3" /> System Status
                 </Link>
               </div>

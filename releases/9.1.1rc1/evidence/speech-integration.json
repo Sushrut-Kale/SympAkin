@@ -1,0 +1,140 @@
+{
+  "hi": {
+    "status": 422,
+    "response": {
+      "error_code": "VOICE_LANGUAGE_RESTRICTED",
+      "message": "Hindi and Marathi voice recognition exceed the 20% WER threshold and are disabled by default; please use typed input or enable experimental mode explicitly."
+    },
+    "keys": [
+      "correlation_id",
+      "error_code",
+      "message"
+    ]
+  },
+  "mr": {
+    "status": 422,
+    "response": {
+      "error_code": "VOICE_LANGUAGE_RESTRICTED",
+      "message": "Hindi and Marathi voice recognition exceed the 20% WER threshold and are disabled by default; please use typed input or enable experimental mode explicitly."
+    },
+    "keys": [
+      "correlation_id",
+      "error_code",
+      "message"
+    ]
+  },
+  "en": {
+    "status": 200,
+    "response": {
+      "transcript": "I have chest pain when taking a deep breath.",
+      "language": "en",
+      "model_id": "openai/whisper-large-v3-turbo"
+    },
+    "keys": [
+      "request_id",
+      "has_speech",
+      "transcript",
+      "raw_transcript",
+      "segments",
+      "language",
+      "confidence_signal",
+      "low_confidence",
+      "confidence_note",
+      "model_id",
+      "device",
+      "asr_identity",
+      "latency_ms",
+      "audio_duration_sec",
+      "real_time_factor",
+      "vad",
+      "preprocessing_warnings",
+      "review_required",
+      "evidence_mutated",
+      "safety_preview"
+    ]
+  },
+  "confirmed_after_transcribe": null,
+  "confirmed_after_reviewed_submission": 0,
+  "confirmed_after_explicit_action": 1,
+  "tts_en": {
+    "status": 200,
+    "keys": [
+      "request_id",
+      "utterance_id",
+      "audio_base64",
+      "content_type",
+      "sample_rate",
+      "duration_seconds",
+      "latency_ms",
+      "time_to_first_audio_ms",
+      "first_playable_audio_ms",
+      "engine",
+      "voice_id",
+      "voice_license",
+      "speech_rate",
+      "original_text",
+      "normalized_text",
+      "sentence_timings",
+      "envelope_50ms",
+      "speech_timeline"
+    ],
+    "actual_engine": "kokoro_v1_0_onnx",
+    "duration": 2.347,
+    "declared_language": null,
+    "wave_container": "RIFF"
+  },
+  "tts_hi": {
+    "status": 200,
+    "keys": [
+      "request_id",
+      "utterance_id",
+      "audio_base64",
+      "content_type",
+      "sample_rate",
+      "duration_seconds",
+      "latency_ms",
+      "time_to_first_audio_ms",
+      "first_playable_audio_ms",
+      "engine",
+      "voice_id",
+      "voice_license",
+      "speech_rate",
+      "original_text",
+      "normalized_text",
+      "sentence_timings",
+      "envelope_50ms",
+      "speech_timeline"
+    ],
+    "actual_engine": "kokoro_v1_0_onnx",
+    "duration": 2.091,
+    "declared_language": null,
+    "wave_container": "RIFF"
+  },
+  "tts_mr": {
+    "status": 200,
+    "keys": [
+      "request_id",
+      "utterance_id",
+      "audio_base64",
+      "content_type",
+      "sample_rate",
+      "duration_seconds",
+      "latency_ms",
+      "time_to_first_audio_ms",
+      "first_playable_audio_ms",
+      "engine",
+      "voice_id",
+      "voice_license",
+      "speech_rate",
+      "original_text",
+      "normalized_text",
+      "sentence_timings",
+      "envelope_50ms",
+      "speech_timeline"
+    ],
+    "actual_engine": "kokoro_v1_0_onnx",
+    "duration": 2.155,
+    "declared_language": null,
+    "wave_container": "RIFF"
+  }
+}

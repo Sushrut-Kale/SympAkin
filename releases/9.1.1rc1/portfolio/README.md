@@ -1,6 +1,6 @@
 # SympAkin consultation walkthrough
 
-[Watch the local browser recording](consultation.webm) · [Fifteen application screenshots](screenshots/) · [Original reception and consultation](before/)
+[Watch the local browser recording](consultation.webm) · [Sixteen application screenshots](screenshots/) · [Original reception and consultation](before/)
 
 ## Case study
 

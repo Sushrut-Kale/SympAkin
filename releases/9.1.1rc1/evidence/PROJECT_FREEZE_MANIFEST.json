@@ -1,0 +1,26 @@
+{
+  "version": "9.1.1rc1",
+  "frozen": false,
+  "classification": "SYMPAKIN \u2014 FINAL COMPLETION BLOCKED BY UNRESOLVED ENGINEERING VERIFICATION (3,600s SOAK STOPPED EARLY AT USER REQUEST)",
+  "gate_counts": {
+    "PASS": 58,
+    "BLOCKED": 2
+  },
+  "original_v9_1_0_preserved": true,
+  "recovery_archive_sha256": "4fc4fb92d7027691e3fcbc524e176662fc99a0b924a2821a42ff0deaaa29c420",
+  "core_zip_sha256": "7917a64e7749005ffda05a299e9b872ac9e53222141508d63d805aea54c867ce",
+  "generated_utc": "2027-01-01T17:40:40Z",
+  "external_blockers": [
+    "Independent clinician review of patient-language NLP",
+    "Clinician review of emergency red-flag rules",
+    "Prospective clinical evaluation",
+    "Authentic medical speech evaluation",
+    "Native-speaker medical translation review",
+    "Ethical and regulatory evaluation before clinical deployment"
+  ],
+  "optional_blockers": [
+    "Signed Windows EXE installer (missing tooling / WDAC restrictions)",
+    "Manual assistive-technology screen-reader evaluation",
+    "Upstream redistribution review for HealthSearchQA, MedDialog, PyMuPDF (AGPL), Piper/phonemizer (GPL)"
+  ]
+}

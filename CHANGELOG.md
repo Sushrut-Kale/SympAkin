@@ -1,5 +1,14 @@
 # Changelog
 
+## 9.1.1rc1 (2027-01-01)
+
+Independent full-project audit, repair, optimization, accessibility remediation, and verification candidate. Frozen release `v9.1.0` and model weights remain preserved.
+
+- **Evidence integrity & API**: Delegated legacy `/api/v1/assessment/start` to confirmation-first staging (RC-1), enforced HMAC authenticity tags on confirmation (RC-2), atomic key initialization (RC-3), rollback on failed opening turn (RC-4), fixed HTTP 409 on opening correction cues (RC-5), separated short negation cues (RC-6), separated nausea/vomiting mappings (RC-7), fixed negated laterality overwrite (RC-8), and fixed unsupported anatomy note response flags (RC-9).
+- **Privacy, security & ops**: Token-preserving delete failure handling (RC-10), route-template logging (RC-11), startup expired-session purge (RC-12), bounded launcher supervision (RC-13), static GET rate-limit separation & local WASM CSP (RC-14), TTS readiness check before auto-narration (RC-15), and decoupled core summary from optional graph tables (RC-16).
+- **UI, 3D & accessibility**: Material ownership & teardown disposal (RC-17), posterior anatomy labeling & removed default chest fallback (RC-18), removed arbitrary reception defaults (RC-19), and WCAG 2.0/2.1 AA contrast and form-labeling repairs (0 axe-core violations across 6 routes).
+- **Docs, voice & licensing**: Corrected benchmark denominator conflation (RC-20: 99.602% on 134,529 full-info vs. 97.35% at 20q on 2,000 adaptive), documented SQLite persistence (RC-21), verified configured `openai/whisper-large-v3-turbo` on CUDA (RC-22), resolved ESLint harness issues (RC-23), verified local license files for SIDER, MedQuAD, MTS-Dialog, NCBI Disease, `kokoro-onnx`, and `webgl-constants`, and flagged unresolved dataset rights plus AGPL/GPL packages.
+
 ## [9.1.0] - 2026-12-31 (SYMPAKIN_V9_1_0_FINAL_RESEARCH)
 - Final release closure, independent qualification, repository unification, and project freeze.
 - Reconciled all 167 Python tests, 41 frontend unit tests, and Playwright browser regressions post-cleanup.

@@ -1,0 +1,19 @@
+# Oral examination guide (SympAkin 9.1.1rc1)
+
+| Question | Answer |
+| --- | --- |
+| Why require explicit confirmation before inference? | Recognizing a medical term can still assign the wrong experiencer, temporality, laterality or polarity. Unreviewed errors propagate directly into both differential ranking and adaptive question selection. |
+| What is original vs. existing? | SympAkin integrates confirmation-first HMAC-signed proposals, revision-aware ledgers, interactive 3D anatomy, local offline speech and a rigged digital doctor. Bayes' rule, Shannon entropy, DDXPlus, Whisper and Kokoro have independent origins. |
+| How does Bayesian inference run numerically? | Log-likelihoods over confirmed findings accumulate in log space with temperature scaling (`p50 = 0.037 ms` over 49 synthetic pathologies) to avoid underflow. |
+| How does EIG select the next question? | Expected information gain computes `H(D|E) - sum_v P(v|E,q) H(D|E,q,v)` across eligible questions (`p50 = 0.227 ms`). |
+| Why did adaptive accuracy dip from 15 to 20 questions? | On the frozen 2,000-case synthetic split, Top-1 was 97.95% at 15 questions and 97.35% at 20 questions. Greedy myopic EIG does not guarantee monotonic Top-1 gain at every finite step. |
+| Were 134,529 cases interviewed adaptively? | No. Full-information evaluation used 134,529 synthetic cases (99.602%). Adaptive evaluations used 2,000 cases per budget. Fixing this README conflation was discrepancy RC-20. |
+| How was data leakage prevented? | Frozen weights, metadata and dataset partitions were verified by SHA-256 and never modified or tuned during this audit. |
+| Are neural transformers required to run SympAkin? | No. The 23.21 MB Windows core uses curated deterministic rules and the frozen Bayesian model. Neural NLP, graph tables and speech workers live in optional isolated local installations. |
+| How are Hindi and Marathi speech recognition handled? | Both are restricted by default (`HTTP 422 VOICE_LANGUAGE_RESTRICTED`) because accuracy did not meet the threshold; typed interaction and local Kokoro TTS are supported. |
+| How do 3D anatomy selections interact with inference? | Supported mappings stage confirmation proposals using patient-perspective left/right laterality. Unsupported structures remain notes and do not trigger default chest selection. |
+| How were 3D animations and lip sync verified? | All 17 GLB clips (163 joints, 2,771 quaternion tracks) passed NaN/Inf checks with runtime hemisphere normalization. Audio playback drove 11 distinct visemes over 304 rig samples with zero clock monotonicity violations using `model_emitted_duration` timing. |
+| How were accessibility and responsiveness tested? | Automated `axe-core` WCAG 2.0/2.1 AA scans reported 0 violations across 6 routes after contrast and form-labeling fixes. All 8 viewports (360–2560 px) had 0 horizontal overflow. Manual screen-reader testing remains outstanding. |
+| What happens if a model, port, directory or worker fails? | Missing models, corrupted manifests and invalid directories fail closed with sanitized messages; occupied ports prompt or auto-select; unreachable NLP/voice workers degrade gracefully; sessions and pending proposals persist across clean restarts and are inaccessible after deletion. |
+| What licensing caveats were identified? | Local license files were verified for SIDER (CC-BY-NC-SA-4.0), MedQuAD/MTS-Dialog (CC-BY-4.0), NCBI Disease (U.S. Gov Public Domain), kokoro-onnx (MIT) and webgl-constants (MIT). HealthSearchQA and MedDialog remain unknown. PyMuPDF (AGPL-3.0 dual) and Piper/phonemizer (GPL-3.0) require compliance review before redistribution. |
+| What prevents clinical deployment right now? | Independent clinician review of NLP and red flags, authentic medical speech evaluation, native-speaker medical translation review, prospective clinical evaluation, manual assistive-technology testing and ethical/regulatory approval. |

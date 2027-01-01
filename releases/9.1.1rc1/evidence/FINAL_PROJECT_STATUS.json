@@ -1,0 +1,111 @@
+{
+  "version": "9.1.1rc1",
+  "generated_utc": "2027-01-01T17:40:40Z",
+  "classification": "SYMPAKIN \u2014 FINAL COMPLETION BLOCKED BY UNRESOLVED ENGINEERING VERIFICATION (3,600s SOAK STOPPED EARLY AT USER REQUEST)",
+  "gate_counts": {
+    "PASS": 58,
+    "BLOCKED": 2
+  },
+  "python": {
+    "backend-ml": {
+      "tests": 84,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 309.879,
+      "passed": 84
+    },
+    "nlp": {
+      "tests": 45,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 154.977,
+      "passed": 45
+    },
+    "neural": {
+      "tests": 7,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 97.864,
+      "passed": 7
+    },
+    "voice": {
+      "tests": 14,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 94.888,
+      "passed": 14
+    },
+    "repository": {
+      "tests": 20,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 29.883,
+      "passed": 20
+    }
+  },
+  "python_total_passed": 170,
+  "frontend": {
+    "build": {
+      "exit_code": 0,
+      "seconds": 1.37
+    },
+    "vitest": {
+      "exit_code": 0,
+      "passed": 41,
+      "failed": 0,
+      "files": 9,
+      "seconds": 2.6
+    },
+    "eslint": {
+      "exit_code": 0
+    }
+  },
+  "accessibility_violations": 0,
+  "workloads": {
+    "hardware": {
+      "elapsed_seconds": 826.83,
+      "requested_seconds": 3600,
+      "cycles": 126,
+      "cycle_latency_median_ms": 91,
+      "cycle_latency_p95_ms": 209,
+      "cycle_latency_p99_ms": 302,
+      "longest_gap_seconds": 7.09,
+      "failures": 0,
+      "browser_errors": 0,
+      "completed_pass": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "samples": 97,
+      "backend_tree_rss_min_bytes": 64307200,
+      "backend_tree_rss_max_bytes": 367882240,
+      "sampled_external_backend_connections": 0,
+      "browser_external_origins": []
+    },
+    "low": {
+      "elapsed_seconds": 904.78,
+      "requested_seconds": 900,
+      "cycles": 136,
+      "cycle_latency_median_ms": 142,
+      "cycle_latency_p95_ms": 239,
+      "cycle_latency_p99_ms": 293,
+      "longest_gap_seconds": 6.81,
+      "failures": 0,
+      "browser_errors": 0,
+      "completed_pass": true,
+      "renderer": null,
+      "samples": 112,
+      "backend_tree_rss_min_bytes": 60092416,
+      "backend_tree_rss_max_bytes": 366706688,
+      "sampled_external_backend_connections": 0,
+      "browser_external_origins": []
+    }
+  },
+  "core_zip_sha256": "7917a64e7749005ffda05a299e9b872ac9e53222141508d63d805aea54c867ce",
+  "archive": "S:/SympAkin-Archive/independent-audit-recovery/project.zip",
+  "published": false,
+  "clinical_validation": false
+}

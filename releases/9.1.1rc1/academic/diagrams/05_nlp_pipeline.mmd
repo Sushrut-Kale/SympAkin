@@ -1,0 +1,7 @@
+flowchart LR
+    Text["Input Text"] --> Lang["Language & Script Detection"]
+    Lang --> NER["BiomedBERT NER (V4.0-C)"]
+    Lang --> Rules["Assertion & Negation Rules (NegEx-style)"]
+    NER --> Ret["BGE Semantic Retrieval (3,647 canonical concepts)"]
+    Ret --> Prop["Pending Evidence Proposals"]
+    Rules --> Prop

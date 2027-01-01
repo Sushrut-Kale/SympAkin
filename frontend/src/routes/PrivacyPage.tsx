@@ -12,7 +12,7 @@ export const PrivacyPage: React.FC = () => {
         <section className="hospital-card p-6 space-y-4" data-testid="privacy-page">
           {lastError && <p role="alert" className="text-sm text-[#912018]">{lastError.title}. {lastError.detail}</p>}
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#E1EFF8] p-2.5 text-[#398DC5]">
+            <div className="rounded-xl bg-[#E1EFF8] p-2.5 text-[#226087]">
               <Lock className="h-5 w-5" />
             </div>
             <div>
@@ -37,7 +37,7 @@ export const PrivacyPage: React.FC = () => {
 
             <div className="rounded-xl border border-[#DCE8F0] bg-[#F7FBFF] p-4 space-y-1.5">
               <div className="flex items-center gap-1.5 font-bold text-[#183247]">
-                <Database className="h-4 w-4 text-[#398DC5]" />
+                <Database className="h-4 w-4 text-[#226087]" />
                 <span>Browser &amp; SQLite Session Handling</span>
               </div>
               <p className="text-[#183247] leading-relaxed">
@@ -51,7 +51,7 @@ export const PrivacyPage: React.FC = () => {
           {/* Section 40 Local Third-Party Asset Attribution */}
           <div className="rounded-xl border border-[#DCE8F0] bg-white p-4 space-y-2.5 text-xs" data-testid="asset-attribution-card">
             <div className="flex items-center gap-1.5 font-bold text-[#183247]">
-              <BookOpen className="h-4 w-4 text-[#398DC5]" />
+              <BookOpen className="h-4 w-4 text-[#226087]" />
               <span>Third-Party 3D Asset Provenance &amp; Licensing</span>
             </div>
             <ul className="space-y-1.5 text-[#516575]">

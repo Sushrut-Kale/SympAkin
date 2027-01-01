@@ -71,9 +71,9 @@ export const AdaptiveQuestionCard: React.FC<AdaptiveQuestionCardProps> = ({
       className="hospital-card border-[#398DC5]/45 bg-[#FFFFFF] p-4 space-y-3"
     >
       <div className="flex items-start gap-2">
-        <HelpCircle className="mt-0.5 h-5 w-5 text-[#398DC5] shrink-0" aria-hidden="true" />
+        <HelpCircle className="mt-0.5 h-5 w-5 text-[#226087] shrink-0" aria-hidden="true" />
         <div className="min-w-0">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#398DC5]">
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#226087]">
             Adaptive Question · {dtype === "B" ? "Yes / No" : dtype === "M" ? "Multiple Choice" : isNumericScale ? "Severity Scale" : "Single Choice"}
           </div>
           <h3 className="mt-0.5 text-sm font-bold text-[#183247] leading-snug">{qText}</h3>
@@ -154,7 +154,7 @@ export const AdaptiveQuestionCard: React.FC<AdaptiveQuestionCardProps> = ({
                       : "border-[#DCE8F0] bg-white text-[#183247] hover:bg-[#F7FBFF]"
                   }`}
                 >
-                  {active && <Check className="h-3 w-3 text-[#398DC5]" aria-hidden="true" />}
+                  {active && <Check className="h-3 w-3 text-[#226087]" aria-hidden="true" />}
                   <span>{opt.label}</span>
                 </button>
               );

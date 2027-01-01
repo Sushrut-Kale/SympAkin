@@ -97,7 +97,7 @@ export const SettingsPage: React.FC = () => {
                     onClick={() => setTextScale(sc)}
                     className={`rounded-lg px-3 py-1 text-xs font-semibold border ${
                       textScale === sc
-                        ? "border-[#2384B8] bg-[#2384B8] text-white"
+                        ? "border-[#2384B8] bg-[#176188] text-white"
                         : "border-[#D9E7EF] bg-white text-[#173C55]"
                     }`}
                   >
@@ -130,6 +130,7 @@ export const SettingsPage: React.FC = () => {
               <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-3.5 space-y-1.5">
                 <div className="font-semibold text-[#173C55]">Doctor Voice Profile</div>
                 <select
+                  aria-label="Doctor voice profile"
                   data-testid="settings-voice-select"
                   value={selectedVoice}
                   onChange={(e) => setPreferences({ selectedVoice: e.target.value })}
@@ -151,6 +152,7 @@ export const SettingsPage: React.FC = () => {
                 <div className="font-semibold text-[#173C55]">Speech Rate ({speechRate.toFixed(2)}x)</div>
                 <input
                   type="range"
+                  aria-label="Speech rate"
                   min="0.75"
                   max="1.35"
                   step="0.05"

@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,hyperref}
+\author{Sushrut Kale (PRN: 202501110147, Division: B) \\ \small Department and institution: [to be supplied]}
+\date{January 2027}
+\title{SympAkin \\ \large Independent engineering evaluation of a local symptom-assessment research system (9.1.1rc1)}
+\begin{document}\maketitle
+\begin{abstract}
+We independently audited SympAkin V9.1.0 and produced candidate 9.1.1rc1 to examine whether typed text, speech review, spatial anatomy selection, adaptive questioning and session deletion preserve medical evidence semantics from entry through inference. Twenty-three implemented repairs addressed legacy auto-commit, missing HMAC enforcement, opening-turn correction routing, short-phrase negation, ambiguous symptom mapping, unsupported anatomy fallback, graph-table coupling, resource ownership and WCAG accessibility violations. All 170 Python tests across five suites, 41 frontend unit tests, production build, ESLint, a 21-step packaged browser journey, 8-viewport responsive checks, 6-route automated WCAG 2.0/2.1 AA scans and extended fault-recovery checks passed. Independent prospective clinical evaluation remains outstanding.
+\end{abstract}
+\section{Problem and objectives}
+A symptom extractor can identify the correct medical term and still misstate its subject, negation, laterality or temporality. In an adaptive interview, an unreviewed error alters both the differential ranking and the next selected question. The engineering objectives were to preserve the frozen V9.1.0 release and model weights, eliminate silent evidence commits, make every stage inspectable, verify offline local execution and document measured performance, licensing and limitations honestly.
+\section{Prior work and data}
+DDXPlus provides synthetic clinical cases and a bounded 49-disease vocabulary [1]. Calibration methods such as temperature scaling [2] motivate explicit evaluation of probabilistic score behavior. Whisper [3] provides the optional local speech recognition model. SympAkin's engineering contribution integrates confirmation-first evidence staging, adaptive entropy-based questioning, local-only inference, multilingual typed interaction, interactive 3D anatomy and a rigged virtual doctor.
+\section{Architecture and methods}
+React, TypeScript and Three.js present the consultation room, doctor rig and 3D anatomy overlays. FastAPI stages HMAC-signed evidence proposals in SQLite; only explicit user confirmation mutates the active observation ledger. For pathology $d$ and confirmed findings $E$, the engine accumulates log-likelihoods in log space and applies temperature-scaled normalization. Question selection maximizes expected information gain:
+\[I(q)=H(D\mid E)-\sum_v P(v\mid E,q)H(D\mid E,q,v).\]
+Uncertainty and unknown answers remain distinct from explicit negation. Optional graph associations carry separate score semantics and are omitted from the core portable bundle. Safety screening evaluates urgent cues independently before confirmation.
+\section{Independent audit and repairs}
+SHA-256 verification confirmed all 943 listed V9.1.0 release files, 689 internal ZIP payloads and 5 protected model/registry files, while flagging 3 unlisted historical paths and a documentation error that conflated full-information and adaptive benchmark denominators. Key repairs delegated the legacy start endpoint to confirmation-first staging, rejected missing proposal authenticity tags, fixed HTTP 409 errors on opening correction cues, separated short negation cues from term matching, fixed posterior anatomical labeling, removed arbitrary reception defaults, decoupled core summaries from optional graph tables and resolved all automated WCAG 2.0/2.1 AA contrast and form-labeling violations.
+\section{Experimental results}
+\subsection*{Synthetic opening cases and browser regression}
+Two opening inputs that previously failed with HTTP 409 became valid conversational turns. All seven synthetic opening messages committed zero observations automatically. Fever and absent cough produced two separately reviewable proposals. Isolated duration and knee expressions remained appropriately unresolved for clarification. The rebuilt Windows core (extracted outside the checkout into a Unicode path with a fresh Python 3.13 environment) completed the 21-step browser journey with zero HTTP errors, zero browser exceptions and zero external origins.
+\subsection*{Automated test suites}
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+Suite & Passed & Failed & Errors & Skipped & Time (s) \\\midrule
+backend-ml (pytest) & 84 & 0 & 0 & 0 & 309.9 \\
+nlp (pytest) & 45 & 0 & 0 & 0 & 155.0 \\
+neural (pytest) & 7 & 0 & 0 & 0 & 97.9 \\
+voice (pytest) & 14 & 0 & 0 & 0 & 94.9 \\
+repository (pytest) & 20 & 0 & 0 & 0 & 29.9 \\
+Frontend (Vitest) & 41 & 0 & 0 & 0 & 2.6 \\\bottomrule
+\end{tabular}\end{center}
+Total Python tests: 170/170 passed. Automated axe-core WCAG 2.0/2.1 AA scans across reception, consultation, body map, summary, settings and privacy reported zero violations. Binary GLB inspection verified 17 animation clips across 163 joints (2,771 quaternion tracks) with zero NaN/Inf values; runtime hemisphere normalization fixes raw sign flips.
+\subsection*{Historical frozen model evaluation}
+\begin{center}\begin{tabular}{lrr}\toprule
+Evaluation & Synthetic cases & Top-1 accuracy \\\midrule
+Full information & 134,529 & 99.602\% \\
+5 questions & 2,000 & 79.50\% \\
+10 questions & 2,000 & 94.75\% \\
+15 questions & 2,000 & 97.95\% \\
+20 questions & 2,000 & 97.35\% \\\bottomrule
+\end{tabular}\end{center}
+These values come directly from the frozen locked benchmark. Adaptive Top-1 decreases between 15 and 20 questions. No diagnostic accuracy claims can be drawn for real patients from synthetic scores.
+\subsection*{Measured performance, voice and sustained workloads}
+On the test laptop (20 physical / 28 logical CPU cores, 15.71 GB RAM, RTX 5050 Laptop GPU 8151 MiB), cold startup measured 2.08 s. API p50/p95 latencies were 37.8/39.6 ms (start+NLP), 25.5/35.4 ms (confirm+inference+EIG) and 23.4/25.9 ms (summary). Core Bayesian posterior+entropy averaged p50 0.037 ms and EIG selection p50 0.227 ms. Headless D3D11 rendering averaged 58.16 FPS (p95 16.8 ms) on consultation and 59.39 FPS (p95 16.8 ms) on body map (Intel UHD adapter selected by Chromium). Local Whisper Large V3 Turbo transcribed a 2.496 s synthetic English clip on CUDA in 1.44 s while rejecting Hindi/Marathi ASR with HTTP 422 (\texttt{VOICE\_LANGUAGE\_RESTRICTED}). Browser audio playback drove 11 distinct visemes over 304 rig samples with zero clock monotonicity violations (\texttt{model\_emitted\_duration} timing).
+
+Continuous low-resource 2D workload passed at 904.78 s (136 paired cycles, median 142 ms, p95 247 ms, 0 failures). __HARDWARE_WORKLOAD_SENTENCE__ Process-level offline monitoring collected 231 samples over 239.8 s across the full backend and voice worker with zero non-loopback connections and zero denied inspections.
+\section{Application in use}
+\begin{center}\includegraphics[width=.84\linewidth]{../portfolio/screenshots/03-confirmation.png}\end{center}
+Each extracted observation enters a review queue where users may confirm or reject findings independently.
+\section{Security, licensing, limitations and future work}
+Local SQLite stores typed session text until deletion or expiry; exported files and recovery backups retain independent copies. The recovery snapshot (260,382 files) resides on the same volume as the workspace. License verification resolved local files for SIDER (CC-BY-NC-SA-4.0), MedQuAD (CC-BY-4.0), MTS-Dialog (CC-BY-4.0), NCBI Disease (U.S. Government Public Domain), kokoro-onnx (MIT) and webgl-constants (MIT), while recording unresolved terms for HealthSearchQA and MedDialog and copyleft obligations for PyMuPDF (AGPL-3.0 dual) and Piper/phonemizer (GPL-3.0). Independent clinician review of NLP and red flags, authentic medical speech evaluation, native-speaker translation review, manual assistive-technology testing, prospective clinical evaluation and regulatory review remain mandatory prior to clinical use.
+\section{Conclusion}
+SympAkin 9.1.1rc1 repairs reproducible medical-evidence, security, portability and accessibility defects while preserving frozen V9.1.0 artifacts and model weights. All measured outcomes, checksums and remaining limitations are traceable under \texttt{releases/9.1.1rc1/evidence/}.
+\section*{References}
+\begin{enumerate}
+\item A. Fansi Tchango et al. \emph{DDXPlus: A New Dataset for Automatic Medical Diagnosis} (2022). \url{https://arxiv.org/abs/2205.09148}
+\item C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. \emph{On Calibration of Modern Neural Networks}. ICML, PMLR 70, 1321--1330 (2017). \url{https://proceedings.mlr.press/v70/guo17a.html}
+\item A. Radford et al. \emph{Robust Speech Recognition via Large-Scale Weak Supervision} (2022). \url{https://arxiv.org/abs/2212.04356}
+\end{enumerate}
+\end{document}

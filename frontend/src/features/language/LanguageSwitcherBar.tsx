@@ -37,7 +37,7 @@ export const LanguageSwitcherBar: React.FC = () => {
       className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE8F0] bg-white px-3 py-1.5 text-[11px] shadow-xs"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <Globe className="h-3.5 w-3.5 text-[#398DC5]" aria-hidden="true" />
+        <Globe className="h-3.5 w-3.5 text-[#226087]" aria-hidden="true" />
         <span className="font-semibold text-[#183247]">{t("language.modeLabel")}:</span>
         <div className="inline-flex rounded-full border border-[#DCE8F0] bg-[#F7FBFF] p-0.5" role="group" aria-label={t("language.interfaceLang")}>
           {LOCALE_OPTIONS.map((opt) => (

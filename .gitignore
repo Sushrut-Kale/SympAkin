@@ -80,3 +80,6 @@ artifacts/system_v8_0/recordings/*.webm
 artifacts/multilingual_v7_1/recordings/*.wav
 artifacts/multilingual_v7_1/recordings/*.flac
 artifacts/multilingual_v7_1/recordings/*.webm
+
+# Release model packs exceeding GitHub's 100 MB file limit (retained locally; SHA-256 tracked in releases/*/SHA256SUMS.txt)
+releases/*/models/*.zip

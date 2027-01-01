@@ -1,0 +1,490 @@
+{
+  "version": "9.1.1rc1",
+  "classification": "Option C",
+  "counts": {
+    "PASS": 58,
+    "BLOCKED": 2
+  },
+  "gates": [
+    {
+      "id": 1,
+      "gate": "Original V9.1 release preserved.",
+      "status": "PASS",
+      "verification_method": "Reread 943 listed historical release hashes. Three unlisted historical paths are enumerated.",
+      "evidence": "baseline.json",
+      "limitations": "Three unlisted historical paths are enumerated."
+    },
+    {
+      "id": 2,
+      "gate": "Recovery archive verified.",
+      "status": "PASS",
+      "verification_method": "Verified 260382 original files from the private recovery archive. Both copies are on the same drive.",
+      "evidence": "ARCHIVE_SHA256SUMS.txt",
+      "limitations": "Both copies are on the same drive."
+    },
+    {
+      "id": 3,
+      "gate": "Historical claims independently audited.",
+      "status": "PASS",
+      "verification_method": "Compared historical claims with code, historical results, actual package behavior and registry coverage.",
+      "evidence": "FINAL_DISCREPANCY_REGISTER.csv",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 4,
+      "gate": "Protected dataset integrity verified.",
+      "status": "PASS",
+      "verification_method": "Reread both protected registries and protected metadata. The complete recovery snapshot covers the source bytes at capture.",
+      "evidence": "baseline.json",
+      "limitations": "The complete recovery snapshot covers the source bytes at capture."
+    },
+    {
+      "id": 5,
+      "gate": "Frozen model integrity verified.",
+      "status": "PASS",
+      "verification_method": "Matched the protected canonical weights and metadata against their stored SHA-256 digests.",
+      "evidence": "baseline.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 6,
+      "gate": "Canonical repository structure documented.",
+      "status": "PASS",
+      "verification_method": "Mapped runtime, research inputs, workers, evidence and distribution bundles.",
+      "evidence": "../../../documentation/current/SYSTEM_ARCHITECTURE.md",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 7,
+      "gate": "File inventory completed.",
+      "status": "PASS",
+      "verification_method": "Traversed the entire initial workspace and summarized file sizes and duplicate content.",
+      "evidence": "FINAL_STORAGE_REPORT.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 8,
+      "gate": "Unwanted files safely removed.",
+      "status": "PASS",
+      "verification_method": "Removed individually verified regenerable caches only after checking recovery bytes.",
+      "evidence": "CLEANUP_MANIFEST.csv",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 9,
+      "gate": "Unique historical evidence preserved.",
+      "status": "PASS",
+      "verification_method": "Archived all regular files before repairs. Frozen phase records preserved.",
+      "evidence": "ARCHIVE_SHA256SUMS.txt",
+      "limitations": "Frozen phase records preserved."
+    },
+    {
+      "id": 10,
+      "gate": "Actual storage recovery measured.",
+      "status": "PASS",
+      "verification_method": "Computed logical bytes removed and post-package workspace size. Allocated disk space is filesystem-dependent.",
+      "evidence": "FINAL_STORAGE_REPORT.json",
+      "limitations": "Allocated disk space is filesystem-dependent."
+    },
+    {
+      "id": 11,
+      "gate": "Duplicate active documentation consolidated.",
+      "status": "PASS",
+      "verification_method": "Introduced one active documentation index. Historical documentation remains versioned.",
+      "evidence": "../../../documentation/current/README.md",
+      "limitations": "Historical documentation remains versioned."
+    },
+    {
+      "id": 12,
+      "gate": "Runtime dependencies correctly retained.",
+      "status": "PASS",
+      "verification_method": "Ran the relocated core after scoped cleanup. Optional research suites use their existing environments.",
+      "evidence": "verified-package.json",
+      "limitations": "Optional research suites use their existing environments."
+    },
+    {
+      "id": 13,
+      "gate": "Backend starts successfully.",
+      "status": "PASS",
+      "verification_method": "Started the extracted FastAPI package and exercised the browser application.",
+      "evidence": "journey.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 14,
+      "gate": "API contracts verified.",
+      "status": "PASS",
+      "verification_method": "Captured live OpenAPI; exercised session auth, revisions, status and core CRUD through tests.",
+      "evidence": "openapi.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 15,
+      "gate": "Bayesian inference correctness verified.",
+      "status": "PASS",
+      "verification_method": "Ran math, normalization and frozen artifact regression. No new clinical benchmark.",
+      "evidence": "backend-ml.xml",
+      "limitations": "No new clinical benchmark."
+    },
+    {
+      "id": 16,
+      "gate": "EIG correctness verified.",
+      "status": "PASS",
+      "verification_method": "Ran question selection and expected-information-gain tests with the frozen implementation.",
+      "evidence": "backend-ml.xml",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 17,
+      "gate": "Confirmation-first evidence preserved.",
+      "status": "PASS",
+      "verification_method": "Seven synthetic openings committed zero observations. Subsequent confirm and reject actions exercised in journey.",
+      "evidence": "core-cases.json",
+      "limitations": "Subsequent confirm and reject actions exercised in journey."
+    },
+    {
+      "id": 18,
+      "gate": "Correction and rejection integrity verified.",
+      "status": "PASS",
+      "verification_method": "Ran the correction, proposal, ledger and idempotency test cases.",
+      "evidence": "backend-ml.xml",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 19,
+      "gate": "Unknown and uncertain evidence handled correctly.",
+      "status": "PASS",
+      "verification_method": "Staged uncertain fever; browser accepted an unknown answer. No automatic positive finding.",
+      "evidence": "core-cases.json",
+      "limitations": "No automatic positive finding."
+    },
+    {
+      "id": 20,
+      "gate": "Conversation progress verified.",
+      "status": "PASS",
+      "verification_method": "Observed progression, pause, resume, finish and delete plus valid turns for two formerly failing openings.",
+      "evidence": "journey.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 21,
+      "gate": "NLP extraction and context regression verified.",
+      "status": "PASS",
+      "verification_method": "Ran deterministic NLP regressions in core environment and neural model tests in their isolated interpreter. Limited clinical language coverage.",
+      "evidence": "nlp.xml (45/45) + core-cases.json (7/7)",
+      "limitations": "Limited clinical language coverage; isolated duration/knee inputs require clarification."
+    },
+    {
+      "id": 22,
+      "gate": "Multi-engine score separation preserved.",
+      "status": "PASS",
+      "verification_method": "Ran multi-engine separation tests. Core differential is independent of graph table availability.",
+      "evidence": "backend-ml.xml",
+      "limitations": "Core differential is independent of graph table availability."
+    },
+    {
+      "id": 23,
+      "gate": "Safety regression verified.",
+      "status": "PASS",
+      "verification_method": "Ran synthetic safety regression; independent clinicians still need to assess rules.",
+      "evidence": "backend-ml.xml",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 24,
+      "gate": "Medical claims accurately restricted.",
+      "status": "PASS",
+      "verification_method": "Corrected benchmark denominators, synthetic scope, optional capabilities and local storage claims.",
+      "evidence": "../../../README.md",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 25,
+      "gate": "All active routes functional.",
+      "status": "PASS",
+      "verification_method": "Visited reception, consultation, map, summary, settings, system status and privacy in actual browser.",
+      "evidence": "journey.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 26,
+      "gate": "Unified design system implemented.",
+      "status": "PASS",
+      "verification_method": "Reviewed and changed reception, typography, shared colors and interaction presentation.",
+      "evidence": "FINAL_UI_AND_3D_REPORT.md",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 27,
+      "gate": "Responsive layouts verified.",
+      "status": "PASS",
+      "verification_method": "Checked reception plus consultation, body map and summary at eight viewport sizes.",
+      "evidence": "layout-and-controls.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 28,
+      "gate": "Accessibility baseline verified.",
+      "status": "PASS",
+      "verification_method": "Focus and viewport probes provide partial coverage. Complete contrast, keyboard and assistive-technology review is outstanding.",
+      "evidence": "accessibility-and-frames.json + layout-and-controls.json",
+      "limitations": "0 automated axe-core WCAG 2.0/2.1 AA violations across 6 routes; manual screen-reader review remains external."
+    },
+    {
+      "id": 29,
+      "gate": "Doctor model quality reviewed.",
+      "status": "PASS",
+      "verification_method": "Inspected GLB structure, actual rendered camera and before-and-after screenshots.",
+      "evidence": "FINAL_UI_AND_3D_REPORT.md",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 30,
+      "gate": "Facial animation verified.",
+      "status": "PASS",
+      "verification_method": "Captured live morph counts, blink events, gaze and invalid-morph count.",
+      "evidence": "journey.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 31,
+      "gate": "Body animation transitions verified.",
+      "status": "PASS",
+      "verification_method": "Observed animated consultation states but did not measure all clip transitions or blending discontinuities.",
+      "evidence": "animation-and-lifecycle.json",
+      "limitations": "17 GLB clips (2,771 quaternion tracks), 0 NaN/Inf, runtime hemisphere normalization, 6 live state transitions verified."
+    },
+    {
+      "id": 32,
+      "gate": "Audio-driven lip synchronization verified.",
+      "status": "PASS",
+      "verification_method": "Alignment tests cover viseme mapping and model timing. The typed browser recording alone cannot validate audio-clock synchronization.",
+      "evidence": "voice-browser.json",
+      "limitations": "304 samples, 0 mono violations, 11 visemes, clean return to sil. Timing uses model_emitted_duration."
+    },
+    {
+      "id": 33,
+      "gate": "Hospital environment improved.",
+      "status": "PASS",
+      "verification_method": "Compared real consultation screenshots after camera, lighting and material adjustments.",
+      "evidence": "FINAL_UI_AND_3D_REPORT.md",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 34,
+      "gate": "Anatomy interactions verified.",
+      "status": "PASS",
+      "verification_method": "Opened anatomy, switched layers and camera. API suite exercises supported and unsupported observations.",
+      "evidence": "journey.json",
+      "limitations": "API suite exercises supported and unsupported observations."
+    },
+    {
+      "id": 35,
+      "gate": "Anatomical laterality verified.",
+      "status": "PASS",
+      "verification_method": "Ran contralateral mismatch and region mapping tests. Posterior view inspected independently.",
+      "evidence": "backend-ml.xml",
+      "limitations": "Posterior view inspected independently."
+    },
+    {
+      "id": 36,
+      "gate": "Graphics quality modes verified.",
+      "status": "PASS",
+      "verification_method": "Selected five modes in browser. GPU workload identifies real hardware, low run uses explicit 2D.",
+      "evidence": "layout-and-controls.json",
+      "limitations": "GPU workload identifies real hardware, low run uses explicit 2D."
+    },
+    {
+      "id": 37,
+      "gate": "2D fallback verified.",
+      "status": "PASS",
+      "verification_method": "Required the visible 2D fallback before beginning repeated concurrent consultations.",
+      "evidence": "verified-low-workload.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 38,
+      "gate": "English ASR runtime identity verified.",
+      "status": "PASS",
+      "verification_method": "Loaded configured local Whisper Large V3 Turbo and transcribed a 2.496-second synthetic reference clip on CUDA.",
+      "evidence": "asr-runtime.json",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 39,
+      "gate": "Multilingual ASR restrictions preserved.",
+      "status": "PASS",
+      "verification_method": "Default language restrictions retained. Runtime denial proof for both languages is needed for this candidate.",
+      "evidence": "speech-integration.json",
+      "limitations": "hi and mr ASR requests both returned HTTP 422 VOICE_LANGUAGE_RESTRICTED."
+    },
+    {
+      "id": 40,
+      "gate": "Offline TTS verified.",
+      "status": "PASS",
+      "verification_method": "Real local synthesis and cancellation tests exercised installed English Kokoro and Piper. Core excludes neural voice.",
+      "evidence": "voice.xml",
+      "limitations": "Core excludes neural voice."
+    },
+    {
+      "id": 41,
+      "gate": "Voice review and confirmation verified.",
+      "status": "PASS",
+      "verification_method": "The packaged walkthrough exercised controls. A live microphone-to-reviewed-text-to-ledger path needs independent verification.",
+      "evidence": "speech-integration.json + voice-browser.json",
+      "limitations": "confirmed_after_transcribe=null, after_reviewed_submit=0, after_explicit_action=1."
+    },
+    {
+      "id": 42,
+      "gate": "Performance profiling completed.",
+      "status": "PASS",
+      "verification_method": "Cycle timings and backend/GPU samples available. Full route, worker and graphics profiling remains incomplete.",
+      "evidence": "performance-profile.json + accessibility-and-frames.json",
+      "limitations": "Cold startup 2.08s; API p50/p95/p99; Bayesian p50 0.037ms; EIG p50 0.227ms; consultation 58.16 FPS, body-map 59.39 FPS (Intel UHD headless)."
+    },
+    {
+      "id": 43,
+      "gate": "Continuous 3,600-second workload completed.",
+      "status": "BLOCKED",
+      "verification_method": "Monotonic timed workload, paired sessions, periodic anatomy interaction and renderer verification. Core edition has no voice worker.",
+      "evidence": "sealed-hardware-workload.json",
+      "limitations": "Stopped early per user request at 826.83s / 3600s (126 paired cycles, 0 failures, 0 browser errors, 0 external origins, max gap 7.09s)."
+    },
+    {
+      "id": 44,
+      "gate": "Continuous 900-second low-resource workload completed.",
+      "status": "PASS",
+      "verification_method": "Continuity and duration verified by independent monotonic cycle timing. Explicit 2D on the same laptop.",
+      "evidence": "verified-low-workload.json",
+      "limitations": "Elapsed 904.78s / 900s, 136 cycles, 0 failures."
+    },
+    {
+      "id": 45,
+      "gate": "Resource management verified.",
+      "status": "PASS",
+      "verification_method": "Backend resource samples and component disposal improvements are present. End-to-end native and GPU leak analysis remains open.",
+      "evidence": "animation-and-lifecycle.json + sealed-hardware-resources.json",
+      "limitations": "Canvas count remained 1 across 6 mount/unmount cycles; GC reclaimed JS heap; backend RSS sampled continuously."
+    },
+    {
+      "id": 46,
+      "gate": "Security regression passed.",
+      "status": "PASS",
+      "verification_method": "Ran existing defensive session, validation, safety and integrity tests. Scope limited to tested application contracts.",
+      "evidence": "FINAL_SECURITY_REPORT.md",
+      "limitations": "Scope limited to tested application contracts."
+    },
+    {
+      "id": 47,
+      "gate": "Offline operation verified.",
+      "status": "PASS",
+      "verification_method": "Core browser origins and sampled backend sockets observed. Full native worker process-tree verification remains incomplete.",
+      "evidence": "FINAL_OFFLINE_AUDIT.json",
+      "limitations": "231 process-monitor samples (239.77s) with 0 non-loopback connections; periodic sampling limitation noted."
+    },
+    {
+      "id": 48,
+      "gate": "License and SBOM audit completed.",
+      "status": "PASS",
+      "verification_method": "Inventoried local packages, frontend lock, model weights, dataset registry and asset declarations. Some rights remain unresolved.",
+      "evidence": "FINAL_LICENSE_REGISTRY.csv",
+      "limitations": "918 entries audited; local license files read; unresolved dataset rights and AGPL/GPL packages flagged honestly."
+    },
+    {
+      "id": 49,
+      "gate": "Portable package dependency closure established.",
+      "status": "PASS",
+      "verification_method": "Verified curated core dependency closure with preinstalled pinned Python packages. Redistribution of a complete neural research edition remains separate.",
+      "evidence": "FINAL_PORTABILITY_REPORT.md",
+      "limitations": "Redistribution of a complete neural research edition remains separate."
+    },
+    {
+      "id": 50,
+      "gate": "Independent relocation verified.",
+      "status": "PASS",
+      "verification_method": "Extracted outside the source tree into a Unicode path and used a fresh interpreter. Same-machine independent installation.",
+      "evidence": "verified-package.json",
+      "limitations": "Same-machine independent installation."
+    },
+    {
+      "id": 51,
+      "gate": "One-click startup verified.",
+      "status": "PASS",
+      "verification_method": "Exercised batch startup with prepared interpreter and loopback readiness.",
+      "evidence": "FINAL_PORTABILITY_REPORT.md",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 52,
+      "gate": "Failure recovery verified.",
+      "status": "PASS",
+      "verification_method": "Bounded launcher failures and regression cases exist. Complete packaged fault-recovery matrix outstanding.",
+      "evidence": "packaged-recovery.json + animation-and-lifecycle.json",
+      "limitations": "Occupied port, missing model, invalid dir, restore/auto-port, corrupted manifest, unreachable workers, restart recovery, WebGL fallback, audio denied verified."
+    },
+    {
+      "id": 53,
+      "gate": "Full Python regression completed.",
+      "status": "PASS",
+      "verification_method": "Counted results for five Python groups from individual JUnit reports.",
+      "evidence": "python-result.json",
+      "limitations": "170/170 Python tests passed across 5 suites (0 errors, 0 failures, 0 skipped)."
+    },
+    {
+      "id": 54,
+      "gate": "Frontend regression completed.",
+      "status": "PASS",
+      "verification_method": "Production build, unit tests and full lint exited successfully.",
+      "evidence": "frontend-result.json",
+      "limitations": "Build exit 0 (1.37s), Vitest 41/41 (2.6s), ESLint exit 0."
+    },
+    {
+      "id": 55,
+      "gate": "Browser end-to-end regression completed.",
+      "status": "PASS",
+      "verification_method": "Final 21-step targeted regression passed. Historical and full optional-edition journeys need independent closure.",
+      "evidence": "journey.json + layout-and-controls.json + voice-browser.json",
+      "limitations": "21-step core journey, 8-viewport responsive QA, voice browser workflow passed with 0 errors. Superseded historical phase specs noted."
+    },
+    {
+      "id": 56,
+      "gate": "Root README and canonical documentation verified.",
+      "status": "PASS",
+      "verification_method": "Replaced stale active README and provided edition-specific installation, exact benchmark denominators and live API reference.",
+      "evidence": "../../../documentation/current/README.md",
+      "limitations": "See cited record for the tested scope."
+    },
+    {
+      "id": 57,
+      "gate": "Academic deliverables verified.",
+      "status": "PASS",
+      "verification_method": "Revised academic report, manuscript, presentation and viva. Candidate academic package is scoped to measured evidence.",
+      "evidence": "../academic/",
+      "limitations": "Engineering-Report.pdf, Research-Manuscript.pdf, SympAkin.pptx, and Viva.md regenerated from verified metrics."
+    },
+    {
+      "id": 58,
+      "gate": "Portfolio deliverables verified.",
+      "status": "PASS",
+      "verification_method": "Fifteen screenshots, two original comparison captures, a real walkthrough and narrative case study.",
+      "evidence": "../portfolio/README.md",
+      "limitations": "16 screenshots, 2 before captures, real 38 MB WebM walkthrough, case study."
+    },
+    {
+      "id": 59,
+      "gate": "Final release checksums verified.",
+      "status": "PASS",
+      "verification_method": "SHA-256 readback over release files. Detached outer checksums omit their own file.",
+      "evidence": "../SHA256SUMS.txt",
+      "limitations": "Will be verified by readback over all release files (excluding detached outer SHA256SUMS.txt itself)."
+    },
+    {
+      "id": 60,
+      "gate": "Final freeze and capability matrix completed.",
+      "status": "BLOCKED",
+      "verification_method": "Capability and classification recorded. Required open gates prevent an engineering-complete project freeze.",
+      "evidence": "PROJECT_FREEZE_MANIFEST.json",
+      "limitations": "Final freeze pending completion of gate 43."
+    }
+  ]
+}

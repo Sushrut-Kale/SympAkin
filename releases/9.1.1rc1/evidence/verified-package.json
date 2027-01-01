@@ -1,7 +1,10 @@
-{
-  "sha256": "f5b5f3127fac14a6f54d6f31562cd91bec878bb5950bce3df59e7c62bbcdb136",
-  "independent_install": "Final verified core \u03b1",
-  "interpreter": "fresh 3.13 virtual environment",
-  "same_machine": true,
-  "port": 18480
+﻿{
+    "same_machine":  true,
+    "prior_build_hash":  "53a051072032003c820569de60b29b0544616a5aea328f254d6214223ad3c805",
+    "independent_install":  "Sealed core Ω",
+    "interpreter":  "fresh 3.13 virtual environment",
+    "payload_files_verified":  349,
+    "port":  18487,
+    "frontend_rebuild_included":  true,
+    "sha256":  "7917a64e7749005ffda05a299e9b872ac9e53222141508d63d805aea54c867ce"
 }

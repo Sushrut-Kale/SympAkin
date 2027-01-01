@@ -104,15 +104,15 @@ export const AppShell: React.FC<AppShellProps> = ({
         >
           <nav className="flex flex-col gap-1">
             <NavLink to="/" end className={linkClass} onClick={() => setMobileMenuOpen(false)}>
-              <Home className="h-4 w-4 text-[#398DC5]" />
+              <Home className="h-4 w-4 text-[#226087]" />
               <span>Reception</span>
             </NavLink>
             <NavLink to={consultationPath} className={linkClass} onClick={() => setMobileMenuOpen(false)}>
-              <Activity className="h-4 w-4 text-[#398DC5]" />
+              <Activity className="h-4 w-4 text-[#226087]" />
               <span>Consultation Room</span>
             </NavLink>
             <NavLink to="/body-map" className={linkClass} onClick={() => setMobileMenuOpen(false)}>
-              <UserCheck className="h-4 w-4 text-[#398DC5]" />
+              <UserCheck className="h-4 w-4 text-[#226087]" />
               <span>3D Body Map</span>
             </NavLink>
             {onFocusObservations && (
@@ -130,11 +130,11 @@ export const AppShell: React.FC<AppShellProps> = ({
             )}
             {assessmentPath ? (
               <NavLink to={assessmentPath} className={linkClass} onClick={() => setMobileMenuOpen(false)}>
-                <FileText className="h-4 w-4 text-[#398DC5]" />
+                <FileText className="h-4 w-4 text-[#226087]" />
                 <span>Assessment Summary</span>
               </NavLink>
             ) : (
-              <span className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#516575]/60 cursor-not-allowed">
+              <span className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#516575] cursor-not-allowed">
                 <FileText className="h-4 w-4" />
                 <span>Assessment Summary</span>
               </span>

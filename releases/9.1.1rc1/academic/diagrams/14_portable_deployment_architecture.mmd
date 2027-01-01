@@ -1,0 +1,5 @@
+flowchart LR
+    Zip["SympAkin-9.1.0-Research-Portable-Windows.zip"] --> Extract["Any Local Path (Spaces / Unicode OK)"]
+    Extract --> Root["SYMPAKIN_ROOT (Read-Only Safe)"]
+    Extract --> Data["SYMPAKIN_DATA_DIR (Writable Sessions & Logs)"]
+    Root --> Start["Start-SympAkin.bat"]

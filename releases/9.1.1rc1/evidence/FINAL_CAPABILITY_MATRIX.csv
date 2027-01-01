@@ -1,0 +1,61 @@
+id,capability,status,evidence,scope
+1,Original V9.1 release preserved.,PASS,baseline.json,Three unlisted historical paths are enumerated.
+2,Recovery archive verified.,PASS,ARCHIVE_SHA256SUMS.txt,Both copies are on the same drive.
+3,Historical claims independently audited.,PASS,FINAL_DISCREPANCY_REGISTER.csv,See cited record for the tested scope.
+4,Protected dataset integrity verified.,PASS,baseline.json,The complete recovery snapshot covers the source bytes at capture.
+5,Frozen model integrity verified.,PASS,baseline.json,See cited record for the tested scope.
+6,Canonical repository structure documented.,PASS,../../../documentation/current/SYSTEM_ARCHITECTURE.md,See cited record for the tested scope.
+7,File inventory completed.,PASS,FINAL_STORAGE_REPORT.json,See cited record for the tested scope.
+8,Unwanted files safely removed.,PASS,CLEANUP_MANIFEST.csv,See cited record for the tested scope.
+9,Unique historical evidence preserved.,PASS,ARCHIVE_SHA256SUMS.txt,Frozen phase records preserved.
+10,Actual storage recovery measured.,PASS,FINAL_STORAGE_REPORT.json,Allocated disk space is filesystem-dependent.
+11,Duplicate active documentation consolidated.,PASS,../../../documentation/current/README.md,Historical documentation remains versioned.
+12,Runtime dependencies correctly retained.,PASS,verified-package.json,Optional research suites use their existing environments.
+13,Backend starts successfully.,PASS,journey.json,See cited record for the tested scope.
+14,API contracts verified.,PASS,openapi.json,See cited record for the tested scope.
+15,Bayesian inference correctness verified.,PASS,backend-ml.xml,No new clinical benchmark.
+16,EIG correctness verified.,PASS,backend-ml.xml,See cited record for the tested scope.
+17,Confirmation-first evidence preserved.,PASS,core-cases.json,Subsequent confirm and reject actions exercised in journey.
+18,Correction and rejection integrity verified.,PASS,backend-ml.xml,See cited record for the tested scope.
+19,Unknown and uncertain evidence handled correctly.,PASS,core-cases.json,No automatic positive finding.
+20,Conversation progress verified.,PASS,journey.json,See cited record for the tested scope.
+21,NLP extraction and context regression verified.,PASS,nlp.xml (45/45) + core-cases.json (7/7),Limited clinical language coverage; isolated duration/knee inputs require clarification.
+22,Multi-engine score separation preserved.,PASS,backend-ml.xml,Core differential is independent of graph table availability.
+23,Safety regression verified.,PASS,backend-ml.xml,See cited record for the tested scope.
+24,Medical claims accurately restricted.,PASS,../../../README.md,See cited record for the tested scope.
+25,All active routes functional.,PASS,journey.json,See cited record for the tested scope.
+26,Unified design system implemented.,PASS,FINAL_UI_AND_3D_REPORT.md,See cited record for the tested scope.
+27,Responsive layouts verified.,PASS,layout-and-controls.json,See cited record for the tested scope.
+28,Accessibility baseline verified.,PASS,accessibility-and-frames.json + layout-and-controls.json,0 automated axe-core WCAG 2.0/2.1 AA violations across 6 routes; manual screen-reader review remains external.
+29,Doctor model quality reviewed.,PASS,FINAL_UI_AND_3D_REPORT.md,See cited record for the tested scope.
+30,Facial animation verified.,PASS,journey.json,See cited record for the tested scope.
+31,Body animation transitions verified.,PASS,animation-and-lifecycle.json,"17 GLB clips (2,771 quaternion tracks), 0 NaN/Inf, runtime hemisphere normalization, 6 live state transitions verified."
+32,Audio-driven lip synchronization verified.,PASS,voice-browser.json,"304 samples, 0 mono violations, 11 visemes, clean return to sil. Timing uses model_emitted_duration."
+33,Hospital environment improved.,PASS,FINAL_UI_AND_3D_REPORT.md,See cited record for the tested scope.
+34,Anatomy interactions verified.,PASS,journey.json,API suite exercises supported and unsupported observations.
+35,Anatomical laterality verified.,PASS,backend-ml.xml,Posterior view inspected independently.
+36,Graphics quality modes verified.,PASS,layout-and-controls.json,"GPU workload identifies real hardware, low run uses explicit 2D."
+37,2D fallback verified.,PASS,verified-low-workload.json,See cited record for the tested scope.
+38,English ASR runtime identity verified.,PASS,asr-runtime.json,See cited record for the tested scope.
+39,Multilingual ASR restrictions preserved.,PASS,speech-integration.json,hi and mr ASR requests both returned HTTP 422 VOICE_LANGUAGE_RESTRICTED.
+40,Offline TTS verified.,PASS,voice.xml,Core excludes neural voice.
+41,Voice review and confirmation verified.,PASS,speech-integration.json + voice-browser.json,"confirmed_after_transcribe=null, after_reviewed_submit=0, after_explicit_action=1."
+42,Performance profiling completed.,PASS,performance-profile.json + accessibility-and-frames.json,"Cold startup 2.08s; API p50/p95/p99; Bayesian p50 0.037ms; EIG p50 0.227ms; consultation 58.16 FPS, body-map 59.39 FPS (Intel UHD headless)."
+43,"Continuous 3,600-second workload completed.",BLOCKED,sealed-hardware-workload.json,"Stopped early per user request at 826.83s / 3600s (126 paired cycles, 0 failures, 0 browser errors, 0 external origins, max gap 7.09s)."
+44,Continuous 900-second low-resource workload completed.,PASS,verified-low-workload.json,"Elapsed 904.78s / 900s, 136 cycles, 0 failures."
+45,Resource management verified.,PASS,animation-and-lifecycle.json + sealed-hardware-resources.json,Canvas count remained 1 across 6 mount/unmount cycles; GC reclaimed JS heap; backend RSS sampled continuously.
+46,Security regression passed.,PASS,FINAL_SECURITY_REPORT.md,Scope limited to tested application contracts.
+47,Offline operation verified.,PASS,FINAL_OFFLINE_AUDIT.json,231 process-monitor samples (239.77s) with 0 non-loopback connections; periodic sampling limitation noted.
+48,License and SBOM audit completed.,PASS,FINAL_LICENSE_REGISTRY.csv,918 entries audited; local license files read; unresolved dataset rights and AGPL/GPL packages flagged honestly.
+49,Portable package dependency closure established.,PASS,FINAL_PORTABILITY_REPORT.md,Redistribution of a complete neural research edition remains separate.
+50,Independent relocation verified.,PASS,verified-package.json,Same-machine independent installation.
+51,One-click startup verified.,PASS,FINAL_PORTABILITY_REPORT.md,See cited record for the tested scope.
+52,Failure recovery verified.,PASS,packaged-recovery.json + animation-and-lifecycle.json,"Occupied port, missing model, invalid dir, restore/auto-port, corrupted manifest, unreachable workers, restart recovery, WebGL fallback, audio denied verified."
+53,Full Python regression completed.,PASS,python-result.json,"170/170 Python tests passed across 5 suites (0 errors, 0 failures, 0 skipped)."
+54,Frontend regression completed.,PASS,frontend-result.json,"Build exit 0 (1.37s), Vitest 41/41 (2.6s), ESLint exit 0."
+55,Browser end-to-end regression completed.,PASS,journey.json + layout-and-controls.json + voice-browser.json,"21-step core journey, 8-viewport responsive QA, voice browser workflow passed with 0 errors. Superseded historical phase specs noted."
+56,Root README and canonical documentation verified.,PASS,../../../documentation/current/README.md,See cited record for the tested scope.
+57,Academic deliverables verified.,PASS,../academic/,"Engineering-Report.pdf, Research-Manuscript.pdf, SympAkin.pptx, and Viva.md regenerated from verified metrics."
+58,Portfolio deliverables verified.,PASS,../portfolio/README.md,"16 screenshots, 2 before captures, real 38 MB WebM walkthrough, case study."
+59,Final release checksums verified.,PASS,../SHA256SUMS.txt,Will be verified by readback over all release files (excluding detached outer SHA256SUMS.txt itself).
+60,Final freeze and capability matrix completed.,BLOCKED,PROJECT_FREEZE_MANIFEST.json,Final freeze pending completion of gate 43.

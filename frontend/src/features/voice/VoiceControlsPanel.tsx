@@ -222,7 +222,7 @@ export const VoiceControlsPanel: React.FC<VoiceControlsPanelProps> = ({
               aria-label="Record symptoms using local offline microphone"
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#398DC5] bg-[#E1EFF8] px-3 py-1.5 text-xs font-semibold text-[#183247] hover:bg-[#CFE6F5] disabled:opacity-50"
             >
-              {microphonePermission === "DENIED" ? <MicOff className="h-3.5 w-3.5 text-[#B42318]" /> : <Mic className="h-3.5 w-3.5 text-[#398DC5]" />}
+              {microphonePermission === "DENIED" ? <MicOff className="h-3.5 w-3.5 text-[#B42318]" /> : <Mic className="h-3.5 w-3.5 text-[#226087]" />}
               <span>
                 {isIndicRestricted
                   ? `Mic Disabled for ${interfaceLanguage.toUpperCase()} (Experimental)`

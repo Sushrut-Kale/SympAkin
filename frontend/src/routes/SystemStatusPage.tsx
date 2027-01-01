@@ -73,10 +73,10 @@ export const SystemStatusPage: React.FC = () => {
               <div>Health status: <strong>{readyQ.data?.status ?? (readyQ.isLoading ? "Checking..." : "Unavailable")}</strong></div>
               <div>SQLite WAL integrity: <strong>{String(readyQ.data?.sqlite_integrity_ok ?? "—")}</strong></div>
               <div>Safety subsystem: <strong>{readyQ.data?.safety_subsystem ?? "—"}</strong></div>
-              <div>Association readiness: <strong>{readyQ.data?.association_readiness?.state ?? "COLD"}</strong></div>
+              <div>Association readiness: <strong>{readyQ.data?.association_readiness?.state ?? "Not reported"}</strong></div>
               <div>Model loaded: <strong>{verQ.data?.model_version ?? "—"}</strong></div>
               <div>Snapshot: <strong>{verQ.data?.dataset_snapshot_version ?? "—"}</strong></div>
-              <div>Hardware profile: <strong>{String(hwQ.data?.recommended_profile ?? "Checking...")}</strong> ({String(hwQ.data?.gpu_name ?? "CPU")})</div>
+              <div>Hardware profile: <strong>{String(hwQ.data?.recommended_profile ?? "Checking...")}</strong> ({String(hwQ.data?.gpu_name ?? "Not reported")})</div>
             </div>
 
             <div className="rounded-xl border border-[#D9E7EF] bg-[#F5FAFE] p-4 space-y-1.5">
@@ -86,11 +86,11 @@ export const SystemStatusPage: React.FC = () => {
               <div>Default research mode: <strong>{reasonQ.data?.default_research_mode ?? "—"}</strong></div>
               <div>Activation policy: <strong>{reasonQ.data?.activation_policy ?? "—"}</strong></div>
               <div>Registered engines: <strong>{reasonQ.data?.registered_engines_count ?? "—"}</strong></div>
-              <div>Offline only: <strong>{String(reasonQ.data?.offline_only ?? true)}</strong></div>
+              <div>Offline only: <strong>{String(reasonQ.data?.offline_only ?? "Not reported")}</strong></div>
               <div>NLP license profile: <strong>{String(nlpQ.data?.license_profile ?? "—")}</strong></div>
-              <div>Voice worker: <strong>{voiceQ.data?.status ?? "Checking..."}</strong> (ASR: {voiceQ.data?.asr_identity?.selected_model_id ?? voiceQ.data?.asr_model ?? "offline"})</div>
+              <div>Voice worker: <strong>{voiceQ.data?.status ?? "Checking..."}</strong> (ASR: {voiceQ.data?.asr_identity?.selected_model_id ?? voiceQ.data?.asr_model ?? "Not reported"})</div>
               <div>ASR precision / qual: <strong>{voiceQ.data?.asr_identity?.precision ?? "—"}</strong> · <strong>{voiceQ.data?.asr_identity?.qualification_status ?? "—"}</strong></div>
-              <div>Marathi Bol TTS Q8: <strong>{String(voiceQ.data?.tts_marathi_quantized_q8 ?? true)}</strong> (threads: {voiceQ.data?.onnx_intra_threads ?? 6})</div>
+              <div>Marathi Bol TTS Q8: <strong>{String(voiceQ.data?.tts_marathi_quantized_q8 ?? "Not reported")}</strong> (threads: {voiceQ.data?.onnx_intra_threads ?? "Not reported"})</div>
             </div>
           </div>
         </section>

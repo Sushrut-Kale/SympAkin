@@ -398,7 +398,7 @@ export const ConsultationCanvas: React.FC<ConsultationCanvasProps> = ({
           title="Toggle 3D render telemetry"
           className="pointer-events-auto flex items-center gap-1.5 rounded-lg border border-[#DCE8F0] bg-white/90 px-2.5 py-1 shadow-xs hover:bg-white"
         >
-          <Activity className="h-3 w-3 text-[#398DC5]" aria-hidden="true" />
+          <Activity className="h-3 w-3 text-[#226087]" aria-hidden="true" />
           <span>Render: <strong className="text-[#183247]">{activeTier}{isSoftwareGl ? " (Software)" : ""}</strong></span>
           {showPerfHud && perf && perf.fps > 0 && (
             <span data-testid="perf-hud-fps" className="font-mono text-[10px]">

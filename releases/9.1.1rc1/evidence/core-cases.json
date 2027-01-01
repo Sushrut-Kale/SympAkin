@@ -1,7 +1,7 @@
 [
   {
     "synthetic_input": "I have fever but no cough.",
-    "elapsed_ms": 65,
+    "elapsed_ms": 39,
     "confirmed": 0,
     "proposals": [
       [
@@ -26,7 +26,7 @@
   },
   {
     "synthetic_input": "My father has diabetes, not me.",
-    "elapsed_ms": 40,
+    "elapsed_ms": 38,
     "confirmed": 0,
     "proposals": [],
     "reply": null,
@@ -34,7 +34,7 @@
   },
   {
     "synthetic_input": "I had chest pain last year.",
-    "elapsed_ms": 16,
+    "elapsed_ms": 39,
     "confirmed": 0,
     "proposals": [],
     "reply": null,
@@ -42,7 +42,7 @@
   },
   {
     "synthetic_input": "I don't know whether I have a fever.",
-    "elapsed_ms": 38,
+    "elapsed_ms": 12,
     "confirmed": 0,
     "proposals": [
       [
@@ -59,7 +59,7 @@
   },
   {
     "synthetic_input": "My left knee hurts, not the right.",
-    "elapsed_ms": 37,
+    "elapsed_ms": 33,
     "confirmed": 0,
     "proposals": [],
     "reply": null,
@@ -67,7 +67,7 @@
   },
   {
     "synthetic_input": "I have headache and nausea but no vomiting.",
-    "elapsed_ms": 25,
+    "elapsed_ms": 41,
     "confirmed": 0,
     "proposals": [
       [
@@ -92,7 +92,7 @@
   },
   {
     "synthetic_input": "Actually, I meant two days, not two weeks.",
-    "elapsed_ms": 40,
+    "elapsed_ms": 20,
     "confirmed": 0,
     "proposals": [],
     "reply": null,
