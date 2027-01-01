@@ -483,11 +483,13 @@ class AssessmentService:
         payload = sess["payload"]
         probs = apply_temperature_scaling_log_probs(np.asarray(payload["log_posterior"], dtype=np.float64), self.temperature)
         ranked_idx = np.argsort(-probs)[:top_k]
+        # The curated distribution has no licensed research graph tables.
+        include_graph = payload.get("include_kg_context", True) and not (ROOT / "configs" / "portable-core.json").is_file()
 
         candidates = []
         for rank, idx in enumerate(ranked_idx, start=1):
             d = self.diseases[int(idx)]
-            kg_prof = self.kg_retriever.get_disease_profile(d["disease_id"]) if payload.get("include_kg_context", True) else None
+            kg_prof = self.kg_retriever.get_disease_profile(d["disease_id"]) if include_graph else None
             candidates.append(
                 {
                     "rank": rank,
@@ -500,7 +502,7 @@ class AssessmentService:
             )
 
         tier_b = []
-        if payload.get("include_kg_context", True):
+        if include_graph:
             tier_b = self.kg_retriever.retrieve_tier_b_associations([payload["chief_complaint"]], limit=5)
 
         return {
@@ -1793,7 +1795,7 @@ class AssessmentService:
             "spatial_observations": spatial_obs_list,
             "unsupported_observations": [s for s in spatial_obs_list if s.get("confirmation_status") == "UNSUPPORTED"],
             "clarification_requests": existing_clars,
-            "requires_confirmation": bool(active_props),
+            "requires_confirmation": bool(new_proposals),
             "confirmation_policy": "POLICY_C_CONFIRMATION_FIRST",
             "duplicate_suppressed": res.duplicate_suppressed,
             "doctor_cue": doctor_cue,

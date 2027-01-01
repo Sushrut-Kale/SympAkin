@@ -1,0 +1,22 @@
+{
+  "backend-ml": {
+    "exit_code": 1,
+    "seconds": 191.66
+  },
+  "nlp": {
+    "exit_code": 2,
+    "seconds": 6.88
+  },
+  "neural": {
+    "exit_code": 0,
+    "seconds": 99.72
+  },
+  "voice": {
+    "exit_code": 0,
+    "seconds": 96.43
+  },
+  "repository": {
+    "exit_code": 0,
+    "seconds": 30.63
+  }
+}

@@ -1,0 +1,20 @@
+...............................................F........................ [ 85%]
+............                                                             [100%]
+================================== FAILURES ===================================
+_________ test_unsupported_region_contradictions_safety_and_security __________
+backend\tests\test_v6_0_b_anatomy_integration.py:162: in test_unsupported_region_contradictions_safety_and_security
+    assert ub["requires_confirmation"] is False
+E   assert True is False
+---------------------------- Captured stdout call -----------------------------
+2027-01-01T11:59:11Z | INFO | sympakin.api | SympAkin V3+V4.1 backend initialized cleanly (dataset=V2_FROZEN_2026_12_24)
+2027-01-01T11:59:11Z | INFO | sympakin.api | corr_id=a671b7f13aa2850f method=POST route=/api/v1/assessment/start status=200
+2027-01-01T11:59:11Z | INFO | sympakin.api | corr_id=830d47087030000f method=POST route=/api/v1/anatomy/{session_id}/observe status=200
+2027-01-01T11:59:11Z | INFO | sympakin.api | SympAkin V3 backend shutting down gracefully.
+------------------------------ Captured log call ------------------------------
+INFO     sympakin.api:main.py:39 SympAkin V3+V4.1 backend initialized cleanly (dataset=V2_FROZEN_2026_12_24)
+INFO     sympakin.api:main.py:104 corr_id=a671b7f13aa2850f method=POST route=/api/v1/assessment/start status=200
+INFO     sympakin.api:main.py:104 corr_id=830d47087030000f method=POST route=/api/v1/anatomy/{session_id}/observe status=200
+INFO     sympakin.api:main.py:45 SympAkin V3 backend shutting down gracefully.
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v6_0_b_anatomy_integration.py::test_unsupported_region_contradictions_safety_and_security
+1 failed, 83 passed in 174.12s (0:02:54)

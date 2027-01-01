@@ -1,34 +1,53 @@
-# SympAkin (v9.1.0)
+# SympAkin
 
-An offline, multilingual, Akinator-inspired adaptive medical symptom assessment research platform integrating Bayesian probabilistic reasoning, expected information gain (EIG), local medical NLP, structured confirmation-first evidence handling, interactive 3D anatomy, and a rigged 3D digital human doctor.
+SympAkin is a local research application for studying how a computer can ask useful follow-up questions about a synthetic symptom history. A React consultation room connects a rigged doctor and an interactive body map to a FastAPI service. The service separates proposed observations from the evidence used by a frozen Bayesian model.
 
-> **Clinical Disclaimer:** SympAkin is a controlled research and educational prototype (`SYMPAKIN_V9_1_0_FINAL_RESEARCH`). It is **not** a licensed physician, **not** a medical device, and **not** clinically validated for diagnosis or treatment. Clinical gates `GATE_57`, `GATE_58`, and `GATE_59` remain `BLOCKED`.
+**Current candidate 9.1.1rc1** · [Engineering report and release decision](releases/9.1.1rc1/evidence/FINAL_PROJECT_REPORT.md) · [60 acceptance gates](releases/9.1.1rc1/evidence/FINAL_ACCEPTANCE_GATES.json) · [Frozen V9.1 release](releases/v9.1.0/)
 
-## Key Features
-- **100% Offline & Privacy-Preserving:** Zero external AI APIs, zero cloud speech/translation calls, loopback-only (`127.0.0.1`) serving, and privacy-safe diagnostics export.
-- **Bayesian + EIG Adaptive Questioning:** 49-pathology DDXPlus calibrated model (`99.602%` full-info Top-1, `97.30%` adaptive Top-1 on `134,529` locked test cases) with frozen SHA-256-verified weights.
-- **Multi-Engine Knowledge Graph:** `226,782` nodes and `1,121,757` edges across `13,079` research association candidates with strict score isolation.
-- **Confirmation-First Evidence Architecture:** NLP and 3D anatomy extractions create `Pending Proposals` that require explicit user `CONFIRM`, `CORRECT`, or `REJECT` actions.
-- **Multilingual Typed Support:** English, Hindi, Marathi, Romanized Hindi/Marathi, and code-switched inputs.
-- **Local Speech Intelligence (Optional Edition B):** Whisper-large-v3-turbo English ASR (`5.04%` locked WER), Kokoro-82M EN/HI TTS, and Bol Marathi Q8 TTS. Hindi & Marathi voice ASR are disabled by default (`VOICE_LANGUAGE_RESTRICTED`).
-- **Interactive 3D Virtual Hospital:** 163-bone rigged 3D doctor, 3D patient anatomy body map, adaptive quality tiers (`AUTO`, `HIGH`, `BALANCED`, `LOW`, `2D_FALLBACK`), and mobile responsive layout.
+![Reception for the local research consultation](releases/9.1.1rc1/portfolio/screenshots/01-reception.png)
 
-## Quick Start (Portable Release)
-1. Extract `releases/v9.1.0/application/SympAkin-9.1.0-Research-Portable-Windows.zip` to any local directory.
-2. Ensure Python 3.11+ or 3.13+ with dependencies from `requirements_v3_1.lock.txt` is available.
-3. Double-click `Start-SympAkin.bat` (or run `python scripts/launch_sympakin.py --auto-port`).
-4. Open `http://127.0.0.1:8000/`.
+## Run the Windows research core
 
-## Testing
-- Backend & ML (`81` tests): `.\.venv\Scripts\python.exe -m pytest backend/tests ml/tests -q`
-- Standard NLP (`45` tests): `.\.venv\Scripts\python.exe -m pytest nlp/tests --ignore=nlp/tests/test_v4_0_c_models.py -q`
-- CUDA NLP (`7` tests): `.\.venv_nlp\Scripts\python.exe -m pytest nlp/tests/test_v4_0_c_models.py -q`
-- Voice (`14` tests): `.\.venv_voice\Scripts\python.exe -m pytest voice/tests -q`
-- Medical Data Repo (`20` tests): `.\.venv\Scripts\python.exe -m pytest medical_data_repository/10_tests/test_repository.py -q`
-- Frontend (`41` tests): `cd frontend && npx eslint src && npx vitest run && npm run build`
+Extract the [Windows core ZIP](releases/9.1.1rc1/application/SympAkin-9.1.1rc1-Windows-Core.zip) into a writable directory. From PowerShell in that directory, install the pinned dependencies once using Python 3.13. Installation requires a package index or an equivalent local wheel cache.
 
-## Licensing
-Original SympAkin source code is licensed under the MIT License ([LICENSE](LICENSE)). Third-party models, datasets, fonts, 3D assets, and optional GPL-3.0 voice phonemization components retain their respective licenses; see `documentation/v9_1/FINAL_LICENSE_REGISTRY.csv` and `documentation/v9_1/FINAL_SBOM.json`.
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements_v3_1.lock.txt
+.\Start-SympAkin.bat
+```
 
-## Citation
-See [CITATION.cff](CITATION.cff). Author: Sushrut Kale (PRN: 202501110147, Division B).
+The launcher chooses an available loopback port and opens the local interface. Use synthetic cases. Read the research notice, enter “I have fever but no cough,” and start the consultation. Review the two proposals separately. Answer a question, open the body map, and finish to inspect the summary. **Delete session** removes the session from the application. Local SQLite storage can hold the typed complaint and observations until deletion or expiry. Exported files and backups have their own lifetimes.
+
+## What the editions contain
+
+| Capability | Windows core | Local research checkout |
+| --- | --- | --- |
+| Bayesian model and adaptive question selection | Bundled weights for 49 synthetic pathologies | Same frozen model |
+| Typed consultation, body map, doctor and summary | Bundled local UI, curated terminology and localization | Extended terminology and optional worker integrations |
+| Graph associations | Omitted from this edition | Requires the integrated research tables |
+| ASR and TTS | Requires a separate local installation | Optional speech models and isolated worker environment |
+| Hindi and Marathi speech recognition | Restricted by default | Restricted by default |
+
+A limited vocabulary can leave a complaint unresolved. A rendered control alone does not establish that a worker or language is available. Check System Status before demonstrations. Synthetic model scores have no validated interpretation as patient risk.
+
+## Frozen benchmark
+
+| DDXPlus evaluation | Cases | Top-1 |
+| --- | ---: | ---: |
+| Full information | 134,529 | 99.602% |
+| Adaptive, 5 questions | 2,000 | 79.50% |
+| Adaptive, 10 questions | 2,000 | 94.75% |
+| Adaptive, 15 questions | 2,000 | 97.95% |
+| Adaptive, 20 questions | 2,000 | 97.35% |
+
+These values were read from the frozen evaluation. This engineering audit did not retrain the model or rerun the locked split. [Machine-readable benchmark](benchmarks/results/locked_test_results.json)
+
+## Source and evidence
+
+- [Canonical guides](documentation/current/README.md) cover architecture, API use, local storage, development, tests and troubleshooting.
+- [Regression evidence](releases/9.1.1rc1/evidence/FINAL_TEST_REPORT.md), [workload measurements](releases/9.1.1rc1/evidence/FINAL_PERFORMANCE_REPORT.md) and [package checksums](releases/9.1.1rc1/SHA256SUMS.txt) identify the tested scope.
+- [Portfolio](releases/9.1.1rc1/portfolio/README.md) contains actual screenshots and a recorded walkthrough. [Academic materials](releases/9.1.1rc1/academic/) contain the engineering report, manuscript, presentation and viva preparation.
+- `backend/`, `ml/`, `nlp/` and `voice/` contain service and model code. `frontend/` contains the UI. `medical_data_repository/`, `experiments/` and `benchmarks/` support research. Historical releases remain under `releases/`.
+- SympAkin source uses the [MIT License](LICENSE). Third-party data, models, fonts and artwork have separate terms. [License inventory](releases/9.1.1rc1/evidence/FINAL_LICENSE_REGISTRY.csv) · [Citation and author](CITATION.cff)
+
+Clinical use requires independent medical, language, safety, ethical and regulatory evaluation. This candidate is for controlled research and education.
