@@ -2,7 +2,7 @@
 
 **A hybrid cloud–edge medical symptom-assessment research platform combining confirmation-first Bayesian inference, adaptive expected information gain (EIG) questioning, local medical NLP, offline speech intelligence, interactive 3D anatomy, and a rigged virtual doctor.**
 
-**Version `9.2.0` (Hybrid Cloud–Edge Deployment-Ready Candidate)** · Original frozen release [`releases/v9.1.0/`](releases/v9.1.0/) · Independent audit baseline [`releases/9.1.1rc1/`](releases/9.1.1rc1/) · Developer: **Sushrut Kale** (`PRN: 202501110147`, Division B)
+**Version `9.2.1` (`SYMPAKIN_V9_2_1_FINAL_HYBRID_RESEARCH`)** · Original frozen release [`releases/v9.1.0/`](releases/v9.1.0/) · Audit baseline [`releases/9.1.1rc1/`](releases/9.1.1rc1/) · Developer: **Sushrut Kale**
 
 > **Research & Educational Disclaimer:** SympAkin is **not** a clinically validated diagnostic device and is **not** a replacement for a qualified physician. Public Cloud Lite runs synthetic research demonstrations only. For a medical emergency, contact local emergency services immediately.
 
@@ -130,7 +130,7 @@ $$I(q) = H(D \mid E) - \sum_v P(v \mid E, q)\, H(D \mid E, q, v)$$
 - **9.1.1rc1 Python / Frontend / Browser**: **170/170** Python tests, **41/41** Vitest tests, ESLint exit `0`, **21-step** packaged browser journey (`0` JS/HTTP/external errors), **0** automated `axe-core` WCAG 2.0/2.1 AA violations across 6 routes, **0** overflows across 8 viewports (`360–2560 px`).
 - **9.1.1rc1 Local Core Performance** (RTX 5050 Laptop, 15.71 GB RAM, Intel UHD headless D3D11): cold startup `2.08 s`, warm RSS `349.04 MB`, `start+NLP` p50 `37.8 ms`, `confirm+EIG` p50 `25.5 ms`, Bayesian posterior+entropy p50 `0.037 ms`, EIG p50 `0.227 ms`, consultation `58.16 FPS`, body map `59.39 FPS`.
 - **Sustained Workloads**: Low-resource 2D passed **`904.78 s`** (`136` cycles, `0` failures). Hardware soak (`9.1.1rc1`) was stopped early at user request at **`826.83 s / 3,600 s`** (`126` cycles, `0` failures; Gate 43 remains honestly open until a full 3,600 s run executes).
-- **9.2.0 Hybrid Tests & Cloud Lite RSS**: See [`releases/9.2.0/evidence/FINAL_DEPLOYMENT_REPORT.md`](releases/9.2.0/evidence/FINAL_DEPLOYMENT_REPORT.md).
+- **9.2.1 Hybrid Tests, Multi-Browser & Post-Change Regression**: **`175/175`** Python tests passed (`hybrid`: 5, `backend-ml`: 84, `repository`: 20, `nlp`: 45, `neural`: 7, `voice`: 14), **`46/46`** Vitest tests, Chrome `159` + Edge `159` passed (`0` errors). See [`releases/9.2.1/evidence/FINAL_EXECUTION_REPORT.md`](releases/9.2.1/evidence/FINAL_EXECUTION_REPORT.md).
 
 ## Project Structure
 
@@ -170,4 +170,4 @@ Start at [`documentation/README.md`](documentation/README.md) for:
 
 SympAkin source code is licensed under the [MIT License](LICENSE). Third-party datasets, pretrained models, voices, and 3D assets retain their own terms — see [`releases/9.1.1rc1/evidence/FINAL_LICENSE_REGISTRY.csv`](releases/9.1.1rc1/evidence/FINAL_LICENSE_REGISTRY.csv) and [`CITATION.cff`](CITATION.cff).
 
-**Developer:** Sushrut Kale · PRN: `202501110147` · Division: `B`
+**Developer:** Sushrut Kale

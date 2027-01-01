@@ -1,10 +1,10 @@
 {
-  "output_dir": "releases\\9.2.1\\exports",
+  "output_dir": "S:\\SympAkin\\releases\\9.2.1\\exports",
   "exports": [
     {
       "export": "vercel-frontend",
-      "files": 109,
-      "bytes": 42827289,
+      "files": 106,
+      "bytes": 42719704,
       "scan_clean": true
     },
     {
@@ -21,14 +21,14 @@
     },
     {
       "export": "public-docs",
-      "files": 49,
-      "bytes": 80576,
+      "files": 19,
+      "bytes": 40737,
       "scan_clean": true
     },
     {
       "export": "public-github-repo",
-      "files": 182,
-      "bytes": 43011352,
+      "files": 149,
+      "bytes": 42863928,
       "scan_clean": true
     }
   ],

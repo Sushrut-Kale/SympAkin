@@ -68,7 +68,7 @@ def main() -> None:
     vercel_files = [
         p for p in (ROOT / "frontend").rglob("*")
         if p.is_file()
-        and not {"node_modules", "dist", "test-results", "playwright-report", "e2e"}.intersection(p.relative_to(ROOT / "frontend").parts)
+        and not {"node_modules", "dist", "test-results", "playwright-report", "e2e", "scripts"}.intersection(p.relative_to(ROOT / "frontend").parts)
         and p.name != ".env"
     ]
     vercel_files += [p for p in (ROOT / "deployment/vercel").glob("*") if p.is_file()]
@@ -103,11 +103,12 @@ def main() -> None:
         ROOT / "LICENSE",
     ]
 
-    # 4. Public Documentation export
-    doc_files = [ROOT / "README.md", ROOT / "LICENSE", ROOT / "CHANGELOG.md", ROOT / "CITATION.cff"]
-    for p in (ROOT / "documentation").rglob("*.md"):
-        if any(seg in p.relative_to(ROOT / "documentation").parts for seg in ("guides", "architecture", "reference", "research")) or p.parent == ROOT / "documentation":
-            doc_files.append(p)
+    # 4. Public Documentation export (canonical documentation/README.md + guides/ + architecture/ + reference/ + research/ only!)
+    doc_files = [ROOT / "README.md", ROOT / "LICENSE", ROOT / "CHANGELOG.md", ROOT / "CITATION.cff", ROOT / "documentation/README.md"]
+    for sub in ("guides", "architecture", "reference", "research"):
+        sd = ROOT / "documentation" / sub
+        if sd.is_dir():
+            doc_files.extend(p for p in sd.rglob("*.md") if p.is_file())
 
     # 5. Clean unified public GitHub monorepo export (allowlisted, zero datasets/weights/venvs/.git!)
     pub_files = [
